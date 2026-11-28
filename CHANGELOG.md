@@ -8,6 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.5.1] - 2026-11-28
+
+### Fixed
+
+- Preserve selected rule paths across Windows compaction recovery with portable separators and support for previously saved Windows paths
+
+### Improved
+
+- Clarify selective Jev chat use for ambiguous task classification and evidence ranking, including skipped greetings, straightforward questions, exact lookups, and arithmetic
+- Synchronize workspace version metadata, current release documentation, and export snapshots at 3.5.1
+
 ## [3.5.0] - 2026-11-28
 
 ### Added

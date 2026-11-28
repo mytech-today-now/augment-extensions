@@ -155,6 +155,8 @@ Link only the modules you need. Run `augx gui` to browse modules, inspect their 
 - **Live-probe confirmation** shows the synthetic public sample, selected model, and request ceiling before a final default-no confirmation. Offline setup makes no provider call.
 - **Safe initialization defaults** keep Jev optional: `augx init --yes` and non-interactive initialization do not enable Jev or provider access. Cancellation, unavailable hosts, and missing credentials preserve base initialization.
 
+**Jev runs selectively during chat**, when the coding agent needs help classifying an ambiguous task or ranking relevant evidence. Greetings, straightforward questions, exact lookups, and arithmetic are skipped.
+
 For optional automatic Jev judgments in normal chat, configure the native MCP integration once for Codex or Claude Code:
 
 ```bash

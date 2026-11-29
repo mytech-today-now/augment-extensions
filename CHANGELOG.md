@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add an implementation prompt for a future Jest module and GUI integration under `ai-prompts/`.
+
+### Improved
+
+- Update the README's Beads guidance for embedded Dolt storage and generated JSONL compatibility exports.
+
 ## [3.6.1] - 2026-11-28
 
 ### Improved

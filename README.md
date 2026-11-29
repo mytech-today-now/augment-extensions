@@ -926,15 +926,18 @@ Canonical cross-platform specs live under `openspec/specs/cross-platform/`:
 
 ## Beads Integration
 
-The repository uses Beads for task tracking. Beads is an append-only JSONL log under `.beads/` with a SQLite cache for queries.
+This repository uses native Beads 1.3.1 with embedded Dolt. The database under `.beads/embeddeddolt/` is authoritative. Run `bd bootstrap` after cloning to recover the published native database.
+
+`.beads/issues.jsonl` is a generated compatibility export for existing readers, not the task database. Do not hand-edit it or append task updates. Native Beads writes refresh the export. Use `bd export --all -o .beads/issues.jsonl` when an explicit refresh is needed. Shared Beads settings are stored in `.beads/config.yaml`; local Dolt identity and storage files are ignored by Git.
 
 ### Workflow
 
-1. **Create task.** Append a JSON record to `.beads/issues.jsonl` (or run `bd create "<title>"`).
-2. **Track dependencies.** Use `blocks` and `blocked_by` fields.
-3. **Find ready tasks.** Tasks whose status is `open` and whose blockers are all closed.
-4. **Work on task.** Update status to `in_progress`, add comments referencing commits.
-5. **Close task.** Update status to `closed` with a close reason.
+1. **Inspect tasks.** Use `bd list`, `bd ready`, and `bd show <id>`.
+2. **Create a task.** Run `bd create "Task title" --type task --priority 2`.
+3. **Track dependencies.** Run `bd dep add <task-id> <blocker-id> --type blocks`.
+4. **Work on a task.** Run `bd update <id> --status in_progress` and add progress with `bd comments add <id> "Progress"`.
+5. **Close a task.** Run `bd close <id> --reason "Completed work"`.
+6. **Synchronize task history.** Run `bd sync` to exchange Dolt history through the configured Git remote's `refs/dolt/data` reference. Git pushes publish repository files separately.
 
 ### Status lifecycle
 
@@ -967,7 +970,9 @@ augx sync all
 augx sync watch          # auto-sync on change
 ```
 
-`bd sync` (provided by the Beads CLI) handles the upstream JSONL log; the Augx sync subcommands handle the downstream coordination map.
+`bd sync` handles the native Dolt remote. The Augx sync subcommands update the coordination map from Beads and OpenSpec data.
+
+`augx sync beads` updates task entries in the coordination manifest from the compatibility export. Review its diff before committing because it can add historical tasks that are not currently tracked there.
 
 ## Authoring Modules
 
@@ -1085,11 +1090,12 @@ augment-extensions/
 │   ├── src/
 │   ├── config/
 │   └── MODULES.md             # Generated catalog
+├── ai-prompts/                # Implementation prompts for repository work
 ├── openspec/                  # Spec-driven development
 │   ├── specs/                 # Canonical specs
 │   ├── changes/               # Active proposals
 │   └── archive/               # Completed proposals
-├── .beads/                    # Beads task tracker (JSONL log)
+├── .beads/                    # Native embedded Dolt task store and JSONL export
 ├── .augment/                  # Augment Code rules and coordination
 │   ├── rules/
 │   ├── coordination.json

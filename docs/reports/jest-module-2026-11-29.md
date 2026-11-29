@@ -111,3 +111,11 @@ Human manual terminal review, macOS execution, native ESM, DOM/browser/framework
 The full Linux Vitest gate also remains failed on its three existing POSIX path expectations (`bd-6xw8`) and the checkout-local test-fixture assumption (`bd-lo9e`). The latter can be satisfied for isolated verification with an explicit empty snapshot-only configuration; the test's fresh-checkout independence remains a follow-up. Broad validation is not represented as entirely green. All follow-up prompts are self-contained and were refined once against the supplied template; no speculative recursive follow-up generation was performed.
 
 Consumer rollback is `augx unlink coding-standards/jest`. Existing ownership protections retain hand-edited mirror targets with diagnostics. For source rollback, revert the focused implementation commit and regenerate `cli/MODULES.md`; retain unrelated modules, native Beads history, consumer data and existing configuration. No installed Jest dependency, project test script or provider setup needs reversal because guidance linking changes none of them.
+
+## Repository handoff
+
+Implementation commit: `c5611cf` (`feat(jest): add complete guidance module and verify integration (bd-wxm4)`). Native task `bd-wxm4` remains `blocked` with four explicit follow-up dependencies. This status preserves the unmet broader-gate acceptance criterion while making the verified module available. Native `bd sync` completed successfully; the generated export was refreshed with `bd export --all -o .beads/issues.jsonl`.
+
+The original project still has its 13 linked records. No original stash existed or was created. Final count/canonical identity checks, staged added-line punctuation scan, new-file punctuation scan, catalog check and `git diff --cached --check` pass. A trailing blank line in the new test was removed during staged review.
+
+The first post-commit `git pull --rebase` refused because the native commit hook refreshed `.beads/issues.jsonl` after staging. No stash, discard or force operation was used. The current generated snapshot and this handoff are committed before repeating `git pull --rebase`, `bd sync`, `git push`, remote-ref comparison and clean-status verification. Their final observed outcome and delivered revision are recorded in the session's final response.

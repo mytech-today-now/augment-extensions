@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-29T04:48:37Z",
+  "lastUpdated": "2026-11-29T06:59:14Z",
   "specs": {
     "first-chat-jev-check": {"path":"openspec/changes/first-chat-jev-check/proposal.md","status":"active","relatedTasks":["bd-veui","bd-hufl","bd-2zfk"],"relatedRules":["module-development.md","no-em-dash.md"],"affectedFiles":[".agents/skills/augx-judgments/SKILL.md",".augment/coordination.json",".beads/issues.jsonl",".codex/config.toml","CHANGELOG.md","README.md","augment-extensions/workflows/decision-layer/README.md","augment-extensions/workflows/decision-layer/installation/augx-judgments/SKILL.md","augment-extensions/workflows/decision-layer/module.json","augment-extensions/workflows/decision-layer/rules/02-operation.md","augment-extensions/workflows/decision-layer/runtime/automatic.cjs","augment-extensions/workflows/decision-layer/runtime/chat-install.cjs","augment-extensions/workflows/decision-layer/runtime/chat-server.cjs","augment-extensions/workflows/decision-layer/runtime/contracts.d.ts","augment-extensions/workflows/decision-layer/runtime/first-chat.cjs","augment-extensions/workflows/decision-layer/runtime/install.cjs","augment-extensions/workflows/decision-layer/sources.md","cli/MODULES.md","cli/src/commands/decision.ts","cli/src/utils/__tests__/init-jev.test.ts","cli/src/utils/init-jev.ts","modules.md","openspec/changes/first-chat-jev-check/design.md","openspec/changes/first-chat-jev-check/proposal.md","openspec/changes/first-chat-jev-check/specs/decision-layer/spec.md","openspec/changes/first-chat-jev-check/tasks.md","openspec/specs/decision-layer/spec.md","tests/decision-chat.test.ts"],"dependencies":["workflows/decision-layer"]},
     "jev-init-onboarding": {"path":"openspec/archive/jev-init-onboarding/proposal.md","status":"archived","relatedTasks":["bd-b9h2"],"relatedRules":["module-development.md","no-em-dash.md"],"affectedFiles":[".augment/coordination.json",".beads/issues.jsonl","README.md","modules.md","cli/MODULES.md","augment-extensions/workflows/decision-layer/README.md","augment-extensions/workflows/decision-layer/module.json","augment-extensions/workflows/decision-layer/runtime/chat-install.cjs","augment-extensions/workflows/decision-layer/runtime/cli.cjs","augment-extensions/workflows/decision-layer/runtime/decisions.cjs","augment-extensions/workflows/decision-layer/runtime/install.cjs","cli/src/cli.ts","cli/src/commands/__tests__/init.test.ts","cli/src/commands/decision.ts","cli/src/commands/init.ts","cli/src/utils/__tests__/decision-runner-hosts.test.ts","cli/src/utils/__tests__/init-jev.test.ts","cli/src/utils/decision-runner.ts","cli/src/utils/init-jev.ts","tests/decision-chat.test.ts","tests/decision-layer.test.ts","openspec/specs/decision-layer/spec.md","openspec/archive/jev-init-onboarding/proposal.md","openspec/archive/jev-init-onboarding/specs/decision-layer/spec.md","openspec/archive/jev-init-onboarding/tasks.md","docs/followups/jev-init-host-and-provider-verification.prompt.md"],"dependencies":[]},
@@ -1495,6 +1495,14 @@
     "bd-7u43": {"title":"Repair stale global Augx and Windows context recovery","status":"closed","relatedSpecs":["automatic-module-context"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":[".augment/coordination.json",".beads/issues.jsonl","cli/src/lib/context-refresh.ts","tests/automatic-module-context.test.ts"],"dependencies":[]},
     "bd-c932": {"title":"Make context symlink escape coverage runnable on restricted Windows","status":"open","relatedSpecs":["automatic-module-context"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":["tests/automatic-module-context.test.ts"],"dependencies":[]},
     "bd-lprz": {"title":"Review stale decision-layer link in this checkout","status":"open","relatedSpecs":["automatic-module-context"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":[],"dependencies":[]},
+    "bd-mtlz": {
+      "title": "Create repository-tailored C++ module implementation prompt",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": ["module-development.md", "no-em-dash.md"],
+      "outputFiles": ["ai-prompts/c++.md", ".augment/coordination.json", ".beads/issues.jsonl"],
+      "dependencies": []
+    },
     "bd-fa9h": {
       "title": "Automatically refresh linked module rules in chat",
       "status": "closed",
@@ -1619,6 +1627,12 @@
     }
   },
   "files": {
+    "ai-prompts/c++.md": {
+      "createdBy": "bd-mtlz",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": ["module-development.md", "no-em-dash.md"]
+    },
     "ai-prompts/compacted-context-2026-11-28.md": {"createdBy":"bd-axqz","modifiedBy":[],"governedBy":["automatic-module-context"],"rulesApplied":["no-em-dash.md"]},
     "openspec/changes/first-chat-jev-check/tasks.md": {"createdBy":"bd-veui","modifiedBy":["bd-veui"],"governedBy":["first-chat-jev-check","workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
     "openspec/changes/first-chat-jev-check/specs/decision-layer/spec.md": {"createdBy":"bd-veui","modifiedBy":["bd-veui"],"governedBy":["first-chat-jev-check","workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},

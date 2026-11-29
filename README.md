@@ -203,7 +203,7 @@ A module is a directory under `augment-extensions/` with a `module.json` manifes
 
 Four module categories exist:
 
-- **coding-standards** - language- or framework-specific guidance. Currently shipped: Bash, C, C#, C++, CSS, Django, Fortran, Go, HTML, HTML+CSS+JS, Java, JavaScript, Perl, PHP, PowerShell, Python, Q, React, Spring Framework and Spring Boot, Swift, TypeScript.
+- **coding-standards** - language- or framework-specific guidance. Currently shipped: Bash, C, C#, C++, CSS, Django, Fortran, Go, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Perl, PHP, PowerShell, Python, Q, React, Spring Framework and Spring Boot, Swift, TypeScript.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), MCP, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with its own vendor and domain palettes.
 - **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.
@@ -1117,7 +1117,7 @@ The curated root index is `modules.md`. The generated CLI catalog is `cli/MODULE
 
 ### coding-standards
 
-`bash`, `c`, `cpp`, `csharp`, `css`, `django`, `fortran`, `go`, `html`, `html-css-js`, `java`, `javascript`, `perl`, `php`, `powershell`, `python`, `q-sharp`, `react`, `spring`, `swift`, `typescript`.
+`bash`, `c`, `cpp`, `csharp`, `css`, `django`, `fortran`, `go`, `html`, `html-css-js`, `java`, `javascript`, `jest`, `perl`, `php`, `powershell`, `python`, `q-sharp`, `react`, `spring`, `swift`, `typescript`.
 
 ### domain-rules
 

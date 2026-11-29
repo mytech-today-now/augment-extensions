@@ -133,6 +133,23 @@ augx link coding-standards/html-css-js  # Deprecated
 augx link coding-standards/java
 ```
 
+### Jest Testing Standards
+- **Module**: `coding-standards/jest`
+- **Version**: 1.0.0
+- **Character Count**: 41,220
+- **Description**: Version-aware Jest guidance for configuration, behavior tests, async work, mocks, timers, TypeScript, environments, coverage, CI and diagnosis.
+- **Contents**: Five focused rules, synchronized metadata, changelog, official references, and isolated JavaScript/TypeScript Jest 29.7 examples.
+
+**Usage**:
+
+```sh
+augx link coding-standards/jest
+augx show module coding-standards/jest README.md
+augx gui
+```
+
+See the [Jest guide](augment-extensions/coding-standards/jest/README.md) for prerequisites, executable examples and version boundaries. Linking supplies static guidance.
+
 ### Swift Coding Standards
 - **Module**: `coding-standards/swift`
 - **Version**: 1.0.0

@@ -6,7 +6,7 @@ const os = require('os');
 const cp = require('child_process');
 const assert = require('assert');
 const crypto = require('crypto');
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift'];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest'];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
 function check(name, callback) { const value = callback(); checks.push(name); return value; }
@@ -60,6 +60,23 @@ async function verify(consumer, packageRoot) {
   const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
   const { getGuiModuleAssets } = require(path.join(packageRoot, 'cli/dist/commands/gui-module-manager.js'));
   const { discoverModules } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+  const jestId = 'coding-standards/jest';
+  for (const query of ['JEST', 'jEsT-StAnDaRdS', jestId, 'Jest Testing Standards', 'fake-timers']) {
+    check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(jestId)));
+  }
+  check('installed Jest metadata, every asset and exact counts survive packaging', () => {
+    const module = discoverModules().find(candidate => candidate.fullName === jestId);
+    const manifest = JSON.parse(fs.readFileSync(path.join(module.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(module.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'jest-standards');
+    assert.strictEqual(manifest.language, undefined);
+    for (const file of manifest.files) assert(fs.statSync(path.join(module.path, file)).isFile(), `Unshipped Jest asset: ${file}`);
+    assert.strictEqual(calculateModuleCharacterCount(module.path), manifest.augment.characterCount);
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert(command(['validate', jestId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', 'module', jestId, 'examples/typescript/quantity.spec.ts', '--format', 'text']).stdout.includes('rejects invalid quantity'));
+  });
   for (const query of ['Swift', 'swift-standards', expected[7], 'swiftpm', 'sendable']) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(expected[7])));
   }
@@ -125,6 +142,41 @@ async function verify(consumer, packageRoot) {
     assert(logs.join('\n').includes(`Manifest name: ${module.metadata.name}`));
     check(`GUI details/assets ${id}`, () => assert(logs.join('\n').includes(module.metadata.description)));
   }
+  await session([
+    { action: 'search' }, { searchTerm: ' jEsT-StAnDaRdS ' }, { linkNow: true },
+    { selectedModules: [jestId] }, { confirm: false },
+    { action: 'search' }, { searchTerm: 'jest-standards' }, { linkNow: true },
+    { selectedModules: [jestId] }, { confirm: true }, { action: 'exit' }
+  ]);
+  await session([
+    { action: 'browse-modules' }, { moduleId: jestId },
+    { asset: 'rules/03-mocks-and-time.md' }, { asset: 'examples/javascript/reminder.spec.cjs' },
+    { asset: 'examples/typescript/quantity.spec.ts' },
+    { asset: 'manage' }, { selectedModules: [jestId] },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'manage' }, { selectedModules: [] }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed Jest GUI search, cancel, link, reopen, assets, repeat and unlink preserve state', () => {
+    assert.deepStrictEqual(read().modules, initial);
+    assert(read().settings.custom);
+    assert(logs.join('\n').includes('Linked version: 1.0.0'));
+    assert(logs.join('\n').includes('# Mocks and time'));
+    assert(logs.join('\n').includes('scheduleReminder'));
+    assert(logs.join('\n').includes('rejects invalid quantity'));
+    assert(!fs.existsSync(path.join(consumer, '.augx-decision')));
+    assert(!fs.existsSync(path.join(consumer, 'node_modules')));
+  });
+  command(['link', jestId]);
+  command(['link', jestId]);
+  check('installed Jest CLI repeated links and linked-state inspection', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === jestId).length, 1);
+    assert(command(['list', '--linked', '--json']).stdout.includes(jestId));
+  });
+  command(['unlink', jestId]);
+  check('installed Jest CLI unlink preserves pinned records and custom settings', () => {
+    assert.deepStrictEqual(read().modules, initial);
+    assert(read().settings.custom);
+  });
   await session([
     { action: 'search' }, { searchTerm: ' sWiFt-StAnDaRdS ' }, { linkNow: true },
     { selectedModules: [expected[7]] }, { confirm: true },
@@ -232,10 +284,26 @@ async function verify(consumer, packageRoot) {
     assert(before.every(body => !body.includes('deterministic-offline-fixture')));
     assert(before.every(body => body.includes('# Ownership and lifetime') && body.includes('# Concurrency and deterministic lifetime') && body.includes('# Nullability and input contracts') && body.includes('# Async, cancellation and concurrency')));
     assert(before.every(body => !/bd-[a-z0-9]+/.test(body)));
+    assert(before.every(body => body.includes('# Mocks and time')));
     assert(before.every(body => ['tasks/list', 'tasks/get', 'dependencies/list', 'status/get'].every(operation => body.includes(operation))));
   });
   fs.appendFileSync(path.join(consumer, targets[0]), '\nRetained hand edit\n');
   check('export hand-edit protection', () => assert.strictEqual(command(['export', '--target', 'claude-code'], false).status, 3));
+  command(['link', jestId, '--mirror', 'all']);
+  check('installed Jest mirrors include all five rules for all four tools', () => {
+    const module = discoverModules().find(candidate => candidate.fullName === jestId);
+    const mirrors = JSON.parse(fs.readFileSync(path.join(consumer, '.augment/coordination.json'), 'utf8')).mirrors[jestId];
+    for (const tool of ['claude-code', 'cursor', 'windsurf', 'copilot']) {
+      const body = mirrors.filter(entry => entry.tool === tool).map(entry => fs.readFileSync(path.join(consumer, entry.targetPath), 'utf8')).join('\n');
+      for (const rule of module.rules) assert(body.includes(fs.readFileSync(path.join(module.path, 'rules', rule), 'utf8').split('\n')[0]));
+    }
+  });
+  command(['unlink', jestId]);
+  check('installed Jest unlink clears its tracked mirrors and retains pinned Python', () => {
+    assert(!read().modules.some(record => record.name === jestId));
+    assert(!JSON.parse(fs.readFileSync(path.join(consumer, '.augment/coordination.json'), 'utf8')).mirrors?.[jestId]);
+    assert.deepStrictEqual(read().modules[0], initial[0]);
+  });
   command(['link', expected[2], '--mirror', 'all']);
   check('mirrors remain rules-only', () => {
     const mirrors = JSON.parse(fs.readFileSync(path.join(consumer, '.augment/coordination.json'), 'utf8')).mirrors[expected[2]];

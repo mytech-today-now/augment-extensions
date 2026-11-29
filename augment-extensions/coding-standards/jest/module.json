@@ -1,0 +1,52 @@
+{
+  "name": "jest-standards",
+  "version": "1.0.0",
+  "displayName": "Jest Testing Standards",
+  "description": "Version-aware Jest guidance for configuration, behavior tests, async work, mocks, timers, TypeScript, environments, coverage, CI and diagnosis.",
+  "type": "coding-standards",
+  "tags": [
+    "jest",
+    "jest-standards",
+    "testing",
+    "javascript",
+    "typescript",
+    "ts-jest",
+    "mocks",
+    "fake-timers",
+    "snapshots",
+    "coverage",
+    "test-framework",
+    "coding-standards"
+  ],
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "examples/README.md",
+    "examples/javascript/cart.cjs",
+    "examples/javascript/cart.spec.cjs",
+    "examples/javascript/jest.config.cjs",
+    "examples/javascript/package.json",
+    "examples/javascript/reminder.cjs",
+    "examples/javascript/reminder.spec.cjs",
+    "examples/typescript/jest.config.cjs",
+    "examples/typescript/package.json",
+    "examples/typescript/quantity.spec.ts",
+    "examples/typescript/quantity.ts",
+    "examples/typescript/tsconfig.json",
+    "metadata.json",
+    "module.json",
+    "rules/01-baseline-and-configuration.md",
+    "rules/02-test-design-and-async.md",
+    "rules/03-mocks-and-time.md",
+    "rules/04-typescript-esm-and-environments.md",
+    "rules/05-coverage-ci-and-diagnosis.md"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 41220,
+    "priority": "high",
+    "category": "coding-standards"
+  }
+}

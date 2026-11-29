@@ -1,0 +1,17 @@
+{
+  "name": "jest-guidance-typescript-example",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": { "node": "^16.10.0 || ^18.0.0 || >=20.0.0" },
+  "scripts": {
+    "typecheck": "tsc --noEmit --project tsconfig.json",
+    "test": "jest --config jest.config.cjs --ci --runInBand"
+  },
+  "devDependencies": {
+    "jest": "29.7.0",
+    "@jest/globals": "29.7.0",
+    "ts-jest": "29.4.15",
+    "typescript": "5.9.3"
+  }
+}

@@ -189,6 +189,23 @@ augx link coding-standards/html-css-js
 augx link coding-standards/java
 ```
 
+### Jest Testing Standards
+- **Module**: `coding-standards/jest`
+- **Version**: 1.0.0
+- **Character Count**: ~41,220
+- **Description**: Version-aware Jest guidance for configuration, behavior tests, async work, mocks, timers, TypeScript, environments, coverage, CI and diagnosis.
+- **Contents**:
+  - 01 baseline and configuration
+  - 02 test design and async
+  - 03 mocks and time
+  - 04 typescript esm and environments
+  - 05 coverage ci and diagnosis
+
+**Usage**:
+```bash
+augx link coding-standards/jest
+```
+
 ### JavaScript Standards
 - **Module**: `coding-standards/js`
 - **Version**: 1.0.0
@@ -886,10 +903,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 52
-- **Coding Standards**: 20
+- **Total Modules**: 53
+- **Coding Standards**: 21
 - **Domain Rules**: 22
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~3,946,167
+- **Total Character Count**: ~3,987,387

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-29T09:20:41.255Z",
+  "lastUpdated": "2026-11-29T09:57:27.260Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -187,7 +187,8 @@
         "bd-l5wr",
         "bd-ryya",
         "bd-1d5q",
-        "bd-eyon"
+        "bd-eyon",
+        "bd-wxm4"
       ],
       "relatedRules": [
         "module-development.md",
@@ -3196,6 +3197,71 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-wxm4": {
+      "title": "Add complete Jest guidance module and verify GUI CLI package lifecycle",
+      "status": "blocked",
+      "relatedSpecs": [
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/coding-standards/jest/CHANGELOG.md",
+        "augment-extensions/coding-standards/jest/README.md",
+        "augment-extensions/coding-standards/jest/examples/README.md",
+        "augment-extensions/coding-standards/jest/examples/javascript/cart.cjs",
+        "augment-extensions/coding-standards/jest/examples/javascript/cart.spec.cjs",
+        "augment-extensions/coding-standards/jest/examples/javascript/jest.config.cjs",
+        "augment-extensions/coding-standards/jest/examples/javascript/package.json",
+        "augment-extensions/coding-standards/jest/examples/javascript/reminder.cjs",
+        "augment-extensions/coding-standards/jest/examples/javascript/reminder.spec.cjs",
+        "augment-extensions/coding-standards/jest/examples/typescript/jest.config.cjs",
+        "augment-extensions/coding-standards/jest/examples/typescript/package.json",
+        "augment-extensions/coding-standards/jest/examples/typescript/quantity.spec.ts",
+        "augment-extensions/coding-standards/jest/examples/typescript/quantity.ts",
+        "augment-extensions/coding-standards/jest/examples/typescript/tsconfig.json",
+        "augment-extensions/coding-standards/jest/metadata.json",
+        "augment-extensions/coding-standards/jest/module.json",
+        "augment-extensions/coding-standards/jest/rules/01-baseline-and-configuration.md",
+        "augment-extensions/coding-standards/jest/rules/02-test-design-and-async.md",
+        "augment-extensions/coding-standards/jest/rules/03-mocks-and-time.md",
+        "augment-extensions/coding-standards/jest/rules/04-typescript-esm-and-environments.md",
+        "augment-extensions/coding-standards/jest/rules/05-coverage-ci-and-diagnosis.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/jest-module.integration.test.ts",
+        "docs/followups/jest-module-posix-validation.prompt.md",
+        "docs/followups/jest-module-windows-validation.prompt.md",
+        "docs/reports/jest-module-2026-11-29.md",
+        "modules.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": [
+        "bd-c932",
+        "bd-zqy2",
+        "bd-6xw8",
+        "bd-lo9e"
+      ]
+    },
+    "bd-lo9e": {
+      "title": "Isolate agent-engineering consumer test from checkout-local links",
+      "status": "open",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "docs/followups/jest-module-posix-validation.prompt.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -5038,14 +5104,16 @@
         "bd-m02e",
         "bd-1d5q",
         "bd-eyon",
-        "bd-tlbp"
+        "bd-tlbp",
+        "bd-wxm4"
       ],
       "governedBy": [
         "terminal-manager"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "character-count-management.md"
       ]
     },
     "tests/decision-bridge.test.ts": {
@@ -5980,7 +6048,8 @@
         "bd-1ko6",
         "bd-eyon",
         "bd-8vzc",
-        "bd-ue0e"
+        "bd-ue0e",
+        "bd-wxm4"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6499,7 +6568,8 @@
         "bd-1ko6",
         "bd-eyon",
         "bd-8vzc",
-        "bd-ue0e"
+        "bd-ue0e",
+        "bd-wxm4"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -6549,7 +6619,8 @@
         "bd-eyon",
         "bd-tlbp",
         "bd-8vzc",
-        "bd-ue0e"
+        "bd-ue0e",
+        "bd-wxm4"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7082,7 +7153,8 @@
         "bd-vqje",
         "bd-rx6f",
         "bd-1d5q",
-        "bd-eyon"
+        "bd-eyon",
+        "bd-wxm4"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7113,7 +7185,8 @@
         "bd-vqje",
         "bd-rx6f",
         "bd-1d5q",
-        "bd-eyon"
+        "bd-eyon",
+        "bd-wxm4"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7598,7 +7671,8 @@
         "bd-9e92",
         "bd-m02e",
         "bd-1d5q",
-        "bd-eyon"
+        "bd-eyon",
+        "bd-wxm4"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -8612,6 +8686,308 @@
       ],
       "governedBy": [],
       "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/CHANGELOG.md": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/README.md": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/examples/README.md": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/examples/javascript/cart.cjs": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/examples/javascript/cart.spec.cjs": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/examples/javascript/jest.config.cjs": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/examples/javascript/package.json": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/examples/javascript/reminder.cjs": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/examples/javascript/reminder.spec.cjs": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/examples/typescript/jest.config.cjs": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/examples/typescript/package.json": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/examples/typescript/quantity.spec.ts": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/examples/typescript/quantity.ts": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/examples/typescript/tsconfig.json": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/metadata.json": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/module.json": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/rules/01-baseline-and-configuration.md": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/rules/02-test-design-and-async.md": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/rules/03-mocks-and-time.md": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/rules/04-typescript-esm-and-environments.md": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jest/rules/05-coverage-ci-and-diagnosis.md": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "cli/src/commands/__tests__/jest-module.integration.test.ts": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "docs/reports/jest-module-2026-11-29.md": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "docs/followups/jest-module-windows-validation.prompt.md": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "docs/followups/jest-module-posix-validation.prompt.md": {
+      "createdBy": "bd-wxm4",
+      "modifiedBy": [
+        "bd-wxm4"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
         "no-em-dash.md"
       ]
     }

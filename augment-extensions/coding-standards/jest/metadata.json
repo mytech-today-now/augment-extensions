@@ -1,0 +1,53 @@
+{
+  "name": "jest-standards",
+  "version": "1.0.0",
+  "displayName": "Jest Testing Standards",
+  "description": "Version-aware Jest guidance for configuration, behavior tests, async work, mocks, timers, TypeScript, environments, coverage, CI and diagnosis.",
+  "type": "coding-standards",
+  "tags": [
+    "jest",
+    "jest-standards",
+    "testing",
+    "javascript",
+    "typescript",
+    "ts-jest",
+    "mocks",
+    "fake-timers",
+    "snapshots",
+    "coverage",
+    "test-framework",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 41220,
+  "lastUpdated": "2026-11-29",
+  "files": {
+    "rules": [
+      "01-baseline-and-configuration.md",
+      "02-test-design-and-async.md",
+      "03-mocks-and-time.md",
+      "04-typescript-esm-and-environments.md",
+      "05-coverage-ci-and-diagnosis.md"
+    ],
+    "examples": [
+      "README.md",
+      "javascript/cart.cjs",
+      "javascript/cart.spec.cjs",
+      "javascript/jest.config.cjs",
+      "javascript/package.json",
+      "javascript/reminder.cjs",
+      "javascript/reminder.spec.cjs",
+      "typescript/jest.config.cjs",
+      "typescript/package.json",
+      "typescript/quantity.spec.ts",
+      "typescript/quantity.ts",
+      "typescript/tsconfig.json"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md"
+    ]
+  }
+}

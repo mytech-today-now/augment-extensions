@@ -23,6 +23,10 @@ build/
 *.swo
 *~
 
+# Generated Augx host hooks contain machine-specific executable paths.
+/.codex/hooks.json
+/.claude/settings.json
+
 # =============================================================================
 # OS
 # =============================================================================

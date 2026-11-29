@@ -11,10 +11,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Add an implementation prompt for a future Jest module and GUI integration under `ai-prompts/`.
+- Add a repository implementation prompt for a proposed Playwright module, including module content, CLI and GUI integration, and validation requirements.
 
 ### Improved
 
 - Update the README's Beads guidance for embedded Dolt storage and generated JSONL compatibility exports.
+
+### Fixed
+
+- Stop tracking generated Codex and Claude Code hook files with machine-specific executable paths; preserve local copies and document setup for each checkout
 
 ## [3.6.1] - 2026-11-28
 

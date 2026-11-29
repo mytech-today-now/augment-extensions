@@ -227,6 +227,8 @@ augx context status
 
 This adds project lifecycle hooks to `.codex/hooks.json` and `.claude/settings.json`. Trust the Codex project configuration and review its hook, or approve the Claude Code project settings when prompted. Each user prompt is evaluated against linked module metadata, rule headings, and referenced rule paths. The matching current rule files are reread and injected with their canonical module ID, version, source path, and SHA-256 hash. A compact or resumed session refreshes the saved module IDs before the next model request.
 
+In this repository, these generated hook files stay local and are excluded from Git because their commands contain absolute executable and checkout paths. Run setup in each checkout and rerun it after moving the checkout or changing the Node.js installation. Keep shared host configuration in separately maintained files.
+
 Augx stores only a schema version, host, project root, hashed session key, update time, canonical module IDs, selection modes, and relative rule paths for each session under the local user state directory. It does not store prompt text, transcripts, or rule contents. The next refresh checks current links and versions again. It does not fetch remote module updates or change pinned versions. Diagnostics identify missing links, unavailable versions, unsafe paths, unreadable files, and files omitted to stay within the host context budget.
 
 Cursor, Windsurf, and GitHub Copilot remain supported through static export or mirrors and do not have automatic rule refresh from this integration. Remove Augx-owned hooks with `augx context disable --host all`; edited hooks and unrelated settings are preserved.
@@ -977,6 +979,8 @@ augx sync watch          # auto-sync on change
 ## Authoring Modules
 
 A module is the unit of distribution. Each module is self-contained, versioned, and addressable by canonical id.
+
+The repository's `ai-prompts/` directory contains implementation briefs for future work. The [Playwright module prompt](ai-prompts/playwright.md) describes proposed guidance, examples, CLI and GUI integration, and validation for `coding-standards/playwright`.
 
 ### Anatomy
 

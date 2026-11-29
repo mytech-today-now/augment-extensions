@@ -7,7 +7,7 @@ The root `VERSION` file is the authoritative workspace version. Use semantic ver
 - **Patch**: backward-compatible fixes and documentation-only corrections.
 - **Prerelease**: a release candidate or other explicitly unstable build, such as `3.6.0-rc.1`.
 
-The 3.6.0 release adds the backward-compatible first-chat Jev connection check after 3.5.1, so it increments the minor version.
+The 3.6.1 release updates the terminal manager's Exit copy and documentation after 3.6.0, so it increments the patch version.
 
 ## Synchronized files
 

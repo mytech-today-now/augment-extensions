@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.6.1] - 2026-11-28
+
+### Improved
+
+- Show myTech.Today services, service area, experience, website and resume links, and the sales contact after the terminal manager's explicit Exit action
+- Document the Exit footer in the README and synchronize current release metadata and export snapshots at 3.6.1
+
 ## [3.6.0] - 2026-11-28
 
 ### Added

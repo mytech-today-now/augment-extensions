@@ -1,0 +1,51 @@
+{
+  "version": "1.0.0",
+  "name": "django-standards",
+  "displayName": "Django Coding Standards",
+  "description": "Django framework guidance for use across projects, covering settings, models, ORM, views, forms, security, async, testing, and deployment.",
+  "type": "coding-standards",
+  "language": "python",
+  "tags": [
+    "django",
+    "django-framework",
+    "python-web",
+    "web-development",
+    "django-orm",
+    "models",
+    "migrations",
+    "views",
+    "forms",
+    "templates",
+    "django-security",
+    "authentication",
+    "csrf",
+    "async",
+    "testing",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 46660,
+  "lastUpdated": "2026-11-29",
+  "files": {
+    "rules": [
+      "project-configuration-and-routing.md",
+      "models-migrations-and-orm.md",
+      "views-forms-templates-and-admin.md",
+      "security-authentication-and-uploads.md",
+      "async-cache-tasks-and-locales.md",
+      "testing-tooling-and-deployment.md"
+    ],
+    "examples": [
+      "library_models.py",
+      "library_migration_0001.py",
+      "library_forms.py",
+      "library_views.py",
+      "library_urls.py",
+      "library_book_list.html",
+      "library_queries.py",
+      "library_tests.py"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+<!-- Copy to library/templates/library/book_list.html. -->
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Your books</h1>
+
+  <form method="post" action="{% url 'library:book-create' %}">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {{ form.as_p }}
+    <button type="submit">Add book</button>
+  </form>
+
+  <ul>
+    {% for book in books %}
+      <li>{{ book.title }}</li>
+    {% empty %}
+      <li>No books yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

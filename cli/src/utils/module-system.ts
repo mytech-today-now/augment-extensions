@@ -1250,7 +1250,7 @@ export function validateProjectAgnostic(modulePath: string): ValidationResult {
   ];
 
   const urlPatterns = [
-    /https?:\/\/(?!github\.com|npmjs\.com|pypi\.org|crates\.io)[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,  // URLs (excluding common registries)
+    /https?:\/\/(?!github\.com|npmjs\.com|pypi\.org|crates\.io|docs\.djangoproject\.com)[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,  // URLs (excluding common registries and official Django documentation)
   ];
 
   function scanFile(filePath: string) {

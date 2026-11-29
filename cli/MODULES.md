@@ -75,6 +75,24 @@ augx link coding-standards/cpp
 augx link coding-standards/css
 ```
 
+### Django Coding Standards
+- **Module**: `coding-standards/django`
+- **Version**: 1.0.0
+- **Character Count**: ~46,660
+- **Description**: Django framework guidance for use across projects, covering settings, models, ORM, views, forms, security, async, testing, and deployment.
+- **Contents**:
+  - Async cache tasks and locales
+  - Models migrations and orm
+  - Project configuration and routing
+  - Security authentication and uploads
+  - Testing tooling and deployment
+  - Views forms templates and admin
+
+**Usage**:
+```bash
+augx link coding-standards/django
+```
+
 ### Fortran Coding Standards
 - **Module**: `coding-standards/fortran`
 - **Version**: 1.0.0
@@ -831,10 +849,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 49
-- **Coding Standards**: 17
+- **Total Modules**: 50
+- **Coding Standards**: 18
 - **Domain Rules**: 22
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~3,809,967
+- **Total Character Count**: ~3,856,627

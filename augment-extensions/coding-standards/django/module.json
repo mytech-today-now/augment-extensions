@@ -1,0 +1,51 @@
+{
+  "name": "django-standards",
+  "version": "1.0.0",
+  "displayName": "Django Coding Standards",
+  "description": "Django framework guidance for use across projects, covering settings, models, ORM, views, forms, security, async, testing, and deployment.",
+  "type": "coding-standards",
+  "language": "python",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "django",
+    "django-framework",
+    "python-web",
+    "web-development",
+    "django-orm",
+    "models",
+    "migrations",
+    "views",
+    "forms",
+    "templates",
+    "django-security",
+    "authentication",
+    "csrf",
+    "async",
+    "testing",
+    "coding-standards"
+  ],
+  "files": [
+    "rules/project-configuration-and-routing.md",
+    "rules/models-migrations-and-orm.md",
+    "rules/views-forms-templates-and-admin.md",
+    "rules/security-authentication-and-uploads.md",
+    "rules/async-cache-tasks-and-locales.md",
+    "rules/testing-tooling-and-deployment.md",
+    "examples/library_models.py",
+    "examples/library_migration_0001.py",
+    "examples/library_forms.py",
+    "examples/library_views.py",
+    "examples/library_urls.py",
+    "examples/library_book_list.html",
+    "examples/library_queries.py",
+    "examples/library_tests.py"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 46660,
+    "priority": "high",
+    "category": "coding-standards",
+    "language": "python"
+  }
+}

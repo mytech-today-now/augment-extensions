@@ -8,6 +8,17 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 
 ## Specifications
 
+### [Django Coding Standards](./django-standards.md)
+- **Module**: `augment-extensions/coding-standards/django/`
+- **Version**: 1.0.0
+- **Contents**:
+  - Version-aware project configuration, apps, URL routing, and WSGI or ASGI selection
+  - Models, validation, constraints, migrations, transactions, safe ORM access, and query performance
+  - Views, forms, templates, static and uploaded files, and admin customization
+  - Authentication, authorization, CSRF, sessions, output safety, secrets, and deployment settings
+  - Conditional async, caching, background work, localization, and time-zone practices
+  - Django testing and project-selected optional tooling
+
 ### [Python Coding Standards](./python-standards.md)
 - **Module**: `augment-extensions/coding-standards/python/`
 - **Version**: 1.0.0 (planned)

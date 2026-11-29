@@ -134,6 +134,26 @@ augx link coding-standards/java
 augx link coding-standards/fortran
 ```
 
+### Django Coding Standards
+- **Module**: `coding-standards/django`
+- **Version**: 1.0.0
+- **Character Count**: ~46,660
+- **Description**: Django framework guidance for use across projects, covering settings, models, ORM, views, forms, security, async, testing, and deployment.
+- **Contents**:
+  - Project configuration and routing
+  - Models, migrations, and ORM safety and performance
+  - Views, forms, templates, uploaded files, and admin
+  - Authentication, authorization, CSRF, and secure configuration
+  - Async boundaries, caching, background tasks, translations, and time zones
+  - Django testing, optional tools, deployment checks, and observability
+  - Small app examples with access scoped to the owner, a migration, and tests
+
+**Usage**:
+
+```bash
+augx link coding-standards/django
+```
+
 ### Spring Framework and Spring Boot Standards
 - **Module**: `coding-standards/spring`
 - **Version**: 1.0.0

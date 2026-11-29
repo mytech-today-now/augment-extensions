@@ -729,6 +729,50 @@
         "tests/automatic-module-context.test.ts"
       ],
       "dependencies": []
+    },
+    "coding-standards/django-standards": {
+      "path": "openspec/specs/coding-standards/django-standards.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-rx6f"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "augment-extensions/coding-standards/django/CHANGELOG.md",
+        "augment-extensions/coding-standards/django/README.md",
+        "augment-extensions/coding-standards/django/examples/library_book_list.html",
+        "augment-extensions/coding-standards/django/examples/library_forms.py",
+        "augment-extensions/coding-standards/django/examples/library_migration_0001.py",
+        "augment-extensions/coding-standards/django/examples/library_models.py",
+        "augment-extensions/coding-standards/django/examples/library_queries.py",
+        "augment-extensions/coding-standards/django/examples/library_tests.py",
+        "augment-extensions/coding-standards/django/examples/library_urls.py",
+        "augment-extensions/coding-standards/django/examples/library_views.py",
+        "augment-extensions/coding-standards/django/metadata.json",
+        "augment-extensions/coding-standards/django/module.json",
+        "augment-extensions/coding-standards/django/rules/async-cache-tasks-and-locales.md",
+        "augment-extensions/coding-standards/django/rules/models-migrations-and-orm.md",
+        "augment-extensions/coding-standards/django/rules/project-configuration-and-routing.md",
+        "augment-extensions/coding-standards/django/rules/security-authentication-and-uploads.md",
+        "augment-extensions/coding-standards/django/rules/testing-tooling-and-deployment.md",
+        "augment-extensions/coding-standards/django/rules/views-forms-templates-and-admin.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/django-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/archive/add-django-coding-standards/proposal.md",
+        "openspec/archive/add-django-coding-standards/specs/coding-standards/django-standards.md",
+        "openspec/archive/add-django-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/django-standards.md"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -2805,6 +2849,64 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-rx6f": {
+      "title": "Add standalone Django coding-standards module and CLI GUI integration coverage",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/django-standards"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "augment-extensions/coding-standards/django/CHANGELOG.md",
+        "augment-extensions/coding-standards/django/README.md",
+        "augment-extensions/coding-standards/django/examples/library_book_list.html",
+        "augment-extensions/coding-standards/django/examples/library_forms.py",
+        "augment-extensions/coding-standards/django/examples/library_migration_0001.py",
+        "augment-extensions/coding-standards/django/examples/library_models.py",
+        "augment-extensions/coding-standards/django/examples/library_queries.py",
+        "augment-extensions/coding-standards/django/examples/library_tests.py",
+        "augment-extensions/coding-standards/django/examples/library_urls.py",
+        "augment-extensions/coding-standards/django/examples/library_views.py",
+        "augment-extensions/coding-standards/django/metadata.json",
+        "augment-extensions/coding-standards/django/module.json",
+        "augment-extensions/coding-standards/django/rules/async-cache-tasks-and-locales.md",
+        "augment-extensions/coding-standards/django/rules/models-migrations-and-orm.md",
+        "augment-extensions/coding-standards/django/rules/project-configuration-and-routing.md",
+        "augment-extensions/coding-standards/django/rules/security-authentication-and-uploads.md",
+        "augment-extensions/coding-standards/django/rules/testing-tooling-and-deployment.md",
+        "augment-extensions/coding-standards/django/rules/views-forms-templates-and-admin.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/django-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/archive/add-django-coding-standards/proposal.md",
+        "openspec/archive/add-django-coding-standards/specs/coding-standards/django-standards.md",
+        "openspec/archive/add-django-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/django-standards.md"
+      ],
+      "dependencies": []
+    },
+    "bd-tlbp": {
+      "title": "Reconcile stale cross-platform module character count found by GUI integration",
+      "status": "open",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -4230,15 +4332,18 @@
       "modifiedBy": [
         "bd-lluw",
         "bd-fa9h",
-        "bd-m02e"
+        "bd-m02e",
+        "bd-rx6f"
       ],
       "governedBy": [
         "terminal-manager",
-        "automatic-module-context"
+        "automatic-module-context",
+        "coding-standards/django-standards"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "character-count-management.md"
       ]
     },
     "cli/src/utils/modules-catalog.ts": {
@@ -5245,7 +5350,9 @@
         "bd-ryya",
         "bd-m02e",
         "bd-vqje",
-        "bd-hzwa"
+        "bd-hzwa",
+        "bd-rx6f",
+        "bd-tlbp"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -5260,7 +5367,8 @@
         "automatic-module-context",
         "wsl-augx-install",
         "cli-version",
-        "jev-init-onboarding"
+        "jev-init-onboarding",
+        "coding-standards/django-standards"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -5756,7 +5864,9 @@
         "bd-ryya",
         "bd-m02e",
         "bd-vqje",
-        "bd-hzwa"
+        "bd-hzwa",
+        "bd-rx6f",
+        "bd-tlbp"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -5768,7 +5878,8 @@
         "automatic-module-context",
         "wsl-augx-install",
         "cli-version",
-        "jev-init-onboarding"
+        "jev-init-onboarding",
+        "coding-standards/django-standards"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -6329,14 +6440,16 @@
         "bd-b9h2",
         "bd-veui",
         "bd-m02e",
-        "bd-vqje"
+        "bd-vqje",
+        "bd-rx6f"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "workflows/agent-engineering",
         "workflows/decision-layer",
         "terminal-manager",
-        "jev-init-onboarding"
+        "jev-init-onboarding",
+        "coding-standards/django-standards"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -6356,14 +6469,16 @@
         "bd-b9h2",
         "bd-veui",
         "bd-m02e",
-        "bd-vqje"
+        "bd-vqje",
+        "bd-rx6f"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "workflows/agent-engineering",
         "workflows/decision-layer",
         "terminal-manager",
-        "jev-init-onboarding"
+        "jev-init-onboarding",
+        "coding-standards/django-standards"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -7317,6 +7432,341 @@
         "module-development.md",
         "character-count-management.md",
         "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/django/CHANGELOG.md": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/django/README.md": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/django/examples/library_book_list.html": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/django/examples/library_forms.py": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/django/examples/library_migration_0001.py": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/django/examples/library_models.py": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/django/examples/library_queries.py": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/django/examples/library_tests.py": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/django/examples/library_urls.py": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/django/examples/library_views.py": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/django/metadata.json": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/django/module.json": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/django/rules/async-cache-tasks-and-locales.md": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/django/rules/models-migrations-and-orm.md": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/django/rules/project-configuration-and-routing.md": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/django/rules/security-authentication-and-uploads.md": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/django/rules/testing-tooling-and-deployment.md": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/django/rules/views-forms-templates-and-admin.md": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "cli/src/commands/__tests__/django-module.integration.test.ts": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/archive/add-django-coding-standards/proposal.md": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/archive/add-django-coding-standards/specs/coding-standards/django-standards.md": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/archive/add-django-coding-standards/tasks.md": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/specs/coding-standards/README.md": {
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/specs/coding-standards/django-standards.md": {
+      "createdBy": "bd-rx6f",
+      "modifiedBy": [
+        "bd-rx6f"
+      ],
+      "governedBy": [
+        "coding-standards/django-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
       ]
     }
   }

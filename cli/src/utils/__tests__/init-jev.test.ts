@@ -50,7 +50,7 @@ const baseDoctor = {
 };
 const automaticDoctor = {
   softwareInstalled: true, configurationValid: true, model: 'jev-1.14.0', requestLimit: 5,
-  automatic: { enabled: true, registrationIntact: true, requestsUsed: 0 },
+  automatic: { enabled: true, registrationIntact: true, requestsUsed: 0, firstChat: { state: 'PENDING' } },
   mcpHealth: { state: 'HEALTHY' }
 };
 
@@ -109,7 +109,7 @@ describe('Jev initialization onboarding', () => {
     await runJevInitOnboarding(prompt, '/project');
     expect(mockRunResult).not.toHaveBeenCalled();
     expect(mockRunOperation).not.toHaveBeenCalled();
-    expect(logSpy).toHaveBeenCalledWith(expect.stringContaining('Ordinary-chat model selection: NOT VERIFIED'));
+    expect(logSpy).toHaveBeenCalledWith(expect.stringContaining('First-chat Jev connection check: NOT CONFIGURED'));
   });
 
   it('prints non-interactive instructions without probing hosts or enabling provider access', async () => {
@@ -169,6 +169,8 @@ describe('Jev initialization onboarding', () => {
     expect(mockRunOperation.mock.calls[0][1].input).toContain('synthetic-probe.json');
     expect(mockFs.rmSync).toHaveBeenCalledWith('/tmp/augx-init-jev-fixture', { recursive: true, force: true });
     expect(logSpy.mock.calls.flat().join('\n')).toContain('Live provider response: VERIFIED');
+    expect(logSpy.mock.calls.flat().join('\n')).toContain('First-chat Jev connection check: WAITING FOR FIRST CHAT (scheduled automatically)');
+    expect(logSpy.mock.calls.flat().join('\n')).toContain('In the first chat, the agent will run the scheduled Jev connection check');
     expect(logSpy.mock.calls.flat().join('\n')).not.toContain('test-only-secret');
   });
 
@@ -229,7 +231,7 @@ describe('Jev initialization onboarding', () => {
     expect(logSpy).toHaveBeenCalledWith(expect.stringContaining('Base Augx initialization will continue'));
   });
 
-  it('reports registration and local MCP health separately from ordinary-chat selection', async () => {
+  it('reports registration and local health separately from the pending first-chat check', async () => {
     process.env.TYPESAFE_API_KEY = 'test-only-secret';
     mockRunResult
       .mockResolvedValueOnce({ code: 0, result: baseDoctor })
@@ -241,7 +243,22 @@ describe('Jev initialization onboarding', () => {
     const output = logSpy.mock.calls.flat().join('\n');
     expect(output).toContain('Project registration integrity: VERIFIED');
     expect(output).toContain('Host MCP server health (local): HEALTHY');
-    expect(output).toContain('Ordinary-chat model selection: NOT VERIFIED');
+    expect(output).toContain('First-chat Jev connection check: WAITING FOR FIRST CHAT (scheduled automatically)');
+    expect(output).not.toContain('Ordinary-chat model selection');
     expect(output).not.toContain('test-only-secret');
+  });
+  it.each(['VERIFIED', 'FAILED'])('shows a saved %s first-chat result without another provider probe', async state => {
+    process.env.TYPESAFE_API_KEY = 'test-only-secret';
+    mockRunResult
+      .mockResolvedValueOnce({ code: 0, result: baseDoctor })
+      .mockResolvedValueOnce({ code: 0, result: { dryRun: true } })
+      .mockResolvedValueOnce({ code: 0, result: { softwareInstalled: true, configurationValid: true, credentialsAvailable: true } })
+      .mockResolvedValueOnce({ code: 0, result: { ...automaticDoctor, automatic: { ...automaticDoctor.automatic, firstChat: { state, verifiedAt: '2026-11-28T18:00:00Z', reason: 'credentials-unavailable' } } } });
+    const prompt = scriptedPrompt({ choice: ['automatic'], host: ['codex'], requests: ['2'], scope: ['public'], confirmed: [true, true] });
+    await runJevInitOnboarding(prompt, '/project');
+    const output = logSpy.mock.calls.flat().join('\n');
+    expect(output).toContain(state === 'VERIFIED' ? 'First-chat Jev connection check: VERIFIED on 2026-11-28T18:00:00Z' : 'First-chat Jev connection check: DID NOT COMPLETE (credentials-unavailable)');
+    expect(output).not.toContain('In the first chat, the agent will run');
+    expect(mockRunOperation).not.toHaveBeenCalled();
   });
 });

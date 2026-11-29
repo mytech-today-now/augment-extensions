@@ -103,7 +103,7 @@ async function setup(root, options = {}) {
     require('./chat-install.cjs').preflight(root, host, environment.runtime);
   }
   const plan = { scope: root, ...environment, selectedHost: host, operations: [environment.version ? 'Reuse compatible Node runtime and npm' : 'Download checksum-pinned portable Node with npm', 'npm ci: pinned isolated SDK, scripts disabled', ...(host === 'none' ? [] : ['Copy checksum-pinned official TypeSafe skill']), 'Preserve or create validated config', 'Verify loading and write redacted ownership receipt'], credentialsRequired: false };
-  plan.automatic = options.automatic ? { enabled: true, host, dataClasses, publicProviderDataConsent: dataClasses.includes('public'), internalProviderDataConsent: dataClasses.includes('internal'), cumulativeRequests: Number(options.requests), activation: 'Native MCP registration and implicit skill; restart/trust required; host session NOT VERIFIED' } : options.disableAutomatic ? { enabled: false } : { unchanged: true };
+  plan.automatic = options.automatic ? { enabled: true, host, dataClasses, publicProviderDataConsent: dataClasses.includes('public'), internalProviderDataConsent: dataClasses.includes('internal'), cumulativeRequests: Number(options.requests), firstChat: 'Install owned startup/prompt hooks and schedule one fixed public MCP connection check within the saved automatic allowance; terminal setup makes no provider call.', activation: 'Trust/restart the host; the first chat completes and saves the Jev connection check.' } : options.disableAutomatic ? { enabled: false } : { unchanged: true };
   if (options.dryRun) return { dryRun: true, plan };
   const unlock = lock(root, '.augx-decision/install.lock');
   const receiptPath = inside(root, '.augx-decision/receipt.json');
@@ -187,7 +187,7 @@ function doctor(root) {
     else if (!environment.version) mcpHealth = { state: 'NOT VERIFIED', diagnostic: 'A compatible project decision runtime is unavailable.' };
     else mcpHealth = checkMcpHealth(root, automatic.host, environment.runtime);
   }
-  return { ...environment, softwareInstalled, configurationValid, model: policy.model, requestLimit: policy.limits.requests, credentialsAvailable: !!process.env.TYPESAFE_API_KEY, connectivity: 'NOT VERIFIED', liveEnabled: false, automatic, mcpHealth, next: softwareInstalled ? 'Inspect automatic readiness; the local MCP check does not verify ordinary-chat selection or provider connectivity.' : 'Run augx decision setup; partial installs can be retried' };
+  return { ...environment, softwareInstalled, configurationValid, model: policy.model, requestLimit: policy.limits.requests, credentialsAvailable: !!process.env.TYPESAFE_API_KEY, connectivity: automatic.firstChat?.state === 'VERIFIED' ? 'VERIFIED' : 'NOT VERIFIED', liveEnabled: false, automatic, mcpHealth, next: softwareInstalled ? automatic.next : 'Run augx decision setup; partial installs can be retried' };
 }
 
 function checkMcpHealth(root, host, runtime) {

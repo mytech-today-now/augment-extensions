@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { automatic, inputSchema, fallback } = require('./automatic.cjs');
+const firstChat = require('./first-chat.cjs');
 
 // Narrow MCP stdio surface: no sampling, subprocess tools, resources or provider endpoint overrides.
 function serve(root, host, input = process.stdin, output = process.stdout) {
@@ -24,20 +25,29 @@ function serve(root, host, input = process.stdin, output = process.stdout) {
       negotiated = true;
       const supported = ['2024-11-05', '2025-03-26', '2025-06-18', '2025-11-25'];
       send({ jsonrpc: '2.0', id, result: { protocolVersion: supported.includes(message.params?.protocolVersion) ? message.params.protocolVersion : '2025-11-25',
-        capabilities: { tools: {} }, serverInfo: { name: 'augx-decision', version: '1.1.0' },
-        instructions: 'Use judge selectively for ambiguous ordinary-task classification or retrieval relevance. Saved policy enforces data and request limits. Continue normal work after judgments or fallbacks.' } }); return;
+        capabilities: { tools: {} }, serverInfo: { name: 'augx-decision', version: '1.2.0' },
+        instructions: 'If the first-chat Jev check is pending, call verify_chat once with {} and briefly report its result before continuing the normal task. After this one-time setup check, use judge selectively for ambiguous ordinary-task classification or retrieval relevance. Saved policy enforces data and request limits. Continue normal work after judgments or fallbacks.' } }); return;
     }
     if (!initialized) { error(id, -32000, 'Initialize the MCP session first'); return; }
     if (message.method === 'tools/list') {
       send({ jsonrpc: '2.0', id, result: { tools: [{ name: 'judge',
         description: 'Classify an ambiguous task among supplied categories or rank retrieved evidence for relevance. Use during ordinary work without a user command when deterministic selection is insufficient. Sends only supplied de-identified public or approved internal context to the configured Jev provider under saved policy. Returns typed advice or an explicit safe fallback. Does not execute actions or grant permissions.',
-        inputSchema, annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true } }] } }); return;
+        inputSchema, annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true } },
+      { name: 'verify_chat', description: 'Complete the one-time first-chat Jev setup check with a fixed public synthetic sample. Uses at most one request from saved automatic policy; repeated calls return the saved result. Briefly report the result and continue the user task. This guided connection check does not guarantee future unprompted tool selection.',
+        inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+        annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true } }] } }); return;
     }
     if (message.method !== 'tools/call') { error(id, -32601, 'Unsupported method'); return; }
-    if (message.params?.name !== 'judge') { error(id, -32602, 'Unknown tool'); return; }
+    const tool = message.params?.name;
+    if (!['judge', 'verify_chat'].includes(tool)) { error(id, -32602, 'Unknown tool'); return; }
+    if (tool === 'verify_chat' && message.params.arguments !== undefined && (!message.params.arguments || typeof message.params.arguments !== 'object' || Array.isArray(message.params.arguments) || Object.keys(message.params.arguments).length)) { error(id, -32602, 'verify_chat requires an empty object'); return; }
     if (running.size) { send({ jsonrpc: '2.0', id, result: toolResult(fallback('writer-busy')) }); return; }
     const controller = new AbortController(); running.set(id, controller);
-    try { send({ jsonrpc: '2.0', id, result: toolResult(await automatic(root, host, message.params.arguments, { signal: controller.signal })) }); }
+    try {
+      const result = tool === 'verify_chat' ? await firstChat.verify(root, host, { signal: controller.signal }) : await automatic(root, host, message.params.arguments, { signal: controller.signal });
+      if (tool === 'judge') firstChat.observeJudgment(root, host, result);
+      send({ jsonrpc: '2.0', id, result: toolResult(result) });
+    }
     catch { send({ jsonrpc: '2.0', id, result: toolResult(fallback('runtime-unavailable')) }); }
     finally { running.delete(id); }
   }

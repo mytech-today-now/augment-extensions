@@ -40,7 +40,7 @@ export interface JevGateSummary {
   registration: string;
   mcp: string;
   live: string;
-  ordinaryChat: string;
+  firstChat: string;
 }
 
 function asRecord(value: unknown): JsonRecord | undefined {
@@ -97,7 +97,7 @@ function initialSummary(credentialAvailable: boolean): JevGateSummary {
     registration: 'NOT VERIFIED',
     mcp: 'NOT VERIFIED',
     live: 'NOT VERIFIED',
-    ordinaryChat: 'NOT VERIFIED'
+    firstChat: 'NOT CONFIGURED'
   };
 }
 
@@ -109,7 +109,7 @@ function printSummary(summary: JevGateSummary, nextSteps: string[] = []): void {
   console.log(`- Project registration integrity: ${summary.registration}`);
   console.log(`- Host MCP server health (local): ${summary.mcp}`);
   console.log(`- Live provider response: ${summary.live}`);
-  console.log(`- Ordinary-chat model selection: ${summary.ordinaryChat}`);
+  console.log(`- First-chat Jev connection check: ${summary.firstChat}`);
   for (const step of nextSteps) console.log(`Next step: ${step}`);
 }
 
@@ -133,9 +133,17 @@ function doctorSummary(doctor: JsonRecord | undefined, summary: JevGateSummary):
     summary.registration = automatic.registrationIntact === true ? 'VERIFIED' : 'NOT VERIFIED';
     const health = asRecord(doctor.mcpHealth);
     summary.mcp = typeof health?.state === 'string' ? health.state : 'NOT VERIFIED';
+    const firstChat = asRecord(automatic.firstChat);
+    if (firstChat?.state === 'PENDING') summary.firstChat = 'WAITING FOR FIRST CHAT (scheduled automatically)';
+    else if (firstChat?.state === 'VERIFIED') {
+      summary.firstChat = `VERIFIED${typeof firstChat.verifiedAt === 'string' ? ` on ${firstChat.verifiedAt}` : ''}`;
+      summary.live = 'VERIFIED';
+    } else if (firstChat?.state === 'FAILED') summary.firstChat = `DID NOT COMPLETE (${firstChat.reason || 'inspect augx decision doctor'})`;
+    else summary.firstChat = 'NOT SCHEDULED (refresh automatic Jev setup)';
   } else if (automatic?.enabled === false) {
     summary.registration = 'NOT CONFIGURED';
     summary.mcp = 'NOT CONFIGURED';
+    summary.firstChat = 'NOT CONFIGURED';
   }
 }
 
@@ -143,10 +151,16 @@ function addEnvironmentNextStep(summary: JevGateSummary, nextSteps: string[]): v
   if (summary.credential === 'MISSING') {
     nextSteps.push('Configure TYPESAFE_API_KEY in the shell or secret manager that launches Augx, then rerun init for provider features. Never paste the key into a prompt or chat.');
   }
-  if (summary.registration === 'VERIFIED' || summary.mcp === 'HEALTHY') {
-    nextSteps.push('Trust this project and restart the selected host. Approve its project MCP server if requested. These checks do not verify ordinary-chat tool selection.');
+  if (summary.firstChat.startsWith('WAITING')) {
+    nextSteps.push('Trust this project and restart the selected host. Approve its project MCP server if requested. In the first chat, the agent will run the scheduled Jev connection check, briefly report its result, and continue your task. The result is saved for augx decision doctor.');
+  } else if (summary.firstChat.startsWith('DID NOT COMPLETE')) {
+    nextSteps.push('Inspect augx decision doctor and repair the reported first-chat gate. The check will not spend another request automatically; a successful eligible ordinary chat judgment also confirms the connection.');
+  } else if ((summary.registration === 'VERIFIED' || summary.mcp === 'HEALTHY') && !summary.firstChat.startsWith('VERIFIED')) {
+    nextSteps.push('Refresh automatic Jev setup to install and schedule the first-chat connection check, then trust and restart the selected host.');
   }
-  if (summary.live !== 'VERIFIED') nextSteps.push('A live TypeSafe response remains NOT VERIFIED until a confirmed synthetic probe completes.');
+  if (summary.live !== 'VERIFIED') nextSteps.push(summary.firstChat.startsWith('WAITING')
+    ? 'The scheduled first-chat check can verify a live TypeSafe response using at most one request from the saved automatic allowance.'
+    : 'A live TypeSafe response remains NOT VERIFIED until a confirmed synthetic probe or eligible chat judgment completes.');
 }
 
 function manualRepairSteps(hosts: DecisionHostAvailability[]): string[] {
@@ -171,7 +185,7 @@ async function installSetup(
   const planned = await runDecisionOperationResult('setup', { ...options, dryRun: true });
   if (planned.code !== 0) return { code: planned.code };
   const proceed = await confirm(promptApi, automatic
-    ? `Install the planned project-scoped runtime and enable ${dataClasses} provider data for ${labelFor(host)} automatic chat? No provider request will run during setup.`
+    ? `Install the planned project-scoped runtime and enable ${dataClasses} provider data for ${labelFor(host)} automatic chat, including one fixed public first-chat check within the saved allowance? No provider request will run during terminal setup.`
     : 'Install the planned offline decision runtime in this project? No provider request or host registration will run.');
   if (!proceed) return { code: 130 };
   const installed = await runDecisionOperationResult('setup', options);
@@ -314,7 +328,7 @@ export async function runJevInitOnboarding(promptApi: InteractivePrompt | null, 
         return;
       }
       dataClasses = scope;
-      console.log(`Automatic data scope: ${scope}. Eligible classification and retrieval-ranking context only. Secrets and restricted data remain prohibited. Existing request reservations and host settings are retained.`);
+      console.log(`Automatic data scope: ${scope}. Eligible classification and retrieval-ranking context plus one fixed public first-chat connection check, using at most one request from the same cumulative allowance. Secrets and restricted data remain prohibited. Existing request reservations and host settings are retained.`);
       if (!await confirm(promptApi, `Consent to send ${scope} context to TypeSafe for eligible ${labelFor(selectedHost)} ordinary-chat judgments, within a cumulative ceiling of ${automaticCeiling} requests?`)) {
         doctorSummary(doctor, summary);
         printSummary(summary, nextSteps);

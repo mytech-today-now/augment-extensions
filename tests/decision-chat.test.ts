@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { PassThrough } from 'stream';
-import { spawn } from 'child_process';
+import { spawn, spawnSync } from 'child_process';
 
 const moduleRoot = path.resolve('augment-extensions/workflows/decision-layer');
 const common = require(path.join(moduleRoot, 'runtime/common.cjs'));
@@ -12,6 +12,7 @@ const chat = require(path.join(moduleRoot, 'runtime/chat-install.cjs'));
 const installer = require(path.join(moduleRoot, 'runtime/install.cjs'));
 const { automatic, stateDigest } = require(path.join(moduleRoot, 'runtime/automatic.cjs'));
 const { serve } = require(path.join(moduleRoot, 'runtime/chat-server.cjs'));
+const firstChat = require(path.join(moduleRoot, 'runtime/first-chat.cjs'));
 const source = path.resolve('test-artifacts/decision-consumer-source');
 const hasSdk = fs.existsSync(path.join(source, '.augx-decision/software/sdk/node_modules/@typesafe-ai/sdk'));
 let root: string, policy: any, oldKey: string | undefined;
@@ -67,7 +68,7 @@ describe('one-time native chat configuration', () => {
     const first = fs.readFileSync(path.join(root, '.augx-decision/chat-receipt.json'), 'utf8');
     chat.install(root, host, process.execPath, 3);
     expect(fs.readFileSync(path.join(root, '.augx-decision/chat-receipt.json'), 'utf8')).toBe(first);
-    expect(chat.status(root)).toMatchObject({ enabled: true, registrationIntact: true, hostSession: 'NOT VERIFIED' });
+    expect(chat.status(root)).toMatchObject({ enabled: true, registrationIntact: true, hostSession: 'WAITING FOR FIRST CHAT', firstChat: { state: 'PENDING' } });
     expect(fetch).not.toHaveBeenCalled();
     chat.disable(root);
     expect(common.config(root).automatic.enabled).toBe(false);
@@ -150,7 +151,7 @@ describe('one-time native chat configuration', () => {
     const result = installer.doctor(root);
     expect(result.automatic.registrationIntact).toBe(true);
     expect(result.mcpHealth).toMatchObject({ state: 'HEALTHY' });
-    expect(result.automatic.hostSession).toBe('NOT VERIFIED');
+    expect(result.automatic.hostSession).toBe('WAITING FOR FIRST CHAT');
     expect(result.connectivity).toBe('NOT VERIFIED');
     expect(fetch).not.toHaveBeenCalled();
   });
@@ -319,16 +320,161 @@ describe.skipIf(!hasSdk)('automatic judgments using the actual pinned SDK and a 
   });
 });
 
-function client() {
+function client(host = 'codex') {
   const incoming = new PassThrough(), outgoing = new PassThrough(), messages: any[] = [];
   let pending = '';
   outgoing.on('data', chunk => { pending += chunk.toString(); let end: number; while ((end = pending.indexOf('\n')) >= 0) { messages.push(JSON.parse(pending.slice(0, end))); pending = pending.slice(end + 1); } });
-  const server = serve(root, 'codex', incoming, outgoing);
+  const server = serve(root, host, incoming, outgoing);
   const send = (id: any, method: string, params?: any) => incoming.write(JSON.stringify({ jsonrpc: '2.0', ...(id === undefined ? {} : { id }), method, params }) + '\n');
   const result = async (id: number) => { await vi.waitFor(() => expect(messages.some(m => m.id === id)).toBe(true)); return messages.find(m => m.id === id); };
   const initialize = () => { send(0, 'initialize', { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'scripted-agent-fixture', version: '1' } }); send(undefined, 'notifications/initialized'); };
   return { incoming, messages, server, send, result, initialize };
 }
+describe('first-chat onboarding hooks', () => {
+  it.each(['codex', 'claude-code'])('executes the registered %s hook with spaces and Unicode in the project path', host => {
+    chat.install(root, host, process.execPath, 3);
+    const settings = common.read(path.join(root, host === 'codex' ? '.codex/hooks.json' : '.claude/settings.local.json'));
+    const handler = settings.hooks.SessionStart[0].hooks[0];
+    const child = spawnSync(handler.command, handler.args || [], { shell: host === 'codex', windowsHide: true, encoding: 'utf8', timeout: 5000,
+      input: JSON.stringify({ hook_event_name: 'SessionStart', session_id: 'real-handler-fixture', cwd: root }) });
+    expect(child.error).toBeUndefined(); expect(child.status).toBe(0);
+    expect(JSON.parse(child.stdout).hookSpecificOutput.additionalContext).toContain('verify_chat');
+    expect(chat.status(root).firstChat.state).toBe('PENDING');
+  });
+  it.each(['codex', 'claude-code'])('schedules and prompts once per %s session without reading or sending chat text', host => {
+    const fetch = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('No hook network'));
+    chat.install(root, host, process.execPath, 3);
+    const original = fs.readFileSync(path.join(root, '.augx-decision/first-chat.json'), 'utf8');
+    chat.install(root, host, process.execPath, 3);
+    expect(fs.readFileSync(path.join(root, '.augx-decision/first-chat.json'), 'utf8')).toBe(original);
+    const event = { hook_event_name: 'SessionStart', session_id: 'private-session-id', cwd: root, prompt: 'unrelated private chat text', transcript_path: '/never/read/this' };
+    expect(firstChat.hook(root, host, event).hookSpecificOutput.additionalContext).toContain('verify_chat once with {}');
+    expect(firstChat.hook(root, host, { ...event, hook_event_name: 'UserPromptSubmit' })).toEqual({});
+    expect(firstChat.hook(root, host, { ...event, cwd: os.tmpdir(), session_id: 'other-session' })).toEqual({});
+    const stored = fs.readFileSync(path.join(root, '.augx-decision/first-chat.json'), 'utf8');
+    expect(stored).not.toMatch(/private-session-id|private chat text|transcript/);
+    expect(chat.status(root).firstChat.state).toBe('PENDING');
+    expect(fetch).not.toHaveBeenCalled();
+    expect(fs.existsSync(path.join(root, '.augx-decision/automatic-ledger.json'))).toBe(false);
+  });
+  it.each(['codex', 'claude-code'])('preserves unrelated and edited %s hooks when disabled', host => {
+    const settingsPath = path.join(root, host === 'codex' ? '.codex/hooks.json' : '.claude/settings.local.json');
+    common.atomic(settingsPath, { hooks: { SessionStart: [{ matcher: 'startup', hooks: [{ type: 'command', command: 'keep-my-hook' }] }] } });
+    chat.install(root, host, process.execPath, 3);
+    const settings = common.read(settingsPath);
+    const owned = settings.hooks.UserPromptSubmit[0].hooks[0];
+    owned.timeout = 8;
+    common.atomic(settingsPath, settings);
+    expect(chat.status(root).registrationIntact).toBe(false);
+    expect(() => chat.install(root, host, process.execPath, 3)).toThrow('edited');
+    expect(chat.disable(root).preserved).toContain(host === 'codex' ? '.codex/hooks.json' : '.claude/settings.local.json');
+    expect(common.read(settingsPath).hooks.SessionStart[0].hooks[0].command).toBe('keep-my-hook');
+    expect(common.read(settingsPath).hooks.UserPromptSubmit[0].hooks[0].timeout).toBe(8);
+    expect(firstChat.hook(root, host, { hook_event_name: 'SessionStart', session_id: 'later', cwd: root })).toEqual({});
+  });
+  it('does not turn MCP initialize and tools/list into chat verification', async () => {
+    chat.install(root, 'codex', process.execPath, 3);
+    const c = client();
+    try {
+      c.initialize(); c.send(1, 'tools/list');
+      expect((await c.result(1)).result.tools.map((tool: any) => tool.name)).toEqual(['judge', 'verify_chat']);
+      c.send(2, 'tools/call', { name: 'verify_chat', arguments: { privateText: 'do not accept' } });
+      expect((await c.result(2)).error.code).toBe(-32602);
+      expect(chat.status(root).firstChat.state).toBe('PENDING');
+      expect(fs.existsSync(path.join(root, '.augx-decision/automatic-ledger.json'))).toBe(false);
+    } finally { c.server.close(); }
+  });
+  it('fails closed for malformed hook settings before changing automatic policy', () => {
+    common.atomic(path.join(root, '.codex/hooks.json'), { hooks: [] });
+    const before = fs.readFileSync(path.join(root, '.augx-decision/config.json'), 'utf8');
+    expect(() => chat.install(root, 'codex', process.execPath, 3)).toThrow('hooks');
+    expect(fs.readFileSync(path.join(root, '.augx-decision/config.json'), 'utf8')).toBe(before);
+  });
+  it.each(['codex', 'claude-code'])('retains existing empty and nonempty %s hook groups on clean removal', host => {
+    const file = path.join(root, host === 'codex' ? '.codex/hooks.json' : '.claude/settings.local.json');
+    const hooks = { SessionStart: [{ matcher: 'keep-empty', hooks: [] }, { hooks: [{ type: 'command', command: 'keep-command' }] }] };
+    common.atomic(file, { hooks });
+    chat.install(root, host, process.execPath, 3); chat.disable(root);
+    expect(common.read(file).hooks).toEqual(hooks);
+  });
+});
+describe.skipIf(!hasSdk)('first-chat checks with real pinned SDK and mocked HTTP', () => {
+  beforeEach(seedSdk);
+  it.each(['codex', 'claude-code'])('completes the guided %s MCP check once and persists its result across sessions', async host => {
+    chat.install(root, host, process.execPath, 3);
+    const fetch = transport(), c = client(host);
+    try {
+      c.initialize(); c.send(1, 'tools/call', { name: 'verify_chat', arguments: {} });
+      expect(JSON.parse((await c.result(1)).result.content[0].text)).toMatchObject({ state: 'VERIFIED', source: 'guided-check' });
+      expect(chat.status(root)).toMatchObject({ hostSession: 'VERIFIED', connectivity: 'VERIFIED', firstChat: { state: 'VERIFIED' } });
+      c.send(2, 'tools/call', { name: 'verify_chat', arguments: {} });
+      expect(JSON.parse((await c.result(2)).result.content[0].text).state).toBe('VERIFIED');
+      chat.install(root, host, process.execPath, 3);
+      expect(chat.status(root).firstChat.state).toBe('VERIFIED');
+      expect(firstChat.hook(root, host, { hook_event_name: 'SessionStart', session_id: 'next', cwd: root })).toEqual({});
+      expect(fetch).toHaveBeenCalledTimes(1); expect(ledger().requests).toBe(1);
+      const stored = fs.readFileSync(path.join(root, '.augx-decision/first-chat.json'), 'utf8');
+      expect(stored).not.toMatch(/synthetic|fixture-key-only|evidence|answers/);
+    } finally { c.server.close(); }
+  });
+  it('completes from an ordinary MCP judgment without a synthetic request, while direct adapter calls do not verify chat', async () => {
+    chat.install(root, 'codex', process.execPath, 3);
+    const fetch = transport();
+    expect((await automatic(root, 'codex', input())).status).toBe('judgment');
+    expect(chat.status(root).firstChat.state).toBe('PENDING');
+    const c = client();
+    try {
+      const changed = input(1); changed.state.evidence = ['A different public application crashes while opening an image.'];
+      c.initialize(); c.send(1, 'tools/call', { name: 'judge', arguments: changed });
+      expect(JSON.parse((await c.result(1)).result.content[0].text).status).toBe('judgment');
+      expect(chat.status(root).firstChat).toMatchObject({ state: 'VERIFIED', source: 'ordinary-judgment' });
+      c.send(2, 'tools/call', { name: 'verify_chat', arguments: {} }); await c.result(2);
+      expect(fetch).toHaveBeenCalledTimes(2); expect(ledger().requests).toBe(2);
+    } finally { c.server.close(); }
+  });
+  it('checks a newly selected host within the same cumulative allowance without sending registration metadata', async () => {
+    const fetch = transport();
+    for (const host of ['codex', 'claude-code']) {
+      chat.install(root, host, process.execPath, 3);
+      expect((await firstChat.verify(root, host)).state).toBe('VERIFIED');
+    }
+    expect(fetch).toHaveBeenCalledTimes(2); expect(ledger().requests).toBe(2);
+    for (const [, init] of fetch.mock.calls) expect(String((init as any).body)).not.toMatch(/registration|claude-code|codex|unicod/);
+  });
+  it.each(['credentials', 'budget', 'public-consent', 'response', 'cancelled'])('records %s failure without claiming verification or retrying', async condition => {
+    chat.install(root, 'codex', process.execPath, 1);
+    const controller = new AbortController();
+    if (condition === 'credentials') delete process.env.TYPESAFE_API_KEY;
+    if (condition === 'budget') common.atomic(path.join(root, '.augx-decision/automatic-ledger.json'), { schemaVersion: 1, requests: 1, entries: { prior: { status: 'answered' } } });
+    if (condition === 'public-consent') { const current = common.config(root); current.automatic.dataClasses = ['internal']; common.atomic(path.join(root, '.augx-decision/config.json'), current); }
+    if (condition === 'cancelled') controller.abort();
+    const fetch = transport((result: any) => { if (condition === 'response') delete result.answers.fits; return result; });
+    const result = await firstChat.verify(root, 'codex', { signal: controller.signal });
+    expect(result.state).toBe('FAILED');
+    expect(chat.status(root).hostSession).not.toBe('VERIFIED');
+    await firstChat.verify(root, 'codex');
+    expect(fetch).toHaveBeenCalledTimes(condition === 'response' ? 1 : 0);
+    expect(JSON.stringify(result)).not.toContain('fixture-key-only');
+  });
+  it('retains failed reserved requests on cancellation in flight and allows an ordinary judgment after repair', async () => {
+    chat.install(root, 'codex', process.execPath, 3);
+    const fetch = vi.spyOn(globalThis, 'fetch').mockImplementation((_url: any, init: any) => new Promise((_resolve, reject) => {
+      init.signal.addEventListener('abort', () => reject(new DOMException('Cancelled', 'AbortError')), { once: true });
+    }));
+    const controller = new AbortController();
+    const running = firstChat.verify(root, 'codex', { signal: controller.signal });
+    await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+    controller.abort();
+    expect((await running).state).toBe('FAILED'); expect(ledger().requests).toBe(1);
+    await firstChat.verify(root, 'codex'); expect(fetch).toHaveBeenCalledTimes(1);
+    fetch.mockRestore(); transport();
+    const c = client();
+    try {
+      c.initialize(); c.send(1, 'tools/call', { name: 'judge', arguments: input() }); await c.result(1);
+      expect(chat.status(root).firstChat.state).toBe('VERIFIED'); expect(ledger().requests).toBe(2);
+    } finally { c.server.close(); }
+  });
+});
 describe('MCP session protocol', () => {
   it.skipIf(!hasSdk)('forwards native MCP cancellation and lets later protocol requests continue', async () => {
     seedSdk(); const c = client();

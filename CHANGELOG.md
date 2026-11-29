@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Automatic Jev setup schedules a one-time first-chat connection check through owned Codex and Claude Code startup/prompt hooks and a fixed-input `verify_chat` MCP tool
+- Init and doctor explain pending, saved successful, or failed chat checks; the check uses at most one request from the existing automatic allowance and does not silently retry
+
 ## [3.5.1] - 2026-11-28
 
 ### Fixed

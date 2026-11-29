@@ -23,6 +23,12 @@ Retrieved 2026-11-26. Primary provider sources were checked against the current 
 
 Documentation establishes supported configuration and discovery mechanisms. It does not prove actual model selection or provider behavior. See the implementation report for fixture, real-host and unverified categories.
 
+## First-chat completion review, 2026-11-28
+
+- [Codex hooks](https://learn.chatgpt.com/docs/hooks) documents project `.codex/hooks.json`, SessionStart/UserPromptSubmit events and `hookSpecificOutput.additionalContext`. [Claude Code hooks](https://code.claude.com/docs/en/hooks) documents the corresponding events and context output. The check uses these existing host mechanisms and preserves their trust review.
+- The first-chat tool reuses the installed, pinned SDK and existing typed classification adapter. No new SDK schema or provider model is introduced. The [official SDK source](https://github.com/typesafe-ai/typesafe-sdk-js/blob/main/README.md) remains the API reference; the requested TypeSafe Markdown SDK page was inaccessible during this review.
+- Scripted MCP and registered-handler fixtures test scheduling, accounting, persistence and error behavior. A guided connection receipt does not attest a real host identity or establish unprompted model selection. Keep restarted real-host observations separate from those fixtures.
+
 ## Differences from the article
 
 The article's JavaScript `TypeSafe` constructor is replaced by the currently exported `TypeSafeClient`. Current JavaScript answers are `response.answers[id]`, not the article's Python-style choices/scores/nouls maps. One illustrative Score example uses labels; the current JavaScript contract uses ordered criteria. A question ID contributes no instructions, so candidate-specific questions name their subject explicitly.

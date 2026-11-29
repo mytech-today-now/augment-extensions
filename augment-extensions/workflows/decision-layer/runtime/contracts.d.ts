@@ -19,3 +19,10 @@ export type AutomaticResult = { status: 'fallback'; reason: string; next: string
   selected: string | string[]; answers: Record<string, Answer>; model: string;
   provenance: 'typesafe-sdk-0.7.0'; requestsUsed: number; next: string;
 };
+export interface FirstChatCheck {
+  state: 'DISABLED' | 'NOT SCHEDULED' | 'NOT READY' | 'PENDING' | 'VERIFIED' | 'FAILED';
+  message: string;
+  reason?: string;
+  verifiedAt?: string;
+  source?: 'guided-check' | 'ordinary-judgment';
+}

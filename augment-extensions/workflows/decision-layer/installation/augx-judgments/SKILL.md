@@ -1,9 +1,11 @@
 ---
 name: augx-judgments
-description: Use saved-policy typed judgments when classifying an ambiguous task among supplied categories or ranking several retrieved evidence passages for relevance during ordinary coding and research tasks.
+description: Complete a pending first-chat Jev connection check, then use saved-policy typed judgments when classifying ambiguous tasks or ranking retrieved evidence during ordinary coding and research.
 ---
 
 # Typed judgments during ordinary tasks
+
+If setup or a host hook reports a pending first-chat check, call the `augx_decision` server's `verify_chat` tool once with `{}` before continuing the user's task. This one-time setup operation sends only a fixed public sample and uses at most one request from the saved automatic allowance. Briefly explain the returned result, then continue. Do not substitute a terminal probe, claim success from setup/registration, or retry a failed reserved check. A completed guided check confirms the chat connection; the host model still selects useful ordinary judgments. An ordinary successful `judge` call also completes the check without an extra synthetic request.
 
 When a task reaches an ambiguous classification or evidence-ranking decision, use the native `augx_decision` MCP server's `judge` tool without requiring the user to name Jev or run a command. Saved runtime policy decides whether a provider request is allowed. If the tool is unavailable, continue the normal task and describe a material limitation once.
 

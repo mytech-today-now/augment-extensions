@@ -38,7 +38,10 @@ async function automatic(root, host, input, options = {}) {
     check(ledger.schemaVersion === 1 && Number.isSafeInteger(ledger.requests) && ledger.requests >= 0 && ledger.requests <= 100 && ledger.entries && typeof ledger.entries === 'object' && !Array.isArray(ledger.entries), 'Invalid automatic ledger');
     check(Object.keys(ledger.entries).length === ledger.requests && Object.values(ledger.entries).every(e => ['reserved', 'answered', 'failed'].includes(e?.status)), 'Invalid automatic accounting');
     // Revision numbers alone do not create fresh evidence or refund duplicate calls.
-    const digest = stateDigest(input);
+    // Only the fixed-input first-chat controller supplies this local setup identity.
+    // It never enters provider context or the public judge tool arguments.
+    if (options.firstChatRegistration !== undefined) check(/^[a-f0-9]{64}$/.test(options.firstChatRegistration), 'Invalid first-chat registration identity');
+    const digest = options.firstChatRegistration ? hash({ input: stateDigest(input), firstChatRegistration: options.firstChatRegistration }) : stateDigest(input);
     if (Object.hasOwnProperty.call(ledger.entries, digest)) return fallback('unchanged-state-already-attempted');
     if (ledger.requests >= Math.min(saved.requests, policy.limits.requests)) return fallback('automatic-budget-exhausted');
     const controller = new AbortController();

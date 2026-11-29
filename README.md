@@ -163,6 +163,8 @@ Link only the modules you need. Run `augx gui` to browse modules, inspect their 
 
 **Jev runs selectively during chat**, when the coding agent needs help classifying an ambiguous task or ranking relevant evidence. Greetings, straightforward questions, exact lookups, and arithmetic are skipped.
 
+When automatic chat is first configured, a separate one-time setup check confirms the Jev connection at the start of the first chat.
+
 For optional automatic Jev judgments in normal chat, configure the native MCP integration once for Codex or Claude Code:
 
 ```bash
@@ -172,9 +174,9 @@ augx decision setup --host codex --automatic --requests 6
 augx decision doctor
 ```
 
-Use `--host claude-code` for Claude Code. Review the plan and public-data consent before setup, then restart the host and trust or approve the project. Setup makes no provider calls; live requests need `TYPESAFE_API_KEY` in the host's environment. Once configured, the host may select Jev for an eligible ambiguous classification or evidence-ranking decision without a per-turn terminal command. Selection is controlled by the host model and is not guaranteed; real ordinary-chat selection and a live Jev response remain unverified. See the [chat integration evidence report](docs/reports/decision-chat-2026-11-27.md).
+Use `--host claude-code` for Claude Code. Review the plan and public-data consent before setup, then restart the host and trust or approve the project. Terminal setup makes no provider calls; live requests need `TYPESAFE_API_KEY` in the host's environment. Automatic setup schedules a **first-chat Jev connection check**. In the first trusted chat, a startup/prompt hook asks the agent to call `verify_chat` once with a fixed public sample, briefly explain the result, and continue your task. This uses at most one request from the saved automatic allowance. The result is saved and shown by `augx decision doctor`; successful ordinary chat judgments also complete the check without an extra sample request.
 
-Run `augx init` in an interactive terminal to use the guided onboarding flow. Setup reports offline runtime, credential availability, host CLI, project registration, local MCP health, live provider response, and ordinary-chat model selection as separate results. Registration and local health checks do not verify a live provider response or ordinary-chat selection. Those external checks remain unverified; see the [verification follow-up](docs/followups/jev-init-host-and-provider-verification.prompt.md).
+Run `augx init` in an interactive terminal to use the guided onboarding flow. Its summary shows `First-chat Jev connection check: WAITING FOR FIRST CHAT (scheduled automatically)` until the chat tool receives a validated Jev response, then shows the saved verification time. A failed check reports its reason and does not silently retry or increase your allowance. This guided setup check confirms the chat connection. During ordinary work, Jev remains selective: the host model chooses eligible ambiguous classification or evidence-ranking decisions. Registration, local health checks, and scripted tests are separate from real chat evidence; see the [verification follow-up](docs/followups/jev-init-host-and-provider-verification.prompt.md).
 
 ## Runtime Compatibility
 

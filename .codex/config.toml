@@ -6,7 +6,9 @@ args = ["C:\\GitHub\\augx\\augment-extensions\\augment-extensions\\workflows\\de
 env_vars = ["TYPESAFE_API_KEY"]
 startup_timeout_sec = 20
 tool_timeout_sec = 65
-enabled_tools = ["judge"]
+enabled_tools = ["judge", "verify_chat"]
 [mcp_servers.augx_decision.tools.judge]
+approval_mode = "approve"
+[mcp_servers.augx_decision.tools.verify_chat]
 approval_mode = "approve"
 # END AUGX DECISION MCP

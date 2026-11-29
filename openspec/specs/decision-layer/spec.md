@@ -129,7 +129,7 @@ Provider credentials SHALL be read from the execution environment and SHALL NOT 
 - THEN it reports only AVAILABLE or MISSING and never prints the value
 
 ### Requirement: Host and initialization evidence
-Init SHALL report host CLI availability, project registration integrity, and bounded local MCP health as separate states. Ordinary-chat model selection remains NOT VERIFIED without direct evidence.
+Init SHALL report host CLI availability, project registration integrity, bounded local MCP health, and a scheduled or recorded first-chat connection check as separate states. A guided connection check SHALL NOT be represented as proof of unprompted ordinary-task model selection.
 
 #### Scenario: Missing or broken host
 - GIVEN a host executable is absent or fails startup

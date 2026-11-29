@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-29T04:04:31.471Z",
+  "lastUpdated": "2026-11-29T04:17:30Z",
   "specs": {
     "first-chat-jev-check": {"path":"openspec/changes/first-chat-jev-check/proposal.md","status":"active","relatedTasks":["bd-veui","bd-hufl","bd-2zfk"],"relatedRules":["module-development.md","no-em-dash.md"],"affectedFiles":[".agents/skills/augx-judgments/SKILL.md",".augment/coordination.json",".beads/issues.jsonl",".codex/config.toml","CHANGELOG.md","README.md","augment-extensions/workflows/decision-layer/README.md","augment-extensions/workflows/decision-layer/installation/augx-judgments/SKILL.md","augment-extensions/workflows/decision-layer/module.json","augment-extensions/workflows/decision-layer/rules/02-operation.md","augment-extensions/workflows/decision-layer/runtime/automatic.cjs","augment-extensions/workflows/decision-layer/runtime/chat-install.cjs","augment-extensions/workflows/decision-layer/runtime/chat-server.cjs","augment-extensions/workflows/decision-layer/runtime/contracts.d.ts","augment-extensions/workflows/decision-layer/runtime/first-chat.cjs","augment-extensions/workflows/decision-layer/runtime/install.cjs","augment-extensions/workflows/decision-layer/sources.md","cli/MODULES.md","cli/src/commands/decision.ts","cli/src/utils/__tests__/init-jev.test.ts","cli/src/utils/init-jev.ts","modules.md","openspec/changes/first-chat-jev-check/design.md","openspec/changes/first-chat-jev-check/proposal.md","openspec/changes/first-chat-jev-check/specs/decision-layer/spec.md","openspec/changes/first-chat-jev-check/tasks.md","openspec/specs/decision-layer/spec.md","tests/decision-chat.test.ts"],"dependencies":["workflows/decision-layer"]},
     "jev-init-onboarding": {"path":"openspec/archive/jev-init-onboarding/proposal.md","status":"archived","relatedTasks":["bd-b9h2"],"relatedRules":["module-development.md","no-em-dash.md"],"affectedFiles":[".augment/coordination.json",".beads/issues.jsonl","README.md","modules.md","cli/MODULES.md","augment-extensions/workflows/decision-layer/README.md","augment-extensions/workflows/decision-layer/module.json","augment-extensions/workflows/decision-layer/runtime/chat-install.cjs","augment-extensions/workflows/decision-layer/runtime/cli.cjs","augment-extensions/workflows/decision-layer/runtime/decisions.cjs","augment-extensions/workflows/decision-layer/runtime/install.cjs","cli/src/cli.ts","cli/src/commands/__tests__/init.test.ts","cli/src/commands/decision.ts","cli/src/commands/init.ts","cli/src/utils/__tests__/decision-runner-hosts.test.ts","cli/src/utils/__tests__/init-jev.test.ts","cli/src/utils/decision-runner.ts","cli/src/utils/init-jev.ts","tests/decision-chat.test.ts","tests/decision-layer.test.ts","openspec/specs/decision-layer/spec.md","openspec/archive/jev-init-onboarding/proposal.md","openspec/archive/jev-init-onboarding/specs/decision-layer/spec.md","openspec/archive/jev-init-onboarding/tasks.md","docs/followups/jev-init-host-and-provider-verification.prompt.md"],"dependencies":[]},
@@ -363,13 +363,15 @@
         "bd-fa9h",
         "bd-7u43",
         "bd-c932",
-        "bd-lprz"
+        "bd-lprz",
+        "bd-axqz"
       ],
       "relatedRules": [
         "module-development.md",
         "no-em-dash.md"
       ],
       "affectedFiles": [
+        "ai-prompts/compacted-context-2026-11-28.md",
         ".augment/coordination.json",
         ".beads/issues.jsonl",
         "README.md",
@@ -391,6 +393,7 @@
     }
   },
   "tasks": {
+    "bd-axqz": {"title":"Write compaction-aware Augx context refactor prompt","status":"closed","relatedSpecs":["automatic-module-context"],"relatedRules":["no-em-dash.md"],"outputFiles":["ai-prompts/compacted-context-2026-11-28.md",".augment/coordination.json",".beads/issues.jsonl"],"dependencies":[]},
     "bd-2zfk": {"title":"Publish Augx 3.6.0 with first-chat Jev verification","status":"in_progress","relatedSpecs":["cli-version","first-chat-jev-check","workflows/decision-layer"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":[".augment/coordination.json",".beads/issues.jsonl","README.md","CHANGELOG.md","VERSION","VERSIONING.md","docs/NPM_PUBLISHING.md","package.json","package-lock.json","tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md","tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc","tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md","tests/fixtures/cross-platform-e2e/goldens/windsurfrules"],"dependencies":[]},
     "bd-hufl": {"title":"Observe first-chat Jev verification in restarted Codex and Claude Code","status":"open","relatedSpecs":["first-chat-jev-check","workflows/decision-layer"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":["openspec/changes/first-chat-jev-check/tasks.md"],"dependencies":["bd-veui"]},
     "bd-veui": {"title":"Complete Jev onboarding with a first-chat connection check","status":"closed","relatedSpecs":["first-chat-jev-check","workflows/decision-layer"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":[".agents/skills/augx-judgments/SKILL.md",".augment/coordination.json",".beads/issues.jsonl",".codex/config.toml","CHANGELOG.md","README.md","augment-extensions/workflows/decision-layer/README.md","augment-extensions/workflows/decision-layer/installation/augx-judgments/SKILL.md","augment-extensions/workflows/decision-layer/module.json","augment-extensions/workflows/decision-layer/rules/02-operation.md","augment-extensions/workflows/decision-layer/runtime/automatic.cjs","augment-extensions/workflows/decision-layer/runtime/chat-install.cjs","augment-extensions/workflows/decision-layer/runtime/chat-server.cjs","augment-extensions/workflows/decision-layer/runtime/contracts.d.ts","augment-extensions/workflows/decision-layer/runtime/first-chat.cjs","augment-extensions/workflows/decision-layer/runtime/install.cjs","augment-extensions/workflows/decision-layer/sources.md","cli/MODULES.md","cli/src/commands/decision.ts","cli/src/utils/__tests__/init-jev.test.ts","cli/src/utils/init-jev.ts","modules.md","openspec/changes/first-chat-jev-check/design.md","openspec/changes/first-chat-jev-check/proposal.md","openspec/changes/first-chat-jev-check/specs/decision-layer/spec.md","openspec/changes/first-chat-jev-check/tasks.md","openspec/specs/decision-layer/spec.md","tests/decision-chat.test.ts"],"dependencies":[]},
@@ -1614,6 +1617,7 @@
     }
   },
   "files": {
+    "ai-prompts/compacted-context-2026-11-28.md": {"createdBy":"bd-axqz","modifiedBy":[],"governedBy":["automatic-module-context"],"rulesApplied":["no-em-dash.md"]},
     "openspec/changes/first-chat-jev-check/tasks.md": {"createdBy":"bd-veui","modifiedBy":["bd-veui"],"governedBy":["first-chat-jev-check","workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
     "openspec/changes/first-chat-jev-check/specs/decision-layer/spec.md": {"createdBy":"bd-veui","modifiedBy":["bd-veui"],"governedBy":["first-chat-jev-check","workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
     "openspec/changes/first-chat-jev-check/proposal.md": {"createdBy":"bd-veui","modifiedBy":["bd-veui"],"governedBy":["first-chat-jev-check","workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},

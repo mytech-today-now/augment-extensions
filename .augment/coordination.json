@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-29T08:49:38.620Z",
+  "lastUpdated": "2026-11-29T08:58:22Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -3039,15 +3039,31 @@
     },
     "bd-tlbp": {
       "title": "Reconcile stale cross-platform module character count found by GUI integration",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [],
       "relatedRules": [
         "module-development.md",
         "character-count-management.md"
       ],
       "outputFiles": [
+        ".gitattributes",
         ".augment/coordination.json",
-        ".beads/issues.jsonl"
+        ".beads/issues.jsonl",
+        "augment-extensions/workflows/cross-platform/module.json",
+        "cli/MODULES.md",
+        "modules.md"
+      ],
+      "dependencies": []
+    },
+    "bd-6xw8": {
+      "title": "Correct host-dependent assertions in cross-platform path tests",
+      "status": "open",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "tests/integration/cross-platform/path-handling.test.ts"
       ],
       "dependencies": []
     },
@@ -4385,14 +4401,16 @@
     "augment-extensions/workflows/cross-platform/module.json": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-m83j"
+        "bd-m83j",
+        "bd-tlbp"
       ],
       "governedBy": [
         "terminal-manager"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "character-count-management.md"
       ]
     },
     "docs/reports/gui-integration-2026-11-27.md": {
@@ -4880,7 +4898,8 @@
         "bd-m02e",
         "bd-rx6f",
         "bd-1d5q",
-        "bd-eyon"
+        "bd-eyon",
+        "bd-tlbp"
       ],
       "governedBy": [
         "terminal-manager",
@@ -4965,7 +4984,8 @@
         "bd-m83j",
         "bd-m02e",
         "bd-1d5q",
-        "bd-eyon"
+        "bd-eyon",
+        "bd-tlbp"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6468,7 +6488,8 @@
         "bd-ryya",
         "bd-m02e",
         "bd-1d5q",
-        "bd-eyon"
+        "bd-eyon",
+        "bd-tlbp"
       ],
       "governedBy": [
         "augment-extensions/spec",

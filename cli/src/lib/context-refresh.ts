@@ -103,7 +103,10 @@ const STOP_WORDS = new Set([
   'type', 'types', 'typing', 'for', 'the', 'are', 'was', 'were', 'has', 'had', 'its', 'not',
 ]);
 const EXTENSION_TERMS: Record<string, string[]> = {
-  '.c': ['c'], '.css': ['css'], '.go': ['go'], '.html': ['html'], '.java': ['java'],
+  '.c': ['c'], '.cs': ['csharp'], '.csproj': ['csharp'],
+  '.cc': ['cpp'], '.cpp': ['cpp'], '.cxx': ['cpp'], '.c++': ['cpp'],
+  '.hh': ['cpp'], '.hpp': ['cpp'], '.hxx': ['cpp'], '.h++': ['cpp'],
+  '.css': ['css'], '.go': ['go'], '.html': ['html'], '.java': ['java'],
   '.js': ['javascript'], '.jsx': ['javascript', 'react'], '.md': ['markdown'],
   '.php': ['php'], '.py': ['python'], '.q': ['q'], '.scss': ['css'], '.sh': ['bash'],
   '.sql': ['sql', 'database'], '.ts': ['typescript'], '.tsx': ['typescript', 'react'],
@@ -127,17 +130,22 @@ function stemWord(value: string): string {
   return value;
 }
 
+function isRelevantTerm(word: string): boolean {
+  return (word.length >= 3 || /^[a-z]#$/.test(word)) && !STOP_WORDS.has(word);
+}
+
 function promptTerms(prompt: string): Set<string> {
   const terms = new Set<string>();
   for (const token of normalizeWords(prompt)) {
     const word = stemWord(token);
-    if (word.length >= 3 && !STOP_WORDS.has(word)) terms.add(word);
+    if (isRelevantTerm(word)) terms.add(word);
   }
 
-  const paths = prompt.match(/(?:[A-Za-z]:)?(?:[\\/]|[A-Za-z0-9_.@-]+[\\/])+[A-Za-z0-9_.@-]+(?:\.[A-Za-z0-9]+)?/g) ?? [];
+  const paths = prompt.match(/(?:[A-Za-z]:)?(?:[\\/]|[A-Za-z0-9_.@+-]+[\\/])+[A-Za-z0-9_.@+-]+(?:\.[A-Za-z0-9]+)?/g) ?? [];
   for (const filePath of paths) {
-    const extension = path.extname(filePath).toLowerCase();
-    for (const term of EXTENSION_TERMS[extension] ?? []) terms.add(term);
+    const extension = path.extname(filePath);
+    const termsForExtension = extension === '.C' ? ['cpp'] : EXTENSION_TERMS[extension.toLowerCase()];
+    for (const term of termsForExtension ?? []) terms.add(term);
   }
   return terms;
 }
@@ -159,7 +167,7 @@ function moduleTerms(module: Module): Set<string> {
     ...(metadata.keywords ?? []),
   ];
   return new Set(values.flatMap((value) => normalizeWords(value ?? '')).map(stemWord)
-    .filter((term) => term.length >= 3 && !STOP_WORDS.has(term)));
+    .filter(isRelevantTerm));
 }
 
 function scoreTerms(prompt: Set<string>, terms: Set<string>): number {

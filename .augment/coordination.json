@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-29",
+  "lastUpdated": "2026-11-29T08:09:05.940Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -185,7 +185,8 @@
         "bd-zqy2",
         "bd-m83j",
         "bd-l5wr",
-        "bd-ryya"
+        "bd-ryya",
+        "bd-1d5q"
       ],
       "relatedRules": [
         "module-development.md",
@@ -232,7 +233,34 @@
         "augment-extensions/workflows/cross-platform/rules/mirror-guide.md",
         "augment-extensions/workflows/cross-platform/rules/drift-resolution.md",
         "augment-extensions/workflows/cross-platform/examples/end-to-end-session.md",
-        "package.json"
+        "package.json",
+        ".gitattributes",
+        "augment-extensions/coding-standards/csharp/CHANGELOG.md",
+        "augment-extensions/coding-standards/csharp/README.md",
+        "augment-extensions/coding-standards/csharp/examples/BatchReader.cs",
+        "augment-extensions/coding-standards/csharp/examples/CSharpExamples.csproj",
+        "augment-extensions/coding-standards/csharp/examples/NuGet.Config",
+        "augment-extensions/coding-standards/csharp/examples/Program.cs",
+        "augment-extensions/coding-standards/csharp/examples/Quantity.cs",
+        "augment-extensions/coding-standards/csharp/examples/README.md",
+        "augment-extensions/coding-standards/csharp/examples/Verification.cs",
+        "augment-extensions/coding-standards/csharp/metadata.json",
+        "augment-extensions/coding-standards/csharp/module.json",
+        "augment-extensions/coding-standards/csharp/rules/async-and-concurrency.md",
+        "augment-extensions/coding-standards/csharp/rules/baselines-and-organization.md",
+        "augment-extensions/coding-standards/csharp/rules/collections-linq-and-performance.md",
+        "augment-extensions/coding-standards/csharp/rules/naming-types-and-apis.md",
+        "augment-extensions/coding-standards/csharp/rules/nullability-and-contracts.md",
+        "augment-extensions/coding-standards/csharp/rules/reliability-and-security.md",
+        "augment-extensions/coding-standards/csharp/rules/resources-and-errors.md",
+        "augment-extensions/coding-standards/csharp/rules/testing-and-tooling.md",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "docs/reports/csharp-cpp-gui-2026-11-29.md",
+        "module-development.md",
+        "tests/csharp-module.test.ts",
+        "tests/unit/commands/update.test.ts",
+        "vitest.config.ts"
       ],
       "dependencies": []
     },
@@ -703,7 +731,8 @@
         "bd-7u43",
         "bd-c932",
         "bd-lprz",
-        "bd-axqz"
+        "bd-axqz",
+        "bd-1d5q"
       ],
       "relatedRules": [
         "module-development.md",
@@ -726,7 +755,36 @@
         "openspec/changes/archive/2026-11-27-automatic-module-rule-refresh/design.md",
         "openspec/changes/archive/2026-11-27-automatic-module-rule-refresh/specs/automatic-module-context/spec.md",
         "openspec/changes/archive/2026-11-27-automatic-module-rule-refresh/tasks.md",
-        "tests/automatic-module-context.test.ts"
+        "tests/automatic-module-context.test.ts",
+        ".gitattributes",
+        "augment-extensions/coding-standards/csharp/CHANGELOG.md",
+        "augment-extensions/coding-standards/csharp/README.md",
+        "augment-extensions/coding-standards/csharp/examples/BatchReader.cs",
+        "augment-extensions/coding-standards/csharp/examples/CSharpExamples.csproj",
+        "augment-extensions/coding-standards/csharp/examples/NuGet.Config",
+        "augment-extensions/coding-standards/csharp/examples/Program.cs",
+        "augment-extensions/coding-standards/csharp/examples/Quantity.cs",
+        "augment-extensions/coding-standards/csharp/examples/README.md",
+        "augment-extensions/coding-standards/csharp/examples/Verification.cs",
+        "augment-extensions/coding-standards/csharp/metadata.json",
+        "augment-extensions/coding-standards/csharp/module.json",
+        "augment-extensions/coding-standards/csharp/rules/async-and-concurrency.md",
+        "augment-extensions/coding-standards/csharp/rules/baselines-and-organization.md",
+        "augment-extensions/coding-standards/csharp/rules/collections-linq-and-performance.md",
+        "augment-extensions/coding-standards/csharp/rules/naming-types-and-apis.md",
+        "augment-extensions/coding-standards/csharp/rules/nullability-and-contracts.md",
+        "augment-extensions/coding-standards/csharp/rules/reliability-and-security.md",
+        "augment-extensions/coding-standards/csharp/rules/resources-and-errors.md",
+        "augment-extensions/coding-standards/csharp/rules/testing-and-tooling.md",
+        "cli/MODULES.md",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "docs/reports/csharp-cpp-gui-2026-11-29.md",
+        "module-development.md",
+        "modules.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/csharp-module.test.ts",
+        "tests/unit/commands/update.test.ts",
+        "vitest.config.ts"
       ],
       "dependencies": []
     },
@@ -776,6 +834,87 @@
     }
   },
   "tasks": {
+    "bd-nxjn": {
+      "title": "Investigate module-search performance threshold repeatability",
+      "status": "open",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "docs/reports/csharp-cpp-gui-2026-11-29.md"
+      ],
+      "dependencies": []
+    },
+    "bd-nbei": {
+      "title": "Repair broad test runner selection and process-wrapper fixtures",
+      "status": "closed",
+      "relatedSpecs": [
+        "portable-cli-process-execution"
+      ],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "tests/unit/commands/update.test.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "vitest.config.ts",
+        "docs/reports/csharp-cpp-gui-2026-11-29.md"
+      ],
+      "dependencies": []
+    },
+    "bd-1d5q": {
+      "title": "Implement C# standards and verify C#/C++ terminal and package integration",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "terminal-manager",
+        "automatic-module-context",
+        "cross-platform/export-command",
+        "cross-platform/mirror-hook"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/coding-standards/csharp/CHANGELOG.md",
+        "augment-extensions/coding-standards/csharp/README.md",
+        "augment-extensions/coding-standards/csharp/examples/BatchReader.cs",
+        "augment-extensions/coding-standards/csharp/examples/CSharpExamples.csproj",
+        "augment-extensions/coding-standards/csharp/examples/NuGet.Config",
+        "augment-extensions/coding-standards/csharp/examples/Program.cs",
+        "augment-extensions/coding-standards/csharp/examples/Quantity.cs",
+        "augment-extensions/coding-standards/csharp/examples/README.md",
+        "augment-extensions/coding-standards/csharp/examples/Verification.cs",
+        "augment-extensions/coding-standards/csharp/metadata.json",
+        "augment-extensions/coding-standards/csharp/module.json",
+        "augment-extensions/coding-standards/csharp/rules/async-and-concurrency.md",
+        "augment-extensions/coding-standards/csharp/rules/baselines-and-organization.md",
+        "augment-extensions/coding-standards/csharp/rules/collections-linq-and-performance.md",
+        "augment-extensions/coding-standards/csharp/rules/naming-types-and-apis.md",
+        "augment-extensions/coding-standards/csharp/rules/nullability-and-contracts.md",
+        "augment-extensions/coding-standards/csharp/rules/reliability-and-security.md",
+        "augment-extensions/coding-standards/csharp/rules/resources-and-errors.md",
+        "augment-extensions/coding-standards/csharp/rules/testing-and-tooling.md",
+        "cli/MODULES.md",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "docs/reports/csharp-cpp-gui-2026-11-29.md",
+        "module-development.md",
+        "modules.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/csharp-module.test.ts",
+        "tests/unit/commands/update.test.ts",
+        "vitest.config.ts"
+      ],
+      "dependencies": []
+    },
     "bd-ssmx": {
       "title": "Clarify .augment budget handling for coordination and generated local state",
       "status": "open",
@@ -3015,6 +3154,282 @@
     }
   },
   "files": {
+    "tests/unit/commands/update.test.ts": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "tests/csharp-module.test.ts": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "docs/reports/csharp-cpp-gui-2026-11-29.md": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "cli/src/utils/__tests__/mcp-integration.test.ts": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/rules/testing-and-tooling.md": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/rules/resources-and-errors.md": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/rules/reliability-and-security.md": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/rules/nullability-and-contracts.md": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/rules/naming-types-and-apis.md": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/rules/collections-linq-and-performance.md": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/rules/baselines-and-organization.md": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/rules/async-and-concurrency.md": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/module.json": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/metadata.json": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/examples/Verification.cs": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/examples/README.md": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/examples/Quantity.cs": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/examples/Program.cs": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/examples/NuGet.Config": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/examples/CSharpExamples.csproj": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/examples/BatchReader.cs": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/README.md": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/csharp/CHANGELOG.md": {
+      "createdBy": "bd-1d5q",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
     "tests/cpp-module.test.ts": {
       "createdBy": "bd-m02e",
       "modifiedBy": [
@@ -3042,7 +3457,8 @@
     "module-development.md": {
       "createdBy": "bd-m02e",
       "modifiedBy": [
-        "bd-m02e"
+        "bd-m02e",
+        "bd-1d5q"
       ],
       "governedBy": [],
       "rulesApplied": [
@@ -4346,7 +4762,8 @@
         "bd-lluw",
         "bd-fa9h",
         "bd-m02e",
-        "bd-rx6f"
+        "bd-rx6f",
+        "bd-1d5q"
       ],
       "governedBy": [
         "terminal-manager",
@@ -4429,7 +4846,8 @@
       "modifiedBy": [
         "bd-lluw",
         "bd-m83j",
-        "bd-m02e"
+        "bd-m02e",
+        "bd-1d5q"
       ],
       "governedBy": [
         "terminal-manager"
@@ -5365,7 +5783,8 @@
         "bd-vqje",
         "bd-hzwa",
         "bd-rx6f",
-        "bd-tlbp"
+        "bd-tlbp",
+        "bd-1d5q"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -5879,7 +6298,8 @@
         "bd-vqje",
         "bd-hzwa",
         "bd-rx6f",
-        "bd-tlbp"
+        "bd-tlbp",
+        "bd-1d5q"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -5924,7 +6344,8 @@
         "bd-veui",
         "bd-2zfk",
         "bd-ryya",
-        "bd-m02e"
+        "bd-m02e",
+        "bd-1d5q"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -6125,7 +6546,8 @@
     "vitest.config.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-6dd52bd3"
+        "bd-6dd52bd3",
+        "bd-1d5q"
       ],
       "governedBy": [
         "testing/functional-tests"
@@ -6454,7 +6876,8 @@
         "bd-veui",
         "bd-m02e",
         "bd-vqje",
-        "bd-rx6f"
+        "bd-rx6f",
+        "bd-1d5q"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -6483,7 +6906,8 @@
         "bd-veui",
         "bd-m02e",
         "bd-vqje",
-        "bd-rx6f"
+        "bd-rx6f",
+        "bd-1d5q"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -6966,7 +7390,8 @@
       "modifiedBy": [
         "bd-b51a",
         "bd-9e92",
-        "bd-m02e"
+        "bd-m02e",
+        "bd-1d5q"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -7160,7 +7585,8 @@
       "createdBy": "bd-fa9h",
       "modifiedBy": [
         "bd-fa9h",
-        "bd-7u43"
+        "bd-7u43",
+        "bd-1d5q"
       ],
       "governedBy": [
         "automatic-module-context"

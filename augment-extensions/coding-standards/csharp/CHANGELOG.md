@@ -1,0 +1,9 @@
+# Changelog
+
+## 1.0.0 - 2026-11-29
+
+- Added eight version-aware C#/.NET language guidance files with primary references.
+- Added complete net8.0/C# 12 examples and a dependency-free behavior harness.
+- Added canonical metadata for dynamic CLI/GUI discovery, literal language-name
+  searches, static assets, linking, exports, mirrors and package distribution.
+- Kept C#, C++, C and Q# independently addressable.

@@ -6,7 +6,7 @@ const os = require('os');
 const cp = require('child_process');
 const assert = require('assert');
 const crypto = require('crypto');
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp'];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp'];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
 function check(name, callback) { const value = callback(); checks.push(name); return value; }
@@ -30,7 +30,7 @@ async function verify(consumer, packageRoot) {
   });
   const listed = check('recent canonical additions packaged and discoverable', () => JSON.parse(command(['list', '--json']).stdout));
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
-  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]]]) {
+  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]]]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
   }
   const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
@@ -41,7 +41,8 @@ async function verify(consumer, packageRoot) {
     for (const [id, assets] of [
       [expected[3], ['schemas/contracts.schema.json', 'templates/agent.json', 'examples/loop.cjs', 'examples/graphs.cjs', 'scripts/validate.cjs']],
       [expected[2], ['schemas/config.schema.json', 'runtime/contracts.d.ts', 'examples/config.json']],
-      [expected[5], ['rules/ownership-and-lifetime.md', 'examples/CMakeLists.txt', 'examples/ownership.cpp', 'examples/quantity.hpp']]
+      [expected[5], ['rules/ownership-and-lifetime.md', 'examples/CMakeLists.txt', 'examples/ownership.cpp', 'examples/quantity.hpp']],
+      [expected[6], ['rules/async-and-concurrency.md', 'examples/CSharpExamples.csproj', 'examples/NuGet.Config', 'examples/Program.cs', 'examples/Verification.cs']]
     ]) {
       const module = modules.find(m => m.fullName === id);
       for (const asset of assets) assert(getGuiModuleAssets(module).includes(asset), `Missing packaged guidance ${id}/${asset}`);
@@ -57,6 +58,12 @@ async function verify(consumer, packageRoot) {
     const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
     assert.strictEqual(calculateModuleCharacterCount(cpp.path), manifest.augment.characterCount);
     assert(command(['show', expected[5], 'rules/ownership-and-lifetime.md', '--format', 'text']).stdout.includes('Make each resource'));
+    command(['validate', expected[6]]);
+    const csharp = modules.find(m => m.fullName === expected[6]);
+    const csharpManifest = JSON.parse(fs.readFileSync(path.join(csharp.path, 'module.json'), 'utf8'));
+    for (const file of csharpManifest.files) assert(fs.statSync(path.join(csharp.path, file)).isFile(), `Unshipped C# file: ${file}`);
+    assert.strictEqual(calculateModuleCharacterCount(csharp.path), csharpManifest.augment.characterCount);
+    assert(command(['show', expected[6], 'rules/async-and-concurrency.md', '--format', 'text']).stdout.includes('# Async, cancellation and concurrency'));
   });
   const logs = [], errors = [];
   const originalLog = console.log, originalError = console.error;
@@ -97,6 +104,27 @@ async function verify(consumer, packageRoot) {
     assert.deepStrictEqual(read().modules[0], initial[0]);
     assert(read().modules.some(m => m.name === expected[5]));
   });
+  let csharpCheckboxes = 0;
+  await session([
+    { action: 'search' }, { searchTerm: 'C#' }, { linkNow: true }, { selectedModules: [expected[6]] }, { confirm: true },
+    { action: 'search' }, { searchTerm: 'c-sharp' }, { linkNow: true }, { selectedModules: [expected[6]] }, { action: 'exit' }
+  ], questions => {
+    const checkbox = questions.find(q => q.name === 'selectedModules');
+    if (checkbox && ++csharpCheckboxes === 2) assert(checkbox.choices.find(c => c.value === expected[6]).checked);
+  });
+  check('installed C# filtered GUI mutation and refresh retain C++ and pinned Python', () => {
+    assert.strictEqual(csharpCheckboxes, 2);
+    assert.deepStrictEqual(read().modules[0], initial[0]);
+    assert(read().modules.some(m => m.name === expected[5]));
+    assert(read().modules.some(m => m.name === expected[6]));
+    assert(read().settings.custom);
+  });
+  await session([{ action: 'search' }, { searchTerm: 'C#' }, { linkNow: true }, { selectedModules: [] }, { confirm: true }, { action: 'exit' }]);
+  check('installed GUI independently removes C# and retains C++', () => {
+    assert(!read().modules.some(m => m.name === expected[6]));
+    assert(read().modules.some(m => m.name === expected[5]));
+  });
+  command(['link', expected[6]]);
   command(['link', 'coding-standards/c']);
   command(['link', expected[5]]);
   check('installed repeated links and C coexistence', () => {
@@ -143,7 +171,7 @@ async function verify(consumer, packageRoot) {
   check('four exports remain deterministic and static', () => {
     assert.deepStrictEqual(targets.map(file => fs.readFileSync(path.join(consumer, file), 'utf8')), before);
     assert(before.every(body => !body.includes('deterministic-offline-fixture')));
-    assert(before.every(body => body.includes('# Ownership and lifetime') && body.includes('# Concurrency and deterministic lifetime')));
+    assert(before.every(body => body.includes('# Ownership and lifetime') && body.includes('# Concurrency and deterministic lifetime') && body.includes('# Nullability and input contracts') && body.includes('# Async, cancellation and concurrency')));
     assert(before.every(body => !/bd-[a-z0-9]+/.test(body)));
     assert(before.every(body => ['tasks/list', 'tasks/get', 'dependencies/list', 'status/get'].every(operation => body.includes(operation))));
   });
@@ -173,6 +201,23 @@ async function verify(consumer, packageRoot) {
   command(['unlink', expected[5]]);
   check('installed C++ unlink preserves C and pinned language state', () => {
     assert(!read().modules.some(m => m.name === expected[5]));
+    assert(read().modules.some(m => m.name === 'coding-standards/c'));
+    assert.deepStrictEqual(read().modules[0], initial[0]);
+    assert(read().modules.some(m => m.name === expected[6]));
+  });
+  command(['link', expected[6], '--mirror', 'all']);
+  check('installed C# mirrors contain all eight guidance files for every tool', () => {
+    const module = discoverModules().find(m => m.fullName === expected[6]);
+    const titles = module.rules.map(file => fs.readFileSync(path.join(module.path, 'rules', file), 'utf8').split('\n')[0]);
+    const mirrors = JSON.parse(fs.readFileSync(path.join(consumer, '.augment/coordination.json'), 'utf8')).mirrors[expected[6]];
+    for (const tool of ['claude-code', 'cursor', 'windsurf', 'copilot']) {
+      const body = mirrors.filter(entry => entry.tool === tool).map(entry => fs.readFileSync(path.join(consumer, entry.targetPath), 'utf8')).join('\n');
+      for (const title of titles) assert(body.includes(title), `Missing ${title} in installed ${tool} mirror`);
+    }
+  });
+  command(['unlink', expected[6]]);
+  check('installed C# unlink preserves C and pinned Python', () => {
+    assert(!read().modules.some(m => m.name === expected[6]));
     assert(read().modules.some(m => m.name === 'coding-standards/c'));
     assert.deepStrictEqual(read().modules[0], initial[0]);
   });

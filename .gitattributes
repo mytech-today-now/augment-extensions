@@ -2,3 +2,4 @@
 augment-extensions/workflows/agent-engineering/** text eol=lf
 augment-extensions/workflows/decision-layer/** text eol=lf
 augment-extensions/coding-standards/cpp/** text eol=lf
+augment-extensions/coding-standards/csharp/** text eol=lf

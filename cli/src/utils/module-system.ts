@@ -1184,6 +1184,8 @@ const PROJECT_AGNOSTIC_SCAN_EXTENSIONS = new Set([
   '.py',
   '.go',
   '.c',
+  '.cs',
+  '.csproj',
   '.C',
   '.cpp',
   '.cc',
@@ -1202,6 +1204,7 @@ const PROJECT_AGNOSTIC_SCAN_EXTENSIONS = new Set([
 
 const PROJECT_AGNOSTIC_SCAN_FILENAMES = new Set([
   'Makefile',
+  'NuGet.Config',
   'LICENSE',
   'VERSION',
   '.gitignore'

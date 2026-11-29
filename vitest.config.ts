@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 import path from 'path';
 
 export default defineConfig({
@@ -14,6 +14,12 @@ export default defineConfig({
     include: [
       'tests/**/*.test.ts',
       'cli/src/utils/__tests__/**/*.test.ts'
+    ],
+    // These fixtures use Jest and remain covered by npm test.
+    exclude: [
+      ...configDefaults.exclude,
+      'cli/src/utils/__tests__/decision-runner-hosts.test.ts',
+      'cli/src/utils/__tests__/init-jev.test.ts'
     ],
     coverage: {
       provider: 'v8',

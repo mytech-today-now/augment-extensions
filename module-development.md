@@ -140,6 +140,8 @@ Language or framework-specific coding standards.
 
 For a flat guidance module with synchronized metadata and dependency-free compiled examples, see [C++ Coding Standards](augment-extensions/coding-standards/cpp/README.md). Its CMake/CTest build stays outside the shipped module, and its contract tests run through the existing Vitest command.
 
+[C# Coding Standards](augment-extensions/coding-standards/csharp/README.md) follows the same flat loading contract with a complete .NET project and dependency-free behavior harness. Its example build uses an external artifacts path. Language-name punctuation and useful aliases belong in metadata tags, while canonical IDs remain filesystem-safe. Both modules are discovered by the terminal manager without a registry change.
+
 **Examples**: `typescript`, `python`, `react`
 
 **Typical contents**:

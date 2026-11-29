@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { EventEmitter } from 'events';
-import { spawn } from 'child_process';
+import { spawnCommand } from '../process';
 import { vi } from 'vitest';
 import {
   addMCPServer,
@@ -14,12 +14,12 @@ import {
   UNSUPPORTED_MCP_TRANSPORT_MESSAGE,
 } from '../mcp-integration';
 
-vi.mock('child_process', () => ({
-  spawn: vi.fn(),
-  execSync: vi.fn(),
+vi.mock('../process', () => ({
+  spawnCommand: vi.fn(),
+  spawnCommandSync: vi.fn(),
 }));
 
-const mockSpawn = vi.mocked(spawn);
+const mockSpawn = vi.mocked(spawnCommand);
 
 type MockChildProcess = EventEmitter & {
   stdout: EventEmitter;

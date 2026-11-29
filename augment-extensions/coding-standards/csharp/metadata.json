@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "name": "csharp-standards",
+  "displayName": "C# Coding Standards",
+  "description": "Version-aware C# and .NET guidance for baselines, types, nullability, resource lifetime, async cancellation, LINQ, reliability, security, and testing, with runnable net8.0 examples.",
+  "type": "coding-standards",
+  "language": "csharp",
+  "tags": ["csharp", "c#", "c sharp", "c-sharp", "dotnet", ".net", "coding-standards", "nullable", "async", "linq", "testing", "security"],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 49920,
+  "lastUpdated": "2026-11-29",
+  "files": {
+    "rules": [
+      "baselines-and-organization.md",
+      "naming-types-and-apis.md",
+      "nullability-and-contracts.md",
+      "resources-and-errors.md",
+      "async-and-concurrency.md",
+      "collections-linq-and-performance.md",
+      "reliability-and-security.md",
+      "testing-and-tooling.md"
+    ],
+    "examples": [
+      "README.md",
+      "CSharpExamples.csproj",
+      "NuGet.Config",
+      "Quantity.cs",
+      "BatchReader.cs",
+      "Program.cs",
+      "Verification.cs"
+    ],
+    "documentation": ["README.md", "CHANGELOG.md"]
+  }
+}

@@ -19,6 +19,23 @@ Use `augx gui` to search canonical module metadata, inspect guidance and templat
 
 ## Coding Standards
 
+### C# Coding Standards
+- **Module**: `coding-standards/csharp`
+- **Version**: 1.0.0
+- **Character Count**: ~49,920
+- **Description**: Version-aware C# and .NET guidance for baselines, types, nullability, resource lifetime, async cancellation, LINQ, reliability, security, and testing, with runnable net8.0 examples.
+- **Contents**: Eight flat rules, synchronized metadata, changelog, complete net8.0/C# 12 examples and a dependency-free behavior harness.
+
+**Usage**:
+
+```sh
+augx link coding-standards/csharp
+augx show coding-standards/csharp
+augx gui
+```
+
+Search C#, csharp, C sharp or c-sharp in the terminal manager. C++ remains independently linkable through `coding-standards/cpp`. See the [C# module guide](augment-extensions/coding-standards/csharp/README.md) for example prerequisites, commands and limitations. Static guidance requires no .NET SDK.
+
 ### C++ Coding Standards
 - **Module**: `coding-standards/cpp`
 - **Version**: 1.0.0

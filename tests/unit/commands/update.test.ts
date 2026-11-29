@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mkdir, readFile, rm, writeFile } from 'fs/promises';
-import { execSync } from 'child_process';
+import { spawnCommandSync } from '@cli/utils/process';
 import { join, resolve } from 'path';
 import { updateCommand } from '@cli/commands/update';
 import { TestEnvironment, type TestProject } from '../../helpers/test-env';
@@ -43,8 +43,8 @@ vi.mock('chalk', () => {
   };
 });
 
-vi.mock('child_process', () => ({
-  execSync: vi.fn()
+vi.mock('@cli/utils/process', () => ({
+  spawnCommandSync: vi.fn()
 }));
 
 vi.mock('fs', async () => {
@@ -241,13 +241,15 @@ describe('updateCommand', () => {
 
   it('keeps the CLI update path on the existing semver branch', async () => {
     testState.packageJsonVersion = '1.0.0+build.1';
-    vi.mocked(execSync).mockReturnValue('1.0.0+build.2' as any);
+    vi.mocked(spawnCommandSync).mockReturnValue({
+      status: 0, stdout: '1.0.0+build.2', stderr: '', signal: null, pid: 0, output: []
+    });
 
     await updateCommand({ cli: true });
 
-    expect(vi.mocked(execSync)).toHaveBeenCalledTimes(1);
-    expect(String(vi.mocked(execSync).mock.calls[0][0])).toContain(
-      'npm view @mytechtoday/augment-extensions version'
+    expect(spawnCommandSync).toHaveBeenCalledTimes(1);
+    expect(spawnCommandSync).toHaveBeenCalledWith(
+      'npm', ['view', '@mytechtoday/augment-extensions', 'version'], { encoding: 'utf-8' }
     );
     expect(readOutput()).toContain('CLI is already up to date (v1.0.0+build.1)');
   });

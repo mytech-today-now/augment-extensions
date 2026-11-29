@@ -203,7 +203,7 @@ A module is a directory under `augment-extensions/` with a `module.json` manifes
 
 Four module categories exist:
 
-- **coding-standards** - language- or framework-specific guidance. Currently shipped: Bash, C, C++, CSS, Go, HTML, HTML+CSS+JS, Java, JavaScript, Perl, PHP, PowerShell, Python, Q, React, Spring Framework and Spring Boot, TypeScript.
+- **coding-standards** - language- or framework-specific guidance. Currently shipped: Bash, C, C#, C++, CSS, Go, HTML, HTML+CSS+JS, Java, JavaScript, Perl, PHP, PowerShell, Python, Q, React, Spring Framework and Spring Boot, TypeScript.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), MCP, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with its own vendor and domain palettes.
 - **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.
@@ -211,6 +211,8 @@ Four module categories exist:
 The [Agent Engineering workflow](augment-extensions/workflows/agent-engineering/README.md) covers scoped agents, harnesses, bounded loops, and dependency graphs with validated contracts and runnable deterministic local examples. Link it with `augx link workflows/agent-engineering` from a checkout or package that contains the module.
 
 The [C++ Coding Standards](augment-extensions/coding-standards/cpp/README.md) module covers ownership, APIs, errors, the standard library, templates, concurrency, builds, testing, security, and performance. Link it with `augx link coding-standards/cpp`; its dependency-free examples use C++17. The C module remains independently available for C code.
+
+The [C# Coding Standards](augment-extensions/coding-standards/csharp/README.md) module covers .NET baselines, APIs, nullability, resource ownership, async cancellation, LINQ, security and testing, with dependency-free net8.0/C# 12 examples. Link it with `augx link coding-standards/csharp`. In `augx gui`, search C#, csharp, C sharp or c-sharp; search C++ or cpp for the separate C++ module. Both support details, static source assets and independent link/unlink without a compiler or SDK. Already configured context hooks recognize .cs/.csproj and common C++ source/header paths; linking guidance does not install those hooks.
 
 The [Decision Layer workflow](augment-extensions/workflows/decision-layer/README.md) adds an optional TypeSafe integration with project-local software setup, eleven typed decision capabilities, bounded local workers, independent artifact verification, recovery, and labeled evaluation. Link it with `augx link workflows/decision-layer` and explicitly run setup. To enable selective native chat judgments once, use `augx decision setup --host codex --automatic --requests 6` (or `--host claude-code`) after reviewing the dry-run and public-data consent. Restart and trust/approve the project in the host. Saved runtime policy controls requests; ordinary discovery and static exports do not activate it. See the module guide for exact host support, fixtures, verification gaps, limits and removal.
 
@@ -1105,7 +1107,7 @@ The curated root index is `modules.md`. The generated CLI catalog is `cli/MODULE
 
 ### coding-standards
 
-`bash`, `c`, `cpp`, `css`, `go`, `html`, `html-css-js`, `java`, `javascript`, `perl`, `php`, `powershell`, `python`, `q-sharp`, `react`, `spring`, `typescript`.
+`bash`, `c`, `cpp`, `csharp`, `css`, `go`, `html`, `html-css-js`, `java`, `javascript`, `perl`, `php`, `powershell`, `python`, `q-sharp`, `react`, `spring`, `typescript`.
 
 ### domain-rules
 

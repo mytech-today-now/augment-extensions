@@ -5,9 +5,9 @@ The root `VERSION` file is the authoritative workspace version. Use semantic ver
 - **Major**: incompatible changes to the public CLI or package behavior.
 - **Minor**: backward-compatible commands, options, capabilities, or other features.
 - **Patch**: backward-compatible fixes and documentation-only corrections.
-- **Prerelease**: a release candidate or other explicitly unstable build, such as `3.5.1-rc.1`.
+- **Prerelease**: a release candidate or other explicitly unstable build, such as `3.6.0-rc.1`.
 
-The 3.5.1 release contains backward-compatible fixes and documentation corrections after 3.5.0, so it increments the patch version.
+The 3.6.0 release adds the backward-compatible first-chat Jev connection check after 3.5.1, so it increments the minor version.
 
 ## Synchronized files
 

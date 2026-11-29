@@ -8,10 +8,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.6.0] - 2026-11-28
+
 ### Added
 
 - Automatic Jev setup schedules a one-time first-chat connection check through owned Codex and Claude Code startup/prompt hooks and a fixed-input `verify_chat` MCP tool
 - Init and doctor explain pending, saved successful, or failed chat checks; the check uses at most one request from the existing automatic allowance and does not silently retry
+
+### Improved
+
+- Replace the unexplained ordinary-chat selection gate with first-chat connection status and a clear next step
+- Let successful ordinary chat judgments complete the connection check without an additional synthetic request
+- Preserve cumulative request usage, selected data scope, unrelated host settings, and edited owned files during setup and removal
+- Ship Decision Layer 1.3.0 with updated guidance, typed check status, and matching module catalogs
 
 ## [3.5.1] - 2026-11-28
 

@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add a repository implementation prompt for a proposed Playwright module, including module content, CLI and GUI integration, and validation requirements
+
+### Fixed
+
+- Stop tracking generated Codex and Claude Code hook files with machine-specific executable paths; preserve local copies and document setup for each checkout
+
 ## [3.6.1] - 2026-11-28
 
 ### Improved

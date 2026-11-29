@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-29T09:03:46.440Z",
+  "lastUpdated": "2026-11-29T09:19:28.484Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -735,7 +735,8 @@
         "bd-c932",
         "bd-lprz",
         "bd-axqz",
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-ue0e"
       ],
       "relatedRules": [
         "module-development.md",
@@ -3158,6 +3159,27 @@
         "ai-prompts/jest.md"
       ],
       "dependencies": []
+    },
+    "bd-ue0e": {
+      "title": "Finalize pending Playwright prompt and keep host hooks local",
+      "status": "closed",
+      "relatedSpecs": [
+        "automatic-module-context"
+      ],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".gitignore",
+        ".claude/settings.json",
+        ".codex/hooks.json",
+        "ai-prompts/playwright.md",
+        "README.md",
+        "CHANGELOG.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -4710,7 +4732,8 @@
         "bd-zwo0",
         "bd-veui",
         "bd-2zfk",
-        "bd-ryya"
+        "bd-ryya",
+        "bd-ue0e"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -5616,7 +5639,8 @@
     ".gitignore": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-9e92"
+        "bd-9e92",
+        "bd-ue0e"
       ],
       "governedBy": [
         "workflows/decision-layer"
@@ -5937,7 +5961,8 @@
         "bd-tlbp",
         "bd-1d5q",
         "bd-1ko6",
-        "bd-eyon"
+        "bd-eyon",
+        "bd-ue0e"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6454,7 +6479,8 @@
         "bd-tlbp",
         "bd-1d5q",
         "bd-1ko6",
-        "bd-eyon"
+        "bd-eyon",
+        "bd-ue0e"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -6502,7 +6528,8 @@
         "bd-m02e",
         "bd-1d5q",
         "bd-eyon",
-        "bd-tlbp"
+        "bd-tlbp",
+        "bd-ue0e"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8555,6 +8582,16 @@
       "governedBy": [],
       "rulesApplied": [
         "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "ai-prompts/playwright.md": {
+      "createdBy": "bd-ue0e",
+      "modifiedBy": [
+        "bd-ue0e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
         "no-em-dash.md"
       ]
     }

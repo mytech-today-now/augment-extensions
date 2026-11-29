@@ -3161,6 +3161,19 @@
         ".augment/coordination.json"
       ],
       "dependencies": []
+    },
+    "bd-7efr": {
+      "title": "Create Jest module and GUI implementation prompt",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "ai-prompts/jest.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -8552,6 +8565,17 @@
         "module-development.md",
         "no-em-dash.md",
         "character-count-management.md"
+      ]
+    },
+    "ai-prompts/jest.md": {
+      "createdBy": "bd-7efr",
+      "modifiedBy": [
+        "bd-7efr"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
       ]
     }
   }

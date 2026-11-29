@@ -1,14 +1,299 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-29T07:33:30.106Z",
+  "lastUpdated": "2026-11-29",
   "specs": {
-    "first-chat-jev-check": {"path":"openspec/changes/first-chat-jev-check/proposal.md","status":"active","relatedTasks":["bd-veui","bd-hufl","bd-2zfk"],"relatedRules":["module-development.md","no-em-dash.md"],"affectedFiles":[".agents/skills/augx-judgments/SKILL.md",".augment/coordination.json",".beads/issues.jsonl",".codex/config.toml","CHANGELOG.md","README.md","augment-extensions/workflows/decision-layer/README.md","augment-extensions/workflows/decision-layer/installation/augx-judgments/SKILL.md","augment-extensions/workflows/decision-layer/module.json","augment-extensions/workflows/decision-layer/rules/02-operation.md","augment-extensions/workflows/decision-layer/runtime/automatic.cjs","augment-extensions/workflows/decision-layer/runtime/chat-install.cjs","augment-extensions/workflows/decision-layer/runtime/chat-server.cjs","augment-extensions/workflows/decision-layer/runtime/contracts.d.ts","augment-extensions/workflows/decision-layer/runtime/first-chat.cjs","augment-extensions/workflows/decision-layer/runtime/install.cjs","augment-extensions/workflows/decision-layer/sources.md","cli/MODULES.md","cli/src/commands/decision.ts","cli/src/utils/__tests__/init-jev.test.ts","cli/src/utils/init-jev.ts","modules.md","openspec/changes/first-chat-jev-check/design.md","openspec/changes/first-chat-jev-check/proposal.md","openspec/changes/first-chat-jev-check/specs/decision-layer/spec.md","openspec/changes/first-chat-jev-check/tasks.md","openspec/specs/decision-layer/spec.md","tests/decision-chat.test.ts"],"dependencies":["workflows/decision-layer"]},
-    "jev-init-onboarding": {"path":"openspec/archive/jev-init-onboarding/proposal.md","status":"archived","relatedTasks":["bd-b9h2"],"relatedRules":["module-development.md","no-em-dash.md"],"affectedFiles":[".augment/coordination.json",".beads/issues.jsonl","README.md","modules.md","cli/MODULES.md","augment-extensions/workflows/decision-layer/README.md","augment-extensions/workflows/decision-layer/module.json","augment-extensions/workflows/decision-layer/runtime/chat-install.cjs","augment-extensions/workflows/decision-layer/runtime/cli.cjs","augment-extensions/workflows/decision-layer/runtime/decisions.cjs","augment-extensions/workflows/decision-layer/runtime/install.cjs","cli/src/cli.ts","cli/src/commands/__tests__/init.test.ts","cli/src/commands/decision.ts","cli/src/commands/init.ts","cli/src/utils/__tests__/decision-runner-hosts.test.ts","cli/src/utils/__tests__/init-jev.test.ts","cli/src/utils/decision-runner.ts","cli/src/utils/init-jev.ts","tests/decision-chat.test.ts","tests/decision-layer.test.ts","openspec/specs/decision-layer/spec.md","openspec/archive/jev-init-onboarding/proposal.md","openspec/archive/jev-init-onboarding/specs/decision-layer/spec.md","openspec/archive/jev-init-onboarding/tasks.md","docs/followups/jev-init-host-and-provider-verification.prompt.md"],"dependencies":[]},
-    "cli-version": {"path":"openspec/specs/cli-version/spec.md","status":"active","relatedTasks":["bd-ilua","bd-1ybt","bd-8crj","bd-x55u","bd-zwo0","bd-2zfk","bd-ryya"],"relatedRules":["module-development.md","no-em-dash.md"],"affectedFiles":[".augment/coordination.json",".beads/issues.jsonl","AGENTS.md","README.md","cli/docs/GUI_CONFIGURATION.md","cli/src/cli.ts","cli/src/commands/gui-module-manager.ts","cli/src/utils/version.ts","openspec/specs/cli-version/spec.md","openspec/archive/add-cli-version-command/proposal.md","openspec/archive/add-cli-version-command/specs/cli-version/spec.md","openspec/archive/add-cli-version-command/tasks.md","CHANGELOG.md","VERSION","package.json","package-lock.json","docs/NPM_PUBLISHING.md","VERSIONING.md","scripts/version-sync.cjs","tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md","tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md","tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc","tests/fixtures/cross-platform-e2e/goldens/windsurfrules"],"dependencies":[]},
-    "wsl-install": {"path":"openspec/specs/wsl-install/spec.md","status":"active","relatedTasks":["bd-wz54"],"relatedRules":["module-development.md","no-em-dash.md"],"affectedFiles":[".augment/coordination.json",".beads/issues.jsonl","README.md","package.json","scripts/check-wsl-augx.sh","openspec/specs/wsl-install/spec.md","openspec/changes/archive/2026-11-27-wsl-augx-install/proposal.md","openspec/changes/archive/2026-11-27-wsl-augx-install/specs/wsl-install/spec.md","openspec/changes/archive/2026-11-27-wsl-augx-install/tasks.md"],"dependencies":[]},
-    "wsl-augx-install": {"path":"openspec/changes/archive/2026-11-27-wsl-augx-install/proposal.md","status":"archived","relatedTasks":["bd-wz54"],"relatedRules":["module-development.md","no-em-dash.md"],"affectedFiles":[".augment/coordination.json",".beads/issues.jsonl","README.md","package.json","scripts/check-wsl-augx.sh","openspec/specs/wsl-install/spec.md","openspec/changes/archive/2026-11-27-wsl-augx-install/proposal.md","openspec/changes/archive/2026-11-27-wsl-augx-install/specs/wsl-install/spec.md","openspec/changes/archive/2026-11-27-wsl-augx-install/tasks.md"],"dependencies":[]},
-    "terminal-manager": {"path":"openspec/specs/terminal-manager/spec.md","status":"active","relatedTasks":["bd-lluw","bd-zqy2","bd-m83j","bd-l5wr","bd-ryya"],"relatedRules":["module-development.md","no-em-dash.md"],"affectedFiles":[".augment/coordination.json",".beads/issues.jsonl","README.md","cli/MODULES.md","cli/docs/GUI_ARCHITECTURE.md","cli/docs/GUI_CONFIGURATION.md","cli/src/cli.ts","cli/src/commands/__tests__/gui-repo-filtering.test.ts","cli/src/commands/__tests__/gui.test.ts","cli/src/commands/decision.ts","cli/src/commands/gui-decision.ts","cli/src/commands/gui-module-manager.ts","cli/src/commands/gui.ts","cli/src/commands/link.ts","cli/src/commands/search.ts","cli/src/commands/unlink.ts","cli/src/types/gui.ts","cli/src/utils/decision-runner.ts","cli/src/utils/gui-helpers.ts","cli/src/utils/module-system.ts","cli/src/utils/modules-catalog.ts","docs/reports/gui-integration-2026-11-26.md","docs/reports/gui-windows-test-reliability-follow-up.md","modules.md","openspec/archive/integrate-gui-modules/proposal.md","openspec/archive/integrate-gui-modules/specs/terminal-manager/spec.md","openspec/archive/integrate-gui-modules/tasks.md","openspec/specs/terminal-manager/spec.md","scripts/verify-gui-package.cjs","tests/decision-bridge.test.ts","tests/gui-decision.test.ts","tests/gui-integration.test.ts","cli/src/utils/extensions-config.ts","docs/reports/gui-integration-2026-11-27.md","augment-extensions/workflows/cross-platform/module.json","augment-extensions/workflows/cross-platform/README.md","augment-extensions/workflows/cross-platform/rules/export-guide.md","augment-extensions/workflows/cross-platform/rules/mirror-guide.md","augment-extensions/workflows/cross-platform/rules/drift-resolution.md","augment-extensions/workflows/cross-platform/examples/end-to-end-session.md","package.json"],"dependencies":[]},
-    "workflows/decision-layer": {"path":"openspec/specs/decision-layer/spec.md","status":"active","relatedTasks":["bd-9e92","bd-758d","bd-8e46","bd-in32","bd-7xrc","bd-x55u","bd-yab9","bd-veui","bd-hufl","bd-2zfk"],"relatedRules":["module-development.md","no-em-dash.md"],"affectedFiles":["augment-extensions/workflows/decision-layer/**","cli/src/commands/decision.ts","cli/src/cli.ts","tests/decision-layer.test.ts","package.json",".augment/coordination.json",".beads/issues.jsonl","README.md","augment-extensions/workflows/decision-layer/README.md","augment-extensions/workflows/decision-layer/installation/augx-judgments/SKILL.md","augment-extensions/workflows/decision-layer/module.json","augment-extensions/workflows/decision-layer/rules/02-operation.md","augment-extensions/workflows/decision-layer/runtime/automatic.cjs","augment-extensions/workflows/decision-layer/runtime/chat-install.cjs","augment-extensions/workflows/decision-layer/runtime/chat-server.cjs","augment-extensions/workflows/decision-layer/runtime/contracts.d.ts","augment-extensions/workflows/decision-layer/runtime/install.cjs","augment-extensions/workflows/decision-layer/schemas/automatic-input.schema.json","augment-extensions/workflows/decision-layer/schemas/config.schema.json","augment-extensions/workflows/decision-layer/sources.md","cli/MODULES.md","cli/docs/GUI_CONFIGURATION.md","cli/src/commands/gui-decision.ts","cli/src/utils/decision-runner.ts","docs/reports/decision-chat-2026-11-27.md","modules.md","openspec/changes/automatic-decision-chat/proposal.md","openspec/changes/automatic-decision-chat/specs/decision-layer/spec.md","openspec/changes/automatic-decision-chat/tasks.md","openspec/specs/decision-layer/spec.md","scripts/test-decision-layer.cjs","scripts/verify-decision-chat-hosts.cjs","scripts/verify-decision-package.cjs","tests/decision-chat.test.ts","tests/gui-decision.test.ts"],"dependencies":[]},
+    "first-chat-jev-check": {
+      "path": "openspec/changes/first-chat-jev-check/proposal.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-veui",
+        "bd-hufl",
+        "bd-2zfk"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".agents/skills/augx-judgments/SKILL.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".codex/config.toml",
+        "CHANGELOG.md",
+        "README.md",
+        "augment-extensions/workflows/decision-layer/README.md",
+        "augment-extensions/workflows/decision-layer/installation/augx-judgments/SKILL.md",
+        "augment-extensions/workflows/decision-layer/module.json",
+        "augment-extensions/workflows/decision-layer/rules/02-operation.md",
+        "augment-extensions/workflows/decision-layer/runtime/automatic.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/chat-install.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/chat-server.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/contracts.d.ts",
+        "augment-extensions/workflows/decision-layer/runtime/first-chat.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/install.cjs",
+        "augment-extensions/workflows/decision-layer/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/decision.ts",
+        "cli/src/utils/__tests__/init-jev.test.ts",
+        "cli/src/utils/init-jev.ts",
+        "modules.md",
+        "openspec/changes/first-chat-jev-check/design.md",
+        "openspec/changes/first-chat-jev-check/proposal.md",
+        "openspec/changes/first-chat-jev-check/specs/decision-layer/spec.md",
+        "openspec/changes/first-chat-jev-check/tasks.md",
+        "openspec/specs/decision-layer/spec.md",
+        "tests/decision-chat.test.ts"
+      ],
+      "dependencies": [
+        "workflows/decision-layer"
+      ]
+    },
+    "jev-init-onboarding": {
+      "path": "openspec/archive/jev-init-onboarding/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-b9h2"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "augment-extensions/workflows/decision-layer/README.md",
+        "augment-extensions/workflows/decision-layer/module.json",
+        "augment-extensions/workflows/decision-layer/runtime/chat-install.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/cli.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/decisions.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/install.cjs",
+        "cli/src/cli.ts",
+        "cli/src/commands/__tests__/init.test.ts",
+        "cli/src/commands/decision.ts",
+        "cli/src/commands/init.ts",
+        "cli/src/utils/__tests__/decision-runner-hosts.test.ts",
+        "cli/src/utils/__tests__/init-jev.test.ts",
+        "cli/src/utils/decision-runner.ts",
+        "cli/src/utils/init-jev.ts",
+        "tests/decision-chat.test.ts",
+        "tests/decision-layer.test.ts",
+        "openspec/specs/decision-layer/spec.md",
+        "openspec/archive/jev-init-onboarding/proposal.md",
+        "openspec/archive/jev-init-onboarding/specs/decision-layer/spec.md",
+        "openspec/archive/jev-init-onboarding/tasks.md",
+        "docs/followups/jev-init-host-and-provider-verification.prompt.md"
+      ],
+      "dependencies": []
+    },
+    "cli-version": {
+      "path": "openspec/specs/cli-version/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-ilua",
+        "bd-1ybt",
+        "bd-8crj",
+        "bd-x55u",
+        "bd-zwo0",
+        "bd-2zfk",
+        "bd-ryya"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "AGENTS.md",
+        "README.md",
+        "cli/docs/GUI_CONFIGURATION.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/gui-module-manager.ts",
+        "cli/src/utils/version.ts",
+        "openspec/specs/cli-version/spec.md",
+        "openspec/archive/add-cli-version-command/proposal.md",
+        "openspec/archive/add-cli-version-command/specs/cli-version/spec.md",
+        "openspec/archive/add-cli-version-command/tasks.md",
+        "CHANGELOG.md",
+        "VERSION",
+        "package.json",
+        "package-lock.json",
+        "docs/NPM_PUBLISHING.md",
+        "VERSIONING.md",
+        "scripts/version-sync.cjs",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules"
+      ],
+      "dependencies": []
+    },
+    "wsl-install": {
+      "path": "openspec/specs/wsl-install/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-wz54"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "package.json",
+        "scripts/check-wsl-augx.sh",
+        "openspec/specs/wsl-install/spec.md",
+        "openspec/changes/archive/2026-11-27-wsl-augx-install/proposal.md",
+        "openspec/changes/archive/2026-11-27-wsl-augx-install/specs/wsl-install/spec.md",
+        "openspec/changes/archive/2026-11-27-wsl-augx-install/tasks.md"
+      ],
+      "dependencies": []
+    },
+    "wsl-augx-install": {
+      "path": "openspec/changes/archive/2026-11-27-wsl-augx-install/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-wz54"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "package.json",
+        "scripts/check-wsl-augx.sh",
+        "openspec/specs/wsl-install/spec.md",
+        "openspec/changes/archive/2026-11-27-wsl-augx-install/proposal.md",
+        "openspec/changes/archive/2026-11-27-wsl-augx-install/specs/wsl-install/spec.md",
+        "openspec/changes/archive/2026-11-27-wsl-augx-install/tasks.md"
+      ],
+      "dependencies": []
+    },
+    "terminal-manager": {
+      "path": "openspec/specs/terminal-manager/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-lluw",
+        "bd-zqy2",
+        "bd-m83j",
+        "bd-l5wr",
+        "bd-ryya"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "cli/MODULES.md",
+        "cli/docs/GUI_ARCHITECTURE.md",
+        "cli/docs/GUI_CONFIGURATION.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/__tests__/gui-repo-filtering.test.ts",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "cli/src/commands/decision.ts",
+        "cli/src/commands/gui-decision.ts",
+        "cli/src/commands/gui-module-manager.ts",
+        "cli/src/commands/gui.ts",
+        "cli/src/commands/link.ts",
+        "cli/src/commands/search.ts",
+        "cli/src/commands/unlink.ts",
+        "cli/src/types/gui.ts",
+        "cli/src/utils/decision-runner.ts",
+        "cli/src/utils/gui-helpers.ts",
+        "cli/src/utils/module-system.ts",
+        "cli/src/utils/modules-catalog.ts",
+        "docs/reports/gui-integration-2026-11-26.md",
+        "docs/reports/gui-windows-test-reliability-follow-up.md",
+        "modules.md",
+        "openspec/archive/integrate-gui-modules/proposal.md",
+        "openspec/archive/integrate-gui-modules/specs/terminal-manager/spec.md",
+        "openspec/archive/integrate-gui-modules/tasks.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/decision-bridge.test.ts",
+        "tests/gui-decision.test.ts",
+        "tests/gui-integration.test.ts",
+        "cli/src/utils/extensions-config.ts",
+        "docs/reports/gui-integration-2026-11-27.md",
+        "augment-extensions/workflows/cross-platform/module.json",
+        "augment-extensions/workflows/cross-platform/README.md",
+        "augment-extensions/workflows/cross-platform/rules/export-guide.md",
+        "augment-extensions/workflows/cross-platform/rules/mirror-guide.md",
+        "augment-extensions/workflows/cross-platform/rules/drift-resolution.md",
+        "augment-extensions/workflows/cross-platform/examples/end-to-end-session.md",
+        "package.json"
+      ],
+      "dependencies": []
+    },
+    "workflows/decision-layer": {
+      "path": "openspec/specs/decision-layer/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-9e92",
+        "bd-758d",
+        "bd-8e46",
+        "bd-in32",
+        "bd-7xrc",
+        "bd-x55u",
+        "bd-yab9",
+        "bd-veui",
+        "bd-hufl",
+        "bd-2zfk"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/decision-layer/**",
+        "cli/src/commands/decision.ts",
+        "cli/src/cli.ts",
+        "tests/decision-layer.test.ts",
+        "package.json",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/workflows/decision-layer/README.md",
+        "augment-extensions/workflows/decision-layer/installation/augx-judgments/SKILL.md",
+        "augment-extensions/workflows/decision-layer/module.json",
+        "augment-extensions/workflows/decision-layer/rules/02-operation.md",
+        "augment-extensions/workflows/decision-layer/runtime/automatic.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/chat-install.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/chat-server.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/contracts.d.ts",
+        "augment-extensions/workflows/decision-layer/runtime/install.cjs",
+        "augment-extensions/workflows/decision-layer/schemas/automatic-input.schema.json",
+        "augment-extensions/workflows/decision-layer/schemas/config.schema.json",
+        "augment-extensions/workflows/decision-layer/sources.md",
+        "cli/MODULES.md",
+        "cli/docs/GUI_CONFIGURATION.md",
+        "cli/src/commands/gui-decision.ts",
+        "cli/src/utils/decision-runner.ts",
+        "docs/reports/decision-chat-2026-11-27.md",
+        "modules.md",
+        "openspec/changes/automatic-decision-chat/proposal.md",
+        "openspec/changes/automatic-decision-chat/specs/decision-layer/spec.md",
+        "openspec/changes/automatic-decision-chat/tasks.md",
+        "openspec/specs/decision-layer/spec.md",
+        "scripts/test-decision-layer.cjs",
+        "scripts/verify-decision-chat-hosts.cjs",
+        "scripts/verify-decision-package.cjs",
+        "tests/decision-chat.test.ts",
+        "tests/gui-decision.test.ts"
+      ],
+      "dependencies": []
+    },
     "bash-coding-standards": {
       "path": "openspec/changes/bash-coding-standards/proposal.md",
       "status": "active",
@@ -354,8 +639,62 @@
       ],
       "dependencies": []
     },
-    "workflows/agent-engineering": {"path":"openspec/specs/agent-engineering/spec.md","status":"active","relatedTasks":["bd-b51a"],"relatedRules":["module-development.md","no-em-dash.md","character-count-management.md"],"affectedFiles":["augment-extensions/workflows/agent-engineering/**","tests/agent-engineering.test.ts","openspec/specs/agent-engineering/**","openspec/archive/add-agent-engineering/**","docs/reports/agent-engineering-2026-11-26.md","package.json","README.md","modules.md","cli/MODULES.md",".augment/coordination.json",".beads/issues.jsonl",".gitattributes"],"dependencies":[]},
-    "portable-cli-process-execution": {"path":"openspec/archive/portable-cli-process-execution/proposal.md","status":"archived","relatedTasks":["bd-9sta"],"relatedRules":["module-development.md","no-em-dash.md"],"affectedFiles":[".augment/coordination.json",".beads/issues.jsonl","cli/src/commands/skill.ts","cli/src/commands/update.ts","cli/src/core/compatibility-checker.ts","cli/src/utils/extractCommandHelp.ts","cli/src/utils/mcp-integration.ts","cli/src/utils/process.ts","cli/src/utils/vscode-editor.ts","package.json","package-lock.json","openspec/specs/cli-runtime/spec.md","openspec/archive/portable-cli-process-execution/proposal.md","openspec/archive/portable-cli-process-execution/specs/cli-runtime/spec.md","openspec/archive/portable-cli-process-execution/tasks.md"],"dependencies":[]},
+    "workflows/agent-engineering": {
+      "path": "openspec/specs/agent-engineering/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-b51a"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/agent-engineering/**",
+        "tests/agent-engineering.test.ts",
+        "openspec/specs/agent-engineering/**",
+        "openspec/archive/add-agent-engineering/**",
+        "docs/reports/agent-engineering-2026-11-26.md",
+        "package.json",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes"
+      ],
+      "dependencies": []
+    },
+    "portable-cli-process-execution": {
+      "path": "openspec/archive/portable-cli-process-execution/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-9sta"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/skill.ts",
+        "cli/src/commands/update.ts",
+        "cli/src/core/compatibility-checker.ts",
+        "cli/src/utils/extractCommandHelp.ts",
+        "cli/src/utils/mcp-integration.ts",
+        "cli/src/utils/process.ts",
+        "cli/src/utils/vscode-editor.ts",
+        "package.json",
+        "package-lock.json",
+        "openspec/specs/cli-runtime/spec.md",
+        "openspec/archive/portable-cli-process-execution/proposal.md",
+        "openspec/archive/portable-cli-process-execution/specs/cli-runtime/spec.md",
+        "openspec/archive/portable-cli-process-execution/tasks.md"
+      ],
+      "dependencies": []
+    },
     "automatic-module-context": {
       "path": "openspec/specs/automatic-module-context/spec.md",
       "status": "active",
@@ -469,34 +808,638 @@
       "title": "Draft C# module and C#/C++ GUI implementation prompt",
       "status": "closed",
       "relatedSpecs": [],
-      "relatedRules": ["module-development.md", "no-em-dash.md"],
-      "outputFiles": ["ai-prompts/c-sharp.md", ".augment/coordination.json", ".beads/issues.jsonl"],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "ai-prompts/c-sharp.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
       "dependencies": []
     },
-    "bd-ryya": {"title":"Document GUI exit footer and bump Augx to 3.6.1","status":"closed","relatedSpecs":["cli-version","terminal-manager"],"relatedRules":["no-em-dash.md"],"outputFiles":["README.md","CHANGELOG.md","VERSION","VERSIONING.md","docs/NPM_PUBLISHING.md","package.json","package-lock.json","tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md","tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md","tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc","tests/fixtures/cross-platform-e2e/goldens/windsurfrules",".augment/coordination.json",".beads/issues.jsonl"],"dependencies":[]},
-    "bd-l5wr": {"title":"Show myTech.Today services and resume when exiting the GUI","status":"closed","relatedSpecs":["terminal-manager"],"relatedRules":["no-em-dash.md"],"outputFiles":["cli/src/commands/gui-module-manager.ts",".augment/coordination.json",".beads/issues.jsonl"],"dependencies":[]},
-    "bd-axqz": {"title":"Write compaction-aware Augx context refactor prompt","status":"closed","relatedSpecs":["automatic-module-context"],"relatedRules":["no-em-dash.md"],"outputFiles":["ai-prompts/compacted-context-2026-11-28.md",".augment/coordination.json",".beads/issues.jsonl"],"dependencies":[]},
-    "bd-2zfk": {"title":"Publish Augx 3.6.0 with first-chat Jev verification","status":"in_progress","relatedSpecs":["cli-version","first-chat-jev-check","workflows/decision-layer"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":[".augment/coordination.json",".beads/issues.jsonl","README.md","CHANGELOG.md","VERSION","VERSIONING.md","docs/NPM_PUBLISHING.md","package.json","package-lock.json","tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md","tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc","tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md","tests/fixtures/cross-platform-e2e/goldens/windsurfrules"],"dependencies":[]},
-    "bd-hufl": {"title":"Observe first-chat Jev verification in restarted Codex and Claude Code","status":"open","relatedSpecs":["first-chat-jev-check","workflows/decision-layer"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":["openspec/changes/first-chat-jev-check/tasks.md"],"dependencies":["bd-veui"]},
-    "bd-veui": {"title":"Complete Jev onboarding with a first-chat connection check","status":"closed","relatedSpecs":["first-chat-jev-check","workflows/decision-layer"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":[".agents/skills/augx-judgments/SKILL.md",".augment/coordination.json",".beads/issues.jsonl",".codex/config.toml","CHANGELOG.md","README.md","augment-extensions/workflows/decision-layer/README.md","augment-extensions/workflows/decision-layer/installation/augx-judgments/SKILL.md","augment-extensions/workflows/decision-layer/module.json","augment-extensions/workflows/decision-layer/rules/02-operation.md","augment-extensions/workflows/decision-layer/runtime/automatic.cjs","augment-extensions/workflows/decision-layer/runtime/chat-install.cjs","augment-extensions/workflows/decision-layer/runtime/chat-server.cjs","augment-extensions/workflows/decision-layer/runtime/contracts.d.ts","augment-extensions/workflows/decision-layer/runtime/first-chat.cjs","augment-extensions/workflows/decision-layer/runtime/install.cjs","augment-extensions/workflows/decision-layer/sources.md","cli/MODULES.md","cli/src/commands/decision.ts","cli/src/utils/__tests__/init-jev.test.ts","cli/src/utils/init-jev.ts","modules.md","openspec/changes/first-chat-jev-check/design.md","openspec/changes/first-chat-jev-check/proposal.md","openspec/changes/first-chat-jev-check/specs/decision-layer/spec.md","openspec/changes/first-chat-jev-check/tasks.md","openspec/specs/decision-layer/spec.md","tests/decision-chat.test.ts"],"dependencies":[]},
-    "bd-zwo0": {"title":"Synchronize repository version at 3.5.1","status":"closed","relatedSpecs":["cli-version"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":["VERSION","package.json","package-lock.json","README.md","CHANGELOG.md","VERSIONING.md","docs/NPM_PUBLISHING.md","tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md","tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc","tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md","tests/fixtures/cross-platform-e2e/goldens/windsurfrules",".augment/coordination.json",".beads/issues.jsonl"],"dependencies":[]},
-    "bd-yab9": {"title":"Clarify selective Jev chat usage in README","status":"closed","relatedSpecs":["workflows/decision-layer"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":["README.md",".augment/coordination.json",".beads/issues.jsonl"],"dependencies":[]},
-    "bd-x55u": {"title":"Prepare and publish Augx 3.5.0 release","status":"in_progress","relatedSpecs":["cli-version","workflows/decision-layer"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":[".augment/coordination.json",".beads/issues.jsonl","README.md","CHANGELOG.md","VERSION","VERSIONING.md","docs/NPM_PUBLISHING.md","package.json","package-lock.json","tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md","tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md","tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc","tests/fixtures/cross-platform-e2e/goldens/windsurfrules","cli/src/commands/__tests__/init.test.ts","cli/src/commands/__tests__/gui.test.ts","cli/src/commands/__tests__/skill-exec.integration.test.ts","tests/decision-chat.test.ts"],"dependencies":[]},
-    "bd-b9h2": {"title":"Add safe Jev onboarding to augx init","status":"closed","relatedSpecs":["jev-init-onboarding","workflows/decision-layer"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":[".augment/coordination.json",".beads/issues.jsonl","README.md","modules.md","cli/MODULES.md","augment-extensions/workflows/decision-layer/README.md","augment-extensions/workflows/decision-layer/module.json","augment-extensions/workflows/decision-layer/runtime/chat-install.cjs","augment-extensions/workflows/decision-layer/runtime/cli.cjs","augment-extensions/workflows/decision-layer/runtime/decisions.cjs","augment-extensions/workflows/decision-layer/runtime/install.cjs","cli/src/cli.ts","cli/src/commands/__tests__/init.test.ts","cli/src/commands/decision.ts","cli/src/commands/init.ts","cli/src/utils/__tests__/decision-runner-hosts.test.ts","cli/src/utils/__tests__/init-jev.test.ts","cli/src/utils/decision-runner.ts","cli/src/utils/init-jev.ts","tests/decision-chat.test.ts","tests/decision-layer.test.ts","openspec/specs/decision-layer/spec.md","openspec/archive/jev-init-onboarding/proposal.md","openspec/archive/jev-init-onboarding/specs/decision-layer/spec.md","openspec/archive/jev-init-onboarding/tasks.md","docs/followups/jev-init-host-and-provider-verification.prompt.md"],"dependencies":[]},
-    "bd-8crj": {"title":"Prepare and publish Augx 3.4.0 release","status":"closed","relatedSpecs":["cli-version"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":[".augment/coordination.json",".beads/issues.jsonl","AGENTS.md","README.md","CHANGELOG.md","VERSION","package.json","package-lock.json","docs/NPM_PUBLISHING.md","VERSIONING.md","scripts/version-sync.cjs"],"dependencies":[]},
-    "bd-ilua": {"title":"Add Augx CLI version command and GUI display","status":"closed","relatedSpecs":["cli-version"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":[".augment/coordination.json",".beads/issues.jsonl","AGENTS.md","README.md","cli/docs/GUI_CONFIGURATION.md","cli/src/cli.ts","cli/src/commands/gui-module-manager.ts","cli/src/utils/version.ts","openspec/specs/cli-version/spec.md","openspec/archive/add-cli-version-command/proposal.md","openspec/archive/add-cli-version-command/specs/cli-version/spec.md","openspec/archive/add-cli-version-command/tasks.md"],"dependencies":[]},
-    "bd-8e46": {"title":"Add saved-policy automatic Jev chat integration","status":"closed","relatedSpecs":["workflows/decision-layer"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":[".augment/coordination.json",".beads/issues.jsonl","README.md","augment-extensions/workflows/decision-layer/README.md","augment-extensions/workflows/decision-layer/installation/augx-judgments/SKILL.md","augment-extensions/workflows/decision-layer/module.json","augment-extensions/workflows/decision-layer/rules/02-operation.md","augment-extensions/workflows/decision-layer/runtime/automatic.cjs","augment-extensions/workflows/decision-layer/runtime/chat-install.cjs","augment-extensions/workflows/decision-layer/runtime/chat-server.cjs","augment-extensions/workflows/decision-layer/runtime/contracts.d.ts","augment-extensions/workflows/decision-layer/runtime/install.cjs","augment-extensions/workflows/decision-layer/schemas/automatic-input.schema.json","augment-extensions/workflows/decision-layer/schemas/config.schema.json","augment-extensions/workflows/decision-layer/sources.md","cli/MODULES.md","cli/docs/GUI_CONFIGURATION.md","cli/src/commands/decision.ts","cli/src/commands/gui-decision.ts","cli/src/utils/decision-runner.ts","docs/reports/decision-chat-2026-11-27.md","modules.md","openspec/changes/automatic-decision-chat/proposal.md","openspec/changes/automatic-decision-chat/specs/decision-layer/spec.md","openspec/changes/automatic-decision-chat/tasks.md","openspec/specs/decision-layer/spec.md","scripts/test-decision-layer.cjs","scripts/verify-decision-chat-hosts.cjs","scripts/verify-decision-package.cjs","tests/decision-chat.test.ts","tests/gui-decision.test.ts"],"dependencies":[]},
-    "bd-in32": {"title":"Verify implicit Jev tool selection in ordinary Codex and Claude Code chats","status":"open","relatedSpecs":["workflows/decision-layer"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":["docs/reports/decision-chat-2026-11-27.md"],"dependencies":["bd-8e46"]},
-    "bd-7xrc": {"title":"Draft refined prompt for Jev init gates","status":"closed","relatedSpecs":["workflows/decision-layer"],"relatedRules":["no-em-dash.md"],"outputFiles":["ai-prompts/jev-gates-fix.md"],"dependencies":[]},
-    "bd-m83j": {"title":"Verify and complete recent-module terminal workflows","status":"closed","relatedSpecs":["terminal-manager"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":[".augment/coordination.json",".beads/issues.jsonl","augment-extensions/workflows/cross-platform/module.json","augment-extensions/workflows/cross-platform/README.md","augment-extensions/workflows/cross-platform/rules/export-guide.md","augment-extensions/workflows/cross-platform/rules/mirror-guide.md","augment-extensions/workflows/cross-platform/rules/drift-resolution.md","augment-extensions/workflows/cross-platform/examples/end-to-end-session.md","cli/MODULES.md","cli/docs/GUI_CONFIGURATION.md","cli/src/commands/gui-decision.ts","cli/src/utils/extensions-config.ts","tests/gui-decision.test.ts","tests/gui-integration.test.ts","scripts/verify-gui-package.cjs","modules.md","package.json","docs/reports/gui-integration-2026-11-27.md"],"dependencies":[]},
-    "bd-43aa": {"title":"Refresh GUI update implementation prompt for recent modules","status":"closed","relatedSpecs":[],"relatedRules":["no-em-dash.md"],"outputFiles":["ai-prompts/update-gui .md"],"dependencies":[]},
-    "bd-1ybt": {"title":"Align version synchronization instructions with available release tooling","status":"closed","relatedSpecs":["cli-version"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":[".augment/coordination.json",".beads/issues.jsonl","AGENTS.md","VERSIONING.md","package.json","package-lock.json","scripts/version-sync.cjs"],"dependencies":[]},
-    "bd-gy62": {"title":"Finalize 3.3.0 release metadata and push reviewed session","status":"closed","relatedSpecs":["augment-extensions/spec"],"relatedRules":["no-em-dash.md"],"outputFiles":[".augment/coordination.json",".beads/issues.jsonl","README.md","CHANGELOG.md","VERSION","package.json","package-lock.json","tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md","tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md","tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc","tests/fixtures/cross-platform-e2e/goldens/windsurfrules","docs/reports/release-3.3.0-2026-11-26.md"],"dependencies":[]},
-    "bd-zqy2": {"title":"Stabilize Windows readiness and concurrent-delete test fixtures","status":"open","relatedSpecs":["terminal-manager"],"relatedRules":["no-em-dash.md"],"outputFiles":["docs/reports/gui-windows-test-reliability-follow-up.md"],"dependencies":[]},
-    "bd-lluw": {"title":"Integrate recent modules and decision workflow into terminal GUI","status":"closed","relatedSpecs":["terminal-manager"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":[".augment/coordination.json",".beads/issues.jsonl","README.md","cli/MODULES.md","cli/docs/GUI_ARCHITECTURE.md","cli/docs/GUI_CONFIGURATION.md","cli/src/cli.ts","cli/src/commands/__tests__/gui-repo-filtering.test.ts","cli/src/commands/__tests__/gui.test.ts","cli/src/commands/decision.ts","cli/src/commands/gui-decision.ts","cli/src/commands/gui-module-manager.ts","cli/src/commands/gui.ts","cli/src/commands/link.ts","cli/src/commands/search.ts","cli/src/commands/unlink.ts","cli/src/types/gui.ts","cli/src/utils/decision-runner.ts","cli/src/utils/gui-helpers.ts","cli/src/utils/module-system.ts","cli/src/utils/modules-catalog.ts","docs/reports/gui-integration-2026-11-26.md","docs/reports/gui-windows-test-reliability-follow-up.md","modules.md","openspec/archive/integrate-gui-modules/proposal.md","openspec/archive/integrate-gui-modules/specs/terminal-manager/spec.md","openspec/archive/integrate-gui-modules/tasks.md","openspec/specs/terminal-manager/spec.md","scripts/verify-gui-package.cjs","tests/decision-bridge.test.ts","tests/gui-decision.test.ts","tests/gui-integration.test.ts"],"dependencies":[]},
-    "bd-ebbf4235": {"title":"Draft GUI update prompt for recent Augx modules","status":"closed","relatedSpecs":[],"relatedRules":["no-em-dash.md"],"outputFiles":["ai-prompts/update-gui .md"],"dependencies":[]},
-    "bd-758d": {"title":"Verify decision-layer provider, external workers and additional platforms","status":"open","relatedSpecs":["workflows/decision-layer"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":["docs/followups/decision-layer-provider-and-platform-verification.prompt.md"],"dependencies":[]},
-    "bd-9e92": {"title":"Implement operational decision-layer workflow","status":"closed","relatedSpecs":["workflows/decision-layer"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":["augment-extensions/workflows/decision-layer/README.md","augment-extensions/workflows/decision-layer/examples/call-inventory.json","augment-extensions/workflows/decision-layer/examples/config.json","augment-extensions/workflows/decision-layer/examples/decision.json","augment-extensions/workflows/decision-layer/examples/labeled-cases.json","augment-extensions/workflows/decision-layer/examples/source.txt","augment-extensions/workflows/decision-layer/examples/task.json","augment-extensions/workflows/decision-layer/installation/package-lock.json","augment-extensions/workflows/decision-layer/installation/package.json","augment-extensions/workflows/decision-layer/installation/sources.json","augment-extensions/workflows/decision-layer/module.json","augment-extensions/workflows/decision-layer/rules/00-index.md","augment-extensions/workflows/decision-layer/rules/01-responsibilities.md","augment-extensions/workflows/decision-layer/rules/02-operation.md","augment-extensions/workflows/decision-layer/runtime/cli.cjs","augment-extensions/workflows/decision-layer/runtime/common.cjs","augment-extensions/workflows/decision-layer/runtime/contracts.d.ts","augment-extensions/workflows/decision-layer/runtime/decisions.cjs","augment-extensions/workflows/decision-layer/runtime/evaluate.cjs","augment-extensions/workflows/decision-layer/runtime/install.cjs","augment-extensions/workflows/decision-layer/runtime/integrations.cjs","augment-extensions/workflows/decision-layer/runtime/runner.cjs","augment-extensions/workflows/decision-layer/runtime/worker-child.cjs","augment-extensions/workflows/decision-layer/runtime/workers.cjs","augment-extensions/workflows/decision-layer/schemas/config.schema.json","augment-extensions/workflows/decision-layer/scripts/validate.cjs","augment-extensions/workflows/decision-layer/sources.md","cli/src/commands/decision.ts","docs/followups/decision-layer-provider-and-platform-verification.prompt.md","docs/reports/decision-layer-2026-11-26.md","openspec/archive/add-decision-layer/proposal.md","openspec/archive/add-decision-layer/specs/decision-layer/spec.md","openspec/archive/add-decision-layer/tasks.md","openspec/specs/decision-layer/spec.md","scripts/test-decision-layer.cjs","scripts/verify-decision-package.cjs","tests/decision-layer.test.ts"],"dependencies":[]},
+    "bd-ryya": {
+      "title": "Document GUI exit footer and bump Augx to 3.6.1",
+      "status": "closed",
+      "relatedSpecs": [
+        "cli-version",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "README.md",
+        "CHANGELOG.md",
+        "VERSION",
+        "VERSIONING.md",
+        "docs/NPM_PUBLISHING.md",
+        "package.json",
+        "package-lock.json",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
+    },
+    "bd-l5wr": {
+      "title": "Show myTech.Today services and resume when exiting the GUI",
+      "status": "closed",
+      "relatedSpecs": [
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "cli/src/commands/gui-module-manager.ts",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
+    },
+    "bd-axqz": {
+      "title": "Write compaction-aware Augx context refactor prompt",
+      "status": "closed",
+      "relatedSpecs": [
+        "automatic-module-context"
+      ],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "ai-prompts/compacted-context-2026-11-28.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
+    },
+    "bd-2zfk": {
+      "title": "Publish Augx 3.6.0 with first-chat Jev verification",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "cli-version",
+        "first-chat-jev-check",
+        "workflows/decision-layer"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "CHANGELOG.md",
+        "VERSION",
+        "VERSIONING.md",
+        "docs/NPM_PUBLISHING.md",
+        "package.json",
+        "package-lock.json",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules"
+      ],
+      "dependencies": []
+    },
+    "bd-hufl": {
+      "title": "Observe first-chat Jev verification in restarted Codex and Claude Code",
+      "status": "open",
+      "relatedSpecs": [
+        "first-chat-jev-check",
+        "workflows/decision-layer"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "openspec/changes/first-chat-jev-check/tasks.md"
+      ],
+      "dependencies": [
+        "bd-veui"
+      ]
+    },
+    "bd-veui": {
+      "title": "Complete Jev onboarding with a first-chat connection check",
+      "status": "closed",
+      "relatedSpecs": [
+        "first-chat-jev-check",
+        "workflows/decision-layer"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".agents/skills/augx-judgments/SKILL.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".codex/config.toml",
+        "CHANGELOG.md",
+        "README.md",
+        "augment-extensions/workflows/decision-layer/README.md",
+        "augment-extensions/workflows/decision-layer/installation/augx-judgments/SKILL.md",
+        "augment-extensions/workflows/decision-layer/module.json",
+        "augment-extensions/workflows/decision-layer/rules/02-operation.md",
+        "augment-extensions/workflows/decision-layer/runtime/automatic.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/chat-install.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/chat-server.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/contracts.d.ts",
+        "augment-extensions/workflows/decision-layer/runtime/first-chat.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/install.cjs",
+        "augment-extensions/workflows/decision-layer/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/decision.ts",
+        "cli/src/utils/__tests__/init-jev.test.ts",
+        "cli/src/utils/init-jev.ts",
+        "modules.md",
+        "openspec/changes/first-chat-jev-check/design.md",
+        "openspec/changes/first-chat-jev-check/proposal.md",
+        "openspec/changes/first-chat-jev-check/specs/decision-layer/spec.md",
+        "openspec/changes/first-chat-jev-check/tasks.md",
+        "openspec/specs/decision-layer/spec.md",
+        "tests/decision-chat.test.ts"
+      ],
+      "dependencies": []
+    },
+    "bd-zwo0": {
+      "title": "Synchronize repository version at 3.5.1",
+      "status": "closed",
+      "relatedSpecs": [
+        "cli-version"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "VERSION",
+        "package.json",
+        "package-lock.json",
+        "README.md",
+        "CHANGELOG.md",
+        "VERSIONING.md",
+        "docs/NPM_PUBLISHING.md",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
+    },
+    "bd-yab9": {
+      "title": "Clarify selective Jev chat usage in README",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/decision-layer"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "README.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
+    },
+    "bd-x55u": {
+      "title": "Prepare and publish Augx 3.5.0 release",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "cli-version",
+        "workflows/decision-layer"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "CHANGELOG.md",
+        "VERSION",
+        "VERSIONING.md",
+        "docs/NPM_PUBLISHING.md",
+        "package.json",
+        "package-lock.json",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
+        "cli/src/commands/__tests__/init.test.ts",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "cli/src/commands/__tests__/skill-exec.integration.test.ts",
+        "tests/decision-chat.test.ts"
+      ],
+      "dependencies": []
+    },
+    "bd-b9h2": {
+      "title": "Add safe Jev onboarding to augx init",
+      "status": "closed",
+      "relatedSpecs": [
+        "jev-init-onboarding",
+        "workflows/decision-layer"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "augment-extensions/workflows/decision-layer/README.md",
+        "augment-extensions/workflows/decision-layer/module.json",
+        "augment-extensions/workflows/decision-layer/runtime/chat-install.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/cli.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/decisions.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/install.cjs",
+        "cli/src/cli.ts",
+        "cli/src/commands/__tests__/init.test.ts",
+        "cli/src/commands/decision.ts",
+        "cli/src/commands/init.ts",
+        "cli/src/utils/__tests__/decision-runner-hosts.test.ts",
+        "cli/src/utils/__tests__/init-jev.test.ts",
+        "cli/src/utils/decision-runner.ts",
+        "cli/src/utils/init-jev.ts",
+        "tests/decision-chat.test.ts",
+        "tests/decision-layer.test.ts",
+        "openspec/specs/decision-layer/spec.md",
+        "openspec/archive/jev-init-onboarding/proposal.md",
+        "openspec/archive/jev-init-onboarding/specs/decision-layer/spec.md",
+        "openspec/archive/jev-init-onboarding/tasks.md",
+        "docs/followups/jev-init-host-and-provider-verification.prompt.md"
+      ],
+      "dependencies": []
+    },
+    "bd-8crj": {
+      "title": "Prepare and publish Augx 3.4.0 release",
+      "status": "closed",
+      "relatedSpecs": [
+        "cli-version"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "AGENTS.md",
+        "README.md",
+        "CHANGELOG.md",
+        "VERSION",
+        "package.json",
+        "package-lock.json",
+        "docs/NPM_PUBLISHING.md",
+        "VERSIONING.md",
+        "scripts/version-sync.cjs"
+      ],
+      "dependencies": []
+    },
+    "bd-ilua": {
+      "title": "Add Augx CLI version command and GUI display",
+      "status": "closed",
+      "relatedSpecs": [
+        "cli-version"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "AGENTS.md",
+        "README.md",
+        "cli/docs/GUI_CONFIGURATION.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/gui-module-manager.ts",
+        "cli/src/utils/version.ts",
+        "openspec/specs/cli-version/spec.md",
+        "openspec/archive/add-cli-version-command/proposal.md",
+        "openspec/archive/add-cli-version-command/specs/cli-version/spec.md",
+        "openspec/archive/add-cli-version-command/tasks.md"
+      ],
+      "dependencies": []
+    },
+    "bd-8e46": {
+      "title": "Add saved-policy automatic Jev chat integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/decision-layer"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/workflows/decision-layer/README.md",
+        "augment-extensions/workflows/decision-layer/installation/augx-judgments/SKILL.md",
+        "augment-extensions/workflows/decision-layer/module.json",
+        "augment-extensions/workflows/decision-layer/rules/02-operation.md",
+        "augment-extensions/workflows/decision-layer/runtime/automatic.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/chat-install.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/chat-server.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/contracts.d.ts",
+        "augment-extensions/workflows/decision-layer/runtime/install.cjs",
+        "augment-extensions/workflows/decision-layer/schemas/automatic-input.schema.json",
+        "augment-extensions/workflows/decision-layer/schemas/config.schema.json",
+        "augment-extensions/workflows/decision-layer/sources.md",
+        "cli/MODULES.md",
+        "cli/docs/GUI_CONFIGURATION.md",
+        "cli/src/commands/decision.ts",
+        "cli/src/commands/gui-decision.ts",
+        "cli/src/utils/decision-runner.ts",
+        "docs/reports/decision-chat-2026-11-27.md",
+        "modules.md",
+        "openspec/changes/automatic-decision-chat/proposal.md",
+        "openspec/changes/automatic-decision-chat/specs/decision-layer/spec.md",
+        "openspec/changes/automatic-decision-chat/tasks.md",
+        "openspec/specs/decision-layer/spec.md",
+        "scripts/test-decision-layer.cjs",
+        "scripts/verify-decision-chat-hosts.cjs",
+        "scripts/verify-decision-package.cjs",
+        "tests/decision-chat.test.ts",
+        "tests/gui-decision.test.ts"
+      ],
+      "dependencies": []
+    },
+    "bd-in32": {
+      "title": "Verify implicit Jev tool selection in ordinary Codex and Claude Code chats",
+      "status": "open",
+      "relatedSpecs": [
+        "workflows/decision-layer"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "docs/reports/decision-chat-2026-11-27.md"
+      ],
+      "dependencies": [
+        "bd-8e46"
+      ]
+    },
+    "bd-7xrc": {
+      "title": "Draft refined prompt for Jev init gates",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/decision-layer"
+      ],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "ai-prompts/jev-gates-fix.md"
+      ],
+      "dependencies": []
+    },
+    "bd-m83j": {
+      "title": "Verify and complete recent-module terminal workflows",
+      "status": "closed",
+      "relatedSpecs": [
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "augment-extensions/workflows/cross-platform/module.json",
+        "augment-extensions/workflows/cross-platform/README.md",
+        "augment-extensions/workflows/cross-platform/rules/export-guide.md",
+        "augment-extensions/workflows/cross-platform/rules/mirror-guide.md",
+        "augment-extensions/workflows/cross-platform/rules/drift-resolution.md",
+        "augment-extensions/workflows/cross-platform/examples/end-to-end-session.md",
+        "cli/MODULES.md",
+        "cli/docs/GUI_CONFIGURATION.md",
+        "cli/src/commands/gui-decision.ts",
+        "cli/src/utils/extensions-config.ts",
+        "tests/gui-decision.test.ts",
+        "tests/gui-integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "modules.md",
+        "package.json",
+        "docs/reports/gui-integration-2026-11-27.md"
+      ],
+      "dependencies": []
+    },
+    "bd-43aa": {
+      "title": "Refresh GUI update implementation prompt for recent modules",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "ai-prompts/update-gui .md"
+      ],
+      "dependencies": []
+    },
+    "bd-1ybt": {
+      "title": "Align version synchronization instructions with available release tooling",
+      "status": "closed",
+      "relatedSpecs": [
+        "cli-version"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "AGENTS.md",
+        "VERSIONING.md",
+        "package.json",
+        "package-lock.json",
+        "scripts/version-sync.cjs"
+      ],
+      "dependencies": []
+    },
+    "bd-gy62": {
+      "title": "Finalize 3.3.0 release metadata and push reviewed session",
+      "status": "closed",
+      "relatedSpecs": [
+        "augment-extensions/spec"
+      ],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "CHANGELOG.md",
+        "VERSION",
+        "package.json",
+        "package-lock.json",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
+        "docs/reports/release-3.3.0-2026-11-26.md"
+      ],
+      "dependencies": []
+    },
+    "bd-zqy2": {
+      "title": "Stabilize Windows readiness and concurrent-delete test fixtures",
+      "status": "open",
+      "relatedSpecs": [
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "docs/reports/gui-windows-test-reliability-follow-up.md"
+      ],
+      "dependencies": []
+    },
+    "bd-lluw": {
+      "title": "Integrate recent modules and decision workflow into terminal GUI",
+      "status": "closed",
+      "relatedSpecs": [
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "cli/MODULES.md",
+        "cli/docs/GUI_ARCHITECTURE.md",
+        "cli/docs/GUI_CONFIGURATION.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/__tests__/gui-repo-filtering.test.ts",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "cli/src/commands/decision.ts",
+        "cli/src/commands/gui-decision.ts",
+        "cli/src/commands/gui-module-manager.ts",
+        "cli/src/commands/gui.ts",
+        "cli/src/commands/link.ts",
+        "cli/src/commands/search.ts",
+        "cli/src/commands/unlink.ts",
+        "cli/src/types/gui.ts",
+        "cli/src/utils/decision-runner.ts",
+        "cli/src/utils/gui-helpers.ts",
+        "cli/src/utils/module-system.ts",
+        "cli/src/utils/modules-catalog.ts",
+        "docs/reports/gui-integration-2026-11-26.md",
+        "docs/reports/gui-windows-test-reliability-follow-up.md",
+        "modules.md",
+        "openspec/archive/integrate-gui-modules/proposal.md",
+        "openspec/archive/integrate-gui-modules/specs/terminal-manager/spec.md",
+        "openspec/archive/integrate-gui-modules/tasks.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/decision-bridge.test.ts",
+        "tests/gui-decision.test.ts",
+        "tests/gui-integration.test.ts"
+      ],
+      "dependencies": []
+    },
+    "bd-ebbf4235": {
+      "title": "Draft GUI update prompt for recent Augx modules",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "ai-prompts/update-gui .md"
+      ],
+      "dependencies": []
+    },
+    "bd-758d": {
+      "title": "Verify decision-layer provider, external workers and additional platforms",
+      "status": "open",
+      "relatedSpecs": [
+        "workflows/decision-layer"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "docs/followups/decision-layer-provider-and-platform-verification.prompt.md"
+      ],
+      "dependencies": []
+    },
+    "bd-9e92": {
+      "title": "Implement operational decision-layer workflow",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/decision-layer"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/decision-layer/README.md",
+        "augment-extensions/workflows/decision-layer/examples/call-inventory.json",
+        "augment-extensions/workflows/decision-layer/examples/config.json",
+        "augment-extensions/workflows/decision-layer/examples/decision.json",
+        "augment-extensions/workflows/decision-layer/examples/labeled-cases.json",
+        "augment-extensions/workflows/decision-layer/examples/source.txt",
+        "augment-extensions/workflows/decision-layer/examples/task.json",
+        "augment-extensions/workflows/decision-layer/installation/package-lock.json",
+        "augment-extensions/workflows/decision-layer/installation/package.json",
+        "augment-extensions/workflows/decision-layer/installation/sources.json",
+        "augment-extensions/workflows/decision-layer/module.json",
+        "augment-extensions/workflows/decision-layer/rules/00-index.md",
+        "augment-extensions/workflows/decision-layer/rules/01-responsibilities.md",
+        "augment-extensions/workflows/decision-layer/rules/02-operation.md",
+        "augment-extensions/workflows/decision-layer/runtime/cli.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/common.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/contracts.d.ts",
+        "augment-extensions/workflows/decision-layer/runtime/decisions.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/evaluate.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/install.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/integrations.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/runner.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/worker-child.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/workers.cjs",
+        "augment-extensions/workflows/decision-layer/schemas/config.schema.json",
+        "augment-extensions/workflows/decision-layer/scripts/validate.cjs",
+        "augment-extensions/workflows/decision-layer/sources.md",
+        "cli/src/commands/decision.ts",
+        "docs/followups/decision-layer-provider-and-platform-verification.prompt.md",
+        "docs/reports/decision-layer-2026-11-26.md",
+        "openspec/archive/add-decision-layer/proposal.md",
+        "openspec/archive/add-decision-layer/specs/decision-layer/spec.md",
+        "openspec/archive/add-decision-layer/tasks.md",
+        "openspec/specs/decision-layer/spec.md",
+        "scripts/test-decision-layer.cjs",
+        "scripts/verify-decision-package.cjs",
+        "tests/decision-layer.test.ts"
+      ],
+      "dependencies": []
+    },
     "bd-a1b2": {
       "title": "Implement CLI commands",
       "status": "open",
@@ -1567,20 +2510,225 @@
       ],
       "dependencies": []
     },
-    "bd-18f800ab": {"title":"Restore Beads CLI compatibility before task synchronization","status":"closed","relatedSpecs":[],"relatedRules":["coordination-system.md","no-em-dash.md"],"outputFiles":[".beads/config.yaml",".beads/issues.jsonl",".beads/README.md",".beads/WRITE-README.md",".beads/QUICK-REFERENCE.md",".beads/bd-write.ps1",".beads/bd-sync.ps1","scripts/beads-query.ps1",".beads/.gitignore",".gitignore",".beads/hooks/pre-commit",".beads/hooks/pre-push",".beads/hooks/post-merge",".beads/hooks/post-checkout",".beads/hooks/prepare-commit-msg","AGENTS.md","docs/reports/beads-migration-2026-11-27.md",".augment/coordination.json"],"dependencies":[]},
-    "bd-b51a": {"title":"Implement reusable agent engineering workflow","status":"closed","relatedSpecs":["workflows/agent-engineering"],"relatedRules":["module-development.md","no-em-dash.md","character-count-management.md"],"outputFiles":["augment-extensions/workflows/agent-engineering/examples/contracts.cjs","augment-extensions/workflows/agent-engineering/examples/demo.cjs","augment-extensions/workflows/agent-engineering/examples/evaluation-cases.json","augment-extensions/workflows/agent-engineering/examples/graphs.cjs","augment-extensions/workflows/agent-engineering/examples/loop.cjs","augment-extensions/workflows/agent-engineering/examples/recovery.cjs","augment-extensions/workflows/agent-engineering/examples/stub.cjs","augment-extensions/workflows/agent-engineering/examples/verify.cjs","augment-extensions/workflows/agent-engineering/module.json","augment-extensions/workflows/agent-engineering/README.md","augment-extensions/workflows/agent-engineering/rules/01-adoption.md","augment-extensions/workflows/agent-engineering/rules/02-agents.md","augment-extensions/workflows/agent-engineering/rules/03-contracts.md","augment-extensions/workflows/agent-engineering/rules/04-loops.md","augment-extensions/workflows/agent-engineering/rules/05-graphs.md","augment-extensions/workflows/agent-engineering/rules/06-improvement.md","augment-extensions/workflows/agent-engineering/schemas/contracts.schema.json","augment-extensions/workflows/agent-engineering/scripts/validate.cjs","augment-extensions/workflows/agent-engineering/sources.md","augment-extensions/workflows/agent-engineering/templates/agent.json","augment-extensions/workflows/agent-engineering/templates/check-tool.json","augment-extensions/workflows/agent-engineering/templates/evidence.json","augment-extensions/workflows/agent-engineering/templates/invocation.json","augment-extensions/workflows/agent-engineering/templates/node.json","augment-extensions/workflows/agent-engineering/templates/state.json","augment-extensions/workflows/agent-engineering/templates/task.json","augment-extensions/workflows/agent-engineering/templates/tool.json","openspec/archive/add-agent-engineering/proposal.md","openspec/archive/add-agent-engineering/specs/agent-engineering/spec.md","openspec/archive/add-agent-engineering/tasks.md","tests/agent-engineering.test.ts","package.json","README.md","modules.md","cli/MODULES.md","docs/reports/agent-engineering-2026-11-26.md",".beads/issues.jsonl",".augment/coordination.json","openspec/specs/agent-engineering/spec.md",".gitattributes"],"dependencies":[]},
-    "bd-ebku": {"title":"Document Linux Augx installation and recent modules in README","status":"closed","relatedSpecs":["terminal-manager","workflows/decision-layer","workflows/agent-engineering","augment-extensions/spec"],"relatedRules":["module-development.md","no-em-dash.md","character-count-management.md"],"outputFiles":["README.md",".beads/issues.jsonl",".augment/coordination.json"],"dependencies":[]},
-    "bd-wz54": {"title":"Diagnose and document WSL Augx installs that select Windows npm shims","status":"closed","relatedSpecs":["wsl-augx-install","wsl-install"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":[".augment/coordination.json",".beads/issues.jsonl","README.md","package.json","scripts/check-wsl-augx.sh","openspec/specs/wsl-install/spec.md","openspec/changes/archive/2026-11-27-wsl-augx-install/proposal.md","openspec/changes/archive/2026-11-27-wsl-augx-install/specs/wsl-install/spec.md","openspec/changes/archive/2026-11-27-wsl-augx-install/tasks.md"],"dependencies":[]},
-    "bd-9sta": {"title":"Refactor Augx command execution for Linux and Windows","status":"closed","relatedSpecs":["portable-cli-process-execution"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":[".augment/coordination.json",".beads/issues.jsonl","cli/src/commands/skill.ts","cli/src/commands/update.ts","cli/src/core/compatibility-checker.ts","cli/src/utils/extractCommandHelp.ts","cli/src/utils/mcp-integration.ts","cli/src/utils/process.ts","cli/src/utils/vscode-editor.ts","package.json","package-lock.json","openspec/specs/cli-runtime/spec.md","openspec/archive/portable-cli-process-execution/proposal.md","openspec/archive/portable-cli-process-execution/specs/cli-runtime/spec.md","openspec/archive/portable-cli-process-execution/tasks.md","openspec/config.yaml"],"dependencies":[]},
-    "bd-7u43": {"title":"Repair stale global Augx and Windows context recovery","status":"closed","relatedSpecs":["automatic-module-context"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":[".augment/coordination.json",".beads/issues.jsonl","cli/src/lib/context-refresh.ts","tests/automatic-module-context.test.ts"],"dependencies":[]},
-    "bd-c932": {"title":"Make context symlink escape coverage runnable on restricted Windows","status":"open","relatedSpecs":["automatic-module-context"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":["tests/automatic-module-context.test.ts"],"dependencies":[]},
-    "bd-lprz": {"title":"Review stale decision-layer link in this checkout","status":"open","relatedSpecs":["automatic-module-context"],"relatedRules":["module-development.md","no-em-dash.md"],"outputFiles":[],"dependencies":[]},
+    "bd-18f800ab": {
+      "title": "Restore Beads CLI compatibility before task synchronization",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".beads/config.yaml",
+        ".beads/issues.jsonl",
+        ".beads/README.md",
+        ".beads/WRITE-README.md",
+        ".beads/QUICK-REFERENCE.md",
+        ".beads/bd-write.ps1",
+        ".beads/bd-sync.ps1",
+        "scripts/beads-query.ps1",
+        ".beads/.gitignore",
+        ".gitignore",
+        ".beads/hooks/pre-commit",
+        ".beads/hooks/pre-push",
+        ".beads/hooks/post-merge",
+        ".beads/hooks/post-checkout",
+        ".beads/hooks/prepare-commit-msg",
+        "AGENTS.md",
+        "docs/reports/beads-migration-2026-11-27.md",
+        ".augment/coordination.json"
+      ],
+      "dependencies": []
+    },
+    "bd-b51a": {
+      "title": "Implement reusable agent engineering workflow",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/agent-engineering"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/agent-engineering/examples/contracts.cjs",
+        "augment-extensions/workflows/agent-engineering/examples/demo.cjs",
+        "augment-extensions/workflows/agent-engineering/examples/evaluation-cases.json",
+        "augment-extensions/workflows/agent-engineering/examples/graphs.cjs",
+        "augment-extensions/workflows/agent-engineering/examples/loop.cjs",
+        "augment-extensions/workflows/agent-engineering/examples/recovery.cjs",
+        "augment-extensions/workflows/agent-engineering/examples/stub.cjs",
+        "augment-extensions/workflows/agent-engineering/examples/verify.cjs",
+        "augment-extensions/workflows/agent-engineering/module.json",
+        "augment-extensions/workflows/agent-engineering/README.md",
+        "augment-extensions/workflows/agent-engineering/rules/01-adoption.md",
+        "augment-extensions/workflows/agent-engineering/rules/02-agents.md",
+        "augment-extensions/workflows/agent-engineering/rules/03-contracts.md",
+        "augment-extensions/workflows/agent-engineering/rules/04-loops.md",
+        "augment-extensions/workflows/agent-engineering/rules/05-graphs.md",
+        "augment-extensions/workflows/agent-engineering/rules/06-improvement.md",
+        "augment-extensions/workflows/agent-engineering/schemas/contracts.schema.json",
+        "augment-extensions/workflows/agent-engineering/scripts/validate.cjs",
+        "augment-extensions/workflows/agent-engineering/sources.md",
+        "augment-extensions/workflows/agent-engineering/templates/agent.json",
+        "augment-extensions/workflows/agent-engineering/templates/check-tool.json",
+        "augment-extensions/workflows/agent-engineering/templates/evidence.json",
+        "augment-extensions/workflows/agent-engineering/templates/invocation.json",
+        "augment-extensions/workflows/agent-engineering/templates/node.json",
+        "augment-extensions/workflows/agent-engineering/templates/state.json",
+        "augment-extensions/workflows/agent-engineering/templates/task.json",
+        "augment-extensions/workflows/agent-engineering/templates/tool.json",
+        "openspec/archive/add-agent-engineering/proposal.md",
+        "openspec/archive/add-agent-engineering/specs/agent-engineering/spec.md",
+        "openspec/archive/add-agent-engineering/tasks.md",
+        "tests/agent-engineering.test.ts",
+        "package.json",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "docs/reports/agent-engineering-2026-11-26.md",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json",
+        "openspec/specs/agent-engineering/spec.md",
+        ".gitattributes"
+      ],
+      "dependencies": []
+    },
+    "bd-ebku": {
+      "title": "Document Linux Augx installation and recent modules in README",
+      "status": "closed",
+      "relatedSpecs": [
+        "terminal-manager",
+        "workflows/decision-layer",
+        "workflows/agent-engineering",
+        "augment-extensions/spec"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        "README.md",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json"
+      ],
+      "dependencies": []
+    },
+    "bd-wz54": {
+      "title": "Diagnose and document WSL Augx installs that select Windows npm shims",
+      "status": "closed",
+      "relatedSpecs": [
+        "wsl-augx-install",
+        "wsl-install"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "package.json",
+        "scripts/check-wsl-augx.sh",
+        "openspec/specs/wsl-install/spec.md",
+        "openspec/changes/archive/2026-11-27-wsl-augx-install/proposal.md",
+        "openspec/changes/archive/2026-11-27-wsl-augx-install/specs/wsl-install/spec.md",
+        "openspec/changes/archive/2026-11-27-wsl-augx-install/tasks.md"
+      ],
+      "dependencies": []
+    },
+    "bd-9sta": {
+      "title": "Refactor Augx command execution for Linux and Windows",
+      "status": "closed",
+      "relatedSpecs": [
+        "portable-cli-process-execution"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/skill.ts",
+        "cli/src/commands/update.ts",
+        "cli/src/core/compatibility-checker.ts",
+        "cli/src/utils/extractCommandHelp.ts",
+        "cli/src/utils/mcp-integration.ts",
+        "cli/src/utils/process.ts",
+        "cli/src/utils/vscode-editor.ts",
+        "package.json",
+        "package-lock.json",
+        "openspec/specs/cli-runtime/spec.md",
+        "openspec/archive/portable-cli-process-execution/proposal.md",
+        "openspec/archive/portable-cli-process-execution/specs/cli-runtime/spec.md",
+        "openspec/archive/portable-cli-process-execution/tasks.md",
+        "openspec/config.yaml"
+      ],
+      "dependencies": []
+    },
+    "bd-7u43": {
+      "title": "Repair stale global Augx and Windows context recovery",
+      "status": "closed",
+      "relatedSpecs": [
+        "automatic-module-context"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/lib/context-refresh.ts",
+        "tests/automatic-module-context.test.ts"
+      ],
+      "dependencies": []
+    },
+    "bd-c932": {
+      "title": "Make context symlink escape coverage runnable on restricted Windows",
+      "status": "open",
+      "relatedSpecs": [
+        "automatic-module-context"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "tests/automatic-module-context.test.ts"
+      ],
+      "dependencies": []
+    },
+    "bd-lprz": {
+      "title": "Review stale decision-layer link in this checkout",
+      "status": "open",
+      "relatedSpecs": [
+        "automatic-module-context"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [],
+      "dependencies": []
+    },
     "bd-mtlz": {
       "title": "Create repository-tailored C++ module implementation prompt",
       "status": "closed",
       "relatedSpecs": [],
-      "relatedRules": ["module-development.md", "no-em-dash.md"],
-      "outputFiles": ["ai-prompts/c++.md", ".augment/coordination.json", ".beads/issues.jsonl"],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "ai-prompts/c++.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
       "dependencies": []
     },
     "bd-fa9h": {
@@ -1610,6 +2758,51 @@
         "openspec/changes/archive/2026-11-27-automatic-module-rule-refresh/specs/automatic-module-context/spec.md",
         "openspec/changes/archive/2026-11-27-automatic-module-rule-refresh/tasks.md",
         "tests/automatic-module-context.test.ts"
+      ],
+      "dependencies": []
+    },
+    "bd-vqje": {
+      "title": "Add project-agnostic Fortran coding standards module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/coding-standards/fortran/CHANGELOG.md",
+        "augment-extensions/coding-standards/fortran/README.md",
+        "augment-extensions/coding-standards/fortran/examples/array_transform.f90",
+        "augment-extensions/coding-standards/fortran/examples/read_values.f90",
+        "augment-extensions/coding-standards/fortran/examples/values.txt",
+        "augment-extensions/coding-standards/fortran/metadata.json",
+        "augment-extensions/coding-standards/fortran/module.json",
+        "augment-extensions/coding-standards/fortran/rules/01-language-baseline-and-organization.md",
+        "augment-extensions/coding-standards/fortran/rules/02-types-arrays-and-numerical-correctness.md",
+        "augment-extensions/coding-standards/fortran/rules/03-reliability-errors-and-io.md",
+        "augment-extensions/coding-standards/fortran/rules/04-interoperability-parallelism-and-performance.md",
+        "augment-extensions/coding-standards/fortran/rules/05-testing-tooling-and-documentation.md",
+        "cli/src/commands/__tests__/fortran-module.integration.test.ts",
+        "modules.md",
+        "cli/MODULES.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
+    },
+    "bd-hzwa": {
+      "title": "Compile and run Fortran module examples in a compiler-enabled environment",
+      "status": "open",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
       ],
       "dependencies": []
     }
@@ -1975,92 +3168,1063 @@
       "createdBy": "bd-rqvb",
       "modifiedBy": [],
       "governedBy": [],
-      "rulesApplied": ["module-development.md", "no-em-dash.md"]
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
     },
     "ai-prompts/c++.md": {
       "createdBy": "bd-mtlz",
       "modifiedBy": [],
       "governedBy": [],
-      "rulesApplied": ["module-development.md", "no-em-dash.md"]
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
     },
-    "ai-prompts/compacted-context-2026-11-28.md": {"createdBy":"bd-axqz","modifiedBy":[],"governedBy":["automatic-module-context"],"rulesApplied":["no-em-dash.md"]},
-    "openspec/changes/first-chat-jev-check/tasks.md": {"createdBy":"bd-veui","modifiedBy":["bd-veui"],"governedBy":["first-chat-jev-check","workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/changes/first-chat-jev-check/specs/decision-layer/spec.md": {"createdBy":"bd-veui","modifiedBy":["bd-veui"],"governedBy":["first-chat-jev-check","workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/changes/first-chat-jev-check/proposal.md": {"createdBy":"bd-veui","modifiedBy":["bd-veui"],"governedBy":["first-chat-jev-check","workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/changes/first-chat-jev-check/design.md": {"createdBy":"bd-veui","modifiedBy":["bd-veui"],"governedBy":["first-chat-jev-check","workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/runtime/first-chat.cjs": {"createdBy":"bd-veui","modifiedBy":["bd-veui"],"governedBy":["first-chat-jev-check","workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    ".codex/config.toml": {"createdBy":null,"modifiedBy":["bd-veui"],"governedBy":["first-chat-jev-check","workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    ".agents/skills/augx-judgments/SKILL.md": {"createdBy":null,"modifiedBy":["bd-veui"],"governedBy":["first-chat-jev-check","workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/commands/__tests__/skill-exec.integration.test.ts": {"createdBy":null,"modifiedBy":["bd-x55u"],"governedBy":["cli-version"],"rulesApplied":["no-em-dash.md"]},
-    "docs/followups/jev-init-host-and-provider-verification.prompt.md": {"createdBy":"bd-b9h2","modifiedBy":["bd-b9h2"],"governedBy":["jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/archive/jev-init-onboarding/tasks.md": {"createdBy":"bd-b9h2","modifiedBy":["bd-b9h2"],"governedBy":["jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/archive/jev-init-onboarding/specs/decision-layer/spec.md": {"createdBy":"bd-b9h2","modifiedBy":["bd-b9h2"],"governedBy":["jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/archive/jev-init-onboarding/proposal.md": {"createdBy":"bd-b9h2","modifiedBy":["bd-b9h2"],"governedBy":["jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/utils/init-jev.ts": {"createdBy":"bd-b9h2","modifiedBy":["bd-b9h2","bd-veui"],"governedBy":["jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/utils/__tests__/init-jev.test.ts": {"createdBy":"bd-b9h2","modifiedBy":["bd-b9h2","bd-veui"],"governedBy":["jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/utils/__tests__/decision-runner-hosts.test.ts": {"createdBy":"bd-b9h2","modifiedBy":["bd-b9h2"],"governedBy":["jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/commands/init.ts": {"createdBy":"bd-b9h2","modifiedBy":["bd-b9h2"],"governedBy":["jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/commands/__tests__/init.test.ts": {"createdBy":"bd-b9h2","modifiedBy":["bd-b9h2","bd-x55u"],"governedBy":["jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "scripts/version-sync.cjs": {"createdBy":"bd-1ybt","modifiedBy":["bd-1ybt"],"governedBy":["cli-version"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "VERSIONING.md": {"createdBy":"bd-1ybt","modifiedBy":["bd-1ybt","bd-x55u","bd-zwo0","bd-2zfk","bd-ryya"],"governedBy":["cli-version"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/archive/add-cli-version-command/tasks.md": {"createdBy":"bd-ilua","modifiedBy":["bd-ilua"],"governedBy":["cli-version"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/archive/add-cli-version-command/specs/cli-version/spec.md": {"createdBy":"bd-ilua","modifiedBy":["bd-ilua"],"governedBy":["cli-version"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/archive/add-cli-version-command/proposal.md": {"createdBy":"bd-ilua","modifiedBy":["bd-ilua"],"governedBy":["cli-version"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/specs/cli-version/spec.md": {"createdBy":"bd-ilua","modifiedBy":["bd-ilua"],"governedBy":["cli-version"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/utils/version.ts": {"createdBy":"bd-ilua","modifiedBy":["bd-ilua"],"governedBy":["cli-version"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/installation/augx-judgments/SKILL.md": {"createdBy":"bd-8e46","modifiedBy":["bd-8e46","bd-veui"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/runtime/automatic.cjs": {"createdBy":"bd-8e46","modifiedBy":["bd-8e46","bd-veui"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/runtime/chat-install.cjs": {"createdBy":"bd-8e46","modifiedBy":["bd-8e46","bd-b9h2","bd-veui"],"governedBy":["workflows/decision-layer","jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/runtime/chat-server.cjs": {"createdBy":"bd-8e46","modifiedBy":["bd-8e46","bd-veui"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/schemas/automatic-input.schema.json": {"createdBy":"bd-8e46","modifiedBy":["bd-8e46"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "docs/reports/decision-chat-2026-11-27.md": {"createdBy":"bd-8e46","modifiedBy":["bd-8e46"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/changes/automatic-decision-chat/proposal.md": {"createdBy":"bd-8e46","modifiedBy":["bd-8e46"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/changes/automatic-decision-chat/specs/decision-layer/spec.md": {"createdBy":"bd-8e46","modifiedBy":["bd-8e46"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/changes/automatic-decision-chat/tasks.md": {"createdBy":"bd-8e46","modifiedBy":["bd-8e46"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "scripts/verify-decision-chat-hosts.cjs": {"createdBy":"bd-8e46","modifiedBy":["bd-8e46"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "tests/decision-chat.test.ts": {"createdBy":"bd-8e46","modifiedBy":["bd-8e46","bd-b9h2","bd-x55u","bd-veui"],"governedBy":["workflows/decision-layer","jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/cross-platform/examples/end-to-end-session.md": {"createdBy":null,"modifiedBy":["bd-m83j"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/cross-platform/rules/drift-resolution.md": {"createdBy":null,"modifiedBy":["bd-m83j"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/cross-platform/rules/mirror-guide.md": {"createdBy":null,"modifiedBy":["bd-m83j"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/cross-platform/rules/export-guide.md": {"createdBy":null,"modifiedBy":["bd-m83j"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/cross-platform/README.md": {"createdBy":null,"modifiedBy":["bd-m83j"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/cross-platform/module.json": {"createdBy":null,"modifiedBy":["bd-m83j"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "docs/reports/gui-integration-2026-11-27.md": {"createdBy":"bd-m83j","modifiedBy":["bd-m83j"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/utils/extensions-config.ts": {"createdBy":null,"modifiedBy":["bd-m83j"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    ".beads/config.yaml": {"createdBy":null,"modifiedBy":["bd-18f800ab"],"governedBy":[],"rulesApplied":["coordination-system.md","no-em-dash.md"]},
-    ".beads/README.md": {"createdBy":null,"modifiedBy":["bd-18f800ab"],"governedBy":[],"rulesApplied":["coordination-system.md","no-em-dash.md"]},
-    ".beads/WRITE-README.md": {"createdBy":null,"modifiedBy":["bd-18f800ab"],"governedBy":[],"rulesApplied":["coordination-system.md","no-em-dash.md"]},
-    ".beads/QUICK-REFERENCE.md": {"createdBy":null,"modifiedBy":["bd-18f800ab"],"governedBy":[],"rulesApplied":["coordination-system.md","no-em-dash.md"]},
-    ".beads/bd-write.ps1": {"createdBy":null,"modifiedBy":["bd-18f800ab"],"governedBy":[],"rulesApplied":["coordination-system.md","no-em-dash.md"]},
-    ".beads/bd-sync.ps1": {"createdBy":null,"modifiedBy":["bd-18f800ab"],"governedBy":[],"rulesApplied":["coordination-system.md","no-em-dash.md"]},
-    "scripts/beads-query.ps1": {"createdBy":null,"modifiedBy":["bd-18f800ab"],"governedBy":[],"rulesApplied":["coordination-system.md","no-em-dash.md"]},
-    ".beads/.gitignore": {"createdBy":null,"modifiedBy":["bd-18f800ab"],"governedBy":[],"rulesApplied":["coordination-system.md","no-em-dash.md"]},
-    ".beads/hooks/pre-commit": {"createdBy":null,"modifiedBy":["bd-18f800ab"],"governedBy":[],"rulesApplied":["coordination-system.md","no-em-dash.md"]},
-    ".beads/hooks/pre-push": {"createdBy":null,"modifiedBy":["bd-18f800ab"],"governedBy":[],"rulesApplied":["coordination-system.md","no-em-dash.md"]},
-    ".beads/hooks/post-merge": {"createdBy":null,"modifiedBy":["bd-18f800ab"],"governedBy":[],"rulesApplied":["coordination-system.md","no-em-dash.md"]},
-    ".beads/hooks/post-checkout": {"createdBy":null,"modifiedBy":["bd-18f800ab"],"governedBy":[],"rulesApplied":["coordination-system.md","no-em-dash.md"]},
-    ".beads/hooks/prepare-commit-msg": {"createdBy":null,"modifiedBy":["bd-18f800ab"],"governedBy":[],"rulesApplied":["coordination-system.md","no-em-dash.md"]},
-    "docs/reports/beads-migration-2026-11-27.md": {"createdBy":"bd-18f800ab","modifiedBy":["bd-18f800ab"],"governedBy":[],"rulesApplied":["coordination-system.md","no-em-dash.md"]},
-    "docs/reports/release-3.3.0-2026-11-26.md": {"createdBy":"bd-gy62","modifiedBy":["bd-gy62"],"governedBy":["augment-extensions/spec"],"rulesApplied":["no-em-dash.md"]},
-    "tests/fixtures/cross-platform-e2e/goldens/windsurfrules": {"createdBy":null,"modifiedBy":["bd-gy62","bd-x55u","bd-zwo0","bd-2zfk","bd-ryya"],"governedBy":["augment-extensions/spec"],"rulesApplied":["no-em-dash.md"]},
-    "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc": {"createdBy":null,"modifiedBy":["bd-gy62","bd-x55u","bd-zwo0","bd-2zfk","bd-ryya"],"governedBy":["augment-extensions/spec"],"rulesApplied":["no-em-dash.md"]},
-    "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md": {"createdBy":null,"modifiedBy":["bd-gy62","bd-x55u","bd-zwo0","bd-2zfk","bd-ryya"],"governedBy":["augment-extensions/spec"],"rulesApplied":["no-em-dash.md"]},
-    "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md": {"createdBy":null,"modifiedBy":["bd-gy62","bd-x55u","bd-zwo0","bd-2zfk","bd-ryya"],"governedBy":["augment-extensions/spec"],"rulesApplied":["no-em-dash.md"]},
-    "VERSION": {"createdBy":null,"modifiedBy":["bd-gy62","bd-8crj","bd-x55u","bd-zwo0","bd-2zfk","bd-ryya"],"governedBy":["augment-extensions/spec","cli-version"],"rulesApplied":["no-em-dash.md","module-development.md"]},
-    "CHANGELOG.md": {"createdBy":null,"modifiedBy":["bd-gy62","bd-8crj","bd-x55u","bd-zwo0","bd-veui","bd-2zfk","bd-ryya"],"governedBy":["augment-extensions/spec","cli-version"],"rulesApplied":["no-em-dash.md","module-development.md"]},
-    "docs/reports/gui-windows-test-reliability-follow-up.md": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["no-em-dash.md"]},
-    "openspec/specs/terminal-manager/spec.md": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["no-em-dash.md"]},
-    "cli/src/commands/__tests__/gui-repo-filtering.test.ts": {"createdBy":null,"modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["no-em-dash.md"]},
-    "cli/docs/GUI_ARCHITECTURE.md": {"createdBy":null,"modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/docs/GUI_CONFIGURATION.md": {"createdBy":null,"modifiedBy":["bd-lluw","bd-m83j","bd-8e46","bd-ilua"],"governedBy":["terminal-manager","workflows/decision-layer","cli-version"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/commands/__tests__/gui.test.ts": {"createdBy":null,"modifiedBy":["bd-lluw","bd-x55u"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/commands/gui-decision.ts": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw","bd-m83j","bd-8e46"],"governedBy":["terminal-manager","workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/commands/gui-module-manager.ts": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw","bd-ilua","bd-l5wr"],"governedBy":["terminal-manager","cli-version"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/commands/gui.ts": {"createdBy":null,"modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/commands/search.ts": {"createdBy":null,"modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/types/gui.ts": {"createdBy":null,"modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/utils/decision-runner.ts": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw","bd-8e46","bd-b9h2"],"governedBy":["terminal-manager","workflows/decision-layer","jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/utils/gui-helpers.ts": {"createdBy":null,"modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
+    "ai-prompts/compacted-context-2026-11-28.md": {
+      "createdBy": "bd-axqz",
+      "modifiedBy": [],
+      "governedBy": [
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/first-chat-jev-check/tasks.md": {
+      "createdBy": "bd-veui",
+      "modifiedBy": [
+        "bd-veui"
+      ],
+      "governedBy": [
+        "first-chat-jev-check",
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/first-chat-jev-check/specs/decision-layer/spec.md": {
+      "createdBy": "bd-veui",
+      "modifiedBy": [
+        "bd-veui"
+      ],
+      "governedBy": [
+        "first-chat-jev-check",
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/first-chat-jev-check/proposal.md": {
+      "createdBy": "bd-veui",
+      "modifiedBy": [
+        "bd-veui"
+      ],
+      "governedBy": [
+        "first-chat-jev-check",
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/first-chat-jev-check/design.md": {
+      "createdBy": "bd-veui",
+      "modifiedBy": [
+        "bd-veui"
+      ],
+      "governedBy": [
+        "first-chat-jev-check",
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/runtime/first-chat.cjs": {
+      "createdBy": "bd-veui",
+      "modifiedBy": [
+        "bd-veui"
+      ],
+      "governedBy": [
+        "first-chat-jev-check",
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    ".codex/config.toml": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-veui"
+      ],
+      "governedBy": [
+        "first-chat-jev-check",
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    ".agents/skills/augx-judgments/SKILL.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-veui"
+      ],
+      "governedBy": [
+        "first-chat-jev-check",
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/__tests__/skill-exec.integration.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-x55u"
+      ],
+      "governedBy": [
+        "cli-version"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "docs/followups/jev-init-host-and-provider-verification.prompt.md": {
+      "createdBy": "bd-b9h2",
+      "modifiedBy": [
+        "bd-b9h2"
+      ],
+      "governedBy": [
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/archive/jev-init-onboarding/tasks.md": {
+      "createdBy": "bd-b9h2",
+      "modifiedBy": [
+        "bd-b9h2"
+      ],
+      "governedBy": [
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/archive/jev-init-onboarding/specs/decision-layer/spec.md": {
+      "createdBy": "bd-b9h2",
+      "modifiedBy": [
+        "bd-b9h2"
+      ],
+      "governedBy": [
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/archive/jev-init-onboarding/proposal.md": {
+      "createdBy": "bd-b9h2",
+      "modifiedBy": [
+        "bd-b9h2"
+      ],
+      "governedBy": [
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/init-jev.ts": {
+      "createdBy": "bd-b9h2",
+      "modifiedBy": [
+        "bd-b9h2",
+        "bd-veui"
+      ],
+      "governedBy": [
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/__tests__/init-jev.test.ts": {
+      "createdBy": "bd-b9h2",
+      "modifiedBy": [
+        "bd-b9h2",
+        "bd-veui"
+      ],
+      "governedBy": [
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/__tests__/decision-runner-hosts.test.ts": {
+      "createdBy": "bd-b9h2",
+      "modifiedBy": [
+        "bd-b9h2"
+      ],
+      "governedBy": [
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/init.ts": {
+      "createdBy": "bd-b9h2",
+      "modifiedBy": [
+        "bd-b9h2"
+      ],
+      "governedBy": [
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/__tests__/init.test.ts": {
+      "createdBy": "bd-b9h2",
+      "modifiedBy": [
+        "bd-b9h2",
+        "bd-x55u"
+      ],
+      "governedBy": [
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "scripts/version-sync.cjs": {
+      "createdBy": "bd-1ybt",
+      "modifiedBy": [
+        "bd-1ybt"
+      ],
+      "governedBy": [
+        "cli-version"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "VERSIONING.md": {
+      "createdBy": "bd-1ybt",
+      "modifiedBy": [
+        "bd-1ybt",
+        "bd-x55u",
+        "bd-zwo0",
+        "bd-2zfk",
+        "bd-ryya"
+      ],
+      "governedBy": [
+        "cli-version"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/archive/add-cli-version-command/tasks.md": {
+      "createdBy": "bd-ilua",
+      "modifiedBy": [
+        "bd-ilua"
+      ],
+      "governedBy": [
+        "cli-version"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/archive/add-cli-version-command/specs/cli-version/spec.md": {
+      "createdBy": "bd-ilua",
+      "modifiedBy": [
+        "bd-ilua"
+      ],
+      "governedBy": [
+        "cli-version"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/archive/add-cli-version-command/proposal.md": {
+      "createdBy": "bd-ilua",
+      "modifiedBy": [
+        "bd-ilua"
+      ],
+      "governedBy": [
+        "cli-version"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/specs/cli-version/spec.md": {
+      "createdBy": "bd-ilua",
+      "modifiedBy": [
+        "bd-ilua"
+      ],
+      "governedBy": [
+        "cli-version"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/version.ts": {
+      "createdBy": "bd-ilua",
+      "modifiedBy": [
+        "bd-ilua"
+      ],
+      "governedBy": [
+        "cli-version"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/installation/augx-judgments/SKILL.md": {
+      "createdBy": "bd-8e46",
+      "modifiedBy": [
+        "bd-8e46",
+        "bd-veui"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/runtime/automatic.cjs": {
+      "createdBy": "bd-8e46",
+      "modifiedBy": [
+        "bd-8e46",
+        "bd-veui"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/runtime/chat-install.cjs": {
+      "createdBy": "bd-8e46",
+      "modifiedBy": [
+        "bd-8e46",
+        "bd-b9h2",
+        "bd-veui"
+      ],
+      "governedBy": [
+        "workflows/decision-layer",
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/runtime/chat-server.cjs": {
+      "createdBy": "bd-8e46",
+      "modifiedBy": [
+        "bd-8e46",
+        "bd-veui"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/schemas/automatic-input.schema.json": {
+      "createdBy": "bd-8e46",
+      "modifiedBy": [
+        "bd-8e46"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "docs/reports/decision-chat-2026-11-27.md": {
+      "createdBy": "bd-8e46",
+      "modifiedBy": [
+        "bd-8e46"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/automatic-decision-chat/proposal.md": {
+      "createdBy": "bd-8e46",
+      "modifiedBy": [
+        "bd-8e46"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/automatic-decision-chat/specs/decision-layer/spec.md": {
+      "createdBy": "bd-8e46",
+      "modifiedBy": [
+        "bd-8e46"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/automatic-decision-chat/tasks.md": {
+      "createdBy": "bd-8e46",
+      "modifiedBy": [
+        "bd-8e46"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "scripts/verify-decision-chat-hosts.cjs": {
+      "createdBy": "bd-8e46",
+      "modifiedBy": [
+        "bd-8e46"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "tests/decision-chat.test.ts": {
+      "createdBy": "bd-8e46",
+      "modifiedBy": [
+        "bd-8e46",
+        "bd-b9h2",
+        "bd-x55u",
+        "bd-veui"
+      ],
+      "governedBy": [
+        "workflows/decision-layer",
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/cross-platform/examples/end-to-end-session.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-m83j"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/cross-platform/rules/drift-resolution.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-m83j"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/cross-platform/rules/mirror-guide.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-m83j"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/cross-platform/rules/export-guide.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-m83j"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/cross-platform/README.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-m83j"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/cross-platform/module.json": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-m83j"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "docs/reports/gui-integration-2026-11-27.md": {
+      "createdBy": "bd-m83j",
+      "modifiedBy": [
+        "bd-m83j"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/extensions-config.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-m83j"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    ".beads/config.yaml": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-18f800ab"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    ".beads/README.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-18f800ab"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    ".beads/WRITE-README.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-18f800ab"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    ".beads/QUICK-REFERENCE.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-18f800ab"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    ".beads/bd-write.ps1": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-18f800ab"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    ".beads/bd-sync.ps1": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-18f800ab"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "scripts/beads-query.ps1": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-18f800ab"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    ".beads/.gitignore": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-18f800ab"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    ".beads/hooks/pre-commit": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-18f800ab"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    ".beads/hooks/pre-push": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-18f800ab"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    ".beads/hooks/post-merge": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-18f800ab"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    ".beads/hooks/post-checkout": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-18f800ab"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    ".beads/hooks/prepare-commit-msg": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-18f800ab"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "docs/reports/beads-migration-2026-11-27.md": {
+      "createdBy": "bd-18f800ab",
+      "modifiedBy": [
+        "bd-18f800ab"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "docs/reports/release-3.3.0-2026-11-26.md": {
+      "createdBy": "bd-gy62",
+      "modifiedBy": [
+        "bd-gy62"
+      ],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "tests/fixtures/cross-platform-e2e/goldens/windsurfrules": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-gy62",
+        "bd-x55u",
+        "bd-zwo0",
+        "bd-2zfk",
+        "bd-ryya"
+      ],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-gy62",
+        "bd-x55u",
+        "bd-zwo0",
+        "bd-2zfk",
+        "bd-ryya"
+      ],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-gy62",
+        "bd-x55u",
+        "bd-zwo0",
+        "bd-2zfk",
+        "bd-ryya"
+      ],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-gy62",
+        "bd-x55u",
+        "bd-zwo0",
+        "bd-2zfk",
+        "bd-ryya"
+      ],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "VERSION": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-gy62",
+        "bd-8crj",
+        "bd-x55u",
+        "bd-zwo0",
+        "bd-2zfk",
+        "bd-ryya"
+      ],
+      "governedBy": [
+        "augment-extensions/spec",
+        "cli-version"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "module-development.md"
+      ]
+    },
+    "CHANGELOG.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-gy62",
+        "bd-8crj",
+        "bd-x55u",
+        "bd-zwo0",
+        "bd-veui",
+        "bd-2zfk",
+        "bd-ryya"
+      ],
+      "governedBy": [
+        "augment-extensions/spec",
+        "cli-version"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "module-development.md"
+      ]
+    },
+    "docs/reports/gui-windows-test-reliability-follow-up.md": {
+      "createdBy": "bd-lluw",
+      "modifiedBy": [
+        "bd-lluw"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-lluw",
+      "modifiedBy": [
+        "bd-lluw"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/__tests__/gui-repo-filtering.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-lluw"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "cli/docs/GUI_ARCHITECTURE.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-lluw"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/docs/GUI_CONFIGURATION.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-lluw",
+        "bd-m83j",
+        "bd-8e46",
+        "bd-ilua"
+      ],
+      "governedBy": [
+        "terminal-manager",
+        "workflows/decision-layer",
+        "cli-version"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/__tests__/gui.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-lluw",
+        "bd-x55u"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/gui-decision.ts": {
+      "createdBy": "bd-lluw",
+      "modifiedBy": [
+        "bd-lluw",
+        "bd-m83j",
+        "bd-8e46"
+      ],
+      "governedBy": [
+        "terminal-manager",
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/gui-module-manager.ts": {
+      "createdBy": "bd-lluw",
+      "modifiedBy": [
+        "bd-lluw",
+        "bd-ilua",
+        "bd-l5wr"
+      ],
+      "governedBy": [
+        "terminal-manager",
+        "cli-version"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/gui.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-lluw"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/search.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-lluw"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/types/gui.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-lluw"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/decision-runner.ts": {
+      "createdBy": "bd-lluw",
+      "modifiedBy": [
+        "bd-lluw",
+        "bd-8e46",
+        "bd-b9h2"
+      ],
+      "governedBy": [
+        "terminal-manager",
+        "workflows/decision-layer",
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/gui-helpers.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-lluw"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
     "cli/src/utils/module-system.ts": {
       "createdBy": null,
       "modifiedBy": [
@@ -2077,11 +4241,71 @@
         "no-em-dash.md"
       ]
     },
-    "cli/src/utils/modules-catalog.ts": {"createdBy":null,"modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "docs/reports/gui-integration-2026-11-26.md": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/archive/integrate-gui-modules/proposal.md": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/archive/integrate-gui-modules/specs/terminal-manager/spec.md": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/archive/integrate-gui-modules/tasks.md": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
+    "cli/src/utils/modules-catalog.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-lluw"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "docs/reports/gui-integration-2026-11-26.md": {
+      "createdBy": "bd-lluw",
+      "modifiedBy": [
+        "bd-lluw"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/archive/integrate-gui-modules/proposal.md": {
+      "createdBy": "bd-lluw",
+      "modifiedBy": [
+        "bd-lluw"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/archive/integrate-gui-modules/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-lluw",
+      "modifiedBy": [
+        "bd-lluw"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/archive/integrate-gui-modules/tasks.md": {
+      "createdBy": "bd-lluw",
+      "modifiedBy": [
+        "bd-lluw"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
     "scripts/verify-gui-package.cjs": {
       "createdBy": "bd-lluw",
       "modifiedBy": [
@@ -2097,53 +4321,624 @@
         "no-em-dash.md"
       ]
     },
-    "tests/decision-bridge.test.ts": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "tests/gui-decision.test.ts": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw","bd-m83j","bd-8e46"],"governedBy":["terminal-manager","workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "tests/gui-integration.test.ts": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw","bd-m83j"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "ai-prompts/update-gui .md": {"createdBy":"bd-ebbf4235","modifiedBy":["bd-ebbf4235","bd-43aa"],"governedBy":[],"rulesApplied":["no-em-dash.md"]},
-    "ai-prompts/jev-gates-fix.md": {"createdBy":"bd-7xrc","modifiedBy":["bd-7xrc"],"governedBy":["workflows/decision-layer"],"rulesApplied":["no-em-dash.md"]},
-    "openspec/specs/decision-layer/spec.md": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92","bd-8e46","bd-b9h2","bd-veui"],"governedBy":["workflows/decision-layer","jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/archive/add-decision-layer/tasks.md": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/archive/add-decision-layer/specs/decision-layer/spec.md": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/archive/add-decision-layer/proposal.md": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "docs/reports/decision-layer-2026-11-26.md": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "tests/decision-layer.test.ts": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92","bd-b9h2"],"governedBy":["workflows/decision-layer","jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "scripts/verify-decision-package.cjs": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92","bd-8e46"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "scripts/test-decision-layer.cjs": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92","bd-8e46"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/archive/add-decision-layer/tasks.md": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/archive/add-decision-layer/specs/decision-layer/spec.md": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/archive/add-decision-layer/proposal.md": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "docs/followups/decision-layer-provider-and-platform-verification.prompt.md": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/commands/decision.ts": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92","bd-lluw","bd-8e46","bd-b9h2","bd-veui"],"governedBy":["workflows/decision-layer","terminal-manager","jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/sources.md": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92","bd-8e46","bd-veui"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/scripts/validate.cjs": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/schemas/config.schema.json": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92","bd-8e46"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/runtime/workers.cjs": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/runtime/worker-child.cjs": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/runtime/runner.cjs": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/runtime/integrations.cjs": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/runtime/install.cjs": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92","bd-8e46","bd-b9h2","bd-veui"],"governedBy":["workflows/decision-layer","jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/runtime/evaluate.cjs": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/runtime/decisions.cjs": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92","bd-b9h2"],"governedBy":["workflows/decision-layer","jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/runtime/contracts.d.ts": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92","bd-8e46","bd-veui"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/runtime/common.cjs": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/runtime/cli.cjs": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92","bd-b9h2"],"governedBy":["workflows/decision-layer","jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/rules/02-operation.md": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92","bd-8e46","bd-veui"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/rules/01-responsibilities.md": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/rules/00-index.md": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/module.json": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92","bd-8e46","bd-b9h2","bd-veui"],"governedBy":["workflows/decision-layer","jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/installation/sources.json": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/installation/package.json": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/installation/package-lock.json": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/examples/task.json": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/examples/source.txt": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/examples/labeled-cases.json": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/examples/decision.json": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/examples/config.json": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/examples/call-inventory.json": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "augment-extensions/workflows/decision-layer/README.md": {"createdBy":"bd-9e92","modifiedBy":["bd-9e92","bd-8e46","bd-b9h2","bd-veui"],"governedBy":["workflows/decision-layer","jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/cli.ts": {"createdBy":null,"modifiedBy":["bd-9e92","bd-lluw","bd-fa9h","bd-ilua","bd-b9h2"],"governedBy":["workflows/decision-layer","terminal-manager","automatic-module-context","cli-version","jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    ".gitignore": {"createdBy":null,"modifiedBy":["bd-9e92"],"governedBy":["workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
+    "tests/decision-bridge.test.ts": {
+      "createdBy": "bd-lluw",
+      "modifiedBy": [
+        "bd-lluw"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "tests/gui-decision.test.ts": {
+      "createdBy": "bd-lluw",
+      "modifiedBy": [
+        "bd-lluw",
+        "bd-m83j",
+        "bd-8e46"
+      ],
+      "governedBy": [
+        "terminal-manager",
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "tests/gui-integration.test.ts": {
+      "createdBy": "bd-lluw",
+      "modifiedBy": [
+        "bd-lluw",
+        "bd-m83j"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "ai-prompts/update-gui .md": {
+      "createdBy": "bd-ebbf4235",
+      "modifiedBy": [
+        "bd-ebbf4235",
+        "bd-43aa"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "ai-prompts/jev-gates-fix.md": {
+      "createdBy": "bd-7xrc",
+      "modifiedBy": [
+        "bd-7xrc"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/specs/decision-layer/spec.md": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92",
+        "bd-8e46",
+        "bd-b9h2",
+        "bd-veui"
+      ],
+      "governedBy": [
+        "workflows/decision-layer",
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/archive/add-decision-layer/tasks.md": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/archive/add-decision-layer/specs/decision-layer/spec.md": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/archive/add-decision-layer/proposal.md": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "docs/reports/decision-layer-2026-11-26.md": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "tests/decision-layer.test.ts": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92",
+        "bd-b9h2"
+      ],
+      "governedBy": [
+        "workflows/decision-layer",
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "scripts/verify-decision-package.cjs": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92",
+        "bd-8e46"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "scripts/test-decision-layer.cjs": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92",
+        "bd-8e46"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "docs/followups/decision-layer-provider-and-platform-verification.prompt.md": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/decision.ts": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92",
+        "bd-lluw",
+        "bd-8e46",
+        "bd-b9h2",
+        "bd-veui"
+      ],
+      "governedBy": [
+        "workflows/decision-layer",
+        "terminal-manager",
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/sources.md": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92",
+        "bd-8e46",
+        "bd-veui"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/scripts/validate.cjs": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/schemas/config.schema.json": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92",
+        "bd-8e46"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/runtime/workers.cjs": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/runtime/worker-child.cjs": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/runtime/runner.cjs": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/runtime/integrations.cjs": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/runtime/install.cjs": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92",
+        "bd-8e46",
+        "bd-b9h2",
+        "bd-veui"
+      ],
+      "governedBy": [
+        "workflows/decision-layer",
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/runtime/evaluate.cjs": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/runtime/decisions.cjs": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92",
+        "bd-b9h2"
+      ],
+      "governedBy": [
+        "workflows/decision-layer",
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/runtime/contracts.d.ts": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92",
+        "bd-8e46",
+        "bd-veui"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/runtime/common.cjs": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/runtime/cli.cjs": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92",
+        "bd-b9h2"
+      ],
+      "governedBy": [
+        "workflows/decision-layer",
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/rules/02-operation.md": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92",
+        "bd-8e46",
+        "bd-veui"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/rules/01-responsibilities.md": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/rules/00-index.md": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/module.json": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92",
+        "bd-8e46",
+        "bd-b9h2",
+        "bd-veui"
+      ],
+      "governedBy": [
+        "workflows/decision-layer",
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/installation/sources.json": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/installation/package.json": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/installation/package-lock.json": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/examples/task.json": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/examples/source.txt": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/examples/labeled-cases.json": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/examples/decision.json": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/examples/config.json": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/examples/call-inventory.json": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/decision-layer/README.md": {
+      "createdBy": "bd-9e92",
+      "modifiedBy": [
+        "bd-9e92",
+        "bd-8e46",
+        "bd-b9h2",
+        "bd-veui"
+      ],
+      "governedBy": [
+        "workflows/decision-layer",
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/cli.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-9e92",
+        "bd-lluw",
+        "bd-fa9h",
+        "bd-ilua",
+        "bd-b9h2"
+      ],
+      "governedBy": [
+        "workflows/decision-layer",
+        "terminal-manager",
+        "automatic-module-context",
+        "cli-version",
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    ".gitignore": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-9e92"
+      ],
+      "governedBy": [
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
     "augment-extensions/domain-rules/wordpress-plugin/module.json": {
       "createdBy": "bd-wp1",
       "modifiedBy": [],
@@ -2448,7 +5243,9 @@
         "bd-veui",
         "bd-2zfk",
         "bd-ryya",
-        "bd-m02e"
+        "bd-m02e",
+        "bd-vqje",
+        "bd-hzwa"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -2661,8 +5458,37 @@
         "no-em-dash.md"
       ]
     },
-    "cli/src/commands/link.ts": {"createdBy":"bd-augext.6","modifiedBy":["bd-xplat3-1","bd-xplat3-3","bd-lluw"],"governedBy":["cross-platform/mirror-hook","terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/commands/unlink.ts": {"createdBy":"bd-modgui.13","modifiedBy":["bd-xplat3-4","bd-lluw"],"governedBy":["cross-platform/mirror-hook","terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
+    "cli/src/commands/link.ts": {
+      "createdBy": "bd-augext.6",
+      "modifiedBy": [
+        "bd-xplat3-1",
+        "bd-xplat3-3",
+        "bd-lluw"
+      ],
+      "governedBy": [
+        "cross-platform/mirror-hook",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/unlink.ts": {
+      "createdBy": "bd-modgui.13",
+      "modifiedBy": [
+        "bd-xplat3-4",
+        "bd-lluw"
+      ],
+      "governedBy": [
+        "cross-platform/mirror-hook",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
     "cli/src/lib/source-hash.ts": {
       "createdBy": "bd-xplat1-4",
       "modifiedBy": [
@@ -2744,8 +5570,66 @@
         "no-em-dash.md"
       ]
     },
-    "package.json": {"createdBy":null,"modifiedBy":["bd-ea81c7d0","bd-6dd52bd3","bd-03ab60a1","bd-b51a","bd-9e92","bd-gy62","bd-m83j","bd-9sta","bd-wz54","bd-1ybt","bd-8crj","bd-x55u","bd-zwo0","bd-2zfk","bd-ryya"],"governedBy":["augment-extensions/spec","workflows/agent-engineering","workflows/decision-layer","terminal-manager","portable-cli-process-execution","wsl-augx-install","cli-version"],"rulesApplied":["module-development.md","augment-extensions-workflow.md","no-em-dash.md","character-count-management.md"]},
-    "package-lock.json": {"createdBy":null,"modifiedBy":["bd-ea81c7d0","bd-6dd52bd3","bd-gy62","bd-9sta","bd-1ybt","bd-8crj","bd-x55u","bd-zwo0","bd-2zfk","bd-ryya"],"governedBy":["augment-extensions/spec","portable-cli-process-execution","cli-version"],"rulesApplied":["module-development.md","augment-extensions-workflow.md","no-em-dash.md"]},
+    "package.json": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-ea81c7d0",
+        "bd-6dd52bd3",
+        "bd-03ab60a1",
+        "bd-b51a",
+        "bd-9e92",
+        "bd-gy62",
+        "bd-m83j",
+        "bd-9sta",
+        "bd-wz54",
+        "bd-1ybt",
+        "bd-8crj",
+        "bd-x55u",
+        "bd-zwo0",
+        "bd-2zfk",
+        "bd-ryya"
+      ],
+      "governedBy": [
+        "augment-extensions/spec",
+        "workflows/agent-engineering",
+        "workflows/decision-layer",
+        "terminal-manager",
+        "portable-cli-process-execution",
+        "wsl-augx-install",
+        "cli-version"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "package-lock.json": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-ea81c7d0",
+        "bd-6dd52bd3",
+        "bd-gy62",
+        "bd-9sta",
+        "bd-1ybt",
+        "bd-8crj",
+        "bd-x55u",
+        "bd-zwo0",
+        "bd-2zfk",
+        "bd-ryya"
+      ],
+      "governedBy": [
+        "augment-extensions/spec",
+        "portable-cli-process-execution",
+        "cli-version"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
+    },
     "cli/src/analysis/ast-parser.ts": {
       "createdBy": null,
       "modifiedBy": [
@@ -2870,7 +5754,9 @@
         "bd-veui",
         "bd-2zfk",
         "bd-ryya",
-        "bd-m02e"
+        "bd-m02e",
+        "bd-vqje",
+        "bd-hzwa"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -2935,96 +5821,273 @@
     },
     "augment-extensions/visual-design/metadata.json": {
       "createdBy": null,
-      "modifiedBy": ["bd-6dd52bd3"],
-      "governedBy": ["augment-extensions/spec", "testing/functional-tests"],
-      "rulesApplied": ["module-development.md", "character-count-management.md", "no-em-dash.md"]
+      "modifiedBy": [
+        "bd-6dd52bd3"
+      ],
+      "governedBy": [
+        "augment-extensions/spec",
+        "testing/functional-tests"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
     },
     "augment-extensions/visual-design/module.json": {
       "createdBy": null,
-      "modifiedBy": ["bd-6dd52bd3"],
-      "governedBy": ["augment-extensions/spec", "testing/functional-tests"],
-      "rulesApplied": ["module-development.md", "character-count-management.md", "no-em-dash.md"]
+      "modifiedBy": [
+        "bd-6dd52bd3"
+      ],
+      "governedBy": [
+        "augment-extensions/spec",
+        "testing/functional-tests"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
     },
     "cli/src/__tests__/integration/module-inspection.integration.test.ts": {
       "createdBy": null,
-      "modifiedBy": ["bd-6dd52bd3"],
-      "governedBy": ["testing/functional-tests", "augment-extensions/spec"],
-      "rulesApplied": ["module-development.md", "augment-extensions-workflow.md", "no-em-dash.md"]
+      "modifiedBy": [
+        "bd-6dd52bd3"
+      ],
+      "governedBy": [
+        "testing/functional-tests",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
     },
     "cli/src/__tests__/performance/module-inspection.perf.test.ts": {
       "createdBy": null,
-      "modifiedBy": ["bd-6dd52bd3"],
-      "governedBy": ["testing/functional-tests", "augment-extensions/spec"],
-      "rulesApplied": ["module-development.md", "augment-extensions-workflow.md", "no-em-dash.md"]
+      "modifiedBy": [
+        "bd-6dd52bd3"
+      ],
+      "governedBy": [
+        "testing/functional-tests",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
     },
     "cli/src/__tests__/runtime-compatibility.test.ts": {
       "createdBy": "bd-6dd52bd3",
       "modifiedBy": null,
-      "governedBy": ["testing/functional-tests", "augment-extensions/spec"],
-      "rulesApplied": ["module-development.md", "augment-extensions-workflow.md", "no-em-dash.md"]
+      "governedBy": [
+        "testing/functional-tests",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
     },
-    "cli/src/utils/extractCommandHelp.ts": {"createdBy":null,"modifiedBy":["bd-6dd52bd3","bd-9sta"],"governedBy":["testing/functional-tests","augment-extensions/spec","portable-cli-process-execution"],"rulesApplied":["module-development.md","augment-extensions-workflow.md","no-em-dash.md"]},
+    "cli/src/utils/extractCommandHelp.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-6dd52bd3",
+        "bd-9sta"
+      ],
+      "governedBy": [
+        "testing/functional-tests",
+        "augment-extensions/spec",
+        "portable-cli-process-execution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
+    },
     "jest.config.js": {
       "createdBy": null,
-      "modifiedBy": ["bd-6dd52bd3"],
-      "governedBy": ["testing/functional-tests"],
-      "rulesApplied": ["module-development.md", "augment-extensions-workflow.md", "no-em-dash.md"]
+      "modifiedBy": [
+        "bd-6dd52bd3"
+      ],
+      "governedBy": [
+        "testing/functional-tests"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
     },
     "test-all.ts": {
       "createdBy": null,
-      "modifiedBy": ["bd-6dd52bd3"],
-      "governedBy": ["testing/functional-tests", "augment-extensions/spec"],
-      "rulesApplied": ["module-development.md", "augment-extensions-workflow.md", "no-em-dash.md"]
+      "modifiedBy": [
+        "bd-6dd52bd3"
+      ],
+      "governedBy": [
+        "testing/functional-tests",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
     },
     "tests/integration/cli/command-execution.test.ts": {
       "createdBy": null,
-      "modifiedBy": ["bd-6dd52bd3"],
-      "governedBy": ["testing/functional-tests", "augment-extensions/spec"],
-      "rulesApplied": ["module-development.md", "augment-extensions-workflow.md", "no-em-dash.md"]
+      "modifiedBy": [
+        "bd-6dd52bd3"
+      ],
+      "governedBy": [
+        "testing/functional-tests",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
     },
     "tests/integration/cli/source-execution.test.ts": {
       "createdBy": null,
-      "modifiedBy": ["bd-6dd52bd3"],
-      "governedBy": ["testing/functional-tests", "augment-extensions/spec"],
-      "rulesApplied": ["module-development.md", "augment-extensions-workflow.md", "no-em-dash.md"]
+      "modifiedBy": [
+        "bd-6dd52bd3"
+      ],
+      "governedBy": [
+        "testing/functional-tests",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
     },
     "tests/unit/modules/submodule-discovery.test.ts": {
       "createdBy": null,
-      "modifiedBy": ["bd-6dd52bd3"],
-      "governedBy": ["testing/functional-tests", "augment-extensions/spec"],
-      "rulesApplied": ["module-development.md", "augment-extensions-workflow.md", "no-em-dash.md"]
+      "modifiedBy": [
+        "bd-6dd52bd3"
+      ],
+      "governedBy": [
+        "testing/functional-tests",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
     },
     "tests/unit/utils/extractCommandHelp.integration.test.ts": {
       "createdBy": null,
-      "modifiedBy": ["bd-6dd52bd3"],
-      "governedBy": ["testing/functional-tests", "augment-extensions/spec"],
-      "rulesApplied": ["module-development.md", "augment-extensions-workflow.md", "no-em-dash.md"]
+      "modifiedBy": [
+        "bd-6dd52bd3"
+      ],
+      "governedBy": [
+        "testing/functional-tests",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
     },
     "vitest.config.ts": {
       "createdBy": null,
-      "modifiedBy": ["bd-6dd52bd3"],
-      "governedBy": ["testing/functional-tests"],
-      "rulesApplied": ["module-development.md", "augment-extensions-workflow.md", "no-em-dash.md"]
+      "modifiedBy": [
+        "bd-6dd52bd3"
+      ],
+      "governedBy": [
+        "testing/functional-tests"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
     },
     "__tests__/test-all.test.ts": {
       "createdBy": null,
-      "modifiedBy": ["bd-6dd52bd3"],
-      "governedBy": ["testing/functional-tests", "augment-extensions/spec"],
-      "rulesApplied": ["module-development.md", "augment-extensions-workflow.md", "no-em-dash.md"]
+      "modifiedBy": [
+        "bd-6dd52bd3"
+      ],
+      "governedBy": [
+        "testing/functional-tests",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
     },
-    "AGENTS.md": {"createdBy":null,"modifiedBy":["bd-03ab60a1","bd-18f800ab","bd-ilua","bd-1ybt"],"governedBy":["cli-version"],"rulesApplied":["coordination-system.md","no-em-dash.md","module-development.md"]},
+    "AGENTS.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-03ab60a1",
+        "bd-18f800ab",
+        "bd-ilua",
+        "bd-1ybt"
+      ],
+      "governedBy": [
+        "cli-version"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md",
+        "module-development.md"
+      ]
+    },
     "docs/company-profile.md": {
       "createdBy": "bd-03ab60a1",
       "modifiedBy": [],
-      "governedBy": ["augment-extensions/spec"],
-      "rulesApplied": ["module-development.md", "no-em-dash.md"]
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
     },
-    "docs/NPM_PUBLISHING.md": {"createdBy":null,"modifiedBy":["bd-03ab60a1","bd-8crj","bd-x55u","bd-zwo0","bd-2zfk","bd-ryya"],"governedBy":["augment-extensions/spec","cli-version"],"rulesApplied":["module-development.md","augment-extensions-workflow.md","no-em-dash.md"]},
+    "docs/NPM_PUBLISHING.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-03ab60a1",
+        "bd-8crj",
+        "bd-x55u",
+        "bd-zwo0",
+        "bd-2zfk",
+        "bd-ryya"
+      ],
+      "governedBy": [
+        "augment-extensions/spec",
+        "cli-version"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
+    },
     "publishing.md": {
       "createdBy": null,
-      "modifiedBy": ["bd-03ab60a1"],
-      "governedBy": ["augment-extensions/spec"],
-      "rulesApplied": ["module-development.md", "augment-extensions-workflow.md", "no-em-dash.md"]
+      "modifiedBy": [
+        "bd-03ab60a1"
+      ],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
     },
     "ai-prompts/agent-harness-loops-graphs-prompt.md": {
       "createdBy": "bd-0e49c6e2",
@@ -3036,9 +6099,17 @@
     },
     "ai-prompts/refactor-README.md": {
       "createdBy": null,
-      "modifiedBy": ["bd-03ab60a1"],
-      "governedBy": ["augment-extensions/spec"],
-      "rulesApplied": ["module-development.md", "augment-extensions-workflow.md", "no-em-dash.md"]
+      "modifiedBy": [
+        "bd-03ab60a1"
+      ],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
     },
     "augment-extensions/coding-standards/java/module.json": {
       "createdBy": "bd-a51d89bc",
@@ -3257,7 +6328,8 @@
         "bd-8e46",
         "bd-b9h2",
         "bd-veui",
-        "bd-m02e"
+        "bd-m02e",
+        "bd-vqje"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -3283,7 +6355,8 @@
         "bd-8e46",
         "bd-b9h2",
         "bd-veui",
-        "bd-m02e"
+        "bd-m02e",
+        "bd-vqje"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -3298,39 +6371,468 @@
         "character-count-management.md"
       ]
     },
-    "augment-extensions/workflows/agent-engineering/examples/contracts.cjs": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/examples/demo.cjs": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/examples/evaluation-cases.json": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/examples/graphs.cjs": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/examples/loop.cjs": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/examples/recovery.cjs": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/examples/stub.cjs": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/examples/verify.cjs": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/module.json": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/README.md": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/rules/01-adoption.md": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/rules/02-agents.md": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/rules/03-contracts.md": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/rules/04-loops.md": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/rules/05-graphs.md": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/rules/06-improvement.md": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/schemas/contracts.schema.json": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/scripts/validate.cjs": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/sources.md": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/templates/agent.json": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/templates/check-tool.json": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/templates/evidence.json": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/templates/invocation.json": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/templates/node.json": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/templates/state.json": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/templates/task.json": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "augment-extensions/workflows/agent-engineering/templates/tool.json": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "openspec/archive/add-agent-engineering/proposal.md": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "openspec/archive/add-agent-engineering/specs/agent-engineering/spec.md": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "openspec/archive/add-agent-engineering/tasks.md": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "tests/agent-engineering.test.ts": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "docs/reports/agent-engineering-2026-11-26.md": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "openspec/specs/agent-engineering/spec.md": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
+    "augment-extensions/workflows/agent-engineering/examples/contracts.cjs": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/examples/demo.cjs": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/examples/evaluation-cases.json": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/examples/graphs.cjs": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/examples/loop.cjs": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/examples/recovery.cjs": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/examples/stub.cjs": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/examples/verify.cjs": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/module.json": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/README.md": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/rules/01-adoption.md": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/rules/02-agents.md": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/rules/03-contracts.md": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/rules/04-loops.md": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/rules/05-graphs.md": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/rules/06-improvement.md": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/schemas/contracts.schema.json": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/scripts/validate.cjs": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/sources.md": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/templates/agent.json": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/templates/check-tool.json": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/templates/evidence.json": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/templates/invocation.json": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/templates/node.json": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/templates/state.json": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/templates/task.json": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-engineering/templates/tool.json": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/archive/add-agent-engineering/proposal.md": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/archive/add-agent-engineering/specs/agent-engineering/spec.md": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/archive/add-agent-engineering/tasks.md": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "tests/agent-engineering.test.ts": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "docs/reports/agent-engineering-2026-11-26.md": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/specs/agent-engineering/spec.md": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
     ".gitattributes": {
       "createdBy": "bd-b51a",
       "modifiedBy": [
@@ -3348,17 +6850,144 @@
         "character-count-management.md"
       ]
     },
-    "cli/src/commands/skill.ts": {"createdBy":"bd-9sta","modifiedBy":["bd-9sta"],"governedBy":["portable-cli-process-execution"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/commands/update.ts": {"createdBy":"bd-9sta","modifiedBy":["bd-9sta"],"governedBy":["portable-cli-process-execution"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/core/compatibility-checker.ts": {"createdBy":"bd-9sta","modifiedBy":["bd-9sta"],"governedBy":["portable-cli-process-execution"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/utils/mcp-integration.ts": {"createdBy":"bd-9sta","modifiedBy":["bd-9sta"],"governedBy":["portable-cli-process-execution"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/utils/process.ts": {"createdBy":"bd-9sta","modifiedBy":["bd-9sta"],"governedBy":["portable-cli-process-execution"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/utils/vscode-editor.ts": {"createdBy":"bd-9sta","modifiedBy":["bd-9sta"],"governedBy":["portable-cli-process-execution"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/archive/portable-cli-process-execution/proposal.md": {"createdBy":"bd-9sta","modifiedBy":["bd-9sta"],"governedBy":["portable-cli-process-execution"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/archive/portable-cli-process-execution/specs/cli-runtime/spec.md": {"createdBy":"bd-9sta","modifiedBy":["bd-9sta"],"governedBy":["portable-cli-process-execution"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/archive/portable-cli-process-execution/tasks.md": {"createdBy":"bd-9sta","modifiedBy":["bd-9sta"],"governedBy":["portable-cli-process-execution"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/specs/cli-runtime/spec.md": {"createdBy":"bd-9sta","modifiedBy":["bd-9sta"],"governedBy":["portable-cli-process-execution"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/config.yaml": {"createdBy":"bd-9sta","modifiedBy":["bd-9sta"],"governedBy":[],"rulesApplied":[]},
+    "cli/src/commands/skill.ts": {
+      "createdBy": "bd-9sta",
+      "modifiedBy": [
+        "bd-9sta"
+      ],
+      "governedBy": [
+        "portable-cli-process-execution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/update.ts": {
+      "createdBy": "bd-9sta",
+      "modifiedBy": [
+        "bd-9sta"
+      ],
+      "governedBy": [
+        "portable-cli-process-execution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/core/compatibility-checker.ts": {
+      "createdBy": "bd-9sta",
+      "modifiedBy": [
+        "bd-9sta"
+      ],
+      "governedBy": [
+        "portable-cli-process-execution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/mcp-integration.ts": {
+      "createdBy": "bd-9sta",
+      "modifiedBy": [
+        "bd-9sta"
+      ],
+      "governedBy": [
+        "portable-cli-process-execution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/process.ts": {
+      "createdBy": "bd-9sta",
+      "modifiedBy": [
+        "bd-9sta"
+      ],
+      "governedBy": [
+        "portable-cli-process-execution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/vscode-editor.ts": {
+      "createdBy": "bd-9sta",
+      "modifiedBy": [
+        "bd-9sta"
+      ],
+      "governedBy": [
+        "portable-cli-process-execution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/archive/portable-cli-process-execution/proposal.md": {
+      "createdBy": "bd-9sta",
+      "modifiedBy": [
+        "bd-9sta"
+      ],
+      "governedBy": [
+        "portable-cli-process-execution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/archive/portable-cli-process-execution/specs/cli-runtime/spec.md": {
+      "createdBy": "bd-9sta",
+      "modifiedBy": [
+        "bd-9sta"
+      ],
+      "governedBy": [
+        "portable-cli-process-execution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/archive/portable-cli-process-execution/tasks.md": {
+      "createdBy": "bd-9sta",
+      "modifiedBy": [
+        "bd-9sta"
+      ],
+      "governedBy": [
+        "portable-cli-process-execution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/specs/cli-runtime/spec.md": {
+      "createdBy": "bd-9sta",
+      "modifiedBy": [
+        "bd-9sta"
+      ],
+      "governedBy": [
+        "portable-cli-process-execution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/config.yaml": {
+      "createdBy": "bd-9sta",
+      "modifiedBy": [
+        "bd-9sta"
+      ],
+      "governedBy": [],
+      "rulesApplied": []
+    },
     "cli/src/commands/context.ts": {
       "createdBy": "bd-fa9h",
       "modifiedBy": [
@@ -3505,10 +7134,190 @@
         "no-em-dash.md"
       ]
     },
-    "scripts/check-wsl-augx.sh": {"createdBy":"bd-wz54","modifiedBy":[],"governedBy":["wsl-augx-install"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/changes/archive/2026-11-27-wsl-augx-install/proposal.md": {"createdBy":"bd-wz54","modifiedBy":[],"governedBy":["wsl-augx-install"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/changes/archive/2026-11-27-wsl-augx-install/specs/wsl-install/spec.md": {"createdBy":"bd-wz54","modifiedBy":[],"governedBy":["wsl-augx-install"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/changes/archive/2026-11-27-wsl-augx-install/tasks.md": {"createdBy":"bd-wz54","modifiedBy":[],"governedBy":["wsl-augx-install"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "openspec/specs/wsl-install/spec.md": {"createdBy":"bd-wz54","modifiedBy":[],"governedBy":["wsl-install"],"rulesApplied":["module-development.md","no-em-dash.md"]}
+    "scripts/check-wsl-augx.sh": {
+      "createdBy": "bd-wz54",
+      "modifiedBy": [],
+      "governedBy": [
+        "wsl-augx-install"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-11-27-wsl-augx-install/proposal.md": {
+      "createdBy": "bd-wz54",
+      "modifiedBy": [],
+      "governedBy": [
+        "wsl-augx-install"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-11-27-wsl-augx-install/specs/wsl-install/spec.md": {
+      "createdBy": "bd-wz54",
+      "modifiedBy": [],
+      "governedBy": [
+        "wsl-augx-install"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-11-27-wsl-augx-install/tasks.md": {
+      "createdBy": "bd-wz54",
+      "modifiedBy": [],
+      "governedBy": [
+        "wsl-augx-install"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/specs/wsl-install/spec.md": {
+      "createdBy": "bd-wz54",
+      "modifiedBy": [],
+      "governedBy": [
+        "wsl-install"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/fortran/CHANGELOG.md": {
+      "createdBy": "bd-vqje",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/fortran/README.md": {
+      "createdBy": "bd-vqje",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/fortran/examples/array_transform.f90": {
+      "createdBy": "bd-vqje",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/fortran/examples/read_values.f90": {
+      "createdBy": "bd-vqje",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/fortran/examples/values.txt": {
+      "createdBy": "bd-vqje",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/fortran/metadata.json": {
+      "createdBy": "bd-vqje",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/fortran/module.json": {
+      "createdBy": "bd-vqje",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/fortran/rules/01-language-baseline-and-organization.md": {
+      "createdBy": "bd-vqje",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/fortran/rules/02-types-arrays-and-numerical-correctness.md": {
+      "createdBy": "bd-vqje",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/fortran/rules/03-reliability-errors-and-io.md": {
+      "createdBy": "bd-vqje",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/fortran/rules/04-interoperability-parallelism-and-performance.md": {
+      "createdBy": "bd-vqje",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/fortran/rules/05-testing-tooling-and-documentation.md": {
+      "createdBy": "bd-vqje",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/__tests__/fortran-module.integration.test.ts": {
+      "createdBy": "bd-vqje",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    }
   }
 }

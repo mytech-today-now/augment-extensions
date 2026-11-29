@@ -75,6 +75,23 @@ augx link coding-standards/cpp
 augx link coding-standards/css
 ```
 
+### Fortran Coding Standards
+- **Module**: `coding-standards/fortran`
+- **Version**: 1.0.0
+- **Character Count**: ~38,849
+- **Description**: Project-agnostic Fortran guidance for organization, numerical correctness, reliability, interoperability, testing, and performance.
+- **Contents**:
+  - 01 language baseline and organization
+  - 02 types arrays and numerical correctness
+  - 03 reliability errors and io
+  - 04 interoperability parallelism and performance
+  - 05 testing tooling and documentation
+
+**Usage**:
+```bash
+augx link coding-standards/fortran
+```
+
 ### Go Coding Standards
 - **Module**: `coding-standards/go`
 - **Version**: 1.0.0
@@ -814,10 +831,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 48
-- **Coding Standards**: 16
+- **Total Modules**: 49
+- **Coding Standards**: 17
 - **Domain Rules**: 22
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~3,771,118
+- **Total Character Count**: ~3,809,967

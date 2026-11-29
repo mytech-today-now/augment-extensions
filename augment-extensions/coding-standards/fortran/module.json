@@ -1,0 +1,44 @@
+{
+  "name": "fortran-standards",
+  "version": "1.0.0",
+  "displayName": "Fortran Coding Standards",
+  "description": "Project-agnostic Fortran guidance for organization, numerical correctness, reliability, interoperability, testing, and performance.",
+  "type": "coding-standards",
+  "language": "fortran",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "fortran",
+    "fortran-standards",
+    "fortran-2008",
+    "fortran-2018",
+    "fortran-2023",
+    "scientific-computing",
+    "numerical-computing",
+    "high-performance-computing",
+    "hpc",
+    "iso_fortran_env",
+    "iso_c_binding",
+    "mpi",
+    "openmp",
+    "coarrays",
+    "coding-standards"
+  ],
+  "files": [
+    "rules/01-language-baseline-and-organization.md",
+    "rules/02-types-arrays-and-numerical-correctness.md",
+    "rules/03-reliability-errors-and-io.md",
+    "rules/04-interoperability-parallelism-and-performance.md",
+    "rules/05-testing-tooling-and-documentation.md",
+    "examples/array_transform.f90",
+    "examples/read_values.f90",
+    "examples/values.txt"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 38849,
+    "priority": "high",
+    "category": "coding-standards",
+    "language": "fortran"
+  }
+}

@@ -116,6 +116,24 @@ augx link coding-standards/html-css-js  # Deprecated
 augx link coding-standards/java
 ```
 
+### Fortran Coding Standards
+- **Module**: `coding-standards/fortran`
+- **Version**: 1.0.0
+- **Character Count**: ~38,849
+- **Description**: Project-agnostic Fortran guidance for organization, numerical correctness, reliability, interoperability, testing, and performance.
+- **Contents**:
+  - Language baseline, source form, modules, interfaces, and visibility
+  - Kinds, arrays, allocation ownership, floating-point behavior, and reproducibility
+  - Input validation, error reporting, and checked file I/O
+  - C interoperability, optional parallel models, and measured optimization
+  - Testing, compiler diagnostics, reproducible builds, and API documentation
+  - Runnable Fortran 2008 examples for array operations and checked input
+
+**Usage**:
+```bash
+augx link coding-standards/fortran
+```
+
 ### Spring Framework and Spring Boot Standards
 - **Module**: `coding-standards/spring`
 - **Version**: 1.0.0

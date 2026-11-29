@@ -5,3 +5,4 @@ augment-extensions/coding-standards/cpp/** text eol=lf
 augment-extensions/coding-standards/csharp/** text eol=lf
 augment-extensions/coding-standards/fortran/** text eol=lf
 augment-extensions/coding-standards/django/** text eol=lf
+augment-extensions/coding-standards/swift/** text eol=lf

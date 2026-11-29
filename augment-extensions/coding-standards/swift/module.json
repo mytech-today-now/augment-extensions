@@ -1,0 +1,32 @@
+{
+  "name": "swift-standards",
+  "version": "1.0.0",
+  "displayName": "Swift Coding Standards",
+  "description": "Project-version-aware Swift guidance for APIs, values, ownership, errors, concurrency, testing, security, and performance across supported platforms.",
+  "type": "coding-standards",
+  "language": "swift",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": ["swift", "swift-standards", "swiftpm", "cross-platform", "apple-platforms", "api-design", "arc", "structured-concurrency", "actors", "sendable", "testing", "coding-standards"],
+  "files": [
+    "module.json",
+    "metadata.json",
+    "README.md",
+    "CHANGELOG.md",
+    "rules/01-baseline-and-api-design.md",
+    "rules/02-values-collections-and-errors.md",
+    "rules/03-ownership-and-boundaries.md",
+    "rules/04-concurrency-and-isolation.md",
+    "rules/05-testing-security-and-performance.md",
+    "examples/README.md",
+    "examples/ValidatedQuantity.swift",
+    "examples/Inventory.swift"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 39759,
+    "priority": "high",
+    "category": "coding-standards",
+    "language": "swift"
+  }
+}

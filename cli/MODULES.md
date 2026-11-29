@@ -333,6 +333,23 @@ augx link coding-standards/react
 augx link coding-standards/spring
 ```
 
+### Swift Coding Standards
+- **Module**: `coding-standards/swift`
+- **Version**: 1.0.0
+- **Character Count**: ~39,759
+- **Description**: Project-version-aware Swift guidance for APIs, values, ownership, errors, concurrency, testing, security, and performance across supported platforms.
+- **Contents**:
+  - 01 baseline and api design
+  - 02 values collections and errors
+  - 03 ownership and boundaries
+  - 04 concurrency and isolation
+  - 05 testing security and performance
+
+**Usage**:
+```bash
+augx link coding-standards/swift
+```
+
 ### TypeScript Standards
 - **Module**: `coding-standards/typescript`
 - **Version**: 2.0.0
@@ -869,10 +886,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 51
-- **Coding Standards**: 19
+- **Total Modules**: 52
+- **Coding Standards**: 20
 - **Domain Rules**: 22
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~3,906,547
+- **Total Character Count**: ~3,946,306

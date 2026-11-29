@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "name": "swift-standards",
+  "displayName": "Swift Coding Standards",
+  "description": "Project-version-aware Swift guidance for APIs, values, ownership, errors, concurrency, testing, security, and performance across supported platforms.",
+  "type": "coding-standards",
+  "language": "swift",
+  "tags": ["swift", "swift-standards", "swiftpm", "cross-platform", "apple-platforms", "api-design", "arc", "structured-concurrency", "actors", "sendable", "testing", "coding-standards"],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 39759,
+  "lastUpdated": "2026-11-29",
+  "files": {
+    "rules": [
+      "01-baseline-and-api-design.md",
+      "02-values-collections-and-errors.md",
+      "03-ownership-and-boundaries.md",
+      "04-concurrency-and-isolation.md",
+      "05-testing-security-and-performance.md"
+    ],
+    "examples": ["README.md", "ValidatedQuantity.swift", "Inventory.swift"],
+    "documentation": ["README.md", "CHANGELOG.md"]
+  }
+}

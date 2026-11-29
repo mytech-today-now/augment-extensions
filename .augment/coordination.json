@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-29T08:24:21.159Z",
+  "lastUpdated": "2026-11-29T08:49:38.620Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -186,7 +186,8 @@
         "bd-m83j",
         "bd-l5wr",
         "bd-ryya",
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-eyon"
       ],
       "relatedRules": [
         "module-development.md",
@@ -3079,6 +3080,55 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-eyon": {
+      "title": "Add Swift coding standards module and verify CLI GUI package integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/coding-standards/swift/CHANGELOG.md",
+        "augment-extensions/coding-standards/swift/README.md",
+        "augment-extensions/coding-standards/swift/examples/Inventory.swift",
+        "augment-extensions/coding-standards/swift/examples/README.md",
+        "augment-extensions/coding-standards/swift/examples/ValidatedQuantity.swift",
+        "augment-extensions/coding-standards/swift/metadata.json",
+        "augment-extensions/coding-standards/swift/module.json",
+        "augment-extensions/coding-standards/swift/rules/01-baseline-and-api-design.md",
+        "augment-extensions/coding-standards/swift/rules/02-values-collections-and-errors.md",
+        "augment-extensions/coding-standards/swift/rules/03-ownership-and-boundaries.md",
+        "augment-extensions/coding-standards/swift/rules/04-concurrency-and-isolation.md",
+        "augment-extensions/coding-standards/swift/rules/05-testing-security-and-performance.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/swift-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "docs/reports/swift-module-2026-11-29.md",
+        "modules.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "bd-ow7n": {
+      "title": "Compile Swift standards examples with an existing Swift 6 toolchain",
+      "status": "open",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [],
+      "dependencies": []
     }
   },
   "rules": {
@@ -4829,7 +4879,8 @@
         "bd-fa9h",
         "bd-m02e",
         "bd-rx6f",
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-eyon"
       ],
       "governedBy": [
         "terminal-manager",
@@ -4913,7 +4964,8 @@
         "bd-lluw",
         "bd-m83j",
         "bd-m02e",
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-eyon"
       ],
       "governedBy": [
         "terminal-manager"
@@ -5851,7 +5903,8 @@
         "bd-rx6f",
         "bd-tlbp",
         "bd-1d5q",
-        "bd-1ko6"
+        "bd-1ko6",
+        "bd-eyon"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6367,7 +6420,8 @@
         "bd-rx6f",
         "bd-tlbp",
         "bd-1d5q",
-        "bd-1ko6"
+        "bd-1ko6",
+        "bd-eyon"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -6413,7 +6467,8 @@
         "bd-2zfk",
         "bd-ryya",
         "bd-m02e",
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-eyon"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -6945,7 +7000,8 @@
         "bd-m02e",
         "bd-vqje",
         "bd-rx6f",
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-eyon"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -6975,7 +7031,8 @@
         "bd-m02e",
         "bd-vqje",
         "bd-rx6f",
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-eyon"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7459,7 +7516,8 @@
         "bd-b51a",
         "bd-9e92",
         "bd-m02e",
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-eyon"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -8285,6 +8343,174 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/swift/CHANGELOG.md": {
+      "createdBy": "bd-eyon",
+      "modifiedBy": [
+        "bd-eyon"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/swift/README.md": {
+      "createdBy": "bd-eyon",
+      "modifiedBy": [
+        "bd-eyon"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/swift/examples/Inventory.swift": {
+      "createdBy": "bd-eyon",
+      "modifiedBy": [
+        "bd-eyon"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/swift/examples/README.md": {
+      "createdBy": "bd-eyon",
+      "modifiedBy": [
+        "bd-eyon"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/swift/examples/ValidatedQuantity.swift": {
+      "createdBy": "bd-eyon",
+      "modifiedBy": [
+        "bd-eyon"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/swift/metadata.json": {
+      "createdBy": "bd-eyon",
+      "modifiedBy": [
+        "bd-eyon"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/swift/module.json": {
+      "createdBy": "bd-eyon",
+      "modifiedBy": [
+        "bd-eyon"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/swift/rules/01-baseline-and-api-design.md": {
+      "createdBy": "bd-eyon",
+      "modifiedBy": [
+        "bd-eyon"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/swift/rules/02-values-collections-and-errors.md": {
+      "createdBy": "bd-eyon",
+      "modifiedBy": [
+        "bd-eyon"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/swift/rules/03-ownership-and-boundaries.md": {
+      "createdBy": "bd-eyon",
+      "modifiedBy": [
+        "bd-eyon"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/swift/rules/04-concurrency-and-isolation.md": {
+      "createdBy": "bd-eyon",
+      "modifiedBy": [
+        "bd-eyon"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/swift/rules/05-testing-security-and-performance.md": {
+      "createdBy": "bd-eyon",
+      "modifiedBy": [
+        "bd-eyon"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "cli/src/commands/__tests__/swift-module.integration.test.ts": {
+      "createdBy": "bd-eyon",
+      "modifiedBy": [
+        "bd-eyon"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "docs/reports/swift-module-2026-11-29.md": {
+      "createdBy": "bd-eyon",
+      "modifiedBy": [
+        "bd-eyon"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
       ]
     }
   }

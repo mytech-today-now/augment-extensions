@@ -133,6 +133,20 @@ augx link coding-standards/html-css-js  # Deprecated
 augx link coding-standards/java
 ```
 
+### Swift Coding Standards
+- **Module**: `coding-standards/swift`
+- **Version**: 1.0.0
+- **Character Count**: ~39,759
+- **Description**: Project-version-aware Swift guidance for APIs, values, ownership, errors, concurrency, testing, security, and performance across supported platforms.
+- **Contents**: Five focused rules, synchronized metadata, changelog, official references, and two dependency-free Swift 6 examples for validated values and actor-isolated cancellation.
+- **Platform policy**: Consuming toolchain, language mode, deployment targets, and platforms govern adoption. Apple framework guidance is conditional.
+
+**Usage**:
+```bash
+augx link coding-standards/swift
+augx show coding-standards/swift README.md
+```
+
 ### Fortran Coding Standards
 - **Module**: `coding-standards/fortran`
 - **Version**: 1.0.0

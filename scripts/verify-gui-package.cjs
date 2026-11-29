@@ -6,7 +6,7 @@ const os = require('os');
 const cp = require('child_process');
 const assert = require('assert');
 const crypto = require('crypto');
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp'];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift'];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
 function check(name, callback) { const value = callback(); checks.push(name); return value; }
@@ -60,6 +60,21 @@ async function verify(consumer, packageRoot) {
   const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
   const { getGuiModuleAssets } = require(path.join(packageRoot, 'cli/dist/commands/gui-module-manager.js'));
   const { discoverModules } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+  for (const query of ['Swift', 'swift-standards', expected[7], 'swiftpm', 'sendable']) {
+    check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(expected[7])));
+  }
+  check('installed Swift metadata and every declared asset match the recursive count', () => {
+    const swift = discoverModules().find(module => module.fullName === expected[7]);
+    const manifest = JSON.parse(fs.readFileSync(path.join(swift.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(swift.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    for (const file of manifest.files) assert(fs.statSync(path.join(swift.path, file)).isFile(), `Unshipped Swift file: ${file}`);
+    assert.strictEqual(calculateModuleCharacterCount(swift.path), manifest.augment.characterCount);
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(metadata.name, 'swift-standards');
+    command(['validate', expected[7]]);
+    assert(command(['show', expected[7], 'examples/Inventory.swift', '--format', 'text']).stdout.includes('actor Inventory'));
+  });
   check('packaged optional guidance, contracts and runtime assets are available', () => {
     const modules = discoverModules();
     for (const [id, assets] of [
@@ -110,6 +125,26 @@ async function verify(consumer, packageRoot) {
     assert(logs.join('\n').includes(`Manifest name: ${module.metadata.name}`));
     check(`GUI details/assets ${id}`, () => assert(logs.join('\n').includes(module.metadata.description)));
   }
+  await session([
+    { action: 'search' }, { searchTerm: ' sWiFt-StAnDaRdS ' }, { linkNow: true },
+    { selectedModules: [expected[7]] }, { confirm: true },
+    { action: 'browse-modules' }, { moduleId: expected[7] },
+    { asset: 'rules/04-concurrency-and-isolation.md' }, { asset: 'examples/Inventory.swift' },
+    { asset: 'manage' }, { selectedModules: [expected[7]] },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed Swift GUI links, refreshes, reads static source and unlinks with cancellation', () => {
+    assert(logs.join('\n').includes('Linked version: 1.0.0'));
+    assert(logs.join('\n').includes('# Concurrency and Isolation'));
+    assert(logs.join('\n').includes('actor Inventory'));
+    assert(!read().modules.some(module => module.name === expected[7]));
+    assert.deepStrictEqual(read().modules, initial);
+    assert(read().settings.custom);
+    assert(!fs.existsSync(path.join(consumer, '.augx-decision')));
+    assert(!fs.existsSync(path.join(consumer, 'node_modules')));
+  });
   let checkboxVisit = 0;
   await session([{ action: 'search' }, { searchTerm: 'Java Coding Standards' }, { linkNow: true }, { selectedModules: [expected[0]] }, { confirm: true },
     { action: 'link-modules' }, { selectedModules: [initial[0].name, expected[0]] }, { action: 'exit' }], questions => {

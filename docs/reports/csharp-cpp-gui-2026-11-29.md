@@ -55,7 +55,9 @@ Two shared gaps were reproduced and corrected:
   `Program.cs`, `Verification.cs`, `README.md`: explicit net8.0/C# 12 target,
   offline reference-pack restore, immutable value/API, bounded parsing, owned
   cleanup, deterministic cancellation, single enumeration and Release-safe checks.
-- `.gitattributes`: LF for stable self-inclusive C# counts.
+- `.gitattributes`: LF for stable self-inclusive C# counts, plus the concurrently
+  merged Fortran/Django modules whose raw-LF counts failed on CRLF checkouts.
+  Their original source content and count declarations are unchanged.
 - `cli/src/lib/context-refresh.ts`: language extension and punctuation matching.
 - `cli/src/utils/module-system.ts`: C# source/project and NuGet file validation.
 - `tests/csharp-module.test.ts`: 32 contract, CLI, real lifecycle/GUI, context,
@@ -99,18 +101,19 @@ details and filtered management retain canonical IDs. C and Q# remain separate.
 | Pinned, custom and unavailable sibling records | Real lifecycle/GUI | Positive, filtered removal | Python/C++ and unknown records/settings survive C# changes | PASS |
 | Invalid config, escaped/missing assets, partial failure | New and existing GUI suites | Negative | No false success or unwanted configuration mutation; recoverable menu | PASS for scoped suites |
 | C/Q#, Java/Spring/Python, exclusions, collections, decision isolation | Existing/new suites, packed verifier | Positive and negative | Existing behavior retained; no optional SDK/provider invocation for guidance | PASS for scoped suites |
-| 4. Catalog and actual package contents | Catalog, dry-run and installed consumer | Positive | Both inventories shipped and usable independently of checkout | PASS for both pre-rebase artifacts; synchronized artifact result recorded below |
+| 4. Catalog and actual package contents | Catalog, dry-run and installed consumer | Positive | Both inventories shipped and usable independently of checkout | PASS, final 51-module artifact; Node 24: 47 checks, Node 16: 46 checks |
 | 5. Compiled C# behavior | Release compiler, Linux/Windows runtime | Success, invalid/null/range/overflow/cancellation/cleanup | Correct outputs, exits, single enumeration and deterministic cleanup | PASS |
 | Context inference and validation gaps | Before/after regression, integration | Missing/short/literal terms, source extensions | Original misses; correction loads/scans only intended guidance/files | PASS |
 | File-symlink escape boundary on Windows | Existing context suite | Negative | Fixture can create link before containment assertion | Environment failure: EPERM, bd-c932 |
 | Equivalent real symlink/traversal containment | Linux Node container | Positive and negative | Current rule loads; traversal and escaping link reveal no secret | PASS, three checks |
 | Terminal usability and shutdown | Automated real PTY | Keyboard navigation, restart, cancellation, removal | Readable labels, linked badges, usable prompts, exit 0 | PASS at default width and reported 50 columns; human TTY NOT RUN |
-| 6. Broader regressions and evidence limits | Jest/Vitest, static checks | Positive and negative | Actual outcomes retained separately from scoped acceptance | Initial full runs failed; focused repairs pass; final totals recorded below |
+| 6. Broader regressions and evidence limits | Jest/Vitest, static checks | Positive and negative | Actual outcomes retained separately from scoped acceptance | Jest 355/355 PASS; Vitest 1116 PASS, one existing Windows EPERM failure |
 | Unsafe stale process mocks and mixed test runners | Fixture regressions, owning runners | Negative | No real npm/MCP subprocesses; Jest fixtures run under Jest | PASS, 22 Vitest and 25 Jest checks after repair; bd-nbei |
+| Initial host side effect | npm log, restored command | Negative | Global Augx command works after interrupted reinstall | Command restored at 3.6.1; exact pre-run dependency state NOT VERIFIED |
 | Module-search performance repeatability | Full and isolated Jest | Timing boundary | Median below unchanged 100 ms limit | Full run 120.71 ms FAIL; isolated 97.55 ms PASS; bd-nxjn remains open |
-| 7. Tracking and delivery | Native bd, coordination, Git | Positive | Focused commit, native sync, push and verified remote parity | Final delivery recorded in handoff |
+| 7. Tracking and delivery | Native bd, coordination, Git | Positive | Focused commit, native sync, push and verified remote parity | Task/file records maintained; verified source commit and push result accompany the session handoff |
 | Other compilers/platforms and live hosts | Native/platform/provider | Not exercised | No unsupported claims | Native Windows SDK/MSVC, macOS, Clang, manual host activation and live providers NOT VERIFIED |
-| Existing .augment budget conflict | Exact prescribed full-folder count | Boundary | Retain provenance and unrelated local state | 589,788 characters before final record closure; existing bd-ssmx remains open |
+| Existing .augment budget conflict | Exact prescribed full-folder count | Boundary | Retain provenance and unrelated local state | 645,086 characters after task closure/coordination update; existing bd-ssmx remains open |
 
 ## Verification and reproducibility
 
@@ -148,6 +151,26 @@ the checkout-local built CLI, not the global augx executable.
   multi-session integration test now declares 30 seconds, consistent with its
   multiple real discovery/lifecycle sessions; no assertions changed. Existing
   decision-doctor timeout remains unchanged under bd-zqy2.
+- Post-rebase full Vitest with the repairs and isolated npm prefix: 71 files and
+  1116 tests PASS, one file/test FAIL, no unhandled errors. The sole failure is
+  the unchanged Windows file-symlink fixture at line 200 (EPERM), tracked by
+  bd-c932. The C# multi-session case and existing doctor both pass this run;
+  the doctor's repeatability issue remains open.
+- First post-rebase full Jest: 353 PASS, two failures in new upstream Fortran
+  and Django character counts. Actual CRLF totals were 39,493 and 47,421 versus
+  recorded LF totals 38,849 and 46,660. Verified every normalized file against
+  its upstream Git blob, restored original LF bytes, and added only checkout
+  attributes. Module source blobs and declared counts are unchanged. That run's
+  search median was 70.87 ms, below 100 ms. The final rerun is recorded below.
+- Final `npm test -- --runInBand` after LF checkout stabilization: 29 suites,
+  355/355 PASS in 126.762 seconds. This includes the added C#, existing GUI,
+  Jest-owned decision fixtures, and incoming Fortran/Django checks. The full
+  Vitest result remains 1116 PASS and one environment-blocked file-symlink test;
+  the repository-wide Windows gate is therefore PARTIAL, not all green.
+  The final search median is 63.73 ms. Lint/build and both canonical validators
+  pass. Validators retain heuristic warnings about primary-reference URLs;
+  both declared character counts match exactly. Catalog generation/check pass
+  after the normal regeneration required by module-file timestamps.
 - The earlier 16-file focused group: 257 PASS, one existing EPERM failure at
   `tests/automatic-module-context.test.ts:200` creating a file symlink. Native
   Windows cannot execute that fixture under current permissions. Its equivalent
@@ -207,14 +230,33 @@ The first installed artifact passed 47 checks on Node 24.14.1 and 46 on Node
 assets resolve from the installed package, including a newly added disposable
 future-module fixture with a duplicate display name. No package was published.
 
+The final synchronized artifact contains 1,246 files and all 51 discovered
+module manifests, including the incoming Fortran/Django modules. Both complete
+C#/C++ inventories and exact counts pass; no language bin/obj/CMake output is
+shipped. The actual installed consumer at temporary `augx GUI package Pl6Oi3`
+passes the same 47 Node 24.14.1 and 46 Node 16.20.2 checks. Final tarball SHA256:
+`6c37498b70f091558cdfc78fd9827fe2218d3389cb8f1bd1a631842bad855bc9`.
+
+```sh
+node scripts/verify-gui-package.cjs test-artifacts/csharp-cpp-2026-11-29/mytechtoday-augment-extensions-3.6.1.tgz test-artifacts/release-3.6.0/runtime-8539d29025e74ed2b3981ba67fb5d347/node-v16.20.2-win-x64/node.exe
+```
+
+Final installed evidence is in `synchronized-installed-package.log`, the
+consumer's `verification.json`, and `final-static.json` under the evidence
+locations above. A temporary static-verifier import-path error was corrected
+before its successful final run. For immediate use of this checkout, run
+`node cli/dist/cli.js gui`; the new source has not been published to npm.
+
 ## Limits, rollback and follow-up
 
 The initial broad update test had a real host side effect: its obsolete
 execSync mock did not intercept the current spawnCommandSync implementation,
 so it ran a successful global Augx reinstall. A repeat audit was stopped when
-the same real npm install was identified. The installed package is 3.6.1; its
-pre-run version was not recorded, so exact restoration is NOT VERIFIED. No
-global SDK/compiler was installed. The fixture now mocks the actual wrapper,
+the same real npm install was identified. That interruption removed the global
+command shims temporarily. An explicit offline reinstall of the already installed
+Augx 3.6.1 restored the original command path, and `augx --version` returns 3.6.1.
+Its pre-run package/dependency state was not recorded, so exact restoration is
+NOT VERIFIED. No global SDK/compiler was installed. The fixture mocks the actual wrapper,
 asserts exactly one registry-view operation and forbids an install by call count.
 Further npm-capable test runs use an isolated NPM_CONFIG_PREFIX as an additional
 guard. This side effect is retained here rather than described as an isolated
@@ -222,6 +264,12 @@ or fully side-effect-free broad run.
 
 Historical reports, source prompts, unrelated modules and pre-existing settings
 are preserved. No stashes or branches may be discarded to complete delivery.
+The rebase retained concurrent Fortran and Django module additions. The combined
+catalog discovers 51 modules. Task conflicts were resolved from the upstream
+coordination record with this task's provenance reapplied, and Beads JSONL was
+regenerated through native sync/export. Autostash changed only the two settings
+files' line endings; original bytes were restored from verified receipts. Their
+SHA256 values and the pre-existing stash list match the pre-rebase checkpoint.
 The full local .augment measurement includes generated help, coordination and
 ignored state. Its already conflicting limit is tracked by bd-ssmx; deleting
 unrelated provenance to meet that limit would violate this task's preservation
@@ -266,4 +314,42 @@ exact Windows/Node versions and permissions. Update bd-c932 and coordination,
 then follow the repository's focused commit, native sync, push and remote-parity
 workflow. Report commands and actual outcomes; separate native Windows evidence
 from Linux/container evidence. Do not use em dashes in generated output.
+```
+
+The existing decision-doctor timing issue remains under bd-zqy2; its earlier
+once-refined prompt and evidence are in
+[the Windows test follow-up](gui-windows-test-reliability-follow-up.md).
+The unchanged .augment budget conflict and existing TSan environment follow-up
+remain documented in [the C++ implementation report](cpp-module-2026-11-29.md).
+
+The performance follow-up was refined once through the same current template:
+
+```prompt
+You are a Node/TypeScript CLI performance engineer in the active Augment
+Extensions repository. Investigate bd-nxjn, module-search threshold repeatability.
+
+Inspect repository instructions, current native task state, the discovery and
+findModuleEnhanced consumers, and cli/src/__tests__/performance/module-inspection.perf.test.ts.
+Evidence from 2026-11-29: full Jest measured a 120.71165 ms module-search median
+against the unchanged 100 ms limit while other verification processes were
+active. An isolated rerun passed all five performance checks at 97.55 ms. This
+does not establish repeatability or prove whether adding module content caused
+a regression. Logs are under test-artifacts/csharp-cpp-2026-11-29/.
+
+Preserve local work, every module and canonical ID, discovery freshness, optional
+runtime isolation and safe path handling. Establish a reproducible serial
+baseline and representative repeated measurements, recording Node/OS, module
+counts, filesystem/cache conditions and other workload. Compare relevant
+revisions using disposable fixtures or isolated checkouts. Do not remove valid
+modules, loosen thresholds, add blind retries, or install/update global tools
+to obtain a green result. Isolate any npm prefix used by tests and inspect mock
+boundaries before running tests capable of installation.
+
+If a real bottleneck is demonstrated, implement the smallest correction and
+add a behavioral regression for any changed freshness/cache contract. Measure
+the same workload before and after and run discovery, search, GUI and package
+regressions. If the problem is environmental variability, report evidence and
+the remaining verification boundary without claiming an isolated pass fixed it.
+Update bd-nxjn and coordination, follow focused commit/sync/push rules, and
+report exact commands, outcomes and limitations. Do not use em dashes.
 ```

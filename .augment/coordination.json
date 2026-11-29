@@ -2907,6 +2907,19 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-m8ue": {
+      "title": "Draft refined Swift module integration prompt",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "ai-prompts/swift.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -7767,6 +7780,17 @@
         "module-development.md",
         "no-em-dash.md",
         "character-count-management.md"
+      ]
+    },
+    "ai-prompts/swift.md": {
+      "createdBy": "bd-m8ue",
+      "modifiedBy": [
+        "bd-m8ue"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
       ]
     }
   }

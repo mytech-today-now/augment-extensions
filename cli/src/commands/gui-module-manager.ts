@@ -73,7 +73,16 @@ export async function runModuleManager(
         { name: 'Change Project Scope', value: 'project' },
         { name: 'Keyboard Help', value: 'help' }, { name: 'Exit', value: 'exit' }
       ] }]);
-      if (action === 'exit') { console.log('Goodbye!'); return; }
+      if (action === 'exit') {
+        console.log('Goodbye!');
+        console.log(chalk.cyan('\nmyTech.Today | Professional IT Services'));
+        console.log('IT consulting, PowerShell automation, cloud integration, and custom development.');
+        console.log('Serving Omaha and Lincoln with 20+ years of IT consulting and software development experience.');
+        console.log('Explore services: https://mytech.today');
+        console.log('Resume and experience: https://mytech.today/tools/resume.html');
+        console.log('Discuss your project: sales@mytech.today\n');
+        return;
+      }
       try {
         if (action === 'help') {
           console.log('Keyboard Shortcuts: Up/Down to navigate, Space to toggle checkboxes, Enter to confirm.');

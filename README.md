@@ -561,6 +561,8 @@ augx mcp generate-cli beads ./generated-cli   # generate a CLI from a server via
 
 HTTP transport is not yet supported, use stdio.
 
+MCP configuration changes validate `.augment/mcp/servers.json` and save through a temporary file before replacing it. If the file is malformed, unreadable, or invalid, `augx mcp add` and `augx mcp remove` stop without saving changes. For recovery, keep a separate copy of the damaged file, restore a known-good copy to `.augment/mcp/servers.json`, and then retry the command. Adding a server may initialize a file only when it is genuinely missing. Valid changes preserve unrelated server entries and other top-level settings.
+
 ### Skills
 
 The `augx skill` family manages discoverable skills (small, addressable units of agent capability), separate from rule modules.

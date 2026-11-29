@@ -7,6 +7,7 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
+import * as crypto from 'crypto';
 import { type ChildProcess } from 'child_process';
 import { spawnCommand, spawnCommandSync } from './process';
 
@@ -54,6 +55,27 @@ const DEFAULT_MCP_OUTPUT_LIMIT_CHARS = 64 * 1024;
 const DEFAULT_MCP_KILL_GRACE_MS = 1_000;
 const MCP_JSONRPC_VERSION = '2.0';
 const MCP_JSONRPC_REQUEST_ID = 1;
+export const MCP_CONFIG_READ_FAILURE_MESSAGE =
+  'MCP configuration could not be read; no changes were saved.';
+
+interface MCPConfigDocument {
+  [key: string]: unknown;
+  servers: MCPServerConfig[];
+}
+
+export class MCPConfigReadError extends Error {
+  constructor() {
+    super(MCP_CONFIG_READ_FAILURE_MESSAGE);
+    this.name = 'MCPConfigReadError';
+  }
+}
+
+export class MCPConfigWriteError extends Error {
+  constructor(stage: string) {
+    super(`MCP configuration could not be saved during ${stage}; no changes were saved.`);
+    this.name = 'MCPConfigWriteError';
+  }
+}
 
 interface CapturedStream {
   text: string;
@@ -587,40 +609,157 @@ export function getMCPConfigDir(repoRoot?: string): string {
  * Load MCP server configurations
  */
 export function loadMCPConfigs(repoRoot?: string): MCPServerConfig[] {
-  const configDir = getMCPConfigDir(repoRoot);
-  const configFile = path.join(configDir, 'servers.json');
+  return readMCPConfigDocument(repoRoot).servers;
+}
 
-  if (!fs.existsSync(configFile)) {
-    return [];
+function hasErrorCode(error: unknown, code: string): boolean {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    'code' in error &&
+    (error as NodeJS.ErrnoException).code === code
+  );
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isMCPServerConfig(value: unknown): value is MCPServerConfig {
+  if (!isRecord(value)) {
+    return false;
   }
+
+  if (
+    typeof value.name !== 'string' ||
+    value.name.length === 0 ||
+    typeof value.command !== 'string' ||
+    typeof value.transport !== 'string'
+  ) {
+    return false;
+  }
+
+  if (
+    value.args !== undefined &&
+    (!Array.isArray(value.args) || value.args.some((argument) => typeof argument !== 'string'))
+  ) {
+    return false;
+  }
+
+  if (
+    value.env !== undefined &&
+    (!isRecord(value.env) || Object.values(value.env).some((entry) => typeof entry !== 'string'))
+  ) {
+    return false;
+  }
+
+  return value.url === undefined || typeof value.url === 'string';
+}
+
+function isMCPConfigDocument(value: unknown): value is MCPConfigDocument {
+  return (
+    isRecord(value) &&
+    Array.isArray(value.servers) &&
+    value.servers.every((server) => isMCPServerConfig(server))
+  );
+}
+
+function readMCPConfigDocument(repoRoot?: string): MCPConfigDocument {
+  const configFile = path.join(getMCPConfigDir(repoRoot), 'servers.json');
+  let content: string;
 
   try {
-    const content = fs.readFileSync(configFile, 'utf-8');
-    const config = JSON.parse(content);
-    return config.servers || [];
+    content = fs.readFileSync(configFile, 'utf-8');
   } catch (error) {
-    console.warn(`Failed to load MCP configs: ${error}`);
-    return [];
+    if (hasErrorCode(error, 'ENOENT')) {
+      try {
+        // A dangling symlink is present but unreadable, not a missing configuration.
+        fs.lstatSync(configFile);
+      } catch (statError) {
+        if (hasErrorCode(statError, 'ENOENT')) {
+          return { servers: [] };
+        }
+      }
+    }
+
+    throw new MCPConfigReadError();
   }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(content);
+  } catch {
+    throw new MCPConfigReadError();
+  }
+
+  if (!isMCPConfigDocument(parsed)) {
+    throw new MCPConfigReadError();
+  }
+
+  return parsed;
 }
 
 /**
  * Save MCP server configurations
  */
-export function saveMCPConfigs(configs: MCPServerConfig[], repoRoot?: string): void {
+export function saveMCPConfigs(
+  configs: MCPServerConfig[],
+  repoRoot?: string,
+  existingDocument?: MCPConfigDocument
+): void {
   const configDir = getMCPConfigDir(repoRoot);
   const configFile = path.join(configDir, 'servers.json');
-
-  // Ensure directory exists
-  if (!fs.existsSync(configDir)) {
-    fs.mkdirSync(configDir, { recursive: true });
+  const document = existingDocument ?? readMCPConfigDocument(repoRoot);
+  const nextDocument = { ...document, servers: configs };
+  if (!isMCPConfigDocument(nextDocument)) {
+    throw new MCPConfigWriteError('configuration validation');
   }
 
-  fs.writeFileSync(
-    configFile,
-    JSON.stringify({ servers: configs }, null, 2),
-    'utf-8'
+  let serialized: string;
+  try {
+    serialized = JSON.stringify(nextDocument, null, 2);
+  } catch {
+    throw new MCPConfigWriteError('configuration serialization');
+  }
+
+  try {
+    fs.mkdirSync(configDir, { recursive: true });
+  } catch {
+    throw new MCPConfigWriteError('configuration directory creation');
+  }
+
+  let fileMode = 0o600;
+  try {
+    fileMode = fs.statSync(configFile).mode & 0o777;
+  } catch (error) {
+    if (!hasErrorCode(error, 'ENOENT')) {
+      throw new MCPConfigWriteError('destination metadata read');
+    }
+  }
+
+  const temporaryFile = path.join(
+    configDir,
+    `.servers.json.${process.pid}.${crypto.randomBytes(8).toString('hex')}.tmp`
   );
+  let failureStage = 'temporary file write';
+
+  try {
+    fs.writeFileSync(temporaryFile, serialized, {
+      encoding: 'utf-8',
+      flag: 'wx',
+      mode: fileMode,
+    });
+
+    failureStage = 'atomic rename';
+    fs.renameSync(temporaryFile, configFile);
+  } catch {
+    try {
+      fs.unlinkSync(temporaryFile);
+    } catch {
+      // Best-effort cleanup; the original configuration has not been replaced.
+    }
+    throw new MCPConfigWriteError(failureStage);
+  }
 }
 
 /**
@@ -631,7 +770,8 @@ export function addMCPServer(config: MCPServerConfig, repoRoot?: string): void {
     throw new Error(UNSUPPORTED_MCP_TRANSPORT_MESSAGE);
   }
 
-  const configs = loadMCPConfigs(repoRoot);
+  const document = readMCPConfigDocument(repoRoot);
+  const configs = document.servers;
   
   // Check if server already exists
   const existing = configs.findIndex(c => c.name === config.name);
@@ -641,21 +781,22 @@ export function addMCPServer(config: MCPServerConfig, repoRoot?: string): void {
     configs.push(config);
   }
 
-  saveMCPConfigs(configs, repoRoot);
+  saveMCPConfigs(configs, repoRoot, document);
 }
 
 /**
  * Remove MCP server configuration
  */
 export function removeMCPServer(name: string, repoRoot?: string): boolean {
-  const configs = loadMCPConfigs(repoRoot);
+  const document = readMCPConfigDocument(repoRoot);
+  const configs = document.servers;
   const filtered = configs.filter(c => c.name !== name);
   
   if (filtered.length === configs.length) {
     return false; // Server not found
   }
 
-  saveMCPConfigs(filtered, repoRoot);
+  saveMCPConfigs(filtered, repoRoot, document);
   return true;
 }
 

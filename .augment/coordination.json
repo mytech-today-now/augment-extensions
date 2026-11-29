@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-29T17:31:50.766Z",
+  "lastUpdated": "2026-11-29T19:28:47.045Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -837,6 +837,32 @@
         "openspec/archive/add-django-coding-standards/tasks.md",
         "openspec/specs/coding-standards/README.md",
         "openspec/specs/coding-standards/django-standards.md"
+      ],
+      "dependencies": []
+    },
+    "mcp-config-integrity": {
+      "path": "openspec/specs/mcp-config-integrity/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-388n"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "cli/src/utils/mcp-integration.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "cli/src/commands/__tests__/mcp.test.ts",
+        "README.md",
+        "openspec/changes/archive/2026-11-29-preserve-mcp-server-config-on-mutation/.openspec.yaml",
+        "openspec/changes/archive/2026-11-29-preserve-mcp-server-config-on-mutation/proposal.md",
+        "openspec/changes/archive/2026-11-29-preserve-mcp-server-config-on-mutation/specs/mcp-config-integrity/spec.md",
+        "openspec/changes/archive/2026-11-29-preserve-mcp-server-config-on-mutation/design.md",
+        "openspec/changes/archive/2026-11-29-preserve-mcp-server-config-on-mutation/tasks.md",
+        "openspec/specs/mcp-config-integrity/spec.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
       ],
       "dependencies": []
     }
@@ -3309,6 +3335,32 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-388n": {
+      "title": "Malformed MCP configuration can be replaced during add",
+      "status": "closed",
+      "relatedSpecs": [
+        "mcp-config-integrity"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "cli/src/utils/mcp-integration.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "cli/src/commands/__tests__/mcp.test.ts",
+        "README.md",
+        "openspec/changes/archive/2026-11-29-preserve-mcp-server-config-on-mutation/.openspec.yaml",
+        "openspec/changes/archive/2026-11-29-preserve-mcp-server-config-on-mutation/proposal.md",
+        "openspec/changes/archive/2026-11-29-preserve-mcp-server-config-on-mutation/specs/mcp-config-integrity/spec.md",
+        "openspec/changes/archive/2026-11-29-preserve-mcp-server-config-on-mutation/design.md",
+        "openspec/changes/archive/2026-11-29-preserve-mcp-server-config-on-mutation/tasks.md",
+        "openspec/specs/mcp-config-integrity/spec.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -3449,10 +3501,12 @@
     "cli/src/utils/__tests__/mcp-integration.test.ts": {
       "createdBy": "bd-1d5q",
       "modifiedBy": [
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-388n"
       ],
       "governedBy": [
-        "terminal-manager"
+        "terminal-manager",
+        "mcp-config-integrity"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -6099,7 +6153,8 @@
         "bd-8vzc",
         "bd-ue0e",
         "bd-wxm4",
-        "bd-jc7t"
+        "bd-jc7t",
+        "bd-388n"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6115,7 +6170,8 @@
         "wsl-augx-install",
         "cli-version",
         "jev-init-onboarding",
-        "coding-standards/django-standards"
+        "coding-standards/django-standards",
+        "mcp-config-integrity"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -6620,7 +6676,8 @@
         "bd-8vzc",
         "bd-ue0e",
         "bd-wxm4",
-        "bd-jc7t"
+        "bd-jc7t",
+        "bd-388n"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -6633,7 +6690,8 @@
         "wsl-augx-install",
         "cli-version",
         "jev-init-onboarding",
-        "coding-standards/django-standards"
+        "coding-standards/django-standards",
+        "mcp-config-integrity"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -6672,7 +6730,8 @@
         "bd-8vzc",
         "bd-ue0e",
         "bd-wxm4",
-        "bd-jc7t"
+        "bd-jc7t",
+        "bd-388n"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -6682,7 +6741,8 @@
         "automatic-module-context",
         "wsl-augx-install",
         "cli-version",
-        "jev-init-onboarding"
+        "jev-init-onboarding",
+        "mcp-config-integrity"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -7781,10 +7841,12 @@
     "cli/src/utils/mcp-integration.ts": {
       "createdBy": "bd-9sta",
       "modifiedBy": [
-        "bd-9sta"
+        "bd-9sta",
+        "bd-388n"
       ],
       "governedBy": [
-        "portable-cli-process-execution"
+        "portable-cli-process-execution",
+        "mcp-config-integrity"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9300,6 +9362,90 @@
         "module-development.md",
         "no-em-dash.md",
         "character-count-management.md"
+      ]
+    },
+    "cli/src/commands/__tests__/mcp.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-388n"
+      ],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-11-29-preserve-mcp-server-config-on-mutation/proposal.md": {
+      "createdBy": "bd-388n",
+      "modifiedBy": [
+        "bd-388n"
+      ],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-11-29-preserve-mcp-server-config-on-mutation/specs/mcp-config-integrity/spec.md": {
+      "createdBy": "bd-388n",
+      "modifiedBy": [
+        "bd-388n"
+      ],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-11-29-preserve-mcp-server-config-on-mutation/design.md": {
+      "createdBy": "bd-388n",
+      "modifiedBy": [
+        "bd-388n"
+      ],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-11-29-preserve-mcp-server-config-on-mutation/tasks.md": {
+      "createdBy": "bd-388n",
+      "modifiedBy": [
+        "bd-388n"
+      ],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-11-29-preserve-mcp-server-config-on-mutation/.openspec.yaml": {
+      "createdBy": "bd-388n",
+      "modifiedBy": [
+        "bd-388n"
+      ],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/specs/mcp-config-integrity/spec.md": {
+      "createdBy": "bd-388n",
+      "modifiedBy": [
+        "bd-388n"
+      ],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
       ]
     }
   }

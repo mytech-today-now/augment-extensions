@@ -141,6 +141,59 @@ describe('MCP Commands', () => {
       expect(consoleErrorSpy).toHaveBeenCalledWith(expect.stringContaining('Error adding MCP server'));
       expect(processExitSpy).toHaveBeenCalledWith(1);
     });
+
+    it('exits nonzero with the safe recovery message when configuration cannot be read', async () => {
+      const secretValue = 'must-not-appear-in-diagnostics';
+      (mcpIntegration.addMCPServer as jest.Mock).mockImplementation(() => {
+        throw new Error('MCP configuration could not be read; no changes were saved.');
+      });
+
+      await mcpCommands.mcpAddCommand('new-server', 'node server.js', {
+        env: JSON.stringify({ API_TOKEN: secretValue }),
+      });
+
+      const diagnostics = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
+      expect(diagnostics).toContain('MCP configuration could not be read; no changes were saved.');
+      expect(diagnostics).not.toContain(secretValue);
+      expect(processExitSpy).toHaveBeenCalledWith(1);
+    });
+
+    it('preserves malformed configuration through the real add path and exits nonzero', async () => {
+      const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-mcp-add-invalid-'));
+      const configDir = path.join(repoRoot, '.augment', 'mcp');
+      fs.mkdirSync(configDir, { recursive: true });
+      const configFile = path.join(configDir, 'servers.json');
+      const secretValue = 'configured-server-secret';
+      const malformedBytes = JSON.stringify(
+        {
+          servers: [
+            { name: 'first', command: 'node', transport: 'stdio', env: { TOKEN: secretValue } },
+            { name: 'second', command: 'python', transport: 'stdio', env: { TOKEN: secretValue } },
+          ],
+        },
+        null,
+        2
+      ).slice(0, -1);
+      fs.writeFileSync(configFile, malformedBytes, 'utf-8');
+      const cwdSpy = jest.spyOn(process, 'cwd').mockReturnValue(repoRoot);
+      const actualIntegration = jest.requireActual('../../utils/mcp-integration') as typeof mcpIntegration;
+      (mcpIntegration.addMCPServer as jest.Mock).mockImplementation((...args: any[]) =>
+        actualIntegration.addMCPServer(args[0], args[1])
+      );
+
+      try {
+        await mcpCommands.mcpAddCommand('third', 'node server.js');
+
+        const diagnostics = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
+        expect(diagnostics).toContain('MCP configuration could not be read; no changes were saved.');
+        expect(diagnostics).not.toContain(secretValue);
+        expect(processExitSpy).toHaveBeenCalledWith(1);
+        expect(fs.readFileSync(configFile, 'utf-8')).toBe(malformedBytes);
+      } finally {
+        cwdSpy.mockRestore();
+        fs.rmSync(repoRoot, { recursive: true, force: true });
+      }
+    });
   });
 
   describe('mcpRemoveCommand', () => {
@@ -162,6 +215,56 @@ describe('MCP Commands', () => {
 
       expect(consoleErrorSpy).toHaveBeenCalledWith(expect.stringContaining('Error removing MCP server'));
       expect(processExitSpy).toHaveBeenCalledWith(1);
+    });
+
+    it('exits nonzero with the safe recovery message when configuration cannot be read', async () => {
+      (mcpIntegration.removeMCPServer as jest.Mock).mockImplementation(() => {
+        throw new Error('MCP configuration could not be read; no changes were saved.');
+      });
+
+      await mcpCommands.mcpRemoveCommand('server-with-secret-settings');
+
+      const diagnostics = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
+      expect(diagnostics).toContain('MCP configuration could not be read; no changes were saved.');
+      expect(diagnostics).not.toContain('server-with-secret-settings');
+      expect(processExitSpy).toHaveBeenCalledWith(1);
+    });
+
+    it('preserves malformed configuration through the real remove path and exits nonzero', async () => {
+      const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-mcp-remove-invalid-'));
+      const configDir = path.join(repoRoot, '.augment', 'mcp');
+      fs.mkdirSync(configDir, { recursive: true });
+      const configFile = path.join(configDir, 'servers.json');
+      const secretValue = 'configured-server-secret';
+      const malformedBytes = JSON.stringify(
+        {
+          servers: [
+            { name: 'first', command: 'node', transport: 'stdio', env: { TOKEN: secretValue } },
+            { name: 'second', command: 'python', transport: 'stdio', env: { TOKEN: secretValue } },
+          ],
+        },
+        null,
+        2
+      ).slice(0, -1);
+      fs.writeFileSync(configFile, malformedBytes, 'utf-8');
+      const cwdSpy = jest.spyOn(process, 'cwd').mockReturnValue(repoRoot);
+      const actualIntegration = jest.requireActual('../../utils/mcp-integration') as typeof mcpIntegration;
+      (mcpIntegration.removeMCPServer as jest.Mock).mockImplementation((...args: any[]) =>
+        actualIntegration.removeMCPServer(args[0], args[1])
+      );
+
+      try {
+        await mcpCommands.mcpRemoveCommand('first');
+
+        const diagnostics = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
+        expect(diagnostics).toContain('MCP configuration could not be read; no changes were saved.');
+        expect(diagnostics).not.toContain(secretValue);
+        expect(processExitSpy).toHaveBeenCalledWith(1);
+        expect(fs.readFileSync(configFile, 'utf-8')).toBe(malformedBytes);
+      } finally {
+        cwdSpy.mockRestore();
+        fs.rmSync(repoRoot, { recursive: true, force: true });
+      }
     });
   });
 

@@ -10,9 +10,30 @@ import {
   executeMCPCommand,
   generateMCPSkillWrapper,
   loadMCPConfigs,
+  removeMCPServer,
   resolveMCPWrapperTarget,
+  MCP_CONFIG_READ_FAILURE_MESSAGE,
   UNSUPPORTED_MCP_TRANSPORT_MESSAGE,
 } from '../mcp-integration';
+
+const originalFs = vi.hoisted(() => ({
+  readFileSync: null as ((...args: any[]) => any) | null,
+  writeFileSync: null as ((...args: any[]) => any) | null,
+  renameSync: null as ((...args: any[]) => any) | null,
+}));
+
+vi.mock('fs', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('fs')>();
+  originalFs.readFileSync = actual.readFileSync as any;
+  originalFs.writeFileSync = actual.writeFileSync as any;
+  originalFs.renameSync = actual.renameSync as any;
+  return {
+    ...actual,
+    readFileSync: vi.fn((...args: any[]) => originalFs.readFileSync!(...args)),
+    writeFileSync: vi.fn((...args: any[]) => originalFs.writeFileSync!(...args)),
+    renameSync: vi.fn((...args: any[]) => originalFs.renameSync!(...args)),
+  };
+});
 
 vi.mock('../process', () => ({
   spawnCommand: vi.fn(),
@@ -36,13 +57,15 @@ function createTempRoot(): string {
 }
 
 function writeServersConfig(repoRoot: string, servers: unknown[]): void {
+  writeMCPConfigDocument(repoRoot, { servers });
+}
+
+function writeMCPConfigDocument(repoRoot: string, document: unknown): string {
   const configDir = path.join(repoRoot, '.augment', 'mcp');
   fs.mkdirSync(configDir, { recursive: true });
-  fs.writeFileSync(
-    path.join(configDir, 'servers.json'),
-    JSON.stringify({ servers }, null, 2),
-    'utf-8'
-  );
+  const configFile = path.join(configDir, 'servers.json');
+  fs.writeFileSync(configFile, JSON.stringify(document, null, 2), 'utf-8');
+  return configFile;
 }
 
 function createMockChildProcess(): MockChildProcess {
@@ -57,6 +80,20 @@ function createMockChildProcess(): MockChildProcess {
   return child;
 }
 
+function restoreFsMocks(): void {
+  const readMock = vi.mocked(fs.readFileSync);
+  readMock.mockReset();
+  readMock.mockImplementation((...args: any[]) => originalFs.readFileSync!(...args));
+
+  const writeMock = vi.mocked(fs.writeFileSync);
+  writeMock.mockReset();
+  writeMock.mockImplementation((...args: any[]) => originalFs.writeFileSync!(...args));
+
+  const renameMock = vi.mocked(fs.renameSync);
+  renameMock.mockReset();
+  renameMock.mockImplementation((...args: any[]) => originalFs.renameSync!(...args));
+}
+
 describe('MCP integration transport handling', () => {
   const tempRoots: string[] = [];
 
@@ -69,6 +106,7 @@ describe('MCP integration transport handling', () => {
       fs.rmSync(tempRoots.pop() as string, { recursive: true, force: true });
     }
 
+    restoreFsMocks();
     vi.useRealTimers();
   });
 
@@ -120,6 +158,256 @@ describe('MCP integration transport handling', () => {
     ).toThrow(UNSUPPORTED_MCP_TRANSPORT_MESSAGE);
 
     expect(fs.existsSync(path.join(repoRoot, '.augment', 'mcp', 'servers.json'))).toBe(false);
+  });
+
+  describe('MCP configuration integrity', () => {
+    const secretValue = 'must-not-appear-in-diagnostics';
+
+    function seedTwoServerDocument(repoRoot: string): string {
+      return writeMCPConfigDocument(repoRoot, {
+        version: '1.0',
+        customSettings: { preserve: true },
+        servers: [
+          {
+            name: 'first',
+            command: 'node',
+            transport: 'stdio',
+            env: { API_TOKEN: secretValue },
+          },
+          {
+            name: 'second',
+            command: 'python',
+            transport: 'stdio',
+            env: { API_TOKEN: secretValue },
+          },
+        ],
+      });
+    }
+
+    it.each(['add', 'remove'] as const)(
+      'rejects truncated JSON during %s without writing or exposing configuration values',
+      (operation) => {
+        const repoRoot = newTempRoot();
+        const configFile = seedTwoServerDocument(repoRoot);
+        const originalBytes = fs.readFileSync(configFile, 'utf-8');
+        const readMock = vi.mocked(fs.readFileSync);
+        readMock.mockClear();
+        readMock.mockImplementation(((filePath: unknown, ...args: unknown[]) => {
+          if (String(filePath) === configFile) {
+            return '{"servers":[';
+          }
+          return originalFs.readFileSync!(filePath, ...args);
+        }) as any);
+        const writeMock = vi.mocked(fs.writeFileSync);
+        writeMock.mockClear();
+
+        let thrown: unknown;
+        try {
+          if (operation === 'add') {
+            addMCPServer({ name: 'third', command: 'node', transport: 'stdio' }, repoRoot);
+          } else {
+            removeMCPServer('first', repoRoot);
+          }
+        } catch (error) {
+          thrown = error;
+        }
+
+        expect(thrown).toBeInstanceOf(Error);
+        expect((thrown as Error).message).toBe(MCP_CONFIG_READ_FAILURE_MESSAGE);
+        expect((thrown as Error).message).not.toContain(secretValue);
+        expect(writeMock).not.toHaveBeenCalled();
+        restoreFsMocks();
+        expect(fs.readFileSync(configFile, 'utf-8')).toBe(originalBytes);
+      }
+    );
+
+    it.each(['add', 'remove'] as const)(
+      'rejects EACCES during %s without writing or exposing configuration values',
+      (operation) => {
+        const repoRoot = newTempRoot();
+        const configFile = seedTwoServerDocument(repoRoot);
+        const originalBytes = fs.readFileSync(configFile, 'utf-8');
+        const permissionError = Object.assign(new Error(secretValue), { code: 'EACCES' });
+        const readMock = vi.mocked(fs.readFileSync);
+        readMock.mockClear();
+        readMock.mockImplementation(((filePath: unknown, ...args: unknown[]) => {
+          if (String(filePath) === configFile) {
+            throw permissionError;
+          }
+          return originalFs.readFileSync!(filePath, ...args);
+        }) as any);
+        const writeMock = vi.mocked(fs.writeFileSync);
+        writeMock.mockClear();
+
+        let thrown: unknown;
+        try {
+          if (operation === 'add') {
+            addMCPServer({ name: 'third', command: 'node', transport: 'stdio' }, repoRoot);
+          } else {
+            removeMCPServer('first', repoRoot);
+          }
+        } catch (error) {
+          thrown = error;
+        }
+
+        expect(thrown).toBeInstanceOf(Error);
+        expect((thrown as Error).message).toBe(MCP_CONFIG_READ_FAILURE_MESSAGE);
+        expect((thrown as Error).message).not.toContain(secretValue);
+        expect(writeMock).not.toHaveBeenCalled();
+        restoreFsMocks();
+        expect(fs.readFileSync(configFile, 'utf-8')).toBe(originalBytes);
+      }
+    );
+
+    it('preserves unknown top-level fields and server order when replacing and repeating an add', () => {
+      const repoRoot = newTempRoot();
+      const configFile = writeMCPConfigDocument(repoRoot, {
+        version: '1.0',
+        customSettings: { preserve: true },
+        servers: [
+          { name: 'first', command: 'node', transport: 'stdio', extra: 'keep' },
+          { name: 'replace-me', command: 'old', transport: 'stdio' },
+          { name: 'last', command: 'python', transport: 'stdio' },
+        ],
+      });
+      const replacement = {
+        name: 'replace-me',
+        command: 'new',
+        args: ['server.js'],
+        transport: 'stdio' as const,
+      };
+
+      addMCPServer(replacement, repoRoot);
+      const firstResult = fs.readFileSync(configFile, 'utf-8');
+      addMCPServer(replacement, repoRoot);
+      const secondResult = fs.readFileSync(configFile, 'utf-8');
+      const saved = JSON.parse(secondResult);
+
+      expect(saved.version).toBe('1.0');
+      expect(saved.customSettings).toEqual({ preserve: true });
+      expect(saved.servers.map((server: { name: string }) => server.name)).toEqual([
+        'first',
+        'replace-me',
+        'last',
+      ]);
+      expect(saved.servers[0].extra).toBe('keep');
+      expect(saved.servers[1]).toMatchObject(replacement);
+      expect(secondResult).toBe(firstResult);
+    });
+
+    it('adds to a valid empty servers array and retains top-level settings', () => {
+      const repoRoot = newTempRoot();
+      const configFile = writeMCPConfigDocument(repoRoot, {
+        version: '1.0',
+        settings: { enableCache: true },
+        servers: [],
+      });
+
+      addMCPServer({ name: 'first', command: 'node', transport: 'stdio' }, repoRoot);
+      const saved = JSON.parse(fs.readFileSync(configFile, 'utf-8'));
+
+      expect(saved.version).toBe('1.0');
+      expect(saved.settings).toEqual({ enableCache: true });
+      expect(saved.servers).toEqual([{ name: 'first', command: 'node', transport: 'stdio' }]);
+    });
+
+    it('preserves remaining servers and top-level fields when removing a server', () => {
+      const repoRoot = newTempRoot();
+      const configFile = writeMCPConfigDocument(repoRoot, {
+        version: '1.0',
+        customSettings: { preserve: true },
+        servers: [
+          { name: 'first', command: 'node', transport: 'stdio' },
+          { name: 'remove-me', command: 'node', transport: 'stdio' },
+          { name: 'last', command: 'python', transport: 'stdio' },
+        ],
+      });
+
+      expect(removeMCPServer('remove-me', repoRoot)).toBe(true);
+      const saved = JSON.parse(fs.readFileSync(configFile, 'utf-8'));
+
+      expect(saved.version).toBe('1.0');
+      expect(saved.customSettings).toEqual({ preserve: true });
+      expect(saved.servers.map((server: { name: string }) => server.name)).toEqual(['first', 'last']);
+    });
+
+    it.each([
+      ['non-object document', 'null'],
+      ['missing servers array', '{"version":"1.0"}'],
+      ['non-array servers value', '{"servers":{}}'],
+      ['invalid server entry', '{"servers":[{"name":"bad","command":"node","transport":"stdio","args":"bad"}]}'],
+    ])('rejects a %s before writing', (_label, content) => {
+      const repoRoot = newTempRoot();
+      const configDir = path.join(repoRoot, '.augment', 'mcp');
+      fs.mkdirSync(configDir, { recursive: true });
+      const configFile = path.join(configDir, 'servers.json');
+      fs.writeFileSync(configFile, content, 'utf-8');
+      const writeMock = vi.mocked(fs.writeFileSync);
+      writeMock.mockClear();
+
+      expect(() => addMCPServer({ name: 'new', command: 'node', transport: 'stdio' }, repoRoot)).toThrow(
+        MCP_CONFIG_READ_FAILURE_MESSAGE
+      );
+      expect(writeMock).not.toHaveBeenCalled();
+      restoreFsMocks();
+      expect(fs.readFileSync(configFile, 'utf-8')).toBe(content);
+    });
+
+    it('preserves original bytes and removes a partial temporary file after a write failure', () => {
+      const repoRoot = newTempRoot();
+      const configFile = seedTwoServerDocument(repoRoot);
+      const configDir = path.dirname(configFile);
+      const originalBytes = fs.readFileSync(configFile, 'utf-8');
+      const writeFileSync = originalFs.writeFileSync!;
+      const writeError = Object.assign(new Error(secretValue), { code: 'EIO' });
+      const writeMock = vi.mocked(fs.writeFileSync);
+      writeMock.mockClear();
+      writeMock.mockImplementation(((filePath: unknown, data: unknown, ...args: unknown[]) => {
+        if (String(filePath).startsWith(path.join(configDir, '.servers.json.'))) {
+          (writeFileSync as any)(filePath, String(data).slice(0, 12), ...args);
+          throw writeError;
+        }
+        return (writeFileSync as any)(filePath, data, ...args);
+      }) as any);
+
+      let thrown: unknown;
+      try {
+        addMCPServer({ name: 'third', command: 'node', transport: 'stdio' }, repoRoot);
+      } catch (error) {
+        thrown = error;
+      }
+
+      expect((thrown as Error).message).toContain('temporary file write');
+      expect((thrown as Error).message).not.toContain(secretValue);
+      restoreFsMocks();
+      expect(fs.readFileSync(configFile, 'utf-8')).toBe(originalBytes);
+      expect(fs.readdirSync(configDir)).toEqual(['servers.json']);
+    });
+
+    it('preserves original bytes and removes the temporary file after a rename failure', () => {
+      const repoRoot = newTempRoot();
+      const configFile = seedTwoServerDocument(repoRoot);
+      const configDir = path.dirname(configFile);
+      const originalBytes = fs.readFileSync(configFile, 'utf-8');
+      const renameError = Object.assign(new Error(secretValue), { code: 'EACCES' });
+      const renameMock = vi.mocked(fs.renameSync);
+      renameMock.mockImplementation(() => {
+        throw renameError;
+      });
+
+      let thrown: unknown;
+      try {
+        addMCPServer({ name: 'third', command: 'node', transport: 'stdio' }, repoRoot);
+      } catch (error) {
+        thrown = error;
+      }
+
+      expect((thrown as Error).message).toContain('atomic rename');
+      expect((thrown as Error).message).not.toContain(secretValue);
+      restoreFsMocks();
+      expect(fs.readFileSync(configFile, 'utf-8')).toBe(originalBytes);
+      expect(fs.readdirSync(configDir)).toEqual(['servers.json']);
+    });
   });
 
   it('executes stdio servers without changing the transport path', async () => {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-29T08:58:22Z",
+  "lastUpdated": "2026-11-29T09:03:46.440Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -3144,6 +3144,19 @@
         "character-count-management.md"
       ],
       "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-7efr": {
+      "title": "Create Jest module and GUI implementation prompt",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "ai-prompts/jest.md"
+      ],
       "dependencies": []
     }
   },
@@ -8532,6 +8545,17 @@
         "module-development.md",
         "no-em-dash.md",
         "character-count-management.md"
+      ]
+    },
+    "ai-prompts/jest.md": {
+      "createdBy": "bd-7efr",
+      "modifiedBy": [
+        "bd-7efr"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
       ]
     }
   }

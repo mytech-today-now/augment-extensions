@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-29T06:59:14Z",
+  "lastUpdated": "2026-11-29T07:06:01Z",
   "specs": {
     "first-chat-jev-check": {"path":"openspec/changes/first-chat-jev-check/proposal.md","status":"active","relatedTasks":["bd-veui","bd-hufl","bd-2zfk"],"relatedRules":["module-development.md","no-em-dash.md"],"affectedFiles":[".agents/skills/augx-judgments/SKILL.md",".augment/coordination.json",".beads/issues.jsonl",".codex/config.toml","CHANGELOG.md","README.md","augment-extensions/workflows/decision-layer/README.md","augment-extensions/workflows/decision-layer/installation/augx-judgments/SKILL.md","augment-extensions/workflows/decision-layer/module.json","augment-extensions/workflows/decision-layer/rules/02-operation.md","augment-extensions/workflows/decision-layer/runtime/automatic.cjs","augment-extensions/workflows/decision-layer/runtime/chat-install.cjs","augment-extensions/workflows/decision-layer/runtime/chat-server.cjs","augment-extensions/workflows/decision-layer/runtime/contracts.d.ts","augment-extensions/workflows/decision-layer/runtime/first-chat.cjs","augment-extensions/workflows/decision-layer/runtime/install.cjs","augment-extensions/workflows/decision-layer/sources.md","cli/MODULES.md","cli/src/commands/decision.ts","cli/src/utils/__tests__/init-jev.test.ts","cli/src/utils/init-jev.ts","modules.md","openspec/changes/first-chat-jev-check/design.md","openspec/changes/first-chat-jev-check/proposal.md","openspec/changes/first-chat-jev-check/specs/decision-layer/spec.md","openspec/changes/first-chat-jev-check/tasks.md","openspec/specs/decision-layer/spec.md","tests/decision-chat.test.ts"],"dependencies":["workflows/decision-layer"]},
     "jev-init-onboarding": {"path":"openspec/archive/jev-init-onboarding/proposal.md","status":"archived","relatedTasks":["bd-b9h2"],"relatedRules":["module-development.md","no-em-dash.md"],"affectedFiles":[".augment/coordination.json",".beads/issues.jsonl","README.md","modules.md","cli/MODULES.md","augment-extensions/workflows/decision-layer/README.md","augment-extensions/workflows/decision-layer/module.json","augment-extensions/workflows/decision-layer/runtime/chat-install.cjs","augment-extensions/workflows/decision-layer/runtime/cli.cjs","augment-extensions/workflows/decision-layer/runtime/decisions.cjs","augment-extensions/workflows/decision-layer/runtime/install.cjs","cli/src/cli.ts","cli/src/commands/__tests__/init.test.ts","cli/src/commands/decision.ts","cli/src/commands/init.ts","cli/src/utils/__tests__/decision-runner-hosts.test.ts","cli/src/utils/__tests__/init-jev.test.ts","cli/src/utils/decision-runner.ts","cli/src/utils/init-jev.ts","tests/decision-chat.test.ts","tests/decision-layer.test.ts","openspec/specs/decision-layer/spec.md","openspec/archive/jev-init-onboarding/proposal.md","openspec/archive/jev-init-onboarding/specs/decision-layer/spec.md","openspec/archive/jev-init-onboarding/tasks.md","docs/followups/jev-init-host-and-provider-verification.prompt.md"],"dependencies":[]},
@@ -393,6 +393,14 @@
     }
   },
   "tasks": {
+    "bd-rqvb": {
+      "title": "Draft C# module and C#/C++ GUI implementation prompt",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": ["module-development.md", "no-em-dash.md"],
+      "outputFiles": ["ai-prompts/c-sharp.md", ".augment/coordination.json", ".beads/issues.jsonl"],
+      "dependencies": []
+    },
     "bd-ryya": {"title":"Document GUI exit footer and bump Augx to 3.6.1","status":"closed","relatedSpecs":["cli-version","terminal-manager"],"relatedRules":["no-em-dash.md"],"outputFiles":["README.md","CHANGELOG.md","VERSION","VERSIONING.md","docs/NPM_PUBLISHING.md","package.json","package-lock.json","tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md","tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md","tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc","tests/fixtures/cross-platform-e2e/goldens/windsurfrules",".augment/coordination.json",".beads/issues.jsonl"],"dependencies":[]},
     "bd-l5wr": {"title":"Show myTech.Today services and resume when exiting the GUI","status":"closed","relatedSpecs":["terminal-manager"],"relatedRules":["no-em-dash.md"],"outputFiles":["cli/src/commands/gui-module-manager.ts",".augment/coordination.json",".beads/issues.jsonl"],"dependencies":[]},
     "bd-axqz": {"title":"Write compaction-aware Augx context refactor prompt","status":"closed","relatedSpecs":["automatic-module-context"],"relatedRules":["no-em-dash.md"],"outputFiles":["ai-prompts/compacted-context-2026-11-28.md",".augment/coordination.json",".beads/issues.jsonl"],"dependencies":[]},
@@ -1627,6 +1635,12 @@
     }
   },
   "files": {
+    "ai-prompts/c-sharp.md": {
+      "createdBy": "bd-rqvb",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": ["module-development.md", "no-em-dash.md"]
+    },
     "ai-prompts/c++.md": {
       "createdBy": "bd-mtlz",
       "modifiedBy": [],

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-29T07:06:01Z",
+  "lastUpdated": "2026-11-29T07:33:30.106Z",
   "specs": {
     "first-chat-jev-check": {"path":"openspec/changes/first-chat-jev-check/proposal.md","status":"active","relatedTasks":["bd-veui","bd-hufl","bd-2zfk"],"relatedRules":["module-development.md","no-em-dash.md"],"affectedFiles":[".agents/skills/augx-judgments/SKILL.md",".augment/coordination.json",".beads/issues.jsonl",".codex/config.toml","CHANGELOG.md","README.md","augment-extensions/workflows/decision-layer/README.md","augment-extensions/workflows/decision-layer/installation/augx-judgments/SKILL.md","augment-extensions/workflows/decision-layer/module.json","augment-extensions/workflows/decision-layer/rules/02-operation.md","augment-extensions/workflows/decision-layer/runtime/automatic.cjs","augment-extensions/workflows/decision-layer/runtime/chat-install.cjs","augment-extensions/workflows/decision-layer/runtime/chat-server.cjs","augment-extensions/workflows/decision-layer/runtime/contracts.d.ts","augment-extensions/workflows/decision-layer/runtime/first-chat.cjs","augment-extensions/workflows/decision-layer/runtime/install.cjs","augment-extensions/workflows/decision-layer/sources.md","cli/MODULES.md","cli/src/commands/decision.ts","cli/src/utils/__tests__/init-jev.test.ts","cli/src/utils/init-jev.ts","modules.md","openspec/changes/first-chat-jev-check/design.md","openspec/changes/first-chat-jev-check/proposal.md","openspec/changes/first-chat-jev-check/specs/decision-layer/spec.md","openspec/changes/first-chat-jev-check/tasks.md","openspec/specs/decision-layer/spec.md","tests/decision-chat.test.ts"],"dependencies":["workflows/decision-layer"]},
     "jev-init-onboarding": {"path":"openspec/archive/jev-init-onboarding/proposal.md","status":"archived","relatedTasks":["bd-b9h2"],"relatedRules":["module-development.md","no-em-dash.md"],"affectedFiles":[".augment/coordination.json",".beads/issues.jsonl","README.md","modules.md","cli/MODULES.md","augment-extensions/workflows/decision-layer/README.md","augment-extensions/workflows/decision-layer/module.json","augment-extensions/workflows/decision-layer/runtime/chat-install.cjs","augment-extensions/workflows/decision-layer/runtime/cli.cjs","augment-extensions/workflows/decision-layer/runtime/decisions.cjs","augment-extensions/workflows/decision-layer/runtime/install.cjs","cli/src/cli.ts","cli/src/commands/__tests__/init.test.ts","cli/src/commands/decision.ts","cli/src/commands/init.ts","cli/src/utils/__tests__/decision-runner-hosts.test.ts","cli/src/utils/__tests__/init-jev.test.ts","cli/src/utils/decision-runner.ts","cli/src/utils/init-jev.ts","tests/decision-chat.test.ts","tests/decision-layer.test.ts","openspec/specs/decision-layer/spec.md","openspec/archive/jev-init-onboarding/proposal.md","openspec/archive/jev-init-onboarding/specs/decision-layer/spec.md","openspec/archive/jev-init-onboarding/tasks.md","docs/followups/jev-init-host-and-provider-verification.prompt.md"],"dependencies":[]},
@@ -393,6 +393,78 @@
     }
   },
   "tasks": {
+    "bd-ssmx": {
+      "title": "Clarify .augment budget handling for coordination and generated local state",
+      "status": "open",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-a1o2": {
+      "title": "Verify C++ examples with a supported ThreadSanitizer runtime",
+      "status": "open",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-m02e": {
+      "title": "Implement complete C++ coding standards module",
+      "status": "closed",
+      "relatedSpecs": [
+        "terminal-manager",
+        "cross-platform/export-command",
+        "cross-platform/mirror-hook"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/coding-standards/cpp/CHANGELOG.md",
+        "augment-extensions/coding-standards/cpp/README.md",
+        "augment-extensions/coding-standards/cpp/examples/CMakeLists.txt",
+        "augment-extensions/coding-standards/cpp/examples/README.md",
+        "augment-extensions/coding-standards/cpp/examples/check.cmake",
+        "augment-extensions/coding-standards/cpp/examples/concurrency.cpp",
+        "augment-extensions/coding-standards/cpp/examples/ownership.cpp",
+        "augment-extensions/coding-standards/cpp/examples/quantity.hpp",
+        "augment-extensions/coding-standards/cpp/examples/values.cpp",
+        "augment-extensions/coding-standards/cpp/metadata.json",
+        "augment-extensions/coding-standards/cpp/module.json",
+        "augment-extensions/coding-standards/cpp/rules/api-and-errors.md",
+        "augment-extensions/coding-standards/cpp/rules/concurrency.md",
+        "augment-extensions/coding-standards/cpp/rules/language-and-portability.md",
+        "augment-extensions/coding-standards/cpp/rules/library-and-generics.md",
+        "augment-extensions/coding-standards/cpp/rules/organization-and-builds.md",
+        "augment-extensions/coding-standards/cpp/rules/ownership-and-lifetime.md",
+        "augment-extensions/coding-standards/cpp/rules/testing-security-performance.md",
+        "cli/MODULES.md",
+        "cli/src/commands/show.ts",
+        "cli/src/utils/module-system.ts",
+        "docs/reports/cpp-module-2026-11-29.md",
+        "module-development.md",
+        "modules.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/cpp-file-inspection.test.ts",
+        "tests/cpp-module.test.ts"
+      ],
+      "dependencies": []
+    },
     "bd-rqvb": {
       "title": "Draft C# module and C#/C++ GUI implementation prompt",
       "status": "closed",
@@ -1635,6 +1707,270 @@
     }
   },
   "files": {
+    "tests/cpp-module.test.ts": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "tests/cpp-file-inspection.test.ts": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "module-development.md": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "docs/reports/cpp-module-2026-11-29.md": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cpp/rules/testing-security-performance.md": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cpp/rules/ownership-and-lifetime.md": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cpp/rules/organization-and-builds.md": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cpp/rules/library-and-generics.md": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cpp/rules/language-and-portability.md": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cpp/rules/concurrency.md": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cpp/rules/api-and-errors.md": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cpp/module.json": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cpp/metadata.json": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cpp/examples/values.cpp": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cpp/examples/quantity.hpp": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cpp/examples/ownership.cpp": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cpp/examples/concurrency.cpp": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cpp/examples/check.cmake": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cpp/examples/README.md": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cpp/examples/CMakeLists.txt": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cpp/README.md": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cpp/CHANGELOG.md": {
+      "createdBy": "bd-m02e",
+      "modifiedBy": [
+        "bd-m02e"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
     "ai-prompts/c-sharp.md": {
       "createdBy": "bd-rqvb",
       "modifiedBy": [],
@@ -1725,13 +2061,42 @@
     "cli/src/types/gui.ts": {"createdBy":null,"modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
     "cli/src/utils/decision-runner.ts": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw","bd-8e46","bd-b9h2"],"governedBy":["terminal-manager","workflows/decision-layer","jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md"]},
     "cli/src/utils/gui-helpers.ts": {"createdBy":null,"modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "cli/src/utils/module-system.ts": {"createdBy":null,"modifiedBy":["bd-lluw","bd-fa9h"],"governedBy":["terminal-manager","automatic-module-context"],"rulesApplied":["module-development.md","no-em-dash.md"]},
+    "cli/src/utils/module-system.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-lluw",
+        "bd-fa9h",
+        "bd-m02e"
+      ],
+      "governedBy": [
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
     "cli/src/utils/modules-catalog.ts": {"createdBy":null,"modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
     "docs/reports/gui-integration-2026-11-26.md": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
     "openspec/archive/integrate-gui-modules/proposal.md": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
     "openspec/archive/integrate-gui-modules/specs/terminal-manager/spec.md": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
     "openspec/archive/integrate-gui-modules/tasks.md": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
-    "scripts/verify-gui-package.cjs": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw","bd-m83j"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
+    "scripts/verify-gui-package.cjs": {
+      "createdBy": "bd-lluw",
+      "modifiedBy": [
+        "bd-lluw",
+        "bd-m83j",
+        "bd-m02e"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
     "tests/decision-bridge.test.ts": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
     "tests/gui-decision.test.ts": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw","bd-m83j","bd-8e46"],"governedBy":["terminal-manager","workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md"]},
     "tests/gui-integration.test.ts": {"createdBy":"bd-lluw","modifiedBy":["bd-lluw","bd-m83j"],"governedBy":["terminal-manager"],"rulesApplied":["module-development.md","no-em-dash.md"]},
@@ -2053,7 +2418,60 @@
         "module-development.md"
       ]
     },
-    ".augment/coordination.json": {"createdBy":"bd-coord1","modifiedBy":["bd-wp10-1","bd-ps6.3","bd-ea81c7d0","bd-6dd52bd3","bd-03ab60a1","bd-a51d89bc","bd-b51a","bd-9e92","bd-lluw","bd-gy62","bd-m83j","bd-8e46","bd-9sta","bd-ebku","bd-fa9h","bd-wz54","bd-ilua","bd-8crj","bd-1ybt","bd-b9h2","bd-x55u","bd-7u43","bd-yab9","bd-zwo0","bd-veui","bd-2zfk","bd-ryya"],"governedBy":["harmonize-workflows","wordpress-plugin-module/core","powershell-coding-standards","augment-extensions/spec","testing/functional-tests","workflows/agent-engineering","workflows/decision-layer","terminal-manager","portable-cli-process-execution","automatic-module-context","wsl-augx-install","cli-version","jev-init-onboarding"],"rulesApplied":["coordination-system.md","no-em-dash.md","module-development.md","character-count-management.md"]},
+    ".augment/coordination.json": {
+      "createdBy": "bd-coord1",
+      "modifiedBy": [
+        "bd-wp10-1",
+        "bd-ps6.3",
+        "bd-ea81c7d0",
+        "bd-6dd52bd3",
+        "bd-03ab60a1",
+        "bd-a51d89bc",
+        "bd-b51a",
+        "bd-9e92",
+        "bd-lluw",
+        "bd-gy62",
+        "bd-m83j",
+        "bd-8e46",
+        "bd-9sta",
+        "bd-ebku",
+        "bd-fa9h",
+        "bd-wz54",
+        "bd-ilua",
+        "bd-8crj",
+        "bd-1ybt",
+        "bd-b9h2",
+        "bd-x55u",
+        "bd-7u43",
+        "bd-yab9",
+        "bd-zwo0",
+        "bd-veui",
+        "bd-2zfk",
+        "bd-ryya",
+        "bd-m02e"
+      ],
+      "governedBy": [
+        "harmonize-workflows",
+        "wordpress-plugin-module/core",
+        "powershell-coding-standards",
+        "augment-extensions/spec",
+        "testing/functional-tests",
+        "workflows/agent-engineering",
+        "workflows/decision-layer",
+        "terminal-manager",
+        "portable-cli-process-execution",
+        "automatic-module-context",
+        "wsl-augx-install",
+        "cli-version",
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md",
+        "module-development.md",
+        "character-count-management.md"
+      ]
+    },
     "augment-extensions/coding-standards/powershell/module.json": {
       "createdBy": "bd-4t4f",
       "modifiedBy": [
@@ -2422,8 +2840,99 @@
         "no-em-dash.md"
       ]
     },
-    ".beads/issues.jsonl": {"createdBy":null,"modifiedBy":["bd-ea81c7d0","bd-6dd52bd3","bd-5183","bd-03ab60a1","bd-a51d89bc","bd-b51a","bd-9e92","bd-lluw","bd-gy62","bd-18f800ab","bd-m83j","bd-8e46","bd-9sta","bd-ebku","bd-fa9h","bd-wz54","bd-ilua","bd-8crj","bd-1ybt","bd-b9h2","bd-x55u","bd-7u43","bd-yab9","bd-zwo0","bd-veui","bd-2zfk","bd-ryya"],"governedBy":["augment-extensions/spec","testing/functional-tests","workflows/agent-engineering","workflows/decision-layer","terminal-manager","portable-cli-process-execution","automatic-module-context","wsl-augx-install","cli-version","jev-init-onboarding"],"rulesApplied":["coordination-system.md","no-em-dash.md","module-development.md","character-count-management.md"]},
-    "README.md": {"createdBy":null,"modifiedBy":["bd-6dd52bd3","bd-03ab60a1","bd-a51d89bc","bd-b51a","bd-9e92","bd-lluw","bd-gy62","bd-8e46","bd-ebku","bd-fa9h","bd-wz54","bd-ilua","bd-8crj","bd-b9h2","bd-x55u","bd-yab9","bd-zwo0","bd-veui","bd-2zfk","bd-ryya"],"governedBy":["augment-extensions/spec","workflows/agent-engineering","workflows/decision-layer","terminal-manager","automatic-module-context","wsl-augx-install","cli-version","jev-init-onboarding"],"rulesApplied":["module-development.md","augment-extensions-workflow.md","no-em-dash.md","character-count-management.md"]},
+    ".beads/issues.jsonl": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-ea81c7d0",
+        "bd-6dd52bd3",
+        "bd-5183",
+        "bd-03ab60a1",
+        "bd-a51d89bc",
+        "bd-b51a",
+        "bd-9e92",
+        "bd-lluw",
+        "bd-gy62",
+        "bd-18f800ab",
+        "bd-m83j",
+        "bd-8e46",
+        "bd-9sta",
+        "bd-ebku",
+        "bd-fa9h",
+        "bd-wz54",
+        "bd-ilua",
+        "bd-8crj",
+        "bd-1ybt",
+        "bd-b9h2",
+        "bd-x55u",
+        "bd-7u43",
+        "bd-yab9",
+        "bd-zwo0",
+        "bd-veui",
+        "bd-2zfk",
+        "bd-ryya",
+        "bd-m02e"
+      ],
+      "governedBy": [
+        "augment-extensions/spec",
+        "testing/functional-tests",
+        "workflows/agent-engineering",
+        "workflows/decision-layer",
+        "terminal-manager",
+        "portable-cli-process-execution",
+        "automatic-module-context",
+        "wsl-augx-install",
+        "cli-version",
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md",
+        "module-development.md",
+        "character-count-management.md"
+      ]
+    },
+    "README.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-6dd52bd3",
+        "bd-03ab60a1",
+        "bd-a51d89bc",
+        "bd-b51a",
+        "bd-9e92",
+        "bd-lluw",
+        "bd-gy62",
+        "bd-8e46",
+        "bd-ebku",
+        "bd-fa9h",
+        "bd-wz54",
+        "bd-ilua",
+        "bd-8crj",
+        "bd-b9h2",
+        "bd-x55u",
+        "bd-yab9",
+        "bd-zwo0",
+        "bd-veui",
+        "bd-2zfk",
+        "bd-ryya",
+        "bd-m02e"
+      ],
+      "governedBy": [
+        "augment-extensions/spec",
+        "workflows/agent-engineering",
+        "workflows/decision-layer",
+        "terminal-manager",
+        "automatic-module-context",
+        "wsl-augx-install",
+        "cli-version",
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
     "augment-extensions/visual-design/metadata.json": {
       "createdBy": null,
       "modifiedBy": ["bd-6dd52bd3"],
@@ -2737,8 +3246,58 @@
         "no-em-dash.md"
       ]
     },
-    "modules.md": {"createdBy":null,"modifiedBy":["bd-a51d89bc","bd-b51a","bd-9e92","bd-lluw","bd-m83j","bd-8e46","bd-b9h2","bd-veui"],"governedBy":["augment-extensions/spec","workflows/agent-engineering","workflows/decision-layer","terminal-manager","jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    "cli/MODULES.md": {"createdBy":null,"modifiedBy":["bd-a51d89bc","bd-b51a","bd-9e92","bd-lluw","bd-m83j","bd-8e46","bd-b9h2","bd-veui"],"governedBy":["augment-extensions/spec","workflows/agent-engineering","workflows/decision-layer","terminal-manager","jev-init-onboarding"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
+    "modules.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-a51d89bc",
+        "bd-b51a",
+        "bd-9e92",
+        "bd-lluw",
+        "bd-m83j",
+        "bd-8e46",
+        "bd-b9h2",
+        "bd-veui",
+        "bd-m02e"
+      ],
+      "governedBy": [
+        "augment-extensions/spec",
+        "workflows/agent-engineering",
+        "workflows/decision-layer",
+        "terminal-manager",
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "cli/MODULES.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-a51d89bc",
+        "bd-b51a",
+        "bd-9e92",
+        "bd-lluw",
+        "bd-m83j",
+        "bd-8e46",
+        "bd-b9h2",
+        "bd-veui",
+        "bd-m02e"
+      ],
+      "governedBy": [
+        "augment-extensions/spec",
+        "workflows/agent-engineering",
+        "workflows/decision-layer",
+        "terminal-manager",
+        "jev-init-onboarding"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
     "augment-extensions/workflows/agent-engineering/examples/contracts.cjs": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
     "augment-extensions/workflows/agent-engineering/examples/demo.cjs": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
     "augment-extensions/workflows/agent-engineering/examples/evaluation-cases.json": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
@@ -2772,7 +3331,23 @@
     "tests/agent-engineering.test.ts": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
     "docs/reports/agent-engineering-2026-11-26.md": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
     "openspec/specs/agent-engineering/spec.md": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a"],"governedBy":["workflows/agent-engineering"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
-    ".gitattributes": {"createdBy":"bd-b51a","modifiedBy":["bd-b51a","bd-9e92"],"governedBy":["workflows/agent-engineering","workflows/decision-layer"],"rulesApplied":["module-development.md","no-em-dash.md","character-count-management.md"]},
+    ".gitattributes": {
+      "createdBy": "bd-b51a",
+      "modifiedBy": [
+        "bd-b51a",
+        "bd-9e92",
+        "bd-m02e"
+      ],
+      "governedBy": [
+        "workflows/agent-engineering",
+        "workflows/decision-layer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
     "cli/src/commands/skill.ts": {"createdBy":"bd-9sta","modifiedBy":["bd-9sta"],"governedBy":["portable-cli-process-execution"],"rulesApplied":["module-development.md","no-em-dash.md"]},
     "cli/src/commands/update.ts": {"createdBy":"bd-9sta","modifiedBy":["bd-9sta"],"governedBy":["portable-cli-process-execution"],"rulesApplied":["module-development.md","no-em-dash.md"]},
     "cli/src/core/compatibility-checker.ts": {"createdBy":"bd-9sta","modifiedBy":["bd-9sta"],"governedBy":["portable-cli-process-execution"],"rulesApplied":["module-development.md","no-em-dash.md"]},
@@ -2800,7 +3375,8 @@
     "cli/src/commands/show.ts": {
       "createdBy": "bd-fa9h",
       "modifiedBy": [
-        "bd-fa9h"
+        "bd-fa9h",
+        "bd-m02e"
       ],
       "governedBy": [
         "automatic-module-context"

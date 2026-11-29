@@ -6,7 +6,7 @@ const os = require('os');
 const cp = require('child_process');
 const assert = require('assert');
 const crypto = require('crypto');
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform'];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp'];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
 function check(name, callback) { const value = callback(); checks.push(name); return value; }
@@ -30,7 +30,7 @@ async function verify(consumer, packageRoot) {
   });
   const listed = check('recent canonical additions packaged and discoverable', () => JSON.parse(command(['list', '--json']).stdout));
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
-  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]]]) {
+  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]]]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
   }
   const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
@@ -40,7 +40,8 @@ async function verify(consumer, packageRoot) {
     const modules = discoverModules();
     for (const [id, assets] of [
       [expected[3], ['schemas/contracts.schema.json', 'templates/agent.json', 'examples/loop.cjs', 'examples/graphs.cjs', 'scripts/validate.cjs']],
-      [expected[2], ['schemas/config.schema.json', 'runtime/contracts.d.ts', 'examples/config.json']]
+      [expected[2], ['schemas/config.schema.json', 'runtime/contracts.d.ts', 'examples/config.json']],
+      [expected[5], ['rules/ownership-and-lifetime.md', 'examples/CMakeLists.txt', 'examples/ownership.cpp', 'examples/quantity.hpp']]
     ]) {
       const module = modules.find(m => m.fullName === id);
       for (const asset of assets) assert(getGuiModuleAssets(module).includes(asset), `Missing packaged guidance ${id}/${asset}`);
@@ -49,6 +50,13 @@ async function verify(consumer, packageRoot) {
       assert(fs.existsSync(path.join(packageRoot, 'augment-extensions', expected[2], asset)), `Missing optional runtime asset ${asset}`);
     }
     command(['validate', expected[4]]);
+    command(['validate', expected[5]]);
+    const cpp = modules.find(m => m.fullName === expected[5]);
+    const manifest = JSON.parse(fs.readFileSync(path.join(cpp.path, 'module.json'), 'utf8'));
+    for (const file of manifest.files) assert(fs.statSync(path.join(cpp.path, file)).isFile(), `Unshipped C++ file: ${file}`);
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(calculateModuleCharacterCount(cpp.path), manifest.augment.characterCount);
+    assert(command(['show', expected[5], 'rules/ownership-and-lifetime.md', '--format', 'text']).stdout.includes('Make each resource'));
   });
   const logs = [], errors = [];
   const originalLog = console.log, originalError = console.error;
@@ -84,6 +92,17 @@ async function verify(consumer, packageRoot) {
     assert(!fs.existsSync(path.join(consumer, '.augx-decision')));
     assert(!Object.keys(require.cache).some(file => /typesafe-ai[\\/]sdk|decision-layer[\\/]runtime/.test(file)));
   });
+  await session([{ action: 'search' }, { searchTerm: 'C++' }, { linkNow: true }, { selectedModules: [expected[5]] }, { confirm: true }, { action: 'exit' }]);
+  check('installed GUI links C++ and preserves unrelated pinned entries', () => {
+    assert.deepStrictEqual(read().modules[0], initial[0]);
+    assert(read().modules.some(m => m.name === expected[5]));
+  });
+  command(['link', 'coding-standards/c']);
+  command(['link', expected[5]]);
+  check('installed repeated links and C coexistence', () => {
+    assert.strictEqual(read().modules.filter(m => m.name === expected[5]).length, 1);
+    assert(read().modules.some(m => m.name === 'coding-standards/c'));
+  });
   // All fixture assets below belong to this disposable installed package.
   const fixture = path.join(packageRoot, 'augment-extensions/coding-standards/future-fixture');
   fs.mkdirSync(path.join(fixture, 'rules'), { recursive: true });
@@ -115,6 +134,8 @@ async function verify(consumer, packageRoot) {
     assert(!fs.existsSync(path.join(consumer, '.augx-decision')));
   });
   for (const id of expected.slice(1)) command(['link', id]);
+  fs.mkdirSync(path.join(consumer, '.augment/mcp'), { recursive: true });
+  fs.writeFileSync(path.join(consumer, '.augment/mcp/servers.json'), JSON.stringify({ servers: [{ id: 'beads', command: 'fixture-only' }] }));
   command(['export', '--target', 'all']);
   const targets = ['CLAUDE.md', '.cursor/rules/augx.mdc', '.windsurfrules', '.github/copilot-instructions.md'];
   const before = targets.map(file => fs.readFileSync(path.join(consumer, file), 'utf8'));
@@ -122,6 +143,9 @@ async function verify(consumer, packageRoot) {
   check('four exports remain deterministic and static', () => {
     assert.deepStrictEqual(targets.map(file => fs.readFileSync(path.join(consumer, file), 'utf8')), before);
     assert(before.every(body => !body.includes('deterministic-offline-fixture')));
+    assert(before.every(body => body.includes('# Ownership and lifetime') && body.includes('# Concurrency and deterministic lifetime')));
+    assert(before.every(body => !/bd-[a-z0-9]+/.test(body)));
+    assert(before.every(body => ['tasks/list', 'tasks/get', 'dependencies/list', 'status/get'].every(operation => body.includes(operation))));
   });
   fs.appendFileSync(path.join(consumer, targets[0]), '\nRetained hand edit\n');
   check('export hand-edit protection', () => assert.strictEqual(command(['export', '--target', 'claude-code'], false).status, 3));
@@ -136,6 +160,22 @@ async function verify(consumer, packageRoot) {
     }
   });
   command(['unlink', expected[2]]);
+  command(['link', expected[5], '--mirror', 'all']);
+  check('installed C++ mirrors contain all seven guidance files for every tool', () => {
+    const module = discoverModules().find(m => m.fullName === expected[5]);
+    const titles = module.rules.map(file => fs.readFileSync(path.join(module.path, 'rules', file), 'utf8').split('\n')[0]);
+    const mirrors = JSON.parse(fs.readFileSync(path.join(consumer, '.augment/coordination.json'), 'utf8')).mirrors[expected[5]];
+    for (const tool of ['claude-code', 'cursor', 'windsurf', 'copilot']) {
+      const body = mirrors.filter(entry => entry.tool === tool).map(entry => fs.readFileSync(path.join(consumer, entry.targetPath), 'utf8')).join('\n');
+      for (const title of titles) assert(body.includes(title), `Missing ${title} in installed ${tool} mirror`);
+    }
+  });
+  command(['unlink', expected[5]]);
+  check('installed C++ unlink preserves C and pinned language state', () => {
+    assert(!read().modules.some(m => m.name === expected[5]));
+    assert(read().modules.some(m => m.name === 'coding-standards/c'));
+    assert.deepStrictEqual(read().modules[0], initial[0]);
+  });
   check('unlink does not install or remove operational software', () => assert(!fs.existsSync(path.join(consumer, '.augx-decision'))));
   const nonTty = command(['gui']);
   check('non-interactive diagnostic', () => assert(nonTty.stdout.includes('interactive TTY')));

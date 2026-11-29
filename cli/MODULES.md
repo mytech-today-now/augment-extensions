@@ -42,6 +42,25 @@ augx link coding-standards/bash
 augx link coding-standards/c
 ```
 
+### C++ Coding Standards
+- **Module**: `coding-standards/cpp`
+- **Version**: 1.0.0
+- **Character Count**: ~49,844
+- **Description**: Version-aware C++ guidance for ownership, APIs, errors, standard-library use, templates, concurrency, builds, testing, security, and performance, with runnable C++17 examples.
+- **Contents**:
+  - Api and errors
+  - Concurrency
+  - Language and portability
+  - Library and generics
+  - Organization and builds
+  - Ownership and lifetime
+  - Testing security performance
+
+**Usage**:
+```bash
+augx link coding-standards/cpp
+```
+
 ### CSS Standards
 - **Module**: `coding-standards/css`
 - **Version**: 1.0.0
@@ -795,10 +814,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 47
-- **Coding Standards**: 15
+- **Total Modules**: 48
+- **Coding Standards**: 16
 - **Domain Rules**: 22
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~3,721,274
+- **Total Character Count**: ~3,771,118

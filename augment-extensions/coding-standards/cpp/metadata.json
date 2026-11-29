@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "name": "cpp-standards",
+  "displayName": "C++ Coding Standards",
+  "description": "Version-aware C++ guidance for ownership, APIs, errors, standard-library use, templates, concurrency, builds, testing, security, and performance, with runnable C++17 examples.",
+  "type": "coding-standards",
+  "language": "cpp",
+  "tags": ["cpp", "c++", "c++17", "coding-standards", "raii", "ownership", "templates", "concurrency", "cmake", "testing", "security"],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 49844,
+  "lastUpdated": "2026-11-29",
+  "files": {
+    "rules": [
+      "language-and-portability.md",
+      "ownership-and-lifetime.md",
+      "api-and-errors.md",
+      "library-and-generics.md",
+      "concurrency.md",
+      "organization-and-builds.md",
+      "testing-security-performance.md"
+    ],
+    "examples": [
+      "README.md",
+      "CMakeLists.txt",
+      "check.cmake",
+      "ownership.cpp",
+      "quantity.hpp",
+      "values.cpp",
+      "concurrency.cpp"
+    ],
+    "documentation": ["README.md", "CHANGELOG.md"]
+  }
+}

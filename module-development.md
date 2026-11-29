@@ -138,6 +138,8 @@ Each rule file should contain:
 
 Language or framework-specific coding standards.
 
+For a flat guidance module with synchronized metadata and dependency-free compiled examples, see [C++ Coding Standards](augment-extensions/coding-standards/cpp/README.md). Its CMake/CTest build stays outside the shipped module, and its contract tests run through the existing Vitest command.
+
 **Examples**: `typescript`, `python`, `react`
 
 **Typical contents**:

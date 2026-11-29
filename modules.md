@@ -19,6 +19,22 @@ Use `augx gui` to search canonical module metadata, inspect guidance and templat
 
 ## Coding Standards
 
+### C++ Coding Standards
+- **Module**: `coding-standards/cpp`
+- **Version**: 1.0.0
+- **Character Count**: ~49,844
+- **Description**: Version-aware C++ guidance for ownership, APIs, errors, standard-library use, templates, concurrency, builds, testing, security, and performance, with runnable C++17 examples.
+- **Contents**: Seven flat rules, synchronized manifests, changelog, and dependency-free C++17 ownership, value/algorithm, and concurrency examples with CMake/CTest validation.
+
+**Usage**:
+
+```bash
+augx link coding-standards/cpp
+augx show coding-standards/cpp
+```
+
+See the [module guide](augment-extensions/coding-standards/cpp/README.md) for prerequisites, validation, and the relationship to the independently linkable C module. Guidance linking does not install tools or run checks.
+
 ### HTML Standards
 - **Module**: `coding-standards/html`
 - **Version**: 1.0.0

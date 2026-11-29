@@ -1,0 +1,38 @@
+{
+  "name": "cpp-standards",
+  "version": "1.0.0",
+  "displayName": "C++ Coding Standards",
+  "description": "Version-aware C++ guidance for ownership, APIs, errors, standard-library use, templates, concurrency, builds, testing, security, and performance, with runnable C++17 examples.",
+  "type": "coding-standards",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "language": "cpp",
+  "tags": ["cpp", "c++", "c++17", "coding-standards", "raii", "ownership", "templates", "concurrency", "cmake", "testing", "security"],
+  "files": [
+    "module.json",
+    "metadata.json",
+    "README.md",
+    "CHANGELOG.md",
+    "rules/language-and-portability.md",
+    "rules/ownership-and-lifetime.md",
+    "rules/api-and-errors.md",
+    "rules/library-and-generics.md",
+    "rules/concurrency.md",
+    "rules/organization-and-builds.md",
+    "rules/testing-security-performance.md",
+    "examples/README.md",
+    "examples/CMakeLists.txt",
+    "examples/check.cmake",
+    "examples/ownership.cpp",
+    "examples/quantity.hpp",
+    "examples/values.cpp",
+    "examples/concurrency.cpp"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 49844,
+    "priority": "high",
+    "category": "coding-standards",
+    "language": "cpp"
+  }
+}

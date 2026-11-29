@@ -1013,7 +1013,8 @@ function applySyntaxHighlighting(content: string, filePath: string, enableColors
 
   try {
     // Detect language from file extension
-    const ext = path.extname(filePath).toLowerCase();
+    const rawExt = path.extname(filePath);
+    const ext = rawExt === '.C' ? '.cpp' : rawExt.toLowerCase();
     const languageMap: Record<string, string> = {
       '.ts': 'typescript',
       '.js': 'javascript',
@@ -1027,6 +1028,13 @@ function applySyntaxHighlighting(content: string, filePath: string, enableColors
       '.java': 'java',
       '.c': 'c',
       '.cpp': 'cpp',
+      '.cc': 'cpp',
+      '.cxx': 'cpp',
+      '.c++': 'cpp',
+      '.hpp': 'cpp',
+      '.hh': 'cpp',
+      '.hxx': 'cpp',
+      '.h++': 'cpp',
       '.cs': 'csharp',
       '.sh': 'bash',
       '.ps1': 'powershell',
@@ -1073,7 +1081,8 @@ function convertHighlightToChalk(highlightedCode: string): string {
  * Detect language from file extension
  */
 function detectLanguage(filePath: string): string | null {
-  const ext = path.extname(filePath).toLowerCase();
+  const rawExt = path.extname(filePath);
+  const ext = rawExt === '.C' ? '.cpp' : rawExt.toLowerCase();
   const languageMap: Record<string, string> = {
     '.ts': 'TypeScript',
     '.js': 'JavaScript',
@@ -1087,6 +1096,13 @@ function detectLanguage(filePath: string): string | null {
     '.java': 'Java',
     '.c': 'C',
     '.cpp': 'C++',
+    '.cc': 'C++',
+    '.cxx': 'C++',
+    '.c++': 'C++',
+    '.hpp': 'C++',
+    '.hh': 'C++',
+    '.hxx': 'C++',
+    '.h++': 'C++',
     '.cs': 'C#',
     '.sh': 'Bash',
     '.ps1': 'PowerShell',

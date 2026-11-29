@@ -457,7 +457,9 @@
       "path": "openspec/specs/augment-extensions/spec.md",
       "status": "active",
       "relatedTasks": [
-        "bd-ea81c7d0"
+        "bd-ea81c7d0",
+        "bd-1d5q",
+        "bd-1ko6"
       ],
       "relatedRules": [
         "module-development.md",
@@ -870,7 +872,8 @@
         "terminal-manager",
         "automatic-module-context",
         "cross-platform/export-command",
-        "cross-platform/mirror-hook"
+        "cross-platform/mirror-hook",
+        "augment-extensions/spec"
       ],
       "relatedRules": [
         "module-development.md",
@@ -3057,6 +3060,23 @@
       ],
       "outputFiles": [
         "ai-prompts/swift.md"
+      ],
+      "dependencies": []
+    },
+    "bd-1ko6": {
+      "title": "Compile and run C# standards examples with a .NET 8 SDK",
+      "status": "closed",
+      "relatedSpecs": [
+        "augment-extensions/spec"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
       ],
       "dependencies": []
     }
@@ -5830,7 +5850,8 @@
         "bd-hzwa",
         "bd-rx6f",
         "bd-tlbp",
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-1ko6"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6345,7 +6366,8 @@
         "bd-hzwa",
         "bd-rx6f",
         "bd-tlbp",
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-1ko6"
       ],
       "governedBy": [
         "augment-extensions/spec",

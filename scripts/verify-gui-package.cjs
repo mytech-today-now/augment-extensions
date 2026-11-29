@@ -11,6 +11,30 @@ const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
 function check(name, callback) { const value = callback(); checks.push(name); return value; }
 
+function resolveNpmCli() {
+  const candidates = [];
+  const addCommand = commandPath => {
+    if (!fs.existsSync(commandPath)) return;
+    candidates.push(commandPath);
+    try { candidates.push(fs.realpathSync(commandPath)); } catch {}
+    for (const directory of [path.dirname(commandPath), path.dirname(candidates[candidates.length - 1])]) {
+      candidates.push(path.join(directory, 'node_modules/npm/bin/npm-cli.js'));
+    }
+  };
+
+  if (process.env.npm_execpath) addCommand(process.env.npm_execpath);
+  const nodeDirectory = path.dirname(process.execPath);
+  candidates.push(path.join(nodeDirectory, 'node_modules/npm/bin/npm-cli.js'));
+  candidates.push(path.resolve(nodeDirectory, '../lib/node_modules/npm/bin/npm-cli.js'));
+  for (const directory of (process.env.PATH || '').split(path.delimiter)) {
+    addCommand(path.join(directory, process.platform === 'win32' ? 'npm.cmd' : 'npm'));
+  }
+
+  const found = candidates.find(candidate => candidate.toLowerCase().endsWith('.js') && fs.existsSync(candidate));
+  if (!found) throw new Error('Could not resolve npm CLI from this Node installation. Set npm_execpath or install npm alongside Node.js.');
+  return fs.realpathSync(found);
+}
+
 async function verify(consumer, packageRoot) {
   process.chdir(consumer);
   const cli = path.join(packageRoot, 'cli/dist/cli.js');
@@ -243,7 +267,7 @@ async function main() {
   if (process.argv[2] === '--consumer') return verify(path.resolve(process.argv[3]), path.resolve(process.argv[4]));
   const tarball = path.resolve(process.argv[2]);
   const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'augx GUI package '));
-  const npm = path.join(path.dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js');
+  const npm = resolveNpmCli();
   const install = cp.spawnSync(process.execPath, [npm, 'install', '--prefix', workspace, tarball, '--ignore-scripts', '--no-audit', '--no-fund', '--offline=false', '--registry=https://registry.npmjs.org'], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 180000 });
   assert.strictEqual(install.status, 0, install.stderr);
   const packageRoot = path.join(workspace, 'node_modules/@mytechtoday/augment-extensions');

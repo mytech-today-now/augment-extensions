@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add the complete `coding-standards/playwright` guidance module with local TypeScript/JavaScript examples, synchronized catalogs, and CLI, GUI and package integration checks.
 - Add an implementation prompt for a future Jest module and GUI integration under `ai-prompts/`.
 - Add a repository implementation prompt for a proposed Playwright module, including module content, CLI and GUI integration, and validation requirements.
 

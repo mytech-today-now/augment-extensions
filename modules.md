@@ -133,6 +133,23 @@ augx link coding-standards/html-css-js  # Deprecated
 augx link coding-standards/java
 ```
 
+### Playwright Testing Standards
+- **Module**: `coding-standards/playwright`
+- **Version**: 1.0.0
+- **Character Count**: 38,966
+- **Description**: Project-agnostic Playwright guidance for TypeScript and JavaScript: locators, web-first assertions, fixtures, browser projects, authentication, network/API testing, CI and debugging.
+- **Contents**: Five focused rules, synchronized metadata and version, official references, and runnable local TypeScript/JavaScript examples with four browser/device projects.
+
+**Usage**:
+
+```sh
+augx link coding-standards/playwright
+augx show module coding-standards/playwright README.md
+augx gui
+```
+
+Search `playwright`, `e2e`, `browser-testing`, or `web-first-assertions` in the terminal manager. See the [Playwright guide](augment-extensions/coding-standards/playwright/README.md) for example prerequisites and coverage boundaries. Linking supplies static guidance and installs no dependencies or browsers.
+
 ### Jest Testing Standards
 - **Module**: `coding-standards/jest`
 - **Version**: 1.0.0

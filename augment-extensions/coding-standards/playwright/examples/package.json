@@ -1,0 +1,17 @@
+{
+  "name": "playwright-local-examples",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isolated local Playwright Test examples for TypeScript and JavaScript",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "start": "node server.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "20.19.33",
+    "typescript": "5.9.3"
+  }
+}

@@ -251,6 +251,23 @@ augx link coding-standards/js
 augx link coding-standards/php
 ```
 
+### Playwright Testing Standards
+- **Module**: `coding-standards/playwright`
+- **Version**: 1.0.0
+- **Character Count**: ~38,966
+- **Description**: Project-agnostic Playwright guidance for TypeScript and JavaScript: locators, web-first assertions, fixtures, browser projects, authentication, network/API testing, CI and debugging.
+- **Contents**:
+  - 01 baseline and configuration
+  - 02 locators and assertions
+  - 03 isolation fixtures and design
+  - 04 authentication network and api
+  - 05 ci debugging and reliability
+
+**Usage**:
+```bash
+augx link coding-standards/playwright
+```
+
 ### PowerShell Coding Standards
 - **Module**: `coding-standards/powershell`
 - **Version**: 1.0.0
@@ -903,10 +920,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 53
-- **Coding Standards**: 21
+- **Total Modules**: 54
+- **Coding Standards**: 22
 - **Domain Rules**: 22
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~3,987,387
+- **Total Character Count**: ~4,026,353

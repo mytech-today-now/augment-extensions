@@ -6,7 +6,7 @@ const os = require('os');
 const cp = require('child_process');
 const assert = require('assert');
 const crypto = require('crypto');
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest'];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright'];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
 function check(name, callback) { const value = callback(); checks.push(name); return value; }
@@ -196,6 +196,54 @@ async function verify(consumer, packageRoot) {
     assert(read().settings.custom);
     assert(!fs.existsSync(path.join(consumer, '.augx-decision')));
     assert(!fs.existsSync(path.join(consumer, 'node_modules')));
+  });
+  const playwrightId = 'coding-standards/playwright';
+  for (const query of ['PLAYWRIGHT', 'playwright-standards', 'e2e', 'web-first-assertions']) {
+    check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(playwrightId)));
+  }
+  check('installed Playwright manifest, sidecar, version and complete inventory retain exact counts', () => {
+    const module = discoverModules().find(candidate => candidate.fullName === playwrightId);
+    const manifest = JSON.parse(fs.readFileSync(path.join(module.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(module.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'playwright-standards');
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(module.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(module.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    for (const file of manifest.files) assert(fs.statSync(path.join(module.path, file)).isFile(), `Unshipped Playwright asset: ${file}`);
+    assert(command(['validate', playwrightId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', 'module', playwrightId, 'examples/tests/catalog.spec.ts', '--format', 'text']).stdout.includes('filters the catalog'));
+  });
+  await session([
+    { action: 'search' }, { searchTerm: ' pLaYwRiGhT-StAnDaRdS ' }, { linkNow: true },
+    { selectedModules: [playwrightId] }, { confirm: false },
+    { action: 'search' }, { searchTerm: 'playwright-standards' }, { linkNow: true },
+    { selectedModules: [playwrightId] }, { confirm: true }, { action: 'exit' }
+  ]);
+  await session([
+    { action: 'browse-modules' }, { moduleId: playwrightId },
+    { asset: 'README.md' }, { asset: 'rules/02-locators-and-assertions.md' },
+    { asset: 'examples/tests/catalog.spec.ts' }, { asset: 'examples/tests/api.spec.cjs' },
+    { asset: 'manage' }, { selectedModules: [playwrightId] },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed Playwright GUI search, cancel, link, reopen, static assets and unlink preserve state', () => {
+    assert.deepStrictEqual(read().modules, initial);
+    assert(read().settings.custom);
+    for (const text of ['# Locators and assertions', 'filters the catalog', 'reads the real local catalog API contract']) {
+      assert(logs.join('\n').includes(text));
+    }
+    assert(!fs.existsSync(path.join(consumer, 'node_modules')));
+    assert(!fs.existsSync(path.join(consumer, '.augx-decision')));
+  });
+  command(['link', playwrightId]);
+  command(['link', playwrightId]);
+  assert.strictEqual(read().modules.filter(record => record.name === playwrightId).length, 1);
+  command(['unlink', playwrightId]);
+  check('installed Playwright CLI repeated link and unlink preserve configuration', () => {
+    assert.deepStrictEqual(read().modules, initial);
+    assert(read().settings.custom);
   });
   let checkboxVisit = 0;
   await session([{ action: 'search' }, { searchTerm: 'Java Coding Standards' }, { linkNow: true }, { selectedModules: [expected[0]] }, { confirm: true },

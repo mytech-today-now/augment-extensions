@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local catalog example</title>
+</head>
+<body>
+  <main>
+    <h1>Catalog</h1>
+    <form id="search-form">
+      <label for="query">Search catalog</label>
+      <input id="query" type="search">
+      <button type="submit">Find</button>
+    </form>
+    <p role="status">Loading</p>
+    <p role="alert" hidden></p>
+    <ul aria-label="Catalog items"></ul>
+  </main>
+  <script>
+    const list = document.querySelector('ul');
+    const status = document.querySelector('[role="status"]');
+    const alert = document.querySelector('[role="alert"]');
+    const query = document.querySelector('#query');
+    let items = [];
+    function render() {
+      const selected = items.filter(item => item.name.toLowerCase().includes(query.value.toLowerCase()));
+      list.replaceChildren(...selected.map(item => {
+        const entry = document.createElement('li');
+        entry.textContent = item.name;
+        return entry;
+      }));
+      status.textContent = `${selected.length} ${selected.length === 1 ? 'item' : 'items'}`;
+    }
+    document.querySelector('#search-form').addEventListener('submit', event => {
+      event.preventDefault();
+      render();
+    });
+    fetch('/api/items').then(async response => {
+      if (!response.ok) throw new Error('Catalog unavailable');
+      items = await response.json();
+      render();
+    }).catch(() => {
+      status.textContent = 'Unavailable';
+      alert.textContent = 'Catalog unavailable';
+      alert.hidden = false;
+    });
+  </script>
+</body>
+</html>

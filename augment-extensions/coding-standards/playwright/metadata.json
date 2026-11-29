@@ -1,0 +1,55 @@
+{
+  "name": "playwright-standards",
+  "version": "1.0.0",
+  "displayName": "Playwright Testing Standards",
+  "description": "Project-agnostic Playwright guidance for TypeScript and JavaScript: locators, web-first assertions, fixtures, browser projects, authentication, network/API testing, CI and debugging.",
+  "type": "coding-standards",
+  "tags": [
+    "playwright",
+    "playwright-standards",
+    "testing",
+    "e2e",
+    "end-to-end",
+    "browser-testing",
+    "typescript",
+    "javascript",
+    "locators",
+    "web-first-assertions",
+    "fixtures",
+    "authentication",
+    "api-testing",
+    "cross-browser",
+    "ci",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 38966,
+  "lastUpdated": "2026-11-29",
+  "files": {
+    "rules": [
+      "01-baseline-and-configuration.md",
+      "02-locators-and-assertions.md",
+      "03-isolation-fixtures-and-design.md",
+      "04-authentication-network-and-api.md",
+      "05-ci-debugging-and-reliability.md"
+    ],
+    "examples": [
+      "README.md",
+      "catalog.html",
+      "fixtures.ts",
+      "package.json",
+      "playwright.config.ts",
+      "server.cjs",
+      "tests/api.spec.cjs",
+      "tests/catalog.spec.ts",
+      "tsconfig.json"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "VERSION"
+    ]
+  }
+}

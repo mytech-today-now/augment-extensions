@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-29T09:57:27.260Z",
+  "lastUpdated": "2026-11-29T17:31:50.766Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -188,7 +188,8 @@
         "bd-ryya",
         "bd-1d5q",
         "bd-eyon",
-        "bd-wxm4"
+        "bd-wxm4",
+        "bd-jc7t"
       ],
       "relatedRules": [
         "module-development.md",
@@ -262,7 +263,9 @@
         "module-development.md",
         "tests/csharp-module.test.ts",
         "tests/unit/commands/update.test.ts",
-        "vitest.config.ts"
+        "vitest.config.ts",
+        "cli/src/commands/__tests__/playwright-module.integration.test.ts",
+        "docs/reports/playwright-module-2026-11-29.md"
       ],
       "dependencies": []
     },
@@ -3262,6 +3265,50 @@
         "docs/followups/jest-module-posix-validation.prompt.md"
       ],
       "dependencies": []
+    },
+    "bd-jc7t": {
+      "title": "Add Playwright coding standards module and verify GUI integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "CHANGELOG.md",
+        "README.md",
+        "augment-extensions/coding-standards/playwright/CHANGELOG.md",
+        "augment-extensions/coding-standards/playwright/README.md",
+        "augment-extensions/coding-standards/playwright/VERSION",
+        "augment-extensions/coding-standards/playwright/examples/README.md",
+        "augment-extensions/coding-standards/playwright/examples/catalog.html",
+        "augment-extensions/coding-standards/playwright/examples/fixtures.ts",
+        "augment-extensions/coding-standards/playwright/examples/package.json",
+        "augment-extensions/coding-standards/playwright/examples/playwright.config.ts",
+        "augment-extensions/coding-standards/playwright/examples/server.cjs",
+        "augment-extensions/coding-standards/playwright/examples/tests/api.spec.cjs",
+        "augment-extensions/coding-standards/playwright/examples/tests/catalog.spec.ts",
+        "augment-extensions/coding-standards/playwright/examples/tsconfig.json",
+        "augment-extensions/coding-standards/playwright/metadata.json",
+        "augment-extensions/coding-standards/playwright/module.json",
+        "augment-extensions/coding-standards/playwright/rules/01-baseline-and-configuration.md",
+        "augment-extensions/coding-standards/playwright/rules/02-locators-and-assertions.md",
+        "augment-extensions/coding-standards/playwright/rules/03-isolation-fixtures-and-design.md",
+        "augment-extensions/coding-standards/playwright/rules/04-authentication-network-and-api.md",
+        "augment-extensions/coding-standards/playwright/rules/05-ci-debugging-and-reliability.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/playwright-module.integration.test.ts",
+        "docs/reports/playwright-module-2026-11-29.md",
+        "modules.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -4816,7 +4863,8 @@
         "bd-2zfk",
         "bd-ryya",
         "bd-8vzc",
-        "bd-ue0e"
+        "bd-ue0e",
+        "bd-jc7t"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -5105,7 +5153,8 @@
         "bd-1d5q",
         "bd-eyon",
         "bd-tlbp",
-        "bd-wxm4"
+        "bd-wxm4",
+        "bd-jc7t"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6049,7 +6098,8 @@
         "bd-eyon",
         "bd-8vzc",
         "bd-ue0e",
-        "bd-wxm4"
+        "bd-wxm4",
+        "bd-jc7t"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6569,7 +6619,8 @@
         "bd-eyon",
         "bd-8vzc",
         "bd-ue0e",
-        "bd-wxm4"
+        "bd-wxm4",
+        "bd-jc7t"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -6620,7 +6671,8 @@
         "bd-tlbp",
         "bd-8vzc",
         "bd-ue0e",
-        "bd-wxm4"
+        "bd-wxm4",
+        "bd-jc7t"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7154,7 +7206,8 @@
         "bd-rx6f",
         "bd-1d5q",
         "bd-eyon",
-        "bd-wxm4"
+        "bd-wxm4",
+        "bd-jc7t"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7186,7 +7239,8 @@
         "bd-rx6f",
         "bd-1d5q",
         "bd-eyon",
-        "bd-wxm4"
+        "bd-wxm4",
+        "bd-jc7t"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7672,7 +7726,8 @@
         "bd-m02e",
         "bd-1d5q",
         "bd-eyon",
-        "bd-wxm4"
+        "bd-wxm4",
+        "bd-jc7t"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -8989,6 +9044,262 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/CHANGELOG.md": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/README.md": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/VERSION": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/examples/README.md": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/examples/catalog.html": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/examples/fixtures.ts": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/examples/package.json": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/examples/playwright.config.ts": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/examples/server.cjs": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/examples/tests/api.spec.cjs": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/examples/tests/catalog.spec.ts": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/examples/tsconfig.json": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/metadata.json": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/module.json": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/rules/01-baseline-and-configuration.md": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/rules/02-locators-and-assertions.md": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/rules/03-isolation-fixtures-and-design.md": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/rules/04-authentication-network-and-api.md": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/playwright/rules/05-ci-debugging-and-reliability.md": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "cli/src/commands/__tests__/playwright-module.integration.test.ts": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "docs/reports/playwright-module-2026-11-29.md": {
+      "createdBy": "bd-jc7t",
+      "modifiedBy": [
+        "bd-jc7t"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
       ]
     }
   }

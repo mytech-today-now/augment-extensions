@@ -1117,7 +1117,9 @@ The curated root index is `modules.md`. The generated CLI catalog is `cli/MODULE
 
 ### coding-standards
 
-`bash`, `c`, `cpp`, `csharp`, `css`, `django`, `fortran`, `go`, `html`, `html-css-js`, `java`, `javascript`, `jest`, `perl`, `php`, `powershell`, `python`, `q-sharp`, `react`, `spring`, `swift`, `typescript`.
+`bash`, `c`, `cpp`, `csharp`, `css`, `django`, `fortran`, `go`, `html`, `html-css-js`, `java`, `javascript`, `jest`, `perl`, `php`, `playwright`, `powershell`, `python`, `q-sharp`, `react`, `spring`, `swift`, `typescript`.
+
+The [Playwright Testing Standards](augment-extensions/coding-standards/playwright/README.md) module covers TypeScript and JavaScript browser/API tests, selectors, fixtures, authentication, browser projects, CI and debugging, with runnable local examples. Link `coding-standards/playwright` or find it in `augx gui` by searching `playwright`, `e2e`, or `web-first-assertions`.
 
 ### domain-rules
 

@@ -20,6 +20,7 @@ Current version: 3.6.2. The 3.6.1 release added myTech.Today service information
 - [What's New in 3.6.0](#whats-new-in-360)
 - [What's New in 3.5.1](#whats-new-in-351)
 - [What's New in 3.5.0](#whats-new-in-350)
+- [TypeSafe API Key Setup](#typesafe-api-key-setup)
 - [Concepts](#concepts)
 - [CLI Reference](#cli-reference)
 - [Cross-Platform Distribution](#cross-platform-distribution)
@@ -190,6 +191,60 @@ augx decision doctor
 Use `--host claude-code` for Claude Code. Review the plan and public-data consent before setup, then restart the host and trust or approve the project. Terminal setup makes no provider calls; live requests need `TYPESAFE_API_KEY` in the host's environment. Automatic setup schedules a **first-chat Jev connection check**. In the first trusted chat, a startup/prompt hook asks the agent to call `verify_chat` once with a fixed public sample, briefly explain the result, and continue your task. This uses at most one request from the saved automatic allowance. The result is saved and shown by `augx decision doctor`; successful ordinary chat judgments also complete the check without an extra sample request.
 
 Run `augx init` in an interactive terminal to use the guided onboarding flow. Its summary shows `First-chat Jev connection check: WAITING FOR FIRST CHAT (scheduled automatically)` until the chat tool receives a validated Jev response, then shows the saved verification time. A failed check reports its reason and does not silently retry or increase your allowance. This guided setup check confirms the chat connection. During ordinary work, Jev remains selective: the host model chooses eligible ambiguous classification or evidence-ranking decisions. Registration, local health checks, and scripted tests are separate from real chat evidence; see the [verification follow-up](docs/followups/jev-init-host-and-provider-verification.prompt.md).
+
+## TypeSafe API Key Setup
+
+### Obtain a key
+
+1. Open the [TypeSafe API Keys page](https://console.typesafe.ai/keys). This is a TypeSafe credential, separate from your Codex sign-in or any OpenAI API key.
+2. Sign in or create a TypeSafe account. If you were invited to an organization, sign in with the invited email address.
+3. Select the organization that will use the API, open its **API Keys** section, and create a key. Developers and administrators can create keys. The organization needs available credits. See TypeSafe's [account signup guidance](https://help.typesafe.ai/articles/4519713419-how-do-i-create-or-activate-my-account-after-an-invitation-or-waitlist-approval) and [API key access rules](https://help.typesafe.ai/articles/8310295754-who-can-create-and-manage-api-keys).
+4. Copy the key and keep it private. Keys belong to the organization, and its members can see and use them. Per-key permissions and spend limits are not available.
+
+### Make the key available to your IDE
+
+Augx reads `TYPESAFE_API_KEY` from the process environment. Set it before starting the IDE or coding host, then restart that application so it inherits the new value. Setting a variable only in an integrated terminal after the IDE has started may not pass it to the IDE's MCP server.
+
+#### Windows
+
+1. Open Start and search for **Edit environment variables for your account**.
+2. In **User variables**, choose **New**.
+3. Set **Variable name** to `TYPESAFE_API_KEY` and **Variable value** to the key. Save the dialog.
+4. Close all windows for your IDE and coding host, then open them again. If a fresh process still does not see the variable, sign out of Windows and back in.
+5. In a new PowerShell terminal inside the IDE, check presence without displaying the key:
+
+   ```powershell
+   if ([string]::IsNullOrWhiteSpace($env:TYPESAFE_API_KEY)) { 'TYPESAFE_API_KEY is missing' } else { 'TYPESAFE_API_KEY is set' }
+   ```
+
+#### Linux
+
+For a Bash login shell, add the variable to your user profile so it is available in future sessions. For Zsh, use `~/.zprofile` in steps 2 and 3.
+
+1. Fully quit the IDE and coding host.
+2. Open `~/.profile` in a text editor and add this line, replacing the placeholder with your key. Do not put the key in a shell command or project file.
+
+   ```bash
+   export TYPESAFE_API_KEY='paste-your-key-here'
+   ```
+
+3. Restrict the profile to your account, then load it in a terminal:
+
+   ```bash
+   chmod 600 ~/.profile
+   source ~/.profile
+   ```
+
+4. Launch the IDE from that terminal so it inherits the variable. For VS Code, run `code .`; use your IDE's launcher command for another editor. If you launch from the desktop menu instead, sign out and back in first so the desktop session can reload its environment.
+5. In the IDE's integrated Bash terminal, check presence without displaying the key:
+
+   ```bash
+   if [ -n "${TYPESAFE_API_KEY:-}" ]; then printf 'TYPESAFE_API_KEY is set\n'; else printf 'TYPESAFE_API_KEY is missing\n'; fi
+   ```
+
+The Linux profile stores the value as plain text outside the repository. Use a local secret manager if you need encrypted storage. Environment variables are available to processes running under your account, so do not share the key or commit it to source control.
+
+After starting the host, run `augx decision doctor` to check local credential availability. Doctor does not contact TypeSafe; provider connectivity requires a separately confirmed live request. For Codex, restart the project session and check `/mcp` for `augx_decision`.
 
 ## Runtime Compatibility
 

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-29T19:37:55.198Z",
+  "lastUpdated": "2026-11-30T05:22:08.739Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -283,7 +283,8 @@
         "bd-yab9",
         "bd-veui",
         "bd-hufl",
-        "bd-2zfk"
+        "bd-2zfk",
+        "bd-hf3s"
       ],
       "relatedRules": [
         "module-development.md",
@@ -3387,6 +3388,23 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-hf3s": {
+      "title": "Document TypeSafe API key setup in README",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/decision-layer"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "README.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -6186,7 +6204,8 @@
         "bd-wxm4",
         "bd-jc7t",
         "bd-388n",
-        "bd-ji2l"
+        "bd-ji2l",
+        "bd-hf3s"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6712,7 +6731,8 @@
         "bd-wxm4",
         "bd-jc7t",
         "bd-388n",
-        "bd-ji2l"
+        "bd-ji2l",
+        "bd-hf3s"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -6767,7 +6787,8 @@
         "bd-wxm4",
         "bd-jc7t",
         "bd-388n",
-        "bd-ji2l"
+        "bd-ji2l",
+        "bd-hf3s"
       ],
       "governedBy": [
         "augment-extensions/spec",

@@ -16,6 +16,9 @@ Current version: 3.6.2. The 3.6.1 release added myTech.Today service information
 
 - [Why This Exists](#why-this-exists)
 - [Quickstart](#quickstart)
+  - [Linux install and first run](#linux-install-and-first-run)
+  - [Windows install and first run](#windows-install-and-first-run)
+  - [WSL install and first run](#wsl-install-and-first-run)
 - [What's New in 3.6.1](#whats-new-in-361)
 - [What's New in 3.6.0](#whats-new-in-360)
 - [What's New in 3.5.1](#whats-new-in-351)
@@ -54,7 +57,7 @@ The result: rules are authored once in plain Markdown and JSON, versioned per mo
 
 ## Quickstart
 
-For WSL, first verify that Linux Node.js and npm are selected as described in [WSL install and first run](#wsl-install-and-first-run). Installing with Windows npm can create an `augx` shim that cannot find Linux `node`.
+Choose the installation guide for the environment running your project tools: [Windows](#windows-install-and-first-run), [Linux](#linux-install-and-first-run), or [WSL](#wsl-install-and-first-run). Keep Node.js, npm, the global Augx install, and your project commands in the same environment. In WSL, Windows npm can create an `augx` shim that cannot find Linux `node`.
 
 Install the CLI globally and link a module:
 
@@ -116,6 +119,37 @@ augx init --no-optional-rules
 augx link coding-standards/java
 augx link coding-standards/spring
 augx link workflows/agent-engineering
+augx list --linked
+```
+
+### Windows install and first run
+
+Use Windows PowerShell or Windows Terminal for a repository opened with Windows tools. Augx requires Node.js 16 or newer and npm. Confirm that Node.js, npm, and npm's global prefix are Windows-native before installing:
+
+```powershell
+node --version
+npm --version
+node -p "process.platform"  # must print win32
+Get-Command node, npm | Select-Object Name, Source
+npm config get prefix       # should be a Windows path
+```
+
+Install Augx with Windows npm and verify the command resolves from Windows:
+
+```powershell
+npm install --global @mytechtoday/augment-extensions
+Get-Command augx | Select-Object Name, Source
+augx --version
+```
+
+If PowerShell cannot find `augx`, make sure the Windows npm global directory shown by `npm config get prefix` is on your user `Path`, then open a new terminal. Do not install from WSL when you plan to run Augx from Windows tools.
+
+From the Windows repository where you want to use the modules, initialize Augx and link the guidance you need:
+
+```powershell
+Set-Location C:\path\to\your\project
+augx init --no-optional-rules
+augx link coding-standards/typescript
 augx list --linked
 ```
 

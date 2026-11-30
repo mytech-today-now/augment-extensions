@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-30T05:22:08.739Z",
+  "lastUpdated": "2026-11-30T05:36:27.047Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -136,7 +136,8 @@
       "path": "openspec/specs/wsl-install/spec.md",
       "status": "active",
       "relatedTasks": [
-        "bd-wz54"
+        "bd-wz54",
+        "bd-4s3e"
       ],
       "relatedRules": [
         "module-development.md",
@@ -3405,6 +3406,23 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-4s3e": {
+      "title": "Add Windows install instructions to README",
+      "status": "closed",
+      "relatedSpecs": [
+        "wsl-install"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "README.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -6205,7 +6223,8 @@
         "bd-jc7t",
         "bd-388n",
         "bd-ji2l",
-        "bd-hf3s"
+        "bd-hf3s",
+        "bd-4s3e"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6732,7 +6751,8 @@
         "bd-jc7t",
         "bd-388n",
         "bd-ji2l",
-        "bd-hf3s"
+        "bd-hf3s",
+        "bd-4s3e"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -6788,7 +6808,8 @@
         "bd-jc7t",
         "bd-388n",
         "bd-ji2l",
-        "bd-hf3s"
+        "bd-hf3s",
+        "bd-4s3e"
       ],
       "governedBy": [
         "augment-extensions/spec",

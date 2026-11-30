@@ -8,7 +8,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { trackFileChanges } from './file-tracking';
-import { syncBeadsToCoordination } from './beads-sync';
+import { describeBeadsSyncError, syncBeadsToCoordination } from './beads-sync';
 import { syncOpenSpecToCoordination } from './openspec-sync';
 
 interface FileChange {
@@ -93,7 +93,7 @@ export function watchForChanges(
             onSync('beads', stats);
           }
         } catch (error) {
-          console.error('Failed to sync Beads:', error);
+          console.error(describeBeadsSyncError(error));
         }
       }
     });

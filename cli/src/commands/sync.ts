@@ -9,26 +9,44 @@
  */
 
 import chalk from 'chalk';
-import { syncBeadsToCoordination } from '../utils/beads-sync';
+import { describeBeadsSyncError, syncBeadsToCoordination } from '../utils/beads-sync';
 import { syncOpenSpecToCoordination } from '../utils/openspec-sync';
 import { watchForChanges } from '../utils/auto-sync';
 
 /**
  * Sync Beads tasks to coordination manifest
  */
-export function syncBeadsCommand(): void {
+interface SyncBeadsCommandOptions {
+  allowEmpty?: boolean;
+}
+
+interface SyncAllCommandOptions {
+  allowEmptyBeads?: boolean;
+}
+
+function runBeadsSync(allowEmptySnapshot: boolean): { added: number; updated: number; removed: number } | undefined {
   try {
-    console.log(chalk.blue('Syncing Beads tasks to coordination manifest...'));
-    const stats = syncBeadsToCoordination();
-    
-    console.log(chalk.green('✓ Beads sync complete:'));
-    console.log(chalk.gray(`  Added: ${stats.added}`));
-    console.log(chalk.gray(`  Updated: ${stats.updated}`));
-    console.log(chalk.gray(`  Removed: ${stats.removed}`));
+    return syncBeadsToCoordination('.beads/issues.jsonl', '.augment/coordination.json', {
+      allowEmptySnapshot
+    });
   } catch (error) {
-    console.error(chalk.red('Error:'), error instanceof Error ? error.message : error);
-    process.exit(1);
+    console.error(chalk.red(describeBeadsSyncError(error)));
+    process.exitCode = 1;
+    return undefined;
   }
+}
+
+export function syncBeadsCommand(options: SyncBeadsCommandOptions = {}): void {
+  console.log(chalk.blue('Syncing Beads tasks to coordination manifest...'));
+  const stats = runBeadsSync(options.allowEmpty === true);
+  if (!stats) {
+    return;
+  }
+
+  console.log(chalk.green('✓ Beads sync complete:'));
+  console.log(chalk.gray(`  Added: ${stats.added}`));
+  console.log(chalk.gray(`  Updated: ${stats.updated}`));
+  console.log(chalk.gray(`  Removed: ${stats.removed}`));
 }
 
 /**
@@ -52,13 +70,16 @@ export function syncOpenSpecCommand(): void {
 /**
  * Sync both Beads and OpenSpec
  */
-export function syncAllCommand(): void {
+export function syncAllCommand(options: SyncAllCommandOptions = {}): void {
   try {
     console.log(chalk.blue('Syncing all sources to coordination manifest...\n'));
     
     // Sync Beads
     console.log(chalk.blue('1. Syncing Beads tasks...'));
-    const beadsStats = syncBeadsToCoordination();
+    const beadsStats = runBeadsSync(options.allowEmptyBeads === true);
+    if (!beadsStats) {
+      return;
+    }
     console.log(chalk.green('✓ Beads sync complete:'));
     console.log(chalk.gray(`  Added: ${beadsStats.added}, Updated: ${beadsStats.updated}, Removed: ${beadsStats.removed}\n`));
     
@@ -71,7 +92,7 @@ export function syncAllCommand(): void {
     console.log(chalk.green.bold('✓ All syncs complete!'));
   } catch (error) {
     console.error(chalk.red('Error:'), error instanceof Error ? error.message : error);
-    process.exit(1);
+    process.exitCode = 1;
   }
 }
 

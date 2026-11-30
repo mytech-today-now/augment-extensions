@@ -38,6 +38,23 @@ native Dolt metadata is present. Use the corresponding native commands above.
 Read-only snapshot queries remain available. Do not run `setup-alias.ps1` to
 replace native `bd` with the old JSONL wrapper.
 
+### Augx coordination sync safety
+
+`augx sync beads` reads `.beads/issues.jsonl` and updates only the derived
+`.augment/coordination.json` task map. The reader requires every nonblank line
+to be a valid task record with a valid `bd-` ID and dependency references that
+resolve within the complete snapshot. Missing, unreadable, malformed, or
+inconsistent snapshots stop before the coordination manifest is changed.
+
+A readable zero-record export is valid input, but it does not authorize
+deleting all coordination task entries by default. After confirming that the
+Beads database intentionally contains no tasks and backing up the coordination
+manifest, a one-time explicit approval is available with
+`augx sync beads --allow-empty` or `augx sync all --allow-empty-beads`. These
+options clear task entries from the derived coordination manifest only. Watch
+mode and migration never opt in implicitly. Augx does not repair or write the
+native Beads database or compatibility export during synchronization.
+
 ## Migration and recovery
 
 The November 27, 2026 migration recovered 565 issues, 596 dependency edges,

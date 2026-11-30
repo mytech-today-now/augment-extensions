@@ -21,6 +21,12 @@ import {
 } from './commands/module-management';
 import { coordSpecsCommand, coordTasksCommand, coordRulesCommand, coordFileCommand } from './commands/coord';
 import { syncBeadsCommand, syncOpenSpecCommand, syncAllCommand, syncWatchCommand } from './commands/sync';
+import {
+  BeadsSnapshotIncompleteError,
+  CoordinationPersistenceError,
+  describeBeadsSyncError,
+  EmptySnapshotApprovalRequiredError
+} from './utils/beads-sync';
 import { migrateExistingData } from './utils/migrate';
 import { validateCommand } from './commands/validate';
 import { catalogCommand, catalogHookCommand } from './commands/catalog';
@@ -420,7 +426,8 @@ const syncCommand = program
 syncCommand
   .command('beads')
   .description('Sync Beads tasks to coordination manifest')
-  .action(syncBeadsCommand);
+  .option('--allow-empty', 'Allow a validated empty Beads snapshot to clear task entries for this run')
+  .action((options: { allowEmpty?: boolean }) => syncBeadsCommand(options));
 
 syncCommand
   .command('openspec')
@@ -430,7 +437,8 @@ syncCommand
 syncCommand
   .command('all')
   .description('Sync both Beads and OpenSpec')
-  .action(syncAllCommand);
+  .option('--allow-empty-beads', 'Allow a validated empty Beads snapshot to clear task entries for this run')
+  .action((options: { allowEmptyBeads?: boolean }) => syncAllCommand(options));
 
 syncCommand
   .command('watch')
@@ -450,8 +458,16 @@ program
       console.log(chalk.gray(`\nBeads: ${result.beads.added} added, ${result.beads.updated} updated, ${result.beads.removed} removed`));
       console.log(chalk.gray(`OpenSpec: ${result.openspec.added} added, ${result.openspec.updated} updated, ${result.openspec.removed} removed`));
     } catch (error) {
-      console.error(chalk.red('Error:'), error instanceof Error ? error.message : error);
-      process.exit(1);
+      if (
+        error instanceof BeadsSnapshotIncompleteError ||
+        error instanceof CoordinationPersistenceError ||
+        error instanceof EmptySnapshotApprovalRequiredError
+      ) {
+        console.error(chalk.red(describeBeadsSyncError(error)));
+      } else {
+        console.error(chalk.red('Error:'), error instanceof Error ? error.message : error);
+      }
+      process.exitCode = 1;
     }
   });
 

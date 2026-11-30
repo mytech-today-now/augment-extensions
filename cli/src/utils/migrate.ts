@@ -142,22 +142,8 @@ export function migrateExistingData(
   console.log('Migrating Beads tasks...');
   let beadsStats = { added: 0, updated: 0, removed: 0 };
   
-  if (fs.existsSync(beadsPath)) {
-    try {
-      beadsStats = syncBeadsToCoordination(beadsPath, manifestPath);
-      console.log(`Beads: ${beadsStats.added} added, ${beadsStats.updated} updated, ${beadsStats.removed} removed`);
-    } catch (error) {
-      console.error('Failed to migrate Beads tasks:', error);
-      // Restore backup
-      if (fs.existsSync(backupPath)) {
-        fs.copyFileSync(backupPath, manifestPath);
-        console.log('Restored from backup');
-      }
-      throw error;
-    }
-  } else {
-    console.log('No Beads tasks found, skipping');
-  }
+  beadsStats = syncBeadsToCoordination(beadsPath, manifestPath);
+  console.log(`Beads: ${beadsStats.added} added, ${beadsStats.updated} updated, ${beadsStats.removed} removed`);
   
   // Sync OpenSpec specs
   console.log('Migrating OpenSpec specs...');

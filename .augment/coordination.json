@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-30T17:47:48.000Z",
+  "lastUpdated": "2026-11-30T18:44:35.304Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -869,6 +869,36 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "fail-closed-beads-coordination-sync": {
+      "path": "openspec/changes/archive/2026-11-30-fail-closed-beads-coordination-sync/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-bgf3"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        "cli/src/utils/beads-sync.ts",
+        "cli/src/commands/sync.ts",
+        "cli/src/cli.ts",
+        "cli/src/utils/auto-sync.ts",
+        "cli/src/utils/migrate.ts",
+        "cli/src/utils/__tests__/beads-sync.test.ts",
+        ".beads/README.md",
+        ".augment/coordination.json",
+        "openspec/changes/archive/2026-11-30-fail-closed-beads-coordination-sync/proposal.md",
+        "openspec/changes/archive/2026-11-30-fail-closed-beads-coordination-sync/specs/coordination-sync/spec.md",
+        "openspec/changes/archive/2026-11-30-fail-closed-beads-coordination-sync/design.md",
+        "openspec/changes/archive/2026-11-30-fail-closed-beads-coordination-sync/tasks.md",
+        "openspec/specs/coordination-sync/spec.md"
+      ],
+      "dependencies": [
+        "coordination-sync"
+      ]
     }
   },
   "tasks": {
@@ -3457,6 +3487,34 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-bgf3": {
+      "title": "Reject incomplete Beads snapshots before coordination pruning",
+      "status": "closed",
+      "relatedSpecs": [
+        "fail-closed-beads-coordination-sync"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "cli/src/utils/beads-sync.ts",
+        "cli/src/commands/sync.ts",
+        "cli/src/cli.ts",
+        "cli/src/utils/auto-sync.ts",
+        "cli/src/utils/migrate.ts",
+        "cli/src/utils/__tests__/beads-sync.test.ts",
+        ".beads/README.md",
+        ".augment/coordination.json",
+        "openspec/changes/archive/2026-11-30-fail-closed-beads-coordination-sync/proposal.md",
+        "openspec/changes/archive/2026-11-30-fail-closed-beads-coordination-sync/specs/coordination-sync/spec.md",
+        "openspec/changes/archive/2026-11-30-fail-closed-beads-coordination-sync/design.md",
+        "openspec/changes/archive/2026-11-30-fail-closed-beads-coordination-sync/tasks.md",
+        "openspec/specs/coordination-sync/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -4767,12 +4825,16 @@
     ".beads/README.md": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-18f800ab"
+        "bd-18f800ab",
+        "bd-bgf3"
       ],
-      "governedBy": [],
+      "governedBy": [
+        "coordination-sync"
+      ],
       "rulesApplied": [
         "coordination-system.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
       ]
     },
     ".beads/WRITE-README.md": {
@@ -5913,18 +5975,22 @@
         "bd-lluw",
         "bd-fa9h",
         "bd-ilua",
-        "bd-b9h2"
+        "bd-b9h2",
+        "bd-bgf3"
       ],
       "governedBy": [
         "workflows/decision-layer",
         "terminal-manager",
         "automatic-module-context",
         "cli-version",
-        "jev-init-onboarding"
+        "jev-init-onboarding",
+        "coordination-sync"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "coordination-system.md",
+        "augment-extensions-workflow.md"
       ]
     },
     ".gitignore": {
@@ -6262,7 +6328,8 @@
         "bd-hf3s",
         "bd-4s3e",
         "bd-0wh3",
-        "bd-b6fb"
+        "bd-b6fb",
+        "bd-bgf3"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6279,13 +6346,15 @@
         "cli-version",
         "jev-init-onboarding",
         "coding-standards/django-standards",
-        "mcp-config-integrity"
+        "mcp-config-integrity",
+        "coordination-sync"
       ],
       "rulesApplied": [
         "coordination-system.md",
         "no-em-dash.md",
         "module-development.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "augment-extensions-workflow.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -9574,6 +9643,146 @@
       ],
       "governedBy": [],
       "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/beads-sync.ts": {
+      "createdBy": "bd-bgf3",
+      "modifiedBy": [
+        "bd-bgf3"
+      ],
+      "governedBy": [
+        "coordination-sync"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/sync.ts": {
+      "createdBy": "bd-bgf3",
+      "modifiedBy": [
+        "bd-bgf3"
+      ],
+      "governedBy": [
+        "coordination-sync"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/auto-sync.ts": {
+      "createdBy": "bd-bgf3",
+      "modifiedBy": [
+        "bd-bgf3"
+      ],
+      "governedBy": [
+        "coordination-sync"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/migrate.ts": {
+      "createdBy": "bd-bgf3",
+      "modifiedBy": [
+        "bd-bgf3"
+      ],
+      "governedBy": [
+        "coordination-sync"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/__tests__/beads-sync.test.ts": {
+      "createdBy": "bd-bgf3",
+      "modifiedBy": [
+        "bd-bgf3"
+      ],
+      "governedBy": [
+        "coordination-sync"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-11-30-fail-closed-beads-coordination-sync/proposal.md": {
+      "createdBy": "bd-bgf3",
+      "modifiedBy": [
+        "bd-bgf3"
+      ],
+      "governedBy": [
+        "coordination-sync"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-11-30-fail-closed-beads-coordination-sync/specs/coordination-sync/spec.md": {
+      "createdBy": "bd-bgf3",
+      "modifiedBy": [
+        "bd-bgf3"
+      ],
+      "governedBy": [
+        "coordination-sync"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-11-30-fail-closed-beads-coordination-sync/design.md": {
+      "createdBy": "bd-bgf3",
+      "modifiedBy": [
+        "bd-bgf3"
+      ],
+      "governedBy": [
+        "coordination-sync"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-11-30-fail-closed-beads-coordination-sync/tasks.md": {
+      "createdBy": "bd-bgf3",
+      "modifiedBy": [
+        "bd-bgf3"
+      ],
+      "governedBy": [
+        "coordination-sync"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "augment-extensions-workflow.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/specs/coordination-sync/spec.md": {
+      "createdBy": "bd-bgf3",
+      "modifiedBy": [
+        "bd-bgf3"
+      ],
+      "governedBy": [
+        "coordination-sync"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "augment-extensions-workflow.md",
         "no-em-dash.md"
       ]
     }

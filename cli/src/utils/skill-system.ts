@@ -66,7 +66,7 @@ export function parseSkill(filePath: string): Skill {
   const content = fs.readFileSync(filePath, 'utf-8');
   
   // Extract frontmatter
-  const frontmatterMatch = content.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const frontmatterMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
   
   if (!frontmatterMatch) {
     throw new Error(`Invalid skill file: ${filePath} - Missing frontmatter`);

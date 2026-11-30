@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-30T05:36:27.047Z",
+  "lastUpdated": "2026-11-30T17:40:03.000Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -3423,6 +3423,20 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-0wh3": {
+      "title": "Support CRLF skill frontmatter",
+      "status": "in_progress",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "cli/src/utils/skill-system.ts",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -6224,7 +6238,8 @@
         "bd-388n",
         "bd-ji2l",
         "bd-hf3s",
-        "bd-4s3e"
+        "bd-4s3e",
+        "bd-0wh3"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6752,7 +6767,8 @@
         "bd-388n",
         "bd-ji2l",
         "bd-hf3s",
-        "bd-4s3e"
+        "bd-4s3e",
+        "bd-0wh3"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9523,6 +9539,16 @@
       "governedBy": [
         "mcp-config-integrity"
       ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/skill-system.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-0wh3"
+      ],
+      "governedBy": [],
       "rulesApplied": [
         "no-em-dash.md"
       ]

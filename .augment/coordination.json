@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-30T17:40:03.000Z",
+  "lastUpdated": "2026-11-30T17:47:48.000Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -99,7 +99,8 @@
         "bd-zwo0",
         "bd-2zfk",
         "bd-ryya",
-        "bd-ji2l"
+        "bd-ji2l",
+        "bd-b6fb"
       ],
       "relatedRules": [
         "module-development.md",
@@ -3437,6 +3438,25 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-b6fb": {
+      "title": "Bump Augx to 3.6.3",
+      "status": "closed",
+      "relatedSpecs": [
+        "cli-version"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "VERSION",
+        "package.json",
+        "package-lock.json",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -4907,7 +4927,8 @@
         "bd-zwo0",
         "bd-2zfk",
         "bd-ryya",
-        "bd-ji2l"
+        "bd-ji2l",
+        "bd-b6fb"
       ],
       "governedBy": [
         "augment-extensions/spec"
@@ -4924,7 +4945,8 @@
         "bd-zwo0",
         "bd-2zfk",
         "bd-ryya",
-        "bd-ji2l"
+        "bd-ji2l",
+        "bd-b6fb"
       ],
       "governedBy": [
         "augment-extensions/spec"
@@ -6239,7 +6261,8 @@
         "bd-ji2l",
         "bd-hf3s",
         "bd-4s3e",
-        "bd-0wh3"
+        "bd-0wh3",
+        "bd-b6fb"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6768,7 +6791,8 @@
         "bd-ji2l",
         "bd-hf3s",
         "bd-4s3e",
-        "bd-0wh3"
+        "bd-0wh3",
+        "bd-b6fb"
       ],
       "governedBy": [
         "augment-extensions/spec",

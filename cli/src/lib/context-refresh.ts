@@ -106,10 +106,12 @@ const EXTENSION_TERMS: Record<string, string[]> = {
   '.c': ['c'], '.cs': ['csharp'], '.csproj': ['csharp'],
   '.cc': ['cpp'], '.cpp': ['cpp'], '.cxx': ['cpp'], '.c++': ['cpp'],
   '.hh': ['cpp'], '.hpp': ['cpp'], '.hxx': ['cpp'], '.h++': ['cpp'],
-  '.css': ['css'], '.go': ['go'], '.html': ['html'], '.java': ['java'],
+  '.css': ['css'], '.f': ['fortran'], '.f03': ['fortran'], '.f08': ['fortran'],
+  '.f18': ['fortran'], '.f77': ['fortran'], '.f90': ['fortran'], '.f95': ['fortran'],
+  '.for': ['fortran'], '.ftn': ['fortran'], '.go': ['go'], '.html': ['html'], '.java': ['java'],
   '.js': ['javascript'], '.jsx': ['javascript', 'react'], '.md': ['markdown'],
   '.php': ['php'], '.py': ['python'], '.q': ['q'], '.scss': ['css'], '.sh': ['bash'],
-  '.sql': ['sql', 'database'], '.ts': ['typescript'], '.tsx': ['typescript', 'react'],
+  '.sql': ['sql', 'database'], '.swift': ['swift'], '.ts': ['typescript'], '.tsx': ['typescript', 'react'],
   '.vue': ['javascript'], '.yaml': ['yaml'], '.yml': ['yaml'],
 };
 
@@ -151,11 +153,7 @@ function promptTerms(prompt: string): Set<string> {
 }
 
 function moduleTerms(module: Module): Set<string> {
-  const metadata = module.metadata as Module['metadata'] & {
-    language?: string;
-    keywords?: string[];
-    tags?: string[];
-  };
+  const metadata = module.metadata;
   const values = [
     module.fullName,
     metadata.name,
@@ -163,6 +161,7 @@ function moduleTerms(module: Module): Set<string> {
     metadata.description,
     metadata.type,
     metadata.language,
+    metadata.augment?.language,
     ...(metadata.tags ?? []),
     ...(metadata.keywords ?? []),
   ];

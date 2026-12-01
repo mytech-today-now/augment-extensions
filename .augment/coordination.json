@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-01T03:31:22.594Z",
+  "lastUpdated": "2026-12-01T04:01:36.738Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -899,6 +899,35 @@
       "dependencies": [
         "coordination-sync"
       ]
+    },
+    "coding-standard-gui-auto-context": {
+      "path": "openspec/changes/archive/2026-11-30-coding-standard-gui-auto-context/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-kd6g"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/utils/module-system.ts",
+        "tests/automatic-module-context.test.ts",
+        "tests/skill-discovery.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-11-30-coding-standard-gui-auto-context/proposal.md",
+        "openspec/changes/archive/2026-11-30-coding-standard-gui-auto-context/design.md",
+        "openspec/changes/archive/2026-11-30-coding-standard-gui-auto-context/tasks.md",
+        "openspec/changes/archive/2026-11-30-coding-standard-gui-auto-context/README.md",
+        "openspec/changes/archive/2026-11-30-coding-standard-gui-auto-context/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-11-30-coding-standard-gui-auto-context/specs/terminal-manager/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -2942,7 +2971,7 @@
     },
     "bd-c932": {
       "title": "Make context symlink escape coverage runnable on restricted Windows",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "automatic-module-context"
       ],
@@ -2951,7 +2980,8 @@
         "no-em-dash.md"
       ],
       "outputFiles": [
-        "tests/automatic-module-context.test.ts"
+        "tests/automatic-module-context.test.ts",
+        ".augment/coordination.json"
       ],
       "dependencies": []
     },
@@ -3522,6 +3552,37 @@
         "openspec/changes/archive/2026-11-30-fail-closed-beads-coordination-sync/design.md",
         "openspec/changes/archive/2026-11-30-fail-closed-beads-coordination-sync/tasks.md",
         "openspec/specs/coordination-sync/spec.md"
+      ],
+      "dependencies": []
+    },
+    "bd-kd6g": {
+      "title": "Expose coding-standard modules in GUI and automatic context",
+      "status": "closed",
+      "relatedSpecs": [
+        "automatic-module-context",
+        "terminal-manager",
+        "coding-standard-gui-auto-context"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/utils/module-system.ts",
+        "tests/automatic-module-context.test.ts",
+        "tests/skill-discovery.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-11-30-coding-standard-gui-auto-context/proposal.md",
+        "openspec/changes/archive/2026-11-30-coding-standard-gui-auto-context/design.md",
+        "openspec/changes/archive/2026-11-30-coding-standard-gui-auto-context/tasks.md",
+        "openspec/changes/archive/2026-11-30-coding-standard-gui-auto-context/README.md",
+        "openspec/changes/archive/2026-11-30-coding-standard-gui-auto-context/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-11-30-coding-standard-gui-auto-context/specs/terminal-manager/spec.md"
       ],
       "dependencies": []
     }

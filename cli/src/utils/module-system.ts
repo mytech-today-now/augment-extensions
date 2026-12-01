@@ -18,6 +18,7 @@ export interface ModuleMetadata {
     characterCount?: number;
     priority?: 'high' | 'medium' | 'low';
     category?: string;
+    language?: string;
     subModules?: Array<{
       name: string;
       path: string;

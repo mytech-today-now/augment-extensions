@@ -6,7 +6,8 @@ const os = require('os');
 const cp = require('child_process');
 const assert = require('assert');
 const crypto = require('crypto');
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright'];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran'];
+const requestedCodingStandards = ['coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/django', 'coding-standards/fortran', 'coding-standards/java', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/spring', 'coding-standards/swift'];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
 function check(name, callback) { const value = callback(); checks.push(name); return value; }
@@ -409,6 +410,58 @@ async function verify(consumer, packageRoot) {
       assert.strictEqual(probe.result.provenance, 'offline'); assert.strictEqual(probe.result.results.length, 11);
       assert(!fs.existsSync(path.join(consumer, '.augx-decision/software')));
     });
+  }
+  for (const id of requestedCodingStandards) {
+    if (read().modules.some(record => record.name === id)) command(['unlink', id]);
+  }
+  const unrelatedLinksBeforeGuiSelection = read().modules;
+  for (const id of requestedCodingStandards) {
+    let selectable = false;
+    await session([
+      { action: 'search' }, { searchTerm: id }, { linkNow: true },
+      { selectedModules: [id] }, { confirm: true }, { action: 'exit' }
+    ], questions => {
+      const checkbox = questions.find(question => question.name === 'selectedModules');
+      if (checkbox) {
+        selectable = checkbox.choices.some(choice => choice.value === id);
+        assert(selectable, `GUI search did not offer ${id} as a selectable canonical module`);
+      }
+    });
+    check(`installed GUI searches and links ${id}`, () => {
+      assert(selectable, `GUI did not present a selection checkbox for ${id}`);
+      assert(read().modules.some(record => record.name === id), `GUI did not link ${id}`);
+    });
+  }
+  check('all requested GUI links preserve unrelated project configuration', () => {
+    const linkedIds = read().modules.map(record => record.name);
+    for (const id of requestedCodingStandards) assert.strictEqual(linkedIds.filter(linkedId => linkedId === id).length, 1);
+    assert.deepStrictEqual(read().modules.filter(record => !requestedCodingStandards.includes(record.name)), unrelatedLinksBeforeGuiSelection);
+    assert.deepStrictEqual(read().modules[0], initial[0]);
+    assert(read().settings.custom);
+  });
+  const { refreshContextForHost } = require(path.join(packageRoot, 'cli/dist/lib/context-refresh.js'));
+  const automaticContextCases = [
+    ['coding-standards/cpp', 'Review src/engine.cpp resource ownership.'],
+    ['coding-standards/csharp', 'Review src/Worker.cs async cancellation.'],
+    ['coding-standards/django', 'Review the Django ORM migration behavior.'],
+    ['coding-standards/fortran', 'Review src/kernel.f90 numerical arrays.'],
+    ['coding-standards/java', 'Review src/Client.java API design.'],
+    ['coding-standards/jest', 'Review Jest fake timers and mocks.'],
+    ['coding-standards/playwright', 'Review Playwright locators and browser assertions.'],
+    ['coding-standards/spring', 'Review Spring Boot transaction tests.'],
+    ['coding-standards/swift', 'Review src/Actor.swift concurrency isolation.']
+  ];
+  for (const [id, prompt] of automaticContextCases) {
+    const sessionId = `installed-${id}`;
+    const refreshOptions = { stateDirectory: path.join(consumer, '.context-refresh-state'), maxChars: 250000 };
+    const selected = refreshContextForHost('codex', {
+      session_id: sessionId, cwd: consumer, hook_event_name: 'UserPromptSubmit', prompt
+    }, refreshOptions);
+    check(`installed automatic prompt selects ${id}`, () => assert(selected.modules.some(module => module.id === id)));
+    const restored = refreshContextForHost('codex', {
+      session_id: sessionId, cwd: consumer, hook_event_name: 'SessionStart', source: 'compact'
+    }, refreshOptions);
+    check(`installed automatic context restores ${id} after compaction`, () => assert(restored.modules.some(module => module.id === id)));
   }
   assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');
   console.log(JSON.stringify({ node: process.version, consumer, checks }));

@@ -65,3 +65,21 @@ Setup SHALL preserve unrelated host settings, detect malformed configuration and
 - GIVEN a host has unrelated hooks or settings
 - WHEN Augx setup runs repeatedly and is later disabled
 - THEN it creates at most one Augx hook per event, preserves unrelated settings, and removes only unchanged Augx-owned handlers
+
+### Requirement: Requested coding standards are eligible for automatic context selection
+Prompt relevance SHALL consider linked C++, C#, Django, Fortran, Java, Jest, Playwright, Spring, and Swift modules using their canonical metadata and recognized source suffixes.
+
+#### Scenario: Prompt terms select a requested coding standard
+- **GIVEN** the relevant requested coding-standard module is linked in the nearest Augx project
+- **WHEN** a user prompt refers to C++, C#, Django, Fortran, Java, Jest, Playwright, Spring, or Swift work
+- **THEN** the refresh selects the matching linked module's relevant rules for that prompt
+
+#### Scenario: Fortran and Swift file suffixes select their linked modules
+- **GIVEN** the Fortran and Swift coding-standard modules are linked in the nearest Augx project
+- **WHEN** a user prompt refers to a `.f`, `.for`, `.ftn`, `.f77`, `.f90`, `.f95`, `.f03`, `.f08`, `.f18`, or `.swift` source file
+- **THEN** the refresh selects the corresponding linked module for that prompt
+
+#### Scenario: Requested module selection returns after compaction
+- **GIVEN** a prompt selected one of the requested linked coding-standard modules before compaction
+- **WHEN** the host starts a continuation session after compaction
+- **THEN** the refresh reloads the saved module selection from current linked sources

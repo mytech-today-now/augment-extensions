@@ -3,6 +3,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  _contextRefreshInternals,
   formatHostHookOutput,
   refreshContextForHost,
   type ContextHookInput,
@@ -12,7 +13,7 @@ import {
   disableContextHost,
   setupContextHost,
 } from '../cli/src/lib/context-hosts';
-import type { Module } from '../cli/src/utils/module-system';
+import { discoverModules, type Module } from '../cli/src/utils/module-system';
 
 const temporaryRoots: string[] = [];
 
@@ -28,6 +29,24 @@ function cleanup(): void {
     fs.rmSync(root, { recursive: true, force: true });
   }
 }
+
+function supportsFileSymlinks(): boolean {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-symlink-capability-'));
+  try {
+    const target = path.join(root, 'target.md');
+    fs.writeFileSync(target, 'target', 'utf8');
+    fs.symlinkSync(target, path.join(root, 'link.md'));
+    return true;
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code === 'EPERM' || code === 'EACCES' || code === 'ENOTSUP') return false;
+    throw error;
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+}
+
+const fileSymlinksSupported = supportsFileSymlinks();
 
 afterEach(cleanup);
 
@@ -97,6 +116,39 @@ function hookInput(root: string, sessionId: string, event: string, prompt?: stri
 }
 
 describe('automatic linked module rule refresh', () => {
+  it.each(['.f', '.for', '.ftn', '.f77', '.f90', '.f95', '.f03', '.f08', '.f18', '.F90'])('recognizes Fortran source suffix %s', (extension) => {
+    expect(_contextRefreshInternals.promptTerms(`src/kernel${extension}`).has('fortran')).toBe(true);
+  });
+
+  it('recognizes Swift source suffixes', () => {
+    expect(_contextRefreshInternals.promptTerms('src/Actor.swift').has('swift')).toBe(true);
+  });
+
+  it('uses nested augment.language metadata to select a linked module', () => {
+    const root = temporaryRoot('augment-language');
+    const fixture = makeModule(root, 'coding-standards/language-metadata', '1.0.0', {
+      'rules/language.md': '# Language guidance\nAUGMENT_LANGUAGE_RULE',
+    });
+    fixture.module.metadata.language = undefined;
+    fixture.module.metadata.name = 'language-metadata';
+    fixture.module.metadata.displayName = 'Language Metadata';
+    fixture.module.metadata.description = 'General coding guidance';
+    fixture.module.metadata.tags = [];
+    fixture.module.metadata.keywords = [];
+    fixture.module.metadata.augment = { language: 'java' };
+    manifest(root, [{ name: fixture.module.fullName, version: fixture.module.metadata.version }]);
+
+    const result = refreshContextForHost('codex', hookInput(
+      root,
+      'augment-language-session',
+      'UserPromptSubmit',
+      'Apply Java language conventions to this change.',
+    ), optionsFor(root, [fixture.module]));
+
+    expect(result.modules.map((item) => item.id)).toContain(fixture.module.fullName);
+    expect(result.additionalContext).toContain('AUGMENT_LANGUAGE_RULE');
+  });
+
   it('injects a canonical linked module through an ordinary host prompt hook', () => {
     const root = temporaryRoot('canonical');
     const moduleRoot = path.resolve(__dirname, '../augment-extensions/coding-standards/typescript');
@@ -142,6 +194,43 @@ describe('automatic linked module rule refresh', () => {
     expect(result.additionalContext).toContain('TYPESCRIPT_TEST_RULE');
     expect(result.additionalContext).not.toContain('TYPESCRIPT_TYPE_RULE');
     expect(result.additionalContext).not.toContain('PYTHON_TYPE_RULE');
+  });
+
+  it.each([
+    ['coding-standards/cpp', 'Review src/engine.cpp resource ownership.'],
+    ['coding-standards/csharp', 'Review src/Worker.cs async cancellation.'],
+    ['coding-standards/django', 'Review the Django ORM migration behavior.'],
+    ['coding-standards/fortran', 'Review src/kernel.f90 numerical arrays.'],
+    ['coding-standards/java', 'Review src/Client.java API design.'],
+    ['coding-standards/jest', 'Review Jest fake timers and mocks.'],
+    ['coding-standards/playwright', 'Review Playwright locators and browser assertions.'],
+    ['coding-standards/spring', 'Review Spring Boot transaction tests.'],
+    ['coding-standards/swift', 'Review src/Actor.swift concurrency isolation.'],
+  ])('selects %s from an ordinary prompt and restores it after compaction', (moduleId, prompt) => {
+    const root = temporaryRoot(`requested-${moduleId.split('/').pop()}`);
+    const module = discoverModules().find((candidate) => candidate.fullName === moduleId);
+    expect(module, `Expected real module manifest for ${moduleId}`).toBeDefined();
+    const linkedModule = module!;
+    manifest(root, [{ name: moduleId, version: linkedModule.metadata.version }]);
+    const options = optionsFor(root, [linkedModule], { maxChars: 250_000 });
+
+    const selected = refreshContextForHost('codex', hookInput(
+      root,
+      `requested-${moduleId}`,
+      'UserPromptSubmit',
+      prompt,
+    ), options);
+    expect(selected.modules.map((item) => item.id)).toContain(moduleId);
+
+    const restored = refreshContextForHost('codex', hookInput(
+      root,
+      `requested-${moduleId}`,
+      'SessionStart',
+      undefined,
+      'compact',
+    ), options);
+    expect(restored.modules.map((item) => item.id)).toContain(moduleId);
+    expect(restored.additionalContext).toContain(moduleId);
   });
 
   it('loads all module rules when the prompt names its canonical module ID', () => {
@@ -194,7 +283,14 @@ describe('automatic linked module rule refresh', () => {
     ), options);
     expect(traversal.additionalContext).not.toContain('OUTSIDE_RULE_SECRET');
     expect(traversal.diagnostics.some((item) => item.code === 'RULE_FILE_NOT_FOUND' || item.code === 'RULE_PATH_OUTSIDE_MODULE')).toBe(true);
+  });
 
+  it.skipIf(!fileSymlinksSupported)('rejects a file symlink that escapes the selected module', () => {
+    const root = temporaryRoot('symlink-escape');
+    const fixture = makeModule(root, 'workflows/example', '1.0.0', {
+      'rules/current.md': '# Current\nCURRENT_RULE_BYTES',
+    }, ['workflow']);
+    manifest(root, [{ name: fixture.module.fullName, version: '1.0.0' }]);
     const external = path.join(root, 'external.md');
     fs.writeFileSync(external, 'SYMLINK_SECRET', 'utf8');
     fs.symlinkSync(external, path.join(fixture.sourceRoot, 'rules/escape.md'));
@@ -203,7 +299,7 @@ describe('automatic linked module rule refresh', () => {
       'escape-session',
       'UserPromptSubmit',
       'Apply workflows/example rules/escape.md.',
-    ), options);
+    ), optionsFor(root, [fixture.module]));
     expect(escaping.additionalContext).not.toContain('SYMLINK_SECRET');
     expect(escaping.diagnostics.some((item) => item.code === 'RULE_FILE_NOT_FOUND')).toBe(true);
   });

@@ -15,7 +15,7 @@ const pageSize = () => Math.max(3, Math.min(15, (process.stdout.rows || 24) - 8)
 const cancelled = (error: unknown) => error instanceof Error && ['ExitPromptError', 'AbortPromptError'].includes(error.name);
 
 export function filterModulesForGui(modules: Module[]): Module[] {
-  return modules.filter(module => module.metadata.type !== 'writing-standards');
+  return modules;
 }
 export function filterLinkedModulesToRepoModules(linkedModules: string[], modules: Module[]): string[] {
   const ids = new Set(modules.map(m => m.fullName));

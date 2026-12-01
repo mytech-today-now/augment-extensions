@@ -9,7 +9,7 @@ labels: [augmentcode, configuration, documentation, best-practices, automation]
 
 # Augment Configuration Specification
 
-## Overview
+## Purpose
 
 This specification defines the standardized `.augment` directory structure and configuration management for Augment Code AI-enabled repositories. The goal is to ensure consistent behavior, quality standards, and workflow guidelines across all projects using Augment Code AI.
 

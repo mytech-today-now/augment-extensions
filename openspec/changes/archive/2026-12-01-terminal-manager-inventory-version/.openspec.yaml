@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-01
+goal: Make package inclusion automatic, expose every valid module type, and
+  verify complete inventory and application version parity.

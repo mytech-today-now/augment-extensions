@@ -5,7 +5,7 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
-import { guiCommand } from '../gui';
+import { filterModulesForGui, guiCommand } from '../gui';
 import * as moduleSystem from '../../utils/module-system';
 import * as linkCommand from '../link';
 import { getInteractivePrompt, type InteractivePrompt } from '../../utils/interactive-prompt';
@@ -75,6 +75,26 @@ describe('GUI Components', () => {
     consoleErrorSpy.mockRestore();
     processExitSpy.mockRestore();
     process.exitCode = 0;
+  });
+
+  describe('Module inventory', () => {
+    it('keeps every discovered module type available to the manager', () => {
+      const module = {
+        fullName: 'writing-standards/future',
+        path: 'augment-extensions/writing-standards/future',
+        rules: [],
+        examples: [],
+        metadata: {
+          name: 'future',
+          version: '1.0.0',
+          displayName: 'Future Writing Standards',
+          description: 'A supported future module type',
+          type: 'writing-standards' as const
+        }
+      };
+
+      expect(filterModulesForGui([module])).toEqual([module]);
+    });
   });
 
   describe('Multi-Selection', () => {

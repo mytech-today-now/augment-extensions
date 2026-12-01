@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-01T19:26:21.194Z",
+  "lastUpdated": "2026-12-01T20:04:31.522Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -958,6 +958,36 @@
         "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/specs/mcp-wrapper-safety/spec.md",
         "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/tasks.md",
         "openspec/specs/mcp-wrapper-safety/spec.md"
+      ],
+      "dependencies": []
+    },
+    "terminal-manager-inventory-version": {
+      "path": "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-333f"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "package.json",
+        "cli/src/commands/gui-module-manager.ts",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/augment-config/spec.md",
+        "openspec/specs/cli-version/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/.openspec.yaml",
+        "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/README.md",
+        "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/design.md",
+        "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/proposal.md",
+        "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/specs/cli-version/spec.md",
+        "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/tasks.md"
       ],
       "dependencies": []
     }
@@ -3668,6 +3698,36 @@
         "openspec/specs/mcp-wrapper-safety/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-333f": {
+      "title": "Keep module manager inventory and version current",
+      "status": "closed",
+      "relatedSpecs": [
+        "terminal-manager-inventory-version"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "package.json",
+        "cli/src/commands/gui-module-manager.ts",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/augment-config/spec.md",
+        "openspec/specs/cli-version/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/.openspec.yaml",
+        "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/README.md",
+        "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/design.md",
+        "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/proposal.md",
+        "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/specs/cli-version/spec.md",
+        "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/tasks.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -4684,7 +4744,8 @@
     "openspec/specs/cli-version/spec.md": {
       "createdBy": "bd-ilua",
       "modifiedBy": [
-        "bd-ilua"
+        "bd-ilua",
+        "bd-333f"
       ],
       "governedBy": [
         "cli-version"
@@ -5264,13 +5325,15 @@
     "openspec/specs/terminal-manager/spec.md": {
       "createdBy": "bd-lluw",
       "modifiedBy": [
-        "bd-lluw"
+        "bd-lluw",
+        "bd-333f"
       ],
       "governedBy": [
         "terminal-manager"
       ],
       "rulesApplied": [
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "module-development.md"
       ]
     },
     "cli/src/commands/__tests__/gui-repo-filtering.test.ts": {
@@ -5320,7 +5383,8 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-lluw",
-        "bd-x55u"
+        "bd-x55u",
+        "bd-333f"
       ],
       "governedBy": [
         "terminal-manager"
@@ -5351,7 +5415,8 @@
       "modifiedBy": [
         "bd-lluw",
         "bd-ilua",
-        "bd-l5wr"
+        "bd-l5wr",
+        "bd-333f"
       ],
       "governedBy": [
         "terminal-manager",
@@ -5528,10 +5593,12 @@
         "bd-eyon",
         "bd-tlbp",
         "bd-wxm4",
-        "bd-jc7t"
+        "bd-jc7t",
+        "bd-333f"
       ],
       "governedBy": [
-        "terminal-manager"
+        "terminal-manager",
+        "cli-version"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -6485,7 +6552,8 @@
         "bd-0wh3",
         "bd-b6fb",
         "bd-bgf3",
-        "bd-ew6j"
+        "bd-ew6j",
+        "bd-333f"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6504,7 +6572,8 @@
         "coding-standards/django-standards",
         "mcp-config-integrity",
         "coordination-sync",
-        "mcp-wrapper-safety"
+        "mcp-wrapper-safety",
+        "terminal-manager-inventory-version"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -6832,7 +6901,8 @@
         "bd-zwo0",
         "bd-2zfk",
         "bd-ryya",
-        "bd-ji2l"
+        "bd-ji2l",
+        "bd-333f"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7018,7 +7088,8 @@
         "bd-4s3e",
         "bd-0wh3",
         "bd-b6fb",
-        "bd-ew6j"
+        "bd-ew6j",
+        "bd-333f"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7033,7 +7104,8 @@
         "jev-init-onboarding",
         "coding-standards/django-standards",
         "mcp-config-integrity",
-        "mcp-wrapper-safety"
+        "mcp-wrapper-safety",
+        "terminal-manager-inventory-version"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -10110,6 +10182,96 @@
       "modifiedBy": [],
       "governedBy": [
         "mcp-wrapper-safety"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/specs/augment-config/spec.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-333f"
+      ],
+      "governedBy": [
+        "augment-config/standardized-structure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/.openspec.yaml": {
+      "createdBy": "bd-333f",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager-inventory-version"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/README.md": {
+      "createdBy": "bd-333f",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager-inventory-version"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/design.md": {
+      "createdBy": "bd-333f",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager-inventory-version"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/proposal.md": {
+      "createdBy": "bd-333f",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager-inventory-version"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/specs/cli-version/spec.md": {
+      "createdBy": "bd-333f",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager-inventory-version"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-333f",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager-inventory-version"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/tasks.md": {
+      "createdBy": "bd-333f",
+      "modifiedBy": [],
+      "governedBy": [
+        "terminal-manager-inventory-version"
       ],
       "rulesApplied": [
         "module-development.md",

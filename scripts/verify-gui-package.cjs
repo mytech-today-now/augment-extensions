@@ -6,11 +6,30 @@ const os = require('os');
 const cp = require('child_process');
 const assert = require('assert');
 const crypto = require('crypto');
+const sourceRoot = path.resolve(__dirname, '..');
 const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran'];
 const requestedCodingStandards = ['coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/django', 'coding-standards/fortran', 'coding-standards/java', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/spring', 'coding-standards/swift'];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
 function check(name, callback) { const value = callback(); checks.push(name); return value; }
+
+function discoverSourceModuleIds(modulesRoot) {
+  const ids = [];
+  const visit = directory => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const entryPath = path.join(directory, entry.name);
+      if (entry.isDirectory()) {
+        const rootSegment = path.relative(modulesRoot, entryPath).split(path.sep)[0];
+        if (rootSegment !== 'collections') visit(entryPath);
+      } else if (entry.isFile() && entry.name === 'module.json') {
+        const id = path.relative(modulesRoot, directory).split(path.sep).join('/');
+        if (id) ids.push(id);
+      }
+    }
+  };
+  visit(modulesRoot);
+  return [...new Set(ids)].sort();
+}
 
 function resolveNpmCli() {
   const candidates = [];
@@ -31,7 +50,7 @@ function resolveNpmCli() {
     addCommand(path.join(directory, process.platform === 'win32' ? 'npm.cmd' : 'npm'));
   }
 
-  const found = candidates.find(candidate => candidate.toLowerCase().endsWith('.js') && fs.existsSync(candidate));
+  const found = candidates.find(candidate => path.basename(candidate).toLowerCase() === 'npm-cli.js' && fs.existsSync(candidate));
   if (!found) throw new Error('Could not resolve npm CLI from this Node installation. Set npm_execpath or install npm alongside Node.js.');
   return fs.realpathSync(found);
 }
@@ -49,6 +68,16 @@ async function verify(consumer, packageRoot) {
   const initial = [{ name: 'coding-standards/python', version: '1.0.0', pinnedAt: 'preserved', custom: 7 }];
   fs.writeFileSync(config, JSON.stringify({ version: 'legacy', modules: initial, settings: { custom: true } }));
   const read = () => JSON.parse(fs.readFileSync(config, 'utf8'));
+  const packageMetadata = JSON.parse(fs.readFileSync(path.join(packageRoot, 'package.json'), 'utf8'));
+  const sourceVersion = fs.readFileSync(path.join(sourceRoot, 'VERSION'), 'utf8').trim();
+  const sourcePackage = JSON.parse(fs.readFileSync(path.join(sourceRoot, 'package.json'), 'utf8'));
+  const sourceLock = JSON.parse(fs.readFileSync(path.join(sourceRoot, 'package-lock.json'), 'utf8'));
+  check('installed package version matches authoritative VERSION and root lockfile', () => {
+    assert.strictEqual(packageMetadata.version, sourceVersion, 'Packed package.json version differs from VERSION');
+    assert.strictEqual(sourcePackage.version, sourceVersion, 'Root package.json version differs from VERSION');
+    assert.strictEqual(sourceLock.version, sourceVersion, 'Root package-lock.json version differs from VERSION');
+    assert.strictEqual(sourceLock.packages?.['']?.version, sourceVersion, 'Root package-lock.json packages[""] version differs from VERSION');
+  });
   check('ordinary startup and declared package engine', () => {
     assert.match(command(['--help']).stdout, /decision/);
     assert.strictEqual(require(path.join(packageRoot, 'package.json')).engines.node, '>=16.0.0');
@@ -59,8 +88,23 @@ async function verify(consumer, packageRoot) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
   }
   const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
-  const { getGuiModuleAssets } = require(path.join(packageRoot, 'cli/dist/commands/gui-module-manager.js'));
+  const { filterModulesForGui, getGuiModuleAssets } = require(path.join(packageRoot, 'cli/dist/commands/gui-module-manager.js'));
   const { discoverModules } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+  check('installed manager exposes every source module and browseable asset', () => {
+    const sourceIds = discoverSourceModuleIds(path.join(sourceRoot, 'augment-extensions'));
+    const modules = filterModulesForGui(discoverModules());
+    const installedIds = modules.map(module => module.fullName).sort();
+    assert.deepStrictEqual(installedIds, sourceIds, 'Installed GUI module inventory differs from source manifests');
+    for (const id of sourceIds) {
+      const installedModule = modules.find(module => module.fullName === id);
+      const sourceModule = { ...installedModule, path: path.join(sourceRoot, 'augment-extensions', id) };
+      assert.deepStrictEqual(
+        getGuiModuleAssets(installedModule),
+        getGuiModuleAssets(sourceModule),
+        `Installed GUI assets differ from source for ${id}`
+      );
+    }
+  });
   const jestId = 'coding-standards/jest';
   for (const query of ['JEST', 'jEsT-StAnDaRdS', jestId, 'Jest Testing Standards', 'fake-timers']) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(jestId)));
@@ -399,6 +443,11 @@ async function verify(consumer, packageRoot) {
   });
   check('unlink does not install or remove operational software', () => assert(!fs.existsSync(path.join(consumer, '.augx-decision'))));
   const nonTty = command(['gui']);
+  check('CLI version commands and GUI header report the installed package version', () => {
+    assert.strictEqual(command(['version']).stdout.trim(), packageMetadata.version);
+    assert.strictEqual(command(['--version']).stdout.trim(), packageMetadata.version);
+    assert(nonTty.stdout.includes(`Augx CLI version: ${packageMetadata.version}`));
+  });
   check('non-interactive diagnostic', () => assert(nonTty.stdout.includes('interactive TTY')));
   if (Number(process.versions.node.split('.')[0]) >= 22) {
     const moduleRoot = path.join(packageRoot, 'augment-extensions/workflows/decision-layer');
@@ -467,16 +516,15 @@ async function verify(consumer, packageRoot) {
   console.log(JSON.stringify({ node: process.version, consumer, checks }));
 }
 
-async function main() {
-  if (process.argv[2] === '--consumer') return verify(path.resolve(process.argv[3]), path.resolve(process.argv[4]));
-  const tarball = path.resolve(process.argv[2]);
+async function verifyTarball(tarball, additionalNode) {
+  tarball = path.resolve(tarball);
   const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'augx GUI package '));
   const npm = resolveNpmCli();
   const install = cp.spawnSync(process.execPath, [npm, 'install', '--prefix', workspace, tarball, '--ignore-scripts', '--no-audit', '--no-fund', '--offline=false', '--registry=https://registry.npmjs.org'], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 180000 });
   assert.strictEqual(install.status, 0, install.stderr);
   const packageRoot = path.join(workspace, 'node_modules/@mytechtoday/augment-extensions');
   const results = [];
-  for (const executable of [process.execPath, process.argv[3] && path.resolve(process.argv[3])].filter(Boolean)) {
+  for (const executable of [process.execPath, additionalNode && path.resolve(additionalNode)].filter(Boolean)) {
     const consumer = path.join(workspace, `project unicodé ${results.length}`); fs.mkdirSync(consumer);
     const result = cp.spawnSync(executable, [__filename, '--consumer', consumer, packageRoot], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 180000, maxBuffer: 10485760 });
     if (result.status !== 0) throw new Error(`Packed GUI consumer failed: ${result.stdout}\n${result.stderr}`);
@@ -486,5 +534,24 @@ async function main() {
   const evidence = { tarball, sha256: crypto.createHash('sha256').update(fs.readFileSync(tarball)).digest('hex'), workspace, results };
   fs.writeFileSync(path.join(workspace, 'verification.json'), JSON.stringify(evidence, null, 2));
   console.log(JSON.stringify({ status: 'passed', workspace, runtimes: results.map(result => ({ node: result.node, checks: result.checks.length })) }));
+}
+
+async function main() {
+  if (process.argv[2] === '--consumer') return verify(path.resolve(process.argv[3]), path.resolve(process.argv[4]));
+  if (process.argv[2]) return verifyTarball(process.argv[2], process.argv[3]);
+
+  const packWorkspace = fs.mkdtempSync(path.join(os.tmpdir(), 'augx GUI tarball '));
+  try {
+    const npm = resolveNpmCli();
+    const packed = cp.spawnSync(process.execPath, [npm, 'pack', '--json', '--ignore-scripts', '--pack-destination', packWorkspace], {
+      cwd: sourceRoot, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 180000
+    });
+    assert.strictEqual(packed.status, 0, `${packed.stdout}\n${packed.stderr}`);
+    const metadata = JSON.parse(packed.stdout)[0];
+    assert(metadata && typeof metadata.filename === 'string', 'npm pack did not return a tarball filename');
+    return await verifyTarball(path.join(packWorkspace, metadata.filename), process.argv[3]);
+  } finally {
+    fs.rmSync(packWorkspace, { recursive: true, force: true });
+  }
 }
 main().catch(error => { console.error(error.stack); process.exitCode = 1; });

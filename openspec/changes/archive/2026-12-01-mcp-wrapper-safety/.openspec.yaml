@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-01
+goal: Prevent MCP server and tool names from changing generated YAML, Markdown,
+  or literal command arguments.

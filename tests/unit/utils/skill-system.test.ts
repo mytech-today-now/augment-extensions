@@ -8,6 +8,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import {
   parseSkill,
+  parseSkillContent,
   validateSkillMetadata,
   parseSkillCliCommand,
   discoverSkills,
@@ -115,6 +116,33 @@ No frontmatter here.`;
       mockFs.readFileSync.mockReturnValue(mockContent);
 
       expect(() => parseSkill('/test/invalid.md')).toThrow('Missing frontmatter');
+    });
+  });
+
+  describe('parseSkillContent', () => {
+    it('parses generated skill text without reading a file', () => {
+      const cliCommand = 'augx mcp exec "server: value" "lookup \\"quoted\\" && |"';
+      const content = `---
+id: generated-wrapper
+name: Generated Wrapper
+version: 1.0.0
+category: integration
+tags: [mcp]
+tokenBudget: 1500
+priority: medium
+dependencies: []
+cliCommand: ${JSON.stringify(cliCommand)}
+---
+
+# Generated wrapper`;
+
+      const skill = parseSkillContent(content);
+
+      expect(skill.metadata.id).toBe('generated-wrapper');
+      expect(skill.metadata.cliCommand).toBe(cliCommand);
+      expect(skill.filePath).toBe('<generated-skill>');
+      expect(skill.content).toContain('# Generated wrapper');
+      expect(mockFs.readFileSync).not.toHaveBeenCalled();
     });
   });
 

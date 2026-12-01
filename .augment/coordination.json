@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-01T04:01:36.738Z",
+  "lastUpdated": "2026-12-01T19:26:21.194Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -929,6 +929,35 @@
         "openspec/changes/archive/2026-11-30-coding-standard-gui-auto-context/README.md",
         "openspec/changes/archive/2026-11-30-coding-standard-gui-auto-context/specs/automatic-module-context/spec.md",
         "openspec/changes/archive/2026-11-30-coding-standard-gui-auto-context/specs/terminal-manager/spec.md"
+      ],
+      "dependencies": []
+    },
+    "mcp-wrapper-safety": {
+      "path": "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-ew6j"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/mcp.ts",
+        "cli/src/utils/mcp-integration.ts",
+        "cli/src/utils/skill-system.ts",
+        "cli/src/commands/__tests__/mcp.test.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "tests/unit/utils/skill-system.test.ts",
+        "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/.openspec.yaml",
+        "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/README.md",
+        "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/proposal.md",
+        "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/design.md",
+        "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/specs/mcp-wrapper-safety/spec.md",
+        "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/tasks.md",
+        "openspec/specs/mcp-wrapper-safety/spec.md"
       ],
       "dependencies": []
     }
@@ -3610,6 +3639,35 @@
         "package-lock.json"
       ],
       "dependencies": []
+    },
+    "bd-ew6j": {
+      "title": "MCP wrapper metadata interpolates unescaped names",
+      "status": "closed",
+      "relatedSpecs": [
+        "mcp-wrapper-safety"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/mcp.ts",
+        "cli/src/utils/mcp-integration.ts",
+        "cli/src/utils/skill-system.ts",
+        "cli/src/commands/__tests__/mcp.test.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "tests/unit/utils/skill-system.test.ts",
+        "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/.openspec.yaml",
+        "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/README.md",
+        "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/proposal.md",
+        "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/design.md",
+        "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/specs/mcp-wrapper-safety/spec.md",
+        "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/tasks.md",
+        "openspec/specs/mcp-wrapper-safety/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -3751,11 +3809,13 @@
       "createdBy": "bd-1d5q",
       "modifiedBy": [
         "bd-1d5q",
-        "bd-388n"
+        "bd-388n",
+        "bd-ew6j"
       ],
       "governedBy": [
         "terminal-manager",
-        "mcp-config-integrity"
+        "mcp-config-integrity",
+        "mcp-wrapper-safety"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -6424,7 +6484,8 @@
         "bd-4s3e",
         "bd-0wh3",
         "bd-b6fb",
-        "bd-bgf3"
+        "bd-bgf3",
+        "bd-ew6j"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6442,10 +6503,10 @@
         "jev-init-onboarding",
         "coding-standards/django-standards",
         "mcp-config-integrity",
-        "coordination-sync"
+        "coordination-sync",
+        "mcp-wrapper-safety"
       ],
       "rulesApplied": [
-        "coordination-system.md",
         "no-em-dash.md",
         "module-development.md",
         "character-count-management.md",
@@ -6956,7 +7017,8 @@
         "bd-hf3s",
         "bd-4s3e",
         "bd-0wh3",
-        "bd-b6fb"
+        "bd-b6fb",
+        "bd-ew6j"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -6970,10 +7032,10 @@
         "cli-version",
         "jev-init-onboarding",
         "coding-standards/django-standards",
-        "mcp-config-integrity"
+        "mcp-config-integrity",
+        "mcp-wrapper-safety"
       ],
       "rulesApplied": [
-        "coordination-system.md",
         "no-em-dash.md",
         "module-development.md",
         "character-count-management.md"
@@ -8126,11 +8188,13 @@
       "createdBy": "bd-9sta",
       "modifiedBy": [
         "bd-9sta",
-        "bd-388n"
+        "bd-388n",
+        "bd-ew6j"
       ],
       "governedBy": [
         "portable-cli-process-execution",
-        "mcp-config-integrity"
+        "mcp-config-integrity",
+        "mcp-wrapper-safety"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9651,13 +9715,16 @@
     "cli/src/commands/__tests__/mcp.test.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-388n"
+        "bd-388n",
+        "bd-ew6j"
       ],
       "governedBy": [
-        "mcp-config-integrity"
+        "mcp-config-integrity",
+        "mcp-wrapper-safety"
       ],
       "rulesApplied": [
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "module-development.md"
       ]
     },
     "openspec/changes/archive/2026-11-29-preserve-mcp-server-config-on-mutation/proposal.md": {
@@ -9735,11 +9802,15 @@
     "cli/src/utils/skill-system.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-0wh3"
+        "bd-0wh3",
+        "bd-ew6j"
       ],
-      "governedBy": [],
+      "governedBy": [
+        "mcp-wrapper-safety"
+      ],
       "rulesApplied": [
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "module-development.md"
       ]
     },
     "cli/src/utils/beads-sync.ts": {
@@ -9945,6 +10016,105 @@
       ],
       "governedBy": [],
       "rulesApplied": []
+    },
+    "cli/src/commands/mcp.ts": {
+      "createdBy": "bd-ew6j",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-wrapper-safety"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "tests/unit/utils/skill-system.test.ts": {
+      "createdBy": "bd-ew6j",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-wrapper-safety"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/.openspec.yaml": {
+      "createdBy": "bd-ew6j",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-wrapper-safety"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/README.md": {
+      "createdBy": "bd-ew6j",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-wrapper-safety"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/proposal.md": {
+      "createdBy": "bd-ew6j",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-wrapper-safety"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/design.md": {
+      "createdBy": "bd-ew6j",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-wrapper-safety"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/specs/mcp-wrapper-safety/spec.md": {
+      "createdBy": "bd-ew6j",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-wrapper-safety"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/tasks.md": {
+      "createdBy": "bd-ew6j",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-wrapper-safety"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/specs/mcp-wrapper-safety/spec.md": {
+      "createdBy": "bd-ew6j",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-wrapper-safety"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
     }
   }
 }

@@ -8,8 +8,10 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import * as crypto from 'crypto';
+import * as yaml from 'js-yaml';
 import { type ChildProcess } from 'child_process';
 import { spawnCommand, spawnCommandSync } from './process';
+import { parseSkillCliCommand, parseSkillContent, validateSkillMetadata } from './skill-system';
 
 export const SUPPORTED_MCP_TRANSPORT = 'stdio' as const;
 export type MCPTransport = typeof SUPPORTED_MCP_TRANSPORT;
@@ -57,6 +59,14 @@ const MCP_JSONRPC_VERSION = '2.0';
 const MCP_JSONRPC_REQUEST_ID = 1;
 export const MCP_CONFIG_READ_FAILURE_MESSAGE =
   'MCP configuration could not be read; no changes were saved.';
+export const MCP_WRAPPER_UNREPRESENTABLE_NAME_MESSAGE =
+  'Wrapper not created: server or tool name cannot be represented safely.';
+export const MCP_WRAPPER_ALREADY_EXISTS_MESSAGE =
+  'Wrapper not created: skill already exists.';
+export const MCP_WRAPPER_SAVE_FAILURE_MESSAGE =
+  'Wrapper not created: skill could not be saved safely.';
+const MCP_WRAPPER_VALIDATION_FAILURE_MESSAGE =
+  'Wrapper not created: generated skill could not be validated safely.';
 
 interface MCPConfigDocument {
   [key: string]: unknown;
@@ -121,6 +131,65 @@ function normalizeMCPWrapperSegment(
   }
 
   return normalized;
+}
+
+function assertRepresentableMCPIdentifier(value: string): void {
+  if (typeof value !== 'string' || value.length === 0) {
+    throw new Error(MCP_WRAPPER_UNREPRESENTABLE_NAME_MESSAGE);
+  }
+
+  // Reject controls and line separators so an identifier cannot span output fields.
+  // eslint-disable-next-line no-control-regex
+  const containsControlCharacter = /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(value);
+
+  if (containsControlCharacter) {
+    throw new Error(MCP_WRAPPER_UNREPRESENTABLE_NAME_MESSAGE);
+  }
+}
+
+function serializeSkillCliArgument(value: string): string {
+  assertRepresentableMCPIdentifier(value);
+  return JSON.stringify(value);
+}
+
+function markdownCodeSpan(value: string): string {
+  const runs = value.match(/`+/g) ?? [];
+  const delimiter = '`'.repeat(Math.max(1, ...runs.map(run => run.length + 1)));
+  const needsPadding = /^\s|\s$/.test(value) || value.startsWith('`') || value.endsWith('`');
+  const padding = needsPadding ? ' ' : '';
+  return `${delimiter}${padding}${value}${padding}${delimiter}`;
+}
+
+function validateGeneratedMCPWrapper(
+  content: string,
+  expectedMetadata: Record<string, unknown>,
+  serverName: string,
+  toolName: string
+): void {
+  try {
+    const parsedSkill = parseSkillContent(content);
+    const metadata = parsedSkill.metadata;
+    const validation = validateSkillMetadata(metadata);
+
+    if (!validation.valid || JSON.stringify(metadata) !== JSON.stringify(expectedMetadata)) {
+      throw new Error(MCP_WRAPPER_VALIDATION_FAILURE_MESSAGE);
+    }
+
+    if (typeof metadata.cliCommand !== 'string') {
+      throw new Error(MCP_WRAPPER_VALIDATION_FAILURE_MESSAGE);
+    }
+
+    const parsedCommand = parseSkillCliCommand(metadata.cliCommand);
+    if (
+      parsedCommand.command !== 'augx' ||
+      JSON.stringify(parsedCommand.args) !==
+        JSON.stringify(['mcp', 'exec', serverName, toolName])
+    ) {
+      throw new Error(MCP_WRAPPER_VALIDATION_FAILURE_MESSAGE);
+    }
+  } catch {
+    throw new Error(MCP_WRAPPER_VALIDATION_FAILURE_MESSAGE);
+  }
 }
 
 function isPathWithinRoot(rootPath: string, candidatePath: string): boolean {
@@ -839,53 +908,68 @@ export function generateMCPSkillWrapper(
   category: string,
   repoRoot?: string
 ): string {
+  assertRepresentableMCPIdentifier(serverName);
+  assertRepresentableMCPIdentifier(toolName);
+
   const configs = loadMCPConfigs(repoRoot);
   const config = configs.find(c => c.name === serverName);
 
   if (!config) {
-    throw new Error(`MCP server not found: ${serverName}`);
+    throw new Error('MCP server not found.');
   }
 
-  // Generate skill file content
-  const skillContent = `---
-id: ${skillId}
-name: ${toolName} (MCP)
-version: 1.0.0
-category: ${category}
-tags: [mcp, ${serverName}, ${toolName}]
-tokenBudget: 1500
-priority: medium
-dependencies: []
-cliCommand: augx mcp exec ${serverName} ${toolName}
-mcpServer: ${serverName}
-autoLoad: false
----
+  const cliCommand = [
+    'augx',
+    'mcp',
+    'exec',
+    serializeSkillCliArgument(serverName),
+    serializeSkillCliArgument(toolName)
+  ].join(' ');
+  const metadata = {
+    id: skillId,
+    name: `${toolName} (MCP)`,
+    version: '1.0.0',
+    category,
+    tags: ['mcp', serverName, toolName],
+    tokenBudget: 1500,
+    priority: 'medium',
+    dependencies: [],
+    cliCommand,
+    mcpServer: serverName,
+    autoLoad: false
+  };
 
-# ${toolName} (MCP Tool)
+  let serializedMetadata: string;
+  try {
+    serializedMetadata = yaml.dump(metadata, {
+      forceQuotes: true,
+      noRefs: true,
+      quotingType: '"',
+      lineWidth: -1
+    });
+  } catch {
+    throw new Error(MCP_WRAPPER_VALIDATION_FAILURE_MESSAGE);
+  }
+
+  const skillContent = `---\n${serializedMetadata.trimEnd()}\n---\n\n# ${markdownCodeSpan(toolName)} (MCP Tool)
 
 ## Purpose
 
-This skill wraps the \`${toolName}\` tool from the \`${serverName}\` MCP server.
+This skill wraps the ${markdownCodeSpan(toolName)} tool from the ${markdownCodeSpan(serverName)} MCP server.
 
 ## Usage
 
-Execute this skill using the MCP integration:
+Run this wrapper through the skill runner. It parses the generated command into literal arguments and does not invoke a shell.
 
-\`\`\`bash
-augx mcp exec ${serverName} ${toolName} --args '{"key": "value"}'
-\`\`\`
+For direct invocation, use \`augx mcp exec <server-name> <tool-name>\`.
 
-Or inject into context:
-
-\`\`\`bash
-augx skill inject ${skillId}
-\`\`\`
+Or inject into context: ${markdownCodeSpan(`augx skill inject ${skillId}`)}.
 
 ## MCP Server Configuration
 
-- **Server**: ${serverName}
+- **Server**: ${markdownCodeSpan(serverName)}
 - **Transport**: ${config.transport}
-- **Command**: ${config.command}
+- **Command**: ${markdownCodeSpan(JSON.stringify(config.command) ?? '""')}
 
 ## Notes
 
@@ -893,6 +977,7 @@ This is an auto-generated skill wrapper for an MCP server tool.
 The actual tool execution is handled by the MCP integration layer.
 `;
 
+  validateGeneratedMCPWrapper(skillContent, metadata, serverName, toolName);
   return skillContent;
 }
 

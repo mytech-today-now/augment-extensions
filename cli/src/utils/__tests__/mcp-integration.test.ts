@@ -13,8 +13,15 @@ import {
   removeMCPServer,
   resolveMCPWrapperTarget,
   MCP_CONFIG_READ_FAILURE_MESSAGE,
+  MCP_WRAPPER_UNREPRESENTABLE_NAME_MESSAGE,
   UNSUPPORTED_MCP_TRANSPORT_MESSAGE,
 } from '../mcp-integration';
+import {
+  discoverSkills,
+  parseSkillCliCommand,
+  parseSkillContent,
+  validateSkillMetadata,
+} from '../skill-system';
 
 const originalFs = vi.hoisted(() => ({
   readFileSync: null as ((...args: any[]) => any) | null,
@@ -651,10 +658,16 @@ describe('MCP integration transport handling', () => {
       repoRoot
     );
 
-    expect(content).toContain('id: github-search');
-    expect(content).toContain('name: search-repos (MCP)');
-    expect(content).toContain('category: integration');
-    expect(content).toContain('cliCommand: augx mcp exec github-mcp search-repos');
+    const skill = parseSkillContent(content);
+    const parsedCommand = parseSkillCliCommand(skill.metadata.cliCommand as string);
+
+    expect(skill.metadata.id).toBe('github-search');
+    expect(skill.metadata.name).toBe('search-repos (MCP)');
+    expect(skill.metadata.category).toBe('integration');
+    expect(parsedCommand).toEqual({
+      command: 'augx',
+      args: ['mcp', 'exec', 'github-mcp', 'search-repos'],
+    });
     expect(content).toContain('augx skill inject github-search');
   });
 
@@ -693,5 +706,121 @@ describe('MCP integration transport handling', () => {
     expect(() => resolveMCPWrapperTarget(category, skillId, repoRoot)).toThrow(
       /Invalid MCP wrapper/
     );
+  });
+
+  describe('generated MCP wrapper safety', () => {
+    it.each([
+      ['colon-space', 'bad: server', 'lookup: value'],
+      ['comma', 'server,name', 'lookup,name'],
+      ['brackets', 'server[name]', 'lookup[name]'],
+      ['quotes', `server"quoted'`, `lookup"quoted'`],
+      ['backticks', 'server`name', 'lookup`name'],
+      ['Unicode', 'сервер-☃', '検索/雪'],
+      ['slash-separated tool', 'server', 'namespace/search-repos'],
+    ])('round-trips %s identifiers without field injection', (_label, serverName, toolName) => {
+      const repoRoot = newTempRoot();
+      writeServersConfig(repoRoot, [
+        { name: serverName, command: 'node', transport: 'stdio' },
+      ]);
+
+      const content = generateMCPSkillWrapper(
+        serverName,
+        toolName,
+        'generated-wrapper',
+        'integration',
+        repoRoot
+      );
+      const skill = parseSkillContent(content);
+      const validation = validateSkillMetadata(skill.metadata);
+      const parsedCommand = parseSkillCliCommand(skill.metadata.cliCommand as string);
+
+      expect(validation).toEqual({ valid: true, errors: [] });
+      expect(skill.metadata.mcpServer).toBe(serverName);
+      expect(skill.metadata.tags).toEqual(['mcp', serverName, toolName]);
+      expect(skill.metadata.name).toBe(`${toolName} (MCP)`);
+      expect(skill.metadata.priority).toBe('medium');
+      expect(skill.metadata.dependencies).toEqual([]);
+      expect(Object.prototype.hasOwnProperty.call(skill.metadata, 'command')).toBe(false);
+      expect(parsedCommand).toEqual({
+        command: 'augx',
+        args: ['mcp', 'exec', serverName, toolName],
+      });
+      expect(skill.content).toContain(serverName);
+      expect(skill.content).toContain(toolName);
+    });
+
+    it.each([
+      ['newline in server', 'bad\npriority: critical', 'lookup'],
+      ['newline in tool', 'server', 'lookup\ncommand: injected'],
+      ['control character', 'server', 'lookup\u0001tool'],
+    ])('rejects %s before generating content', (_label, serverName, toolName) => {
+      const repoRoot = newTempRoot();
+
+      expect(() =>
+        generateMCPSkillWrapper(
+          serverName,
+          toolName,
+          'generated-wrapper',
+          'integration',
+          repoRoot
+        )
+      ).toThrow(MCP_WRAPPER_UNREPRESENTABLE_NAME_MESSAGE);
+      expect(fs.existsSync(path.join(repoRoot, 'skills'))).toBe(false);
+    });
+
+    it('discovers and runs a generated wrapper with exact argv through the mocked MCP boundary', async () => {
+      const repoRoot = newTempRoot();
+      const serverName = 'agent, [prod] `north`';
+      const toolName = 'search "items" && | namespace/query';
+      writeServersConfig(repoRoot, [
+        { name: serverName, command: 'node', transport: 'stdio' },
+      ]);
+
+      const target = resolveMCPWrapperTarget('integration', 'safe-wrapper', repoRoot);
+      const content = generateMCPSkillWrapper(
+        serverName,
+        toolName,
+        target.skillId,
+        target.category,
+        repoRoot
+      );
+      fs.mkdirSync(target.skillsDir, { recursive: true });
+      fs.writeFileSync(target.outputPath, content, 'utf-8');
+
+      const discovered = discoverSkills(repoRoot).find(
+        skill => skill.metadata.id === target.skillId
+      );
+      expect(discovered).toBeDefined();
+      expect(validateSkillMetadata(discovered!.metadata).valid).toBe(true);
+
+      const parsedCommand = parseSkillCliCommand(discovered!.metadata.cliCommand as string);
+      expect(parsedCommand).toEqual({
+        command: 'augx',
+        args: ['mcp', 'exec', serverName, toolName],
+      });
+
+      const child = createMockChildProcess();
+      mockSpawn.mockReturnValue(child as any);
+      const dispatchPromise = executeMCPCommand(
+        parsedCommand.args[2],
+        parsedCommand.args[3],
+        { query: 'literal && |' },
+        repoRoot
+      );
+      const request = JSON.parse(child.stdin.write.mock.calls[0][0]);
+
+      expect(mockSpawn).toHaveBeenCalledTimes(1);
+      expect(request.method).toBe(`tools/${toolName}`);
+      expect(request.params).toEqual({ query: 'literal && |' });
+
+      child.stdout.emit(
+        'data',
+        Buffer.from(JSON.stringify({ jsonrpc: '2.0', id: 1, result: { ok: true } }) + '\n')
+      );
+      child.emit('close', 0, null);
+
+      await expect(dispatchPromise).resolves.toEqual({ ok: true });
+      expect(mockSpawn).toHaveBeenCalledTimes(1);
+    });
   });
 });

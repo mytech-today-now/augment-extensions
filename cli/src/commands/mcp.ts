@@ -6,6 +6,7 @@
 
 import chalk from 'chalk';
 import * as fs from 'fs';
+import * as path from 'path';
 import {
   loadMCPConfigs,
   addMCPServer,
@@ -16,11 +17,96 @@ import {
   isMCPorterAvailable,
   generateCLIWithMCPorter,
   resolveMCPWrapperTarget,
+  MCP_CONFIG_READ_FAILURE_MESSAGE,
+  MCP_WRAPPER_ALREADY_EXISTS_MESSAGE,
+  MCP_WRAPPER_SAVE_FAILURE_MESSAGE,
+  MCP_WRAPPER_UNREPRESENTABLE_NAME_MESSAGE,
   MCPServerConfig
 } from '../utils/mcp-integration';
 
 function formatError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
+}
+
+function hasErrorCode(error: unknown, code: string): boolean {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    'code' in error &&
+    (error as NodeJS.ErrnoException).code === code
+  );
+}
+
+function safeMCPWrapperError(error: unknown): string {
+  const message = error instanceof Error ? error.message : '';
+
+  if (
+    message === MCP_WRAPPER_UNREPRESENTABLE_NAME_MESSAGE ||
+    message === MCP_WRAPPER_ALREADY_EXISTS_MESSAGE ||
+    message === MCP_WRAPPER_SAVE_FAILURE_MESSAGE ||
+    message === MCP_CONFIG_READ_FAILURE_MESSAGE ||
+    message === 'MCP server not found.'
+  ) {
+    return message;
+  }
+
+  if (message.startsWith('Invalid MCP wrapper')) {
+    return 'Invalid MCP wrapper target.';
+  }
+
+  return MCP_WRAPPER_SAVE_FAILURE_MESSAGE;
+}
+
+function cleanupMCPWrapperTemporaryFiles(tempFile: string | undefined, tempDirectory: string | undefined): void {
+  if (tempFile) {
+    try {
+      fs.unlinkSync(tempFile);
+    } catch {
+      // Cleanup is best effort and only targets the unique temporary file.
+    }
+  }
+
+  if (tempDirectory) {
+    try {
+      fs.rmdirSync(tempDirectory);
+    } catch {
+      // Do not recursively remove anything from a user-controlled directory.
+    }
+  }
+}
+
+function writeMCPWrapperWithoutOverwrite(
+  outputPath: string,
+  skillsDir: string,
+  content: string
+): void {
+  if (fs.existsSync(outputPath)) {
+    throw new Error(MCP_WRAPPER_ALREADY_EXISTS_MESSAGE);
+  }
+
+  let tempDirectory: string | undefined;
+  let tempFile: string | undefined;
+  let stage: 'prepare' | 'commit' = 'prepare';
+
+  try {
+    fs.mkdirSync(skillsDir, { recursive: true });
+    tempDirectory = fs.mkdtempSync(path.join(skillsDir, '.augx-mcp-wrapper-'));
+    tempFile = path.join(tempDirectory, 'wrapper.md');
+    fs.writeFileSync(tempFile, content, 'utf-8');
+    stage = 'commit';
+    // A hard link publishes the complete validated file and fails if a target appeared meanwhile.
+    fs.linkSync(tempFile, outputPath);
+  } catch (error) {
+    cleanupMCPWrapperTemporaryFiles(tempFile, tempDirectory);
+
+    if (stage === 'commit' && hasErrorCode(error, 'EEXIST')) {
+      throw new Error(MCP_WRAPPER_ALREADY_EXISTS_MESSAGE);
+    }
+
+    throw new Error(MCP_WRAPPER_SAVE_FAILURE_MESSAGE);
+  }
+
+  cleanupMCPWrapperTemporaryFiles(tempFile, tempDirectory);
 }
 
 /**
@@ -167,12 +253,11 @@ export async function mcpWrapCommand(
       wrapperTarget.category
     );
 
-    // Ensure the wrapper directory exists before writing the file.
-    if (!fs.existsSync(wrapperTarget.skillsDir)) {
-      fs.mkdirSync(wrapperTarget.skillsDir, { recursive: true });
-    }
-
-    fs.writeFileSync(wrapperTarget.outputPath, skillContent, 'utf-8');
+    writeMCPWrapperWithoutOverwrite(
+      wrapperTarget.outputPath,
+      wrapperTarget.skillsDir,
+      skillContent
+    );
 
     console.log(chalk.green(`✓ Generated skill wrapper: ${wrapperTarget.skillId}`));
     console.log(chalk.gray(`  Server: ${serverName}`));
@@ -180,7 +265,7 @@ export async function mcpWrapCommand(
     console.log(chalk.gray(`  Category: ${wrapperTarget.category}`));
     console.log(chalk.gray(`  Output: ${wrapperTarget.outputPath}`));
   } catch (error) {
-    console.error(chalk.red(`Error generating skill wrapper: ${formatError(error)}`));
+    console.error(chalk.red(`Error generating skill wrapper: ${safeMCPWrapperError(error)}`));
     process.exit(1);
   }
 }

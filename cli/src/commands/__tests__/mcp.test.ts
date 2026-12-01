@@ -9,6 +9,30 @@ import * as path from 'path';
 import * as mcpCommands from '../mcp';
 import * as mcpIntegration from '../../utils/mcp-integration';
 
+function writeMCPServerConfig(repoRoot: string, serverName: string): void {
+  const configDir = path.join(repoRoot, '.augment', 'mcp');
+  fs.mkdirSync(configDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(configDir, 'servers.json'),
+    JSON.stringify({
+      servers: [{ name: serverName, command: 'node', transport: 'stdio' }],
+    }),
+    'utf-8'
+  );
+}
+
+function useRealMCPWrapperHelpers(): typeof mcpIntegration {
+  const realMCPIntegration = jest.requireActual('../../utils/mcp-integration') as typeof mcpIntegration;
+  (mcpIntegration.resolveMCPWrapperTarget as jest.Mock).mockImplementation(
+    realMCPIntegration.resolveMCPWrapperTarget
+  );
+  (mcpIntegration.generateMCPSkillWrapper as jest.Mock).mockImplementation(
+    (serverName: string, toolName: string, skillId: string, category: string) =>
+      realMCPIntegration.generateMCPSkillWrapper(serverName, toolName, skillId, category)
+  );
+  return realMCPIntegration;
+}
+
 // Mock dependencies
 jest.mock('../../utils/mcp-integration');
 jest.mock('chalk', () => ({
@@ -364,6 +388,187 @@ describe('MCP Commands', () => {
         );
         expect(processExitSpy).toHaveBeenCalledWith(1);
       } finally {
+        cwdSpy.mockRestore();
+        fs.rmSync(repoRoot, { recursive: true, force: true });
+      }
+    });
+
+    it('materializes a wrapper, discovers it, and dispatches its parsed command to MCP', async () => {
+      const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-mcp-wrap-integration-'));
+      const cwdSpy = jest.spyOn(process, 'cwd').mockReturnValue(repoRoot);
+      const serverName = 'agent, [prod] `north`';
+      const toolName = 'search "items" && | namespace/query';
+      writeMCPServerConfig(repoRoot, serverName);
+      const realMCPIntegration = useRealMCPWrapperHelpers();
+      const realSkillSystem = jest.requireActual('../../utils/skill-system') as typeof import('../../utils/skill-system');
+      (mcpIntegration.executeMCPCommand as jest.Mock).mockResolvedValue({ ok: true });
+
+      try {
+        await mcpCommands.mcpWrapCommand(serverName, toolName, 'safe-wrapper');
+
+        const target = realMCPIntegration.resolveMCPWrapperTarget(
+          'integration',
+          'safe-wrapper',
+          repoRoot
+        );
+        const discovered = realSkillSystem.discoverSkills(repoRoot).find(
+          skill => skill.metadata.id === 'safe-wrapper'
+        );
+        expect(discovered).toBeDefined();
+        expect(realSkillSystem.validateSkillMetadata(discovered!.metadata).valid).toBe(true);
+
+        const parsed = realSkillSystem.parseSkillCliCommand(discovered!.metadata.cliCommand as string);
+        expect(parsed).toEqual({
+          command: 'augx',
+          args: ['mcp', 'exec', serverName, toolName],
+        });
+        expect(discovered!.filePath).toBe(target.outputPath);
+
+        await mcpCommands.mcpExecCommand(parsed.args[2], parsed.args[3], {
+          args: JSON.stringify({ query: 'literal && |' }),
+          json: true,
+        });
+
+        expect(mcpIntegration.executeMCPCommand).toHaveBeenCalledTimes(1);
+        expect(mcpIntegration.executeMCPCommand).toHaveBeenCalledWith(
+          serverName,
+          toolName,
+          { query: 'literal && |' }
+        );
+        expect(processExitSpy).not.toHaveBeenCalled();
+      } finally {
+        cwdSpy.mockRestore();
+        fs.rmSync(repoRoot, { recursive: true, force: true });
+      }
+    });
+
+    it('rejects multiline identifiers before creating a skill directory', async () => {
+      const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-mcp-wrap-invalid-'));
+      const cwdSpy = jest.spyOn(process, 'cwd').mockReturnValue(repoRoot);
+      const serverName = 'safe-server';
+      writeMCPServerConfig(repoRoot, serverName);
+      useRealMCPWrapperHelpers();
+      const skillsDir = path.join(repoRoot, 'skills');
+
+      try {
+        await mcpCommands.mcpWrapCommand(serverName, 'lookup\npriority: critical', 'safe-wrapper');
+
+        const diagnostics = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
+        expect(diagnostics).toContain(
+          'Wrapper not created: server or tool name cannot be represented safely.'
+        );
+        expect(diagnostics).not.toContain('priority: critical');
+        expect(fs.existsSync(skillsDir)).toBe(false);
+        expect(processExitSpy).toHaveBeenCalledWith(1);
+      } finally {
+        cwdSpy.mockRestore();
+        fs.rmSync(repoRoot, { recursive: true, force: true });
+      }
+    });
+
+    it('leaves an existing skill byte-identical when the target conflicts', async () => {
+      const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-mcp-wrap-conflict-'));
+      const cwdSpy = jest.spyOn(process, 'cwd').mockReturnValue(repoRoot);
+      const serverName = 'safe-server';
+      writeMCPServerConfig(repoRoot, serverName);
+      useRealMCPWrapperHelpers();
+      const skillsDir = path.join(repoRoot, 'skills', 'integration');
+      const outputPath = path.join(skillsDir, 'safe-wrapper.md');
+      const existingBytes = 'User-authored skill that must remain untouched.\n';
+      fs.mkdirSync(skillsDir, { recursive: true });
+      fs.writeFileSync(outputPath, existingBytes, 'utf-8');
+
+      try {
+        await mcpCommands.mcpWrapCommand(serverName, 'lookup', 'safe-wrapper');
+
+        expect(fs.readFileSync(outputPath, 'utf-8')).toBe(existingBytes);
+        expect(consoleErrorSpy).toHaveBeenCalledWith(
+          expect.stringContaining('Wrapper not created: skill already exists.')
+        );
+        expect(fs.readdirSync(skillsDir)).toEqual(['safe-wrapper.md']);
+        expect(processExitSpy).toHaveBeenCalledWith(1);
+      } finally {
+        cwdSpy.mockRestore();
+        fs.rmSync(repoRoot, { recursive: true, force: true });
+      }
+    });
+
+    it('sanitizes publication failures and removes only its temporary wrapper', async () => {
+      const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-mcp-wrap-write-failure-'));
+      const cwdSpy = jest.spyOn(process, 'cwd').mockReturnValue(repoRoot);
+      const serverName = 'safe-server';
+      writeMCPServerConfig(repoRoot, serverName);
+      useRealMCPWrapperHelpers();
+      const skillsDir = path.join(repoRoot, 'skills', 'integration');
+      const untouchedPath = path.join(skillsDir, 'user-authored.md');
+      const untouchedBytes = 'Keep this separate skill unchanged.\n';
+      fs.mkdirSync(skillsDir, { recursive: true });
+      fs.writeFileSync(untouchedPath, untouchedBytes, 'utf-8');
+      const nativeFs = require('fs') as typeof fs;
+      const originalLinkSync = nativeFs.linkSync;
+      nativeFs.linkSync = (() => {
+        throw Object.assign(new Error('private path /sensitive'), { code: 'EACCES' });
+      }) as typeof fs.linkSync;
+
+      try {
+        await mcpCommands.mcpWrapCommand(serverName, 'lookup', 'safe-wrapper');
+
+        const diagnostics = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
+        expect(diagnostics).toContain(
+          'Wrapper not created: skill could not be saved safely.'
+        );
+        expect(diagnostics).not.toContain('/sensitive');
+        expect(fs.existsSync(path.join(skillsDir, 'safe-wrapper.md'))).toBe(false);
+        expect(fs.readFileSync(untouchedPath, 'utf-8')).toBe(untouchedBytes);
+        expect(fs.readdirSync(skillsDir)).toEqual(['user-authored.md']);
+        expect(processExitSpy).toHaveBeenCalledWith(1);
+      } finally {
+        nativeFs.linkSync = originalLinkSync;
+        cwdSpy.mockRestore();
+        fs.rmSync(repoRoot, { recursive: true, force: true });
+      }
+    });
+
+    it('removes a partial temporary file after an unexpected write failure', async () => {
+      const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-mcp-wrap-temp-write-failure-'));
+      const cwdSpy = jest.spyOn(process, 'cwd').mockReturnValue(repoRoot);
+      const serverName = 'safe-server';
+      writeMCPServerConfig(repoRoot, serverName);
+      useRealMCPWrapperHelpers();
+      const skillsDir = path.join(repoRoot, 'skills', 'integration');
+      const untouchedPath = path.join(skillsDir, 'user-authored.md');
+      const untouchedBytes = 'Preserve this existing skill.\n';
+      fs.mkdirSync(skillsDir, { recursive: true });
+      fs.writeFileSync(untouchedPath, untouchedBytes, 'utf-8');
+      const nativeFs = require('fs') as typeof fs;
+      const originalWriteFileSync = nativeFs.writeFileSync;
+      nativeFs.writeFileSync = ((filePath: any, data: any, ...args: any[]) => {
+        if (
+          typeof filePath === 'string' &&
+          filePath.includes('.augx-mcp-wrapper-') &&
+          filePath.endsWith('wrapper.md')
+        ) {
+          originalWriteFileSync(filePath, 'partial wrapper', 'utf-8');
+          throw Object.assign(new Error('private path /sensitive'), { code: 'EIO' });
+        }
+
+        return originalWriteFileSync(filePath, data, ...args);
+      }) as typeof fs.writeFileSync;
+
+      try {
+        await mcpCommands.mcpWrapCommand(serverName, 'lookup', 'safe-wrapper');
+
+        const diagnostics = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
+        expect(diagnostics).toContain(
+          'Wrapper not created: skill could not be saved safely.'
+        );
+        expect(diagnostics).not.toContain('/sensitive');
+        expect(fs.existsSync(path.join(skillsDir, 'safe-wrapper.md'))).toBe(false);
+        expect(fs.readFileSync(untouchedPath, 'utf-8')).toBe(untouchedBytes);
+        expect(fs.readdirSync(skillsDir)).toEqual(['user-authored.md']);
+        expect(processExitSpy).toHaveBeenCalledWith(1);
+      } finally {
+        nativeFs.writeFileSync = originalWriteFileSync;
         cwdSpy.mockRestore();
         fs.rmSync(repoRoot, { recursive: true, force: true });
       }

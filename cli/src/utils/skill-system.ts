@@ -64,7 +64,14 @@ export function getSkillPath(skillId: string, category: string, repoRoot?: strin
  */
 export function parseSkill(filePath: string): Skill {
   const content = fs.readFileSync(filePath, 'utf-8');
-  
+  return parseSkillContent(content, filePath);
+}
+
+/**
+ * Parse skill frontmatter and content without reading from disk.
+ * This is also used to validate generated skills before they are written.
+ */
+export function parseSkillContent(content: string, filePath = '<generated-skill>'): Skill {
   // Extract frontmatter
   const frontmatterMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
   

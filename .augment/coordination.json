@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-01T20:04:31.522Z",
+  "lastUpdated": "2026-12-01T20:21:09.682Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -8,7 +8,8 @@
       "relatedTasks": [
         "bd-veui",
         "bd-hufl",
-        "bd-2zfk"
+        "bd-2zfk",
+        "bd-a5tr"
       ],
       "relatedRules": [
         "module-development.md",
@@ -42,7 +43,8 @@
         "openspec/changes/first-chat-jev-check/specs/decision-layer/spec.md",
         "openspec/changes/first-chat-jev-check/tasks.md",
         "openspec/specs/decision-layer/spec.md",
-        "tests/decision-chat.test.ts"
+        "tests/decision-chat.test.ts",
+        "ai-prompts/unfinished_business.md"
       ],
       "dependencies": [
         "workflows/decision-layer"
@@ -990,6 +992,33 @@
         "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/tasks.md"
       ],
       "dependencies": []
+    },
+    "automatic-decision-chat": {
+      "path": "openspec/changes/automatic-decision-chat/proposal.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-8e46",
+        "bd-in32",
+        "bd-758d",
+        "bd-a5tr"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        "openspec/changes/automatic-decision-chat/**",
+        "openspec/specs/decision-layer/spec.md",
+        "augment-extensions/workflows/decision-layer/runtime/automatic.cjs",
+        "augment-extensions/workflows/decision-layer/runtime/chat-server.cjs",
+        "augment-extensions/workflows/decision-layer/installation/augx-judgments/**",
+        "tests/decision-chat.test.ts",
+        "docs/reports/decision-chat-2026-11-27.md",
+        "ai-prompts/unfinished_business.md"
+      ],
+      "dependencies": [
+        "workflows/decision-layer"
+      ]
     }
   },
   "tasks": {
@@ -3726,6 +3755,21 @@
         "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/specs/cli-version/spec.md",
         "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-01-terminal-manager-inventory-version/tasks.md"
+      ],
+      "dependencies": []
+    },
+    "bd-a5tr": {
+      "title": "Generate prompts for unfinished OpenSpec changes",
+      "status": "closed",
+      "relatedSpecs": [
+        "automatic-decision-chat",
+        "first-chat-jev-check"
+      ],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "ai-prompts/unfinished_business.md"
       ],
       "dependencies": []
     }
@@ -10275,6 +10319,17 @@
       ],
       "rulesApplied": [
         "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "ai-prompts/unfinished_business.md": {
+      "createdBy": "bd-a5tr",
+      "modifiedBy": [],
+      "governedBy": [
+        "automatic-decision-chat",
+        "first-chat-jev-check"
+      ],
+      "rulesApplied": [
         "no-em-dash.md"
       ]
     }

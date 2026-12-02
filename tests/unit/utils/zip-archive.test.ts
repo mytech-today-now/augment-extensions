@@ -1,25 +1,99 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import * as fs from 'fs';
 import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   symlinkSync,
+  statSync,
   writeFileSync,
 } from 'fs';
+import { Writable } from 'stream';
 import { tmpdir } from 'os';
 import { join } from 'path';
+
+const fsTestHooks = vi.hoisted(() => ({
+  onCreateReadStream: undefined as ((stream: { destroyed: boolean }) => void) | undefined,
+  createWriteStream: undefined as (() => Writable) | undefined,
+  renameSync: undefined as ((source: string, target: string, perform: () => void) => void) | undefined,
+}));
+
+vi.mock('fs', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('fs')>();
+  return {
+    ...actual,
+    createReadStream: (...args: Parameters<typeof actual.createReadStream>) => {
+      const stream = actual.createReadStream(...args);
+      fsTestHooks.onCreateReadStream?.(stream);
+      return stream;
+    },
+    createWriteStream: (...args: Parameters<typeof actual.createWriteStream>) => {
+      const injected = fsTestHooks.createWriteStream?.();
+      return injected ?? actual.createWriteStream(...args);
+    },
+    renameSync: (source: Parameters<typeof actual.renameSync>[0], target: Parameters<typeof actual.renameSync>[1]) => {
+      return fsTestHooks.renameSync
+        ? fsTestHooks.renameSync(String(source), String(target), () => actual.renameSync(source, target))
+        : actual.renameSync(source, target);
+    },
+  };
+});
+
 import {
+  DEFAULT_ZIP_EXTRACT_LIMITS,
   createZipArchiveFromDirectory,
   createZipArchiveFromEntries,
   extractZipArchiveSafely,
 } from '@cli/utils/zip-archive';
 
+const SAFE_LIMIT_MESSAGE = 'Archive exceeds safe restore limits; existing files were preserved.';
+
+function createArchive(root: string, name: string, entries: Array<{ relativePath: string; data: Buffer }>): string {
+  const archivePath = join(root, name);
+  createZipArchiveFromEntries(entries, archivePath);
+  return archivePath;
+}
+
+function patchDeclaredUncompressedSize(archivePath: string, size: number): void {
+  const archive = readFileSync(archivePath);
+  const localHeader = archive.indexOf(Buffer.from([0x50, 0x4b, 0x03, 0x04]));
+  const centralHeader = archive.indexOf(Buffer.from([0x50, 0x4b, 0x01, 0x02]));
+  expect(localHeader).toBeGreaterThanOrEqual(0);
+  expect(centralHeader).toBeGreaterThanOrEqual(0);
+  archive.writeUInt32LE(size, localHeader + 22);
+  archive.writeUInt32LE(size, centralHeader + 24);
+  writeFileSync(archivePath, archive);
+}
+
+function patchEntryPath(archivePath: string, originalName: string, replacementName: string): void {
+  const archive = readFileSync(archivePath);
+  const original = Buffer.from(originalName, 'utf-8');
+  const replacement = Buffer.from(replacementName, 'utf-8');
+  if (original.length !== replacement.length) {
+    throw new Error('Fixture entry names must have the same encoded length.');
+  }
+
+  const localHeader = archive.indexOf(Buffer.from([0x50, 0x4b, 0x03, 0x04]));
+  const localNameStart = localHeader + 30;
+  const centralHeader = archive.indexOf(Buffer.from([0x50, 0x4b, 0x01, 0x02]));
+  const centralNameStart = centralHeader + 46;
+  expect(archive.subarray(localNameStart, localNameStart + original.length).equals(original)).toBe(true);
+  expect(archive.subarray(centralNameStart, centralNameStart + original.length).equals(original)).toBe(true);
+  replacement.copy(archive, localNameStart);
+  replacement.copy(archive, centralNameStart);
+  writeFileSync(archivePath, archive);
+}
+
 describe('zip archive utilities', () => {
   const tempRoots: string[] = [];
 
   afterEach(() => {
+    fsTestHooks.onCreateReadStream = undefined;
+    fsTestHooks.createWriteStream = undefined;
+    fsTestHooks.renameSync = undefined;
     while (tempRoots.length > 0) {
       const root = tempRoots.pop();
       if (root && existsSync(root)) {
@@ -89,5 +163,276 @@ describe('zip archive utilities', () => {
     await expect(extractZipArchiveSafely(archivePath, destinationRoot, { force: true })).rejects.toThrow(
       'symbolic link'
     );
+  });
+
+  it('accepts entries just below the entry, file, and aggregate byte budgets', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'augx-zip-below-'));
+    tempRoots.push(root);
+    const archivePath = createArchive(root, 'below.zip', [
+      { relativePath: 'one.txt', data: Buffer.from('ab') },
+      { relativePath: 'two.txt', data: Buffer.from('cde') },
+    ]);
+
+    const result = await extractZipArchiveSafely(archivePath, join(root, 'destination'), {
+      limits: {
+        ...DEFAULT_ZIP_EXTRACT_LIMITS,
+        maxEntries: 3,
+        maxFileBytes: 4,
+        maxTotalBytes: 6,
+      },
+    });
+
+    expect(result.extracted).toBe(2);
+    expect(readFileSync(join(root, 'destination', 'two.txt'), 'utf-8')).toBe('cde');
+  });
+
+  it('rejects one entry beyond the configured entry-count budget without creating the destination', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'augx-zip-entry-limit-'));
+    tempRoots.push(root);
+    const archivePath = createArchive(root, 'many.zip', [
+      { relativePath: 'one.txt', data: Buffer.from('1') },
+      { relativePath: 'two.txt', data: Buffer.from('2') },
+      { relativePath: 'three.txt', data: Buffer.from('3') },
+    ]);
+    const destination = join(root, 'destination');
+
+    await expect(extractZipArchiveSafely(archivePath, destination, {
+      limits: { ...DEFAULT_ZIP_EXTRACT_LIMITS, maxEntries: 2 },
+    })).rejects.toThrow(SAFE_LIMIT_MESSAGE);
+
+    expect(existsSync(destination)).toBe(false);
+    expect(existsSync(archivePath)).toBe(true);
+    expect(readdirSync(root).some((name) => name.startsWith('.augx-archive-restore-'))).toBe(false);
+  });
+
+  it('rejects actual per-file output above its budget and preserves existing destination bytes', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'augx-zip-file-limit-'));
+    tempRoots.push(root);
+    const archivePath = createArchive(root, 'large.zip', [
+      { relativePath: 'ai-prompts/current.md', data: Buffer.alloc(33, 0x61) },
+    ]);
+    patchDeclaredUncompressedSize(archivePath, 1);
+    const destination = join(root, 'destination');
+    mkdirSync(join(destination, 'ai-prompts'), { recursive: true });
+    writeFileSync(join(destination, 'ai-prompts', 'current.md'), 'prior content');
+    writeFileSync(join(destination, 'user-file.txt'), 'keep');
+    const archiveBefore = readFileSync(archivePath);
+    let stagedOutputBytes = 0;
+    fsTestHooks.createWriteStream = () => new Writable({
+      write(chunk: Buffer, _encoding, callback) {
+        stagedOutputBytes += chunk.length;
+        callback();
+      },
+    });
+
+    let observedInputStream: { destroyed: boolean } | undefined;
+    fsTestHooks.onCreateReadStream = (stream) => {
+      observedInputStream = stream;
+    };
+    await expect(extractZipArchiveSafely(archivePath, destination, {
+      force: true,
+      limits: { ...DEFAULT_ZIP_EXTRACT_LIMITS, maxFileBytes: 32, maxTotalBytes: 64 },
+    })).rejects.toThrow(SAFE_LIMIT_MESSAGE);
+
+    expect(readFileSync(join(destination, 'ai-prompts', 'current.md'), 'utf-8')).toBe('prior content');
+    expect(readFileSync(join(destination, 'user-file.txt'), 'utf-8')).toBe('keep');
+    expect(readFileSync(archivePath).equals(archiveBefore)).toBe(true);
+    expect(observedInputStream?.destroyed).toBe(true);
+    expect(stagedOutputBytes).toBeLessThanOrEqual(32);
+    expect(readdirSync(root).some((name) => name.startsWith('.augx-archive-restore-'))).toBe(false);
+  });
+
+  it('rejects an oversized declared size before allocating output based on that declaration', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'augx-zip-header-limit-'));
+    tempRoots.push(root);
+    const archivePath = createArchive(root, 'misleading.zip', [
+      { relativePath: 'small.txt', data: Buffer.from('tiny') },
+    ]);
+    patchDeclaredUncompressedSize(archivePath, 0xffff_ffff);
+    const destination = join(root, 'destination');
+    const archiveBefore = readFileSync(archivePath);
+    let stageWriterCreated = false;
+    fsTestHooks.createWriteStream = () => {
+      stageWriterCreated = true;
+      return new Writable({ write(_chunk, _encoding, callback) { callback(); } });
+    };
+
+    await expect(extractZipArchiveSafely(archivePath, destination, {
+      limits: { ...DEFAULT_ZIP_EXTRACT_LIMITS, maxFileBytes: 16, maxTotalBytes: 32 },
+    })).rejects.toThrow(SAFE_LIMIT_MESSAGE);
+
+    expect(existsSync(destination)).toBe(false);
+    expect(stageWriterCreated).toBe(false);
+    expect(readFileSync(archivePath).equals(archiveBefore)).toBe(true);
+    expect(readdirSync(root).some((name) => name.startsWith('.augx-archive-restore-'))).toBe(false);
+  });
+
+  it('rejects aggregate output above its budget even when each file fits', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'augx-zip-total-limit-'));
+    tempRoots.push(root);
+    const archivePath = createArchive(root, 'total.zip', [
+      { relativePath: 'one.txt', data: Buffer.from('123') },
+      { relativePath: 'two.txt', data: Buffer.from('456') },
+    ]);
+    const destination = join(root, 'destination');
+    mkdirSync(destination);
+    writeFileSync(join(destination, 'existing.txt'), 'unchanged');
+    let stagedOutputBytes = 0;
+    fsTestHooks.createWriteStream = () => new Writable({
+      write(chunk: Buffer, _encoding, callback) {
+        stagedOutputBytes += chunk.length;
+        callback();
+      },
+    });
+
+    await expect(extractZipArchiveSafely(archivePath, destination, {
+      limits: { ...DEFAULT_ZIP_EXTRACT_LIMITS, maxFileBytes: 4, maxTotalBytes: 5 },
+    })).rejects.toThrow(SAFE_LIMIT_MESSAGE);
+
+    expect(readFileSync(join(destination, 'existing.txt'), 'utf-8')).toBe('unchanged');
+    expect(stagedOutputBytes).toBeLessThanOrEqual(5);
+    expect(existsSync(join(destination, 'one.txt'))).toBe(false);
+    expect(existsSync(join(destination, 'two.txt'))).toBe(false);
+  });
+
+  it('bounds actual archive input bytes and declared compression ratio', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'augx-zip-input-limit-'));
+    tempRoots.push(root);
+    const archivePath = createArchive(root, 'compressed.zip', [
+      { relativePath: 'repetitive.txt', data: Buffer.alloc(1024, 0x61) },
+    ]);
+    const archiveBytes = statSync(archivePath).size;
+    const data = readFileSync(archivePath);
+    const localHeader = data.indexOf(Buffer.from([0x50, 0x4b, 0x03, 0x04]));
+    const declaredCompressedBytes = data.readUInt32LE(localHeader + 18);
+    const declaredExpandedBytes = data.readUInt32LE(localHeader + 22);
+    const declaredRatio = declaredExpandedBytes / declaredCompressedBytes;
+    const belowLimitDestination = join(root, 'below-limit-destination');
+
+    await expect(extractZipArchiveSafely(archivePath, belowLimitDestination, {
+      limits: {
+        ...DEFAULT_ZIP_EXTRACT_LIMITS,
+        maxArchiveBytes: archiveBytes + 1,
+        maxCompressionRatio: declaredRatio + 0.01,
+      },
+    })).resolves.toMatchObject({ extracted: 1 });
+
+    const inputLimitDestination = join(root, 'input-limit-destination');
+    await expect(extractZipArchiveSafely(archivePath, inputLimitDestination, {
+      limits: { ...DEFAULT_ZIP_EXTRACT_LIMITS, maxArchiveBytes: archiveBytes - 1 },
+    })).rejects.toThrow(SAFE_LIMIT_MESSAGE);
+    expect(existsSync(inputLimitDestination)).toBe(false);
+
+    const ratioLimitDestination = join(root, 'ratio-limit-destination');
+    await expect(extractZipArchiveSafely(archivePath, ratioLimitDestination, {
+      limits: { ...DEFAULT_ZIP_EXTRACT_LIMITS, maxCompressionRatio: declaredRatio - 0.01 },
+    })).rejects.toThrow(SAFE_LIMIT_MESSAGE);
+    expect(existsSync(ratioLimitDestination)).toBe(false);
+    expect(existsSync(archivePath)).toBe(true);
+  });
+
+  it('does not overwrite existing files unless force is enabled', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'augx-zip-force-'));
+    tempRoots.push(root);
+    const archivePath = createArchive(root, 'replace.zip', [
+      { relativePath: 'current.txt', data: Buffer.from('restored') },
+    ]);
+    const destination = join(root, 'destination');
+    mkdirSync(destination);
+    writeFileSync(join(destination, 'current.txt'), 'existing');
+
+    await expect(extractZipArchiveSafely(archivePath, destination)).rejects.toThrow('without force');
+    expect(readFileSync(join(destination, 'current.txt'), 'utf-8')).toBe('existing');
+
+    const result = await extractZipArchiveSafely(archivePath, destination, { force: true });
+    expect(result.extracted).toBe(1);
+    expect(readFileSync(join(destination, 'current.txt'), 'utf-8')).toBe('restored');
+  });
+
+  it('rejects traversal paths before destination writes', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'augx-zip-traversal-'));
+    tempRoots.push(root);
+    const archivePath = createArchive(root, 'traversal.zip', [
+      { relativePath: 'a/bc', data: Buffer.from('unsafe') },
+    ]);
+    patchEntryPath(archivePath, 'a/bc', '../x');
+    const destination = join(root, 'destination');
+
+    await expect(extractZipArchiveSafely(archivePath, destination, { force: true })).rejects.toThrow(
+      'Unsafe archive entry path'
+    );
+    expect(existsSync(destination)).toBe(false);
+    expect(existsSync(join(root, 'x'))).toBe(false);
+  });
+
+  it('cleans only its staging output after a simulated staging disk-write failure', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'augx-zip-write-failure-'));
+    tempRoots.push(root);
+    const archivePath = createArchive(root, 'write-failure.zip', [
+      { relativePath: 'current.txt', data: Buffer.from('replacement') },
+    ]);
+    const destination = join(root, 'destination');
+    mkdirSync(destination);
+    writeFileSync(join(destination, 'current.txt'), 'original');
+    writeFileSync(join(root, 'keep.txt'), 'user file');
+
+    fsTestHooks.createWriteStream = () => new Writable({
+      write(_chunk, _encoding, callback) {
+        callback(new Error('simulated disk full'));
+      },
+    });
+
+    await expect(extractZipArchiveSafely(archivePath, destination, { force: true })).rejects.toThrow(
+      'Archive restore failed during staging write: simulated disk full'
+    );
+
+    expect(readFileSync(join(destination, 'current.txt'), 'utf-8')).toBe('original');
+    expect(readFileSync(join(root, 'keep.txt'), 'utf-8')).toBe('user file');
+    expect(readdirSync(root).some((name) => name.startsWith('.augx-archive-restore-'))).toBe(false);
+  });
+
+  it('rolls back earlier replacements after an injected commit write failure', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'augx-zip-commit-failure-'));
+    tempRoots.push(root);
+    const archivePath = createArchive(root, 'commit-failure.zip', [
+      { relativePath: 'first.txt', data: Buffer.from('new first') },
+      { relativePath: 'second.txt', data: Buffer.from('new second') },
+    ]);
+    const destination = join(root, 'destination');
+    mkdirSync(destination);
+    writeFileSync(join(destination, 'first.txt'), 'old first');
+    writeFileSync(join(destination, 'second.txt'), 'old second');
+    writeFileSync(join(root, 'keep.txt'), 'pre-existing user file');
+    const secondTarget = join(destination, 'second.txt');
+    let injected = false;
+    fsTestHooks.renameSync = (source, target, perform) => {
+      if (!injected && target === secondTarget && String(source).includes(`${join(root, '.augx-archive-restore-')}`)) {
+        injected = true;
+        throw new Error('simulated commit write failure');
+      }
+      perform();
+    };
+
+    await expect(extractZipArchiveSafely(archivePath, destination, { force: true })).rejects.toThrow(
+      'Archive restore failed during commit: simulated commit write failure'
+    );
+
+    expect(injected).toBe(true);
+    expect(readFileSync(join(destination, 'first.txt'), 'utf-8')).toBe('old first');
+    expect(readFileSync(join(destination, 'second.txt'), 'utf-8')).toBe('old second');
+    expect(readFileSync(join(root, 'keep.txt'), 'utf-8')).toBe('pre-existing user file');
+    expect(readdirSync(root).some((name) => name.startsWith('.augx-archive-restore-'))).toBe(false);
+  });
+
+  it('rejects overrides above the documented hard ceilings', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'augx-zip-override-'));
+    tempRoots.push(root);
+    const archivePath = createArchive(root, 'override.zip', [
+      { relativePath: 'small.txt', data: Buffer.from('ok') },
+    ]);
+
+    await expect(extractZipArchiveSafely(archivePath, join(root, 'destination'), {
+      limits: { maxEntries: 50_001 },
+    })).rejects.toThrow('Invalid archive restore limit maxEntries');
   });
 });

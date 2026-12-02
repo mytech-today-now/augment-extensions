@@ -1,14 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { readFile, writeFile } from 'fs/promises';
+import { existsSync } from 'fs';
+import { mkdir, readFile, writeFile } from 'fs/promises';
 import { join } from 'path';
 import { TestEnvironment } from '../../helpers/test-env';
 import {
   buildLifecycleSnapshot,
+  restoreAiPromptsArchive,
   createLifecycleBackup,
   exportLifecycleReport,
   loadLifecycleArtifact,
   restoreLifecycleBackup,
 } from '@cli/utils/lifecycle';
+import { createZipArchiveFromEntries } from '@cli/utils/zip-archive';
 
 function makeValidArtifact(projectRoot: string, overrides: Record<string, unknown> = {}): Record<string, unknown> {
   const now = new Date().toISOString();
@@ -128,6 +131,74 @@ describe('lifecycle utilities', () => {
 
     expect(snapshot.status).toBe('recovery-required');
     expect(snapshot.issues.some((issue) => issue.id === 'lifecycle-artifact-wrong-identity')).toBe(true);
+  });
+
+  it('restores ai-prompts from a retained archive without changing the archive or receipt', async () => {
+    const project = await testEnv.createProject({ name: 'archive-restore-project' });
+    const archivePath = join(project.path, '.augment', 'lifecycle', 'archives', 'recovery.zip');
+    const archive = createZipArchiveFromEntries(
+      [{ relativePath: 'ai-prompts/recovered.md', data: Buffer.from('# Recovered prompt\n') }],
+      archivePath
+    );
+    const receiptPath = join(project.path, '.augment', 'lifecycle.json');
+    const receipt = JSON.stringify(
+      makeValidArtifact(project.path, {
+        archives: [{
+          id: 'recovery',
+          createdAt: new Date().toISOString(),
+          path: archive.path,
+          checksum: archive.checksum,
+          source: 'test fixture',
+        }],
+      }),
+      null,
+      2
+    );
+    await writeFile(receiptPath, receipt, 'utf-8');
+    const archiveBefore = await readFile(archivePath);
+
+    const result = await restoreAiPromptsArchive(archivePath, project.path);
+
+    expect(result.extracted).toBe(1);
+    expect(await readFile(join(project.path, 'ai-prompts', 'recovered.md'), 'utf-8')).toBe('# Recovered prompt\n');
+    expect(existsSync(archivePath)).toBe(true);
+    expect((await readFile(archivePath)).equals(archiveBefore)).toBe(true);
+    expect(await readFile(receiptPath, 'utf-8')).toBe(receipt);
+  });
+
+  it('preserves lifecycle receipts and existing prompts when archive metadata exceeds safe limits', async () => {
+    const project = await testEnv.createProject({ name: 'rejected-archive-restore-project' });
+    const archivePath = join(project.path, '.augment', 'lifecycle', 'archives', 'rejected.zip');
+    createZipArchiveFromEntries(
+      [{ relativePath: 'ai-prompts/current.md', data: Buffer.from('small fixture') }],
+      archivePath
+    );
+    const archiveBytes = await readFile(archivePath);
+    const localHeader = archiveBytes.indexOf(Buffer.from([0x50, 0x4b, 0x03, 0x04]));
+    const centralHeader = archiveBytes.indexOf(Buffer.from([0x50, 0x4b, 0x01, 0x02]));
+    archiveBytes.writeUInt32LE(0xffff_ffff, localHeader + 22);
+    archiveBytes.writeUInt32LE(0xffff_ffff, centralHeader + 24);
+    await writeFile(archivePath, archiveBytes);
+
+    const receiptPath = join(project.path, '.augment', 'lifecycle.json');
+    const receipt = JSON.stringify(
+      makeValidArtifact(project.path, { archives: [{ id: 'rejected', path: archivePath }] }),
+      null,
+      2
+    );
+    await writeFile(receiptPath, receipt, 'utf-8');
+    const archiveBefore = await readFile(archivePath);
+    await mkdir(join(project.path, 'ai-prompts'), { recursive: true });
+    await writeFile(join(project.path, 'ai-prompts', 'current.md'), 'existing prompts');
+
+    await expect(restoreAiPromptsArchive(archivePath, project.path)).rejects.toThrow(
+      'Archive exceeds safe restore limits; existing files were preserved.\n' +
+        'The retained archive is available for selective manual recovery into a new directory.'
+    );
+
+    expect(await readFile(join(project.path, 'ai-prompts', 'current.md'), 'utf-8')).toBe('existing prompts');
+    expect((await readFile(archivePath)).equals(archiveBefore)).toBe(true);
+    expect(await readFile(receiptPath, 'utf-8')).toBe(receipt);
   });
 
   it('restores the config and artifact from a lifecycle backup', async () => {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-01T20:21:09.682Z",
+  "lastUpdated": "2026-12-02T03:01:49.833Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -1019,6 +1019,31 @@
       "dependencies": [
         "workflows/decision-layer"
       ]
+    },
+    "archive-restoration": {
+      "path": "openspec/specs/archive-restoration/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-jj5h"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/zip-archive.ts",
+        "cli/src/utils/lifecycle.ts",
+        "tests/unit/utils/zip-archive.test.ts",
+        "tests/unit/utils/lifecycle.test.ts",
+        "openspec/changes/archive/2026-12-01-archive-restore-budgets/proposal.md",
+        "openspec/changes/archive/2026-12-01-archive-restore-budgets/design.md",
+        "openspec/changes/archive/2026-12-01-archive-restore-budgets/specs/archive-restoration/spec.md",
+        "openspec/changes/archive/2026-12-01-archive-restore-budgets/tasks.md",
+        "openspec/specs/archive-restoration/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -3770,6 +3795,31 @@
       ],
       "outputFiles": [
         "ai-prompts/unfinished_business.md"
+      ],
+      "dependencies": []
+    },
+    "bd-jj5h": {
+      "title": "Bound archive restore resource use and preserve destination",
+      "status": "closed",
+      "relatedSpecs": [
+        "archive-restoration"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/zip-archive.ts",
+        "cli/src/utils/lifecycle.ts",
+        "tests/unit/utils/zip-archive.test.ts",
+        "tests/unit/utils/lifecycle.test.ts",
+        "openspec/changes/archive/2026-12-01-archive-restore-budgets/proposal.md",
+        "openspec/changes/archive/2026-12-01-archive-restore-budgets/design.md",
+        "openspec/changes/archive/2026-12-01-archive-restore-budgets/specs/archive-restoration/spec.md",
+        "openspec/changes/archive/2026-12-01-archive-restore-budgets/tasks.md",
+        "openspec/specs/archive-restoration/spec.md"
       ],
       "dependencies": []
     }
@@ -6598,7 +6648,8 @@
         "bd-b6fb",
         "bd-bgf3",
         "bd-ew6j",
-        "bd-333f"
+        "bd-333f",
+        "bd-jj5h"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6618,7 +6669,8 @@
         "mcp-config-integrity",
         "coordination-sync",
         "mcp-wrapper-safety",
-        "terminal-manager-inventory-version"
+        "terminal-manager-inventory-version",
+        "archive-restoration"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -7134,7 +7186,8 @@
         "bd-0wh3",
         "bd-b6fb",
         "bd-ew6j",
-        "bd-333f"
+        "bd-333f",
+        "bd-jj5h"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7150,7 +7203,8 @@
         "coding-standards/django-standards",
         "mcp-config-integrity",
         "mcp-wrapper-safety",
-        "terminal-manager-inventory-version"
+        "terminal-manager-inventory-version",
+        "archive-restoration"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -10331,6 +10385,113 @@
         "first-chat-jev-check"
       ],
       "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/zip-archive.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-jj5h"
+      ],
+      "governedBy": [
+        "archive-restoration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/lifecycle.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-jj5h"
+      ],
+      "governedBy": [
+        "archive-restoration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "tests/unit/utils/zip-archive.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-jj5h"
+      ],
+      "governedBy": [
+        "archive-restoration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "tests/unit/utils/lifecycle.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-jj5h"
+      ],
+      "governedBy": [
+        "archive-restoration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-archive-restore-budgets/proposal.md": {
+      "governedBy": [
+        "archive-restoration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "createdBy": "bd-jj5h",
+      "modifiedBy": []
+    },
+    "openspec/changes/archive/2026-12-01-archive-restore-budgets/design.md": {
+      "governedBy": [
+        "archive-restoration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "createdBy": "bd-jj5h",
+      "modifiedBy": []
+    },
+    "openspec/changes/archive/2026-12-01-archive-restore-budgets/specs/archive-restoration/spec.md": {
+      "governedBy": [
+        "archive-restoration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "createdBy": "bd-jj5h",
+      "modifiedBy": []
+    },
+    "openspec/changes/archive/2026-12-01-archive-restore-budgets/tasks.md": {
+      "governedBy": [
+        "archive-restoration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "createdBy": "bd-jj5h",
+      "modifiedBy": []
+    },
+    "openspec/specs/archive-restoration/spec.md": {
+      "createdBy": "bd-jj5h",
+      "modifiedBy": [],
+      "governedBy": [
+        "archive-restoration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
         "no-em-dash.md"
       ]
     }

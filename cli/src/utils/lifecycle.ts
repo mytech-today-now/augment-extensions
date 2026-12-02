@@ -1225,7 +1225,20 @@ export async function restoreAiPromptsArchive(
   zipPath: string,
   destinationDir: string
 ): Promise<{ extracted: number; directories: number }> {
-  return extractZipArchiveSafely(zipPath, destinationDir, { force: true });
+  try {
+    // Lifecycle recovery uses the extractor's conservative defaults.
+    return await extractZipArchiveSafely(zipPath, destinationDir, { force: true });
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      error.message.startsWith('Archive exceeds safe restore limits; existing files were preserved.')
+    ) {
+      throw new Error(
+        `${error.message}\nThe retained archive is available for selective manual recovery into a new directory.`
+      );
+    }
+    throw error;
+  }
 }
 
 function collectLifecycleIssues(

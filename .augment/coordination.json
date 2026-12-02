@@ -4886,7 +4886,8 @@
     "docs/reports/decision-chat-2026-11-27.md": {
       "createdBy": "bd-8e46",
       "modifiedBy": [
-        "bd-8e46"
+        "bd-8e46",
+        "bd-in32"
       ],
       "governedBy": [
         "workflows/decision-layer"

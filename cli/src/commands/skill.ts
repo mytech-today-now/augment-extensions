@@ -10,6 +10,8 @@ import * as path from 'path';
 import { spawnCommand } from '../utils/process';
 import {
   discoverSkills,
+  discoverSkillsWithDiagnostics,
+  reportSkillDiscoveryDiagnostics,
   findSkill,
   validateSkillMetadata,
   parseSkillCliCommand,
@@ -85,12 +87,9 @@ function defaultSkillSpawn(
  */
 export async function skillListCommand(options: { category?: string; json?: boolean } = {}): Promise<void> {
   try {
-    const skills = discoverSkills();
-    
-    if (skills.length === 0) {
-      console.log(chalk.yellow('No skills found'));
-      return;
-    }
+    const discovery = discoverSkillsWithDiagnostics();
+    const skills = discovery.skills;
+    reportSkillDiscoveryDiagnostics(discovery.diagnostics, options.json ? console.error : console.warn);
     
     // Filter by category if specified
     const filteredSkills = options.category
@@ -99,6 +98,18 @@ export async function skillListCommand(options: { category?: string; json?: bool
     
     if (options.json) {
       console.log(JSON.stringify(filteredSkills.map(s => s.metadata), null, 2));
+      return;
+    }
+
+    if (skills.length === 0) {
+      if (discovery.diagnostics.length > 0) {
+        console.log(chalk.yellow(
+          `No skills could be loaded. ${discovery.diagnostics.length} skill file(s) were rejected; `
+          + 'inspect the listed paths or run augx skill validate.'
+        ));
+      } else {
+        console.log(chalk.yellow('No skill files found in skills/<category>/*.md.'));
+      }
       return;
     }
     
@@ -186,15 +197,54 @@ export async function skillShowCommand(skillId: string, options: { json?: boolea
 /**
  * Validate a skill file
  */
-export async function skillValidateCommand(skillId: string): Promise<void> {
+export async function skillValidateCommand(skillId?: string): Promise<void> {
   try {
-    const skill = findSkill(skillId);
-    
-    if (!skill) {
-      console.error(chalk.red(`Skill not found: ${skillId}`));
-      process.exit(1);
+    const discovery = discoverSkillsWithDiagnostics();
+
+    if (!skillId) {
+      reportSkillDiscoveryDiagnostics(discovery.diagnostics, console.error);
+      let hasValidationErrors = discovery.diagnostics.length > 0;
+
+      for (const skill of discovery.skills) {
+        const validation = validateSkillMetadata(skill.metadata);
+        if (validation.valid) {
+          console.log(chalk.green(`✓ Skill ${skill.metadata.id} is valid`));
+          continue;
+        }
+
+        hasValidationErrors = true;
+        console.error(chalk.red(`✗ Skill ${skill.metadata.id} has validation errors:`));
+        for (const error of validation.errors) {
+          console.error(chalk.red(`  - ${error}`));
+        }
+      }
+
+      if (discovery.skills.length === 0 && discovery.diagnostics.length === 0) {
+        console.log(chalk.yellow('No skill files found in skills/<category>/*.md.'));
+      } else if (!hasValidationErrors) {
+        console.log(chalk.green(`All ${discovery.skills.length} discovered skills are valid.`));
+      }
+
+      if (hasValidationErrors) {
+        process.exit(1);
+      }
+      return;
     }
-    
+
+    const skill = discovery.skills.find(candidate => candidate.metadata.id === skillId);
+    if (!skill) {
+      const rejectedFiles = discovery.diagnostics.filter(diagnostic =>
+        path.posix.basename(diagnostic.path, '.md') === skillId
+      );
+      if (rejectedFiles.length > 0) {
+        reportSkillDiscoveryDiagnostics(rejectedFiles, console.error);
+      } else {
+        console.error(chalk.red(`Skill not found: ${skillId}`));
+      }
+      process.exit(1);
+      return;
+    }
+
     const validation = validateSkillMetadata(skill.metadata);
     
     if (validation.valid) {

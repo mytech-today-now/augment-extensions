@@ -488,8 +488,8 @@ skillCommand
   .action(skillShowCommand);
 
 skillCommand
-  .command('validate <skillId>')
-  .description('Validate skill file')
+  .command('validate [skillId]')
+  .description('Validate skills or one skill file')
   .action(skillValidateCommand);
 
 skillCommand

@@ -30,18 +30,24 @@ jest.mock('chalk', () => ({
 describe('Skill Commands', () => {
   let consoleLogSpy: jest.SpyInstance;
   let consoleErrorSpy: jest.SpyInstance;
+  let consoleWarnSpy: jest.SpyInstance;
   let processExitSpy: jest.SpyInstance;
 
   beforeEach(() => {
     consoleLogSpy = jest.spyOn(console, 'log').mockImplementation();
     consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation();
+    consoleWarnSpy = jest.spyOn(console, 'warn').mockImplementation();
     processExitSpy = jest.spyOn(process, 'exit').mockImplementation() as any;
     jest.clearAllMocks();
+    (skillSystem.reportSkillDiscoveryDiagnostics as jest.Mock).mockImplementation(
+      jest.requireActual('../../utils/skill-system').reportSkillDiscoveryDiagnostics
+    );
   });
 
   afterEach(() => {
     consoleLogSpy.mockRestore();
     consoleErrorSpy.mockRestore();
+    consoleWarnSpy.mockRestore();
     processExitSpy.mockRestore();
   });
 
@@ -74,20 +80,26 @@ describe('Skill Commands', () => {
         }
       ];
 
-      (skillSystem.discoverSkills as jest.Mock).mockReturnValue(mockSkills);
+      (skillSystem.discoverSkillsWithDiagnostics as jest.Mock).mockReturnValue({
+        skills: mockSkills,
+        diagnostics: []
+      });
 
       await skillCommands.skillListCommand();
 
-      expect(skillSystem.discoverSkills).toHaveBeenCalled();
+      expect(skillSystem.discoverSkillsWithDiagnostics).toHaveBeenCalled();
       expect(consoleLogSpy).toHaveBeenCalled();
     });
 
     it('should handle no skills found', async () => {
-      (skillSystem.discoverSkills as jest.Mock).mockReturnValue([]);
+      (skillSystem.discoverSkillsWithDiagnostics as jest.Mock).mockReturnValue({
+        skills: [],
+        diagnostics: []
+      });
 
       await skillCommands.skillListCommand();
 
-      expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('No skills found'));
+      expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('No skill files found'));
     });
 
     it('should output JSON when --json flag is used', async () => {
@@ -105,11 +117,53 @@ describe('Skill Commands', () => {
         }
       ];
 
-      (skillSystem.discoverSkills as jest.Mock).mockReturnValue(mockSkills);
+      (skillSystem.discoverSkillsWithDiagnostics as jest.Mock).mockReturnValue({
+        skills: mockSkills,
+        diagnostics: []
+      });
 
       await skillCommands.skillListCommand({ json: true });
 
       expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('"id": "test-skill"'));
+    });
+
+    it('reports skipped files without hiding valid skills or leaking file contents', async () => {
+      const validSkill = {
+        metadata: {
+          id: 'valid-skill',
+          name: 'Valid Skill',
+          version: '1.0.0',
+          category: 'retrieval' as const,
+          tokenBudget: 1000
+        },
+        content: 'Valid content',
+        filePath: '/repo/skills/retrieval/valid-skill.md'
+      };
+      (skillSystem.discoverSkillsWithDiagnostics as jest.Mock).mockReturnValue({
+        skills: [validSkill],
+        diagnostics: [{ path: 'skills/utility/broken.md', category: 'invalid-yaml' }]
+      });
+
+      await skillCommands.skillListCommand();
+
+      expect(consoleWarnSpy).toHaveBeenCalledWith(expect.stringContaining('(1)'));
+      expect(consoleWarnSpy).toHaveBeenCalledWith('skills/utility/broken.md: invalid-yaml');
+      expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('valid-skill'));
+      expect(consoleWarnSpy.mock.calls.flat().join('\n')).not.toContain('PRIVATE SKILL CONTENT');
+    });
+
+    it('reports rejected files instead of claiming none exist when all are invalid', async () => {
+      (skillSystem.discoverSkillsWithDiagnostics as jest.Mock).mockReturnValue({
+        skills: [],
+        diagnostics: [{ path: 'skills/utility/broken.md', category: 'missing-frontmatter' }]
+      });
+
+      await skillCommands.skillListCommand();
+
+      const output = consoleLogSpy.mock.calls.flat().join('\n');
+      expect(output).toContain('No skills could be loaded');
+      expect(output).not.toContain('No skill files found');
+      expect(consoleWarnSpy).toHaveBeenCalledWith('skills/utility/broken.md: missing-frontmatter');
     });
   });
 
@@ -160,12 +214,15 @@ describe('Skill Commands', () => {
         filePath: '/path/to/skill.md'
       };
 
-      (skillSystem.findSkill as jest.Mock).mockReturnValue(mockSkill);
+      (skillSystem.discoverSkillsWithDiagnostics as jest.Mock).mockReturnValue({
+        skills: [mockSkill],
+        diagnostics: []
+      });
       (skillSystem.validateSkillMetadata as jest.Mock).mockReturnValue({ valid: true, errors: [] });
 
       await skillCommands.skillValidateCommand('valid-skill');
 
-      expect(skillSystem.findSkill).toHaveBeenCalledWith('valid-skill');
+      expect(skillSystem.discoverSkillsWithDiagnostics).toHaveBeenCalled();
       expect(skillSystem.validateSkillMetadata).toHaveBeenCalled();
       expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('is valid'));
     });
@@ -183,7 +240,10 @@ describe('Skill Commands', () => {
         filePath: '/path/to/skill.md'
       };
 
-      (skillSystem.findSkill as jest.Mock).mockReturnValue(mockSkill);
+      (skillSystem.discoverSkillsWithDiagnostics as jest.Mock).mockReturnValue({
+        skills: [mockSkill],
+        diagnostics: []
+      });
       (skillSystem.validateSkillMetadata as jest.Mock).mockReturnValue({
         valid: false,
         errors: ['Invalid version format']
@@ -196,11 +256,52 @@ describe('Skill Commands', () => {
     });
 
     it('should handle skill not found', async () => {
-      (skillSystem.findSkill as jest.Mock).mockReturnValue(null);
+      (skillSystem.discoverSkillsWithDiagnostics as jest.Mock).mockReturnValue({
+        skills: [],
+        diagnostics: []
+      });
 
       await skillCommands.skillValidateCommand('non-existent');
 
       expect(consoleErrorSpy).toHaveBeenCalledWith(expect.stringContaining('Skill not found'));
+      expect(processExitSpy).toHaveBeenCalledWith(1);
+    });
+
+    it('reports safe parse details when validating all skills', async () => {
+      const validSkill = {
+        metadata: {
+          id: 'valid-skill',
+          name: 'Valid Skill',
+          version: '1.0.0',
+          category: 'retrieval' as const,
+          tokenBudget: 1000
+        },
+        content: 'PRIVATE SKILL CONTENT',
+        filePath: '/repo/skills/retrieval/valid-skill.md'
+      };
+      (skillSystem.discoverSkillsWithDiagnostics as jest.Mock).mockReturnValue({
+        skills: [validSkill],
+        diagnostics: [{ path: 'skills/utility/broken.md', category: 'invalid-yaml' }]
+      });
+      (skillSystem.validateSkillMetadata as jest.Mock).mockReturnValue({ valid: true, errors: [] });
+
+      await skillCommands.skillValidateCommand();
+
+      expect(consoleErrorSpy).toHaveBeenCalledWith('skills/utility/broken.md: invalid-yaml');
+      expect(consoleErrorSpy.mock.calls.flat().join('\n')).not.toContain('PRIVATE SKILL CONTENT');
+      expect(processExitSpy).toHaveBeenCalledWith(1);
+    });
+
+    it('shows the safe parser category when a requested skill was rejected', async () => {
+      (skillSystem.discoverSkillsWithDiagnostics as jest.Mock).mockReturnValue({
+        skills: [],
+        diagnostics: [{ path: 'skills/utility/broken-skill.md', category: 'missing-frontmatter' }]
+      });
+
+      await skillCommands.skillValidateCommand('broken-skill');
+
+      expect(consoleErrorSpy).toHaveBeenCalledWith('skills/utility/broken-skill.md: missing-frontmatter');
+      expect(consoleErrorSpy.mock.calls.flat().join('\n')).not.toContain('Skill not found');
       expect(processExitSpy).toHaveBeenCalledWith(1);
     });
   });

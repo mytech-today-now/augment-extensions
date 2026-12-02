@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-02T16:59:52.328Z",
+  "lastUpdated": "2026-12-02T17:16:43Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -1201,6 +1201,37 @@
         "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/design.md",
         "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/specs/skill-dependency-resolution/spec.md",
         "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/tasks.md"
+      ],
+      "dependencies": []
+    },
+    "skill-frontmatter-discovery": {
+      "path": "openspec/changes/archive/2026-12-02-skill-frontmatter-discovery/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-0wh3"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/cli.ts",
+        "cli/src/commands/gui.ts",
+        "cli/src/commands/skill.ts",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "cli/src/commands/__tests__/skill.test.ts",
+        "cli/src/utils/skill-system.ts",
+        "tests/unit/utils/skill-system.test.ts",
+        "openspec/changes/archive/2026-12-02-skill-frontmatter-discovery/.openspec.yaml",
+        "openspec/changes/archive/2026-12-02-skill-frontmatter-discovery/proposal.md",
+        "openspec/changes/archive/2026-12-02-skill-frontmatter-discovery/design.md",
+        "openspec/changes/archive/2026-12-02-skill-frontmatter-discovery/specs/skill-dependency-resolution/spec.md",
+        "openspec/changes/archive/2026-12-02-skill-frontmatter-discovery/tasks.md",
+        "openspec/specs/skill-dependency-resolution/spec.md"
       ],
       "dependencies": []
     }
@@ -3761,11 +3792,17 @@
       "dependencies": []
     },
     "bd-0wh3": {
-      "title": "Support CRLF skill frontmatter",
+      "title": "Harden skill frontmatter parsing and discovery",
       "status": "closed",
-      "relatedSpecs": [],
+      "relatedSpecs": [
+        "skill-frontmatter-discovery",
+        "skill-dependency-resolution"
+      ],
       "relatedRules": [
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ],
       "outputFiles": [
         "cli/src/utils/skill-system.ts",
@@ -3779,7 +3816,19 @@
         "skills/retrieval/coordination-query.md",
         "skills/retrieval/sdk-query.md",
         "skills/utility/catalog-sync.md",
-        "skills/utility/module-inspection.md"
+        "skills/utility/module-inspection.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/gui.ts",
+        "cli/src/commands/skill.ts",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "cli/src/commands/__tests__/skill.test.ts",
+        "tests/unit/utils/skill-system.test.ts",
+        "openspec/changes/archive/2026-12-02-skill-frontmatter-discovery/.openspec.yaml",
+        "openspec/changes/archive/2026-12-02-skill-frontmatter-discovery/proposal.md",
+        "openspec/changes/archive/2026-12-02-skill-frontmatter-discovery/design.md",
+        "openspec/changes/archive/2026-12-02-skill-frontmatter-discovery/specs/skill-dependency-resolution/spec.md",
+        "openspec/changes/archive/2026-12-02-skill-frontmatter-discovery/tasks.md",
+        "openspec/specs/skill-dependency-resolution/spec.md"
       ],
       "dependencies": []
     },
@@ -5816,12 +5865,14 @@
         "bd-x55u",
         "bd-333f",
         "bd-tysx",
-        "bd-ncix"
+        "bd-ncix",
+        "bd-0wh3"
       ],
       "governedBy": [
         "terminal-manager",
         "skill-dependency-resolution",
-        "2026-12-02-skill-cache-request-contracts"
+        "2026-12-02-skill-cache-request-contracts",
+        "skill-frontmatter-discovery"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -5868,12 +5919,14 @@
       "modifiedBy": [
         "bd-lluw",
         "bd-tysx",
-        "bd-ncix"
+        "bd-ncix",
+        "bd-0wh3"
       ],
       "governedBy": [
         "terminal-manager",
         "skill-dependency-resolution",
-        "2026-12-02-skill-cache-request-contracts"
+        "2026-12-02-skill-cache-request-contracts",
+        "skill-frontmatter-discovery"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -6641,7 +6694,8 @@
         "bd-ilua",
         "bd-b9h2",
         "bd-bgf3",
-        "bd-pyjv"
+        "bd-pyjv",
+        "bd-0wh3"
       ],
       "governedBy": [
         "workflows/decision-layer",
@@ -6650,7 +6704,8 @@
         "cli-version",
         "jev-init-onboarding",
         "coordination-sync",
-        "code-analysis"
+        "code-analysis",
+        "skill-frontmatter-discovery"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -7030,7 +7085,8 @@
         "skill-dependency-resolution",
         "bounded-command-help-capture",
         "code-analysis",
-        "2026-12-02-skill-cache-request-contracts"
+        "2026-12-02-skill-cache-request-contracts",
+        "skill-frontmatter-discovery"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -7576,7 +7632,8 @@
         "skill-dependency-resolution",
         "bounded-command-help-capture",
         "code-analysis",
-        "2026-12-02-skill-cache-request-contracts"
+        "2026-12-02-skill-cache-request-contracts",
+        "skill-frontmatter-discovery"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -8698,11 +8755,13 @@
       "createdBy": "bd-9sta",
       "modifiedBy": [
         "bd-9sta",
-        "bd-ncix"
+        "bd-ncix",
+        "bd-0wh3"
       ],
       "governedBy": [
         "portable-cli-process-execution",
-        "2026-12-02-skill-cache-request-contracts"
+        "2026-12-02-skill-cache-request-contracts",
+        "skill-frontmatter-discovery"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10370,7 +10429,8 @@
       "governedBy": [
         "mcp-wrapper-safety",
         "skill-dependency-resolution",
-        "2026-12-02-skill-cache-request-contracts"
+        "2026-12-02-skill-cache-request-contracts",
+        "skill-frontmatter-discovery"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -10601,12 +10661,14 @@
       "createdBy": "bd-ew6j",
       "modifiedBy": [
         "bd-tysx",
-        "bd-ncix"
+        "bd-ncix",
+        "bd-0wh3"
       ],
       "governedBy": [
         "mcp-wrapper-safety",
         "skill-dependency-resolution",
-        "2026-12-02-skill-cache-request-contracts"
+        "2026-12-02-skill-cache-request-contracts",
+        "skill-frontmatter-discovery"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11185,11 +11247,13 @@
       "createdBy": "bd-tysx",
       "modifiedBy": [
         "bd-tysx",
-        "bd-ncix"
+        "bd-ncix",
+        "bd-0wh3"
       ],
       "governedBy": [
         "skill-dependency-resolution",
-        "2026-12-02-skill-cache-request-contracts"
+        "2026-12-02-skill-cache-request-contracts",
+        "skill-frontmatter-discovery"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11380,11 +11444,13 @@
     "cli/src/commands/__tests__/skill.test.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-ncix"
+        "bd-ncix",
+        "bd-0wh3"
       ],
       "governedBy": [
         "2026-12-02-skill-cache-request-contracts",
-        "skill-dependency-resolution"
+        "skill-dependency-resolution",
+        "skill-frontmatter-discovery"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11468,6 +11534,81 @@
       "modifiedBy": [],
       "governedBy": [
         "2026-12-02-skill-cache-request-contracts"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-skill-frontmatter-discovery/.openspec.yaml": {
+      "createdBy": "bd-0wh3",
+      "modifiedBy": [
+        "bd-0wh3"
+      ],
+      "governedBy": [
+        "skill-frontmatter-discovery"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-skill-frontmatter-discovery/proposal.md": {
+      "createdBy": "bd-0wh3",
+      "modifiedBy": [
+        "bd-0wh3"
+      ],
+      "governedBy": [
+        "skill-frontmatter-discovery"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-skill-frontmatter-discovery/design.md": {
+      "createdBy": "bd-0wh3",
+      "modifiedBy": [
+        "bd-0wh3"
+      ],
+      "governedBy": [
+        "skill-frontmatter-discovery"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-skill-frontmatter-discovery/specs/skill-dependency-resolution/spec.md": {
+      "createdBy": "bd-0wh3",
+      "modifiedBy": [
+        "bd-0wh3"
+      ],
+      "governedBy": [
+        "skill-frontmatter-discovery"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-skill-frontmatter-discovery/tasks.md": {
+      "createdBy": "bd-0wh3",
+      "modifiedBy": [
+        "bd-0wh3"
+      ],
+      "governedBy": [
+        "skill-frontmatter-discovery"
       ],
       "rulesApplied": [
         "module-development.md",

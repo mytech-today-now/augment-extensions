@@ -12,6 +12,8 @@ import {
   validateSkillMetadata,
   parseSkillCliCommand,
   discoverSkills,
+  discoverSkillsWithDiagnostics,
+  SkillFileError,
   findSkill,
   loadSkillDynamic,
   SkillDependencyResolutionError,
@@ -182,6 +184,84 @@ cliCommand: ${JSON.stringify(cliCommand)}
     });
   });
 
+  describe('parseSkillContent frontmatter delimiters', () => {
+    const yamlFrontmatter = [
+      'id: portable-skill',
+      'name: Portable Skill',
+      'version: 1.0.0',
+      'category: retrieval',
+      'tags: [windows, unix]',
+      'tokenBudget: 750'
+    ].join('\n');
+    const body = '# Portable Skill\r\nPreserved body\nNo final newline';
+    const lf = `---\n${yamlFrontmatter}\n---\n${body}`;
+    const crlf = `---\r\n${yamlFrontmatter.replace(/\n/g, '\r\n')}\r\n---\r\n${body}`;
+    const mixed = `---\r\n${yamlFrontmatter}\n---\r\n${body}`;
+
+    it.each([
+      { label: 'LF delimiters', source: lf },
+      { label: 'CRLF delimiters', source: crlf },
+      { label: 'mixed delimiter endings', source: mixed },
+      { label: 'one leading UTF-8 BOM', source: `\uFEFF${lf}` }
+    ])('parses $label with identical metadata and intact body', ({ source }) => {
+      const parsed = parseSkillContent(source);
+
+      expect(parsed.metadata).toEqual({
+        id: 'portable-skill',
+        name: 'Portable Skill',
+        version: '1.0.0',
+        category: 'retrieval',
+        tags: ['windows', 'unix'],
+        tokenBudget: 750
+      });
+      expect(parsed.content).toBe(body);
+    });
+
+    it('accepts a closing fence at end of file with an empty body', () => {
+      const parsed = parseSkillContent(`---\n${yamlFrontmatter}\n---`);
+
+      expect(parsed.content).toBe('');
+    });
+
+    it('treats only one initial BOM as an encoding marker', () => {
+      expect(() => parseSkillContent(`\uFEFF${lf}`)).not.toThrow();
+
+      try {
+        parseSkillContent(`\uFEFF\uFEFF${lf}`);
+        throw new Error('Expected a second BOM to prevent frontmatter recognition');
+      } catch (error) {
+        expect(error).toBeInstanceOf(SkillFileError);
+        expect((error as SkillFileError).category).toBe('missing-frontmatter');
+      }
+    });
+
+    it('distinguishes missing delimiters from malformed YAML without exposing source text', () => {
+      const legacyStub = '# Private legacy body';
+      const missingClose = `---\n${yamlFrontmatter}\n${legacyStub}`;
+      const malformedYaml = '---\nid: [unterminated\n---\nPrivate YAML body';
+
+      for (const source of [legacyStub, missingClose]) {
+        try {
+          parseSkillContent(source);
+          throw new Error('Expected missing frontmatter to fail');
+        } catch (error) {
+          expect(error).toBeInstanceOf(SkillFileError);
+          expect((error as SkillFileError).category).toBe('missing-frontmatter');
+          expect((error as Error).message).not.toContain('Private legacy body');
+        }
+      }
+
+      try {
+        parseSkillContent(malformedYaml);
+        throw new Error('Expected invalid YAML to fail');
+      } catch (error) {
+        expect(error).toBeInstanceOf(SkillFileError);
+        expect((error as SkillFileError).category).toBe('invalid-yaml');
+        expect((error as Error).message).not.toContain('Private YAML body');
+      }
+    });
+  });
+
   describe('validateSkillMetadata', () => {
     it('should validate correct skill metadata', () => {
       const metadata = {
@@ -334,6 +414,58 @@ priority: medium
       const result = discoverSkills(mockRepoRoot);
 
       expect(result).toEqual([]);
+    });
+  });
+
+  describe('discoverSkillsWithDiagnostics', () => {
+    it('retains valid LF and CRLF skills and reports safe parse and read diagnostics', () => {
+      const lfSkill = [
+        '---', 'id: lf-skill', 'name: LF Skill', 'version: 1.0.0', 'category: retrieval',
+        'tokenBudget: 500', '---', '# LF body'
+      ].join('\n');
+      const crlfSkill = [
+        '---', 'id: crlf-skill', 'name: CRLF Skill', 'version: 1.0.0', 'category: analysis',
+        'tokenBudget: 600', '---', '# CRLF body'
+      ].join('\n').replace(/\n/g, '\r\n');
+      const brokenSkill = '---\nid: [broken\n---\nPRIVATE YAML BODY';
+      const fileNames: Record<string, string[]> = {
+        retrieval: ['lf-skill.md'],
+        analysis: ['crlf-skill.md'],
+        utility: ['broken.md', 'unreadable.md', 'terminal-control\u001b.md']
+      };
+      const contents: Record<string, string> = {
+        'lf-skill': lfSkill,
+        'crlf-skill': crlfSkill,
+        broken: brokenSkill,
+        'terminal-control\u001b': '# Legacy stub with a terminal control filename'
+      };
+
+      mockFs.existsSync.mockReturnValue(true);
+      mockFs.readdirSync.mockImplementation((directoryPath: any) =>
+        fileNames[path.basename(String(directoryPath))] || []
+      );
+      mockFs.readFileSync.mockImplementation((filePath: any) => {
+        const fileName = path.basename(String(filePath), '.md');
+        if (fileName === 'unreadable') {
+          throw new Error('Sensitive filesystem detail');
+        }
+        return contents[fileName];
+      });
+
+      const result = discoverSkillsWithDiagnostics(mockRepoRoot);
+
+      expect(result.skills.map(skill => skill.metadata.id)).toEqual(['lf-skill', 'crlf-skill']);
+      expect(result.skills.map(skill => skill.metadata.category)).toEqual(['retrieval', 'analysis']);
+      expect(result.skills[1].content).toBe('# CRLF body');
+      expect(result.diagnostics).toEqual([
+        { path: 'skills/utility/broken.md', category: 'invalid-yaml' },
+        { path: 'skills/utility/unreadable.md', category: 'read-error' },
+        { path: 'skills/utility/terminal-control?.md', category: 'missing-frontmatter' }
+      ]);
+      expect(JSON.stringify(result)).not.toContain('PRIVATE YAML BODY');
+      expect(JSON.stringify(result)).not.toContain('Sensitive filesystem detail');
+      expect(JSON.stringify(result)).not.toContain(mockRepoRoot);
+      expect(JSON.stringify(result)).not.toContain('\u001b');
     });
   });
 

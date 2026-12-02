@@ -34,6 +34,31 @@ export interface Skill {
   filePath: string;
 }
 
+export type SkillFileErrorCategory = 'missing-frontmatter' | 'invalid-yaml' | 'read-error';
+export type SkillDiscoveryErrorCategory = SkillFileErrorCategory | 'unexpected-error';
+
+export class SkillFileError extends Error {
+  constructor(public readonly category: SkillFileErrorCategory) {
+    const messages: Record<SkillFileErrorCategory, string> = {
+      'missing-frontmatter': 'Missing frontmatter',
+      'invalid-yaml': 'Invalid YAML frontmatter',
+      'read-error': 'Could not read skill file'
+    };
+    super(messages[category]);
+    this.name = 'SkillFileError';
+  }
+}
+
+export interface SkillDiscoveryDiagnostic {
+  path: string;
+  category: SkillDiscoveryErrorCategory;
+}
+
+export interface SkillDiscoveryResult {
+  skills: Skill[];
+  diagnostics: SkillDiscoveryDiagnostic[];
+}
+
 export const SKILL_CATEGORIES = [
   'retrieval',
   'transformation',
@@ -63,7 +88,12 @@ export function getSkillPath(skillId: string, category: string, repoRoot?: strin
  * Parse skill frontmatter and content
  */
 export function parseSkill(filePath: string): Skill {
-  const content = fs.readFileSync(filePath, 'utf-8');
+  let content: string;
+  try {
+    content = fs.readFileSync(filePath, 'utf-8');
+  } catch {
+    throw new SkillFileError('read-error');
+  }
   return parseSkillContent(content, filePath);
 }
 
@@ -72,18 +102,33 @@ export function parseSkill(filePath: string): Skill {
  * This is also used to validate generated skills before they are written.
  */
 export function parseSkillContent(content: string, filePath = '<generated-skill>'): Skill {
-  // Extract frontmatter
-  const frontmatterMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+  // A single leading BOM is an encoding marker. Leave every other character untouched.
+  const source = content.startsWith('\uFEFF') ? content.slice(1) : content;
+  const frontmatterMatch = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n([\s\S]*))?$/);
   
   if (!frontmatterMatch) {
-    throw new Error(`Invalid skill file: ${filePath} - Missing frontmatter`);
+    throw new SkillFileError('missing-frontmatter');
   }
   
   const frontmatter = frontmatterMatch[1];
-  const body = frontmatterMatch[2];
+  const body = frontmatterMatch[2] ?? '';
   
   // Parse YAML frontmatter
-  const metadata = yaml.load(frontmatter) as SkillMetadata;
+  let parsedMetadata: unknown;
+  try {
+    parsedMetadata = yaml.load(frontmatter);
+  } catch (error) {
+    if (error instanceof yaml.YAMLException) {
+      throw new SkillFileError('invalid-yaml');
+    }
+    throw error;
+  }
+
+  if (!parsedMetadata || typeof parsedMetadata !== 'object' || Array.isArray(parsedMetadata)) {
+    throw new SkillFileError('invalid-yaml');
+  }
+
+  const metadata = parsedMetadata as SkillMetadata;
   
   return {
     metadata,
@@ -249,14 +294,15 @@ export function parseSkillCliCommand(cliCommand: string): ParsedSkillCliCommand 
 }
 
 /**
- * Discover all skills in the skills directory
+ * Discover skills and retain safe diagnostics for files that could not be loaded.
  */
-export function discoverSkills(repoRoot?: string): Skill[] {
+export function discoverSkillsWithDiagnostics(repoRoot?: string): SkillDiscoveryResult {
   const skillsDir = getSkillsDir(repoRoot);
   const skills: Skill[] = [];
+  const diagnostics: SkillDiscoveryDiagnostic[] = [];
   
   if (!fs.existsSync(skillsDir)) {
-    return skills;
+    return { skills, diagnostics };
   }
   
   // Iterate through category directories
@@ -268,8 +314,17 @@ export function discoverSkills(repoRoot?: string): Skill[] {
     }
     
     // Find all .md files in category
-    const files = fs.readdirSync(categoryDir)
-      .filter(f => f.endsWith('.md') && f !== 'README.md');
+    let files: string[];
+    try {
+      files = fs.readdirSync(categoryDir)
+        .filter(f => f.endsWith('.md') && f !== 'README.md');
+    } catch {
+      diagnostics.push({
+        path: formatSkillRelativePath(`skills/${category}`),
+        category: 'read-error'
+      });
+      continue;
+    }
     
     for (const file of files) {
       const filePath = path.join(categoryDir, file);
@@ -277,12 +332,56 @@ export function discoverSkills(repoRoot?: string): Skill[] {
         const skill = parseSkill(filePath);
         skills.push(skill);
       } catch (error) {
-        console.warn(`Warning: Failed to parse skill ${filePath}: ${error}`);
+        diagnostics.push({
+          path: formatSkillRelativePath(`skills/${category}/${file}`),
+          category: error instanceof SkillFileError ? error.category : 'unexpected-error'
+        });
       }
     }
   }
   
-  return skills;
+  return { skills, diagnostics };
+}
+
+/**
+ * Discover all skills in the skills directory while preserving the legacy array API.
+ */
+export function discoverSkills(repoRoot?: string): Skill[] {
+  const result = discoverSkillsWithDiagnostics(repoRoot);
+  reportSkillDiscoveryDiagnostics(result.diagnostics);
+  return result.skills;
+}
+
+export function formatSkillDiscoverySummary(skippedCount: number): string {
+  return `Some skill files could not be parsed (${skippedCount}); run augx skill validate for details.`;
+}
+
+export function formatSkillDiscoveryDiagnostic(diagnostic: SkillDiscoveryDiagnostic): string {
+  return `${diagnostic.path}: ${diagnostic.category}`;
+}
+
+export function reportSkillDiscoveryDiagnostics(
+  diagnostics: SkillDiscoveryDiagnostic[],
+  report: (message: string) => void = console.warn
+): void {
+  if (diagnostics.length === 0) {
+    return;
+  }
+
+  report(formatSkillDiscoverySummary(diagnostics.length));
+  for (const diagnostic of diagnostics) {
+    report(formatSkillDiscoveryDiagnostic(diagnostic));
+  }
+}
+
+function formatSkillRelativePath(relativePath: string): string {
+  const normalizedPath = relativePath.replace(/\\/g, '/');
+  let safePath = '';
+  for (const character of normalizedPath) {
+    const code = character.codePointAt(0) ?? 0;
+    safePath += code <= 0x1f || (code >= 0x7f && code <= 0x9f) ? '?' : character;
+  }
+  return safePath;
 }
 
 /**

@@ -86,6 +86,30 @@ function configureMockSkillFile(fileName: string, content: string): void {
   configureMockSkillFiles({ [fileName]: content });
 }
 
+function configureMockCategorizedSkillFiles(files: Record<string, Record<string, string>>): void {
+  mockFs.existsSync.mockReturnValue(true);
+  mockFs.readdirSync.mockImplementation((directoryPath: any) => {
+    const categoryFiles = files[path.basename(String(directoryPath))] || {};
+    return Object.keys(categoryFiles).map(fileName => `${fileName}.md`) as any;
+  });
+  mockFs.readFileSync.mockImplementation((skillPath: any) => {
+    const category = path.basename(path.dirname(String(skillPath)));
+    const fileName = path.basename(String(skillPath), '.md');
+    const content = files[category]?.[fileName];
+    if (content === undefined) {
+      throw new Error('Unexpected mock skill file');
+    }
+    return content;
+  });
+}
+
+function makeSkillContent(id: string, category: string, lineEnding = '\n', name = id): string {
+  return [
+    '---', `id: ${id}`, `name: ${name}`, 'version: 1.0.0', `category: ${category}`,
+    'tokenBudget: 500', 'dependencies: []', '---', `# ${id} body`
+  ].join(lineEnding);
+}
+
 describe('GUI Components', () => {
   let consoleLogSpy: jest.SpyInstance;
   let consoleErrorSpy: jest.SpyInstance;
@@ -351,9 +375,89 @@ describe('GUI Components', () => {
     });
   });
 
+  describe('Skill discovery diagnostics', () => {
+    it.each([80, 120])('keeps valid LF and CRLF skills selectable with a safe rejection summary at %i columns', async (columns) => {
+      configureMockCategorizedSkillFiles({
+        retrieval: { 'gui-lf': makeSkillContent('gui-lf', 'retrieval') },
+        analysis: { 'gui-crlf': makeSkillContent('gui-crlf', 'analysis', '\r\n') },
+        utility: { broken: '---\nid: [broken\n---\nPRIVATE YAML BODY' }
+      });
+      mockPrompt.mockResolvedValueOnce({ category: 'analysis' })
+        .mockResolvedValueOnce({ skillId: 'gui-crlf' })
+        .mockResolvedValueOnce({ action: 'back' })
+        .mockResolvedValueOnce({ category: 'analysis' })
+        .mockResolvedValueOnce({ skillId: '__back__' })
+        .mockResolvedValueOnce({ category: '__back__' });
+
+      await withTerminalColumns(columns, () => browseSkillsInteractive(interactivePrompt));
+
+      const output = consoleLogSpy.mock.calls.flat().join('\n');
+      expect(output).toContain('Some skill files could not be parsed (1); run augx skill validate for details.');
+      expect(output).toContain('skills/utility/broken.md: invalid-yaml');
+      expect(output).not.toContain('PRIVATE YAML BODY');
+      const initialCategoryChoices = mockPrompt.mock.calls[0][0][0].choices as Array<{ value: string }>;
+      expect(initialCategoryChoices.map(choice => choice.value)).toEqual([
+        '__all__', 'analysis', 'retrieval', '__back__'
+      ]);
+      const initialSkillChoices = mockPrompt.mock.calls[1][0][0].choices as Array<{ value: string }>;
+      expect(initialSkillChoices.map(choice => choice.value)).toContain('gui-crlf');
+      expect(mockPrompt.mock.calls[3][0][0].default).toBe(1);
+      expect(mockPrompt.mock.calls[4][0][0].default).toBe(0);
+      expect(mockPrompt).toHaveBeenCalledTimes(6);
+    });
+
+    it.each([80, 120])('explains when every skill file is rejected at %i columns', async (columns) => {
+      configureMockCategorizedSkillFiles({
+        utility: { broken: '---\nid: [broken\n---\nPRIVATE YAML BODY' }
+      });
+
+      await withTerminalColumns(columns, () => browseSkillsInteractive(interactivePrompt));
+
+      const output = consoleLogSpy.mock.calls.flat().join('\n');
+      expect(output).toContain('Some skill files could not be parsed (1)');
+      expect(output).toContain('No skills could be loaded');
+      expect(output).not.toContain('No skill files found');
+      expect(output).toContain('skills/utility/broken.md: invalid-yaml');
+      expect(output).not.toContain('PRIVATE YAML BODY');
+      expect(mockPrompt).not.toHaveBeenCalled();
+    });
+  });
+
   describe('Skill injection recovery', () => {
     beforeEach(() => {
       clearSkillCache();
+    });
+
+    it.each([80, 120])('preserves category and selected skill after validation failure at %i columns', async (columns) => {
+      const invalidMetadataSkill = [
+        '---', 'id: gui-invalid-second', 'version: 1.0.0', 'category: utility',
+        'tokenBudget: 500', 'dependencies: []', '---', 'PRIVATE VALIDATION CONTENT'
+      ].join('\n');
+      configureMockSkillFiles({
+        'gui-valid-first': makeSkillContent('gui-valid-first', 'utility'),
+        'gui-invalid-second': invalidMetadataSkill
+      });
+      mockPrompt.mockResolvedValueOnce({ category: 'utility' })
+        .mockResolvedValueOnce({ skillId: 'gui-invalid-second' })
+        .mockResolvedValueOnce({ action: 'validate' })
+        .mockResolvedValueOnce({ again: false })
+        .mockResolvedValueOnce({ category: 'utility' })
+        .mockResolvedValueOnce({ skillId: '__back__' })
+        .mockResolvedValueOnce({ category: '__back__' });
+
+      await withTerminalColumns(columns, () => browseSkillsInteractive(interactivePrompt));
+
+      const output = consoleLogSpy.mock.calls.flat().join('\n');
+      expect(output).toContain('Skill gui-invalid-second has validation errors');
+      expect(output).toContain('Missing required field: name');
+      expect(output).not.toContain('PRIVATE VALIDATION CONTENT');
+      expect(mockPrompt.mock.calls[4][0][0].default).toBe(1);
+      const resumedSkillChoices = mockPrompt.mock.calls[5][0][0].choices as Array<{ value: string }>;
+      expect(resumedSkillChoices.map(choice => choice.value)).toEqual([
+        'gui-invalid-second', 'gui-valid-first', '__back__'
+      ]);
+      expect(mockPrompt.mock.calls[5][0][0].default).toBe(0);
+      expect(mockPrompt).toHaveBeenCalledTimes(7);
     });
 
     it.each([80, 120])('reports a cycle and keeps the selected skill retry path at %i columns', async (columns) => {

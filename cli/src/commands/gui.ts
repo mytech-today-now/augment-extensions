@@ -2,9 +2,13 @@ import chalk from 'chalk';
 import * as fs from 'fs';
 import * as path from 'path';
 import {
-  discoverSkills, validateSkillMetadata, loadSkillDynamic,
+  discoverSkillsWithDiagnostics,
+  formatSkillDiscoveryDiagnostic,
+  formatSkillDiscoverySummary,
+  validateSkillMetadata,
+  loadSkillDynamic,
   SkillDependencyResolutionError, SkillContextBudgetError,
-  getSkillContentForInjection, type Skill, SKILL_CATEGORIES
+  getSkillContentForInjection, type Skill, type SkillDiscoveryResult, SKILL_CATEGORIES
 } from '../utils/skill-system';
 import type { InteractivePrompt } from '../utils/interactive-prompt';
 import { runModuleManager, type GuiOptions } from './gui-module-manager';
@@ -14,12 +18,9 @@ export async function guiCommand(options: GuiOptions = {}, promptApi?: Interacti
   await runModuleManager(options, promptApi, browseSkillsInteractive);
 }
 
-/**
- * Discover skills with parser warnings suppressed for a clean GUI display.
- * Legacy stub skills without YAML frontmatter would otherwise spam the menu.
- */
-function discoverSkillsQuiet(): Skill[] {
-  return withSkillWarningsSuppressed(() => discoverSkills());
+/** Discover skills and their safe parse diagnostics for the interactive menu. */
+function discoverSkillsQuiet(): SkillDiscoveryResult {
+  return discoverSkillsWithDiagnostics();
 }
 
 function withSkillWarningsSuppressed<T>(operation: () => T): T {
@@ -32,13 +33,36 @@ function withSkillWarningsSuppressed<T>(operation: () => T): T {
   }
 }
 
-export async function browseSkillsInteractive(promptApi: InteractivePrompt): Promise<void> {
-  const skills = discoverSkillsQuiet();
+interface SkillBrowseSelection {
+  category?: string;
+  skillId?: string;
+}
+
+export async function browseSkillsInteractive(
+  promptApi: InteractivePrompt,
+  selection: SkillBrowseSelection = {}
+): Promise<void> {
+  const discovery = discoverSkillsQuiet();
+  const { skills, diagnostics } = discovery;
+
+  if (diagnostics.length > 0) {
+    console.log(chalk.yellow(formatSkillDiscoverySummary(diagnostics.length)));
+    for (const diagnostic of diagnostics) {
+      console.log(chalk.gray(`  ${formatSkillDiscoveryDiagnostic(diagnostic)}`));
+    }
+  }
 
   if (skills.length === 0) {
-    console.log(chalk.yellow('\nNo skills found in skills/<category>/*.md.'));
-    console.log(chalk.gray('Add skill files with valid YAML frontmatter under one of: '
-      + SKILL_CATEGORIES.join(', ')));
+    if (diagnostics.length > 0) {
+      console.log(chalk.yellow(
+        `No skills could be loaded; ${diagnostics.length} skill file(s) were rejected.`
+      ));
+      console.log(chalk.gray('Inspect the reported paths or run augx skill validate for details.'));
+    } else {
+      console.log(chalk.yellow('\nNo skill files found in skills/<category>/*.md.'));
+      console.log(chalk.gray('Add skill files with valid YAML frontmatter under one of: '
+        + SKILL_CATEGORIES.join(', ')));
+    }
     return;
   }
 
@@ -59,13 +83,18 @@ export async function browseSkillsInteractive(promptApi: InteractivePrompt): Pro
       message: 'Filter skills by category:',
       choices: categoryChoices,
       pageSize: 10,
-      prefix: '\u{1F9E0}'
+      prefix: '\u{1F9E0}',
+      default: Math.max(0, categoryChoices.findIndex(choice =>
+        choice.value === (selection.category || '__all__')
+      ))
     }
   ]);
 
   if (category === '__back__') {
     return;
   }
+
+  const selectedCategory = category === '__all__' ? undefined : category;
 
   const filtered = category === '__all__'
     ? skills
@@ -76,10 +105,8 @@ export async function browseSkillsInteractive(promptApi: InteractivePrompt): Pro
     return;
   }
 
-  const skillChoices = filtered
-    .slice()
-    .sort((a, b) => a.metadata.id.localeCompare(b.metadata.id))
-    .map(skill => {
+  const sortedSkills = filtered.slice().sort((a, b) => a.metadata.id.localeCompare(b.metadata.id));
+  const skillChoices = sortedSkills.map(skill => {
       const { id, name, tokenBudget, version } = skill.metadata;
       return {
         name: `${id}  ${chalk.gray(`v${version}`)}  -  ${name} ${chalk.gray(`[${tokenBudget} tok]`)}`,
@@ -87,6 +114,7 @@ export async function browseSkillsInteractive(promptApi: InteractivePrompt): Pro
       };
     });
   skillChoices.push({ name: 'Back', value: '__back__' });
+  const selectedSkillIndex = sortedSkills.findIndex(skill => skill.metadata.id === selection.skillId);
 
   const { skillId } = await promptApi.prompt([
     {
@@ -94,12 +122,13 @@ export async function browseSkillsInteractive(promptApi: InteractivePrompt): Pro
       name: 'skillId',
       message: 'Select a skill:',
       choices: skillChoices,
-      pageSize: 15
+      pageSize: 15,
+      default: selectedSkillIndex >= 0 ? selectedSkillIndex : 0
     }
   ]);
 
   if (skillId === '__back__') {
-    return await browseSkillsInteractive(promptApi);
+    return await browseSkillsInteractive(promptApi, { category: selectedCategory });
   }
 
   const skill = filtered.find(s => s.metadata.id === skillId);
@@ -108,10 +137,14 @@ export async function browseSkillsInteractive(promptApi: InteractivePrompt): Pro
     return;
   }
 
-  await skillActionInteractive(skill, promptApi);
+  await skillActionInteractive(skill, promptApi, { category: selectedCategory, skillId });
 }
 
-async function skillActionInteractive(skill: Skill, promptApi: InteractivePrompt): Promise<void> {
+async function skillActionInteractive(
+  skill: Skill,
+  promptApi: InteractivePrompt,
+  selection: SkillBrowseSelection
+): Promise<void> {
   const { id, name } = skill.metadata;
   console.log(chalk.blue(`\n\u{1F9E0} ${name} (${id})`));
 
@@ -130,7 +163,7 @@ async function skillActionInteractive(skill: Skill, promptApi: InteractivePrompt
   ]);
 
   if (action === 'back') {
-    return await browseSkillsInteractive(promptApi);
+    return await browseSkillsInteractive(promptApi, selection);
   }
 
   if (action === 'view') {
@@ -151,9 +184,9 @@ async function skillActionInteractive(skill: Skill, promptApi: InteractivePrompt
   ]);
 
   if (again) {
-    await skillActionInteractive(skill, promptApi);
+    await skillActionInteractive(skill, promptApi, selection);
   } else {
-    await browseSkillsInteractive(promptApi);
+    await browseSkillsInteractive(promptApi, selection);
   }
 }
 

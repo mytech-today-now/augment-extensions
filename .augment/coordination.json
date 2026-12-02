@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-02T17:44:29.463Z",
+  "lastUpdated": "2026-12-02T18:40:12Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -861,7 +861,8 @@
       "path": "openspec/specs/mcp-config-integrity/spec.md",
       "status": "active",
       "relatedTasks": [
-        "bd-388n"
+        "bd-388n",
+        "bd-wivg"
       ],
       "relatedRules": [
         "no-em-dash.md",
@@ -879,7 +880,17 @@
         "openspec/changes/archive/2026-11-29-preserve-mcp-server-config-on-mutation/tasks.md",
         "openspec/specs/mcp-config-integrity/spec.md",
         ".augment/coordination.json",
-        ".beads/issues.jsonl"
+        ".beads/issues.jsonl",
+        "cli/src/cli.ts",
+        "cli/src/commands/mcp.ts",
+        "cli/src/utils/skill-system.ts",
+        "tests/unit/utils/skill-system.test.ts",
+        "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/.openspec.yaml",
+        "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/README.md",
+        "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/proposal.md",
+        "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/design.md",
+        "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/specs/mcp-config-integrity/spec.md",
+        "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/tasks.md"
       ],
       "dependencies": []
     },
@@ -4269,6 +4280,35 @@
         "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/specs/skill-dependency-resolution/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-wivg": {
+      "title": "Fix MCP add argv parsing for quoted arguments",
+      "status": "closed",
+      "relatedSpecs": [
+        "mcp-config-integrity"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/cli.ts",
+        "cli/src/commands/mcp.ts",
+        "cli/src/commands/__tests__/mcp.test.ts",
+        "cli/src/utils/skill-system.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "tests/unit/utils/skill-system.test.ts",
+        "openspec/specs/mcp-config-integrity/spec.md",
+        "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/.openspec.yaml",
+        "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/README.md",
+        "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/proposal.md",
+        "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/design.md",
+        "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/specs/mcp-config-integrity/spec.md",
+        "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/tasks.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -4413,7 +4453,8 @@
       "modifiedBy": [
         "bd-1d5q",
         "bd-388n",
-        "bd-ew6j"
+        "bd-ew6j",
+        "bd-wivg"
       ],
       "governedBy": [
         "terminal-manager",
@@ -6768,7 +6809,8 @@
         "bd-b9h2",
         "bd-bgf3",
         "bd-pyjv",
-        "bd-0wh3"
+        "bd-0wh3",
+        "bd-wivg"
       ],
       "governedBy": [
         "workflows/decision-layer",
@@ -6778,7 +6820,8 @@
         "jev-init-onboarding",
         "coordination-sync",
         "code-analysis",
-        "skill-frontmatter-discovery"
+        "skill-frontmatter-discovery",
+        "mcp-config-integrity"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -7133,7 +7176,8 @@
         "bd-in7s",
         "bd-pyjv",
         "bd-ncix",
-        "bd-qsua"
+        "bd-qsua",
+        "bd-wivg"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -7686,7 +7730,8 @@
         "bd-in7s",
         "bd-pyjv",
         "bd-ncix",
-        "bd-qsua"
+        "bd-qsua",
+        "bd-wivg"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10415,7 +10460,8 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-388n",
-        "bd-ew6j"
+        "bd-ew6j",
+        "bd-wivg"
       ],
       "governedBy": [
         "mcp-config-integrity",
@@ -10489,7 +10535,8 @@
     "openspec/specs/mcp-config-integrity/spec.md": {
       "createdBy": "bd-388n",
       "modifiedBy": [
-        "bd-388n"
+        "bd-388n",
+        "bd-wivg"
       ],
       "governedBy": [
         "mcp-config-integrity"
@@ -10505,14 +10552,16 @@
         "bd-ew6j",
         "bd-tysx",
         "bd-ncix",
-        "bd-qsua"
+        "bd-qsua",
+        "bd-wivg"
       ],
       "governedBy": [
         "mcp-wrapper-safety",
         "skill-dependency-resolution",
         "2026-12-02-skill-cache-request-contracts",
         "skill-frontmatter-discovery",
-        "skill-metadata-runtime-validation"
+        "skill-metadata-runtime-validation",
+        "mcp-config-integrity"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -10730,9 +10779,12 @@
     },
     "cli/src/commands/mcp.ts": {
       "createdBy": "bd-ew6j",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-wivg"
+      ],
       "governedBy": [
-        "mcp-wrapper-safety"
+        "mcp-wrapper-safety",
+        "mcp-config-integrity"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10745,14 +10797,16 @@
         "bd-tysx",
         "bd-ncix",
         "bd-0wh3",
-        "bd-qsua"
+        "bd-qsua",
+        "bd-wivg"
       ],
       "governedBy": [
         "mcp-wrapper-safety",
         "skill-dependency-resolution",
         "2026-12-02-skill-cache-request-contracts",
         "skill-frontmatter-discovery",
-        "skill-metadata-runtime-validation"
+        "skill-metadata-runtime-validation",
+        "mcp-config-integrity"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11787,6 +11841,72 @@
         "augment-extensions-workflow.md",
         "coordination-system.md"
       ]
+    },
+    "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/.openspec.yaml": {
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "createdBy": "bd-wivg"
+    },
+    "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/README.md": {
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "createdBy": "bd-wivg"
+    },
+    "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/proposal.md": {
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "createdBy": "bd-wivg"
+    },
+    "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/design.md": {
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "createdBy": "bd-wivg"
+    },
+    "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/specs/mcp-config-integrity/spec.md": {
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "createdBy": "bd-wivg"
+    },
+    "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/tasks.md": {
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "createdBy": "bd-wivg"
     }
   }
 }

@@ -21,8 +21,17 @@ import {
   MCP_WRAPPER_ALREADY_EXISTS_MESSAGE,
   MCP_WRAPPER_SAVE_FAILURE_MESSAGE,
   MCP_WRAPPER_UNREPRESENTABLE_NAME_MESSAGE,
+  UNSUPPORTED_MCP_TRANSPORT_MESSAGE,
   MCPServerConfig
 } from '../utils/mcp-integration';
+import { parseSkillCliArguments } from '../utils/skill-system';
+
+const MCP_ADD_UNTERMINATED_QUOTE_MESSAGE =
+  'MCP server not added: arguments contain an unterminated quote.';
+const MCP_ADD_INVALID_ENV_MESSAGE =
+  'MCP server not added: --env must be a JSON object with string values.';
+const MCP_ADD_NOT_SAVED_MESSAGE =
+  'MCP server was not saved; the existing configuration was retained.';
 
 function formatError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -35,6 +44,69 @@ function hasErrorCode(error: unknown, code: string): boolean {
     'code' in error &&
     (error as NodeJS.ErrnoException).code === code
   );
+}
+
+function parseMCPAddArguments(value: string | undefined): string[] | undefined {
+  if (value === undefined) {
+    return undefined;
+  }
+
+  try {
+    return parseSkillCliArguments(value);
+  } catch {
+    throw new Error(MCP_ADD_UNTERMINATED_QUOTE_MESSAGE);
+  }
+}
+
+function isStringMap(value: unknown): value is Record<string, string> {
+  return typeof value === 'object'
+    && value !== null
+    && !Array.isArray(value)
+    && Object.getPrototypeOf(value) === Object.prototype
+    && Object.values(value).every(entry => typeof entry === 'string');
+}
+
+function parseMCPAddEnvironment(value: string | undefined): Record<string, string> | undefined {
+  if (value === undefined) {
+    return undefined;
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(value);
+  } catch {
+    throw new Error(MCP_ADD_INVALID_ENV_MESSAGE);
+  }
+
+  if (!isStringMap(parsed)) {
+    throw new Error(MCP_ADD_INVALID_ENV_MESSAGE);
+  }
+
+  return parsed;
+}
+
+function safeMCPAddFailure(error: unknown): string {
+  const message = formatError(error);
+
+  if (message === MCP_CONFIG_READ_FAILURE_MESSAGE
+    || message === UNSUPPORTED_MCP_TRANSPORT_MESSAGE) {
+    return message;
+  }
+
+  const knownWriteFailure = [
+    'configuration validation',
+    'configuration serialization',
+    'configuration directory creation',
+    'destination metadata read',
+    'temporary file write',
+    'atomic rename'
+  ].some(stage => message === `MCP configuration could not be saved during ${stage}; no changes were saved.`);
+
+  if (knownWriteFailure) {
+    return `${message} ${MCP_ADD_NOT_SAVED_MESSAGE}`;
+  }
+
+  return MCP_ADD_NOT_SAVED_MESSAGE;
 }
 
 function safeMCPWrapperError(error: unknown): string {
@@ -163,12 +235,14 @@ export async function mcpAddCommand(
   } = {}
 ): Promise<void> {
   try {
+    const args = parseMCPAddArguments(options.args);
+    const env = parseMCPAddEnvironment(options.env);
     const config: MCPServerConfig = {
       name,
       command,
-      transport: options.transport || 'stdio',
-      args: options.args ? options.args.split(' ') : undefined,
-      env: options.env ? JSON.parse(options.env) : undefined
+      transport: (options.transport || 'stdio') as MCPServerConfig['transport'],
+      args,
+      env
     };
 
     addMCPServer(config);
@@ -177,7 +251,12 @@ export async function mcpAddCommand(
     console.log(chalk.gray(`  Command: ${command}`));
     console.log(chalk.gray(`  Transport: ${config.transport}`));
   } catch (error) {
-    console.error(chalk.red(`Error adding MCP server: ${formatError(error)}`));
+    const message = formatError(error);
+    if (message === MCP_ADD_UNTERMINATED_QUOTE_MESSAGE || message === MCP_ADD_INVALID_ENV_MESSAGE) {
+      console.error(chalk.red(message));
+    } else {
+      console.error(chalk.red(`Error adding MCP server: ${safeMCPAddFailure(error)}`));
+    }
     process.exit(1);
   }
 }

@@ -262,18 +262,14 @@ function hasControlCharacters(value: string): boolean {
 }
 
 /**
- * Parse a skill CLI command into an executable and literal argv.
+ * Parse a command argument string into literal argv.
  *
- * This tokenizer only treats whitespace and quote characters as structure.
- * Shell operators such as `&&` and `|` remain plain arguments.
+ * Whitespace separates tokens outside quotes. Single and double quotes group
+ * text and are removed; an empty quoted string preserves an empty argument.
+ * Inside double quotes, backslash escapes only a double quote or backslash.
+ * This parser never evaluates shell operators, substitutions, or variables.
  */
-export function parseSkillCliCommand(cliCommand: string): ParsedSkillCliCommand {
-  const input = cliCommand.trim();
-
-  if (input.length === 0) {
-    throw new Error('CLI command is empty');
-  }
-
+export function parseSkillCliArguments(input: string): string[] {
   const tokens: string[] = [];
   let current = '';
   let quote: '"' | "'" | null = null;
@@ -342,14 +338,29 @@ export function parseSkillCliCommand(cliCommand: string): ParsedSkillCliCommand 
   }
 
   if (escaping) {
-    throw new Error('CLI command ends with an incomplete escape sequence');
+    throw new Error('CLI arguments end with an incomplete escape sequence');
   }
 
   if (quote) {
-    throw new Error(`CLI command has an unterminated ${quote === '"' ? 'double' : 'single'} quote`);
+    throw new Error(`CLI arguments contain an unterminated ${quote === '"' ? 'double' : 'single'} quote`);
   }
 
   pushToken();
+
+  return tokens;
+}
+
+/**
+ * Parse a skill CLI command into an executable and literal argv.
+ */
+export function parseSkillCliCommand(cliCommand: string): ParsedSkillCliCommand {
+  const input = cliCommand.trim();
+
+  if (input.length === 0) {
+    throw new Error('CLI command is empty');
+  }
+
+  const tokens = parseSkillCliArguments(input);
 
   if (tokens.length === 0 || tokens[0].length === 0) {
     throw new Error('CLI command must name an executable');

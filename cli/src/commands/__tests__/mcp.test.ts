@@ -140,6 +140,133 @@ describe('MCP Commands', () => {
       expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('Added MCP server'));
     });
 
+    it('preserves quoted paths and literal metacharacters in argv', async () => {
+      (mcpIntegration.addMCPServer as jest.Mock).mockImplementation();
+
+      await mcpCommands.mcpAddCommand('new-server', 'node', {
+        args: '"C:\\Program Files\\server.js" --flag "" "a & b" "|" "$HOME"',
+        env: JSON.stringify({ SERVER_MODE: 'safe' })
+      });
+
+      expect(mcpIntegration.addMCPServer).toHaveBeenCalledWith(expect.objectContaining({
+        name: 'new-server',
+        command: 'node',
+        transport: 'stdio',
+        args: ['C:\\Program Files\\server.js', '--flag', '', 'a & b', '|', '$HOME'],
+        env: { SERVER_MODE: 'safe' }
+      }));
+    });
+
+    it('rejects unterminated arguments before saving and preserves an existing registration', async () => {
+      const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-mcp-add-quote-'));
+      writeMCPServerConfig(repoRoot, 'existing');
+      const configFile = path.join(repoRoot, '.augment', 'mcp', 'servers.json');
+      const originalBytes = fs.readFileSync(configFile, 'utf-8');
+      const cwdSpy = jest.spyOn(process, 'cwd').mockReturnValue(repoRoot);
+
+      try {
+        await mcpCommands.mcpAddCommand('existing', 'node', { args: '"C:\\Program Files\\server.js' });
+
+        expect(consoleErrorSpy).toHaveBeenCalledWith(
+          'MCP server not added: arguments contain an unterminated quote.'
+        );
+        expect(mcpIntegration.addMCPServer).not.toHaveBeenCalled();
+        expect(fs.readFileSync(configFile, 'utf-8')).toBe(originalBytes);
+        expect(processExitSpy).toHaveBeenCalledWith(1);
+      } finally {
+        cwdSpy.mockRestore();
+        fs.rmSync(repoRoot, { recursive: true, force: true });
+      }
+    });
+
+    it.each([
+      ['malformed JSON', '{"TOKEN":"private-env-value", invalid}'],
+      ['array', '[]'],
+      ['null', 'null'],
+      ['non-string value', '{"TOKEN":123}']
+    ])('rejects %s env values without mutation or input excerpts', async (_caseName, env) => {
+      (mcpIntegration.addMCPServer as jest.Mock).mockImplementation();
+
+      await mcpCommands.mcpAddCommand('new-server', 'node', { env });
+
+      const diagnostics = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
+      expect(diagnostics).toContain('MCP server not added: --env must be a JSON object with string values.');
+      expect(diagnostics).not.toContain(env);
+      expect(diagnostics).not.toContain('private-env-value');
+      expect(mcpIntegration.addMCPServer).not.toHaveBeenCalled();
+      expect(processExitSpy).toHaveBeenCalledWith(1);
+    });
+
+    it('rejects invalid env edits without changing the existing registration', async () => {
+      const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-mcp-add-env-'));
+      writeMCPServerConfig(repoRoot, 'existing');
+      const configFile = path.join(repoRoot, '.augment', 'mcp', 'servers.json');
+      const originalBytes = fs.readFileSync(configFile, 'utf-8');
+      const cwdSpy = jest.spyOn(process, 'cwd').mockReturnValue(repoRoot);
+
+      try {
+        await mcpCommands.mcpAddCommand('existing', 'python', {
+          args: '"C:\\Program Files\\server.py"',
+          env: '{"TOKEN":false}'
+        });
+
+        expect(mcpIntegration.addMCPServer).not.toHaveBeenCalled();
+        expect(fs.readFileSync(configFile, 'utf-8')).toBe(originalBytes);
+        expect(consoleErrorSpy).toHaveBeenCalledWith(
+          'MCP server not added: --env must be a JSON object with string values.'
+        );
+      } finally {
+        cwdSpy.mockRestore();
+        fs.rmSync(repoRoot, { recursive: true, force: true });
+      }
+    });
+
+    it('sanitizes unexpected save errors and says the server was not saved', async () => {
+      (mcpIntegration.addMCPServer as jest.Mock).mockImplementation(() => {
+        throw new Error('RAW_PERSISTENCE_ERROR private-env-value');
+      });
+
+      await mcpCommands.mcpAddCommand('new-server', 'node', {
+        env: JSON.stringify({ TOKEN: 'private-env-value' })
+      });
+
+      const diagnostics = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
+      expect(diagnostics).toContain('MCP server was not saved; the existing configuration was retained.');
+      expect(diagnostics).not.toContain('RAW_PERSISTENCE_ERROR');
+      expect(diagnostics).not.toContain('private-env-value');
+      expect(processExitSpy).toHaveBeenCalledWith(1);
+    });
+
+    it('reports an atomic save failure safely and retains the previous configuration', async () => {
+      const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-mcp-add-save-'));
+      writeMCPServerConfig(repoRoot, 'existing');
+      const configFile = path.join(repoRoot, '.augment', 'mcp', 'servers.json');
+      const originalBytes = fs.readFileSync(configFile, 'utf-8');
+      const cwdSpy = jest.spyOn(process, 'cwd').mockReturnValue(repoRoot);
+      const actualIntegration = jest.requireActual('../../utils/mcp-integration') as typeof mcpIntegration;
+      (mcpIntegration.addMCPServer as jest.Mock).mockImplementation(() => {
+        throw new actualIntegration.MCPConfigWriteError('atomic rename');
+      });
+
+      try {
+        await mcpCommands.mcpAddCommand('new-server', 'node', {
+          args: '"C:\\Program Files\\server.js"',
+          env: JSON.stringify({ TOKEN: 'private-env-value' })
+        });
+
+        const diagnostics = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
+        expect(diagnostics).toContain('atomic rename');
+        expect(diagnostics).toContain('MCP server was not saved; the existing configuration was retained.');
+        expect(diagnostics).not.toContain('private-env-value');
+        expect(fs.readFileSync(configFile, 'utf-8')).toBe(originalBytes);
+        expect(fs.readdirSync(path.dirname(configFile))).toEqual(['servers.json']);
+        expect(processExitSpy).toHaveBeenCalledWith(1);
+      } finally {
+        cwdSpy.mockRestore();
+        fs.rmSync(repoRoot, { recursive: true, force: true });
+      }
+    });
+
     it('should reject HTTP transport with a clear message', async () => {
       (mcpIntegration.addMCPServer as jest.Mock).mockImplementation(() => {
         throw new Error('HTTP transport is not yet supported, use stdio');

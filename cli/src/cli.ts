@@ -551,7 +551,15 @@ mcpCommand
 mcpCommand
   .command('add <name> <command>')
   .description('Add MCP server configuration (stdio only)')
-  .option('--args <args>', 'Command arguments (space-separated)')
+  .option(
+    '--args <args>',
+    [
+      'Literal argv: whitespace separates outside quotes; single/double quotes group text and are removed; empty quotes keep an empty argument.',
+      'Inside double quotes, backslash escapes only a double quote or backslash; double a final backslash before closing.',
+      'Shell operators and substitutions stay literal; unterminated quotes fail before saving.',
+      'Example: --args \'"C:\\Program Files\\server.js" --flag\''
+    ].join(' ')
+  )
   .option('--transport <type>', 'Transport type (stdio only)', 'stdio')
   .option('--env <json>', 'Environment variables (JSON)')
   .action(mcpAddCommand);

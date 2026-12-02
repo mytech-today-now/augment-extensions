@@ -468,6 +468,54 @@ describe('MCP integration transport handling', () => {
     );
   });
 
+  it('persists literal argv and passes it unchanged to spawnCommand', async () => {
+    const repoRoot = newTempRoot();
+    const command = 'C:\\Program Files\\node.exe';
+    const args = [
+      'C:\\Program Files\\server.js',
+      '--flag',
+      '',
+      'C:\\Program Files\\',
+      'say "hello"',
+      'a & b',
+      '|',
+      '$HOME',
+      '$(touch-marker)'
+    ];
+    const env = { SERVER_MODE: 'safe', SERVER_PATH: 'C:\\Program Files\\server.js' };
+    addMCPServer({
+      name: 'argv-server',
+      command,
+      args,
+      env,
+      transport: 'stdio'
+    }, repoRoot);
+
+    const saved = loadMCPConfigs(repoRoot).find(server => server.name === 'argv-server');
+    expect(saved).toEqual({ name: 'argv-server', command, args, env, transport: 'stdio' });
+    expect(fs.existsSync(path.join(repoRoot, '.augment', 'mcp', 'servers.json'))).toBe(true);
+
+    const child = createMockChildProcess();
+    mockSpawn.mockReturnValue(child as any);
+    const resultPromise = executeMCPCommand('argv-server', 'tasks/list', {}, repoRoot);
+    child.stdout.emit(
+      'data',
+      Buffer.from(JSON.stringify({ jsonrpc: '2.0', id: 1, result: { ok: true } }) + '\n')
+    );
+    child.emit('close', 0, null);
+
+    await expect(resultPromise).resolves.toEqual({ ok: true });
+    expect(mockSpawn).toHaveBeenCalledWith(
+      command,
+      args,
+      expect.objectContaining({
+        stdio: ['pipe', 'pipe', 'pipe'],
+        env: expect.objectContaining(env)
+      })
+    );
+    expect(mockSpawn.mock.calls[0][2]).not.toHaveProperty('shell', true);
+  });
+
   it('times out slow MCP execution and truncates noisy output', async () => {
     const repoRoot = newTempRoot();
     writeServersConfig(repoRoot, [

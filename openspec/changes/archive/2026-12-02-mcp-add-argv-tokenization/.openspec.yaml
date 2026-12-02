@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-02
+goal: Preserve literal argv values across MCP configuration on Windows, macOS,
+  and Linux.

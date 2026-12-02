@@ -10,6 +10,7 @@ import {
   parseSkill,
   parseSkillContent,
   validateSkillMetadata,
+  parseSkillCliArguments,
   parseSkillCliCommand,
   discoverSkills,
   discoverSkillsWithDiagnostics,
@@ -419,6 +420,22 @@ PRIVATE SKILL BODY`);
           'two words'
         ]
       });
+    });
+
+    it.each([
+      ['quoted Windows path', '"C:\\Program Files\\server.js" --flag', ['C:\\Program Files\\server.js', '--flag']],
+      ["quoted Unix path", "'/opt/My Tools/server.js' --flag", ['/opt/My Tools/server.js', '--flag']],
+      ['repeated whitespace', 'alpha  \t\t beta \n gamma', ['alpha', 'beta', 'gamma']],
+      ['escaped quotes', '--message "say \\"hi\\""', ['--message', 'say "hi"']],
+      ['empty argument', 'before "" after', ['before', '', 'after']],
+      ['trailing backslash', '"C:\\Program Files\\\\"', ['C:\\Program Files\\']],
+      ['literal shell metacharacters', '&& | $HOME $(touch-marker)', ['&&', '|', '$HOME', '$(touch-marker)']]
+    ])('parses %s as exact literal argv', (_caseName, input, expected) => {
+      expect(parseSkillCliArguments(input)).toEqual(expected);
+    });
+
+    it.each(['"unterminated', "'unterminated"])('rejects malformed quoting in %s', input => {
+      expect(() => parseSkillCliArguments(input)).toThrow('unterminated');
     });
 
     it('should reject malformed cli commands', () => {

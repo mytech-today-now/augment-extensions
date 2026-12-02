@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-02T04:56:38.491Z",
+  "lastUpdated": "2026-12-02T14:24:02.297Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -1142,6 +1142,31 @@
         "openspec/changes/archive/2026-12-01-bounded-command-help-capture/specs/cli-runtime/spec.md",
         "openspec/changes/archive/2026-12-01-bounded-command-help-capture/design.md",
         "openspec/changes/archive/2026-12-01-bounded-command-help-capture/tasks.md"
+      ],
+      "dependencies": []
+    },
+    "code-analysis": {
+      "path": "openspec/specs/code-analysis/spec.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-pyjv"
+      ],
+      "relatedRules": [],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/analysis/types.ts",
+        "cli/src/analysis/pattern-analyzer.ts",
+        "cli/src/commands/code-analysis.ts",
+        "cli/src/commands/__tests__/code-analysis.test.ts",
+        "cli/src/cli.ts",
+        "skills/analysis/code-analysis.md",
+        "openspec/changes/archive/2026-12-02-bounded-code-analysis/.openspec.yaml",
+        "openspec/changes/archive/2026-12-02-bounded-code-analysis/proposal.md",
+        "openspec/changes/archive/2026-12-02-bounded-code-analysis/specs/code-analysis/spec.md",
+        "openspec/changes/archive/2026-12-02-bounded-code-analysis/design.md",
+        "openspec/changes/archive/2026-12-02-bounded-code-analysis/tasks.md",
+        "openspec/specs/code-analysis/spec.md"
       ],
       "dependencies": []
     }
@@ -4035,6 +4060,31 @@
         "openspec/changes/archive/2026-12-01-bounded-command-help-capture/tasks.md"
       ],
       "dependencies": []
+    },
+    "bd-pyjv": {
+      "title": "Directory analysis traverses vendor and generated trees without bounds",
+      "status": "closed",
+      "relatedSpecs": [
+        "code-analysis"
+      ],
+      "relatedRules": [],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/analysis/types.ts",
+        "cli/src/analysis/pattern-analyzer.ts",
+        "cli/src/commands/code-analysis.ts",
+        "cli/src/commands/__tests__/code-analysis.test.ts",
+        "cli/src/cli.ts",
+        "skills/analysis/code-analysis.md",
+        "openspec/changes/archive/2026-12-02-bounded-code-analysis/.openspec.yaml",
+        "openspec/changes/archive/2026-12-02-bounded-code-analysis/proposal.md",
+        "openspec/changes/archive/2026-12-02-bounded-code-analysis/specs/code-analysis/spec.md",
+        "openspec/changes/archive/2026-12-02-bounded-code-analysis/design.md",
+        "openspec/changes/archive/2026-12-02-bounded-code-analysis/tasks.md",
+        "openspec/specs/code-analysis/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -6520,7 +6570,8 @@
         "bd-fa9h",
         "bd-ilua",
         "bd-b9h2",
-        "bd-bgf3"
+        "bd-bgf3",
+        "bd-pyjv"
       ],
       "governedBy": [
         "workflows/decision-layer",
@@ -6528,7 +6579,8 @@
         "automatic-module-context",
         "cli-version",
         "jev-init-onboarding",
-        "coordination-sync"
+        "coordination-sync",
+        "code-analysis"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -6880,7 +6932,8 @@
         "bd-be3e",
         "bd-tfd8",
         "bd-tysx",
-        "bd-in7s"
+        "bd-in7s",
+        "bd-pyjv"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6904,7 +6957,8 @@
         "archive-restoration",
         "cli-upgrade",
         "skill-dependency-resolution",
-        "bounded-command-help-capture"
+        "bounded-command-help-capture",
+        "code-analysis"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -7426,7 +7480,8 @@
         "bd-be3e",
         "bd-tfd8",
         "bd-tysx",
-        "bd-in7s"
+        "bd-in7s",
+        "bd-pyjv"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7446,7 +7501,8 @@
         "archive-restoration",
         "cli-upgrade",
         "skill-dependency-resolution",
-        "bounded-command-help-capture"
+        "bounded-command-help-capture",
+        "code-analysis"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -10394,9 +10450,12 @@
     "skills/analysis/code-analysis.md": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-0wh3"
+        "bd-0wh3",
+        "bd-pyjv"
       ],
-      "governedBy": [],
+      "governedBy": [
+        "code-analysis"
+      ],
       "rulesApplied": []
     },
     "skills/generation/add-mcp-skill.md": {
@@ -11145,6 +11204,94 @@
         "module-development.md",
         "no-em-dash.md"
       ]
+    },
+    "cli/src/analysis/types.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-pyjv"
+      ],
+      "governedBy": [
+        "code-analysis"
+      ],
+      "rulesApplied": []
+    },
+    "cli/src/analysis/pattern-analyzer.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-pyjv"
+      ],
+      "governedBy": [
+        "code-analysis"
+      ],
+      "rulesApplied": []
+    },
+    "cli/src/commands/code-analysis.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-pyjv"
+      ],
+      "governedBy": [
+        "code-analysis"
+      ],
+      "rulesApplied": []
+    },
+    "cli/src/commands/__tests__/code-analysis.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-pyjv"
+      ],
+      "governedBy": [
+        "code-analysis"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/archive/2026-12-02-bounded-code-analysis/.openspec.yaml": {
+      "createdBy": "bd-pyjv",
+      "modifiedBy": null,
+      "governedBy": [
+        "code-analysis"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/archive/2026-12-02-bounded-code-analysis/proposal.md": {
+      "createdBy": "bd-pyjv",
+      "modifiedBy": null,
+      "governedBy": [
+        "code-analysis"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/archive/2026-12-02-bounded-code-analysis/specs/code-analysis/spec.md": {
+      "createdBy": "bd-pyjv",
+      "modifiedBy": null,
+      "governedBy": [
+        "code-analysis"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/archive/2026-12-02-bounded-code-analysis/design.md": {
+      "createdBy": "bd-pyjv",
+      "modifiedBy": null,
+      "governedBy": [
+        "code-analysis"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/archive/2026-12-02-bounded-code-analysis/tasks.md": {
+      "createdBy": "bd-pyjv",
+      "modifiedBy": null,
+      "governedBy": [
+        "code-analysis"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/specs/code-analysis/spec.md": {
+      "createdBy": "bd-pyjv",
+      "modifiedBy": null,
+      "governedBy": [
+        "code-analysis"
+      ],
+      "rulesApplied": []
     }
   }
 }

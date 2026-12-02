@@ -103,6 +103,8 @@ export interface AnalysisSummary {
 export interface AnalysisResult {
   summary: AnalysisSummary;
   issues: AnalysisIssue[];
+  partial?: boolean;
+  warnings?: string[];
   complexity?: FileComplexityAnalysis[];
   dependencies?: DependencyAnalysis[];
   security?: SecurityVulnerability[];

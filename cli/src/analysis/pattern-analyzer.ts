@@ -15,7 +15,7 @@ interface PatternSample {
 const FUNCTION_NODE_TYPES = new Set(['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression']);
 const DUPLICATE_FUNCTION_BODY_PATTERN = 'duplicate-function-body';
 
-export function analyzePatterns(files: string[]): PatternDetection[] {
+export function analyzePatterns(files: string[], onFailure?: (file: string) => void): PatternDetection[] {
   const samples: PatternSample[] = [];
 
   for (const file of files) {
@@ -23,6 +23,7 @@ export function analyzePatterns(files: string[]): PatternDetection[] {
       const { ast, sourceCode } = parseFile(file);
       samples.push(...collectPatternSamples(ast, file, sourceCode));
     } catch (error) {
+      onFailure?.(file);
       console.warn(chalk.yellow(`Warning: Failed to analyze patterns for ${file}: ${String(error)}`));
     }
   }

@@ -22,6 +22,58 @@ import {
 
 const SUPPORTED_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx']);
 const SEVERITY_ORDER: Severity[] = ['low', 'medium', 'high', 'critical'];
+const MAX_ANALYSIS_FILES = 1000;
+const MAX_ANALYSIS_BYTES = 10 * 1024 * 1024;
+const ANALYSIS_LIMIT_WARNING = 'Analysis stopped at the configured limit; results are partial.';
+const PARTIAL_COVERAGE_WARNING =
+  'Skipped inputs may contain findings; do not treat this as complete security coverage.';
+const EXCLUDED_DIRECTORIES = new Set([
+  'node_modules',
+  'vendor',
+  'vendor_modules',
+  'generated',
+  '.git',
+  '.augment',
+  '.beads',
+  '.codegraph',
+  '.codex',
+  '.vscode',
+  '.idea',
+  'dist',
+  'build',
+  'out',
+  'target',
+  'coverage',
+  '.nyc_output',
+  'tmp',
+  'temp',
+  '.next',
+  '.nuxt',
+  '.output',
+  '.turbo',
+  '.cache',
+  '.parcel-cache',
+  '.svelte-kit'
+]);
+
+interface CollectionState {
+  files: Set<string>;
+  totalBytes: number;
+  partial: boolean;
+  stopped: boolean;
+  warnings: Set<string>;
+}
+
+interface AnalysisDiagnostics {
+  partial: boolean;
+  warnings: Set<string>;
+}
+
+interface FileCollection {
+  files: string[];
+  partial: boolean;
+  warnings: string[];
+}
 
 export async function codeAnalysisCommand(options: AnalysisOptions): Promise<void> {
   try {
@@ -30,14 +82,20 @@ export async function codeAnalysisCommand(options: AnalysisOptions): Promise<voi
       process.exit(1);
     }
 
-    const files = await getFilesToAnalyze(options);
-    if (files.length === 0) {
+    const collection = await getFilesToAnalyze(options);
+    if (collection.files.length === 0 && !collection.partial) {
       console.log(chalk.yellow('No files found to analyze'));
       return;
     }
 
-    console.log(chalk.blue(`\n🔍 Analyzing ${files.length} file(s)...\n`));
-    const result = await performAnalysis(files, options);
+    const progress = chalk.blue(`\n🔍 Analyzing ${collection.files.length} file(s)...\n`);
+    if (options.format === 'json') {
+      console.error(progress);
+    } else {
+      console.log(progress);
+    }
+
+    const result = performAnalysis(collection.files, options, collection);
     outputResults(result, options);
   } catch (error) {
     console.error(chalk.red(`Error during analysis: ${String(error)}`));
@@ -45,29 +103,41 @@ export async function codeAnalysisCommand(options: AnalysisOptions): Promise<voi
   }
 }
 
-async function getFilesToAnalyze(options: AnalysisOptions): Promise<string[]> {
-  const files = new Set<string>();
+async function getFilesToAnalyze(options: AnalysisOptions): Promise<FileCollection> {
+  const state: CollectionState = {
+    files: new Set<string>(),
+    totalBytes: 0,
+    partial: false,
+    stopped: false,
+    warnings: new Set<string>()
+  };
 
-  if (options.file && fs.existsSync(options.file) && fs.statSync(options.file).isFile()) {
-    files.add(path.resolve(options.file));
+  if (options.file) {
+    await addExplicitFile(options.file, state);
   }
 
-  if (options.dir && fs.existsSync(options.dir) && fs.statSync(options.dir).isDirectory()) {
-    for (const file of collectFilesRecursively(path.resolve(options.dir))) {
-      files.add(file);
-    }
+  if (options.dir) {
+    const directory = path.resolve(options.dir);
+    await requireExplicitDirectory(directory, options.dir);
+    await collectFilesRecursively(directory, state, undefined, true);
   }
 
   if (options.pattern) {
-    for (const file of resolvePatternFiles(options.pattern)) {
-      files.add(file);
-    }
+    await resolvePatternFiles(options.pattern, state);
   }
 
-  return Array.from(files);
+  return {
+    files: Array.from(state.files).sort(comparePaths),
+    partial: state.partial,
+    warnings: Array.from(state.warnings)
+  };
 }
 
-async function performAnalysis(files: string[], options: AnalysisOptions): Promise<AnalysisResult> {
+function performAnalysis(files: string[], options: AnalysisOptions, collection: FileCollection): AnalysisResult {
+  const diagnostics: AnalysisDiagnostics = {
+    partial: collection.partial,
+    warnings: new Set(collection.warnings)
+  };
   const result: AnalysisResult = {
     summary: {
       filesAnalyzed: files.length,
@@ -82,26 +152,28 @@ async function performAnalysis(files: string[], options: AnalysisOptions): Promi
 
   switch (options.type) {
     case 'complexity':
-      result.complexity = analyzeComplexity(files);
+      result.complexity = analyzeComplexity(files, diagnostics);
       result.issues = complexityToIssues(result.complexity, options.severity);
       break;
     case 'security':
-      result.security = analyzeSecurity(files);
+      result.security = analyzeSecurity(files, diagnostics);
       result.issues = securityToIssues(result.security, options.severity);
       break;
     case 'dependencies':
-      result.dependencies = analyzeDeps(files);
+      result.dependencies = analyzeDeps(files, diagnostics);
       result.issues = dependenciesToIssues(result.dependencies, options.severity);
       break;
     case 'patterns':
-      result.patterns = analyzePatterns(files);
+      result.patterns = analyzePatterns(files, () => {
+        markPartial(diagnostics, 'One or more selected files could not be analyzed; results are partial.');
+      });
       result.issues = patternsToIssues(result.patterns, options.severity);
       break;
     case 'quality':
     default:
-      result.complexity = analyzeComplexity(files);
-      result.security = analyzeSecurity(files);
-      result.dependencies = analyzeDeps(files);
+      result.complexity = analyzeComplexity(files, diagnostics);
+      result.security = analyzeSecurity(files, diagnostics);
+      result.dependencies = analyzeDeps(files, diagnostics);
       result.issues = [
         ...complexityToIssues(result.complexity, options.severity),
         ...securityToIssues(result.security, options.severity),
@@ -111,51 +183,60 @@ async function performAnalysis(files: string[], options: AnalysisOptions): Promi
   }
 
   updateSummary(result);
+  if (diagnostics.partial) {
+    markPartial(diagnostics, PARTIAL_COVERAGE_WARNING);
+    result.partial = true;
+    result.warnings = Array.from(diagnostics.warnings);
+  }
   return result;
 }
 
-function analyzeComplexity(files: string[]): FileComplexityAnalysis[] {
+function analyzeComplexity(files: string[], diagnostics: AnalysisDiagnostics): FileComplexityAnalysis[] {
   const results: FileComplexityAnalysis[] = [];
 
   for (const file of files) {
     try {
       results.push(analyzeFileComplexity(file));
-    } catch (error) {
-      console.warn(chalk.yellow(`Warning: Failed to analyze ${file}: ${String(error)}`));
+    } catch {
+      markPartial(diagnostics, 'One or more selected files could not be analyzed; results are partial.');
     }
   }
 
   return results;
 }
 
-function analyzeSecurity(files: string[]): SecurityVulnerability[] {
+function analyzeSecurity(files: string[], diagnostics: AnalysisDiagnostics): SecurityVulnerability[] {
   const results: SecurityVulnerability[] = [];
 
   for (const file of files) {
     try {
       results.push(...scanFile(file));
-    } catch (error) {
-      console.warn(chalk.yellow(`Warning: Failed to scan ${file}: ${String(error)}`));
+    } catch {
+      markPartial(diagnostics, 'One or more selected files could not be analyzed; results are partial.');
     }
   }
 
   return results;
 }
 
-function analyzeDeps(files: string[]): DependencyAnalysis[] {
+function analyzeDeps(files: string[], diagnostics: AnalysisDiagnostics): DependencyAnalysis[] {
   const results: DependencyAnalysis[] = [];
 
   for (const file of files) {
     try {
       results.push(analyzeDependencies(file));
-    } catch (error) {
-      console.warn(chalk.yellow(`Warning: Failed to analyze dependencies for ${file}: ${String(error)}`));
+    } catch {
+      markPartial(diagnostics, 'One or more selected files could not be analyzed; results are partial.');
     }
   }
 
-  const circularDeps = detectCircularDependencies(files);
-  if (circularDeps.length > 0 && results.length > 0) {
-    results[0].circularDependencies = circularDeps;
+  try {
+    const circularDeps = detectCircularDependencies(files);
+    if (circularDeps.length > 0 && results.length > 0) {
+      results[0].circularDependencies = circularDeps;
+    }
+  } catch {
+    markPartial(diagnostics, 'One or more selected files could not be analyzed; results are partial.');
   }
 
   return results;
@@ -315,6 +396,8 @@ function outputText(result: AnalysisResult): void {
     }
   }
 
+  outputTextDiagnostics(result);
+
   console.log(chalk.gray(`\n${'─'.repeat(50)}\n`));
 }
 
@@ -342,6 +425,26 @@ function outputMarkdown(result: AnalysisResult): void {
       console.log('');
     }
   }
+
+  if (result.partial && result.warnings) {
+    console.log('\n## Partial Results\n');
+    for (const warning of result.warnings) {
+      console.log(`- **Warning**: ${warning}`);
+    }
+    console.log('- **Recovery**: Press Ctrl+C to cancel, or use `--file <path>` to analyze a narrower scope.');
+  }
+}
+
+function outputTextDiagnostics(result: AnalysisResult): void {
+  if (!result.partial || !result.warnings) {
+    return;
+  }
+
+  console.log(chalk.yellow('\nPartial results:'));
+  for (const warning of result.warnings) {
+    console.log(chalk.yellow(`- ${warning}`));
+  }
+  console.log(chalk.gray('Use --file <path> for a narrower scan, or press Ctrl+C to cancel.'));
 }
 
 function getSeverityColor(severity: Severity): (text: string) => string {
@@ -372,38 +475,181 @@ function getSeverityIcon(severity: Severity): string {
   }
 }
 
-function collectFilesRecursively(directory: string): string[] {
-  const files: string[] = [];
+async function addExplicitFile(file: string, state: CollectionState): Promise<void> {
+  const resolved = path.resolve(file);
+  let stats: fs.Stats;
 
-  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+  try {
+    stats = await fs.promises.stat(resolved);
+  } catch (error) {
+    throw new Error(`Cannot read explicitly requested file "${file}" (${getErrorCode(error)}).`);
+  }
+
+  if (!stats.isFile()) {
+    throw new Error(`Explicitly requested path "${file}" is not a file.`);
+  }
+
+  await addFile(resolved, state);
+}
+
+async function requireExplicitDirectory(directory: string, requestedPath: string): Promise<void> {
+  let stats: fs.Stats;
+
+  try {
+    stats = await fs.promises.lstat(directory);
+  } catch (error) {
+    throw new Error(`Cannot read explicitly requested directory "${requestedPath}" (${getErrorCode(error)}).`);
+  }
+
+  if (!stats.isDirectory()) {
+    throw new Error(`Explicitly requested analysis root "${requestedPath}" is not a readable directory.`);
+  }
+}
+
+async function addFile(file: string, state: CollectionState): Promise<void> {
+  const resolved = path.resolve(file);
+  if (state.stopped || state.files.has(resolved)) {
+    return;
+  }
+
+  let stats: fs.Stats;
+  try {
+    stats = await fs.promises.stat(resolved);
+  } catch {
+    markPartial(state, 'Skipped an unreadable file; results are partial.');
+    return;
+  }
+
+  if (!stats.isFile()) {
+    return;
+  }
+
+  if (state.files.size >= MAX_ANALYSIS_FILES || stats.size > MAX_ANALYSIS_BYTES - state.totalBytes) {
+    state.stopped = true;
+    markPartial(state, ANALYSIS_LIMIT_WARNING);
+    return;
+  }
+
+  state.files.add(resolved);
+  state.totalBytes += stats.size;
+}
+
+async function collectFilesRecursively(
+  directory: string,
+  state: CollectionState,
+  matcher?: RegExp,
+  isRequestedRoot = false
+): Promise<void> {
+  if (state.stopped) {
+    return;
+  }
+
+  let entries: fs.Dirent[];
+  try {
+    entries = await fs.promises.readdir(directory, { withFileTypes: true });
+  } catch (error) {
+    if (isRequestedRoot) {
+      throw new Error(`Cannot read explicitly requested analysis root "${directory}" (${getErrorCode(error)}).`);
+    }
+    markPartial(state, 'Skipped an unreadable subtree; results are partial.');
+    return;
+  }
+
+  entries.sort((left, right) => comparePaths(left.name, right.name));
+
+  for (const entry of entries) {
+    if (state.stopped) {
+      return;
+    }
+
     const fullPath = path.join(directory, entry.name);
+    const excludedName = EXCLUDED_DIRECTORIES.has(entry.name.toLowerCase());
+
     if (entry.isDirectory()) {
-      files.push(...collectFilesRecursively(fullPath));
+      if (!excludedName) {
+        await collectFilesRecursively(fullPath, state, matcher);
+      }
       continue;
     }
 
-    if (entry.isFile() && SUPPORTED_EXTENSIONS.has(path.extname(entry.name))) {
-      files.push(fullPath);
+    if (entry.isSymbolicLink()) {
+      if (!excludedName) {
+        markPartial(state, 'Skipped a symlink without following it; results are partial.');
+      }
+      continue;
     }
-  }
 
-  return files;
+    if (!entry.isFile() || !SUPPORTED_EXTENSIONS.has(path.extname(entry.name))) {
+      continue;
+    }
+
+    if (matcher && !matcher.test(toPosix(path.relative(process.cwd(), fullPath)))) {
+      continue;
+    }
+
+    await addFile(fullPath, state);
+  }
 }
 
-function resolvePatternFiles(pattern: string): string[] {
+async function resolvePatternFiles(pattern: string, state: CollectionState): Promise<void> {
   const normalizedPattern = toPosix(pattern);
   if (!hasWildcard(normalizedPattern)) {
     const resolved = path.resolve(pattern);
-    return fs.existsSync(resolved) && fs.statSync(resolved).isFile() ? [resolved] : [];
+    let stats: fs.Stats;
+    try {
+      stats = await fs.promises.stat(resolved);
+    } catch (error) {
+      if (getErrorCode(error) === 'ENOENT') {
+        return;
+      }
+      throw new Error(`Cannot read explicitly requested pattern path "${pattern}" (${getErrorCode(error)}).`);
+    }
+
+    if (stats.isFile()) {
+      await addFile(resolved, state);
+    }
+    return;
   }
 
   const baseDir = resolvePatternBaseDir(normalizedPattern);
-  if (!fs.existsSync(baseDir) || !fs.statSync(baseDir).isDirectory()) {
-    return [];
+  let stats: fs.Stats;
+  try {
+    stats = await fs.promises.lstat(baseDir);
+  } catch (error) {
+    if (getErrorCode(error) === 'ENOENT') {
+      return;
+    }
+    throw new Error(`Cannot read explicitly requested pattern root "${baseDir}" (${getErrorCode(error)}).`);
+  }
+
+  if (stats.isSymbolicLink()) {
+    markPartial(state, 'Skipped a symlinked pattern root; results are partial.');
+    return;
+  }
+  if (!stats.isDirectory()) {
+    return;
   }
 
   const matcher = globToRegExp(normalizedPattern);
-  return collectFilesRecursively(baseDir).filter((file) => matcher.test(toPosix(path.relative(process.cwd(), file))));
+  await collectFilesRecursively(baseDir, state, matcher, true);
+}
+
+function markPartial(target: { partial: boolean; warnings: Set<string> }, warning: string): void {
+  target.partial = true;
+  target.warnings.add(warning);
+}
+
+function getErrorCode(error: unknown): string {
+  if (typeof error === 'object' && error !== null && 'code' in error) {
+    return String((error as { code: unknown }).code);
+  }
+  return 'unknown error';
+}
+
+function comparePaths(left: string, right: string): number {
+  if (left < right) return -1;
+  if (left > right) return 1;
+  return 0;
 }
 
 function resolvePatternBaseDir(pattern: string): string {

@@ -131,7 +131,7 @@ augx-code-analysis [options]
 ### Options
 
 - `--file <path>` - Single file to analyze
-- `--dir <path>` - Directory to analyze (recursive)
+- `--dir <path>` - Directory to analyze (recursive, with vendor/generated exclusions)
 - `--pattern <glob>` - File pattern (e.g., "src/**/*.ts")
 - `--type <type>` - Analysis type: complexity, patterns, security, quality (default: quality)
 - `--severity <level>` - Minimum severity: low, medium, high (default: low)
@@ -159,9 +159,17 @@ augx-code-analysis --dir src --format json
 
 ## Notes
 
+### Bounded scope and cancellation
+
+Directory and wildcard scans skip `node_modules`, `vendor`, `generated`, `.git`, `.augment`, `.beads`, build outputs, coverage, temporary directories, and common framework caches before descending. The command keeps at most 1,000 distinct files and 10 MiB of aggregate stat-reported file sizes. When it reaches either bound, it stops collecting files and marks the result partial; skipped inputs may contain additional findings, so do not treat a partial result as complete security coverage.
+
+An explicitly selected `--file` or literal file path in `--pattern` can inspect a file inside an excluded directory. An explicitly selected `--dir` root can also name an excluded directory; excluded descendants are still pruned. Unreadable incidental subtrees are skipped with a partial-result warning, while an unreadable requested root is an error.
+
+Press Ctrl+C to cancel a long traversal, or use `--file <path>` to narrow the scan. JSON progress is written to standard error and the JSON result stays on standard output.
+
 **Features**:
-- **Multi-Language**: Supports TypeScript, JavaScript, Python, PHP
-- **Fast**: Incremental analysis with caching
+- **Source Types**: Traversal collects JavaScript and TypeScript files; explicitly named files remain available for deliberate inspection
+- **Bounded**: Generated and vendor trees are pruned, with documented file-count and size limits
 - **Actionable**: Provides specific recommendations
 - **Configurable**: Custom rules and thresholds
 
@@ -171,7 +179,6 @@ augx-code-analysis --dir src --format json
 - Best for well-typed codebases
 
 **Performance**:
-- Average analysis time: 500ms-2s per file
-- Token usage: 800-2500 tokens per analysis
-- Cache hit rate: ~60% for unchanged files
+- Directory and wildcard analysis is capped at 1,000 files and 10 MiB of aggregate stat-reported file sizes
+- These are safety bounds, not a production benchmark
 

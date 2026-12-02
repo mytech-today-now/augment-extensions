@@ -618,7 +618,7 @@ program
   .alias('analyze')
   .description('Analyze code for quality, complexity, security, and dependencies')
   .option('--file <path>', 'Single file to analyze')
-  .option('--dir <path>', 'Directory to analyze (recursive)')
+  .option('--dir <path>', 'Directory to analyze (bounded recursive traversal)')
   .option('--pattern <glob>', 'File pattern (e.g., "src/**/*.ts")')
   .option('--type <type>', 'Analysis type: complexity, patterns, security, quality, dependencies', 'quality')
   .option('--severity <level>', 'Minimum severity: low, medium, high, critical', 'low')

@@ -68,17 +68,22 @@ async function withTerminalColumns(columns: number, operation: () => Promise<voi
   }
 }
 
-function configureMockSkillFile(fileName: string, content: string): void {
+function configureMockSkillFiles(files: Record<string, string>): void {
   mockFs.existsSync.mockReturnValue(true);
   mockFs.readdirSync.mockImplementation((directoryPath: any) =>
-    String(directoryPath).endsWith(`${path.sep}utility`) ? [`${fileName}.md`] as any : [] as any
+    String(directoryPath).endsWith(`${path.sep}utility`) ? Object.keys(files).map(fileName => `${fileName}.md`) as any : [] as any
   );
   mockFs.readFileSync.mockImplementation((skillPath: any) => {
-    if (path.basename(String(skillPath)) !== `${fileName}.md`) {
+    const fileName = path.basename(String(skillPath), '.md');
+    if (!files[fileName]) {
       throw new Error('Unexpected mock skill file');
     }
-    return content;
+    return files[fileName];
   });
+}
+
+function configureMockSkillFile(fileName: string, content: string): void {
+  configureMockSkillFiles({ [fileName]: content });
 }
 
 describe('GUI Components', () => {
@@ -421,6 +426,41 @@ describe('GUI Components', () => {
       expect(output).not.toContain('PRIVATE SKILL CONTENT');
       expect(output).not.toContain('at ');
       expect(mockPrompt).toHaveBeenCalledTimes(5);
+    });
+
+    it.each([80, 120])('reports budget recovery and returns to browsing at %i columns', async (columns) => {
+      const dependencyIds = Array.from({ length: 6 }, (_, index) => `gui-budget-dependency-${index}`);
+      const skillFiles: Record<string, string> = {
+        'gui-budget-root': [
+          '---', 'id: gui-budget-root', 'name: GUI Budget Root', 'version: 1.0.0', 'category: utility',
+          `tokenBudget: 9000`, `dependencies: [${dependencyIds.join(', ')}]`, '---', 'PRIVATE ROOT CONTENT'
+        ].join('\n')
+      };
+      for (const dependencyId of dependencyIds) {
+        skillFiles[dependencyId] = [
+          '---', `id: ${dependencyId}`, `name: ${dependencyId}`, 'version: 1.0.0', 'category: utility',
+          'tokenBudget: 9000', 'dependencies: []', '---', 'PRIVATE DEPENDENCY CONTENT'
+        ].join('\n');
+      }
+      configureMockSkillFiles(skillFiles);
+      mockPrompt.mockResolvedValueOnce({ category: 'utility' })
+        .mockResolvedValueOnce({ skillId: 'gui-budget-root' })
+        .mockResolvedValueOnce({ action: 'inject' })
+        .mockResolvedValueOnce({ again: true })
+        .mockResolvedValueOnce({ action: 'back' })
+        .mockResolvedValueOnce({ category: '__back__' });
+
+      await withTerminalColumns(columns, () => browseSkillsInteractive(interactivePrompt));
+
+      const output = consoleLogSpy.mock.calls.flat().join('\n');
+      expect(output).toContain(
+        'Skill exceeds the requested context budget; choose a smaller skill or raise the limit.'
+      );
+      expect(output).not.toContain('PRIVATE ROOT CONTENT');
+      expect(output).not.toContain('PRIVATE DEPENDENCY CONTENT');
+      expect(output).not.toContain('--- Injection Content ---');
+      expect(mockFs.writeFileSync).not.toHaveBeenCalled();
+      expect(mockPrompt).toHaveBeenCalledTimes(6);
     });
   });
 

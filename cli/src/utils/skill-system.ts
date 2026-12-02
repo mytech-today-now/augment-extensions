@@ -364,8 +364,32 @@ export class SkillDependencyResolutionError extends Error {
   }
 }
 
+export class SkillContextBudgetError extends Error {
+  constructor() {
+    super('Skill exceeds the requested context budget; choose a smaller skill or raise the limit.');
+    this.name = 'SkillContextBudgetError';
+    Object.setPrototypeOf(this, new.target.prototype);
+  }
+}
+
 interface SkillResolutionContext {
   visitedNodes: number;
+  hasUnresolvedDependencies: boolean;
+  sourceSnapshots: Map<string, string>;
+}
+
+interface CachedSkillResolution {
+  projectRoot: string;
+  sourcePath: string;
+  skillId: string;
+  resolveDependencies: boolean;
+  sourceSnapshots: Map<string, string>;
+  loadedSkill: LoadedSkill;
+}
+
+export interface SkillCacheScope {
+  repoRoot?: string;
+  skillId?: string;
 }
 
 const MAX_SKILL_DEPENDENCY_DEPTH = 64;
@@ -373,8 +397,9 @@ const MAX_SKILL_DEPENDENCY_VISITS = 256;
 const SAFE_SKILL_ID = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 const MAX_CYCLE_CHAIN_LENGTH = 150;
 
-// Skill cache
-const skillCache = new Map<string, LoadedSkill>();
+// Completed root graphs are private snapshots indexed by request scope.
+const skillCache = new Map<string, CachedSkillResolution>();
+const skillCacheLookup = new Map<string, string>();
 
 /**
  * Load a skill with dependency resolution
@@ -388,12 +413,14 @@ export function loadSkillDynamic(
     resolveDependencies = true,
     cache = true
   } = options;
+  const projectRoot = path.resolve(process.cwd());
 
   return loadSkillDynamicInternal(
     skillId,
     { maxTokens, resolveDependencies, cache },
-    { visitedNodes: 0 },
-    []
+    { visitedNodes: 0, hasUnresolvedDependencies: false, sourceSnapshots: new Map() },
+    [],
+    projectRoot
   );
 }
 
@@ -401,7 +428,8 @@ function loadSkillDynamicInternal(
   skillId: string,
   options: Required<SkillLoaderOptions>,
   context: SkillResolutionContext,
-  activePath: string[]
+  activePath: string[],
+  projectRoot: string
 ): LoadedSkill | null {
   const cycleStart = activePath.indexOf(skillId);
   if (cycleStart !== -1) {
@@ -411,9 +439,27 @@ function loadSkillDynamicInternal(
     );
   }
 
-  // Check cache first
-  if (options.cache && skillCache.has(skillId)) {
-    return skillCache.get(skillId)!;
+  // Only completed roots are cached. A lookup is scoped by project and
+  // resolution mode; the stored identity also includes the resolved source.
+  const lookupKey = getSkillCacheLookupKey(projectRoot, skillId, options.resolveDependencies);
+  if (options.cache && activePath.length === 0) {
+    const cachedIdentity = skillCacheLookup.get(lookupKey);
+    const cached = cachedIdentity ? skillCache.get(cachedIdentity) : undefined;
+
+    if (cached
+      && cached.projectRoot === projectRoot
+      && cached.skillId === skillId
+      && cached.resolveDependencies === options.resolveDependencies
+      && cachedIdentity === getSkillCacheIdentity(projectRoot, cached.sourcePath, options.resolveDependencies)
+      && areCachedSkillSourcesCurrent(cached)) {
+      assertSkillContextBudget(cached.loadedSkill.totalTokens, options.maxTokens);
+      return cloneLoadedSkill(cached.loadedSkill);
+    }
+
+    if (cachedIdentity) {
+      skillCache.delete(cachedIdentity);
+      skillCacheLookup.delete(lookupKey);
+    }
   }
 
   if (activePath.length >= MAX_SKILL_DEPENDENCY_DEPTH) {
@@ -427,10 +473,12 @@ function loadSkillDynamicInternal(
   context.visitedNodes += 1;
 
   // Find the skill
-  const skill = findSkill(skillId);
+  const skill = findSkill(skillId, projectRoot);
   if (!skill) {
     return null;
   }
+
+  context.sourceSnapshots.set(path.resolve(skill.filePath), getSkillSourceSnapshot(skill));
 
   const currentPath = [...activePath, skill.metadata.id];
 
@@ -444,10 +492,12 @@ function loadSkillDynamicInternal(
         depId,
         { ...options, cache: false }, // Don't cache dependencies during resolution
         context,
-        currentPath
+        currentPath,
+        projectRoot
       );
 
       if (!depLoaded) {
+        context.hasUnresolvedDependencies = true;
         console.warn(`Warning: Dependency ${depId} not found for skill ${skillId}`);
         continue;
       }
@@ -457,12 +507,7 @@ function loadSkillDynamicInternal(
     }
   }
 
-  // Check token budget
-  if (totalTokens > options.maxTokens) {
-    throw new Error(
-      `Token budget exceeded: ${totalTokens} > ${options.maxTokens} for skill ${skillId} with dependencies`
-    );
-  }
+  assertSkillContextBudget(totalTokens, options.maxTokens);
 
   const loaded: LoadedSkill = {
     skill,
@@ -470,12 +515,82 @@ function loadSkillDynamicInternal(
     totalTokens
   };
 
-  // Cache the result
-  if (options.cache) {
-    skillCache.set(skillId, loaded);
+  // Cache only a complete root graph, keeping a private copy separate from
+  // the mutable object returned to the first caller.
+  if (options.cache && activePath.length === 0 && !context.hasUnresolvedDependencies) {
+    const sourcePath = path.resolve(skill.filePath);
+    const cacheIdentity = getSkillCacheIdentity(projectRoot, sourcePath, options.resolveDependencies);
+    const priorIdentity = skillCacheLookup.get(lookupKey);
+
+    if (priorIdentity && priorIdentity !== cacheIdentity) {
+      skillCache.delete(priorIdentity);
+    }
+
+    skillCache.set(cacheIdentity, {
+      projectRoot,
+      sourcePath,
+      skillId,
+      resolveDependencies: options.resolveDependencies,
+      sourceSnapshots: new Map(context.sourceSnapshots),
+      loadedSkill: cloneLoadedSkill(loaded)
+    });
+    skillCacheLookup.set(lookupKey, cacheIdentity);
   }
 
   return loaded;
+}
+
+function getSkillCacheLookupKey(projectRoot: string, skillId: string, resolveDependencies: boolean): string {
+  return JSON.stringify([projectRoot, skillId, resolveDependencies]);
+}
+
+function getSkillCacheIdentity(projectRoot: string, sourcePath: string, resolveDependencies: boolean): string {
+  return JSON.stringify([projectRoot, path.resolve(sourcePath), resolveDependencies]);
+}
+
+function getSkillSourceSnapshot(skill: Skill): string {
+  return JSON.stringify({ metadata: skill.metadata, content: skill.content });
+}
+
+function areCachedSkillSourcesCurrent(cached: CachedSkillResolution): boolean {
+  try {
+    if (cached.projectRoot !== path.resolve(cached.projectRoot)
+      || cached.sourcePath !== path.resolve(cached.sourcePath)) {
+      return false;
+    }
+
+    for (const [sourcePath, expectedSnapshot] of cached.sourceSnapshots) {
+      if (getSkillSourceSnapshot(parseSkill(sourcePath)) !== expectedSnapshot) {
+        return false;
+      }
+    }
+
+    return cached.sourceSnapshots.size > 0;
+  } catch {
+    return false;
+  }
+}
+
+function assertSkillContextBudget(totalTokens: number, maxTokens: number): void {
+  if (totalTokens > maxTokens) {
+    throw new SkillContextBudgetError();
+  }
+}
+
+function cloneLoadedSkill(loaded: LoadedSkill): LoadedSkill {
+  return {
+    skill: {
+      ...loaded.skill,
+      metadata: {
+        ...loaded.skill.metadata,
+        ...(loaded.skill.metadata.tags && { tags: [...loaded.skill.metadata.tags] }),
+        ...(loaded.skill.metadata.dependencies && { dependencies: [...loaded.skill.metadata.dependencies] }),
+        ...(loaded.skill.metadata.replaces && { replaces: [...loaded.skill.metadata.replaces] })
+      }
+    },
+    dependencies: loaded.dependencies.map(cloneLoadedSkill),
+    totalTokens: loaded.totalTokens
+  };
 }
 
 function formatCycleChain(cyclePath: string[]): string | undefined {
@@ -551,17 +666,43 @@ export function getSkillContentForInjection(loadedSkill: LoadedSkill): string {
 /**
  * Clear skill cache
  */
-export function clearSkillCache(): void {
-  skillCache.clear();
+export function clearSkillCache(scope?: SkillCacheScope): void {
+  if (!scope) {
+    skillCache.clear();
+    skillCacheLookup.clear();
+    return;
+  }
+
+  if (!scope.repoRoot && !scope.skillId) {
+    return;
+  }
+
+  const projectRoot = path.resolve(scope.repoRoot || process.cwd());
+  for (const [identity, cached] of skillCache) {
+    if (cached.projectRoot !== projectRoot || (scope.skillId && cached.skillId !== scope.skillId)) {
+      continue;
+    }
+
+    skillCache.delete(identity);
+    const lookupKey = getSkillCacheLookupKey(projectRoot, cached.skillId, cached.resolveDependencies);
+    if (skillCacheLookup.get(lookupKey) === identity) {
+      skillCacheLookup.delete(lookupKey);
+    }
+  }
 }
 
 /**
  * Get cache statistics
  */
 export function getSkillCacheStats(): { size: number; skills: string[] } {
+  const skills = new Set<string>();
+  for (const cached of skillCache.values()) {
+    skills.add(cached.skillId);
+  }
+
   return {
     size: skillCache.size,
-    skills: Array.from(skillCache.keys())
+    skills: Array.from(skills)
   };
 }
 

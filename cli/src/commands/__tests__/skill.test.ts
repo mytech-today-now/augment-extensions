@@ -275,6 +275,24 @@ describe('Skill Commands', () => {
       expect(consoleErrorSpy).toHaveBeenCalledWith(expect.stringContaining('Skill not found'));
       expect(processExitSpy).toHaveBeenCalledWith(1);
     });
+
+    it('preserves the selected token limit and reports budget recovery before injection', async () => {
+      const message = 'Skill exceeds the requested context budget; choose a smaller skill or raise the limit.';
+      (skillSystem.loadSkillDynamic as jest.Mock).mockImplementation(() => {
+        throw new Error(message);
+      });
+
+      await skillCommands.skillInjectCommand('large-skill', { maxTokens: 500 });
+
+      expect(skillSystem.loadSkillDynamic).toHaveBeenCalledWith('large-skill', {
+        resolveDependencies: true,
+        maxTokens: 500,
+        cache: true
+      });
+      expect(consoleErrorSpy).toHaveBeenCalledWith(expect.stringContaining(message));
+      expect(skillSystem.getSkillContentForInjection).not.toHaveBeenCalled();
+      expect(processExitSpy).toHaveBeenCalledWith(1);
+    });
   });
 
   describe('skillCacheClearCommand', () => {

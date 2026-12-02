@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-02
+goal: Prevent stale or cross-project skills from bypassing per-request context
+  constraints while retaining safe warm-load performance.

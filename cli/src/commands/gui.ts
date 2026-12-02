@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import {
   discoverSkills, validateSkillMetadata, loadSkillDynamic,
-  SkillDependencyResolutionError,
+  SkillDependencyResolutionError, SkillContextBudgetError,
   getSkillContentForInjection, type Skill, SKILL_CATEGORIES
 } from '../utils/skill-system';
 import type { InteractivePrompt } from '../utils/interactive-prompt';
@@ -264,6 +264,11 @@ async function injectSkillInGui(skill: Skill, promptApi: InteractivePrompt): Pro
     fs.writeFileSync(absPath, injectionContent, 'utf-8');
     console.log(chalk.green(`\n\u{2713} Wrote ${injectionContent.length} chars to ${path.relative(process.cwd(), absPath)}`));
   } catch (error) {
+    if (error instanceof SkillContextBudgetError) {
+      console.log(chalk.red(error.message));
+      return;
+    }
+
     if (error instanceof SkillDependencyResolutionError && error.code === 'cycle') {
       console.log(chalk.red('Skill injection stopped: cyclic dependency detected.'));
       if (error.cycleChain) {

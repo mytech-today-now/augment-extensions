@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-02T14:24:02.297Z",
+  "lastUpdated": "2026-12-02T16:59:52.328Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -1092,7 +1092,8 @@
       "path": "openspec/specs/skill-dependency-resolution/spec.md",
       "status": "archived",
       "relatedTasks": [
-        "bd-tysx"
+        "bd-tysx",
+        "bd-ncix"
       ],
       "relatedRules": [
         "module-development.md",
@@ -1112,7 +1113,9 @@
         "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/design.md",
         "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/specs/skill-dependency-resolution/spec.md",
         "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/tasks.md",
-        "openspec/specs/skill-dependency-resolution/spec.md"
+        "openspec/specs/skill-dependency-resolution/spec.md",
+        "cli/src/commands/skill.ts",
+        "cli/src/commands/__tests__/skill.test.ts"
       ],
       "dependencies": []
     },
@@ -1167,6 +1170,37 @@
         "openspec/changes/archive/2026-12-02-bounded-code-analysis/design.md",
         "openspec/changes/archive/2026-12-02-bounded-code-analysis/tasks.md",
         "openspec/specs/code-analysis/spec.md"
+      ],
+      "dependencies": []
+    },
+    "2026-12-02-skill-cache-request-contracts": {
+      "path": "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-ncix"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/skill-system.ts",
+        "cli/src/commands/skill.ts",
+        "cli/src/commands/gui.ts",
+        "tests/unit/utils/skill-system.test.ts",
+        "cli/src/commands/__tests__/skill.test.ts",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "openspec/specs/skill-dependency-resolution/spec.md",
+        "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/.openspec.yaml",
+        "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/README.md",
+        "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/proposal.md",
+        "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/design.md",
+        "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/specs/skill-dependency-resolution/spec.md",
+        "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/tasks.md"
       ],
       "dependencies": []
     }
@@ -4085,6 +4119,38 @@
         "openspec/specs/code-analysis/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-ncix": {
+      "title": "Issue 10: Skill cache bypasses request-specific token and dependency options",
+      "status": "closed",
+      "relatedSpecs": [
+        "2026-12-02-skill-cache-request-contracts",
+        "skill-dependency-resolution"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/skill-system.ts",
+        "cli/src/commands/skill.ts",
+        "cli/src/commands/gui.ts",
+        "tests/unit/utils/skill-system.test.ts",
+        "cli/src/commands/__tests__/skill.test.ts",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "openspec/specs/skill-dependency-resolution/spec.md",
+        "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/.openspec.yaml",
+        "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/README.md",
+        "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/proposal.md",
+        "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/design.md",
+        "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/specs/skill-dependency-resolution/spec.md",
+        "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/tasks.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -5749,11 +5815,13 @@
         "bd-lluw",
         "bd-x55u",
         "bd-333f",
-        "bd-tysx"
+        "bd-tysx",
+        "bd-ncix"
       ],
       "governedBy": [
         "terminal-manager",
-        "skill-dependency-resolution"
+        "skill-dependency-resolution",
+        "2026-12-02-skill-cache-request-contracts"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -5799,11 +5867,13 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-lluw",
-        "bd-tysx"
+        "bd-tysx",
+        "bd-ncix"
       ],
       "governedBy": [
         "terminal-manager",
-        "skill-dependency-resolution"
+        "skill-dependency-resolution",
+        "2026-12-02-skill-cache-request-contracts"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -6933,7 +7003,8 @@
         "bd-tfd8",
         "bd-tysx",
         "bd-in7s",
-        "bd-pyjv"
+        "bd-pyjv",
+        "bd-ncix"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6958,7 +7029,8 @@
         "cli-upgrade",
         "skill-dependency-resolution",
         "bounded-command-help-capture",
-        "code-analysis"
+        "code-analysis",
+        "2026-12-02-skill-cache-request-contracts"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -7481,7 +7553,8 @@
         "bd-tfd8",
         "bd-tysx",
         "bd-in7s",
-        "bd-pyjv"
+        "bd-pyjv",
+        "bd-ncix"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7502,7 +7575,8 @@
         "cli-upgrade",
         "skill-dependency-resolution",
         "bounded-command-help-capture",
-        "code-analysis"
+        "code-analysis",
+        "2026-12-02-skill-cache-request-contracts"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -8623,14 +8697,18 @@
     "cli/src/commands/skill.ts": {
       "createdBy": "bd-9sta",
       "modifiedBy": [
-        "bd-9sta"
+        "bd-9sta",
+        "bd-ncix"
       ],
       "governedBy": [
-        "portable-cli-process-execution"
+        "portable-cli-process-execution",
+        "2026-12-02-skill-cache-request-contracts"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/commands/update.ts": {
@@ -10286,11 +10364,13 @@
       "modifiedBy": [
         "bd-0wh3",
         "bd-ew6j",
-        "bd-tysx"
+        "bd-tysx",
+        "bd-ncix"
       ],
       "governedBy": [
         "mcp-wrapper-safety",
-        "skill-dependency-resolution"
+        "skill-dependency-resolution",
+        "2026-12-02-skill-cache-request-contracts"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -10520,11 +10600,13 @@
     "tests/unit/utils/skill-system.test.ts": {
       "createdBy": "bd-ew6j",
       "modifiedBy": [
-        "bd-tysx"
+        "bd-tysx",
+        "bd-ncix"
       ],
       "governedBy": [
         "mcp-wrapper-safety",
-        "skill-dependency-resolution"
+        "skill-dependency-resolution",
+        "2026-12-02-skill-cache-request-contracts"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11102,10 +11184,12 @@
     "openspec/specs/skill-dependency-resolution/spec.md": {
       "createdBy": "bd-tysx",
       "modifiedBy": [
-        "bd-tysx"
+        "bd-tysx",
+        "bd-ncix"
       ],
       "governedBy": [
-        "skill-dependency-resolution"
+        "skill-dependency-resolution",
+        "2026-12-02-skill-cache-request-contracts"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11292,6 +11376,105 @@
         "code-analysis"
       ],
       "rulesApplied": []
+    },
+    "cli/src/commands/__tests__/skill.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-ncix"
+      ],
+      "governedBy": [
+        "2026-12-02-skill-cache-request-contracts",
+        "skill-dependency-resolution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/.openspec.yaml": {
+      "createdBy": "bd-ncix",
+      "modifiedBy": [],
+      "governedBy": [
+        "2026-12-02-skill-cache-request-contracts",
+        "skill-dependency-resolution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/proposal.md": {
+      "createdBy": "bd-ncix",
+      "modifiedBy": [],
+      "governedBy": [
+        "2026-12-02-skill-cache-request-contracts",
+        "skill-dependency-resolution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/design.md": {
+      "createdBy": "bd-ncix",
+      "modifiedBy": [],
+      "governedBy": [
+        "2026-12-02-skill-cache-request-contracts",
+        "skill-dependency-resolution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/specs/skill-dependency-resolution/spec.md": {
+      "createdBy": "bd-ncix",
+      "modifiedBy": [],
+      "governedBy": [
+        "2026-12-02-skill-cache-request-contracts",
+        "skill-dependency-resolution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/tasks.md": {
+      "createdBy": "bd-ncix",
+      "modifiedBy": [],
+      "governedBy": [
+        "2026-12-02-skill-cache-request-contracts",
+        "skill-dependency-resolution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/README.md": {
+      "createdBy": "bd-ncix",
+      "modifiedBy": [],
+      "governedBy": [
+        "2026-12-02-skill-cache-request-contracts"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
     }
   }
 }

@@ -382,7 +382,7 @@ export async function skillInjectCommand(
   try {
     const loadedSkill = loadSkillDynamic(skillId, {
       resolveDependencies: !options.noDeps,
-      maxTokens: options.maxTokens || 50000,
+      maxTokens: options.maxTokens ?? 50000,
       cache: true
     });
 
@@ -439,7 +439,7 @@ export async function skillLoadBatchCommand(
   try {
     const loadedSkills = loadSkillsBatch(skillIds, {
       resolveDependencies: true,
-      maxTokens: options.maxTokens || 50000,
+      maxTokens: options.maxTokens ?? 50000,
       cache: true
     });
 

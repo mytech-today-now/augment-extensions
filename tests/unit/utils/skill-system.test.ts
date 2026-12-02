@@ -30,8 +30,11 @@ const mockFs = vi.mocked(fs);
 
 interface MockSkillDefinition {
   id?: string;
+  name?: string;
   dependencies?: string[];
   tokenBudget?: number;
+  tags?: string[];
+  content?: string;
 }
 
 function configureMockSkills(skills: Record<string, MockSkillDefinition>): void {
@@ -48,9 +51,10 @@ function configureMockSkills(skills: Record<string, MockSkillDefinition>): void 
     }
 
     const id = definition.id || fileName;
-    return `---\nid: ${JSON.stringify(id)}\nname: ${JSON.stringify(id)}\nversion: 1.0.0\ncategory: utility\n`
-      + `tokenBudget: ${definition.tokenBudget || 500}\ndependencies: ${JSON.stringify(definition.dependencies || [])}\n---\n`
-      + `# Content for ${id}`;
+    return `---\nid: ${JSON.stringify(id)}\nname: ${JSON.stringify(definition.name || id)}\nversion: 1.0.0\ncategory: utility\n`
+      + `tokenBudget: ${definition.tokenBudget ?? 500}\ndependencies: ${JSON.stringify(definition.dependencies || [])}\n`
+      + `tags: ${JSON.stringify(definition.tags || [])}\n---\n`
+      + `# Content for ${id}${definition.content ? `\n${definition.content}` : ''}`;
   });
 }
 
@@ -83,8 +87,13 @@ describe('Skill System', () => {
   const mockSkillsDir = path.join(mockRepoRoot, 'skills');
 
   beforeEach(() => {
+    vi.restoreAllMocks();
     vi.clearAllMocks();
     clearSkillCache();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   describe('getSkillsDir', () => {
@@ -426,8 +435,189 @@ priority: low
       expect(result2).not.toBeNull();
       expect(result2?.skill.metadata.id).toBe('cached-skill');
 
-      // Verify fs.readFileSync was not called again
-      expect(fs.readFileSync).not.toHaveBeenCalled();
+      // A warm load checks the root source but does not rediscover the project.
+      expect(fs.readFileSync).toHaveBeenCalledTimes(1);
+      expect(fs.readdirSync).not.toHaveBeenCalled();
+    });
+
+    it('reapplies a lower token limit to a previously cached graph', () => {
+      configureMockSkills({ large: { tokenBudget: 1000 } });
+
+      const warmed = loadSkillDynamic('large', { maxTokens: 2000 });
+
+      expect(warmed?.totalTokens).toBe(1000);
+      expect(() => loadSkillDynamic('large', { maxTokens: 500 })).toThrow(
+        'Skill exceeds the requested context budget; choose a smaller skill or raise the limit.'
+      );
+      expect(() => loadSkillsBatch(['large'], { maxTokens: 500 })).toThrow(
+        'Skill exceeds the requested context budget; choose a smaller skill or raise the limit.'
+      );
+      expect(getSkillCacheStats().size).toBe(1);
+    });
+
+    it('resolves dependencies according to each request after a warm dependency load', () => {
+      configureMockSkills({
+        root: { tokenBudget: 500, dependencies: ['dependency'] },
+        dependency: { tokenBudget: 700 }
+      });
+
+      const withDependencies = loadSkillDynamic('root', { maxTokens: 1200, resolveDependencies: true });
+      const withoutDependencies = loadSkillDynamic('root', { maxTokens: 500, resolveDependencies: false });
+      const resolvedAgain = loadSkillDynamic('root', { maxTokens: 1200, resolveDependencies: true });
+
+      expect(withDependencies?.totalTokens).toBe(1200);
+      expect(withoutDependencies?.dependencies).toEqual([]);
+      expect(withoutDependencies?.totalTokens).toBe(500);
+      expect(resolvedAgain).toEqual(withDependencies);
+      expect(getSkillCacheStats().size).toBe(2);
+    });
+
+    it('isolates same-named skills loaded from different project roots', () => {
+      const projectRoot = vi.spyOn(process, 'cwd').mockReturnValue('/projects/project-a');
+      mockFs.existsSync.mockReturnValue(true);
+      mockFs.readdirSync.mockImplementation((directoryPath: any) =>
+        String(directoryPath).endsWith(`${path.sep}utility`) ? ['shared.md'] as any : [] as any
+      );
+      mockFs.readFileSync.mockImplementation((filePath: any) => {
+        const isProjectA = String(filePath).includes('project-a');
+        const projectName = isProjectA ? 'Project A' : 'Project B';
+        const tokenBudget = isProjectA ? 700 : 900;
+        return `---\nid: shared\nname: ${projectName}\nversion: 1.0.0\ncategory: utility\n`
+          + `tokenBudget: ${tokenBudget}\ndependencies: []\n---\n${projectName} source`;
+      });
+
+      const projectA = loadSkillDynamic('shared');
+      projectRoot.mockReturnValue('/projects/project-b');
+      const projectB = loadSkillDynamic('shared');
+
+      expect(projectA?.skill.metadata.name).toBe('Project A');
+      expect(projectB?.skill.metadata.name).toBe('Project B');
+      expect(projectA?.skill.filePath).not.toBe(projectB?.skill.filePath);
+      expect(getSkillCacheStats().size).toBe(2);
+
+      clearSkillCache({ repoRoot: '/projects/project-a', skillId: 'shared' });
+      expect(getSkillCacheStats().size).toBe(1);
+      projectRoot.mockReturnValue('/projects/project-b');
+      expect(loadSkillDynamic('shared')).toEqual(projectB);
+    });
+
+    it('refreshes cached results when a source changes and keeps cache:false fresh', () => {
+      const skills = {
+        edited: { tokenBudget: 500, content: 'Before root edit', dependencies: ['child'] },
+        child: { tokenBudget: 200, content: 'Before dependency edit' }
+      };
+      configureMockSkills(skills);
+
+      const original = loadSkillDynamic('edited');
+      skills.edited.tokenBudget = 700;
+      skills.edited.content = 'After root edit';
+      const rootRefreshed = loadSkillDynamic('edited');
+      skills.child.tokenBudget = 400;
+      skills.child.content = 'After dependency edit';
+      const fresh = loadSkillDynamic('edited', { cache: false });
+      const refreshed = loadSkillDynamic('edited');
+
+      expect(original?.totalTokens).toBe(700);
+      expect(rootRefreshed?.totalTokens).toBe(900);
+      expect(rootRefreshed?.skill.content).toContain('After root edit');
+      expect(fresh?.totalTokens).toBe(1100);
+      expect(fresh?.dependencies[0].skill.content).toContain('After dependency edit');
+      expect(refreshed?.totalTokens).toBe(1100);
+      expect(refreshed?.dependencies[0].skill.content).toContain('After dependency edit');
+      expect(getSkillCacheStats().size).toBe(1);
+
+      clearSkillCache({ skillId: 'edited' });
+      const freshOnly = loadSkillDynamic('edited', { cache: false });
+      expect(freshOnly?.totalTokens).toBe(1100);
+      expect(getSkillCacheStats().size).toBe(0);
+    });
+
+    it('does not cache a partial graph after a dependency read failure and allows retry', () => {
+      const consoleWarnSpy = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+      configureMockSkills({
+        root: { dependencies: ['dependency'] },
+        dependency: { tokenBudget: 700 }
+      });
+      loadSkillDynamic('root', { maxTokens: 2000 });
+      const successfulRead = mockFs.readFileSync.getMockImplementation();
+      mockFs.readFileSync.mockImplementation((filePath: any) => {
+        if (path.basename(String(filePath)) === 'dependency.md') {
+          throw new Error('temporary dependency read failure');
+        }
+        return successfulRead!(filePath);
+      });
+
+      const partial = loadSkillDynamic('root', { maxTokens: 2000 });
+
+      expect(partial?.dependencies).toEqual([]);
+      expect(getSkillCacheStats().size).toBe(0);
+
+      mockFs.readFileSync.mockImplementation(successfulRead!);
+      const retried = loadSkillDynamic('root', { maxTokens: 2000 });
+
+      expect(retried?.dependencies.map(dependency => dependency.skill.metadata.id)).toEqual(['dependency']);
+      expect(getSkillCacheStats().size).toBe(1);
+      expect(consoleWarnSpy).toHaveBeenCalled();
+    });
+
+    it('returns caller-owned copies of cached root and dependency objects', () => {
+      configureMockSkills({
+        root: { name: 'Original Root', dependencies: ['dependency'], tags: ['original'] },
+        dependency: { name: 'Original Dependency' }
+      });
+
+      const first = loadSkillDynamic('root', { maxTokens: 2000 })!;
+      first.skill.metadata.name = 'Changed Root';
+      first.skill.metadata.tags?.push('changed');
+      first.skill.metadata.dependencies?.push('injected-dependency');
+      first.skill.content = 'Changed content';
+      first.dependencies[0].skill.metadata.name = 'Changed Dependency';
+      first.dependencies.pop();
+
+      const second = loadSkillDynamic('root', { maxTokens: 2000 })!;
+
+      expect(second).not.toBe(first);
+      expect(second.skill.metadata.name).toBe('Original Root');
+      expect(second.skill.metadata.tags).toEqual(['original']);
+      expect(second.skill.metadata.dependencies).toEqual(['dependency']);
+      expect(second.skill.content).toContain('# Content for root');
+      expect(second.dependencies[0].skill.metadata.name).toBe('Original Dependency');
+      expect(second.dependencies).toHaveLength(1);
+    });
+
+    it('clears one project skill scope and can still clear the full cache', () => {
+      configureMockSkills({ first: {}, second: {} });
+      loadSkillDynamic('first');
+      loadSkillDynamic('second');
+
+      clearSkillCache({ skillId: 'first' });
+
+      expect(getSkillCacheStats()).toEqual({ size: 1, skills: ['second'] });
+      loadSkillDynamic('first');
+      expect(getSkillCacheStats().size).toBe(2);
+
+      clearSkillCache();
+      expect(getSkillCacheStats()).toEqual({ size: 0, skills: [] });
+    });
+
+    it('uses fewer source reads for a warm cache hit than a fresh project discovery', () => {
+      const skills = Object.fromEntries(
+        Array.from({ length: 25 }, (_, index) => [`skill-${index}`, {}])
+      );
+      configureMockSkills(skills);
+      loadSkillDynamic('skill-0');
+
+      mockFs.readFileSync.mockClear();
+      loadSkillDynamic('skill-0');
+      const warmReadCount = mockFs.readFileSync.mock.calls.length;
+
+      mockFs.readFileSync.mockClear();
+      loadSkillDynamic('skill-0', { cache: false });
+      const freshReadCount = mockFs.readFileSync.mock.calls.length;
+
+      expect(warmReadCount).toBe(1);
+      expect(freshReadCount).toBe(25);
+      expect(warmReadCount).toBeLessThan(freshReadCount);
     });
 
     it('should return null for non-existent skill', () => {
@@ -601,6 +791,11 @@ priority: low
       ];
       expect(positions.every(position => position >= 0)).toBe(true);
       expect(positions).toEqual([...positions].sort((a, b) => a - b));
+
+      const cachedRoot = loadSkillDynamic('root', { maxTokens: 4000 });
+      const uncachedRoot = loadSkillDynamic('root', { maxTokens: 4000, cache: false });
+      expect(cachedRoot).toEqual(uncachedRoot);
+      expect(cachedRoot?.dependencies.map(dep => dep.skill.metadata.id)).toEqual(['left', 'right']);
     });
   });
 

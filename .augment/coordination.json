@@ -1044,6 +1044,41 @@
         "openspec/specs/archive-restoration/spec.md"
       ],
       "dependencies": []
+    },
+    "cli-upgrade": {
+      "path": "openspec/specs/cli-upgrade/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-be3e"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ],
+      "priority": "high",
+      "labels": [
+        "cli",
+        "upgrade",
+        "version-selection",
+        "pre-mortem-issue-05"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/upgrade.ts",
+        "tests/unit/commands/module-management.test.ts",
+        "tests/integration/cli/upgrade.test.ts",
+        "openspec/changes/archive/2026-12-01-linked-module-upgrade/.openspec.yaml",
+        "openspec/changes/archive/2026-12-01-linked-module-upgrade/README.md",
+        "openspec/changes/archive/2026-12-01-linked-module-upgrade/proposal.md",
+        "openspec/changes/archive/2026-12-01-linked-module-upgrade/design.md",
+        "openspec/changes/archive/2026-12-01-linked-module-upgrade/specs/cli-upgrade/spec.md",
+        "openspec/changes/archive/2026-12-01-linked-module-upgrade/tasks.md",
+        "openspec/specs/cli-upgrade/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -3820,6 +3855,34 @@
         "openspec/changes/archive/2026-12-01-archive-restore-budgets/specs/archive-restoration/spec.md",
         "openspec/changes/archive/2026-12-01-archive-restore-budgets/tasks.md",
         "openspec/specs/archive-restoration/spec.md"
+      ],
+      "dependencies": []
+    },
+    "bd-be3e": {
+      "title": "Issue 05: Upgrade compares package metadata instead of linked version",
+      "status": "closed",
+      "relatedSpecs": [
+        "cli-upgrade"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/upgrade.ts",
+        "tests/unit/commands/module-management.test.ts",
+        "tests/integration/cli/upgrade.test.ts",
+        "openspec/changes/archive/2026-12-01-linked-module-upgrade/.openspec.yaml",
+        "openspec/changes/archive/2026-12-01-linked-module-upgrade/README.md",
+        "openspec/changes/archive/2026-12-01-linked-module-upgrade/proposal.md",
+        "openspec/changes/archive/2026-12-01-linked-module-upgrade/design.md",
+        "openspec/changes/archive/2026-12-01-linked-module-upgrade/specs/cli-upgrade/spec.md",
+        "openspec/changes/archive/2026-12-01-linked-module-upgrade/tasks.md",
+        "openspec/specs/cli-upgrade/spec.md"
       ],
       "dependencies": []
     }
@@ -6649,7 +6712,8 @@
         "bd-bgf3",
         "bd-ew6j",
         "bd-333f",
-        "bd-jj5h"
+        "bd-jj5h",
+        "bd-be3e"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6670,13 +6734,15 @@
         "coordination-sync",
         "mcp-wrapper-safety",
         "terminal-manager-inventory-version",
-        "archive-restoration"
+        "archive-restoration",
+        "cli-upgrade"
       ],
       "rulesApplied": [
         "no-em-dash.md",
         "module-development.md",
         "character-count-management.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -7187,7 +7253,8 @@
         "bd-b6fb",
         "bd-ew6j",
         "bd-333f",
-        "bd-jj5h"
+        "bd-jj5h",
+        "bd-be3e"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7204,12 +7271,15 @@
         "mcp-config-integrity",
         "mcp-wrapper-safety",
         "terminal-manager-inventory-version",
-        "archive-restoration"
+        "archive-restoration",
+        "cli-upgrade"
       ],
       "rulesApplied": [
         "no-em-dash.md",
         "module-development.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     },
     "README.md": {
@@ -10493,6 +10563,156 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/upgrade.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-be3e"
+      ],
+      "governedBy": [
+        "cli-upgrade"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "tests/unit/commands/module-management.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-be3e"
+      ],
+      "governedBy": [
+        "cli-upgrade"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "tests/integration/cli/upgrade.test.ts": {
+      "createdBy": "bd-be3e",
+      "modifiedBy": [
+        "bd-be3e"
+      ],
+      "governedBy": [
+        "cli-upgrade"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-linked-module-upgrade/.openspec.yaml": {
+      "createdBy": "bd-be3e",
+      "modifiedBy": [
+        "bd-be3e"
+      ],
+      "governedBy": [
+        "cli-upgrade"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-linked-module-upgrade/README.md": {
+      "createdBy": "bd-be3e",
+      "modifiedBy": [
+        "bd-be3e"
+      ],
+      "governedBy": [
+        "cli-upgrade"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-linked-module-upgrade/proposal.md": {
+      "createdBy": "bd-be3e",
+      "modifiedBy": [
+        "bd-be3e"
+      ],
+      "governedBy": [
+        "cli-upgrade"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-linked-module-upgrade/design.md": {
+      "createdBy": "bd-be3e",
+      "modifiedBy": [
+        "bd-be3e"
+      ],
+      "governedBy": [
+        "cli-upgrade"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-linked-module-upgrade/specs/cli-upgrade/spec.md": {
+      "createdBy": "bd-be3e",
+      "modifiedBy": [
+        "bd-be3e"
+      ],
+      "governedBy": [
+        "cli-upgrade"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-linked-module-upgrade/tasks.md": {
+      "createdBy": "bd-be3e",
+      "modifiedBy": [
+        "bd-be3e"
+      ],
+      "governedBy": [
+        "cli-upgrade"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/cli-upgrade/spec.md": {
+      "createdBy": "bd-be3e",
+      "modifiedBy": [
+        "bd-be3e"
+      ],
+      "governedBy": [
+        "cli-upgrade"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     }
   }

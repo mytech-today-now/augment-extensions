@@ -345,6 +345,34 @@ export interface SkillLoaderOptions {
   cache?: boolean;
 }
 
+export type SkillDependencyResolutionErrorCode = 'cycle' | 'depth-limit' | 'visit-limit';
+
+export class SkillDependencyResolutionError extends Error {
+  constructor(
+    readonly code: SkillDependencyResolutionErrorCode,
+    readonly cycleChain?: string
+  ) {
+    const message = code === 'cycle'
+      ? `Cyclic skill dependency detected${cycleChain ? `: ${cycleChain}` : ''}.`
+      : code === 'depth-limit'
+        ? 'Skill dependency depth limit exceeded.'
+        : 'Skill dependency visit limit exceeded.';
+
+    super(message);
+    this.name = 'SkillDependencyResolutionError';
+    Object.setPrototypeOf(this, new.target.prototype);
+  }
+}
+
+interface SkillResolutionContext {
+  visitedNodes: number;
+}
+
+const MAX_SKILL_DEPENDENCY_DEPTH = 64;
+const MAX_SKILL_DEPENDENCY_VISITS = 256;
+const SAFE_SKILL_ID = /^[a-z0-9][a-z0-9._-]{0,63}$/;
+const MAX_CYCLE_CHAIN_LENGTH = 150;
+
 // Skill cache
 const skillCache = new Map<string, LoadedSkill>();
 
@@ -361,10 +389,42 @@ export function loadSkillDynamic(
     cache = true
   } = options;
 
+  return loadSkillDynamicInternal(
+    skillId,
+    { maxTokens, resolveDependencies, cache },
+    { visitedNodes: 0 },
+    []
+  );
+}
+
+function loadSkillDynamicInternal(
+  skillId: string,
+  options: Required<SkillLoaderOptions>,
+  context: SkillResolutionContext,
+  activePath: string[]
+): LoadedSkill | null {
+  const cycleStart = activePath.indexOf(skillId);
+  if (cycleStart !== -1) {
+    throw new SkillDependencyResolutionError(
+      'cycle',
+      formatCycleChain([...activePath.slice(cycleStart), skillId])
+    );
+  }
+
   // Check cache first
-  if (cache && skillCache.has(skillId)) {
+  if (options.cache && skillCache.has(skillId)) {
     return skillCache.get(skillId)!;
   }
+
+  if (activePath.length >= MAX_SKILL_DEPENDENCY_DEPTH) {
+    throw new SkillDependencyResolutionError('depth-limit');
+  }
+
+  if (context.visitedNodes >= MAX_SKILL_DEPENDENCY_VISITS) {
+    throw new SkillDependencyResolutionError('visit-limit');
+  }
+
+  context.visitedNodes += 1;
 
   // Find the skill
   const skill = findSkill(skillId);
@@ -372,16 +432,20 @@ export function loadSkillDynamic(
     return null;
   }
 
+  const currentPath = [...activePath, skill.metadata.id];
+
   // Load dependencies if requested
   const dependencies: LoadedSkill[] = [];
   let totalTokens = skill.metadata.tokenBudget;
 
-  if (resolveDependencies && skill.metadata.dependencies) {
+  if (options.resolveDependencies && skill.metadata.dependencies) {
     for (const depId of skill.metadata.dependencies) {
-      const depLoaded = loadSkillDynamic(depId, {
-        ...options,
-        cache: false // Don't cache dependencies during resolution
-      });
+      const depLoaded = loadSkillDynamicInternal(
+        depId,
+        { ...options, cache: false }, // Don't cache dependencies during resolution
+        context,
+        currentPath
+      );
 
       if (!depLoaded) {
         console.warn(`Warning: Dependency ${depId} not found for skill ${skillId}`);
@@ -394,9 +458,9 @@ export function loadSkillDynamic(
   }
 
   // Check token budget
-  if (totalTokens > maxTokens) {
+  if (totalTokens > options.maxTokens) {
     throw new Error(
-      `Token budget exceeded: ${totalTokens} > ${maxTokens} for skill ${skillId} with dependencies`
+      `Token budget exceeded: ${totalTokens} > ${options.maxTokens} for skill ${skillId} with dependencies`
     );
   }
 
@@ -407,11 +471,24 @@ export function loadSkillDynamic(
   };
 
   // Cache the result
-  if (cache) {
+  if (options.cache) {
     skillCache.set(skillId, loaded);
   }
 
   return loaded;
+}
+
+function formatCycleChain(cyclePath: string[]): string | undefined {
+  if (cyclePath.length < 2 || !cyclePath.every(id => SAFE_SKILL_ID.test(id))) {
+    return undefined;
+  }
+
+  const fullChain = cyclePath.join(' -> ');
+  if (fullChain.length <= MAX_CYCLE_CHAIN_LENGTH) {
+    return fullChain;
+  }
+
+  return `${cyclePath[0]} -> ... -> ${cyclePath[cyclePath.length - 1]}`;
 }
 
 /**

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-02T03:48:42.310Z",
+  "lastUpdated": "2026-12-02T03:54:09.139Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -1085,6 +1085,34 @@
         "openspec/changes/archive/2026-12-01-linked-module-upgrade/specs/cli-upgrade/spec.md",
         "openspec/changes/archive/2026-12-01-linked-module-upgrade/tasks.md",
         "openspec/specs/cli-upgrade/spec.md"
+      ],
+      "dependencies": []
+    },
+    "skill-dependency-resolution": {
+      "path": "openspec/specs/skill-dependency-resolution/spec.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-tysx"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/skill-system.ts",
+        "cli/src/commands/gui.ts",
+        "tests/unit/utils/skill-system.test.ts",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/.openspec.yaml",
+        "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/proposal.md",
+        "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/design.md",
+        "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/specs/skill-dependency-resolution/spec.md",
+        "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/tasks.md",
+        "openspec/specs/skill-dependency-resolution/spec.md"
       ],
       "dependencies": []
     }
@@ -3920,6 +3948,34 @@
         "openspec/specs/automatic-module-context/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-tysx": {
+      "title": "Resolve cyclic skill dependency loading in GUI injection",
+      "status": "closed",
+      "relatedSpecs": [
+        "skill-dependency-resolution"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/skill-system.ts",
+        "cli/src/commands/gui.ts",
+        "tests/unit/utils/skill-system.test.ts",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/.openspec.yaml",
+        "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/proposal.md",
+        "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/design.md",
+        "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/specs/skill-dependency-resolution/spec.md",
+        "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/tasks.md",
+        "openspec/specs/skill-dependency-resolution/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -5579,14 +5635,18 @@
       "modifiedBy": [
         "bd-lluw",
         "bd-x55u",
-        "bd-333f"
+        "bd-333f",
+        "bd-tysx"
       ],
       "governedBy": [
-        "terminal-manager"
+        "terminal-manager",
+        "skill-dependency-resolution"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/commands/gui-decision.ts": {
@@ -5625,14 +5685,18 @@
     "cli/src/commands/gui.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-lluw"
+        "bd-lluw",
+        "bd-tysx"
       ],
       "governedBy": [
-        "terminal-manager"
+        "terminal-manager",
+        "skill-dependency-resolution"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/commands/search.ts": {
@@ -6751,7 +6815,8 @@
         "bd-333f",
         "bd-jj5h",
         "bd-be3e",
-        "bd-tfd8"
+        "bd-tfd8",
+        "bd-tysx"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6773,7 +6838,8 @@
         "mcp-wrapper-safety",
         "terminal-manager-inventory-version",
         "archive-restoration",
-        "cli-upgrade"
+        "cli-upgrade",
+        "skill-dependency-resolution"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -7293,7 +7359,8 @@
         "bd-333f",
         "bd-jj5h",
         "bd-be3e",
-        "bd-tfd8"
+        "bd-tfd8",
+        "bd-tysx"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7311,7 +7378,8 @@
         "mcp-wrapper-safety",
         "terminal-manager-inventory-version",
         "archive-restoration",
-        "cli-upgrade"
+        "cli-upgrade",
+        "skill-dependency-resolution"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -10086,14 +10154,18 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-0wh3",
-        "bd-ew6j"
+        "bd-ew6j",
+        "bd-tysx"
       ],
       "governedBy": [
-        "mcp-wrapper-safety"
+        "mcp-wrapper-safety",
+        "skill-dependency-resolution"
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "module-development.md"
+        "module-development.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/utils/beads-sync.ts": {
@@ -10313,13 +10385,18 @@
     },
     "tests/unit/utils/skill-system.test.ts": {
       "createdBy": "bd-ew6j",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-tysx"
+      ],
       "governedBy": [
-        "mcp-wrapper-safety"
+        "mcp-wrapper-safety",
+        "skill-dependency-resolution"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     },
     "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/.openspec.yaml": {
@@ -10811,6 +10888,96 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/.openspec.yaml": {
+      "createdBy": "bd-tysx",
+      "modifiedBy": [
+        "bd-tysx"
+      ],
+      "governedBy": [
+        "skill-dependency-resolution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/proposal.md": {
+      "createdBy": "bd-tysx",
+      "modifiedBy": [
+        "bd-tysx"
+      ],
+      "governedBy": [
+        "skill-dependency-resolution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/design.md": {
+      "createdBy": "bd-tysx",
+      "modifiedBy": [
+        "bd-tysx"
+      ],
+      "governedBy": [
+        "skill-dependency-resolution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/specs/skill-dependency-resolution/spec.md": {
+      "createdBy": "bd-tysx",
+      "modifiedBy": [
+        "bd-tysx"
+      ],
+      "governedBy": [
+        "skill-dependency-resolution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/tasks.md": {
+      "createdBy": "bd-tysx",
+      "modifiedBy": [
+        "bd-tysx"
+      ],
+      "governedBy": [
+        "skill-dependency-resolution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/skill-dependency-resolution/spec.md": {
+      "createdBy": "bd-tysx",
+      "modifiedBy": [
+        "bd-tysx"
+      ],
+      "governedBy": [
+        "skill-dependency-resolution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     }
   }

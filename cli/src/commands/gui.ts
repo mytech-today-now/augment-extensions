@@ -3,6 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import {
   discoverSkills, validateSkillMetadata, loadSkillDynamic,
+  SkillDependencyResolutionError,
   getSkillContentForInjection, type Skill, SKILL_CATEGORIES
 } from '../utils/skill-system';
 import type { InteractivePrompt } from '../utils/interactive-prompt';
@@ -18,10 +19,14 @@ export async function guiCommand(options: GuiOptions = {}, promptApi?: Interacti
  * Legacy stub skills without YAML frontmatter would otherwise spam the menu.
  */
 function discoverSkillsQuiet(): Skill[] {
+  return withSkillWarningsSuppressed(() => discoverSkills());
+}
+
+function withSkillWarningsSuppressed<T>(operation: () => T): T {
   const originalWarn = console.warn;
   console.warn = () => { /* silenced for GUI */ };
   try {
-    return discoverSkills();
+    return operation();
   } finally {
     console.warn = originalWarn;
   }
@@ -193,66 +198,94 @@ function validateSkillInGui(skill: Skill): void {
 }
 
 async function injectSkillInGui(skill: Skill, promptApi: InteractivePrompt): Promise<void> {
-  const loaded = loadSkillDynamic(skill.metadata.id, {
-    resolveDependencies: true,
-    maxTokens: 50000,
-    cache: true
-  });
+  try {
+    const loaded = withSkillWarningsSuppressed(() => loadSkillDynamic(skill.metadata.id, {
+      resolveDependencies: true,
+      maxTokens: 50000,
+      cache: true
+    }));
 
-  if (!loaded) {
-    console.log(chalk.red(`Failed to load skill: ${skill.metadata.id}`));
-    return;
-  }
-
-  const injectionContent = getSkillContentForInjection(loaded);
-  const depIds = loaded.dependencies.map(d => d.skill.metadata.id);
-
-  console.log(chalk.gray('\n' + '-'.repeat(60)));
-  console.log(`Total tokens:  ${loaded.totalTokens}`);
-  console.log(`Dependencies:  ${depIds.length === 0 ? '(none)' : depIds.join(', ')}`);
-  console.log(chalk.gray('-'.repeat(60)));
-
-  const { destination } = await promptApi.prompt([
-    {
-      type: 'list',
-      name: 'destination',
-      message: 'Where do you want to send the injection content?',
-      choices: [
-        { name: 'Print to terminal', value: 'stdout' },
-        { name: 'Save to file', value: 'file' },
-        { name: 'Cancel', value: 'cancel' }
-      ]
+    if (!loaded) {
+      console.log(chalk.red(
+        'Skill injection stopped: the selected skill or one of its files could not be loaded. '
+        + 'Check skill metadata and files, then retry.'
+      ));
+      return;
     }
-  ]);
 
-  if (destination === 'cancel') {
-    return;
-  }
+    const injectionContent = getSkillContentForInjection(loaded);
+    const depIds = loaded.dependencies.map(d => d.skill.metadata.id);
 
-  if (destination === 'stdout') {
-    console.log(chalk.cyan('\n--- Injection Content ---\n'));
-    console.log(injectionContent);
-    console.log(chalk.cyan('\n--- End Injection Content ---\n'));
-    return;
-  }
+    console.log(chalk.gray('\n' + '-'.repeat(60)));
+    console.log(`Total tokens:  ${loaded.totalTokens}`);
+    console.log(`Dependencies:  ${depIds.length === 0 ? '(none)' : depIds.join(', ')}`);
+    console.log(chalk.gray('-'.repeat(60)));
 
-  const defaultPath = path.join('.augment', 'injections', `${skill.metadata.id}.md`);
-  const { outPath } = await promptApi.prompt([
-    {
-      type: 'input',
-      name: 'outPath',
-      message: 'Output file path (relative to cwd):',
-      default: defaultPath,
-      validate: (value: string) => value.trim().length > 0 || 'Path required'
+    const { destination } = await promptApi.prompt([
+      {
+        type: 'list',
+        name: 'destination',
+        message: 'Where do you want to send the injection content?',
+        choices: [
+          { name: 'Print to terminal', value: 'stdout' },
+          { name: 'Save to file', value: 'file' },
+          { name: 'Cancel', value: 'cancel' }
+        ]
+      }
+    ]);
+
+    if (destination === 'cancel') {
+      return;
     }
-  ]);
 
-  const absPath = path.isAbsolute(outPath) ? outPath : path.join(process.cwd(), outPath);
-  const dir = path.dirname(absPath);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
+    if (destination === 'stdout') {
+      console.log(chalk.cyan('\n--- Injection Content ---\n'));
+      console.log(injectionContent);
+      console.log(chalk.cyan('\n--- End Injection Content ---\n'));
+      return;
+    }
+
+    const defaultPath = path.join('.augment', 'injections', `${skill.metadata.id}.md`);
+    const { outPath } = await promptApi.prompt([
+      {
+        type: 'input',
+        name: 'outPath',
+        message: 'Output file path (relative to cwd):',
+        default: defaultPath,
+        validate: (value: string) => value.trim().length > 0 || 'Path required'
+      }
+    ]);
+
+    const absPath = path.isAbsolute(outPath) ? outPath : path.join(process.cwd(), outPath);
+    const dir = path.dirname(absPath);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    fs.writeFileSync(absPath, injectionContent, 'utf-8');
+    console.log(chalk.green(`\n\u{2713} Wrote ${injectionContent.length} chars to ${path.relative(process.cwd(), absPath)}`));
+  } catch (error) {
+    if (error instanceof SkillDependencyResolutionError && error.code === 'cycle') {
+      console.log(chalk.red('Skill injection stopped: cyclic dependency detected.'));
+      if (error.cycleChain) {
+        console.log(chalk.gray(`Dependency chain: ${error.cycleChain}`));
+      }
+      return;
+    }
+
+    if (error instanceof SkillDependencyResolutionError && error.code === 'depth-limit') {
+      console.log(chalk.red('Skill injection stopped: dependency depth limit exceeded.'));
+      return;
+    }
+
+    if (error instanceof SkillDependencyResolutionError && error.code === 'visit-limit') {
+      console.log(chalk.red('Skill injection stopped: dependency visit limit exceeded.'));
+      return;
+    }
+
+    console.log(chalk.red(
+      'Skill injection stopped: unable to load or write skill content. '
+      + 'Check skill metadata and files, then retry.'
+    ));
   }
-  fs.writeFileSync(absPath, injectionContent, 'utf-8');
-  console.log(chalk.green(`\n\u{2713} Wrote ${injectionContent.length} chars to ${path.relative(process.cwd(), absPath)}`));
 }
 

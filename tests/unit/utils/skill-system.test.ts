@@ -14,6 +14,7 @@ import {
   discoverSkills,
   findSkill,
   loadSkillDynamic,
+  SkillDependencyResolutionError,
   loadSkillsBatch,
   getSkillContentForInjection,
   clearSkillCache,
@@ -26,6 +27,32 @@ import {
 // Mock fs module
 vi.mock('fs');
 const mockFs = vi.mocked(fs);
+
+interface MockSkillDefinition {
+  id?: string;
+  dependencies?: string[];
+  tokenBudget?: number;
+}
+
+function configureMockSkills(skills: Record<string, MockSkillDefinition>): void {
+  const fileNames = Object.keys(skills).map(fileName => `${fileName}.md`);
+  mockFs.existsSync.mockReturnValue(true);
+  mockFs.readdirSync.mockImplementation((directoryPath: any) =>
+    String(directoryPath).endsWith(`${path.sep}utility`) ? fileNames as any : [] as any
+  );
+  mockFs.readFileSync.mockImplementation((filePath: any) => {
+    const fileName = path.basename(String(filePath), '.md');
+    const definition = skills[fileName];
+    if (!definition) {
+      throw new Error(`Unexpected mock skill path: ${fileName}`);
+    }
+
+    const id = definition.id || fileName;
+    return `---\nid: ${JSON.stringify(id)}\nname: ${JSON.stringify(id)}\nversion: 1.0.0\ncategory: utility\n`
+      + `tokenBudget: ${definition.tokenBudget || 500}\ndependencies: ${JSON.stringify(definition.dependencies || [])}\n---\n`
+      + `# Content for ${id}`;
+  });
+}
 
 // Mock chalk to avoid ESM issues
 vi.mock('chalk', () => ({
@@ -411,6 +438,169 @@ priority: low
       const result = loadSkillDynamic('non-existent', { cache: false });
 
       expect(result).toBeNull();
+    });
+
+    it('rejects a self-cycle with a safe chain and allows retry after correction', () => {
+      configureMockSkills({
+        'self-cycle': { dependencies: ['self-cycle'] },
+        unrelated: { dependencies: [] }
+      });
+      loadSkillDynamic('unrelated');
+
+      let failure: unknown;
+      try {
+        loadSkillDynamic('self-cycle');
+      } catch (error) {
+        failure = error;
+      }
+
+      expect(failure).toBeInstanceOf(SkillDependencyResolutionError);
+      expect(failure).toMatchObject({
+        code: 'cycle',
+        cycleChain: 'self-cycle -> self-cycle'
+      });
+      expect((failure as Error).message).not.toContain('Maximum call stack');
+      expect(getSkillCacheStats().skills).toEqual(['unrelated']);
+
+      configureMockSkills({
+        'self-cycle': { dependencies: [] },
+        unrelated: { dependencies: [] }
+      });
+      const retried = loadSkillDynamic('self-cycle');
+
+      expect(retried?.skill.metadata.id).toBe('self-cycle');
+      expect(getSkillCacheStats().skills).toEqual(['unrelated', 'self-cycle']);
+    });
+
+    it('rejects a two-node cycle with the complete dependency path', () => {
+      configureMockSkills({
+        'skill-a': { dependencies: ['skill-b'] },
+        'skill-b': { dependencies: ['skill-a'] }
+      });
+
+      let failure: unknown;
+      try {
+        loadSkillDynamic('skill-a');
+      } catch (error) {
+        failure = error;
+      }
+
+      expect(failure).toMatchObject({
+        code: 'cycle',
+        cycleChain: 'skill-a -> skill-b -> skill-a'
+      });
+      expect(getSkillCacheStats().size).toBe(0);
+    });
+
+    it('bounds the description for a long cycle and omits unsafe identifiers', () => {
+      const longCycle: Record<string, MockSkillDefinition> = {};
+      const ids = Array.from({ length: 24 }, (_, index) => `cycle-${String(index).padStart(2, '0')}`);
+      ids.forEach((id, index) => {
+        longCycle[id] = { dependencies: [ids[(index + 1) % ids.length]] };
+      });
+      configureMockSkills(longCycle);
+
+      let failure: unknown;
+      try {
+        loadSkillDynamic(ids[0]);
+      } catch (error) {
+        failure = error;
+      }
+
+      const longCycleError = failure as SkillDependencyResolutionError;
+      expect(longCycleError.code).toBe('cycle');
+      expect(longCycleError.cycleChain).toBe('cycle-00 -> ... -> cycle-00');
+      expect(longCycleError.cycleChain?.length).toBeLessThanOrEqual(150);
+
+      configureMockSkills({
+        'unsafe-file': { id: 'unsafe/id', dependencies: ['unsafe/id'] }
+      });
+
+      let unsafeFailure: unknown;
+      try {
+        loadSkillDynamic('unsafe/id');
+      } catch (error) {
+        unsafeFailure = error;
+      }
+
+      expect(unsafeFailure).toMatchObject({ code: 'cycle', cycleChain: undefined });
+      expect((unsafeFailure as Error).message).not.toContain('unsafe/id');
+    });
+
+    it('rejects a dependency chain that exceeds the depth bound without caching partial results', () => {
+      const deepChain: Record<string, MockSkillDefinition> = {};
+      const ids = Array.from({ length: 65 }, (_, index) => `deep-${String(index).padStart(3, '0')}`);
+      ids.forEach((id, index) => {
+        deepChain[id] = { dependencies: index < ids.length - 1 ? [ids[index + 1]] : [] };
+      });
+      configureMockSkills(deepChain);
+
+      let failure: unknown;
+      try {
+        loadSkillDynamic(ids[0]);
+      } catch (error) {
+        failure = error;
+      }
+
+      expect(failure).toMatchObject({ code: 'depth-limit' });
+      expect((failure as Error).message).not.toContain('Maximum call stack');
+      expect(getSkillCacheStats().size).toBe(0);
+    });
+
+    it('rejects excessive repeated dependency visits without caching a partial root', () => {
+      configureMockSkills({
+        'visit-root': { dependencies: Array.from({ length: 256 }, () => 'visit-leaf') },
+        'visit-leaf': { dependencies: [] }
+      });
+
+      let failure: unknown;
+      try {
+        loadSkillDynamic('visit-root');
+      } catch (error) {
+        failure = error;
+      }
+
+      expect(failure).toMatchObject({ code: 'visit-limit' });
+      expect(getSkillCacheStats().size).toBe(0);
+    });
+
+    it('preserves leaf, chain, diamond, independent roots, order, and token accounting', () => {
+      configureMockSkills({
+        leaf: { tokenBudget: 1200, dependencies: [] },
+        'chain-start': { tokenBudget: 1000, dependencies: ['chain-end'] },
+        'chain-end': { tokenBudget: 1100, dependencies: [] },
+        'shared-leaf': { tokenBudget: 500, dependencies: [] },
+        left: { tokenBudget: 600, dependencies: ['shared-leaf'] },
+        right: { tokenBudget: 700, dependencies: ['shared-leaf'] },
+        root: { tokenBudget: 800, dependencies: ['left', 'right'] },
+        independent: { tokenBudget: 900, dependencies: [] }
+      });
+
+      const leaf = loadSkillDynamic('leaf', { cache: false });
+      const chain = loadSkillDynamic('chain-start', { cache: false });
+      const [root, independent] = loadSkillsBatch(['root', 'independent'], { cache: false });
+
+      expect(leaf?.dependencies).toEqual([]);
+      expect(leaf?.totalTokens).toBe(1200);
+      expect(chain?.dependencies.map(dep => dep.skill.metadata.id)).toEqual(['chain-end']);
+      expect(chain?.totalTokens).toBe(2100);
+      expect(root.dependencies.map(dep => dep.skill.metadata.id)).toEqual(['left', 'right']);
+      expect(root.dependencies[0].dependencies[0].skill.metadata.id).toBe('shared-leaf');
+      expect(root.dependencies[1].dependencies[0].skill.metadata.id).toBe('shared-leaf');
+      expect(root.totalTokens).toBe(3100);
+      expect(independent.skill.metadata.id).toBe('independent');
+      expect(independent.totalTokens).toBe(900);
+
+      const content = getSkillContentForInjection(root);
+      const positions = [
+        content.indexOf('# Skill: shared-leaf'),
+        content.indexOf('# Skill: left'),
+        content.indexOf('# Skill: shared-leaf', content.indexOf('# Skill: shared-leaf') + 1),
+        content.indexOf('# Skill: right'),
+        content.indexOf('# Skill: root')
+      ];
+      expect(positions.every(position => position >= 0)).toBe(true);
+      expect(positions).toEqual([...positions].sort((a, b) => a - b));
     });
   });
 

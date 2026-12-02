@@ -5,8 +5,9 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
-import { filterModulesForGui, guiCommand } from '../gui';
+import { browseSkillsInteractive, filterModulesForGui, guiCommand } from '../gui';
 import * as moduleSystem from '../../utils/module-system';
+import { clearSkillCache } from '../../utils/skill-system';
 import * as linkCommand from '../link';
 import { getInteractivePrompt, type InteractivePrompt } from '../../utils/interactive-prompt';
 
@@ -52,6 +53,33 @@ const mockPrompt = jest.fn();
 const interactivePrompt: InteractivePrompt = {
   prompt: mockPrompt as InteractivePrompt['prompt']
 };
+
+async function withTerminalColumns(columns: number, operation: () => Promise<void>): Promise<void> {
+  const descriptor = Object.getOwnPropertyDescriptor(process.stdout, 'columns');
+  Object.defineProperty(process.stdout, 'columns', { configurable: true, value: columns });
+  try {
+    await operation();
+  } finally {
+    if (descriptor) {
+      Object.defineProperty(process.stdout, 'columns', descriptor);
+    } else {
+      Reflect.deleteProperty(process.stdout, 'columns');
+    }
+  }
+}
+
+function configureMockSkillFile(fileName: string, content: string): void {
+  mockFs.existsSync.mockReturnValue(true);
+  mockFs.readdirSync.mockImplementation((directoryPath: any) =>
+    String(directoryPath).endsWith(`${path.sep}utility`) ? [`${fileName}.md`] as any : [] as any
+  );
+  mockFs.readFileSync.mockImplementation((skillPath: any) => {
+    if (path.basename(String(skillPath)) !== `${fileName}.md`) {
+      throw new Error('Unexpected mock skill file');
+    }
+    return content;
+  });
+}
 
 describe('GUI Components', () => {
   let consoleLogSpy: jest.SpyInstance;
@@ -315,6 +343,84 @@ describe('GUI Components', () => {
       await guiCommand();
 
       expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('No modules found'));
+    });
+  });
+
+  describe('Skill injection recovery', () => {
+    beforeEach(() => {
+      clearSkillCache();
+    });
+
+    it.each([80, 120])('reports a cycle and keeps the selected skill retry path at %i columns', async (columns) => {
+      configureMockSkillFile('gui-cycle', [
+        '---', 'id: gui-cycle', 'name: GUI Cycle', 'version: 1.0.0', 'category: utility',
+        'tokenBudget: 500', 'dependencies: [gui-cycle]', '---', 'PRIVATE SKILL CONTENT'
+      ].join('\n'));
+      mockPrompt.mockResolvedValueOnce({ category: 'utility' })
+        .mockResolvedValueOnce({ skillId: 'gui-cycle' })
+        .mockResolvedValueOnce({ action: 'inject' })
+        .mockResolvedValueOnce({ again: true })
+        .mockResolvedValueOnce({ action: 'back' })
+        .mockResolvedValueOnce({ category: '__back__' });
+
+      await withTerminalColumns(columns, () => browseSkillsInteractive(interactivePrompt));
+
+      expect(consoleLogSpy).toHaveBeenCalledWith('Skill injection stopped: cyclic dependency detected.');
+      expect(consoleLogSpy).toHaveBeenCalledWith('Dependency chain: gui-cycle -> gui-cycle');
+      expect(consoleLogSpy.mock.calls.flat().join('\n')).not.toContain('PRIVATE SKILL CONTENT');
+      expect(consoleLogSpy.mock.calls.flat().join('\n')).not.toContain('Maximum call stack');
+      expect(consoleLogSpy).not.toHaveBeenCalledWith(expect.stringContaining('--- Injection Content ---'));
+      expect(mockFs.writeFileSync).not.toHaveBeenCalled();
+      expect(mockPrompt).toHaveBeenCalledTimes(6);
+    });
+
+    it.each([80, 120])('returns to browsing when the injection destination is cancelled at %i columns', async (columns) => {
+      configureMockSkillFile('gui-leaf', [
+        '---', 'id: gui-leaf', 'name: GUI Leaf', 'version: 1.0.0', 'category: utility',
+        'tokenBudget: 500', 'dependencies: []', '---', 'PRIVATE SKILL CONTENT'
+      ].join('\n'));
+      mockPrompt.mockResolvedValueOnce({ category: 'utility' })
+        .mockResolvedValueOnce({ skillId: 'gui-leaf' })
+        .mockResolvedValueOnce({ action: 'inject' })
+        .mockResolvedValueOnce({ destination: 'cancel' })
+        .mockResolvedValueOnce({ again: false })
+        .mockResolvedValueOnce({ category: '__back__' });
+
+      await withTerminalColumns(columns, () => browseSkillsInteractive(interactivePrompt));
+
+      expect(mockFs.writeFileSync).not.toHaveBeenCalled();
+      expect(consoleLogSpy.mock.calls.flat().join('\n')).not.toContain('--- Injection Content ---');
+      expect(mockPrompt).toHaveBeenCalledTimes(6);
+    });
+
+    it.each([80, 120])('reports a recoverable file error without exposing details or a stack at %i columns', async (columns) => {
+      const content = [
+        '---', 'id: gui-file-error', 'name: GUI File Error', 'version: 1.0.0', 'category: utility',
+        'tokenBudget: 500', 'dependencies: []', '---', 'PRIVATE SKILL CONTENT'
+      ].join('\n');
+      configureMockSkillFile('gui-file-error', content);
+      let reads = 0;
+      mockFs.readFileSync.mockImplementation(() => {
+        reads += 1;
+        if (reads === 2) {
+          throw new Error('sensitive mock file detail');
+        }
+        return content;
+      });
+      mockPrompt.mockResolvedValueOnce({ category: 'utility' })
+        .mockResolvedValueOnce({ skillId: 'gui-file-error' })
+        .mockResolvedValueOnce({ action: 'inject' })
+        .mockResolvedValueOnce({ again: false })
+        .mockResolvedValueOnce({ category: '__back__' });
+
+      await withTerminalColumns(columns, () => browseSkillsInteractive(interactivePrompt));
+
+      const output = consoleLogSpy.mock.calls.flat().join('\n');
+      expect(output).toContain('Skill injection stopped: the selected skill or one of its files could not be loaded.');
+      expect(output).not.toContain('sensitive mock file detail');
+      expect(output).not.toContain('PRIVATE SKILL CONTENT');
+      expect(output).not.toContain('at ');
+      expect(mockPrompt).toHaveBeenCalledTimes(5);
     });
   });
 

@@ -182,6 +182,73 @@ cliCommand: ${JSON.stringify(cliCommand)}
       expect(skill.content).toContain('# Generated wrapper');
       expect(mockFs.readFileSync).not.toHaveBeenCalled();
     });
+
+    it('preserves valid prerelease metadata, extension fields, absent optionals, and exact body text', () => {
+      const body = '# Extension Example\nBody without a final newline';
+      const skill = parseSkillContent(`---
+id: extension-example
+name: Extension Example
+version: 2.4.6-rc.1+build.3
+category: utility
+tokenBudget: 10000
+customExtension:
+  owner: example-team
+---\n${body}`);
+
+      expect(skill.metadata.version).toBe('2.4.6-rc.1+build.3');
+      expect((skill.metadata as any).customExtension).toEqual({ owner: 'example-team' });
+      expect(skill.metadata.tags).toBeUndefined();
+      expect(skill.metadata.dependencies).toBeUndefined();
+      expect(skill.content).toBe(body);
+    });
+
+    it.each([
+      ['null', 'null'],
+      ['array', '[]'],
+      ['scalar string', 'private-scalar'],
+      ['number', '42']
+    ])('rejects a %s YAML root with a safe metadata diagnostic', (_label, yamlRoot) => {
+      let failure: unknown;
+      try {
+        parseSkillContent(`---\n${yamlRoot}\n---\nPRIVATE YAML AND BODY`);
+      } catch (error) {
+        failure = error;
+      }
+
+      expect(failure).toBeInstanceOf(SkillFileError);
+      expect(failure).toMatchObject({ category: 'invalid-metadata' });
+      expect((failure as Error).message).toBe('Skill metadata is invalid; injection was not started.');
+      expect((failure as SkillFileError).details).toEqual(['metadata: expected a YAML mapping/object']);
+      expect((failure as Error).message).not.toContain('PRIVATE YAML AND BODY');
+    });
+
+    it('rejects malformed field shapes without echoing source metadata or content', () => {
+      const failure = (() => {
+        try {
+          parseSkillContent(`---
+id: private-skill
+name: Private Skill
+version: 1.0.0
+category: utility
+tokenBudget: many
+dependencies: beta
+---
+PRIVATE SKILL BODY`);
+        } catch (error) {
+          return error as SkillFileError;
+        }
+        throw new Error('Expected invalid metadata to be rejected');
+      })();
+
+      expect(failure.category).toBe('invalid-metadata');
+      expect(failure.details).toEqual(expect.arrayContaining([
+        'tokenBudget: expected a finite integer from 500 to 10000',
+        'dependencies: expected an array of non-empty identifier strings'
+      ]));
+      expect(JSON.stringify(failure)).not.toContain('many');
+      expect(JSON.stringify(failure)).not.toContain('beta');
+      expect(failure.message).not.toContain('PRIVATE SKILL BODY');
+    });
   });
 
   describe('parseSkillContent frontmatter delimiters', () => {
@@ -371,6 +438,81 @@ cliCommand: ${JSON.stringify(cliCommand)}
       expect(result.valid).toBe(false);
       expect(result.errors.some(error => error.includes('Invalid cliCommand'))).toBe(true);
     });
+
+    const baseMetadata = {
+      id: 'test-skill',
+      name: 'Test Skill',
+      version: '1.0.0',
+      category: 'retrieval',
+      tokenBudget: 500
+    };
+
+    it.each([
+      ['string', 'many'],
+      ['null', null],
+      ['boolean', true],
+      ['zero', 0],
+      ['fraction', 500.5],
+      ['out-of-range number', 10001],
+      ['NaN', Number.NaN],
+      ['infinite number', Number.POSITIVE_INFINITY]
+    ])('rejects tokenBudget as %s', (_label, tokenBudget) => {
+      const result = validateSkillMetadata({ ...baseMetadata, tokenBudget });
+
+      expect(result.valid).toBe(false);
+      expect(result.errors).toContain('tokenBudget: expected a finite integer from 500 to 10000');
+    });
+
+    it.each([500, 10000])('accepts tokenBudget boundary %i', (tokenBudget) => {
+      expect(validateSkillMetadata({ ...baseMetadata, tokenBudget }).valid).toBe(true);
+    });
+
+    it('accepts valid dependency, tag, and replacement identifier arrays unchanged', () => {
+      const metadata = {
+        ...baseMetadata,
+        dependencies: ['beta', 'unsafe/id'],
+        tags: ['MCP server', 'search "quoted"'],
+        replaces: ['domain-rules/mcp']
+      };
+
+      const result = validateSkillMetadata(metadata);
+
+      expect(result).toEqual({ valid: true, errors: [] });
+      expect(metadata.dependencies).toEqual(['beta', 'unsafe/id']);
+      expect(metadata.tags).toEqual(['MCP server', 'search "quoted"']);
+      expect(metadata.replaces).toEqual(['domain-rules/mcp']);
+    });
+
+    it.each([
+      ['dependencies', 'string', 'beta'],
+      ['dependencies', 'object', { dependency: 'beta' }],
+      ['dependencies', 'mixed array', ['beta', 7]],
+      ['tags', 'string', 'beta'],
+      ['tags', 'object', { tag: 'beta' }],
+      ['tags', 'mixed array', ['beta', null]],
+      ['replaces', 'string', 'domain-rules/mcp'],
+      ['replaces', 'object', { module: 'domain-rules/mcp' }],
+      ['replaces', 'mixed array', ['domain-rules/mcp', false]]
+    ])('rejects %s as a %s', (field, _label, value) => {
+      const result = validateSkillMetadata({ ...baseMetadata, [field]: value });
+
+      expect(result.valid).toBe(false);
+      expect(result.errors.some(error =>
+        error === `${field}: expected an array of non-empty identifier strings`
+        || error.startsWith(`${field}[`)
+      )).toBe(true);
+    });
+
+    it.each([
+      ['null', null],
+      ['array', []],
+      ['scalar', 'private scalar']
+    ])('rejects a %s metadata root', (_label, metadata) => {
+      const result = validateSkillMetadata(metadata);
+
+      expect(result.valid).toBe(false);
+      expect(result.errors).toEqual(['metadata: expected a YAML mapping/object']);
+    });
   });
 
   describe('discoverSkills', () => {
@@ -467,6 +609,44 @@ priority: medium
       expect(JSON.stringify(result)).not.toContain(mockRepoRoot);
       expect(JSON.stringify(result)).not.toContain('\u001b');
     });
+
+    it('reports invalid runtime metadata with safe details and keeps valid skills discoverable', () => {
+      const validSkill = [
+        '---', 'id: valid-skill', 'name: Valid Skill', 'version: 1.0.0', 'category: utility',
+        'tokenBudget: 500', '---', '# VALID SKILL BODY'
+      ].join('\n');
+      const invalidSkill = [
+        '---', 'id: invalid-skill', 'name: Invalid Skill', 'version: 1.0.0', 'category: utility',
+        'tokenBudget: many', 'dependencies: beta', '---', 'PRIVATE YAML VALUE AND BODY'
+      ].join('\n');
+
+      mockFs.existsSync.mockReturnValue(true);
+      mockFs.readdirSync.mockImplementation((directoryPath: any) =>
+        path.basename(String(directoryPath)) === 'utility'
+          ? ['valid-skill.md', 'invalid-skill.md'] as any
+          : [] as any
+      );
+      mockFs.readFileSync.mockImplementation((filePath: any) =>
+        path.basename(String(filePath)) === 'valid-skill.md' ? validSkill : invalidSkill
+      );
+
+      const result = discoverSkillsWithDiagnostics(mockRepoRoot);
+
+      expect(result.skills.map(skill => skill.metadata.id)).toEqual(['valid-skill']);
+      expect(result.skills[0].content).toBe('# VALID SKILL BODY');
+      expect(result.diagnostics).toEqual([{
+        path: 'skills/utility/invalid-skill.md',
+        category: 'invalid-metadata',
+        details: [
+          'tokenBudget: expected a finite integer from 500 to 10000',
+          'dependencies: expected an array of non-empty identifier strings'
+        ],
+        metadataId: 'invalid-skill'
+      }]);
+      expect(JSON.stringify(result)).not.toContain('many');
+      expect(JSON.stringify(result)).not.toContain('beta');
+      expect(JSON.stringify(result)).not.toContain('PRIVATE YAML VALUE AND BODY');
+    });
   });
 
   describe('findSkill', () => {
@@ -509,6 +689,41 @@ priority: high
   describe('loadSkillDynamic', () => {
     beforeEach(() => {
       clearSkillCache();
+    });
+
+    it('rejects invalid dependency types before arithmetic or recursive lookup', () => {
+      const contents: Record<string, string> = {
+        root: [
+          '---', 'id: root', 'name: Root', 'version: 1.0.0', 'category: utility',
+          'tokenBudget: 500', 'dependencies: beta', '---', 'PRIVATE ROOT BODY'
+        ].join('\n'),
+        beta: [
+          '---', 'id: beta', 'name: Beta', 'version: 1.0.0', 'category: utility',
+          'tokenBudget: 500', 'dependencies: []', '---', '# Beta'
+        ].join('\n')
+      };
+      const reads: string[] = [];
+      mockFs.existsSync.mockReturnValue(true);
+      mockFs.readdirSync.mockImplementation((directoryPath: any) =>
+        path.basename(String(directoryPath)) === 'utility' ? ['root.md', 'beta.md'] as any : [] as any
+      );
+      mockFs.readFileSync.mockImplementation((filePath: any) => {
+        const fileName = path.basename(String(filePath), '.md');
+        reads.push(fileName);
+        return contents[fileName];
+      });
+
+      let failure: unknown;
+      try {
+        loadSkillDynamic('root', { cache: false });
+      } catch (error) {
+        failure = error;
+      }
+
+      expect(failure).toBeInstanceOf(SkillFileError);
+      expect(failure).toMatchObject({ category: 'invalid-metadata' });
+      expect(reads).toEqual(['root', 'beta']);
+      expect((failure as Error).message).not.toContain('PRIVATE ROOT BODY');
     });
 
     it('should load skill without dependencies', () => {
@@ -636,7 +851,7 @@ priority: low
     it('refreshes cached results when a source changes and keeps cache:false fresh', () => {
       const skills = {
         edited: { tokenBudget: 500, content: 'Before root edit', dependencies: ['child'] },
-        child: { tokenBudget: 200, content: 'Before dependency edit' }
+        child: { tokenBudget: 500, content: 'Before dependency edit' }
       };
       configureMockSkills(skills);
 
@@ -644,23 +859,23 @@ priority: low
       skills.edited.tokenBudget = 700;
       skills.edited.content = 'After root edit';
       const rootRefreshed = loadSkillDynamic('edited');
-      skills.child.tokenBudget = 400;
+      skills.child.tokenBudget = 600;
       skills.child.content = 'After dependency edit';
       const fresh = loadSkillDynamic('edited', { cache: false });
       const refreshed = loadSkillDynamic('edited');
 
-      expect(original?.totalTokens).toBe(700);
-      expect(rootRefreshed?.totalTokens).toBe(900);
+      expect(original?.totalTokens).toBe(1000);
+      expect(rootRefreshed?.totalTokens).toBe(1200);
       expect(rootRefreshed?.skill.content).toContain('After root edit');
-      expect(fresh?.totalTokens).toBe(1100);
+      expect(fresh?.totalTokens).toBe(1300);
       expect(fresh?.dependencies[0].skill.content).toContain('After dependency edit');
-      expect(refreshed?.totalTokens).toBe(1100);
+      expect(refreshed?.totalTokens).toBe(1300);
       expect(refreshed?.dependencies[0].skill.content).toContain('After dependency edit');
       expect(getSkillCacheStats().size).toBe(1);
 
       clearSkillCache({ skillId: 'edited' });
       const freshOnly = loadSkillDynamic('edited', { cache: false });
-      expect(freshOnly?.totalTokens).toBe(1100);
+      expect(freshOnly?.totalTokens).toBe(1300);
       expect(getSkillCacheStats().size).toBe(0);
     });
 

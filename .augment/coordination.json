@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-02T17:16:43Z",
+  "lastUpdated": "2026-12-02T17:44:29.463Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -1093,7 +1093,8 @@
       "status": "archived",
       "relatedTasks": [
         "bd-tysx",
-        "bd-ncix"
+        "bd-ncix",
+        "bd-qsua"
       ],
       "relatedRules": [
         "module-development.md",
@@ -1115,7 +1116,13 @@
         "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/tasks.md",
         "openspec/specs/skill-dependency-resolution/spec.md",
         "cli/src/commands/skill.ts",
-        "cli/src/commands/__tests__/skill.test.ts"
+        "cli/src/commands/__tests__/skill.test.ts",
+        "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/.openspec.yaml",
+        "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/README.md",
+        "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/proposal.md",
+        "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/design.md",
+        "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/tasks.md",
+        "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/specs/skill-dependency-resolution/spec.md"
       ],
       "dependencies": []
     },
@@ -1232,6 +1239,37 @@
         "openspec/changes/archive/2026-12-02-skill-frontmatter-discovery/specs/skill-dependency-resolution/spec.md",
         "openspec/changes/archive/2026-12-02-skill-frontmatter-discovery/tasks.md",
         "openspec/specs/skill-dependency-resolution/spec.md"
+      ],
+      "dependencies": []
+    },
+    "skill-metadata-runtime-validation": {
+      "path": "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-qsua"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/skill-system.ts",
+        "cli/src/commands/skill.ts",
+        "cli/src/commands/gui.ts",
+        "tests/unit/utils/skill-system.test.ts",
+        "cli/src/commands/__tests__/skill.test.ts",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "openspec/specs/skill-dependency-resolution/spec.md",
+        "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/.openspec.yaml",
+        "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/README.md",
+        "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/proposal.md",
+        "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/design.md",
+        "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/tasks.md",
+        "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/specs/skill-dependency-resolution/spec.md"
       ],
       "dependencies": []
     }
@@ -4200,6 +4238,37 @@
         "openspec/changes/archive/2026-12-02-skill-cache-request-contracts/tasks.md"
       ],
       "dependencies": []
+    },
+    "bd-qsua": {
+      "title": "Skill metadata validation accepts invalid runtime types",
+      "status": "closed",
+      "relatedSpecs": [
+        "skill-metadata-runtime-validation"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/skill-system.ts",
+        "cli/src/commands/skill.ts",
+        "cli/src/commands/gui.ts",
+        "tests/unit/utils/skill-system.test.ts",
+        "cli/src/commands/__tests__/skill.test.ts",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "openspec/specs/skill-dependency-resolution/spec.md",
+        "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/.openspec.yaml",
+        "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/README.md",
+        "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/proposal.md",
+        "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/design.md",
+        "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/tasks.md",
+        "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/specs/skill-dependency-resolution/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -5866,13 +5935,15 @@
         "bd-333f",
         "bd-tysx",
         "bd-ncix",
-        "bd-0wh3"
+        "bd-0wh3",
+        "bd-qsua"
       ],
       "governedBy": [
         "terminal-manager",
         "skill-dependency-resolution",
         "2026-12-02-skill-cache-request-contracts",
-        "skill-frontmatter-discovery"
+        "skill-frontmatter-discovery",
+        "skill-metadata-runtime-validation"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -5920,13 +5991,15 @@
         "bd-lluw",
         "bd-tysx",
         "bd-ncix",
-        "bd-0wh3"
+        "bd-0wh3",
+        "bd-qsua"
       ],
       "governedBy": [
         "terminal-manager",
         "skill-dependency-resolution",
         "2026-12-02-skill-cache-request-contracts",
-        "skill-frontmatter-discovery"
+        "skill-frontmatter-discovery",
+        "skill-metadata-runtime-validation"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -7059,7 +7132,8 @@
         "bd-tysx",
         "bd-in7s",
         "bd-pyjv",
-        "bd-ncix"
+        "bd-ncix",
+        "bd-qsua"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -7086,7 +7160,8 @@
         "bounded-command-help-capture",
         "code-analysis",
         "2026-12-02-skill-cache-request-contracts",
-        "skill-frontmatter-discovery"
+        "skill-frontmatter-discovery",
+        "skill-metadata-runtime-validation"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -7610,7 +7685,8 @@
         "bd-tysx",
         "bd-in7s",
         "bd-pyjv",
-        "bd-ncix"
+        "bd-ncix",
+        "bd-qsua"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7633,7 +7709,8 @@
         "bounded-command-help-capture",
         "code-analysis",
         "2026-12-02-skill-cache-request-contracts",
-        "skill-frontmatter-discovery"
+        "skill-frontmatter-discovery",
+        "skill-metadata-runtime-validation"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -8756,12 +8833,15 @@
       "modifiedBy": [
         "bd-9sta",
         "bd-ncix",
-        "bd-0wh3"
+        "bd-0wh3",
+        "bd-qsua"
       ],
       "governedBy": [
         "portable-cli-process-execution",
         "2026-12-02-skill-cache-request-contracts",
-        "skill-frontmatter-discovery"
+        "skill-frontmatter-discovery",
+        "skill-metadata-runtime-validation",
+        "skill-dependency-resolution"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10424,13 +10504,15 @@
         "bd-0wh3",
         "bd-ew6j",
         "bd-tysx",
-        "bd-ncix"
+        "bd-ncix",
+        "bd-qsua"
       ],
       "governedBy": [
         "mcp-wrapper-safety",
         "skill-dependency-resolution",
         "2026-12-02-skill-cache-request-contracts",
-        "skill-frontmatter-discovery"
+        "skill-frontmatter-discovery",
+        "skill-metadata-runtime-validation"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -10662,13 +10744,15 @@
       "modifiedBy": [
         "bd-tysx",
         "bd-ncix",
-        "bd-0wh3"
+        "bd-0wh3",
+        "bd-qsua"
       ],
       "governedBy": [
         "mcp-wrapper-safety",
         "skill-dependency-resolution",
         "2026-12-02-skill-cache-request-contracts",
-        "skill-frontmatter-discovery"
+        "skill-frontmatter-discovery",
+        "skill-metadata-runtime-validation"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11248,12 +11332,14 @@
       "modifiedBy": [
         "bd-tysx",
         "bd-ncix",
-        "bd-0wh3"
+        "bd-0wh3",
+        "bd-qsua"
       ],
       "governedBy": [
         "skill-dependency-resolution",
         "2026-12-02-skill-cache-request-contracts",
-        "skill-frontmatter-discovery"
+        "skill-frontmatter-discovery",
+        "skill-metadata-runtime-validation"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11445,12 +11531,14 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-ncix",
-        "bd-0wh3"
+        "bd-0wh3",
+        "bd-qsua"
       ],
       "governedBy": [
         "2026-12-02-skill-cache-request-contracts",
         "skill-dependency-resolution",
-        "skill-frontmatter-discovery"
+        "skill-frontmatter-discovery",
+        "skill-metadata-runtime-validation"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11609,6 +11697,89 @@
       ],
       "governedBy": [
         "skill-frontmatter-discovery"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/.openspec.yaml": {
+      "createdBy": "bd-qsua",
+      "modifiedBy": [],
+      "governedBy": [
+        "skill-metadata-runtime-validation",
+        "skill-dependency-resolution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/README.md": {
+      "createdBy": "bd-qsua",
+      "modifiedBy": [],
+      "governedBy": [
+        "skill-metadata-runtime-validation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/proposal.md": {
+      "createdBy": "bd-qsua",
+      "modifiedBy": [],
+      "governedBy": [
+        "skill-metadata-runtime-validation",
+        "skill-dependency-resolution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/design.md": {
+      "createdBy": "bd-qsua",
+      "modifiedBy": [],
+      "governedBy": [
+        "skill-metadata-runtime-validation",
+        "skill-dependency-resolution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/tasks.md": {
+      "createdBy": "bd-qsua",
+      "modifiedBy": [],
+      "governedBy": [
+        "skill-metadata-runtime-validation",
+        "skill-dependency-resolution"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-skill-metadata-runtime-validation/specs/skill-dependency-resolution/spec.md": {
+      "createdBy": "bd-qsua",
+      "modifiedBy": [],
+      "governedBy": [
+        "skill-metadata-runtime-validation",
+        "skill-dependency-resolution"
       ],
       "rulesApplied": [
         "module-development.md",

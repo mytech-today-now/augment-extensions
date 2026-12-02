@@ -292,6 +292,26 @@ describe('Skill Commands', () => {
       expect(processExitSpy).toHaveBeenCalledWith(1);
     });
 
+    it('reports safe metadata field details for a rejected skill', async () => {
+      (skillSystem.discoverSkillsWithDiagnostics as jest.Mock).mockReturnValue({
+        skills: [],
+        diagnostics: [{
+          path: 'skills/utility/broken-skill.md',
+          category: 'invalid-metadata',
+          details: ['tokenBudget: expected a finite integer from 500 to 10000'],
+          metadataId: 'broken-skill'
+        }]
+      });
+
+      await skillCommands.skillValidateCommand('broken-skill');
+
+      expect(consoleErrorSpy.mock.calls.flat().join('\n')).toContain(
+        'skills/utility/broken-skill.md: invalid-metadata (tokenBudget: expected a finite integer from 500 to 10000)'
+      );
+      expect(consoleErrorSpy.mock.calls.flat().join('\n')).not.toContain('PRIVATE YAML');
+      expect(processExitSpy).toHaveBeenCalledWith(1);
+    });
+
     it('shows the safe parser category when a requested skill was rejected', async () => {
       (skillSystem.discoverSkillsWithDiagnostics as jest.Mock).mockReturnValue({
         skills: [],
@@ -391,6 +411,26 @@ describe('Skill Commands', () => {
         cache: true
       });
       expect(consoleErrorSpy).toHaveBeenCalledWith(expect.stringContaining(message));
+      expect(skillSystem.getSkillContentForInjection).not.toHaveBeenCalled();
+      expect(processExitSpy).toHaveBeenCalledWith(1);
+    });
+
+    it('prints the actionable invalid-metadata error before any injection content', async () => {
+      const SkillFileError = (jest.requireActual('../../utils/skill-system') as typeof skillSystem).SkillFileError;
+      (skillSystem.loadSkillDynamic as jest.Mock).mockImplementation(() => {
+        throw new SkillFileError('invalid-metadata', [
+          'tokenBudget: expected a finite integer from 500 to 10000',
+          'dependencies: expected an array of non-empty identifier strings'
+        ]);
+      });
+
+      await skillCommands.skillInjectCommand('broken-skill');
+
+      const output = consoleErrorSpy.mock.calls.flat().join('\n');
+      expect(output).toContain('Skill metadata is invalid; injection was not started.');
+      expect(output).toContain('tokenBudget: expected a finite integer from 500 to 10000');
+      expect(output).toContain('dependencies: expected an array of non-empty identifier strings');
+      expect(output).not.toContain('PRIVATE YAML');
       expect(skillSystem.getSkillContentForInjection).not.toHaveBeenCalled();
       expect(processExitSpy).toHaveBeenCalledWith(1);
     });

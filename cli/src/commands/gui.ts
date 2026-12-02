@@ -7,7 +7,7 @@ import {
   formatSkillDiscoverySummary,
   validateSkillMetadata,
   loadSkillDynamic,
-  SkillDependencyResolutionError, SkillContextBudgetError,
+  SkillDependencyResolutionError, SkillContextBudgetError, SkillFileError,
   getSkillContentForInjection, type Skill, type SkillDiscoveryResult, SKILL_CATEGORIES
 } from '../utils/skill-system';
 import type { InteractivePrompt } from '../utils/interactive-prompt';
@@ -31,6 +31,13 @@ function withSkillWarningsSuppressed<T>(operation: () => T): T {
   } finally {
     console.warn = originalWarn;
   }
+}
+
+function isInvalidSkillMetadataError(error: unknown): error is SkillFileError {
+  return error instanceof Error
+    && error.name === 'SkillFileError'
+    && (error as SkillFileError).category === 'invalid-metadata'
+    && Array.isArray((error as SkillFileError).details);
 }
 
 interface SkillBrowseSelection {
@@ -297,6 +304,14 @@ async function injectSkillInGui(skill: Skill, promptApi: InteractivePrompt): Pro
     fs.writeFileSync(absPath, injectionContent, 'utf-8');
     console.log(chalk.green(`\n\u{2713} Wrote ${injectionContent.length} chars to ${path.relative(process.cwd(), absPath)}`));
   } catch (error) {
+    if (isInvalidSkillMetadataError(error)) {
+      console.log(chalk.red(error.message));
+      for (const detail of error.details) {
+        console.log(chalk.red(`  - ${detail}`));
+      }
+      return;
+    }
+
     if (error instanceof SkillContextBudgetError) {
       console.log(chalk.red(error.message));
       return;

@@ -428,7 +428,7 @@ describe('GUI Components', () => {
       clearSkillCache();
     });
 
-    it.each([80, 120])('preserves category and selected skill after validation failure at %i columns', async (columns) => {
+    it.each([80, 120])('reports invalid metadata without exposing rejected skills at %i columns', async (columns) => {
       const invalidMetadataSkill = [
         '---', 'id: gui-invalid-second', 'version: 1.0.0', 'category: utility',
         'tokenBudget: 500', 'dependencies: []', '---', 'PRIVATE VALIDATION CONTENT'
@@ -438,9 +438,8 @@ describe('GUI Components', () => {
         'gui-invalid-second': invalidMetadataSkill
       });
       mockPrompt.mockResolvedValueOnce({ category: 'utility' })
-        .mockResolvedValueOnce({ skillId: 'gui-invalid-second' })
-        .mockResolvedValueOnce({ action: 'validate' })
-        .mockResolvedValueOnce({ again: false })
+        .mockResolvedValueOnce({ skillId: 'gui-valid-first' })
+        .mockResolvedValueOnce({ action: 'back' })
         .mockResolvedValueOnce({ category: 'utility' })
         .mockResolvedValueOnce({ skillId: '__back__' })
         .mockResolvedValueOnce({ category: '__back__' });
@@ -448,16 +447,12 @@ describe('GUI Components', () => {
       await withTerminalColumns(columns, () => browseSkillsInteractive(interactivePrompt));
 
       const output = consoleLogSpy.mock.calls.flat().join('\n');
-      expect(output).toContain('Skill gui-invalid-second has validation errors');
-      expect(output).toContain('Missing required field: name');
+      expect(output).toContain('gui-invalid-second.md: invalid-metadata (name: expected a non-empty string)');
       expect(output).not.toContain('PRIVATE VALIDATION CONTENT');
-      expect(mockPrompt.mock.calls[4][0][0].default).toBe(1);
-      const resumedSkillChoices = mockPrompt.mock.calls[5][0][0].choices as Array<{ value: string }>;
-      expect(resumedSkillChoices.map(choice => choice.value)).toEqual([
-        'gui-invalid-second', 'gui-valid-first', '__back__'
-      ]);
-      expect(mockPrompt.mock.calls[5][0][0].default).toBe(0);
-      expect(mockPrompt).toHaveBeenCalledTimes(7);
+      const skillChoices = mockPrompt.mock.calls[1][0][0].choices as Array<{ value: string }>;
+      expect(skillChoices.map(choice => choice.value)).toEqual(['gui-valid-first', '__back__']);
+      expect(mockPrompt.mock.calls[3][0][0].default).toBe(1);
+      expect(mockPrompt).toHaveBeenCalledTimes(6);
     });
 
     it.each([80, 120])('reports a cycle and keeps the selected skill retry path at %i columns', async (columns) => {
@@ -481,6 +476,42 @@ describe('GUI Components', () => {
       expect(consoleLogSpy).not.toHaveBeenCalledWith(expect.stringContaining('--- Injection Content ---'));
       expect(mockFs.writeFileSync).not.toHaveBeenCalled();
       expect(mockPrompt).toHaveBeenCalledTimes(6);
+    });
+
+    it.each([80, 120])('reports invalid metadata safely and permits retry at %i columns', async (columns) => {
+      const validContent = [
+        '---', 'id: gui-metadata-retry', 'name: GUI Metadata Retry', 'version: 1.0.0',
+        'category: utility', 'tokenBudget: 500', 'dependencies: []', '---', 'PRIVATE SKILL BODY'
+      ].join('\n');
+      const invalidContent = [
+        '---', 'id: gui-metadata-retry', 'name: GUI Metadata Retry', 'version: 1.0.0',
+        'category: utility', 'tokenBudget: many', 'dependencies: beta', '---', 'PRIVATE SKILL BODY'
+      ].join('\n');
+      configureMockSkillFile('gui-metadata-retry', validContent);
+      let reads = 0;
+      mockFs.readFileSync.mockImplementation(() => {
+        reads += 1;
+        return reads === 2 ? invalidContent : validContent;
+      });
+      mockPrompt.mockResolvedValueOnce({ category: 'utility' })
+        .mockResolvedValueOnce({ skillId: 'gui-metadata-retry' })
+        .mockResolvedValueOnce({ action: 'inject' })
+        .mockResolvedValueOnce({ again: true })
+        .mockResolvedValueOnce({ action: 'inject' })
+        .mockResolvedValueOnce({ destination: 'cancel' })
+        .mockResolvedValueOnce({ again: false })
+        .mockResolvedValueOnce({ category: '__back__' });
+
+      await withTerminalColumns(columns, () => browseSkillsInteractive(interactivePrompt));
+
+      const output = consoleLogSpy.mock.calls.flat().join('\n');
+      expect(output).toContain('Skill metadata is invalid; injection was not started.');
+      expect(output).toContain('tokenBudget: expected a finite integer from 500 to 10000');
+      expect(output).toContain('dependencies: expected an array of non-empty identifier strings');
+      expect(output).not.toContain('PRIVATE SKILL BODY');
+      expect(output).not.toContain('many');
+      expect(mockFs.writeFileSync).not.toHaveBeenCalled();
+      expect(mockPrompt).toHaveBeenCalledTimes(8);
     });
 
     it.each([80, 120])('returns to browsing when the injection destination is cancelled at %i columns', async (columns) => {

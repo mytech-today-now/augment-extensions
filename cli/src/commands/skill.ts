@@ -20,6 +20,7 @@ import {
   getSkillContentForInjection,
   clearSkillCache,
   getSkillCacheStats,
+  SkillFileError,
   Skill
 } from '../utils/skill-system';
 
@@ -31,6 +32,13 @@ class SkillExecExitError extends Error {
     super(message);
     this.name = 'SkillExecExitError';
   }
+}
+
+function isInvalidSkillMetadataError(error: unknown): error is SkillFileError {
+  return error instanceof Error
+    && error.name === 'SkillFileError'
+    && (error as SkillFileError).category === 'invalid-metadata'
+    && Array.isArray((error as SkillFileError).details);
 }
 
 function renderSkillExecArg(arg: string): string {
@@ -234,7 +242,7 @@ export async function skillValidateCommand(skillId?: string): Promise<void> {
     const skill = discovery.skills.find(candidate => candidate.metadata.id === skillId);
     if (!skill) {
       const rejectedFiles = discovery.diagnostics.filter(diagnostic =>
-        path.posix.basename(diagnostic.path, '.md') === skillId
+        diagnostic.metadataId === skillId || path.posix.basename(diagnostic.path, '.md') === skillId
       );
       if (rejectedFiles.length > 0) {
         reportSkillDiscoveryDiagnostics(rejectedFiles, console.error);
@@ -471,6 +479,13 @@ export async function skillInjectCommand(
     console.log(chalk.gray('─'.repeat(50)));
     console.log(chalk.green(`\n✓ Skill content ready for AI context injection (${totalTokens} tokens)`));
   } catch (error) {
+    if (isInvalidSkillMetadataError(error)) {
+      const details = error.details.map(detail => `  - ${detail}`).join('\n');
+      console.error(chalk.red(details ? `${error.message}\n${details}` : error.message));
+      process.exit(1);
+      return;
+    }
+
     console.error(chalk.red(`Error injecting skill: ${error}`));
     process.exit(1);
   }

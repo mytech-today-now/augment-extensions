@@ -34,14 +34,19 @@ export interface Skill {
   filePath: string;
 }
 
-export type SkillFileErrorCategory = 'missing-frontmatter' | 'invalid-yaml' | 'read-error';
+export type SkillFileErrorCategory = 'missing-frontmatter' | 'invalid-yaml' | 'invalid-metadata' | 'read-error';
 export type SkillDiscoveryErrorCategory = SkillFileErrorCategory | 'unexpected-error';
 
 export class SkillFileError extends Error {
-  constructor(public readonly category: SkillFileErrorCategory) {
+  constructor(
+    public readonly category: SkillFileErrorCategory,
+    public readonly details: string[] = [],
+    public readonly metadataId?: string
+  ) {
     const messages: Record<SkillFileErrorCategory, string> = {
       'missing-frontmatter': 'Missing frontmatter',
       'invalid-yaml': 'Invalid YAML frontmatter',
+      'invalid-metadata': 'Skill metadata is invalid; injection was not started.',
       'read-error': 'Could not read skill file'
     };
     super(messages[category]);
@@ -52,6 +57,9 @@ export class SkillFileError extends Error {
 export interface SkillDiscoveryDiagnostic {
   path: string;
   category: SkillDiscoveryErrorCategory;
+  details?: string[];
+  /** Used internally to associate a rejected file with a requested skill. */
+  metadataId?: string;
 }
 
 export interface SkillDiscoveryResult {
@@ -124,10 +132,16 @@ export function parseSkillContent(content: string, filePath = '<generated-skill>
     throw error;
   }
 
-  if (!parsedMetadata || typeof parsedMetadata !== 'object' || Array.isArray(parsedMetadata)) {
-    throw new SkillFileError('invalid-yaml');
+  const validation = validateSkillMetadata(parsedMetadata);
+  if (!validation.valid) {
+    const metadataId = isMetadataMapping(parsedMetadata)
+      && typeof parsedMetadata.id === 'string'
+      ? parsedMetadata.id
+      : undefined;
+    throw new SkillFileError('invalid-metadata', validation.errors, metadataId);
   }
 
+  // Keep the source mapping intact so consumers retain documented extension fields.
   const metadata = parsedMetadata as SkillMetadata;
   
   return {
@@ -140,57 +154,111 @@ export function parseSkillContent(content: string, filePath = '<generated-skill>
 /**
  * Validate skill metadata
  */
-export function validateSkillMetadata(metadata: SkillMetadata): { valid: boolean; errors: string[] } {
+export function validateSkillMetadata(metadata: unknown): { valid: boolean; errors: string[] } {
   const errors: string[] = [];
-  
-  // Required fields
-  if (!metadata.id) errors.push('Missing required field: id');
-  if (!metadata.name) errors.push('Missing required field: name');
-  if (!metadata.version) errors.push('Missing required field: version');
-  if (!metadata.category) errors.push('Missing required field: category');
-  if (!metadata.tokenBudget) errors.push('Missing required field: tokenBudget');
-  
-  // Validate category
-  if (metadata.category && !SKILL_CATEGORIES.includes(metadata.category)) {
-    errors.push(`Invalid category: ${metadata.category}. Must be one of: ${SKILL_CATEGORIES.join(', ')}`);
+
+  if (!isMetadataMapping(metadata)) {
+    return { valid: false, errors: ['metadata: expected a YAML mapping/object'] };
   }
-  
-  // Validate version format (semantic versioning)
-  if (metadata.version && !/^\d+\.\d+\.\d+(-[a-zA-Z0-9.-]+)?(\+[a-zA-Z0-9.-]+)?$/.test(metadata.version)) {
-    errors.push(`Invalid version format: ${metadata.version}. Must follow semantic versioning (MAJOR.MINOR.PATCH)`);
-  }
-  
-  // Validate token budget
-  if (typeof metadata.tokenBudget === 'number') {
-    if (metadata.tokenBudget < 500) {
-      errors.push('tokenBudget too low: minimum 500 tokens');
-    }
-    if (metadata.tokenBudget > 10000) {
-      errors.push('tokenBudget too high: maximum 10000 tokens');
+
+  const requiredStrings: Array<[keyof Pick<SkillMetadata, 'id' | 'name' | 'version'>, string]> = [
+    ['id', 'a non-empty string'],
+    ['name', 'a non-empty string'],
+    ['version', 'a valid semantic version string']
+  ];
+  for (const [field, expected] of requiredStrings) {
+    const value = metadata[field];
+    if (typeof value !== 'string' || value.trim().length === 0) {
+      errors.push(`${field}: expected ${expected}`);
     }
   }
-  
-  // Validate priority
-  if (metadata.priority && !['critical', 'high', 'medium', 'low'].includes(metadata.priority)) {
-    errors.push(`Invalid priority: ${metadata.priority}. Must be one of: critical, high, medium, low`);
+
+  if (typeof metadata.version === 'string' && metadata.version.trim().length > 0
+    && !/^\d+\.\d+\.\d+(-[a-zA-Z0-9.-]+)?(\+[a-zA-Z0-9.-]+)?$/.test(metadata.version)) {
+    errors.push('version: expected a valid semantic version string');
+  }
+
+  if (typeof metadata.category !== 'string'
+    || !(SKILL_CATEGORIES as readonly string[]).includes(metadata.category)) {
+    errors.push(`category: expected one of ${SKILL_CATEGORIES.join(', ')}`);
+  }
+
+  const budget = metadata.tokenBudget;
+  if (typeof budget !== 'number' || !Number.isFinite(budget) || !Number.isInteger(budget)
+    || budget < 500 || budget > 10000) {
+    errors.push('tokenBudget: expected a finite integer from 500 to 10000');
+  }
+
+  if (metadata.priority !== undefined
+    && (typeof metadata.priority !== 'string'
+      || !['critical', 'high', 'medium', 'low'].includes(metadata.priority))) {
+    errors.push('priority: expected critical, high, medium, or low');
+  }
+
+  for (const field of ['dependencies', 'tags', 'replaces'] as const) {
+    const value = metadata[field];
+    if (value !== undefined && !Array.isArray(value)) {
+      errors.push(`${field}: expected an array of non-empty identifier strings`);
+    } else if (Array.isArray(value)) {
+      value.forEach((item, index) => {
+        if (!isIdentifierString(item)) {
+          errors.push(`${field}[${index}]: expected a non-empty identifier string`);
+        }
+      });
+    }
   }
 
   if (metadata.cliCommand !== undefined) {
     if (typeof metadata.cliCommand !== 'string' || metadata.cliCommand.trim().length === 0) {
-      errors.push('Invalid cliCommand: must be a non-empty string');
+      errors.push('cliCommand: expected a non-empty command string');
     } else {
       try {
         parseSkillCliCommand(metadata.cliCommand);
-      } catch (error) {
-        errors.push(`Invalid cliCommand: ${error instanceof Error ? error.message : String(error)}`);
+      } catch {
+        errors.push('Invalid cliCommand: expected a well-formed executable and argument string');
       }
     }
   }
-  
+
+  if (metadata.mcpServer !== undefined
+    && (typeof metadata.mcpServer !== 'string' || metadata.mcpServer.trim().length === 0)) {
+    errors.push('mcpServer: expected a non-empty string');
+  }
+
+  if (metadata.autoLoad !== undefined && typeof metadata.autoLoad !== 'boolean') {
+    errors.push('autoLoad: expected a boolean');
+  }
+
   return {
     valid: errors.length === 0,
     errors
   };
+}
+
+function isMetadataMapping(value: unknown): value is Record<string, unknown> {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    return false;
+  }
+
+  const prototype = Object.getPrototypeOf(value);
+  return prototype === Object.prototype || prototype === null;
+}
+
+function isIdentifierString(value: unknown): value is string {
+  return typeof value === 'string'
+    && value.length > 0
+    && value === value.trim()
+    && !hasControlCharacters(value);
+}
+
+function hasControlCharacters(value: string): boolean {
+  for (const character of value) {
+    const code = character.codePointAt(0) ?? 0;
+    if (code <= 0x1f || (code >= 0x7f && code <= 0x9f)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /**
@@ -332,10 +400,19 @@ export function discoverSkillsWithDiagnostics(repoRoot?: string): SkillDiscovery
         const skill = parseSkill(filePath);
         skills.push(skill);
       } catch (error) {
-        diagnostics.push({
+        const diagnostic: SkillDiscoveryDiagnostic = {
           path: formatSkillRelativePath(`skills/${category}/${file}`),
           category: error instanceof SkillFileError ? error.category : 'unexpected-error'
-        });
+        };
+        if (error instanceof SkillFileError) {
+          if (error.details.length > 0) {
+            diagnostic.details = [...error.details];
+          }
+          if (typeof error.metadataId === 'string') {
+            diagnostic.metadataId = error.metadataId;
+          }
+        }
+        diagnostics.push(diagnostic);
       }
     }
   }
@@ -357,7 +434,8 @@ export function formatSkillDiscoverySummary(skippedCount: number): string {
 }
 
 export function formatSkillDiscoveryDiagnostic(diagnostic: SkillDiscoveryDiagnostic): string {
-  return `${diagnostic.path}: ${diagnostic.category}`;
+  const details = diagnostic.details?.length ? ` (${diagnostic.details.join('; ')})` : '';
+  return `${diagnostic.path}: ${diagnostic.category}${details}`;
 }
 
 export function reportSkillDiscoveryDiagnostics(
@@ -390,6 +468,29 @@ function formatSkillRelativePath(relativePath: string): string {
 export function findSkill(skillId: string, repoRoot?: string): Skill | null {
   const skills = discoverSkills(repoRoot);
   return skills.find(s => s.metadata.id === skillId) || null;
+}
+
+function findSkillForLoading(skillId: string, repoRoot: string): Skill | null {
+  const discovery = discoverSkillsWithDiagnostics(repoRoot);
+  reportSkillDiscoveryDiagnostics(discovery.diagnostics);
+
+  const skill = discovery.skills.find(candidate => candidate.metadata.id === skillId);
+  if (skill) {
+    return skill;
+  }
+
+  const rejected = discovery.diagnostics.find(diagnostic =>
+    diagnostic.metadataId === skillId || path.posix.basename(diagnostic.path, '.md') === skillId
+  );
+  if (!rejected) {
+    return null;
+  }
+
+  if (rejected.category === 'invalid-metadata') {
+    throw new SkillFileError('invalid-metadata', rejected.details);
+  }
+
+  return null;
 }
 
 /**
@@ -572,7 +673,7 @@ function loadSkillDynamicInternal(
   context.visitedNodes += 1;
 
   // Find the skill
-  const skill = findSkill(skillId, projectRoot);
+  const skill = findSkillForLoading(skillId, projectRoot);
   if (!skill) {
     return null;
   }

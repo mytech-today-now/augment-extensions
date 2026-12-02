@@ -1,8 +1,10 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { initCommand } from '../init';
+import { extractCommandHelp } from '../../utils/extractCommandHelp';
 import { getInteractivePrompt, type InteractivePrompt } from '../../utils/interactive-prompt';
 import { runJevInitOnboarding } from '../../utils/init-jev';
+import { CommandCaptureError } from '../../utils/process';
 
 jest.mock('fs');
 jest.mock('../../utils/interactive-prompt');
@@ -41,6 +43,7 @@ jest.mock('chalk', () => ({
 }));
 
 const mockFs = fs as jest.Mocked<typeof fs>;
+const mockExtractCommandHelp = extractCommandHelp as jest.MockedFunction<typeof extractCommandHelp>;
 const mockGetInteractivePrompt = getInteractivePrompt as jest.MockedFunction<typeof getInteractivePrompt>;
 const mockRunJevInitOnboarding = runJevInitOnboarding as jest.MockedFunction<typeof runJevInitOnboarding>;
 const mockPrompt = jest.fn();
@@ -108,6 +111,32 @@ describe('Init Command', () => {
     expect(mockGetInteractivePrompt).not.toHaveBeenCalled();
     expect(mockRunJevInitOnboarding).toHaveBeenCalledWith(null, process.cwd());
     expect(mockPrompt).not.toHaveBeenCalled();
+  });
+
+  it('shows the bounded output-limit warning and retains generated help', async () => {
+    mockFs.existsSync.mockReturnValue(false);
+    mockExtractCommandHelp.mockRejectedValueOnce(
+      new CommandCaptureError('output-limit', 'bd', 100)
+    );
+
+    await initCommand({ yes: true });
+
+    expect(consoleLogSpy).toHaveBeenCalledWith(
+      expect.stringContaining('Command help exceeded the output limit; existing help was retained.')
+    );
+  });
+
+  it('shows the bounded timeout warning and retains generated help', async () => {
+    mockFs.existsSync.mockReturnValue(false);
+    mockExtractCommandHelp.mockRejectedValueOnce(
+      new CommandCaptureError('timeout', 'bd', 100)
+    );
+
+    await initCommand({ yes: true });
+
+    expect(consoleLogSpy).toHaveBeenCalledWith(
+      expect.stringContaining('Command help timed out; existing help was retained.')
+    );
   });
 
   it('still runs the optional Jev stage when optional rule prompts are disabled', async () => {

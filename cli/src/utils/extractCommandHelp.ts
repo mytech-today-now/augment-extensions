@@ -6,7 +6,11 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
-import { captureCommand } from './process';
+import {
+  captureCommand,
+  CommandCaptureError,
+  DEFAULT_CAPTURE_MAX_OUTPUT_BYTES
+} from './process';
 
 /**
  * Tool configuration
@@ -68,7 +72,8 @@ export function detectTools(repoRoot: string, tools: Tool[] = DEFAULT_TOOLS): To
 export async function executeHelp(
   command: string,
   helpFlag: string = '--help',
-  timeout: number = 5000
+  timeout: number = 5000,
+  maxOutputBytes: number = DEFAULT_CAPTURE_MAX_OUTPUT_BYTES
 ): Promise<string> {
   const commandParts = tokenizeCommand(command);
   if (commandParts.length === 0) {
@@ -78,28 +83,34 @@ export async function executeHelp(
   // Strategy 1: `command --help`
   const executable = commandParts[0];
   const commandArgs = commandParts.slice(1);
-  const result = await tryExec(executable, [...commandArgs, helpFlag], timeout);
+  const result = await tryExec(executable, [...commandArgs, helpFlag], timeout, maxOutputBytes);
   if (result !== null) return result;
 
   // Strategy 2: For Cobra-style CLIs, try `<root> help <subcommand...>`
   // e.g., "bd blocked --help" → "bd help blocked"
   if (commandArgs.length > 0) {
-    const fallback = await tryExec(executable, ['help', ...commandArgs], timeout);
+    const fallback = await tryExec(executable, ['help', ...commandArgs], timeout, maxOutputBytes);
     if (fallback !== null) return fallback;
   }
 
-  throw new Error(`All help strategies failed for "${command}"`);
+  throw new CommandCaptureError('spawn', executable);
 }
 
 /**
  * Try executing a command and return its output, or null on failure.
  */
-async function tryExec(command: string, args: string[], timeout: number): Promise<string | null> {
+async function tryExec(
+  command: string,
+  args: string[],
+  timeout: number,
+  maxOutputBytes: number
+): Promise<string | null> {
   try {
-    const { stdout, stderr } = await captureCommand(command, args, { timeout });
+    const { stdout, stderr } = await captureCommand(command, args, { timeout, maxOutputBytes });
     return stdout || stderr || '';
-  } catch {
-    return null;
+  } catch (error) {
+    if (error instanceof CommandCaptureError && error.stage === 'spawn') return null;
+    throw error;
   }
 }
 
@@ -225,7 +236,8 @@ export async function extractHelpRecursive(
   subcommand: string[] = [],
   depth: number = 0,
   maxDepth: number = 3,
-  helpFlag: string = '--help'
+  helpFlag: string = '--help',
+  maxOutputBytes: number = DEFAULT_CAPTURE_MAX_OUTPUT_BYTES
 ): Promise<HelpNode> {
   // Prevent infinite recursion
   if (depth >= maxDepth) {
@@ -237,7 +249,7 @@ export async function extractHelpRecursive(
 
   try {
     // Extract help for this command
-    const help = await executeHelp(fullCommand, helpFlag);
+    const help = await executeHelp(fullCommand, helpFlag, 5000, maxOutputBytes);
 
     // Detect subcommands
     const subcommands = detectSubcommands(help);
@@ -245,7 +257,7 @@ export async function extractHelpRecursive(
     // Recursively extract help for each subcommand (in parallel)
     const children = await Promise.all(
       subcommands.map(sub =>
-        extractHelpRecursive(command, [...subcommand, sub], depth + 1, maxDepth, helpFlag)
+        extractHelpRecursive(command, [...subcommand, sub], depth + 1, maxDepth, helpFlag, maxOutputBytes)
       )
     );
 
@@ -255,6 +267,10 @@ export async function extractHelpRecursive(
       children
     };
   } catch (error: any) {
+    if (error instanceof CommandCaptureError && error.stage !== 'spawn') {
+      throw error;
+    }
+
     // Top-level command failures are critical - warn immediately
     if (depth === 0) {
       console.warn(`⚠️  Failed to extract help for "${fullCommand}": ${error.message}`);
@@ -271,7 +287,8 @@ export async function extractHelpRecursive(
  */
 export async function extractAllHelp(
   repoRoot: string,
-  configuredTools: Tool[] = DEFAULT_TOOLS
+  configuredTools: Tool[] = DEFAULT_TOOLS,
+  maxOutputBytes: number = DEFAULT_CAPTURE_MAX_OUTPUT_BYTES
 ): Promise<Map<Tool, HelpNode>> {
   const tools = detectTools(repoRoot, configuredTools);
   const helpMap = new Map<Tool, HelpNode>();
@@ -282,9 +299,13 @@ export async function extractAllHelp(
 
     try {
       console.log(`📖 Extracting help for ${tool.name}...`);
-      const helpNode = await extractHelpRecursive(tool.command, [], 0, 3, tool.helpFlag);
+      const helpNode = await extractHelpRecursive(tool.command, [], 0, 3, tool.helpFlag, maxOutputBytes);
       helpMap.set(tool, helpNode);
     } catch (error: any) {
+      if (error instanceof CommandCaptureError && error.stage !== 'spawn') {
+        throw error;
+      }
+
       if (error.code === 'ENOENT') {
         console.warn(`⚠️  ${tool.name} command not found - skipping`);
       } else if (error.code === 'ETIMEDOUT') {
@@ -360,12 +381,13 @@ function formatHelpNode(node: HelpNode, level: number = 3): string {
 export async function extractCommandHelp(
   repoRoot: string,
   outputPath?: string,
-  tools: Tool[] = DEFAULT_TOOLS
+  tools: Tool[] = DEFAULT_TOOLS,
+  maxOutputBytes: number = DEFAULT_CAPTURE_MAX_OUTPUT_BYTES
 ): Promise<string> {
   console.log('🚀 Starting command help extraction...\n');
 
   // Extract help from all tools
-  const helpMap = await extractAllHelp(repoRoot, tools);
+  const helpMap = await extractAllHelp(repoRoot, tools, maxOutputBytes);
 
   if (helpMap.size === 0) {
     console.warn('⚠️  No tools detected. Skipping help extraction.');

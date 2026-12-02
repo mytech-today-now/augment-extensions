@@ -131,5 +131,29 @@ describe('extractCommandHelp integration tests', () => {
 
       expect(fs.existsSync(path.join(tempDir, outputPath))).toBe(true);
     });
+
+    it('retains existing generated help when a synthetic child exceeds its output limit', async () => {
+      const toolDirectory = '.noisy-help-tool';
+      const outputPath = '.augment/COMMAND_HELP.md';
+      const scriptPath = path.join(tempDir, 'noisy help.js');
+      const previousHelp = '# Existing command help\n\nKeep this file on rejected capture.\n';
+
+      fs.mkdirSync(path.join(tempDir, toolDirectory), { recursive: true });
+      fs.mkdirSync(path.join(tempDir, '.augment'), { recursive: true });
+      fs.writeFileSync(scriptPath, "process.stdout.write('x'.repeat(512));", 'utf8');
+      fs.writeFileSync(path.join(tempDir, outputPath), previousHelp, 'utf8');
+
+      const noisyTool: Tool = {
+        name: 'Noisy',
+        command: `"${process.execPath}" "${scriptPath}"`,
+        directory: toolDirectory
+      };
+
+      await expect(extractCommandHelp(tempDir, outputPath, [noisyTool], 64)).rejects.toMatchObject({
+        stage: 'output-limit',
+        message: 'Command help exceeded the output limit; existing help was retained.'
+      });
+      expect(fs.readFileSync(path.join(tempDir, outputPath), 'utf8')).toBe(previousHelp);
+    });
   });
 });

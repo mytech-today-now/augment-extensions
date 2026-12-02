@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-02T03:54:09.139Z",
+  "lastUpdated": "2026-12-02T04:56:38.491Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -1113,6 +1113,35 @@
         "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/specs/skill-dependency-resolution/spec.md",
         "openspec/changes/archive/2026-12-01-bounded-skill-dependency-resolution/tasks.md",
         "openspec/specs/skill-dependency-resolution/spec.md"
+      ],
+      "dependencies": []
+    },
+    "bounded-command-help-capture": {
+      "path": "openspec/changes/archive/2026-12-01-bounded-command-help-capture/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-in7s"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/init.ts",
+        "cli/src/commands/__tests__/init.test.ts",
+        "cli/src/utils/extractCommandHelp.ts",
+        "cli/src/utils/process.ts",
+        "cli/src/types/cross-spawn.d.ts",
+        "tests/unit/utils/extractCommandHelp.integration.test.ts",
+        "tests/unit/utils/process.test.ts",
+        "tests/unit/utils/process.integration.test.ts",
+        "openspec/specs/cli-runtime/spec.md",
+        "openspec/changes/archive/2026-12-01-bounded-command-help-capture/proposal.md",
+        "openspec/changes/archive/2026-12-01-bounded-command-help-capture/specs/cli-runtime/spec.md",
+        "openspec/changes/archive/2026-12-01-bounded-command-help-capture/design.md",
+        "openspec/changes/archive/2026-12-01-bounded-command-help-capture/tasks.md"
       ],
       "dependencies": []
     }
@@ -3976,6 +4005,36 @@
         "openspec/specs/skill-dependency-resolution/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-in7s": {
+      "title": "Bound command-help output capture for pre-mortem issue-08",
+      "status": "closed",
+      "relatedSpecs": [
+        "bounded-command-help-capture",
+        "cli-runtime"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/init.ts",
+        "cli/src/commands/__tests__/init.test.ts",
+        "cli/src/utils/extractCommandHelp.ts",
+        "cli/src/utils/process.ts",
+        "cli/src/types/cross-spawn.d.ts",
+        "tests/unit/utils/extractCommandHelp.integration.test.ts",
+        "tests/unit/utils/process.test.ts",
+        "tests/unit/utils/process.integration.test.ts",
+        "openspec/specs/cli-runtime/spec.md",
+        "openspec/changes/archive/2026-12-01-bounded-command-help-capture/proposal.md",
+        "openspec/changes/archive/2026-12-01-bounded-command-help-capture/specs/cli-runtime/spec.md",
+        "openspec/changes/archive/2026-12-01-bounded-command-help-capture/design.md",
+        "openspec/changes/archive/2026-12-01-bounded-command-help-capture/tasks.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -4898,10 +4957,12 @@
     "cli/src/commands/init.ts": {
       "createdBy": "bd-b9h2",
       "modifiedBy": [
-        "bd-b9h2"
+        "bd-b9h2",
+        "bd-in7s"
       ],
       "governedBy": [
-        "jev-init-onboarding"
+        "jev-init-onboarding",
+        "bounded-command-help-capture"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -4912,10 +4973,12 @@
       "createdBy": "bd-b9h2",
       "modifiedBy": [
         "bd-b9h2",
-        "bd-x55u"
+        "bd-x55u",
+        "bd-in7s"
       ],
       "governedBy": [
-        "jev-init-onboarding"
+        "jev-init-onboarding",
+        "bounded-command-help-capture"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -6816,7 +6879,8 @@
         "bd-jj5h",
         "bd-be3e",
         "bd-tfd8",
-        "bd-tysx"
+        "bd-tysx",
+        "bd-in7s"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -6839,7 +6903,8 @@
         "terminal-manager-inventory-version",
         "archive-restoration",
         "cli-upgrade",
-        "skill-dependency-resolution"
+        "skill-dependency-resolution",
+        "bounded-command-help-capture"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -7360,7 +7425,8 @@
         "bd-jj5h",
         "bd-be3e",
         "bd-tfd8",
-        "bd-tysx"
+        "bd-tysx",
+        "bd-in7s"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7379,7 +7445,8 @@
         "terminal-manager-inventory-version",
         "archive-restoration",
         "cli-upgrade",
-        "skill-dependency-resolution"
+        "skill-dependency-resolution",
+        "bounded-command-help-capture"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -7520,12 +7587,14 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-6dd52bd3",
-        "bd-9sta"
+        "bd-9sta",
+        "bd-in7s"
       ],
       "governedBy": [
         "testing/functional-tests",
         "augment-extensions/spec",
-        "portable-cli-process-execution"
+        "portable-cli-process-execution",
+        "bounded-command-help-capture"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -7610,11 +7679,13 @@
     "tests/unit/utils/extractCommandHelp.integration.test.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-6dd52bd3"
+        "bd-6dd52bd3",
+        "bd-in7s"
       ],
       "governedBy": [
         "testing/functional-tests",
-        "augment-extensions/spec"
+        "augment-extensions/spec",
+        "bounded-command-help-capture"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -8554,10 +8625,12 @@
     "cli/src/utils/process.ts": {
       "createdBy": "bd-9sta",
       "modifiedBy": [
-        "bd-9sta"
+        "bd-9sta",
+        "bd-in7s"
       ],
       "governedBy": [
-        "portable-cli-process-execution"
+        "portable-cli-process-execution",
+        "bounded-command-help-capture"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -8619,10 +8692,12 @@
     "openspec/specs/cli-runtime/spec.md": {
       "createdBy": "bd-9sta",
       "modifiedBy": [
-        "bd-9sta"
+        "bd-9sta",
+        "bd-in7s"
       ],
       "governedBy": [
-        "portable-cli-process-execution"
+        "portable-cli-process-execution",
+        "bounded-command-help-capture"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10978,6 +11053,97 @@
         "no-em-dash.md",
         "augment-extensions-workflow.md",
         "coordination-system.md"
+      ]
+    },
+    "cli/src/types/cross-spawn.d.ts": {
+      "createdBy": "bd-in7s",
+      "modifiedBy": [
+        "bd-in7s"
+      ],
+      "governedBy": [
+        "bounded-command-help-capture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "tests/unit/utils/process.test.ts": {
+      "createdBy": "bd-in7s",
+      "modifiedBy": [
+        "bd-in7s"
+      ],
+      "governedBy": [
+        "bounded-command-help-capture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "tests/unit/utils/process.integration.test.ts": {
+      "createdBy": "bd-in7s",
+      "modifiedBy": [
+        "bd-in7s"
+      ],
+      "governedBy": [
+        "bounded-command-help-capture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-bounded-command-help-capture/proposal.md": {
+      "createdBy": "bd-in7s",
+      "modifiedBy": [
+        "bd-in7s"
+      ],
+      "governedBy": [
+        "bounded-command-help-capture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-bounded-command-help-capture/specs/cli-runtime/spec.md": {
+      "createdBy": "bd-in7s",
+      "modifiedBy": [
+        "bd-in7s"
+      ],
+      "governedBy": [
+        "bounded-command-help-capture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-bounded-command-help-capture/design.md": {
+      "createdBy": "bd-in7s",
+      "modifiedBy": [
+        "bd-in7s"
+      ],
+      "governedBy": [
+        "bounded-command-help-capture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-bounded-command-help-capture/tasks.md": {
+      "createdBy": "bd-in7s",
+      "modifiedBy": [
+        "bd-in7s"
+      ],
+      "governedBy": [
+        "bounded-command-help-capture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
       ]
     }
   }

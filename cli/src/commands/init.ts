@@ -12,6 +12,7 @@ import {
 import { extractCommandHelp } from '../utils/extractCommandHelp';
 import { getInteractivePrompt, type InteractivePrompt } from '../utils/interactive-prompt';
 import { runJevInitOnboarding } from '../utils/init-jev';
+import { CommandCaptureError } from '../utils/process';
 
 interface InitOptions {
   fromSubmodule?: boolean;
@@ -249,7 +250,10 @@ Check \`.augment/extensions.json\` for currently linked modules.
       await extractCommandHelp(process.cwd(), helpOutputPath);
       console.log(chalk.green('✓ Command help reference generated'));
     } catch (error: any) {
-      console.log(chalk.yellow(`⚠ Warning: Could not extract command help: ${error.message}`));
+      const message = error instanceof CommandCaptureError
+        ? error.message
+        : `Could not extract command help: ${error.message}`;
+      console.log(chalk.yellow(`⚠ Warning: ${message}`));
       console.log(chalk.gray('You can manually run: augx extract-help'));
     }
 

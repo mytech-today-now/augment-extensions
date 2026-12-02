@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { mkdir, readFile, rm, writeFile } from 'fs/promises';
+import * as fs from 'fs';
+import { mkdir, readFile, readdir, rm, writeFile } from 'fs/promises';
 import { spawnCommandSync } from '@cli/utils/process';
 import { join, resolve } from 'path';
 import { updateCommand } from '@cli/commands/update';
@@ -116,6 +117,9 @@ describe('updateCommand', () => {
     description: string
   ): Promise<string> {
     const modulePath = join(modulesRoot, moduleSlug);
+    if (fs.existsSync(modulePath)) {
+      throw new Error(`Refusing to replace existing module fixture: ${modulePath}`);
+    }
     createdModulePaths.push(modulePath);
 
     await mkdir(modulePath, { recursive: true });
@@ -149,6 +153,12 @@ describe('updateCommand', () => {
     await writeFile(project.configPath, JSON.stringify(config, null, 2));
     process.chdir(project.path);
     return project;
+  }
+
+  async function writeProjectModules(project: TestProject, modules: unknown[]): Promise<void> {
+    const config = JSON.parse(await readFile(project.configPath, 'utf-8'));
+    config.modules = modules;
+    await writeFile(project.configPath, JSON.stringify(config, null, 2));
   }
 
   it('updates an ordinary three-part version without changing the current flow', async () => {
@@ -237,6 +247,152 @@ describe('updateCommand', () => {
     );
     expect(readOutput()).toContain('Updated: 1');
     expect(readOutput()).toContain('Up to date: 0');
+  });
+
+  it('skips pinned modules in bulk, updates unpinned modules, and leaves no-op bytes stable', async () => {
+    const suffix = `${process.pid}-${Date.now()}`;
+    const pinnedSlug = `bulk-pinned-${suffix}`;
+    const unpinnedSlug = `bulk-unpinned-${suffix}`;
+    await createModuleFixture(pinnedSlug, '2.0.0', 'Latest pinned module description');
+    await createModuleFixture(unpinnedSlug, '2.0.0', 'Latest unpinned module description');
+
+    const project = await testEnv.createProject();
+    const pinnedRecord = {
+      name: `coding-standards/${pinnedSlug}`,
+      version: '1.0.0',
+      type: 'coding-standards',
+      description: 'Pinned module description',
+      pinnedAt: 'keep-this-pin',
+      custom: { owner: 'project', retained: true }
+    };
+    const unpinnedRecord = {
+      name: `coding-standards/${unpinnedSlug}`,
+      version: '1.0.0',
+      type: 'coding-standards',
+      description: 'Old unpinned description',
+      custom: 'keep-this-property'
+    };
+    await writeProjectModules(project, [pinnedRecord, unpinnedRecord]);
+    process.chdir(project.path);
+
+    await updateCommand({});
+
+    const updatedConfig = JSON.parse(await readFile(project.configPath, 'utf-8'));
+    expect(updatedConfig.modules[0]).toEqual(pinnedRecord);
+    expect(updatedConfig.modules[1]).toMatchObject({
+      name: `coding-standards/${unpinnedSlug}`,
+      version: '2.0.0',
+      description: 'Latest unpinned module description',
+      custom: 'keep-this-property'
+    });
+    expect(readOutput()).toContain(
+      'Skipped pinned module; use an explicit version-selection command to change it.'
+    );
+    expect(readOutput()).toContain('Updated: 1');
+    expect(readOutput()).toContain('Skipped pinned: 1');
+
+    const afterUpdate = await readFile(project.configPath, 'utf-8');
+    consoleLogSpy.mockClear();
+    consoleErrorSpy.mockClear();
+    await updateCommand({});
+
+    expect(await readFile(project.configPath, 'utf-8')).toBe(afterUpdate);
+    expect(readOutput()).toContain('Updated: 0');
+    expect(readOutput()).toContain('Up to date: 1');
+    expect(readOutput()).toContain('Skipped pinned: 1');
+  });
+
+  it('skips a pinned selection when targeted by its short-name alias and the pinned version is unavailable', async () => {
+    const moduleSlug = `targeted-pin-${process.pid}-${Date.now()}`;
+    await createModuleFixture(moduleSlug, '2.0.0', 'Latest targeted module description');
+
+    const project = await testEnv.createProject();
+    const pinnedRecord = {
+      name: `coding-standards/${moduleSlug}`,
+      version: '1.0.0',
+      type: 'coding-standards',
+      description: 'Selected older version',
+      pinnedAt: 'keep-even-without-local-version',
+      custom: ['retain', 'order']
+    };
+    await writeProjectModules(project, [pinnedRecord]);
+    process.chdir(project.path);
+
+    await updateCommand({ module: moduleSlug });
+
+    expect(JSON.parse(await readFile(project.configPath, 'utf-8')).modules[0]).toEqual(pinnedRecord);
+    expect(readOutput()).toContain(
+      'Skipped pinned module; use an explicit version-selection command to change it.'
+    );
+    expect(readOutput()).toContain('Skipped pinned: 1');
+    expect(readOutput()).toContain('Updated: 0');
+  });
+
+  it('rejects malformed module records before writing any eligible update', async () => {
+    const moduleSlug = `malformed-record-${process.pid}-${Date.now()}`;
+    await createModuleFixture(moduleSlug, '2.0.0', 'Latest module description');
+
+    const project = await testEnv.createProject();
+    await writeProjectModules(project, [
+      {
+        name: `coding-standards/${moduleSlug}`,
+        version: '1.0.0',
+        type: 'coding-standards',
+        description: 'Old module description'
+      },
+      { name: '', version: '1.0.0' }
+    ]);
+    const originalManifest = await readFile(project.configPath, 'utf-8');
+    const renameSpy = vi.spyOn(fs, 'renameSync');
+    process.chdir(project.path);
+
+    await expect(updateCommand({})).rejects.toThrow('process.exit(1)');
+
+    expect(await readFile(project.configPath, 'utf-8')).toBe(originalManifest);
+    expect(renameSpy).not.toHaveBeenCalled();
+    expect(readOutput()).toContain('Invalid module record');
+    expect(readOutput()).not.toContain('Updated:');
+  });
+
+  it('preserves the original manifest and reports no update when persistence fails', async () => {
+    const moduleSlug = `write-failure-${process.pid}-${Date.now()}`;
+    await createModuleFixture(moduleSlug, '2.0.0', 'Latest module description');
+
+    const project = await testEnv.createProject();
+    await writeProjectModules(project, [{
+      name: `coding-standards/${moduleSlug}`,
+      version: '1.0.0',
+      type: 'coding-standards',
+      description: 'Old module description'
+    }]);
+    const originalManifest = await readFile(project.configPath, 'utf-8');
+    const renameSpy = vi.spyOn(fs, 'renameSync').mockImplementationOnce(() => {
+      throw new Error('permission denied');
+    });
+    process.chdir(project.path);
+
+    await expect(updateCommand({})).rejects.toThrow('process.exit(1)');
+
+    expect(renameSpy).toHaveBeenCalledTimes(1);
+    expect(await readFile(project.configPath, 'utf-8')).toBe(originalManifest);
+    expect(await readdir(project.augmentDir)).toEqual(['extensions.json']);
+    expect(readOutput()).toContain('Failed to save module updates; the existing manifest was preserved.');
+    expect(readOutput()).not.toContain(`✓ coding-standards/${moduleSlug}: Updated`);
+    expect(readOutput()).not.toContain('Updated:');
+  });
+
+  it('does not report success for a source with an unavailable version', async () => {
+    const moduleSlug = `invalid-source-version-${process.pid}-${Date.now()}`;
+    await createModuleFixture(moduleSlug, 'not-a-semver', 'Malformed source version');
+
+    const project = await createProjectFixture(moduleSlug, '1.0.0', 'Old module description');
+    const originalManifest = await readFile(project.configPath, 'utf-8');
+
+    await updateCommand({});
+
+    expect(await readFile(project.configPath, 'utf-8')).toBe(originalManifest);
+    expect(readOutput()).toContain('Errors: 1');
+    expect(readOutput()).not.toContain('Updated: 1');
   });
 
   it('keeps the CLI update path on the existing semver branch', async () => {

@@ -182,3 +182,113 @@ describe('augx upgrade consumer integration', () => {
     expect(JSON.parse(readFileSync(join(project, '.augment', 'extensions.json'), 'utf8')).modules).toEqual([]);
   });
 });
+
+describe('augx update consumer integration', () => {
+  vi.setConfig({ testTimeout: 30000 });
+
+  it.each([80, 120] as const)(
+    'preserves explicit pins, updates eligible links, and reports outcomes at %i columns',
+    (columns) => {
+      const pythonSource = JSON.parse(readFileSync(
+        join(REPOSITORY_ROOT, 'augment-extensions', 'coding-standards', 'python', 'module.json'),
+        'utf8'
+      )) as { version: string };
+      const javaSource = JSON.parse(readFileSync(
+        join(REPOSITORY_ROOT, 'augment-extensions', 'coding-standards', 'java', 'module.json'),
+        'utf8'
+      )) as { version: string };
+      const pinnedRecord = {
+        name: 'coding-standards/python',
+        version: '0.0.0',
+        type: 'coding-standards',
+        description: 'Explicitly selected older version',
+        pinnedAt: 'keep-this-pin',
+        custom: { source: 'project', retained: true }
+      };
+      const unpinnedRecord = {
+        name: 'coding-standards/java',
+        version: '0.0.0',
+        type: 'coding-standards',
+        description: 'Old Java description',
+        custom: 'preserve-this'
+      };
+      const project = createProject([pinnedRecord, unpinnedRecord]);
+      const configPath = join(project, '.augment', 'extensions.json');
+
+      const bulk = runSourceCli(['update'], project, columns);
+      expect(bulk.exitCode).toBe(0);
+      expect(bulk.stderr).toBe('');
+      expect(bulk.stdout).toContain(
+        'Skipped pinned module; use an explicit version-selection command to change it.'
+      );
+      expect(bulk.stdout).toContain('Updated: 1');
+      expect(bulk.stdout).toContain('Skipped pinned: 1');
+
+      const persisted = JSON.parse(readFileSync(configPath, 'utf8'));
+      expect(persisted.modules[0]).toEqual(pinnedRecord);
+      expect(persisted.modules[1]).toMatchObject({
+        name: 'coding-standards/java',
+        version: javaSource.version,
+        description: expect.any(String),
+        custom: 'preserve-this'
+      });
+      expect(persisted.settings).toEqual({ retained: true });
+
+      const list = runSourceCli(['list', '--linked', '--json'], project, columns);
+      expect(list.exitCode).toBe(0);
+      const listedModules = JSON.parse(list.stdout) as Array<Record<string, unknown>>;
+      expect(listedModules).toEqual(expect.arrayContaining([
+        expect.objectContaining({
+          name: 'coding-standards/python',
+          version: '0.0.0',
+          pinnedAt: 'keep-this-pin',
+          custom: { source: 'project', retained: true }
+        }),
+        expect.objectContaining({
+          name: 'coding-standards/java',
+          version: javaSource.version,
+          custom: 'preserve-this'
+        })
+      ]));
+
+      const shown = runSourceCli(['show', 'linked', '--json'], project, columns);
+      expect(shown.exitCode).toBe(0);
+      const shownModules = JSON.parse(shown.stdout) as Array<Record<string, unknown>>;
+      expect(shownModules).toEqual(expect.arrayContaining([
+        expect.objectContaining({ name: 'coding-standards/python', version: '0.0.0' }),
+        expect.objectContaining({ name: 'coding-standards/java', version: javaSource.version })
+      ]));
+
+      const beforeTargeted = readFileSync(configPath, 'utf8');
+      const targeted = runSourceCli(['update', '--module', 'python-standards'], project, columns);
+      expect(targeted.exitCode).toBe(0);
+      expect(targeted.stdout).toContain('Skipped pinned: 1');
+      expect(targeted.stdout).toContain(
+        'Skipped pinned module; use an explicit version-selection command to change it.'
+      );
+      expect(readFileSync(configPath, 'utf8')).toBe(beforeTargeted);
+
+      const noOp = runSourceCli(['update'], project, columns);
+      expect(noOp.exitCode).toBe(0);
+      expect(noOp.stdout).toContain('Updated: 0');
+      expect(noOp.stdout).toContain('Up to date: 1');
+      expect(noOp.stdout).toContain('Skipped pinned: 1');
+      expect(readFileSync(configPath, 'utf8')).toBe(beforeTargeted);
+
+      const explicitSelection = runSourceCli([
+        'pin', 'python-standards', pythonSource.version
+      ], project, columns);
+      expect(explicitSelection.exitCode).toBe(0);
+      const explicitlyPinned = JSON.parse(readFileSync(configPath, 'utf8')).modules[0];
+      expect(explicitlyPinned.version).toBe(pythonSource.version);
+      expect(explicitlyPinned.pinnedAt).not.toBe('keep-this-pin');
+      expect(typeof explicitlyPinned.pinnedAt).toBe('string');
+
+      const beforeUnknownTarget = readFileSync(configPath, 'utf8');
+      const unknownTarget = runSourceCli(['update', '--module', 'missing-module'], project, columns);
+      expect(unknownTarget.exitCode).toBe(1);
+      expect(unknownTarget.stderr).toContain('Module not found: missing-module');
+      expect(readFileSync(configPath, 'utf8')).toBe(beforeUnknownTarget);
+    }
+  );
+});

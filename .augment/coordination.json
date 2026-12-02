@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-02T03:01:49.833Z",
+  "lastUpdated": "2026-12-02T03:48:42.310Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -749,7 +749,8 @@
         "bd-axqz",
         "bd-1d5q",
         "bd-ue0e",
-        "bd-cawe"
+        "bd-cawe",
+        "bd-tfd8"
       ],
       "relatedRules": [
         "module-development.md",
@@ -801,7 +802,14 @@
         "scripts/verify-gui-package.cjs",
         "tests/csharp-module.test.ts",
         "tests/unit/commands/update.test.ts",
-        "vitest.config.ts"
+        "vitest.config.ts",
+        "cli/src/commands/update.ts",
+        "openspec/changes/archive/2026-12-01-preserve-pinned-module-selections/proposal.md",
+        "openspec/changes/archive/2026-12-01-preserve-pinned-module-selections/design.md",
+        "openspec/changes/archive/2026-12-01-preserve-pinned-module-selections/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-01-preserve-pinned-module-selections/tasks.md",
+        "tests/integration/cli/upgrade.test.ts",
+        "tests/unit/commands/module-management.test.ts"
       ],
       "dependencies": []
     },
@@ -3885,6 +3893,33 @@
         "openspec/specs/cli-upgrade/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-tfd8": {
+      "title": "Bulk update changes explicitly pinned module selections",
+      "status": "closed",
+      "relatedSpecs": [
+        "automatic-module-context"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/update.ts",
+        "openspec/changes/archive/2026-12-01-preserve-pinned-module-selections/proposal.md",
+        "openspec/changes/archive/2026-12-01-preserve-pinned-module-selections/design.md",
+        "openspec/changes/archive/2026-12-01-preserve-pinned-module-selections/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-01-preserve-pinned-module-selections/tasks.md",
+        "tests/integration/cli/upgrade.test.ts",
+        "tests/unit/commands/module-management.test.ts",
+        "tests/unit/commands/update.test.ts",
+        "openspec/specs/automatic-module-context/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -3983,10 +4018,12 @@
     "tests/unit/commands/update.test.ts": {
       "createdBy": "bd-1d5q",
       "modifiedBy": [
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-tfd8"
       ],
       "governedBy": [
-        "terminal-manager"
+        "terminal-manager",
+        "automatic-module-context"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -6713,7 +6750,8 @@
         "bd-ew6j",
         "bd-333f",
         "bd-jj5h",
-        "bd-be3e"
+        "bd-be3e",
+        "bd-tfd8"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -7254,7 +7292,8 @@
         "bd-ew6j",
         "bd-333f",
         "bd-jj5h",
-        "bd-be3e"
+        "bd-be3e",
+        "bd-tfd8"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8402,10 +8441,12 @@
     "cli/src/commands/update.ts": {
       "createdBy": "bd-9sta",
       "modifiedBy": [
-        "bd-9sta"
+        "bd-9sta",
+        "bd-tfd8"
       ],
       "governedBy": [
-        "portable-cli-process-execution"
+        "portable-cli-process-execution",
+        "automatic-module-context"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -8599,7 +8640,8 @@
     "openspec/specs/automatic-module-context/spec.md": {
       "createdBy": "bd-fa9h",
       "modifiedBy": [
-        "bd-fa9h"
+        "bd-fa9h",
+        "bd-tfd8"
       ],
       "governedBy": [
         "automatic-module-context"
@@ -10583,10 +10625,12 @@
     "tests/unit/commands/module-management.test.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-be3e"
+        "bd-be3e",
+        "bd-tfd8"
       ],
       "governedBy": [
-        "cli-upgrade"
+        "cli-upgrade",
+        "automatic-module-context"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10598,10 +10642,12 @@
     "tests/integration/cli/upgrade.test.ts": {
       "createdBy": "bd-be3e",
       "modifiedBy": [
-        "bd-be3e"
+        "bd-be3e",
+        "bd-tfd8"
       ],
       "governedBy": [
-        "cli-upgrade"
+        "cli-upgrade",
+        "automatic-module-context"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10713,6 +10759,58 @@
         "no-em-dash.md",
         "augment-extensions-workflow.md",
         "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-preserve-pinned-module-selections/proposal.md": {
+      "createdBy": "bd-tfd8",
+      "modifiedBy": [
+        "bd-tfd8"
+      ],
+      "governedBy": [
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-preserve-pinned-module-selections/design.md": {
+      "createdBy": "bd-tfd8",
+      "modifiedBy": [
+        "bd-tfd8"
+      ],
+      "governedBy": [
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-preserve-pinned-module-selections/specs/automatic-module-context/spec.md": {
+      "createdBy": "bd-tfd8",
+      "modifiedBy": [
+        "bd-tfd8"
+      ],
+      "governedBy": [
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-01-preserve-pinned-module-selections/tasks.md": {
+      "createdBy": "bd-tfd8",
+      "modifiedBy": [
+        "bd-tfd8"
+      ],
+      "governedBy": [
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
       ]
     }
   }

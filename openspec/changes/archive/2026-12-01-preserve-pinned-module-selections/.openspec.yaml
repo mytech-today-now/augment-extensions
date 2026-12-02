@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-01
+goal: Skip pinned module records in bulk and targeted updates, preserve
+  manifests on failure, and report skipped pins distinctly.

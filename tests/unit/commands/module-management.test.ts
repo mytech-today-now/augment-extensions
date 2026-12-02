@@ -568,7 +568,7 @@ describe('module management commands', () => {
       const module = await seedVersionedModule('use-target', '2.0.0');
       process.chdir(project.path);
 
-      await useCommand(module.fullName, { version: 'latest', pin: true });
+      await useCommand(module.fullName, { version: '2.0.0', pin: true });
 
       const config = JSON.parse(await readFile(project.configPath, 'utf-8'));
       expect(config.modules[0]).toEqual(

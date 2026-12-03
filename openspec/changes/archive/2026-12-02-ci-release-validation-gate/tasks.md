@@ -17,3 +17,8 @@
 - Archived the change after strict validation and implementation review; the archived change and main spec both validate.
 - Added the final check URLs and enforcement limits to `bd-zhgt`, closed the task, and completed `bd sync`.
 - Committed and pushed only Issue 15 changes, then verified the pushed branch and recovery workflow result.
+
+## Post-archive Windows test follow-up
+
+- The later closeout run failed Vitest on Windows Node.js 22 and 24 because the collection deletion edge-case test issued concurrent forced removals. Reopened `bd-zhgt` while correcting the test.
+- Changed the assertion to repeat forced deletion sequentially and verified the focused Vitest case locally. Corrected run [47061141362](https://github.com/mytech-today-now/augment-extensions/actions/runs/47061141362) passed all six matrix jobs and the aggregate check; the task was closed again after the archive and coordination validation.

@@ -1317,7 +1317,8 @@
         "openspec/changes/archive/2026-12-02-ci-release-validation-gate/specs/ci-release-validation/spec.md",
         "__tests__/gui/gui-components.test.ts",
         "openspec/specs/ci-release-validation/spec.md",
-        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/.openspec.yaml"
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/.openspec.yaml",
+        "tests/unit/collections/delete.test.ts"
       ],
       "dependencies": []
     },
@@ -1351,7 +1352,8 @@
         "openspec/changes/ci-release-validation-gate/specs/ci-release-validation/spec.md",
         "__tests__/gui/gui-components.test.ts",
         "openspec/specs/ci-release-validation/spec.md",
-        "openspec/changes/ci-release-validation-gate/.openspec.yaml"
+        "openspec/changes/ci-release-validation-gate/.openspec.yaml",
+        "tests/unit/collections/delete.test.ts"
       ],
       "dependencies": []
     }
@@ -4414,7 +4416,8 @@
         "openspec/changes/archive/2026-12-02-ci-release-validation-gate/tasks.md",
         "openspec/changes/archive/2026-12-02-ci-release-validation-gate/specs/ci-release-validation/spec.md",
         "__tests__/gui/gui-components.test.ts",
-        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/.openspec.yaml"
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/.openspec.yaml",
+        "tests/unit/collections/delete.test.ts"
       ],
       "dependencies": []
     }
@@ -12153,6 +12156,19 @@
       ],
       "createdBy": "bd-zhgt",
       "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "tests/unit/collections/delete.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-zhgt"
+      ],
+      "governedBy": [
+        "ci-release-validation-gate"
+      ],
       "rulesApplied": [
         "no-em-dash.md",
         "coordination-system.md"

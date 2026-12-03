@@ -326,7 +326,7 @@ describe('Collection Deletion Tests', () => {
   describe('Edge Cases', () => {
     it('should tolerate repeated forced deletion after completion', async () => {
       const collection = await testEnv.createCollection({
-        name: 'concurrent-delete'
+        name: 'repeated-delete'
       });
 
       await rm(collection.path, { recursive: true, force: true });

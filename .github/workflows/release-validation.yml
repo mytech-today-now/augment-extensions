@@ -1,0 +1,76 @@
+name: Release validation
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Checks (${{ matrix.os }}, Node ${{ matrix.node-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node-version: ['22.x', '24.x', '26.x']
+    steps:
+      - name: Check out source
+        uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Install locked dependencies
+        id: install
+        run: npm ci
+
+      - name: Verify lint, build, and packed consumer
+        if: ${{ always() && steps.install.outcome == 'success' }}
+        run: npm run verify:dist
+
+      - name: Typecheck CLI
+        if: ${{ always() && steps.install.outcome == 'success' }}
+        run: npm exec -- tsc --noEmit --project cli/tsconfig.json
+
+      - name: Run Jest inventory
+        if: ${{ always() && steps.install.outcome == 'success' }}
+        run: npm test -- --runInBand
+
+      - name: Run Vitest inventory
+        if: ${{ always() && steps.install.outcome == 'success' }}
+        run: npm run test:vitest -- --maxWorkers=1 --no-file-parallelism
+
+      - name: Report incomplete validation
+        if: ${{ always() && steps.install.outcome != 'success' }}
+        run: |
+          echo "Release validation incomplete; required check did not run."
+          exit 1
+
+  required:
+    name: Release validation required
+    if: ${{ always() }}
+    needs: [validate]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report matrix failure
+        if: ${{ always() && (needs.validate.result == 'failure' || needs.validate.result == 'cancelled') }}
+        run: |
+          echo "Release validation matrix did not pass; inspect each matrix job."
+          exit 1
+
+      - name: Report incomplete matrix
+        if: ${{ always() && needs.validate.result == 'skipped' }}
+        run: |
+          echo "Release validation incomplete; required check did not run."
+          exit 1
+
+      - name: Confirm matrix success
+        if: ${{ always() && needs.validate.result == 'success' }}
+        run: echo "All release validation matrix jobs passed."

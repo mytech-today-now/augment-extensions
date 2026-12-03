@@ -170,7 +170,23 @@ rm -rf cli/dist
 npm run build
 ```
 
-## Automation (Future)
+## Automated Release Validation
+
+The `.github/workflows/release-validation.yml` workflow runs on pushes and pull requests. It covers Node.js 22, 24, and 26 on Ubuntu and Windows. Each matrix job runs:
+
+- `npm ci`
+- `npm run verify:dist` for lint, build, and the disposable packed-consumer smoke
+- `npm exec -- tsc --noEmit --project cli/tsconfig.json`
+- `npm test -- --runInBand` for Jest
+- `npm run test:vitest -- --maxWorkers=1 --no-file-parallelism` for Vitest
+
+Its stable aggregate status is named **Release validation required**.
+
+The packed-consumer smoke installs the local tarball and its runtime dependencies from the public npm registry. This registry access needs no npm credential and does not call a model provider. The workflow grants read-only `contents` permission, does not use secrets, does not synchronize Beads, and never publishes a package.
+
+The workflow reports validation results but does not make them required for merging. Repository administrators must configure branch protection or a ruleset to require **Release validation required** separately. This workflow does not change those settings. Package publication remains a separate, intentional operation.
+
+## Publishing Automation (Future)
 
 ### GitHub Actions
 

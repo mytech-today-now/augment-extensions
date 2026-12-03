@@ -473,11 +473,18 @@ describe('GUI Components Tests', () => {
         checked: linkedModules.includes(m.fullName)
       }));
 
-      expect(linkedModules).toEqual(['coding-standards/typescript']);
-      expect(repoCollections.map(collection => collection.fullName)).toEqual(['collections/backend']);
+      expect(linkedModules).toEqual([
+        'coding-standards/typescript',
+        'writing-standards/blog-writing'
+      ]);
+      expect(repoCollections.map(collection => collection.fullName)).toEqual([
+        'collections/backend',
+        'collections/writing'
+      ]);
       expect(modules.map(module => module.fullName)).toEqual([
         'coding-standards/typescript',
-        'domain-rules/api-security'
+        'domain-rules/api-security',
+        'writing-standards/blog-writing'
       ]);
       expect(searchResults.map(module => module.fullName)).toEqual(['coding-standards/typescript']);
       expect(choices).toEqual([

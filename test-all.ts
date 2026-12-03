@@ -122,12 +122,13 @@ class TestSandbox {
   setupBeads(): void {
     const beadsDir = path.join(this.tempDir, '.beads');
     fs.mkdirSync(beadsDir, { recursive: true });
+    const now = new Date().toISOString();
 
     // Create issues.jsonl with sample data
     const sampleIssues = [
-      { id: 'bd-test1', title: 'Test Issue 1', status: 'open', priority: 1, created: new Date().toISOString() },
-      { id: 'bd-test2', title: 'Test Issue 2', status: 'in_progress', priority: 2, created: new Date().toISOString() },
-      { id: 'bd-test3', title: 'Test Issue 3', status: 'closed', priority: 1, created: new Date().toISOString(), closed: new Date().toISOString() }
+      { id: 'bd-test1', title: 'Test Issue 1', status: 'open', priority: 1, created_at: now, updated_at: now },
+      { id: 'bd-test2', title: 'Test Issue 2', status: 'in_progress', priority: 2, created_at: now, updated_at: now },
+      { id: 'bd-test3', title: 'Test Issue 3', status: 'closed', priority: 1, created_at: now, updated_at: now, closed_at: now }
     ];
 
     fs.writeFileSync(

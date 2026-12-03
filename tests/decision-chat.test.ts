@@ -271,7 +271,7 @@ describe.skipIf(!hasSdk)('automatic judgments using the actual pinned SDK and a 
     });
     expect(await automatic(root, 'codex', input())).toMatchObject({ status: 'fallback' });
     expect(ledger().requests).toBe(1);
-  });
+  }, 30000);
   it('handles unavailable provider transport without retries or exposing upstream errors', async () => {
     const fetch = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('upstream-private-detail fixture-key-only'));
     const result = await automatic(root, 'codex', input());

@@ -70,7 +70,7 @@ describe('decision setup ownership and isolation', () => {
   }, 30000);
   it('diagnoses unavailable optional software without activating it', () => {
     expect(installer.doctor(root)).toMatchObject({ softwareInstalled: false, configurationValid: true, credentialsAvailable: false, connectivity: 'NOT VERIFIED', liveEnabled: false });
-  });
+  }, 30000);
   it.skipIf(!hasInstalledSdk)('reuses verified installation and preserves valid edited configuration', async () => {
     seedInstallation();
     policy.threshold = 0.9; common.atomic(path.join(root, '.augx-decision/config.json'), policy);

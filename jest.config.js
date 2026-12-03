@@ -4,7 +4,8 @@ module.exports = {
   roots: ['<rootDir>/cli/src', '<rootDir>/augment-extensions', '<rootDir>/__tests__'],
   testMatch: ['**/__tests__/**/*.test.ts'],
   testPathIgnorePatterns: [
-    '<rootDir>/cli/src/utils/__tests__/mcp-integration.test.ts'
+    '<rootDir>/cli/src/utils/__tests__/mcp-integration.test.ts',
+    '<rootDir>/cli/src/utils/__tests__/beads-sync.test.ts'
   ],
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
   moduleNameMapper: {

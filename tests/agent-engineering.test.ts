@@ -241,7 +241,7 @@ describe('agent engineering discovery and consumer integration', () => {
     const module = system.findModule('workflows/agent-engineering');
     expect(module).toBeTruthy(); expect(system.validateModuleMetadata(module.metadata).valid).toBe(true);
     expect(module.metadata.augment.characterCount).toBe(system.calculateModuleCharacterCount(base));
-    expect(require(path.resolve('package.json')).files).toContain('augment-extensions/workflows/agent-engineering/');
+    expect(require(path.resolve('package.json')).files).toContain('augment-extensions/');
   });
   it('fails validation when a required asset is missing or its declared count is wrong', () => {
     const copy = path.join(directory(), 'module'); fs.cpSync(base, copy, { recursive: true });

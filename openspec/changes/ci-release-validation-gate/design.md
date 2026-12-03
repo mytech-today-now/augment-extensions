@@ -1,0 +1,42 @@
+# Design
+
+## Context
+
+The repository uses `package-lock.json`; `verify:dist` already runs lint, builds the CLI, and checks a packed tarball in a disposable consumer. Jest and Vitest have separate inventories. The public GitHub API currently reports no workflows, no status contexts for `main`, and no applicable branch rules; the classic protection endpoint requires authentication.
+
+## Goals / Non-Goals
+
+**Goals:**
+
+- Produce one stable aggregate status that can be selected later as a required check without changing repository settings in this change.
+- Run all independent checks and preserve each test inventory's output even if an earlier validation step fails.
+- Keep workflow permissions and action references narrow and immutable.
+
+**Non-Goals:**
+
+- Publishing packages, changing `prepublishOnly`, synchronizing Beads, or changing branch protection.
+- Running provider-backed tests or adding provider credentials.
+- Testing end-of-life Node.js releases; use the maintained LTS lines current at implementation time.
+
+## Decisions
+
+1. **Trigger on pushes and pull requests.** This covers branch updates and proposed changes, including fork pull requests, without the privileged `pull_request_target` event. No path filter can accidentally skip a release-relevant check.
+2. **Use one matrix job and one stable aggregate job.** The matrix covers Ubuntu and Windows with Node.js 22, 24, and 26. `fail-fast: false` keeps every result visible. The final `Release validation required` job fails when any matrix entry fails, giving maintainers one stable status context to require later.
+3. **Reuse existing verification contracts.** Run `npm ci`, `npm run verify:dist`, `npm exec -- tsc --noEmit --project cli/tsconfig.json`, `npm test -- --runInBand`, and `npm run test:vitest -- --maxWorkers=1 --no-file-parallelism`. Validation steps run independently after a successful install, so one failed suite does not hide the other suite's result.
+4. **Keep the workflow read-only and publication-free.** Set `permissions: contents: read`; do not reference secrets or call Beads, `npm publish`, or release APIs. Pin `actions/checkout` and `actions/setup-node` to full commit SHAs verified from their upstream repositories.
+5. **Report setup failures explicitly.** If checkout, runtime setup, or `npm ci` prevents the validation commands from running, emit the required incomplete-validation sentence and fail. Ordinary test and verification failures remain failed steps.
+6. **Document the unavoidable package-registry access.** `npm ci` and the existing packed-consumer verifier need npm package downloads; the consumer verifier installs the local tarball and its dependencies from `registry.npmjs.org`. No provider endpoint or provider credential is required.
+7. **Keep the test inventories separate.** The Beads-sync suite imports Vitest and is included by `vitest.config.ts`; Jest was also discovering it because of its broad `__tests__` glob. Add the file to Jest's ignore list, matching the existing Vitest-only MCP suite, so each test runner executes only its own tests.
+8. **Repair stale baseline assertions that prevent the inventories from validating current contracts.** The comprehensive sync fixture omitted required Beads `created_at` and `updated_at` fields; the GUI fixture treated a supported module type and its collection as out of scope even though discovery intentionally retains every repository module; four export goldens still declared package version 3.6.2 while the package is 3.7.0; and the agent-engineering test expected a nested npm files entry despite the package allowlisting the complete `augment-extensions/` tree. Update these fixtures and assertions without changing product behavior or the package version. Give two existing bounded local diagnostics tests explicit 30-second test deadlines to accommodate their child-process work under the full suite.
+
+## Risks / Trade-offs
+
+- **A dependency registry outage can fail validation.** The job remains red and reports the install or packed-consumer error; it never turns an unavailable check into a pass.
+- **A green workflow is not automatically a merge gate.** The stable aggregate status must be required in repository settings separately. Those settings are not changed here, and classic protection details were not readable through the unauthenticated API.
+- **The Node.js LTS matrix will need periodic updates.** Keep its versions aligned with Node.js maintained LTS releases and the package's supported runtime contract.
+- **Local checkout state can affect integration assertions.** Confirm full-suite results in GitHub's clean checkout as well as the user workspace; preserve existing links, Beads exports, and working changes.
+- The workflow may reveal pre-existing local test-fixture drift. Correct only assertions and fixtures that are demonstrably inconsistent with current source contracts; do not change user-local module links to make a local inventory green.
+
+## Migration Plan
+
+Add the workflow and documentation, validate the change, and run a temporary failing-test rehearsal on an isolated branch before restoring the test and observing the same aggregate check pass. Rollback removes or reverts the workflow; it does not affect package contents or publication state.

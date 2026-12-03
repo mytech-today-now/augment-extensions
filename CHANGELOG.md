@@ -22,6 +22,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Stop tracking generated Codex and Claude Code hook files with machine-specific executable paths; preserve local copies and document setup for each checkout
 
+## [3.7.1] - 2026-12-03
+
+### Improved
+
+- Enforce Vitest 4 source coverage thresholds in release validation, with reports separated from Jest and unique report directories that preserve prior artifacts
+- Rehearse under-covered failure, full-coverage recovery, and incomplete source inventory in the Ubuntu Node.js 22 CI job
+- Update release metadata and current-version documentation to 3.7.1
+
+### Fixed
+
+- Ensure release validation fails closed when its Vitest coverage provider or valid repository source inventory is missing
+
 ## [3.6.1] - 2026-11-28
 
 ### Improved

@@ -1333,7 +1333,8 @@
       "path": "openspec/specs/ci-release-validation/spec.md",
       "status": "active",
       "relatedTasks": [
-        "bd-zhgt"
+        "bd-zhgt",
+        "bd-5zpr"
       ],
       "relatedRules": [
         "no-em-dash.md",
@@ -1360,7 +1361,58 @@
         "__tests__/gui/gui-components.test.ts",
         "openspec/specs/ci-release-validation/spec.md",
         "openspec/changes/ci-release-validation-gate/.openspec.yaml",
-        "tests/unit/collections/delete.test.ts"
+        "tests/unit/collections/delete.test.ts",
+        "CHANGELOG.md",
+        "README.md",
+        "VERSION",
+        "package-lock.json",
+        "package.json",
+        "vitest.config.ts",
+        "scripts/run-vitest-coverage.cjs",
+        "scripts/verify-vitest-coverage-thresholds.cjs",
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/.openspec.yaml",
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/README.md",
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/proposal.md",
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/design.md",
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/specs/ci-release-validation/spec.md",
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/tasks.md"
+      ],
+      "dependencies": []
+    },
+    "vitest-coverage-thresholds": {
+      "path": "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/proposal.md",
+      "status": "complete",
+      "relatedTasks": [
+        "bd-5zpr"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".github/workflows/release-validation.yml",
+        "CHANGELOG.md",
+        "README.md",
+        "VERSION",
+        "docs/NPM_PUBLISHING.md",
+        "package-lock.json",
+        "package.json",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
+        "vitest.config.ts",
+        "scripts/run-vitest-coverage.cjs",
+        "scripts/verify-vitest-coverage-thresholds.cjs",
+        "openspec/specs/ci-release-validation/spec.md",
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/.openspec.yaml",
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/README.md",
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/proposal.md",
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/design.md",
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/specs/ci-release-validation/spec.md",
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/tasks.md"
       ],
       "dependencies": []
     }
@@ -4450,6 +4502,44 @@
         "openspec/changes/archive/2026-12-03-code-analysis-json-output/tasks.md"
       ],
       "dependencies": []
+    },
+    "bd-5zpr": {
+      "title": "Issue 17: Coverage percentages are outside Vitest threshold configuration",
+      "status": "closed",
+      "relatedSpecs": [
+        "ci-release-validation",
+        "vitest-coverage-thresholds"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".github/workflows/release-validation.yml",
+        "CHANGELOG.md",
+        "README.md",
+        "VERSION",
+        "docs/NPM_PUBLISHING.md",
+        "package-lock.json",
+        "package.json",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
+        "vitest.config.ts",
+        "scripts/run-vitest-coverage.cjs",
+        "scripts/verify-vitest-coverage-thresholds.cjs",
+        "openspec/specs/ci-release-validation/spec.md",
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/.openspec.yaml",
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/README.md",
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/proposal.md",
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/design.md",
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/specs/ci-release-validation/spec.md",
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/tasks.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -5940,11 +6030,13 @@
         "bd-ryya",
         "bd-ji2l",
         "bd-b6fb",
-        "bd-zhgt"
+        "bd-zhgt",
+        "bd-5zpr"
       ],
       "governedBy": [
         "augment-extensions/spec",
-        "ci-release-validation-gate"
+        "ci-release-validation-gate",
+        "vitest-coverage-thresholds"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -5961,11 +6053,13 @@
         "bd-ryya",
         "bd-ji2l",
         "bd-b6fb",
-        "bd-zhgt"
+        "bd-zhgt",
+        "bd-5zpr"
       ],
       "governedBy": [
         "augment-extensions/spec",
-        "ci-release-validation-gate"
+        "ci-release-validation-gate",
+        "vitest-coverage-thresholds"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -5981,11 +6075,13 @@
         "bd-2zfk",
         "bd-ryya",
         "bd-ji2l",
-        "bd-zhgt"
+        "bd-zhgt",
+        "bd-5zpr"
       ],
       "governedBy": [
         "augment-extensions/spec",
-        "ci-release-validation-gate"
+        "ci-release-validation-gate",
+        "vitest-coverage-thresholds"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -6001,11 +6097,13 @@
         "bd-2zfk",
         "bd-ryya",
         "bd-ji2l",
-        "bd-zhgt"
+        "bd-zhgt",
+        "bd-5zpr"
       ],
       "governedBy": [
         "augment-extensions/spec",
-        "ci-release-validation-gate"
+        "ci-release-validation-gate",
+        "vitest-coverage-thresholds"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -6021,15 +6119,18 @@
         "bd-zwo0",
         "bd-2zfk",
         "bd-ryya",
-        "bd-ji2l"
+        "bd-ji2l",
+        "bd-5zpr"
       ],
       "governedBy": [
         "augment-extensions/spec",
-        "cli-version"
+        "cli-version",
+        "vitest-coverage-thresholds"
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "module-development.md"
+        "module-development.md",
+        "coordination-system.md"
       ]
     },
     "CHANGELOG.md": {
@@ -6044,15 +6145,18 @@
         "bd-ryya",
         "bd-8vzc",
         "bd-ue0e",
-        "bd-jc7t"
+        "bd-jc7t",
+        "bd-5zpr"
       ],
       "governedBy": [
         "augment-extensions/spec",
-        "cli-version"
+        "cli-version",
+        "vitest-coverage-thresholds"
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "module-development.md"
+        "module-development.md",
+        "coordination-system.md"
       ]
     },
     "docs/reports/gui-windows-test-reliability-follow-up.md": {
@@ -7338,7 +7442,8 @@
         "bd-qsua",
         "bd-wivg",
         "bd-zhgt",
-        "bd-zo9n"
+        "bd-zo9n",
+        "bd-5zpr"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -7367,7 +7472,8 @@
         "2026-12-02-skill-cache-request-contracts",
         "skill-frontmatter-discovery",
         "skill-metadata-runtime-validation",
-        "ci-release-validation-gate"
+        "ci-release-validation-gate",
+        "vitest-coverage-thresholds"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -7697,7 +7803,8 @@
         "bd-2zfk",
         "bd-ryya",
         "bd-ji2l",
-        "bd-333f"
+        "bd-333f",
+        "bd-5zpr"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7706,13 +7813,15 @@
         "terminal-manager",
         "portable-cli-process-execution",
         "wsl-augx-install",
-        "cli-version"
+        "cli-version",
+        "vitest-coverage-thresholds"
       ],
       "rulesApplied": [
         "module-development.md",
         "augment-extensions-workflow.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "package-lock.json": {
@@ -7728,17 +7837,20 @@
         "bd-zwo0",
         "bd-2zfk",
         "bd-ryya",
-        "bd-ji2l"
+        "bd-ji2l",
+        "bd-5zpr"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "portable-cli-process-execution",
-        "cli-version"
+        "cli-version",
+        "vitest-coverage-thresholds"
       ],
       "rulesApplied": [
         "module-development.md",
         "augment-extensions-workflow.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/analysis/ast-parser.ts": {
@@ -7895,7 +8007,8 @@
         "bd-qsua",
         "bd-wivg",
         "bd-zhgt",
-        "bd-zo9n"
+        "bd-zo9n",
+        "bd-5zpr"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7920,7 +8033,8 @@
         "2026-12-02-skill-cache-request-contracts",
         "skill-frontmatter-discovery",
         "skill-metadata-runtime-validation",
-        "ci-release-validation-gate"
+        "ci-release-validation-gate",
+        "vitest-coverage-thresholds"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -7964,7 +8078,8 @@
         "bd-388n",
         "bd-ji2l",
         "bd-hf3s",
-        "bd-4s3e"
+        "bd-4s3e",
+        "bd-5zpr"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7975,13 +8090,15 @@
         "wsl-augx-install",
         "cli-version",
         "jev-init-onboarding",
-        "mcp-config-integrity"
+        "mcp-config-integrity",
+        "vitest-coverage-thresholds"
       ],
       "rulesApplied": [
         "module-development.md",
         "augment-extensions-workflow.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/visual-design/metadata.json": {
@@ -8177,15 +8294,18 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-6dd52bd3",
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-5zpr"
       ],
       "governedBy": [
-        "testing/functional-tests"
+        "testing/functional-tests",
+        "vitest-coverage-thresholds"
       ],
       "rulesApplied": [
         "module-development.md",
         "augment-extensions-workflow.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     },
     "__tests__/test-all.test.ts": {
@@ -8241,12 +8361,14 @@
         "bd-2zfk",
         "bd-ryya",
         "bd-ji2l",
-        "bd-zhgt"
+        "bd-zhgt",
+        "bd-5zpr"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "cli-version",
-        "ci-release-validation-gate"
+        "ci-release-validation-gate",
+        "vitest-coverage-thresholds"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12097,10 +12219,13 @@
     },
     ".github/workflows/release-validation.yml": {
       "governedBy": [
-        "ci-release-validation-gate"
+        "ci-release-validation-gate",
+        "vitest-coverage-thresholds"
       ],
       "createdBy": "bd-zhgt",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-5zpr"
+      ],
       "rulesApplied": [
         "no-em-dash.md",
         "coordination-system.md"
@@ -12121,10 +12246,13 @@
     "openspec/specs/ci-release-validation/spec.md": {
       "governedBy": [
         "ci-release-validation-gate",
-        "ci-release-validation"
+        "ci-release-validation",
+        "vitest-coverage-thresholds"
       ],
       "createdBy": "bd-zhgt",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-5zpr"
+      ],
       "rulesApplied": [
         "no-em-dash.md",
         "coordination-system.md"
@@ -12258,6 +12386,94 @@
         "code-analysis"
       ],
       "rulesApplied": []
+    },
+    "scripts/run-vitest-coverage.cjs": {
+      "governedBy": [
+        "vitest-coverage-thresholds"
+      ],
+      "createdBy": "bd-5zpr",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "scripts/verify-vitest-coverage-thresholds.cjs": {
+      "governedBy": [
+        "vitest-coverage-thresholds"
+      ],
+      "createdBy": "bd-5zpr",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/.openspec.yaml": {
+      "governedBy": [
+        "vitest-coverage-thresholds"
+      ],
+      "createdBy": "bd-5zpr",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/README.md": {
+      "governedBy": [
+        "vitest-coverage-thresholds"
+      ],
+      "createdBy": "bd-5zpr",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/proposal.md": {
+      "governedBy": [
+        "vitest-coverage-thresholds"
+      ],
+      "createdBy": "bd-5zpr",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/design.md": {
+      "governedBy": [
+        "vitest-coverage-thresholds"
+      ],
+      "createdBy": "bd-5zpr",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/specs/ci-release-validation/spec.md": {
+      "governedBy": [
+        "vitest-coverage-thresholds"
+      ],
+      "createdBy": "bd-5zpr",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/tasks.md": {
+      "governedBy": [
+        "vitest-coverage-thresholds"
+      ],
+      "createdBy": "bd-5zpr",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
     }
   }
 }

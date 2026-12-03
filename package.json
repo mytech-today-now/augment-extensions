@@ -1,6 +1,6 @@
 {
     "name": "@mytechtoday/augment-extensions",
-    "version": "3.7.0",
+    "version": "3.7.1",
     "description": "CLI tool for managing Augment Code AI extension modules",
     "main": "cli/dist/index.js",
     "bin": {
@@ -30,7 +30,8 @@
         "test:decision": "npm run build && node scripts/test-decision-layer.cjs",
         "test:vitest:watch": "vitest watch",
         "test:vitest:ui": "vitest --ui",
-        "test:vitest:coverage": "vitest run --coverage",
+        "test:vitest:coverage": "node scripts/run-vitest-coverage.cjs",
+        "test:vitest:coverage:rehearsal": "node scripts/verify-vitest-coverage-thresholds.cjs",
         "test:unit": "vitest run tests/unit",
         "test:integration": "vitest run tests/integration",
         "lint": "node ./node_modules/eslint/bin/eslint.js --ext .ts cli/src",

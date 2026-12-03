@@ -2,7 +2,7 @@
 
 **Reusable augmentation modules for Augment Code AI, with cross-platform distribution to Claude Code, Cursor, Windsurf, and GitHub Copilot.**
 
-[![Version](https://img.shields.io/badge/version-3.6.2-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.7.1-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
@@ -10,7 +10,7 @@ Augment Extensions is the structural layer between your rule modules and the AI 
 
 The repository exists because rule content for AI agents has outgrown the surfaces individual tools provide. Each tool reserves a small budget for instructions the agent sees before it reasons about your code. Augment Code allocates roughly 49,400 characters to `.augment/`. Cursor, Windsurf, Copilot, and Claude Code each have their own constraints. The modules here live outside those budgets, are loaded on demand, and are emitted into the tool-native shapes those budgets expect, so the same module set can drive every tool without manual duplication.
 
-Current version: 3.6.2. The 3.6.1 release added myTech.Today service information, website and resume links, and a sales contact to the terminal manager's Exit message. Optional, guided Jev / TypeSafe setup remains available through interactive `augx init`. See [the 3.6.1 release notes](CHANGELOG.md#361---2026-11-28).
+Current version: 3.7.1. This patch release adds a Vitest 4 coverage gate with explicit source inventory, separate from Jest, plus a focused rehearsal for threshold failures and recovery. The 3.6.1 release added myTech.Today service information, website and resume links, and a sales contact to the terminal manager's Exit message. Optional, guided Jev / TypeSafe setup remains available through interactive `augx init`. See the [3.7.1 release notes](CHANGELOG.md#371---2026-12-03) and [3.6.1 release notes](CHANGELOG.md#361---2026-11-28).
 
 ## Table of Contents
 
@@ -19,6 +19,7 @@ Current version: 3.6.2. The 3.6.1 release added myTech.Today service information
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
+- [What's New in 3.7.1](#whats-new-in-371)
 - [What's New in 3.6.1](#whats-new-in-361)
 - [What's New in 3.6.0](#whats-new-in-360)
 - [What's New in 3.5.1](#whats-new-in-351)
@@ -184,6 +185,11 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 ```
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
+
+### What's New in 3.7.1
+
+- **Vitest 4 coverage gate** checks the configured CLI and workflow source inventory against statement, branch, function, and line thresholds, with isolated reports separate from Jest.
+- **Coverage gate rehearsal** verifies that under-covered sources fail, complete coverage recovers, and an incomplete repository inventory fails closed.
 
 ### What's New in 3.6.1
 

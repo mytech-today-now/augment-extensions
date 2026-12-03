@@ -11,7 +11,7 @@ Guide for publishing the `augx` CLI to npm.
 ## Package Information
 
 - **Package name**: `@mytechtoday/augment-extensions`
-- **Current version**: See the root `VERSION` file (3.6.2)
+- **Current version**: See the root `VERSION` file (3.7.1)
 - **Scope**: `@mytechtoday` (scoped package)
 - **Access**: Public
 - **Binary**: `augx` command
@@ -178,7 +178,10 @@ The `.github/workflows/release-validation.yml` workflow runs on pushes and pull 
 - `npm run verify:dist` for lint, build, and the disposable packed-consumer smoke
 - `npm exec -- tsc --noEmit --project cli/tsconfig.json`
 - `npm test -- --runInBand` for Jest
-- `npm run test:vitest -- --maxWorkers=1 --no-file-parallelism` for Vitest
+- `npm run test:vitest:coverage -- --maxWorkers=1 --no-file-parallelism` for the Vitest source inventory and percentage thresholds, separate from Jest
+- `npm run test:vitest:coverage:rehearsal` in the Ubuntu Node.js 22 matrix job to verify under-covered failure, full-coverage recovery, and rejection of an incomplete repository inventory
+
+The Vitest gate measures `cli/src/**/*.{ts,tsx}` and executable workflow sources under `augment-extensions/workflows/**/*.{js,cjs,mjs,ts,tsx}`. It excludes tests, test files, examples, declarations, configuration files, and generated `dist/` output. The gate writes unique reports under ignored `test-artifacts/vitest-coverage/` directories so earlier reports are preserved. If the coverage provider is unavailable or the report lacks valid source inventory, the command fails with `Coverage gate did not run; release coverage is unverified.` and does not claim the threshold check passed.
 
 Its stable aggregate status is named **Release validation required**.
 

@@ -43,9 +43,13 @@ jobs:
         if: ${{ always() && steps.install.outcome == 'success' }}
         run: npm test -- --runInBand
 
-      - name: Run Vitest inventory
+      - name: Run Vitest coverage inventory and threshold gate
         if: ${{ always() && steps.install.outcome == 'success' }}
-        run: npm run test:vitest -- --maxWorkers=1 --no-file-parallelism
+        run: npm run test:vitest:coverage -- --maxWorkers=1 --no-file-parallelism
+
+      - name: Rehearse Vitest coverage thresholds
+        if: ${{ always() && steps.install.outcome == 'success' && matrix.os == 'ubuntu-latest' && matrix.node-version == '22.x' }}
+        run: npm run test:vitest:coverage:rehearsal
 
       - name: Report incomplete validation
         if: ${{ always() && steps.install.outcome != 'success' }}

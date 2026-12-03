@@ -1,6 +1,9 @@
 import { configDefaults, defineConfig } from 'vitest/config';
 import path from 'path';
 
+const coverageReportsDirectory = process.env.AUGX_VITEST_COVERAGE_REPORTS
+  || path.resolve(__dirname, 'test-artifacts', 'vitest-coverage', `run-${Date.now()}-${process.pid}`);
+
 export default defineConfig({
   poolOptions: {
     threads: {
@@ -23,24 +26,33 @@ export default defineConfig({
     ],
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'json', 'html', 'lcov'],
+      include: [
+        'cli/src/**/*.{ts,tsx}',
+        'augment-extensions/workflows/**/*.{js,cjs,mjs,ts,tsx}'
+      ],
+      reporter: ['text', 'json', 'json-summary', 'html', 'lcov'],
+      reportsDirectory: coverageReportsDirectory,
       exclude: [
         'node_modules/',
         'tests/',
+        '**/__tests__/**',
         '**/*.d.ts',
         '**/*.config.*',
         '**/dist/',
-        '**/*.test.ts',
+        '**/*.test.*',
+        'augment-extensions/workflows/**/examples/**',
         'test-all.ts',
         'cli/dist/**',
         'benchmarks/**',
         'scripts/**'
       ],
-      lines: 80,
-      branches: 70,
-      functions: 75,
-      statements: 80,
-      all: false,
+      thresholds: {
+        lines: 80,
+        branches: 70,
+        functions: 75,
+        statements: 80
+      },
+      reportOnFailure: true,
       clean: true
     },
     testTimeout: 5000,

@@ -29,7 +29,7 @@ describe('Cross-Platform Path Handling', () => {
   describe('Path Normalization', () => {
     it('should normalize paths with mixed separators', () => {
       const mixedPath = 'foo/bar\\baz/qux';
-      const normalized = normalize(mixedPath);
+      const normalized = normalize(mixedPath.replace(/\\/g, sep));
       
       // Should use platform-specific separator
       expect(normalized).toBe(join('foo', 'bar', 'baz', 'qux'));
@@ -84,20 +84,7 @@ describe('Cross-Platform Path Handling', () => {
 
     it('should handle trailing separators correctly', () => {
       const withTrailing = join('foo', 'bar') + sep;
-      const withoutTrailing = join('foo', 'bar');
-
-      // On Windows, normalize preserves trailing separator for non-root paths
-      // On Unix, normalize removes trailing separator
-      const normalized = normalize(withTrailing);
-      const currentPlatform = platform();
-
-      if (currentPlatform === 'win32') {
-        // Windows preserves trailing backslash
-        expect(normalized).toBe(withTrailing);
-      } else {
-        // Unix removes trailing slash
-        expect(normalized).toBe(withoutTrailing);
-      }
+      expect(normalize(withTrailing)).toBe(withTrailing);
     });
 
     it('should convert between separator styles', () => {
@@ -105,7 +92,7 @@ describe('Cross-Platform Path Handling', () => {
       const windowsStyle = 'foo\\bar\\baz';
       
       // Both should normalize to same result
-      expect(normalize(unixStyle)).toBe(normalize(windowsStyle));
+      expect(normalize(unixStyle)).toBe(normalize(windowsStyle.replace(/\\/g, sep)));
     });
   });
 

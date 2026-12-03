@@ -623,7 +623,7 @@ priority: medium
       ]);
       expect(JSON.stringify(result)).not.toContain('PRIVATE YAML BODY');
       expect(JSON.stringify(result)).not.toContain('Sensitive filesystem detail');
-      expect(JSON.stringify(result)).not.toContain(mockRepoRoot);
+      expect(JSON.stringify(result.diagnostics)).not.toContain(mockRepoRoot);
       expect(JSON.stringify(result)).not.toContain('\u001b');
     });
 

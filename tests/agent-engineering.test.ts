@@ -254,7 +254,8 @@ describe('agent engineering discovery and consumer integration', () => {
   });
   it('exposes search/show/link and protects exports across all four consumers without changing local links', () => {
     const root = directory(); fs.mkdirSync(path.join(root, '.augment')); fs.writeFileSync(path.join(root, '.augment/extensions.json'), JSON.stringify({ modules: [] }));
-    const localLinks = fs.readFileSync('.augment/extensions.json', 'utf8');
+    const localLinksPath = path.resolve('.augment/extensions.json');
+    const localLinks = fs.existsSync(localLinksPath) ? fs.readFileSync(localLinksPath, 'utf8') : null;
     expect(run(['search', 'agent-engineering'], root).stdout).toContain('workflows/agent-engineering');
     expect(run(['show', 'workflows/agent-engineering', 'rules/01-adoption.md'], root).stdout).toContain('Responsibilities and Adoption');
     expect(run(['link', 'workflows/agent-engineering'], root).status).toBe(0);
@@ -268,6 +269,10 @@ describe('agent engineering discovery and consumer integration', () => {
     fs.appendFileSync(path.join(root, 'CLAUDE.md'), '\nHuman edit\n');
     expect(run(['export', '--target', 'claude-code'], root).status).toBe(3);
     expect(fs.readFileSync(path.join(root, 'CLAUDE.md'), 'utf8')).toContain('Human edit');
-    expect(fs.readFileSync('.augment/extensions.json', 'utf8')).toBe(localLinks);
+    if (localLinks === null) {
+      expect(fs.existsSync(localLinksPath)).toBe(false);
+    } else {
+      expect(fs.readFileSync(localLinksPath, 'utf8')).toBe(localLinks);
+    }
   }, 30000);
 });

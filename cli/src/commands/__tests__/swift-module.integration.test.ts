@@ -240,7 +240,12 @@ describe('Swift coding standards integration', () => {
   });
 
   it('packs every declared Swift asset into a real npm artifact using the existing allowlist', () => {
-    const npm = path.join(path.dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js');
+    const nodeDirectory = path.dirname(process.execPath);
+    const npm = [process.env.npm_execpath,
+      path.join(nodeDirectory, 'node_modules/npm/bin/npm-cli.js'),
+      path.resolve(nodeDirectory, '../lib/node_modules/npm/bin/npm-cli.js')]
+      .find((candidate): candidate is string => typeof candidate === 'string' && fs.existsSync(candidate));
+    if (!npm) throw new Error('npm CLI is unavailable alongside the selected Node runtime');
     const packed = spawnSync(process.execPath, [npm, 'pack', '--json', '--ignore-scripts', '--pack-destination', project], {
       cwd: repository, encoding: 'utf8', shell: false, windowsHide: true, timeout: 90000, maxBuffer: 16 * 1024 * 1024
     });

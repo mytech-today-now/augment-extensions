@@ -1285,8 +1285,8 @@
       "dependencies": []
     },
     "ci-release-validation-gate": {
-      "path": "openspec/changes/ci-release-validation-gate/proposal.md",
-      "status": "active",
+      "path": "openspec/changes/archive/2026-12-02-ci-release-validation-gate/proposal.md",
+      "status": "complete",
       "relatedTasks": [
         "bd-zhgt"
       ],
@@ -1302,19 +1302,22 @@
         "jest.config.js",
         "test-all.ts",
         "tests/agent-engineering.test.ts",
+        "tests/integration/cross-platform/path-handling.test.ts",
+        "tests/unit/utils/skill-system.test.ts",
+        "cli/src/commands/__tests__/swift-module.integration.test.ts",
         "tests/decision-chat.test.ts",
         "tests/decision-layer.test.ts",
         "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
         "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
         "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
         "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
-        "openspec/changes/ci-release-validation-gate/proposal.md",
-        "openspec/changes/ci-release-validation-gate/design.md",
-        "openspec/changes/ci-release-validation-gate/tasks.md",
-        "openspec/changes/ci-release-validation-gate/specs/ci-release-validation/spec.md",
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/proposal.md",
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/design.md",
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/tasks.md",
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/specs/ci-release-validation/spec.md",
         "__tests__/gui/gui-components.test.ts",
         "openspec/specs/ci-release-validation/spec.md",
-        "openspec/changes/ci-release-validation-gate/.openspec.yaml"
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/.openspec.yaml"
       ],
       "dependencies": []
     },
@@ -4380,7 +4383,7 @@
     },
     "bd-zhgt": {
       "title": "Add read-only CI release validation gate",
-      "status": "in_progress",
+      "status": "closed",
       "relatedSpecs": [
         "ci-release-validation-gate",
         "ci-release-validation"
@@ -4397,18 +4400,21 @@
         "jest.config.js",
         "test-all.ts",
         "tests/agent-engineering.test.ts",
+        "tests/integration/cross-platform/path-handling.test.ts",
+        "tests/unit/utils/skill-system.test.ts",
+        "cli/src/commands/__tests__/swift-module.integration.test.ts",
         "tests/decision-chat.test.ts",
         "tests/decision-layer.test.ts",
         "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
         "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
         "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
         "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
-        "openspec/changes/ci-release-validation-gate/proposal.md",
-        "openspec/changes/ci-release-validation-gate/design.md",
-        "openspec/changes/ci-release-validation-gate/tasks.md",
-        "openspec/changes/ci-release-validation-gate/specs/ci-release-validation/spec.md",
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/proposal.md",
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/design.md",
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/tasks.md",
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/specs/ci-release-validation/spec.md",
         "__tests__/gui/gui-components.test.ts",
-        "openspec/changes/ci-release-validation-gate/.openspec.yaml"
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/.openspec.yaml"
       ],
       "dependencies": []
     }
@@ -9992,9 +9998,12 @@
     "cli/src/commands/__tests__/swift-module.integration.test.ts": {
       "createdBy": "bd-eyon",
       "modifiedBy": [
-        "bd-eyon"
+        "bd-eyon",
+        "bd-zhgt"
       ],
-      "governedBy": [],
+      "governedBy": [
+        "ci-release-validation-gate"
+      ],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
@@ -10934,7 +10943,8 @@
         "bd-ncix",
         "bd-0wh3",
         "bd-qsua",
-        "bd-wivg"
+        "bd-wivg",
+        "bd-zhgt"
       ],
       "governedBy": [
         "mcp-wrapper-safety",
@@ -10942,7 +10952,8 @@
         "2026-12-02-skill-cache-request-contracts",
         "skill-frontmatter-discovery",
         "skill-metadata-runtime-validation",
-        "mcp-config-integrity"
+        "mcp-config-integrity",
+        "ci-release-validation-gate"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12055,50 +12066,6 @@
         "coordination-system.md"
       ]
     },
-    "openspec/changes/ci-release-validation-gate/proposal.md": {
-      "governedBy": [
-        "ci-release-validation-gate"
-      ],
-      "createdBy": "bd-zhgt",
-      "modifiedBy": [],
-      "rulesApplied": [
-        "no-em-dash.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/ci-release-validation-gate/design.md": {
-      "governedBy": [
-        "ci-release-validation-gate"
-      ],
-      "createdBy": "bd-zhgt",
-      "modifiedBy": [],
-      "rulesApplied": [
-        "no-em-dash.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/ci-release-validation-gate/tasks.md": {
-      "governedBy": [
-        "ci-release-validation-gate"
-      ],
-      "createdBy": "bd-zhgt",
-      "modifiedBy": [],
-      "rulesApplied": [
-        "no-em-dash.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/ci-release-validation-gate/specs/ci-release-validation/spec.md": {
-      "governedBy": [
-        "ci-release-validation-gate"
-      ],
-      "createdBy": "bd-zhgt",
-      "modifiedBy": [],
-      "rulesApplied": [
-        "no-em-dash.md",
-        "coordination-system.md"
-      ]
-    },
     "__tests__/gui/gui-components.test.ts": {
       "governedBy": [
         "ci-release-validation-gate"
@@ -12123,7 +12090,64 @@
         "coordination-system.md"
       ]
     },
-    "openspec/changes/ci-release-validation-gate/.openspec.yaml": {
+    "tests/integration/cross-platform/path-handling.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-zhgt"
+      ],
+      "governedBy": [
+        "ci-release-validation-gate"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-ci-release-validation-gate/proposal.md": {
+      "governedBy": [
+        "ci-release-validation-gate"
+      ],
+      "createdBy": "bd-zhgt",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-ci-release-validation-gate/design.md": {
+      "governedBy": [
+        "ci-release-validation-gate"
+      ],
+      "createdBy": "bd-zhgt",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-ci-release-validation-gate/tasks.md": {
+      "governedBy": [
+        "ci-release-validation-gate"
+      ],
+      "createdBy": "bd-zhgt",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-ci-release-validation-gate/specs/ci-release-validation/spec.md": {
+      "governedBy": [
+        "ci-release-validation-gate"
+      ],
+      "createdBy": "bd-zhgt",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-02-ci-release-validation-gate/.openspec.yaml": {
       "governedBy": [
         "ci-release-validation-gate"
       ],

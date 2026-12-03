@@ -10,7 +10,7 @@
 
 - [ ] 2.1 Keep the Jest and Vitest inventories separate; refresh stale Beads, GUI, npm-files, export-version, cross-platform/clean-checkout, and portable npm CLI assertions; run lint, build, typecheck, Jest, Vitest, and packed-consumer checks; inject one isolated unit-test failure, verify the gate fails, restore it, and verify the same gate passes with both test inventories visible.
 - [ ] 2.2 Push the workflow branch and record successful and failing remote check URLs; inspect current check contexts and branch enforcement without changing settings, and record any authentication limit.
-- [ ] 2.3 Update the coordination manifest and run strict OpenSpec validation; verify affected files and Beads/OpenSpec links identify only Issue 15.
+- [x] 2.3 Update the coordination manifest and run strict OpenSpec validation; verify affected files and Beads/OpenSpec links identify only Issue 15.
 
 ## Workflow follow-up
 

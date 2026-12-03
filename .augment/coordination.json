@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-03T05:49:44.149Z",
+  "lastUpdated": "2026-12-03T17:43:36.891Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -1170,7 +1170,8 @@
       "path": "openspec/specs/code-analysis/spec.md",
       "status": "archived",
       "relatedTasks": [
-        "bd-pyjv"
+        "bd-pyjv",
+        "bd-zo9n"
       ],
       "relatedRules": [],
       "affectedFiles": [
@@ -1187,7 +1188,13 @@
         "openspec/changes/archive/2026-12-02-bounded-code-analysis/specs/code-analysis/spec.md",
         "openspec/changes/archive/2026-12-02-bounded-code-analysis/design.md",
         "openspec/changes/archive/2026-12-02-bounded-code-analysis/tasks.md",
-        "openspec/specs/code-analysis/spec.md"
+        "openspec/specs/code-analysis/spec.md",
+        "openspec/changes/archive/2026-12-03-code-analysis-json-output/.openspec.yaml",
+        "openspec/changes/archive/2026-12-03-code-analysis-json-output/README.md",
+        "openspec/changes/archive/2026-12-03-code-analysis-json-output/proposal.md",
+        "openspec/changes/archive/2026-12-03-code-analysis-json-output/design.md",
+        "openspec/changes/archive/2026-12-03-code-analysis-json-output/specs/code-analysis/spec.md",
+        "openspec/changes/archive/2026-12-03-code-analysis-json-output/tasks.md"
       ],
       "dependencies": []
     },
@@ -4420,6 +4427,29 @@
         "tests/unit/collections/delete.test.ts"
       ],
       "dependencies": []
+    },
+    "bd-zo9n": {
+      "title": "Issue 16: Keep code-analysis JSON output machine-readable",
+      "status": "closed",
+      "relatedSpecs": [
+        "code-analysis"
+      ],
+      "relatedRules": [],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/analysis/types.ts",
+        "cli/src/commands/code-analysis.ts",
+        "cli/src/commands/__tests__/code-analysis.test.ts",
+        "openspec/specs/code-analysis/spec.md",
+        "openspec/changes/archive/2026-12-03-code-analysis-json-output/.openspec.yaml",
+        "openspec/changes/archive/2026-12-03-code-analysis-json-output/README.md",
+        "openspec/changes/archive/2026-12-03-code-analysis-json-output/proposal.md",
+        "openspec/changes/archive/2026-12-03-code-analysis-json-output/design.md",
+        "openspec/changes/archive/2026-12-03-code-analysis-json-output/specs/code-analysis/spec.md",
+        "openspec/changes/archive/2026-12-03-code-analysis-json-output/tasks.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -7307,7 +7337,8 @@
         "bd-ncix",
         "bd-qsua",
         "bd-wivg",
-        "bd-zhgt"
+        "bd-zhgt",
+        "bd-zo9n"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -7863,7 +7894,8 @@
         "bd-ncix",
         "bd-qsua",
         "bd-wivg",
-        "bd-zhgt"
+        "bd-zhgt",
+        "bd-zo9n"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -11646,7 +11678,8 @@
     "cli/src/analysis/types.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-pyjv"
+        "bd-pyjv",
+        "bd-zo9n"
       ],
       "governedBy": [
         "code-analysis"
@@ -11666,7 +11699,8 @@
     "cli/src/commands/code-analysis.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-pyjv"
+        "bd-pyjv",
+        "bd-zo9n"
       ],
       "governedBy": [
         "code-analysis"
@@ -11676,7 +11710,8 @@
     "cli/src/commands/__tests__/code-analysis.test.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-pyjv"
+        "bd-pyjv",
+        "bd-zo9n"
       ],
       "governedBy": [
         "code-analysis"
@@ -11725,7 +11760,9 @@
     },
     "openspec/specs/code-analysis/spec.md": {
       "createdBy": "bd-pyjv",
-      "modifiedBy": null,
+      "modifiedBy": [
+        "bd-zo9n"
+      ],
       "governedBy": [
         "code-analysis"
       ],
@@ -12173,6 +12210,54 @@
         "no-em-dash.md",
         "coordination-system.md"
       ]
+    },
+    "openspec/changes/archive/2026-12-03-code-analysis-json-output/.openspec.yaml": {
+      "createdBy": "bd-zo9n",
+      "modifiedBy": [],
+      "governedBy": [
+        "code-analysis"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/archive/2026-12-03-code-analysis-json-output/README.md": {
+      "createdBy": "bd-zo9n",
+      "modifiedBy": [],
+      "governedBy": [
+        "code-analysis"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/archive/2026-12-03-code-analysis-json-output/proposal.md": {
+      "createdBy": "bd-zo9n",
+      "modifiedBy": [],
+      "governedBy": [
+        "code-analysis"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/archive/2026-12-03-code-analysis-json-output/design.md": {
+      "createdBy": "bd-zo9n",
+      "modifiedBy": [],
+      "governedBy": [
+        "code-analysis"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/archive/2026-12-03-code-analysis-json-output/specs/code-analysis/spec.md": {
+      "createdBy": "bd-zo9n",
+      "modifiedBy": [],
+      "governedBy": [
+        "code-analysis"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/archive/2026-12-03-code-analysis-json-output/tasks.md": {
+      "createdBy": "bd-zo9n",
+      "modifiedBy": [],
+      "governedBy": [
+        "code-analysis"
+      ],
+      "rulesApplied": []
     }
   }
 }

@@ -11,6 +11,7 @@ import { analyzePatterns } from '../analysis/pattern-analyzer';
 import { scanFile } from '../analysis/security-scanner';
 import {
   AnalysisIssue,
+  AnalysisFailureResult,
   AnalysisOptions,
   AnalysisResult,
   DependencyAnalysis,
@@ -22,9 +23,11 @@ import {
 
 const SUPPORTED_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx']);
 const SEVERITY_ORDER: Severity[] = ['low', 'medium', 'high', 'critical'];
+const SAFE_FAILURE_CODES = new Set(['EACCES', 'EISDIR', 'ELOOP', 'ENOENT', 'ENOTDIR', 'EPERM']);
 const MAX_ANALYSIS_FILES = 1000;
 const MAX_ANALYSIS_BYTES = 10 * 1024 * 1024;
 const ANALYSIS_LIMIT_WARNING = 'Analysis stopped at the configured limit; results are partial.';
+const HUMAN_ANALYSIS_FAILURE = 'Analysis could not complete; see stderr for a safe error summary.';
 const PARTIAL_COVERAGE_WARNING =
   'Skipped inputs may contain findings; do not treat this as complete security coverage.';
 const EXCLUDED_DIRECTORIES = new Set([
@@ -78,28 +81,51 @@ interface FileCollection {
 export async function codeAnalysisCommand(options: AnalysisOptions): Promise<void> {
   try {
     if (!options.file && !options.dir && !options.pattern) {
-      console.error(chalk.red('Error: Must specify --file, --dir, or --pattern'));
-      process.exit(1);
+      const failure: AnalysisFailureResult = {
+        error: 'Must specify --file, --dir, or --pattern',
+        code: 'missing-input'
+      };
+      if (options.format === 'json') {
+        outputJsonFailure(failure);
+      } else {
+        console.error(chalk.red(`Error: ${failure.error}`));
+      }
+      process.exitCode = 1;
+      return;
     }
 
     const collection = await getFilesToAnalyze(options);
     if (collection.files.length === 0 && !collection.partial) {
-      console.log(chalk.yellow('No files found to analyze'));
+      if (options.format === 'json') {
+        outputResults(performAnalysis(collection.files, options, collection), options);
+      } else {
+        console.log(chalk.yellow('No files found to analyze'));
+      }
       return;
     }
 
-    const progress = chalk.blue(`\n🔍 Analyzing ${collection.files.length} file(s)...\n`);
+    const progress = `\n🔍 Analyzing ${collection.files.length} file(s)...\n`;
     if (options.format === 'json') {
       console.error(progress);
     } else {
-      console.log(progress);
+      console.log(chalk.blue(progress));
     }
 
     const result = performAnalysis(collection.files, options, collection);
     outputResults(result, options);
   } catch (error) {
-    console.error(chalk.red(`Error during analysis: ${String(error)}`));
-    process.exit(1);
+    const failure: AnalysisFailureResult = {
+      error: HUMAN_ANALYSIS_FAILURE,
+      code: getSafeFailureCode(error)
+    };
+    if (options.format !== 'json') {
+      console.error(HUMAN_ANALYSIS_FAILURE);
+    }
+    console.error(`Analysis failed (${failure.code}).`);
+    if (options.format === 'json') {
+      outputJsonFailure(failure);
+    }
+    process.exitCode = 1;
   }
 }
 
@@ -356,7 +382,8 @@ function updateSummary(result: AnalysisResult): void {
 
 function outputResults(result: AnalysisResult, options: AnalysisOptions): void {
   if (options.format === 'json') {
-    console.log(JSON.stringify(result, null, 2));
+    const serialized = JSON.stringify(result, null, 2);
+    console.log(serialized);
     return;
   }
 
@@ -366,6 +393,26 @@ function outputResults(result: AnalysisResult, options: AnalysisOptions): void {
   }
 
   outputText(result);
+}
+
+function outputJsonFailure(failure: AnalysisFailureResult): void {
+  const serialized = JSON.stringify(failure, null, 2);
+  console.log(serialized);
+}
+
+function getSafeFailureCode(error: unknown): string {
+  let code: unknown;
+  if (typeof error === 'object' && error !== null && 'code' in error) {
+    code = (error as { code: unknown }).code;
+  } else if (error instanceof Error) {
+    code = error.message.match(/\(([A-Z]+)\)\.?$/)?.[1];
+  }
+
+  if (typeof code !== 'string') {
+    return 'analysis-failed';
+  }
+
+  return SAFE_FAILURE_CODES.has(code) ? `input-${code.toLowerCase()}` : 'analysis-failed';
 }
 
 function outputText(result: AnalysisResult): void {

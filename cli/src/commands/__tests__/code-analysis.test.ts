@@ -1,6 +1,7 @@
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
+import { spawnSync } from 'child_process';
 import { codeAnalysisCommand } from '../code-analysis';
 
 function writeFixture(root: string, relativePath: string, contents: string): string {
@@ -30,14 +31,78 @@ function posixPath(value: string): string {
   return value.replace(/\\/g, '/');
 }
 
+interface SourceCliResult {
+  status: number | null;
+  stdout: string;
+  stderr: string;
+  error?: Error;
+}
+
+function runSourceCli(args: string[], mockParserFailure = false): SourceCliResult {
+  const runner = [
+    "require('tsx/cjs');",
+    "const path = require('node:path');",
+    "const Module = require('node:module');",
+    "const entry = path.resolve(process.cwd(), 'cli/src/cli.ts');",
+    'if (process.env.AUGX_TEST_PARSER_FAILURE === "1") {',
+    '  const originalLoad = Module._load;',
+    '  Module._load = function(request, parent, isMain) {',
+    '    const loaded = originalLoad.call(this, request, parent, isMain);',
+    '    if (request.includes("complexity-analyzer") && parent?.filename?.endsWith("code-analysis.ts")) {',
+    "      return { ...loaded, analyzeFileComplexity: () => { throw new Error('RAW_PARSER_SOURCE_SENTINEL'); } };",
+    '    }',
+    '    return loaded;',
+    '  };',
+    '}',
+    'const commandArgs = process.argv.slice(1);',
+    'process.argv = [process.execPath, entry, ...commandArgs];',
+    'require(entry);'
+  ].join('\n');
+  const env: NodeJS.ProcessEnv = {
+    ...process.env,
+    AUGX_TEST_PARSER_FAILURE: mockParserFailure ? '1' : '0',
+    FORCE_COLOR: '1'
+  };
+  delete env.NO_COLOR;
+
+  const result = spawnSync(process.execPath, ['-e', runner, ...args], {
+    cwd: process.cwd(),
+    encoding: 'utf-8',
+    env,
+    shell: false,
+    timeout: 30000,
+    windowsHide: true,
+    maxBuffer: 4 * 1024 * 1024
+  });
+
+  return {
+    status: result.status,
+    stdout: result.stdout,
+    stderr: result.stderr,
+    error: result.error
+  };
+}
+
+function parseFullJsonStdout(result: SourceCliResult): Record<string, unknown> {
+  if (result.error) {
+    throw result.error;
+  }
+
+  expect(result.stdout).not.toContain('\u001b[');
+  return JSON.parse(result.stdout) as Record<string, unknown>;
+}
+
 describe('code-analysis command', () => {
   let fixtureRoot: string;
   let consoleLogSpy: jest.SpyInstance;
   let consoleErrorSpy: jest.SpyInstance;
   let processExitSpy: jest.SpyInstance;
+  let originalExitCode: string | number | undefined;
 
   beforeEach(() => {
     fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-code-analysis-'));
+    originalExitCode = process.exitCode;
+    process.exitCode = undefined;
     consoleLogSpy = jest.spyOn(console, 'log').mockImplementation(() => undefined);
     consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => undefined);
     processExitSpy = jest.spyOn(process, 'exit').mockImplementation(() => undefined as never);
@@ -47,6 +112,7 @@ describe('code-analysis command', () => {
     consoleLogSpy.mockRestore();
     consoleErrorSpy.mockRestore();
     processExitSpy.mockRestore();
+    process.exitCode = originalExitCode;
     fs.rmSync(fixtureRoot, { recursive: true, force: true });
   });
 
@@ -413,8 +479,13 @@ describe('code-analysis command', () => {
 
     try {
       await codeAnalysisCommand({ dir: root, type: 'security', severity: 'low', format: 'text' });
-      expect(processExitSpy).toHaveBeenCalledWith(1);
-      expect(getLoggedOutput(consoleErrorSpy)).toContain(`Cannot read explicitly requested analysis root "${root}" (EACCES)`);
+      expect(process.exitCode).toBe(1);
+      expect(processExitSpy).not.toHaveBeenCalled();
+      expect(getLoggedOutput(consoleErrorSpy)).toContain(
+        'Analysis could not complete; see stderr for a safe error summary.'
+      );
+      expect(getLoggedOutput(consoleErrorSpy)).toContain('Analysis failed (input-eacces).');
+      expect(getLoggedOutput(consoleErrorSpy)).not.toContain(root);
     } finally {
       readdirSpy.mockRestore();
     }
@@ -443,5 +514,152 @@ describe('code-analysis command', () => {
     expect(result.complexity?.some((entry) => entry.file.includes('linked-target'))).toBe(false);
     expect(result.partial).toBe(true);
     expect(result.warnings).toContain('Skipped a symlink without following it; results are partial.');
+  });
+
+  it('emits one complete JSON document for a matching source file and keeps progress on stderr', () => {
+    const filePath = writeFixture(fixtureRoot, 'machine-output.ts', 'export const token = Math.random();\n');
+    const run = runSourceCli([
+      'code-analysis', '--file', filePath, '--type', 'security', '--severity', 'low', '--format', 'json'
+    ]);
+
+    const result = parseFullJsonStdout(run) as {
+      summary: { filesAnalyzed: number; issuesFound: number };
+      issues: Array<{ file: string; message: string }>;
+      security?: unknown[];
+    };
+
+    expect(run.status).toBe(0);
+    expect(result.summary.filesAnalyzed).toBe(1);
+    expect(result.summary.issuesFound).toBeGreaterThan(0);
+    expect(result.issues.length).toBeGreaterThan(0);
+    expect(result.issues[0].file).toBe(filePath);
+    expect(Array.isArray(result.security)).toBe(true);
+    expect(run.stdout).not.toContain('Analyzing');
+    expect(run.stderr).toContain('Analyzing 1 file(s)');
+    expect(run.stderr).not.toContain('\u001b[');
+  });
+
+  it('emits the normal empty result envelope when JSON analysis selects no files', () => {
+    const run = runSourceCli([
+      'code-analysis', '--pattern', '__augx_no_such_path__/**/*.ts', '--type', 'security', '--format', 'json'
+    ]);
+    const result = parseFullJsonStdout(run) as {
+      summary: Record<string, number>;
+      issues: unknown[];
+      security?: unknown[];
+    };
+
+    expect(run.status).toBe(0);
+    expect(result.summary).toEqual({
+      filesAnalyzed: 0,
+      issuesFound: 0,
+      criticalIssues: 0,
+      highIssues: 0,
+      mediumIssues: 0,
+      lowIssues: 0
+    });
+    expect(result.issues).toEqual([]);
+    expect(result.security).toEqual([]);
+    expect(run.stdout).not.toContain('No files found to analyze');
+    expect(run.stderr).toBe('');
+  });
+
+  it('keeps parser failures as safe partial JSON results without exposing source text', () => {
+    const filePath = writeFixture(fixtureRoot, 'parser-failure.ts', 'export const value = 1;\n');
+    const run = runSourceCli([
+      'code-analysis', '--file', filePath, '--type', 'complexity', '--format', 'json'
+    ], true);
+    const result = parseFullJsonStdout(run) as {
+      summary: { filesAnalyzed: number };
+      partial?: boolean;
+      warnings?: string[];
+    };
+
+    expect(run.status).toBe(0);
+    expect(result.summary.filesAnalyzed).toBe(1);
+    expect(result.partial).toBe(true);
+    expect(result.warnings).toContain('One or more selected files could not be analyzed; results are partial.');
+    expect(run.stdout).not.toContain('RAW_PARSER_SOURCE_SENTINEL');
+    expect(run.stderr).not.toContain('RAW_PARSER_SOURCE_SENTINEL');
+  });
+
+  it('emits a complete partial-result document when the selected byte budget is exceeded', () => {
+    const largeFile = path.join(fixtureRoot, 'over-budget.ts');
+    fs.writeFileSync(largeFile, '');
+    fs.truncateSync(largeFile, 10 * 1024 * 1024 + 1);
+    const run = runSourceCli([
+      'code-analysis', '--file', largeFile, '--type', 'security', '--format', 'json'
+    ]);
+    const result = parseFullJsonStdout(run) as {
+      summary: { filesAnalyzed: number };
+      partial?: boolean;
+      warnings?: string[];
+    };
+
+    expect(run.status).toBe(0);
+    expect(result.summary.filesAnalyzed).toBe(0);
+    expect(result.partial).toBe(true);
+    expect(result.warnings).toContain('Analysis stopped at the configured limit; results are partial.');
+    expect(run.stderr).toContain('Analyzing 0 file(s)');
+  });
+
+  it('emits a structured failure document and exits nonzero when JSON analysis cannot start', () => {
+    const missingRoot = path.join(fixtureRoot, 'missing-project');
+    const run = runSourceCli([
+      'code-analysis', '--dir', missingRoot, '--type', 'security', '--format', 'json'
+    ]);
+    const failure = parseFullJsonStdout(run) as { error: string; code: string };
+
+    expect(run.status).toBe(1);
+    expect(failure.error).toBe('Analysis could not complete; see stderr for a safe error summary.');
+    expect(failure.code).toBe('input-enoent');
+    expect(run.stderr).toContain('Analysis failed (input-enoent).');
+    expect(run.stdout).not.toContain(missingRoot);
+    expect(run.stderr).not.toContain(missingRoot);
+    expect(run.stdout).not.toContain('Error:');
+  });
+
+  it('keeps text and Markdown readable and matches JSON findings for the same fixture', () => {
+    const filePath = writeFixture(fixtureRoot, 'readable-output.ts', 'export const token = Math.random();\n');
+    const jsonRun = runSourceCli([
+      'code-analysis', '--file', filePath, '--type', 'security', '--severity', 'low', '--format', 'json'
+    ]);
+    const json = parseFullJsonStdout(jsonRun) as {
+      summary: { issuesFound: number };
+      issues: Array<{ message: string }>;
+    };
+    const textRun = runSourceCli([
+      'code-analysis', '--file', filePath, '--type', 'security', '--severity', 'low', '--format', 'text'
+    ]);
+    const markdownRun = runSourceCli([
+      'code-analysis', '--file', filePath, '--type', 'security', '--severity', 'low', '--format', 'markdown'
+    ]);
+
+    expect(textRun.status).toBe(0);
+    expect(textRun.stdout).toContain('Files Analyzed:    1');
+    expect(textRun.stdout).toContain(`Issues Found:      ${json.summary.issuesFound}`);
+    expect(markdownRun.status).toBe(0);
+    expect(markdownRun.stdout).toContain('# Code Analysis Report');
+    expect(markdownRun.stdout).toContain('- **Files Analyzed**: 1');
+    let lastMessagePosition = -1;
+    for (const issue of json.issues) {
+      const messagePosition = textRun.stdout.indexOf(issue.message);
+      expect(messagePosition).toBeGreaterThan(lastMessagePosition);
+      lastMessagePosition = messagePosition;
+      expect(markdownRun.stdout).toContain(issue.message);
+    }
+  });
+
+  it('uses the safe human fallback when a text analysis fails', () => {
+    const missingRoot = path.join(fixtureRoot, 'missing-human-project');
+    const run = runSourceCli([
+      'code-analysis', '--dir', missingRoot, '--type', 'security', '--format', 'markdown'
+    ]);
+
+    expect(run.status).toBe(1);
+    expect(run.stdout).toBe('');
+    expect(run.stderr).toContain('Analysis could not complete; see stderr for a safe error summary.');
+    expect(run.stderr).toContain('Analysis failed (input-enoent).');
+    expect(run.stderr).not.toContain(missingRoot);
   });
 });

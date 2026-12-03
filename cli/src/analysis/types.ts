@@ -111,6 +111,11 @@ export interface AnalysisResult {
   patterns?: PatternDetection[];
 }
 
+export interface AnalysisFailureResult {
+  error: string;
+  code: string;
+}
+
 export interface ASTNode {
   type: string;
   loc?: {

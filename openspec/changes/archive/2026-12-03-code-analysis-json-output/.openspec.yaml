@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-03
+goal: Guarantee one JSON document for success, empty input, partial analysis,
+  and failure.

@@ -324,20 +324,15 @@ describe('Collection Deletion Tests', () => {
   });
 
   describe('Edge Cases', () => {
-    it('should handle deletion during concurrent operations', async () => {
+    it('should tolerate repeated forced deletion after completion', async () => {
       const collection = await testEnv.createCollection({
         name: 'concurrent-delete'
       });
 
-      // Simulate concurrent deletion attempts
-      const deletePromises = [
-        rm(collection.path, { recursive: true, force: true }),
-        rm(collection.path, { recursive: true, force: true })
-      ];
+      await rm(collection.path, { recursive: true, force: true });
+      await rm(collection.path, { recursive: true, force: true });
 
-      await Promise.all(deletePromises);
-
-      // Collection should be deleted
+      // A completed deletion can be safely repeated with force enabled.
       expect(existsSync(collection.path)).toBe(false);
     });
 

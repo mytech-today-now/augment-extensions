@@ -23,7 +23,7 @@
   "augment": {
     "inject": "on-demand",
     "priority": "medium",
-    "characterCount": 304728,
+    "characterCount": 296675,
     "contexts": [
       "design",
       "ui",
@@ -38,7 +38,7 @@
       "desktop"
     ]
   },
-  "characterCount": 304728,
+  "characterCount": 296675,
   "contents": {
     "core": [
       "VERSION",

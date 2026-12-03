@@ -1,4 +1,5 @@
 # Keep the self-inclusive module character count stable on Windows checkouts.
+augment-extensions/visual-design/** text eol=lf
 augment-extensions/workflows/agent-engineering/** text eol=lf
 augment-extensions/workflows/decision-layer/** text eol=lf
 augment-extensions/workflows/cross-platform/** text eol=lf

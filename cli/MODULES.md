@@ -750,7 +750,7 @@ augx link domain-rules/wordpress-plugin
 ### Visual Design System
 - **Module**: `visual-design`
 - **Version**: 1.0.0
-- **Character Count**: ~304,728
+- **Character Count**: ~296,675
 - **Description**: Design guidance, platform patterns, vendor palettes, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation.
 - **Contents**:
   - Accessibility and color
@@ -926,4 +926,4 @@ augx link workflows/wordpress-plugin
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,026,353
+- **Total Character Count**: ~4,018,300

@@ -21,11 +21,44 @@ interface LinkedModule {
   [key: string]: unknown;
 }
 
+export type ModuleUpdateFailureReason =
+  | 'configuration-save-failed'
+  | 'manifest-invalid'
+  | 'manifest-unreadable'
+  | 'module-not-linked'
+  | 'module-source-invalid-json'
+  | 'module-source-missing'
+  | 'module-source-unreadable'
+  | 'module-source-version-invalid'
+  | 'module-update-failed'
+  | 'project-not-initialized'
+  | 'update-command-failed';
+
+export interface UpdateOutcomeRecord {
+  name: string;
+  version: string;
+}
+
+export interface UpdateFailureRecord {
+  name: string;
+  version?: string;
+  reasonCode: ModuleUpdateFailureReason;
+}
+
+export interface UpdateAggregateOutcome {
+  succeeded: Array<UpdateOutcomeRecord & { previousVersion: string }>;
+  unchanged: UpdateOutcomeRecord[];
+  skipped: Array<UpdateOutcomeRecord & { reasonCode: 'pinned' }>;
+  failed: UpdateFailureRecord[];
+  persistence: 'not-needed' | 'committed' | 'failed';
+  exitCode: 0 | 1;
+}
+
 type ModuleUpdateResult =
   | { status: 'updated'; module: LinkedModule; previousVersion: string; latestVersion: string }
   | { status: 'up-to-date'; module: LinkedModule; message: string }
   | { status: 'skipped-pinned'; module: LinkedModule }
-  | { status: 'error'; module: LinkedModule; message: string };
+  | { status: 'error'; module: LinkedModule; reasonCode: ModuleUpdateFailureReason };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -97,7 +130,7 @@ function writeConfigAtomically(configPath: string, contents: string): void {
   }
 }
 
-export async function updateCommand(options: UpdateOptions): Promise<void> {
+export async function updateCommand(options: UpdateOptions): Promise<UpdateAggregateOutcome | undefined> {
   try {
     // If --cli flag is set, update the CLI itself
     if (options.cli || options.all) {
@@ -116,16 +149,54 @@ export async function updateCommand(options: UpdateOptions): Promise<void> {
 
     if (!fs.existsSync(configPath)) {
       console.error(chalk.red('Augment Extensions not initialized. Run: augx init'));
-      process.exit(1);
+      return reportUpdateOutcome(createUpdateOutcome(), {
+        name: options.module || '(project)',
+        reasonCode: 'project-not-initialized'
+      });
     }
 
-    const parsedConfig: unknown = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
+    let manifestContents: string;
+    try {
+      manifestContents = fs.readFileSync(configPath, 'utf-8');
+    } catch {
+      console.error(chalk.red('Unable to read the extensions manifest.'));
+      return reportUpdateOutcome(createUpdateOutcome(), {
+        name: options.module || '(project)',
+        reasonCode: 'manifest-unreadable'
+      });
+    }
+
+    let parsedConfig: unknown;
+    try {
+      parsedConfig = JSON.parse(manifestContents);
+    } catch {
+      console.error(chalk.red('The extensions manifest is invalid JSON.'));
+      return reportUpdateOutcome(createUpdateOutcome(), {
+        name: options.module || '(project)',
+        reasonCode: 'manifest-invalid'
+      });
+    }
+
     if (!isRecord(parsedConfig)) {
-      throw new Error('Invalid extensions manifest: expected a JSON object.');
+      console.error(chalk.red('Invalid extensions manifest: expected a JSON object.'));
+      return reportUpdateOutcome(createUpdateOutcome(), {
+        name: options.module || '(project)',
+        reasonCode: 'manifest-invalid'
+      });
     }
 
     const config = parsedConfig;
-    const linkedModules = getValidatedModules(config);
+    let linkedModules: LinkedModule[];
+    try {
+      linkedModules = getValidatedModules(config);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Invalid extensions manifest.';
+      console.error(chalk.red('Error updating:'), message);
+      return reportUpdateOutcome(createUpdateOutcome(), {
+        name: options.module || '(project)',
+        reasonCode: 'manifest-invalid'
+      });
+    }
 
     const resolvedModuleName = options.module
       ? (findModule(options.module)?.fullName || options.module)
@@ -133,7 +204,8 @@ export async function updateCommand(options: UpdateOptions): Promise<void> {
 
     if (linkedModules.length === 0) {
       console.log(chalk.yellow('No modules linked. Use "augx link <module>" to link modules.'));
-      return;
+      process.exitCode = 0;
+      return createUpdateOutcome();
     }
 
     const modulesToUpdate = resolvedModuleName
@@ -142,12 +214,13 @@ export async function updateCommand(options: UpdateOptions): Promise<void> {
 
     if (modulesToUpdate.length === 0) {
       console.error(chalk.red(`Module not found: ${options.module}`));
-      process.exit(1);
+      return reportUpdateOutcome(createUpdateOutcome(), {
+        name: options.module || '(selection)',
+        reasonCode: 'module-not-linked'
+      });
     }
 
-    let upToDateCount = 0;
-    let skippedPinnedCount = 0;
-    let errorCount = 0;
+    const outcome = createUpdateOutcome();
     const updates: Extract<ModuleUpdateResult, { status: 'updated' }>[] = [];
 
     for (const linkedModule of modulesToUpdate) {
@@ -158,50 +231,121 @@ export async function updateCommand(options: UpdateOptions): Promise<void> {
           updates.push(result);
           break;
         case 'up-to-date':
-          upToDateCount++;
+          outcome.unchanged.push({ name: result.module.name, version: result.module.version });
           console.log(result.message);
           break;
         case 'skipped-pinned':
-          skippedPinnedCount++;
+          outcome.skipped.push({
+            name: result.module.name,
+            version: result.module.version,
+            reasonCode: 'pinned'
+          });
           console.log(chalk.yellow(
             `↷ ${result.module.name}: Skipped pinned module; use an explicit version-selection command to change it.`
           ));
           break;
         case 'error':
-          errorCount++;
-          console.log(chalk.red(`✗ ${result.module.name}: ${result.message}`));
+          outcome.failed.push({
+            name: result.module.name,
+            version: result.module.version,
+            reasonCode: result.reasonCode
+          });
+          console.log(chalk.red(`✗ ${result.module.name}: ${result.reasonCode}`));
           break;
       }
     }
 
     if (updates.length > 0) {
+      const updatesByName = new Map(updates.map((update) => [update.module.name, update.module]));
+      const candidateConfig = {
+        ...config,
+        modules: linkedModules.map((linkedModule) => updatesByName.get(linkedModule.name) || linkedModule)
+      };
+
       try {
-        writeConfigAtomically(configPath, JSON.stringify(config, null, 2));
-      } catch (error) {
+        writeConfigAtomically(configPath, JSON.stringify(candidateConfig, null, 2));
+        outcome.persistence = 'committed';
+      } catch {
+        outcome.persistence = 'failed';
         console.error(chalk.red('✗ Failed to save module updates; the existing manifest was preserved.'));
-        throw error;
+        for (const update of updates) {
+          outcome.failed.push({
+            name: update.module.name,
+            version: update.previousVersion,
+            reasonCode: 'configuration-save-failed'
+          });
+          console.error(chalk.red(`✗ ${update.module.name}: configuration-save-failed`));
+        }
       }
 
-      for (const update of updates) {
-        console.log(chalk.green(
-          `✓ ${update.module.name}: Updated ${update.previousVersion} → ${update.latestVersion}`
-        ));
+      if (outcome.persistence === 'committed') {
+        for (const update of updates) {
+          outcome.succeeded.push({
+            name: update.module.name,
+            previousVersion: update.previousVersion,
+            version: update.latestVersion
+          });
+          console.log(chalk.green(
+            `✓ ${update.module.name}: Updated ${update.previousVersion} → ${update.latestVersion}`
+          ));
+        }
       }
     }
 
-    console.log(chalk.bold.green('\n✨ Update complete!\n'));
-    console.log(chalk.gray(`Updated: ${updates.length}`));
-    console.log(chalk.gray(`Up to date: ${upToDateCount}`));
-    console.log(chalk.gray(`Skipped pinned: ${skippedPinnedCount}`));
-    if (errorCount > 0) {
-      console.log(chalk.red(`Errors: ${errorCount}`));
-    }
-    console.log();
-
-  } catch (error) {
-    console.error(chalk.red('Error updating:'), error);
-    process.exit(1);
+    return reportUpdateOutcome(outcome);
+  } catch {
+    console.error(chalk.red('Error updating: update-command-failed'));
+    return reportUpdateOutcome(createUpdateOutcome(), {
+      name: options.module || '(project)',
+      reasonCode: 'update-command-failed'
+    });
   }
+}
+
+function createUpdateOutcome(): UpdateAggregateOutcome {
+  return {
+    succeeded: [],
+    unchanged: [],
+    skipped: [],
+    failed: [],
+    persistence: 'not-needed',
+    exitCode: 0
+  };
+}
+
+function reportUpdateOutcome(
+  outcome: UpdateAggregateOutcome,
+  failure?: UpdateFailureRecord
+): UpdateAggregateOutcome {
+  if (failure) {
+    outcome.failed.push(failure);
+  }
+
+  outcome.exitCode = outcome.failed.length > 0 ? 1 : 0;
+  process.exitCode = outcome.exitCode;
+  if (outcome.exitCode !== 0) {
+    if (outcome.persistence === 'failed') {
+      console.log(chalk.bold.red('\n✗ Update failed; no module updates were saved.\n'));
+    } else if (outcome.succeeded.length > 0) {
+      console.log(chalk.bold.yellow('\nUpdate partially completed; some modules were not changed.\n'));
+    } else {
+      console.log(chalk.bold.red('\n✗ Update failed; no modules were updated.\n'));
+    }
+  } else {
+    console.log(chalk.bold.green('\n✨ Update complete!\n'));
+  }
+
+  console.log(chalk.gray(`Updated: ${outcome.succeeded.length}`));
+  console.log(chalk.gray(`Up to date: ${outcome.unchanged.length}`));
+  console.log(chalk.gray(`Skipped pinned: ${outcome.skipped.length}`));
+  console.log(chalk.gray(`Failed: ${outcome.failed.length}`));
+
+  if (outcome.failed.length > 0) {
+    console.log(chalk.gray('Retry with "augx update --module <module-name>" from this project directory.'));
+  }
+  console.log();
+
+  return outcome;
 }
 
 async function updateCLI(): Promise<void> {
@@ -287,27 +431,39 @@ async function updateModule(linkedModule: LinkedModule): Promise<ModuleUpdateRes
     return { status: 'skipped-pinned', module: linkedModule };
   }
 
+  const modulesDir = path.join(__dirname, '../../../augment-extensions');
+  const modulePath = path.join(modulesDir, linkedModule.name);
+  const moduleJsonPath = path.join(modulePath, 'module.json');
+
   try {
-    const modulesDir = path.join(__dirname, '../../../augment-extensions');
-    const modulePath = path.join(modulesDir, linkedModule.name);
-    const moduleJsonPath = path.join(modulePath, 'module.json');
-
     if (!fs.existsSync(moduleJsonPath)) {
-      return { status: 'error', module: linkedModule, message: 'Module not found' };
+      return { status: 'error', module: linkedModule, reasonCode: 'module-source-missing' };
     }
+  } catch {
+    return { status: 'error', module: linkedModule, reasonCode: 'module-source-unreadable' };
+  }
 
-    const moduleData: unknown = JSON.parse(fs.readFileSync(moduleJsonPath, 'utf-8'));
-    if (!isRecord(moduleData) || typeof moduleData.version !== 'string' || semver.valid(moduleData.version) === null) {
-      return {
-        status: 'error',
-        module: linkedModule,
-        message: 'Local module source version is unavailable or invalid'
-      };
-    }
+  let moduleContents: string;
+  try {
+    moduleContents = fs.readFileSync(moduleJsonPath, 'utf-8');
+  } catch {
+    return { status: 'error', module: linkedModule, reasonCode: 'module-source-unreadable' };
+  }
 
+  let moduleData: unknown;
+  try {
+    moduleData = JSON.parse(moduleContents);
+  } catch {
+    return { status: 'error', module: linkedModule, reasonCode: 'module-source-invalid-json' };
+  }
+
+  if (!isRecord(moduleData) || typeof moduleData.version !== 'string' || semver.valid(moduleData.version) === null) {
+    return { status: 'error', module: linkedModule, reasonCode: 'module-source-version-invalid' };
+  }
+
+  try {
     const latestVersion = moduleData.version;
     const currentVersion = linkedModule.version;
-
     const comparison = compareSemanticVersions(latestVersion, currentVersion);
 
     if (comparison === 0) {
@@ -318,35 +474,29 @@ async function updateModule(linkedModule: LinkedModule): Promise<ModuleUpdateRes
       };
     }
 
-    // Check if it's a newer version
     if (comparison > 0) {
-      linkedModule.version = latestVersion;
+      const updatedModule: LinkedModule = { ...linkedModule, version: latestVersion };
       if (typeof moduleData.description === 'string') {
-        linkedModule.description = moduleData.description;
+        updatedModule.description = moduleData.description;
       }
 
       return {
         status: 'updated',
-        module: linkedModule,
+        module: updatedModule,
         previousVersion: currentVersion,
         latestVersion
       };
-    } else {
-      return {
-        status: 'up-to-date',
-        module: linkedModule,
-        message: chalk.yellow(
-          `⚠ ${linkedModule.name}: Current version (${currentVersion}) is newer than available (${latestVersion})`
-        )
-      };
     }
 
-  } catch (error) {
     return {
-      status: 'error',
+      status: 'up-to-date',
       module: linkedModule,
-      message: `Error updating - ${error}`
+      message: chalk.yellow(
+        `⚠ ${linkedModule.name}: Current version (${currentVersion}) is newer than available (${latestVersion})`
+      )
     };
+  } catch {
+    return { status: 'error', module: linkedModule, reasonCode: 'module-update-failed' };
   }
 }
 

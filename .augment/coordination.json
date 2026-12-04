@@ -750,7 +750,8 @@
         "bd-1d5q",
         "bd-ue0e",
         "bd-cawe",
-        "bd-tfd8"
+        "bd-tfd8",
+        "bd-km1j"
       ],
       "relatedRules": [
         "module-development.md",
@@ -809,7 +810,13 @@
         "openspec/changes/archive/2026-12-01-preserve-pinned-module-selections/specs/automatic-module-context/spec.md",
         "openspec/changes/archive/2026-12-01-preserve-pinned-module-selections/tasks.md",
         "tests/integration/cli/upgrade.test.ts",
-        "tests/unit/commands/module-management.test.ts"
+        "tests/unit/commands/module-management.test.ts",
+        "openspec/changes/module-update-aggregate-outcome/.openspec.yaml",
+        "openspec/changes/module-update-aggregate-outcome/README.md",
+        "openspec/changes/module-update-aggregate-outcome/proposal.md",
+        "openspec/changes/module-update-aggregate-outcome/design.md",
+        "openspec/changes/module-update-aggregate-outcome/specs/automatic-module-context/spec.md",
+        "openspec/changes/module-update-aggregate-outcome/tasks.md"
       ],
       "dependencies": []
     },
@@ -1291,6 +1298,32 @@
       ],
       "dependencies": []
     },
+    "module-update-aggregate-outcome": {
+      "path": "openspec/changes/module-update-aggregate-outcome/proposal.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-km1j"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/cli.ts",
+        "cli/src/commands/update.ts",
+        "tests/unit/commands/update.test.ts",
+        "openspec/changes/module-update-aggregate-outcome/.openspec.yaml",
+        "openspec/changes/module-update-aggregate-outcome/README.md",
+        "openspec/changes/module-update-aggregate-outcome/proposal.md",
+        "openspec/changes/module-update-aggregate-outcome/design.md",
+        "openspec/changes/module-update-aggregate-outcome/specs/automatic-module-context/spec.md",
+        "openspec/changes/module-update-aggregate-outcome/tasks.md"
+      ],
+      "dependencies": []
+    },
     "ci-release-validation-gate": {
       "path": "openspec/changes/archive/2026-12-02-ci-release-validation-gate/proposal.md",
       "status": "complete",
@@ -1323,9 +1356,9 @@
         "openspec/changes/archive/2026-12-02-ci-release-validation-gate/tasks.md",
         "openspec/changes/archive/2026-12-02-ci-release-validation-gate/specs/ci-release-validation/spec.md",
         "__tests__/gui/gui-components.test.ts",
+        "tests/unit/collections/delete.test.ts",
         "openspec/specs/ci-release-validation/spec.md",
-        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/.openspec.yaml",
-        "tests/unit/collections/delete.test.ts"
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/.openspec.yaml"
       ],
       "dependencies": []
     },
@@ -1348,20 +1381,23 @@
         "jest.config.js",
         "test-all.ts",
         "tests/agent-engineering.test.ts",
+        "tests/integration/cross-platform/path-handling.test.ts",
+        "tests/unit/utils/skill-system.test.ts",
+        "cli/src/commands/__tests__/swift-module.integration.test.ts",
         "tests/decision-chat.test.ts",
         "tests/decision-layer.test.ts",
         "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
         "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
         "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
         "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
-        "openspec/changes/ci-release-validation-gate/proposal.md",
-        "openspec/changes/ci-release-validation-gate/design.md",
-        "openspec/changes/ci-release-validation-gate/tasks.md",
-        "openspec/changes/ci-release-validation-gate/specs/ci-release-validation/spec.md",
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/proposal.md",
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/design.md",
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/tasks.md",
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/specs/ci-release-validation/spec.md",
         "__tests__/gui/gui-components.test.ts",
-        "openspec/specs/ci-release-validation/spec.md",
-        "openspec/changes/ci-release-validation-gate/.openspec.yaml",
         "tests/unit/collections/delete.test.ts",
+        "openspec/specs/ci-release-validation/spec.md",
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/.openspec.yaml",
         "CHANGELOG.md",
         "README.md",
         "VERSION",
@@ -4413,6 +4449,33 @@
       ],
       "dependencies": []
     },
+    "bd-km1j": {
+      "title": "Module update reports completion with per-module failures",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "automatic-module-context",
+        "module-update-aggregate-outcome"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/cli.ts",
+        "cli/src/commands/update.ts",
+        "tests/unit/commands/update.test.ts",
+        "openspec/changes/module-update-aggregate-outcome/.openspec.yaml",
+        "openspec/changes/module-update-aggregate-outcome/README.md",
+        "openspec/changes/module-update-aggregate-outcome/proposal.md",
+        "openspec/changes/module-update-aggregate-outcome/design.md",
+        "openspec/changes/module-update-aggregate-outcome/specs/automatic-module-context/spec.md",
+        "openspec/changes/module-update-aggregate-outcome/tasks.md"
+      ],
+      "dependencies": []
+    },
     "bd-wivg": {
       "title": "Fix MCP add argv parsing for quoted arguments",
       "status": "closed",
@@ -4475,8 +4538,8 @@
         "openspec/changes/archive/2026-12-02-ci-release-validation-gate/tasks.md",
         "openspec/changes/archive/2026-12-02-ci-release-validation-gate/specs/ci-release-validation/spec.md",
         "__tests__/gui/gui-components.test.ts",
-        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/.openspec.yaml",
-        "tests/unit/collections/delete.test.ts"
+        "tests/unit/collections/delete.test.ts",
+        "openspec/changes/archive/2026-12-02-ci-release-validation-gate/.openspec.yaml"
       ],
       "dependencies": []
     },
@@ -4639,11 +4702,13 @@
       "createdBy": "bd-1d5q",
       "modifiedBy": [
         "bd-1d5q",
-        "bd-tfd8"
+        "bd-tfd8",
+        "bd-km1j"
       ],
       "governedBy": [
         "terminal-manager",
-        "automatic-module-context"
+        "automatic-module-context",
+        "module-update-aggregate-outcome"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -6021,7 +6086,6 @@
       ]
     },
     "tests/fixtures/cross-platform-e2e/goldens/windsurfrules": {
-      "createdBy": null,
       "modifiedBy": [
         "bd-gy62",
         "bd-x55u",
@@ -6044,7 +6108,6 @@
       ]
     },
     "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc": {
-      "createdBy": null,
       "modifiedBy": [
         "bd-gy62",
         "bd-x55u",
@@ -6067,7 +6130,6 @@
       ]
     },
     "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md": {
-      "createdBy": null,
       "modifiedBy": [
         "bd-gy62",
         "bd-x55u",
@@ -6089,7 +6151,6 @@
       ]
     },
     "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md": {
-      "createdBy": null,
       "modifiedBy": [
         "bd-gy62",
         "bd-x55u",
@@ -7073,6 +7134,7 @@
         "bd-bgf3",
         "bd-pyjv",
         "bd-0wh3",
+        "bd-km1j",
         "bd-wivg"
       ],
       "governedBy": [
@@ -7084,6 +7146,7 @@
         "coordination-sync",
         "code-analysis",
         "skill-frontmatter-discovery",
+        "module-update-aggregate-outcome",
         "mcp-config-integrity"
       ],
       "rulesApplied": [
@@ -7440,6 +7503,7 @@
         "bd-pyjv",
         "bd-ncix",
         "bd-qsua",
+        "bd-km1j",
         "bd-wivg",
         "bd-zhgt",
         "bd-zo9n",
@@ -7472,6 +7536,7 @@
         "2026-12-02-skill-cache-request-contracts",
         "skill-frontmatter-discovery",
         "skill-metadata-runtime-validation",
+        "module-update-aggregate-outcome",
         "ci-release-validation-gate",
         "vitest-coverage-thresholds"
       ],
@@ -7948,7 +8013,6 @@
       ]
     },
     ".beads/issues.jsonl": {
-      "createdBy": null,
       "modifiedBy": [
         "bd-ea81c7d0",
         "bd-6dd52bd3",
@@ -8005,6 +8069,7 @@
         "bd-pyjv",
         "bd-ncix",
         "bd-qsua",
+        "bd-km1j",
         "bd-wivg",
         "bd-zhgt",
         "bd-zo9n",
@@ -8033,6 +8098,7 @@
         "2026-12-02-skill-cache-request-contracts",
         "skill-frontmatter-discovery",
         "skill-metadata-runtime-validation",
+        "module-update-aggregate-outcome",
         "ci-release-validation-gate",
         "vitest-coverage-thresholds"
       ],
@@ -8194,7 +8260,6 @@
       ]
     },
     "jest.config.js": {
-      "createdBy": null,
       "modifiedBy": [
         "bd-6dd52bd3",
         "bd-zhgt"
@@ -8211,7 +8276,6 @@
       ]
     },
     "test-all.ts": {
-      "createdBy": null,
       "modifiedBy": [
         "bd-6dd52bd3",
         "bd-zhgt"
@@ -8352,7 +8416,6 @@
       ]
     },
     "docs/NPM_PUBLISHING.md": {
-      "createdBy": null,
       "modifiedBy": [
         "bd-03ab60a1",
         "bd-8crj",
@@ -9198,11 +9261,13 @@
       "createdBy": "bd-9sta",
       "modifiedBy": [
         "bd-9sta",
-        "bd-tfd8"
+        "bd-tfd8",
+        "bd-km1j"
       ],
       "governedBy": [
         "portable-cli-process-execution",
-        "automatic-module-context"
+        "automatic-module-context",
+        "module-update-aggregate-outcome"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12152,70 +12217,148 @@
       ]
     },
     "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/.openspec.yaml": {
-      "rulesApplied": [
-        "no-em-dash.md",
-        "coordination-system.md"
-      ],
-      "modifiedBy": [],
       "governedBy": [
         "mcp-config-integrity"
       ],
-      "createdBy": "bd-wivg"
+      "createdBy": "bd-wivg",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
     },
     "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/README.md": {
-      "rulesApplied": [
-        "no-em-dash.md",
-        "coordination-system.md"
-      ],
-      "modifiedBy": [],
       "governedBy": [
         "mcp-config-integrity"
       ],
-      "createdBy": "bd-wivg"
+      "createdBy": "bd-wivg",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
     },
     "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/proposal.md": {
-      "rulesApplied": [
-        "no-em-dash.md",
-        "coordination-system.md"
-      ],
-      "modifiedBy": [],
       "governedBy": [
         "mcp-config-integrity"
       ],
-      "createdBy": "bd-wivg"
+      "createdBy": "bd-wivg",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
     },
     "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/design.md": {
-      "rulesApplied": [
-        "no-em-dash.md",
-        "coordination-system.md"
-      ],
-      "modifiedBy": [],
       "governedBy": [
         "mcp-config-integrity"
       ],
-      "createdBy": "bd-wivg"
+      "createdBy": "bd-wivg",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
     },
     "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/specs/mcp-config-integrity/spec.md": {
-      "rulesApplied": [
-        "no-em-dash.md",
-        "coordination-system.md"
-      ],
-      "modifiedBy": [],
       "governedBy": [
         "mcp-config-integrity"
       ],
-      "createdBy": "bd-wivg"
+      "createdBy": "bd-wivg",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
     },
     "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/tasks.md": {
-      "rulesApplied": [
-        "no-em-dash.md",
-        "coordination-system.md"
-      ],
-      "modifiedBy": [],
       "governedBy": [
         "mcp-config-integrity"
       ],
-      "createdBy": "bd-wivg"
+      "createdBy": "bd-wivg",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/module-update-aggregate-outcome/.openspec.yaml": {
+      "governedBy": [
+        "module-update-aggregate-outcome",
+        "automatic-module-context"
+      ],
+      "createdBy": "bd-km1j",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/module-update-aggregate-outcome/README.md": {
+      "governedBy": [
+        "module-update-aggregate-outcome",
+        "automatic-module-context"
+      ],
+      "createdBy": "bd-km1j",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/module-update-aggregate-outcome/proposal.md": {
+      "governedBy": [
+        "module-update-aggregate-outcome",
+        "automatic-module-context"
+      ],
+      "createdBy": "bd-km1j",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/module-update-aggregate-outcome/design.md": {
+      "governedBy": [
+        "module-update-aggregate-outcome",
+        "automatic-module-context"
+      ],
+      "createdBy": "bd-km1j",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/module-update-aggregate-outcome/specs/automatic-module-context/spec.md": {
+      "governedBy": [
+        "module-update-aggregate-outcome",
+        "automatic-module-context"
+      ],
+      "createdBy": "bd-km1j",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/module-update-aggregate-outcome/tasks.md": {
+      "governedBy": [
+        "module-update-aggregate-outcome",
+        "automatic-module-context"
+      ],
+      "createdBy": "bd-km1j",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
     },
     ".github/workflows/release-validation.yml": {
       "governedBy": [
@@ -12225,46 +12368,6 @@
       "createdBy": "bd-zhgt",
       "modifiedBy": [
         "bd-5zpr"
-      ],
-      "rulesApplied": [
-        "no-em-dash.md",
-        "coordination-system.md"
-      ]
-    },
-    "__tests__/gui/gui-components.test.ts": {
-      "governedBy": [
-        "ci-release-validation-gate"
-      ],
-      "modifiedBy": [
-        "bd-zhgt"
-      ],
-      "rulesApplied": [
-        "no-em-dash.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/specs/ci-release-validation/spec.md": {
-      "governedBy": [
-        "ci-release-validation-gate",
-        "ci-release-validation",
-        "vitest-coverage-thresholds"
-      ],
-      "createdBy": "bd-zhgt",
-      "modifiedBy": [
-        "bd-5zpr"
-      ],
-      "rulesApplied": [
-        "no-em-dash.md",
-        "coordination-system.md"
-      ]
-    },
-    "tests/integration/cross-platform/path-handling.test.ts": {
-      "createdBy": null,
-      "modifiedBy": [
-        "bd-zhgt"
-      ],
-      "governedBy": [
-        "ci-release-validation-gate"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -12315,12 +12418,52 @@
         "coordination-system.md"
       ]
     },
+    "__tests__/gui/gui-components.test.ts": {
+      "governedBy": [
+        "ci-release-validation-gate"
+      ],
+      "modifiedBy": [
+        "bd-zhgt"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/ci-release-validation/spec.md": {
+      "governedBy": [
+        "ci-release-validation-gate",
+        "ci-release-validation",
+        "vitest-coverage-thresholds"
+      ],
+      "createdBy": "bd-zhgt",
+      "modifiedBy": [
+        "bd-5zpr"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
     "openspec/changes/archive/2026-12-02-ci-release-validation-gate/.openspec.yaml": {
       "governedBy": [
         "ci-release-validation-gate"
       ],
       "createdBy": "bd-zhgt",
       "modifiedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "tests/integration/cross-platform/path-handling.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-zhgt"
+      ],
+      "governedBy": [
+        "ci-release-validation-gate"
+      ],
       "rulesApplied": [
         "no-em-dash.md",
         "coordination-system.md"

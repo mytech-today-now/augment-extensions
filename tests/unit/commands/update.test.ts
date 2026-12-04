@@ -72,12 +72,15 @@ describe('updateCommand', () => {
 
   let testEnv: TestEnvironment;
   let originalCwd: string;
+  let originalExitCode: number | undefined;
   let consoleLogSpy: ReturnType<typeof vi.spyOn>;
   let consoleErrorSpy: ReturnType<typeof vi.spyOn>;
   let exitSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(async () => {
     originalCwd = process.cwd();
+    originalExitCode = process.exitCode;
+    process.exitCode = undefined;
     testEnv = new TestEnvironment();
     await testEnv.setup();
 
@@ -93,6 +96,7 @@ describe('updateCommand', () => {
   afterEach(async () => {
     process.chdir(originalCwd);
     vi.restoreAllMocks();
+    process.exitCode = originalExitCode;
 
     while (createdModulePaths.length > 0) {
       const modulePath = createdModulePaths.pop();
@@ -171,11 +175,21 @@ describe('updateCommand', () => {
     await createModuleFixture(moduleSlug, latestVersion, latestDescription);
     const project = await createProjectFixture(moduleSlug, currentVersion, currentDescription);
 
-    await updateCommand({});
+    const outcome = await updateCommand({});
 
     const config = JSON.parse(await readFile(project.configPath, 'utf-8'));
     expect(config.modules[0].version).toBe(latestVersion);
     expect(config.modules[0].description).toBe(latestDescription);
+    expect(outcome).toMatchObject({
+      succeeded: [{ name: `coding-standards/${moduleSlug}`, previousVersion: currentVersion, version: latestVersion }],
+      unchanged: [],
+      skipped: [],
+      failed: [],
+      persistence: 'committed',
+      exitCode: 0
+    });
+    expect(process.exitCode).toBe(0);
+    expect(spawnCommandSync).not.toHaveBeenCalled();
     expect(readOutput()).toContain(
       `✓ coding-standards/${moduleSlug}: Updated ${currentVersion} → ${latestVersion}`
     );
@@ -275,7 +289,7 @@ describe('updateCommand', () => {
     await writeProjectModules(project, [pinnedRecord, unpinnedRecord]);
     process.chdir(project.path);
 
-    await updateCommand({});
+    const outcome = await updateCommand({});
 
     const updatedConfig = JSON.parse(await readFile(project.configPath, 'utf-8'));
     expect(updatedConfig.modules[0]).toEqual(pinnedRecord);
@@ -290,6 +304,12 @@ describe('updateCommand', () => {
     );
     expect(readOutput()).toContain('Updated: 1');
     expect(readOutput()).toContain('Skipped pinned: 1');
+    expect(outcome).toMatchObject({
+      succeeded: [{ name: `coding-standards/${unpinnedSlug}`, previousVersion: '1.0.0', version: '2.0.0' }],
+      skipped: [{ name: `coding-standards/${pinnedSlug}`, version: '1.0.0', reasonCode: 'pinned' }],
+      failed: [],
+      exitCode: 0
+    });
 
     const afterUpdate = await readFile(project.configPath, 'utf-8');
     consoleLogSpy.mockClear();
@@ -318,9 +338,16 @@ describe('updateCommand', () => {
     await writeProjectModules(project, [pinnedRecord]);
     process.chdir(project.path);
 
-    await updateCommand({ module: moduleSlug });
+    const outcome = await updateCommand({ module: moduleSlug });
 
     expect(JSON.parse(await readFile(project.configPath, 'utf-8')).modules[0]).toEqual(pinnedRecord);
+    expect(outcome).toMatchObject({
+      succeeded: [],
+      unchanged: [],
+      skipped: [{ name: `coding-standards/${moduleSlug}`, version: '1.0.0', reasonCode: 'pinned' }],
+      failed: [],
+      exitCode: 0
+    });
     expect(readOutput()).toContain(
       'Skipped pinned module; use an explicit version-selection command to change it.'
     );
@@ -346,12 +373,20 @@ describe('updateCommand', () => {
     const renameSpy = vi.spyOn(fs, 'renameSync');
     process.chdir(project.path);
 
-    await expect(updateCommand({})).rejects.toThrow('process.exit(1)');
+    const outcome = await updateCommand({});
 
+    expect(outcome).toMatchObject({
+      succeeded: [],
+      failed: [{ name: '(project)', reasonCode: 'manifest-invalid' }],
+      exitCode: 1
+    });
+    expect(process.exitCode).toBe(1);
+    expect(exitSpy).not.toHaveBeenCalled();
     expect(await readFile(project.configPath, 'utf-8')).toBe(originalManifest);
     expect(renameSpy).not.toHaveBeenCalled();
     expect(readOutput()).toContain('Invalid module record');
-    expect(readOutput()).not.toContain('Updated:');
+    expect(readOutput()).not.toContain(`✓ coding-standards/${moduleSlug}: Updated`);
+    expect(readOutput()).toContain('Updated: 0');
   });
 
   it('preserves the original manifest and reports no update when persistence fails', async () => {
@@ -371,14 +406,24 @@ describe('updateCommand', () => {
     });
     process.chdir(project.path);
 
-    await expect(updateCommand({})).rejects.toThrow('process.exit(1)');
+    const outcome = await updateCommand({});
 
+    expect(outcome).toMatchObject({
+      succeeded: [],
+      failed: [{ name: `coding-standards/${moduleSlug}`, version: '1.0.0', reasonCode: 'configuration-save-failed' }],
+      persistence: 'failed',
+      exitCode: 1
+    });
+    expect(process.exitCode).toBe(1);
+    expect(exitSpy).not.toHaveBeenCalled();
     expect(renameSpy).toHaveBeenCalledTimes(1);
     expect(await readFile(project.configPath, 'utf-8')).toBe(originalManifest);
     expect(await readdir(project.augmentDir)).toEqual(['extensions.json']);
     expect(readOutput()).toContain('Failed to save module updates; the existing manifest was preserved.');
+    expect(readOutput()).toContain('Update failed; no module updates were saved.');
     expect(readOutput()).not.toContain(`✓ coding-standards/${moduleSlug}: Updated`);
-    expect(readOutput()).not.toContain('Updated:');
+    expect(readOutput()).toContain('Updated: 0');
+    expect(readOutput()).toContain('Failed: 1');
   });
 
   it('does not report success for a source with an unavailable version', async () => {
@@ -388,11 +433,218 @@ describe('updateCommand', () => {
     const project = await createProjectFixture(moduleSlug, '1.0.0', 'Old module description');
     const originalManifest = await readFile(project.configPath, 'utf-8');
 
-    await updateCommand({});
+    const outcome = await updateCommand({});
 
     expect(await readFile(project.configPath, 'utf-8')).toBe(originalManifest);
-    expect(readOutput()).toContain('Errors: 1');
+    expect(outcome).toMatchObject({
+      succeeded: [],
+      failed: [{ name: `coding-standards/${moduleSlug}`, version: '1.0.0', reasonCode: 'module-source-version-invalid' }],
+      persistence: 'not-needed',
+      exitCode: 1
+    });
+    expect(process.exitCode).toBe(1);
+    expect(readOutput()).toContain('Failed: 1');
+    expect(readOutput()).not.toContain('Update complete!');
     expect(readOutput()).not.toContain('Updated: 1');
+  });
+
+  it('reports all module failures with safe reason codes and leaves the manifest unchanged', async () => {
+    const invalidSlug = `invalid-json-${process.pid}-${Date.now()}`;
+    const missingSlug = `missing-source-${process.pid}-${Date.now()}`;
+    const invalidModulePath = await createModuleFixture(invalidSlug, '2.0.0', 'Latest invalid-json module');
+    const parserExcerpt = 'PRIVATE-DOCUMENT-EXCERPT';
+    await writeFile(
+      join(invalidModulePath, 'module.json'),
+      `{"version":"2.0.0","description":"${parserExcerpt}",}`
+    );
+
+    const project = await testEnv.createProject();
+    await writeProjectModules(project, [
+      { name: `coding-standards/${invalidSlug}`, version: '1.0.0', custom: 'keep-invalid' },
+      { name: `coding-standards/${missingSlug}`, version: '1.1.0', custom: 'keep-missing' }
+    ]);
+    const originalManifest = await readFile(project.configPath, 'utf-8');
+    process.chdir(project.path);
+
+    const outcome = await updateCommand({});
+
+    expect(outcome).toMatchObject({
+      succeeded: [],
+      unchanged: [],
+      skipped: [],
+      failed: [
+        { name: `coding-standards/${invalidSlug}`, version: '1.0.0', reasonCode: 'module-source-invalid-json' },
+        { name: `coding-standards/${missingSlug}`, version: '1.1.0', reasonCode: 'module-source-missing' }
+      ],
+      persistence: 'not-needed',
+      exitCode: 1
+    });
+    expect(process.exitCode).toBe(1);
+    expect(exitSpy).not.toHaveBeenCalled();
+    expect(await readFile(project.configPath, 'utf-8')).toBe(originalManifest);
+    expect(readOutput()).toContain('Update failed; no modules were updated.');
+    expect(readOutput()).toContain('Failed: 2');
+    expect(readOutput()).not.toContain(parserExcerpt);
+    expect(readOutput()).not.toContain('Update complete!');
+    expect(spawnCommandSync).not.toHaveBeenCalled();
+  });
+
+  it('persists healthy updates and reports a nonzero partial outcome for a missing module', async () => {
+    const goodSlug = `partial-good-${process.pid}-${Date.now()}`;
+    const missingSlug = `partial-missing-${process.pid}-${Date.now()}`;
+    await createModuleFixture(goodSlug, '2.0.0', 'Latest healthy description');
+
+    const project = await testEnv.createProject();
+    const goodRecord = {
+      name: `coding-standards/${goodSlug}`,
+      version: '1.0.0',
+      description: 'Old healthy description',
+      custom: { retain: true }
+    };
+    const missingRecord = {
+      name: `coding-standards/${missingSlug}`,
+      version: '1.1.0',
+      description: 'Unavailable module description',
+      custom: ['retain', 'in-order']
+    };
+    await writeProjectModules(project, [goodRecord, missingRecord]);
+    const before = JSON.parse(await readFile(project.configPath, 'utf-8'));
+    before.projectData = { owner: 'retain', enabled: true };
+    await writeFile(project.configPath, JSON.stringify(before, null, 2));
+    process.chdir(project.path);
+    const originalProjectCwd = process.cwd();
+
+    const outcome = await updateCommand({});
+
+    const persisted = JSON.parse(await readFile(project.configPath, 'utf-8'));
+    expect(persisted.modules).toEqual([
+      { ...goodRecord, version: '2.0.0', description: 'Latest healthy description' },
+      missingRecord
+    ]);
+    expect(persisted.projectData).toEqual({ owner: 'retain', enabled: true });
+    expect(process.cwd()).toBe(originalProjectCwd);
+    expect(outcome).toMatchObject({
+      succeeded: [{ name: goodRecord.name, previousVersion: '1.0.0', version: '2.0.0' }],
+      unchanged: [],
+      skipped: [],
+      failed: [{ name: missingRecord.name, version: '1.1.0', reasonCode: 'module-source-missing' }],
+      persistence: 'committed',
+      exitCode: 1
+    });
+    expect(process.exitCode).toBe(1);
+    expect(exitSpy).not.toHaveBeenCalled();
+    expect(readOutput()).toContain('Update partially completed; some modules were not changed.');
+    expect(readOutput()).toContain(`✗ ${missingRecord.name}: module-source-missing`);
+    expect(readOutput()).toContain(`✓ ${goodRecord.name}: Updated 1.0.0 → 2.0.0`);
+    expect(readOutput()).toContain('Updated: 1');
+    expect(readOutput()).toContain('Failed: 1');
+    expect(readOutput()).toContain('Retry with "augx update --module <module-name>" from this project directory.');
+    expect(readOutput()).not.toContain('Update complete!');
+    expect(readOutput()).not.toContain('rollback');
+    expect(spawnCommandSync).not.toHaveBeenCalled();
+  });
+
+  it('counts a version ahead of local source as unchanged without rewriting the manifest', async () => {
+    const moduleSlug = `ahead-of-source-${process.pid}-${Date.now()}`;
+    await createModuleFixture(moduleSlug, '1.2.3', 'Older local description');
+    const project = await createProjectFixture(moduleSlug, '2.0.0', 'Selected newer description');
+    const originalManifest = await readFile(project.configPath, 'utf-8');
+
+    const outcome = await updateCommand({});
+
+    expect(outcome).toMatchObject({
+      succeeded: [],
+      unchanged: [{ name: `coding-standards/${moduleSlug}`, version: '2.0.0' }],
+      skipped: [],
+      failed: [],
+      persistence: 'not-needed',
+      exitCode: 0
+    });
+    expect(process.exitCode).toBe(0);
+    expect(await readFile(project.configPath, 'utf-8')).toBe(originalManifest);
+    expect(readOutput()).toContain('Current version (2.0.0) is newer than available (1.2.3)');
+    expect(readOutput()).toContain('Up to date: 1');
+    expect(readOutput()).toContain('Failed: 0');
+  });
+
+  it('returns an empty successful outcome when no modules are linked', async () => {
+    const project = await testEnv.createProject();
+    process.chdir(project.path);
+
+    const outcome = await updateCommand({});
+
+    expect(outcome).toEqual({
+      succeeded: [], unchanged: [], skipped: [], failed: [], persistence: 'not-needed', exitCode: 0
+    });
+    expect(process.exitCode).toBe(0);
+    expect(readOutput()).toContain('No modules linked.');
+    expect(readOutput()).not.toContain('Update complete!');
+    expect(spawnCommandSync).not.toHaveBeenCalled();
+  });
+
+  it('fails an unknown module selection without modifying linked records', async () => {
+    const linkedSlug = `unknown-filter-linked-${process.pid}-${Date.now()}`;
+    await createModuleFixture(linkedSlug, '2.0.0', 'Latest linked description');
+    const project = await createProjectFixture(linkedSlug, '1.0.0', 'Original linked description');
+    const originalManifest = await readFile(project.configPath, 'utf-8');
+
+    const outcome = await updateCommand({ module: 'not-linked' });
+
+    expect(outcome).toMatchObject({
+      succeeded: [],
+      failed: [{ name: 'not-linked', reasonCode: 'module-not-linked' }],
+      exitCode: 1
+    });
+    expect(process.exitCode).toBe(1);
+    expect(await readFile(project.configPath, 'utf-8')).toBe(originalManifest);
+    expect(readOutput()).toContain('Module not found: not-linked');
+    expect(readOutput()).toContain('Failed: 1');
+    expect(readOutput()).not.toContain('Update complete!');
+  });
+
+  it('keeps a failed module targetable for a filtered retry from the same project', async () => {
+    const retrySlug = `retry-target-${process.pid}-${Date.now()}`;
+    const otherSlug = `retry-other-${process.pid}-${Date.now()}`;
+    await createModuleFixture(otherSlug, '2.0.0', 'Latest other module description');
+
+    const project = await testEnv.createProject();
+    const retryRecord = { name: `coding-standards/${retrySlug}`, version: '1.0.0', custom: 'retry' };
+    const otherRecord = { name: `coding-standards/${otherSlug}`, version: '1.0.0', custom: 'leave-alone' };
+    await writeProjectModules(project, [retryRecord, otherRecord]);
+    process.chdir(project.path);
+
+    const firstOutcome = await updateCommand({});
+    expect(firstOutcome?.failed).toMatchObject([
+      { name: retryRecord.name, version: '1.0.0', reasonCode: 'module-source-missing' }
+    ]);
+    expect(firstOutcome?.succeeded).toMatchObject([
+      { name: otherRecord.name, previousVersion: '1.0.0', version: '2.0.0' }
+    ]);
+
+    await createModuleFixture(retrySlug, '3.0.0', 'Latest retried description');
+    consoleLogSpy.mockClear();
+    consoleErrorSpy.mockClear();
+    const originalProjectCwd = process.cwd();
+    const retryOutcome = await updateCommand({ module: retrySlug });
+
+    const retriedConfig = JSON.parse(await readFile(project.configPath, 'utf-8'));
+    expect(retriedConfig.modules).toEqual([
+      { ...retryRecord, version: '3.0.0', description: 'Latest retried description' },
+      { ...otherRecord, version: '2.0.0', description: 'Latest other module description' }
+    ]);
+    expect(process.cwd()).toBe(originalProjectCwd);
+    expect(process.exitCode).toBe(0);
+    expect(retryOutcome).toMatchObject({
+      succeeded: [{ name: retryRecord.name, previousVersion: '1.0.0', version: '3.0.0' }],
+      unchanged: [],
+      skipped: [],
+      failed: [],
+      persistence: 'committed',
+      exitCode: 0
+    });
+    expect(readOutput()).not.toContain(otherRecord.name);
+    expect(readOutput()).toContain(`✓ ${retryRecord.name}: Updated 1.0.0 → 3.0.0`);
+    expect(spawnCommandSync).not.toHaveBeenCalled();
   });
 
   it('keeps the CLI update path on the existing semver branch', async () => {

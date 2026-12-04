@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-02
+goal: Preserve safe partial updates while making any unresolved module failure
+  visible in the aggregate summary and process exit status.

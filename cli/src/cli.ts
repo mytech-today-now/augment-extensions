@@ -308,7 +308,9 @@ program
   .option('--module <name>', 'Update specific module only')
   .option('--cli', 'Update the CLI itself to the latest version')
   .option('--all', 'Update both CLI and all linked modules')
-  .action(updateCommand);
+  .action(async (options) => {
+    await updateCommand(options);
+  });
 
 program
   .command('search <keyword>')

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-04T21:15:08.123Z",
+  "lastUpdated": "2026-12-04T21:23:23.442Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -4977,6 +4977,21 @@
         "cli/src/__tests__/cli.test.ts"
       ],
       "dependencies": []
+    },
+    "bd-u9tg": {
+      "title": "Create Google Cloud module implementation prompt",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "ai-prompts/gcs.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -7922,7 +7937,8 @@
         "bd-u5h9",
         "bd-k0z6",
         "bd-0fyb",
-        "bd-4kul"
+        "bd-4kul",
+        "bd-u9tg"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -14018,6 +14034,15 @@
       ],
       "governedBy": [],
       "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "ai-prompts/gcs.md": {
+      "createdBy": "bd-u9tg",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
         "no-em-dash.md"
       ]
     }

@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0",
+  "name": "google-cloud-standards",
+  "displayName": "Google Cloud Coding Standards",
+  "description": "Cross-language Google Cloud platform guidance for resource hierarchy, IAM and workload identity, API reliability, data protection, resilience, infrastructure changes, observability, and cost.",
+  "type": "coding-standards",
+  "tags": [
+    "google cloud",
+    "google cloud services",
+    "google cloud platform",
+    "google-cloud",
+    "google-cloud-platform",
+    "gcp",
+    "gcs",
+    "google cloud iam",
+    "google cloud security",
+    "cloud storage",
+    "google cloud storage",
+    "application default credentials",
+    "adc",
+    "workload identity federation",
+    "service accounts",
+    "least privilege",
+    "cloud architecture",
+    "well-architected",
+    "cloud logging",
+    "cloud monitoring",
+    "terraform",
+    "cloud resilience",
+    "cost management"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 38983,
+  "lastUpdated": "2026-12-04",
+  "files": {
+    "rules": [
+      "01-resource-hierarchy-and-iam.md",
+      "02-authentication-and-api-reliability.md",
+      "03-data-protection-and-network-boundaries.md",
+      "04-resilience-and-recovery.md",
+      "05-infrastructure-change-safety.md",
+      "06-operations-observability-and-cost.md"
+    ],
+    "examples": [
+      "README.md",
+      "iam/project-log-writer.tf",
+      "storage/private-object-ingest.tf"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md"
+    ]
+  }
+}

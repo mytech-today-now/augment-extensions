@@ -177,6 +177,24 @@ augx link coding-standards/fortran
 augx link coding-standards/go
 ```
 
+### Google Cloud Coding Standards
+- **Module**: `coding-standards/google-cloud`
+- **Version**: 1.0.0
+- **Character Count**: ~38,983
+- **Description**: Cross-language Google Cloud platform guidance for resource hierarchy, IAM and workload identity, API reliability, data protection, resilience, infrastructure changes, observability, and cost.
+- **Contents**:
+  - 01 resource hierarchy and iam
+  - 02 authentication and api reliability
+  - 03 data protection and network boundaries
+  - 04 resilience and recovery
+  - 05 infrastructure change safety
+  - 06 operations observability and cost
+
+**Usage**:
+```bash
+augx link coding-standards/google-cloud
+```
+
 ### HTML Standards
 - **Module**: `coding-standards/html`
 - **Version**: 1.0.0
@@ -973,10 +991,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 57
-- **Coding Standards**: 25
+- **Total Modules**: 58
+- **Coding Standards**: 26
 - **Domain Rules**: 22
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,122,951
+- **Total Character Count**: ~4,161,934

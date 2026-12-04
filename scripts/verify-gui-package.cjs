@@ -10,13 +10,14 @@ const sourceRoot = path.resolve(__dirname, '..');
 const rustId = 'coding-standards/rust';
 const awsId = 'coding-standards/aws';
 const azureId = 'coding-standards/azure';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId];
-const requestedCodingStandards = ['coding-standards/aws', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/django', 'coding-standards/fortran', 'coding-standards/java', 'coding-standards/jest', 'coding-standards/playwright', rustId, 'coding-standards/spring', 'coding-standards/swift'];
+const googleCloudId = 'coding-standards/google-cloud';
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId];
+const requestedCodingStandards = ['coding-standards/aws', googleCloudId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/django', 'coding-standards/fortran', 'coding-standards/java', 'coding-standards/jest', 'coding-standards/playwright', rustId, 'coding-standards/spring', 'coding-standards/swift'];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
 function check(name, callback) { const value = callback(); checks.push(name); return value; }
 
-function discoverSourceModuleIds(modulesRoot) {
+function discoverModuleIds(modulesRoot) {
   const ids = [];
   const visit = directory => {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -93,19 +94,30 @@ async function verify(consumer, packageRoot) {
   const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
   const { filterModulesForGui, getGuiModuleAssets } = require(path.join(packageRoot, 'cli/dist/commands/gui-module-manager.js'));
   const { discoverModules } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
-  check('installed manager exposes every source module and browseable asset', () => {
-    const sourceIds = discoverSourceModuleIds(path.join(sourceRoot, 'augment-extensions'));
+  check('installed manager exposes every packaged module and every declared browse asset', () => {
+    const packageIds = discoverModuleIds(path.join(packageRoot, 'augment-extensions'));
     const modules = filterModulesForGui(discoverModules());
     const installedIds = modules.map(module => module.fullName).sort();
-    assert.deepStrictEqual(installedIds, sourceIds, 'Installed GUI module inventory differs from source manifests');
-    for (const id of sourceIds) {
-      const installedModule = modules.find(module => module.fullName === id);
-      const sourceModule = { ...installedModule, path: path.join(sourceRoot, 'augment-extensions', id) };
-      assert.deepStrictEqual(
-        getGuiModuleAssets(installedModule),
-        getGuiModuleAssets(sourceModule),
-        `Installed GUI assets differ from source for ${id}`
-      );
+    assert.deepStrictEqual(installedIds, packageIds, 'Installed GUI module inventory differs from packaged manifests');
+    for (const installedModule of modules) {
+      const manifest = JSON.parse(fs.readFileSync(path.join(installedModule.path, 'module.json'), 'utf8'));
+      const assets = getGuiModuleAssets(installedModule);
+      if (Array.isArray(manifest.files)) {
+        const declaredAssets = new Set(manifest.files.filter(file => file === 'README.md'
+          || /^(rules|examples|templates|schemas|scripts)\//.test(file)
+          || file === 'runtime/contracts.d.ts'));
+        if (fs.existsSync(path.join(installedModule.path, 'README.md'))) declaredAssets.add('README.md');
+        for (const asset of declaredAssets) {
+          assert(assets.includes(asset), `Declared installed GUI asset is not exposed for ${installedModule.fullName}: ${asset}`);
+        }
+      }
+      const moduleRoot = path.resolve(installedModule.path);
+      const modulePrefix = moduleRoot.endsWith(path.sep) ? moduleRoot : `${moduleRoot}${path.sep}`;
+      for (const asset of assets) {
+        const absoluteAsset = path.resolve(moduleRoot, asset);
+        assert(absoluteAsset.startsWith(modulePrefix), `Installed GUI asset escapes ${installedModule.fullName}: ${asset}`);
+        assert(fs.statSync(absoluteAsset).isFile(), `Missing installed GUI asset for ${installedModule.fullName}: ${asset}`);
+      }
     }
   });
   const jestId = 'coding-standards/jest';
@@ -209,6 +221,39 @@ async function verify(consumer, packageRoot) {
     assert(command(['show', azureId, 'rules/02-managed-identities-and-sdk-reliability.md', '--format', 'text']).stdout.includes('managed identity'));
     assert(command(['show', azureId, 'examples/authorization/workload-blob-reader.role.json', '--format', 'text']).stdout.includes('DataActions'));
     assert(command(['show', azureId, 'examples/arm/secure-storage-account.json', '--format', 'text']).stdout.includes('allowSharedKeyAccess'));
+  });
+  for (const query of ['Google Cloud', 'google cloud services', 'GCP', 'GCS', 'gOoGlE-cLoUd-StAnDaRdS', 'coding-standards/google-cloud']) {
+    check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(googleCloudId)));
+  }
+  check('installed Google Cloud metadata, static assets, and exact recursive count survive packaging', () => {
+    const googleCloud = discoverModules().find(module => module.fullName === googleCloudId);
+    assert(googleCloud, 'Packaged Google Cloud module is missing');
+    const manifest = JSON.parse(fs.readFileSync(path.join(googleCloud.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(googleCloud.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'google-cloud-standards');
+    assert.strictEqual(manifest.displayName, 'Google Cloud Coding Standards');
+    assert.strictEqual(manifest.language, undefined);
+    assert.strictEqual(manifest.augment.language, undefined);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.language, undefined);
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(googleCloud.path), manifest.augment.characterCount);
+    for (const file of manifest.files) assert(fs.statSync(path.join(googleCloud.path, file)).isFile(), `Unshipped Google Cloud file: ${file}`);
+    const assets = getGuiModuleAssets(googleCloud);
+    const declaredBrowseAssets = manifest.files.filter(file => file === 'README.md'
+      || /^(rules|examples|templates|schemas|scripts)\//.test(file)
+      || file === 'runtime/contracts.d.ts').sort();
+    assert.deepStrictEqual(assets, declaredBrowseAssets, 'Packaged Google Cloud GUI assets differ from its full manifest inventory');
+    for (const asset of ['README.md', 'rules/01-resource-hierarchy-and-iam.md', 'rules/06-operations-observability-and-cost.md',
+      'examples/README.md', 'examples/iam/project-log-writer.tf', 'examples/storage/private-object-ingest.tf']) {
+      assert(assets.includes(asset), `Missing packaged Google Cloud GUI asset ${asset}`);
+    }
+    assert(command(['validate', googleCloudId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', googleCloudId, 'README.md', '--format', 'text']).stdout.includes('# Google Cloud Coding Standards'));
+    assert(command(['show', googleCloudId, 'rules/02-authentication-and-api-reliability.md', '--format', 'text']).stdout.includes('Application Default Credentials'));
+    assert(command(['show', googleCloudId, 'examples/iam/project-log-writer.tf', '--format', 'text']).stdout.includes('roles/logging.logWriter'));
+    assert(command(['show', googleCloudId, 'examples/storage/private-object-ingest.tf', '--format', 'text']).stdout.includes('public_access_prevention'));
   });
   check('packaged optional guidance, contracts and runtime assets are available', () => {
     const modules = discoverModules();
@@ -657,7 +702,54 @@ async function verify(consumer, packageRoot) {
     assert.deepStrictEqual(read().modules, unrelatedLinksBeforeAzureGui);
     assert(read().settings.custom);
   });
+  if (read().modules.some(record => record.name === googleCloudId)) command(['unlink', googleCloudId]);
+  const unrelatedLinksBeforeGoogleCloudGui = read().modules;
+  const desiredGoogleCloudLinks = [...new Set([...unrelatedLinksBeforeGoogleCloudGui.map(record => record.name), googleCloudId])];
+  await session([
+    { action: 'search' }, { searchTerm: 'GCS' }, { linkNow: true },
+    { selectedModules: [googleCloudId] }, { confirm: false },
+    { action: 'link-modules' }, { selectedModules: desiredGoogleCloudLinks }, { confirm: true },
+    { action: 'search' }, { searchTerm: 'Google Cloud Services' }, { linkNow: false }, { viewDetails: true }, { moduleId: googleCloudId },
+    { asset: 'README.md' }, { asset: 'rules/01-resource-hierarchy-and-iam.md' },
+    { asset: 'rules/02-authentication-and-api-reliability.md' }, { asset: 'rules/03-data-protection-and-network-boundaries.md' },
+    { asset: 'rules/04-resilience-and-recovery.md' }, { asset: 'rules/05-infrastructure-change-safety.md' },
+    { asset: 'rules/06-operations-observability-and-cost.md' }, { asset: 'examples/README.md' },
+    { asset: 'examples/iam/project-log-writer.tf' }, { asset: 'examples/storage/private-object-ingest.tf' },
+    { asset: 'manage' }, { selectedModules: [googleCloudId] },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed Google Cloud GUI search, menu, cancellation, details, static assets and link lifecycle preserve state', () => {
+    assert.deepStrictEqual(read().modules, unrelatedLinksBeforeGoogleCloudGui);
+    assert(read().settings.custom);
+    for (const text of ['Manifest name: google-cloud-standards', 'Linked version: 1.0.0', 'Linked version: (not linked)',
+      '# Google Cloud Coding Standards', 'Application Default Credentials', 'roles/logging.logWriter',
+      'public_access_prevention', 'No changes made.']) {
+      assert(logs.join('\n').includes(text), `Missing installed Google Cloud GUI text: ${text}`);
+    }
+  });
+  command(['link', googleCloudId]);
+  check('installed Google Cloud CLI link and linked listing preserve unrelated records', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === googleCloudId).length, 1);
+    assert(command(['list', '--linked', '--json']).stdout.includes(googleCloudId));
+  });
+  command(['link', googleCloudId]);
+  check('repeated installed Google Cloud CLI link remains idempotent', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === googleCloudId).length, 1);
+  });
+  command(['unlink', googleCloudId]);
+  check('installed Google Cloud CLI unlink restores unrelated project state', () => {
+    assert.deepStrictEqual(read().modules, unrelatedLinksBeforeGoogleCloudGui);
+    assert(read().settings.custom);
+  });
+  command(['unlink', googleCloudId]);
+  check('repeated installed Google Cloud CLI unlink preserves project state', () => {
+    assert.deepStrictEqual(read().modules, unrelatedLinksBeforeGoogleCloudGui);
+    assert(read().settings.custom);
+  });
   command(['link', awsId]);
+  command(['link', googleCloudId]);
   const { refreshContextForHost } = require(path.join(packageRoot, 'cli/dist/lib/context-refresh.js'));
   const automaticContextCases = [
     ['coding-standards/cpp', 'Review src/engine.cpp resource ownership.'],
@@ -669,6 +761,7 @@ async function verify(consumer, packageRoot) {
     ['coding-standards/playwright', 'Review Playwright locators and browser assertions.'],
     [rustId, 'Review src/lib.rs ownership and error handling.'],
     [awsId, 'Review AWS IAM role permissions and SDK retry behavior.'],
+    [googleCloudId, 'Review Google Cloud project IAM and workload identity federation.'],
     ['coding-standards/spring', 'Review Spring Boot transaction tests.'],
     ['coding-standards/swift', 'Review src/Actor.swift concurrency isolation.']
   ];
@@ -678,11 +771,11 @@ async function verify(consumer, packageRoot) {
     const selected = refreshContextForHost('codex', {
       session_id: sessionId, cwd: consumer, hook_event_name: 'UserPromptSubmit', prompt
     }, refreshOptions);
-    check(`installed automatic prompt selects ${id}`, () => assert(selected.modules.some(module => module.id === id)));
+    check(`installed automatic prompt selects ${id}`, () => assert(selected.modules.some(module => module.id === id), `Automatic context omitted ${id}`));
     const restored = refreshContextForHost('codex', {
       session_id: sessionId, cwd: consumer, hook_event_name: 'SessionStart', source: 'compact'
     }, refreshOptions);
-    check(`installed automatic context restores ${id} after compaction`, () => assert(restored.modules.some(module => module.id === id)));
+    check(`installed automatic context restores ${id} after compaction`, () => assert(restored.modules.some(module => module.id === id), `Compaction context omitted ${id}`));
   }
   assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');
   console.log(JSON.stringify({ node: process.version, consumer, checks }));

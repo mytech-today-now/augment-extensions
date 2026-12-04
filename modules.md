@@ -223,6 +223,21 @@ augx link coding-standards/azure
 augx show coding-standards/azure README.md
 ```
 
+### Google Cloud Coding Standards
+- **Module**: `coding-standards/google-cloud`
+- **Version**: 1.0.0
+- **Character Count**: ~38,983
+- **Description**: Cross-language Google Cloud platform guidance for resource hierarchy, IAM and workload identity, API reliability, data protection, resilience, infrastructure changes, observability, and cost.
+- **Contents**: Six focused rules, synchronized metadata, current Google Cloud references, a scoped IAM example, and a private Cloud Storage example. Google Cloud is a platform and has no programming-language mapping.
+
+Search Google Cloud, Google Cloud Services, GCP, or GCS in `augx gui`. GCS is a search alias here; Cloud Storage is only one example service in the broader module.
+
+**Usage**:
+```sh
+augx link coding-standards/google-cloud
+augx show coding-standards/google-cloud README.md
+```
+
 ### Fortran Coding Standards
 - **Module**: `coding-standards/fortran`
 - **Version**: 1.0.0

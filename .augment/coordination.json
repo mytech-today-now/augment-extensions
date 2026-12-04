@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-04T21:23:23.442Z",
+  "lastUpdated": "2026-12-04T21:52:57.589Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -1623,6 +1623,48 @@
         "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/proposal.md",
         "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/specs/coding-standards/azure/spec.md",
         "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/tasks.md"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/google-cloud": {
+      "path": "openspec/specs/coding-standards/google-cloud/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-xjv0"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/coding-standards/google-cloud/CHANGELOG.md",
+        "augment-extensions/coding-standards/google-cloud/README.md",
+        "augment-extensions/coding-standards/google-cloud/examples/README.md",
+        "augment-extensions/coding-standards/google-cloud/examples/iam/project-log-writer.tf",
+        "augment-extensions/coding-standards/google-cloud/examples/storage/private-object-ingest.tf",
+        "augment-extensions/coding-standards/google-cloud/metadata.json",
+        "augment-extensions/coding-standards/google-cloud/module.json",
+        "augment-extensions/coding-standards/google-cloud/rules/01-resource-hierarchy-and-iam.md",
+        "augment-extensions/coding-standards/google-cloud/rules/02-authentication-and-api-reliability.md",
+        "augment-extensions/coding-standards/google-cloud/rules/03-data-protection-and-network-boundaries.md",
+        "augment-extensions/coding-standards/google-cloud/rules/04-resilience-and-recovery.md",
+        "augment-extensions/coding-standards/google-cloud/rules/05-infrastructure-change-safety.md",
+        "augment-extensions/coding-standards/google-cloud/rules/06-operations-observability-and-cost.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/google-cloud-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-04-add-google-cloud-guidance-module/.openspec.yaml",
+        "openspec/changes/archive/2026-12-04-add-google-cloud-guidance-module/design.md",
+        "openspec/changes/archive/2026-12-04-add-google-cloud-guidance-module/proposal.md",
+        "openspec/changes/archive/2026-12-04-add-google-cloud-guidance-module/specs/coding-standards/google-cloud/spec.md",
+        "openspec/changes/archive/2026-12-04-add-google-cloud-guidance-module/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/google-cloud/spec.md",
+        "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
     }
@@ -4992,6 +5034,48 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-xjv0": {
+      "title": "Implement Google Cloud cross-language guidance module",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/google-cloud"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/coding-standards/google-cloud/CHANGELOG.md",
+        "augment-extensions/coding-standards/google-cloud/README.md",
+        "augment-extensions/coding-standards/google-cloud/examples/README.md",
+        "augment-extensions/coding-standards/google-cloud/examples/iam/project-log-writer.tf",
+        "augment-extensions/coding-standards/google-cloud/examples/storage/private-object-ingest.tf",
+        "augment-extensions/coding-standards/google-cloud/metadata.json",
+        "augment-extensions/coding-standards/google-cloud/module.json",
+        "augment-extensions/coding-standards/google-cloud/rules/01-resource-hierarchy-and-iam.md",
+        "augment-extensions/coding-standards/google-cloud/rules/02-authentication-and-api-reliability.md",
+        "augment-extensions/coding-standards/google-cloud/rules/03-data-protection-and-network-boundaries.md",
+        "augment-extensions/coding-standards/google-cloud/rules/04-resilience-and-recovery.md",
+        "augment-extensions/coding-standards/google-cloud/rules/05-infrastructure-change-safety.md",
+        "augment-extensions/coding-standards/google-cloud/rules/06-operations-observability-and-cost.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/google-cloud-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-04-add-google-cloud-guidance-module/.openspec.yaml",
+        "openspec/changes/archive/2026-12-04-add-google-cloud-guidance-module/design.md",
+        "openspec/changes/archive/2026-12-04-add-google-cloud-guidance-module/proposal.md",
+        "openspec/changes/archive/2026-12-04-add-google-cloud-guidance-module/specs/coding-standards/google-cloud/spec.md",
+        "openspec/changes/archive/2026-12-04-add-google-cloud-guidance-module/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/google-cloud/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -5006,11 +5090,13 @@
           "testing/functional-tests",
           "augment-extensions/spec",
           "coding-standards/aws",
-          "coding-standards/azure"
+          "coding-standards/azure",
+          "coding-standards/google-cloud"
         ],
         "tasks": [
           "bd-k0z6",
-          "bd-0fyb"
+          "bd-0fyb",
+          "bd-xjv0"
         ]
       },
       "priority": "high"
@@ -5040,11 +5126,13 @@
           "cross-platform/coordination-export-block",
           "cross-platform/mcp-template",
           "coding-standards/aws",
-          "coding-standards/azure"
+          "coding-standards/azure",
+          "coding-standards/google-cloud"
         ],
         "tasks": [
           "bd-k0z6",
-          "bd-0fyb"
+          "bd-0fyb",
+          "bd-xjv0"
         ]
       },
       "priority": "medium"
@@ -5061,11 +5149,13 @@
           "cross-platform/coordination-export-block",
           "cross-platform/mcp-template",
           "coding-standards/aws",
-          "coding-standards/azure"
+          "coding-standards/azure",
+          "coding-standards/google-cloud"
         ],
         "tasks": [
           "bd-k0z6",
-          "bd-0fyb"
+          "bd-0fyb",
+          "bd-xjv0"
         ]
       },
       "priority": "high"
@@ -6945,7 +7035,8 @@
         "bd-333f",
         "bd-c9cp",
         "bd-k0z6",
-        "bd-0fyb"
+        "bd-0fyb",
+        "bd-xjv0"
       ],
       "governedBy": [
         "terminal-manager",
@@ -6953,7 +7044,8 @@
         "coding-standards/rust",
         "automatic-module-context",
         "coding-standards/aws",
-        "coding-standards/azure"
+        "coding-standards/azure",
+        "coding-standards/google-cloud"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -7938,7 +8030,8 @@
         "bd-k0z6",
         "bd-0fyb",
         "bd-4kul",
-        "bd-u9tg"
+        "bd-u9tg",
+        "bd-xjv0"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -7972,7 +8065,8 @@
         "vitest-coverage-thresholds",
         "coding-standards/rust",
         "coding-standards/aws",
-        "coding-standards/azure"
+        "coding-standards/azure",
+        "coding-standards/google-cloud"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -8517,7 +8611,8 @@
         "bd-u5h9",
         "bd-k0z6",
         "bd-0fyb",
-        "bd-4kul"
+        "bd-4kul",
+        "bd-xjv0"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8547,7 +8642,8 @@
         "vitest-coverage-thresholds",
         "coding-standards/rust",
         "coding-standards/aws",
-        "coding-standards/azure"
+        "coding-standards/azure",
+        "coding-standards/google-cloud"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -8598,7 +8694,8 @@
         "bd-u5h9",
         "bd-k0z6",
         "bd-0fyb",
-        "bd-4kul"
+        "bd-4kul",
+        "bd-xjv0"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8614,7 +8711,8 @@
         "module-update-aggregate-outcome",
         "coding-standards/rust",
         "coding-standards/aws",
-        "coding-standards/azure"
+        "coding-standards/azure",
+        "coding-standards/google-cloud"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9163,7 +9261,8 @@
         "bd-u5h9",
         "bd-k0z6",
         "bd-0fyb",
-        "bd-4kul"
+        "bd-4kul",
+        "bd-xjv0"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9175,7 +9274,8 @@
         "coding-standards/rust",
         "automatic-module-context",
         "coding-standards/aws",
-        "coding-standards/azure"
+        "coding-standards/azure",
+        "coding-standards/google-cloud"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9204,7 +9304,8 @@
         "bd-c9cp",
         "bd-u5h9",
         "bd-k0z6",
-        "bd-0fyb"
+        "bd-0fyb",
+        "bd-xjv0"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9216,7 +9317,8 @@
         "coding-standards/rust",
         "automatic-module-context",
         "coding-standards/aws",
-        "coding-standards/azure"
+        "coding-standards/azure",
+        "coding-standards/google-cloud"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10535,12 +10637,14 @@
       "modifiedBy": [
         "bd-rx6f",
         "bd-k0z6",
-        "bd-0fyb"
+        "bd-0fyb",
+        "bd-xjv0"
       ],
       "governedBy": [
         "coding-standards/django-standards",
         "coding-standards/aws",
-        "coding-standards/azure"
+        "coding-standards/azure",
+        "coding-standards/google-cloud"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -14044,6 +14148,286 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/google-cloud/CHANGELOG.md": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/google-cloud/README.md": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/google-cloud/examples/README.md": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/google-cloud/examples/iam/project-log-writer.tf": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/google-cloud/examples/storage/private-object-ingest.tf": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/google-cloud/metadata.json": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/google-cloud/module.json": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/google-cloud/rules/01-resource-hierarchy-and-iam.md": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/google-cloud/rules/02-authentication-and-api-reliability.md": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/google-cloud/rules/03-data-protection-and-network-boundaries.md": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/google-cloud/rules/04-resilience-and-recovery.md": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/google-cloud/rules/05-infrastructure-change-safety.md": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/google-cloud/rules/06-operations-observability-and-cost.md": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "cli/src/commands/__tests__/google-cloud-module.integration.test.ts": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-google-cloud-guidance-module/.openspec.yaml": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-google-cloud-guidance-module/design.md": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-google-cloud-guidance-module/proposal.md": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-google-cloud-guidance-module/specs/coding-standards/google-cloud/spec.md": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-google-cloud-guidance-module/tasks.md": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/specs/coding-standards/google-cloud/spec.md": {
+      "createdBy": "bd-xjv0",
+      "modifiedBy": [
+        "bd-xjv0"
+      ],
+      "governedBy": [
+        "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
       ]
     }
   }

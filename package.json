@@ -1,7 +1,7 @@
 {
     "name": "@mytechtoday/augment-extensions",
     "version": "3.7.3",
-    "description": "CLI tool for managing Augment Code AI extension modules",
+    "description": "CLI for managing reusable AI coding rules across Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot",
     "main": "cli/dist/index.js",
     "bin": {
         "augx": "cli/dist/cli.js"
@@ -50,10 +50,15 @@
         "augment-code",
         "ai",
         "ai-assistant",
+        "ai-coding-rules",
         "coding-assistant",
         "extensions",
         "modules",
         "coding-standards",
+        "claude-code",
+        "cursor",
+        "windsurf",
+        "github-copilot",
         "typescript",
         "openspec",
         "beads"

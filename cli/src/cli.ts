@@ -71,7 +71,7 @@ registerDecisionCommands(program);
 
 program
   .name('augx')
-  .description('CLI tool for managing Augment Code AI extension modules')
+  .description('Manage reusable AI coding rules for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot')
   .version(augxVersion, '-V, --version', 'output the version number (alias: --v)');
 
 program.helpOption('-h, --help', 'display help for command (alias: --h)');

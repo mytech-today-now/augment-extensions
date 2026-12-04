@@ -1,6 +1,6 @@
 # Augment Extensions Module Catalog
 
-This catalog lists all available extension modules for Augment Code AI.
+This curated catalog lists the reusable coding standards, domain rules, workflows, and examples maintained in this repository. Use `augx` to link modules into projects and to mirror or export them for supported AI coding tools, as described in the [cross-platform guide](README.md#cross-platform-distribution).
 
 ## Quick Start
 

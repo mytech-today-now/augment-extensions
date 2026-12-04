@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-04T20:44:27.890Z",
+  "lastUpdated": "2026-12-04T21:15:08.123Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -4956,6 +4956,27 @@
         "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/tasks.md"
       ],
       "dependencies": []
+    },
+    "bd-4kul": {
+      "title": "Improve repository discoverability documentation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "package.json",
+        "modules.md",
+        "docs/FAQ.md",
+        "docs/QUICK_START.md",
+        "cli/src/cli.ts",
+        "cli/src/__tests__/cli.test.ts"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -7524,7 +7545,8 @@
         "bd-pyjv",
         "bd-0wh3",
         "bd-km1j",
-        "bd-wivg"
+        "bd-wivg",
+        "bd-4kul"
       ],
       "governedBy": [
         "workflows/decision-layer",
@@ -7899,7 +7921,8 @@
         "bd-5zpr",
         "bd-u5h9",
         "bd-k0z6",
-        "bd-0fyb"
+        "bd-0fyb",
+        "bd-4kul"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -8265,7 +8288,8 @@
         "bd-ji2l",
         "bd-333f",
         "bd-5zpr",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-4kul"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8476,7 +8500,8 @@
         "bd-c9cp",
         "bd-u5h9",
         "bd-k0z6",
-        "bd-0fyb"
+        "bd-0fyb",
+        "bd-4kul"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8556,7 +8581,8 @@
         "bd-c9cp",
         "bd-u5h9",
         "bd-k0z6",
-        "bd-0fyb"
+        "bd-0fyb",
+        "bd-4kul"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9120,7 +9146,8 @@
         "bd-c9cp",
         "bd-u5h9",
         "bd-k0z6",
-        "bd-0fyb"
+        "bd-0fyb",
+        "bd-4kul"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -13962,6 +13989,36 @@
         "module-development.md",
         "no-em-dash.md",
         "character-count-management.md"
+      ]
+    },
+    "docs/FAQ.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-4kul"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "docs/QUICK_START.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-4kul"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/__tests__/cli.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-4kul"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md"
       ]
     }
   }

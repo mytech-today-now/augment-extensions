@@ -57,11 +57,11 @@ describe('CLI Command Parsing', () => {
     it('should parse program name and description', () => {
       program
         .name('augx')
-        .description('CLI tool for managing Augment Code AI extension modules')
+        .description('Manage reusable AI coding rules for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot')
         .version('1.0.0');
 
       expect(program.name()).toBe('augx');
-      expect(program.description()).toBe('CLI tool for managing Augment Code AI extension modules');
+      expect(program.description()).toBe('Manage reusable AI coding rules for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot');
     });
 
     it('should parse version flag', () => {

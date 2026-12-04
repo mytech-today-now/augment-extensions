@@ -1,18 +1,18 @@
 # Augment Extensions
 
-**Reusable augmentation modules for Augment Code AI, with cross-platform distribution to Claude Code, Cursor, Windsurf, and GitHub Copilot.**
+**Reusable, versioned AI coding guidance for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot.**
 
 [![Version](https://img.shields.io/badge/version-3.7.3-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
-Augment Extensions is the structural layer between your rule modules and the AI coding tools that consume them. It treats coding standards, domain rules, workflows, and examples as versioned, composable units, and ships them into the native rules surface of every major AI coding tool from a single source of truth. The `augx` CLI links modules into projects, materializes them into per-tool locations, aggregates them into per-tool single-file rule artifacts, and keeps the whole arrangement coordinated through a manifest that links specs, tasks, rules, and the files they govern.
+[Quickstart](#quickstart) · [Module catalog](./modules.md) · [CLI reference](#cli-reference) · [FAQ](./docs/FAQ.md) · [Latest release](./CHANGELOG.md#373---2026-12-04) · [Contributing](./CONTRIBUTING.md) · [Support](https://github.com/mytech-today-now/augment-extensions/issues)
 
-The repository exists because rule content for AI agents has outgrown the surfaces individual tools provide. Each tool reserves a small budget for instructions the agent sees before it reasons about your code. Augment Code allocates roughly 49,400 characters to `.augment/`. Cursor, Windsurf, Copilot, and Claude Code each have their own constraints. The modules here live outside those budgets, are loaded on demand, and are emitted into the tool-native shapes those budgets expect, so the same module set can drive every tool without manual duplication.
+Augment Extensions is for developers and teams who want to keep project guidance in one source across supported AI coding tools. It combines a library of versioned coding standards, domain rules, workflows, and examples with the `augx` CLI.
+
+Use `augx` to find modules, link them into projects, mirror individual modules into tool-native rule directories, or export the linked set as a tool-native rules file. This lets projects reuse and review the same guidance across supported tools without maintaining separate hand-written copies.
 
 Current version: **3.7.3**. This patch adds Rust coding standards with a dependency-free Rust 2021 example declaring Rust 1.70, automatic Rust source context, and CLI, GUI and package integration. It also includes the Playwright standards module, updates Beads storage guidance, and stops tracking machine-specific host hooks. See the [3.7.3 release notes](CHANGELOG.md#373---2026-12-04), [3.7.2 release notes](CHANGELOG.md#372---2026-12-03), and [3.7.1 release notes](CHANGELOG.md#371---2026-12-03).
-
-Optional, guided Jev / TypeSafe setup remains available through interactive `augx init`. The [3.6.1 release notes](CHANGELOG.md#361---2026-11-28) describe the company information added to the terminal manager's Exit message.
 
 ## Table of Contents
 
@@ -48,17 +48,17 @@ Optional, guided Jev / TypeSafe setup remains available through interactive `aug
 
 ## Why This Exists
 
-Every AI coding tool ships a "rules" surface: a place where you tell the agent how your project expects it to behave. Augment Code reads `.augment/`. Claude Code reads `CLAUDE.md` and `.claude/rules/`. Cursor reads `.cursor/rules/*.mdc`. Windsurf reads `.windsurfrules` and `.windsurf/rules/`. GitHub Copilot reads `.github/copilot-instructions.md` and `.github/instructions/`.
+The supported tools provide project-level instruction surfaces: Augment Code reads `.augment/`; Claude Code reads `CLAUDE.md` and `.claude/rules/`; Cursor reads `.cursor/rules/*.mdc`; Windsurf reads `.windsurfrules` and `.windsurf/rules/`; and GitHub Copilot reads `.github/copilot-instructions.md` and `.github/instructions/`.
 
 Three problems compound as a project grows:
 
-1. **Budget.** Augment Code limits `.augment/` to roughly 49,400 characters. Comprehensive coding standards, security rules, workflow guidance, and worked examples cannot fit in that budget for any non-trivial project. The other tools have softer limits but the same diminishing-returns curve: the larger the rules file, the less the agent actually applies.
+1. **Budget.** Augment Code limits `.augment/` to roughly 49,400 characters. Comprehensive coding standards, security rules, workflow guidance, and worked examples can exceed that budget as a project grows.
 2. **Duplication.** Without a structural layer, teams maintain four or five parallel copies of the same guidelines, one per tool. Edits drift. Tools fall out of sync. A change to a TypeScript naming rule has to be made in five places by hand.
 3. **Context discipline.** Rules embedded inline in a giant rules file cannot be selectively loaded, and they mix static guidance with volatile data like task state. The agent ends up parsing prose for state that should come from a live source.
 
-Augment Extensions answers all three. Modules live in `augment-extensions/`, outside any tool's rules budget. The `augx` CLI links the modules a project actually needs, then either aggregates them into the single-file shape each tool expects (`augx export`) or materializes per-module files into each tool's per-module location (`augx link --mirror`). A coordination manifest in `.augment/coordination.json` tracks which specs are active, which tasks are in flight, which rules govern which files, and which mirror entries were materialized as symlinks versus copies. When the project declares a Beads MCP server, exported artifacts inline a snippet that points the consuming agent at the live task source instead of embedding stale snapshots.
+Augment Extensions answers all three. Modules live in `augment-extensions/` and can be selected for each project. The `augx` CLI links the modules a project needs, then either aggregates them into a supported tool's single-file format (`augx export`) or materializes per-module files into its native rules location (`augx link --mirror`). A coordination manifest in `.augment/coordination.json` tracks which specs are active, which tasks are in flight, which rules govern which files, and which mirror entries were materialized as symlinks versus copies. When the project declares a Beads MCP server, exported artifacts inline a snippet that points the consuming agent at the live task source instead of embedding stale snapshots.
 
-The result: rules are authored once in plain Markdown and JSON, versioned per module, and propagate deterministically to every tool a developer might use.
+The result: rules are authored once in plain Markdown and JSON, versioned per module, and can be distributed to the supported tools from the same source.
 
 ## Quickstart
 
@@ -1313,7 +1313,7 @@ For any of the four, the rule for agents reading exported files is identical: tr
 See [CONTRIBUTING.md](./CONTRIBUTING.md) and [AGENTS.md](./AGENTS.md) for the full workflow. The short form:
 
 1. Discuss substantial changes as an OpenSpec proposal under `openspec/changes/<change-name>/`.
-2. Decompose into Beads tasks with `bd-` prefixed ids. Append to `.beads/issues.jsonl`.
+2. Create and update Beads tasks with the native `bd` CLI and `bd-` issue IDs. See the [Beads guide](./.beads/README.md); `.beads/issues.jsonl` is a generated export and must not be edited by hand.
 3. Implement the work, referencing the task id in each commit.
 4. Run `npm test`, `augx validate <module>` for any touched modules, and `augx catalog --output cli/MODULES.md --check`.
 5. Run `augx export --target all --dry-run` to confirm no unintended drift.

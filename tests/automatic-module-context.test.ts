@@ -124,6 +124,14 @@ describe('automatic linked module rule refresh', () => {
     expect(_contextRefreshInternals.promptTerms('src/Actor.swift').has('swift')).toBe(true);
   });
 
+  it('recognizes Rust source suffixes without changing nearby language mappings', () => {
+    expect(_contextRefreshInternals.promptTerms('src/lib.rs').has('rust')).toBe(true);
+    expect(_contextRefreshInternals.promptTerms('src/Actor.swift').has('swift')).toBe(true);
+    expect(_contextRefreshInternals.promptTerms('src/kernel.f90').has('fortran')).toBe(true);
+    expect(_contextRefreshInternals.promptTerms('src/engine.cpp').has('cpp')).toBe(true);
+    expect(_contextRefreshInternals.promptTerms('src/lib.rst').has('rust')).toBe(false);
+  });
+
   it('uses nested augment.language metadata to select a linked module', () => {
     const root = temporaryRoot('augment-language');
     const fixture = makeModule(root, 'coding-standards/language-metadata', '1.0.0', {
@@ -204,6 +212,7 @@ describe('automatic linked module rule refresh', () => {
     ['coding-standards/java', 'Review src/Client.java API design.'],
     ['coding-standards/jest', 'Review Jest fake timers and mocks.'],
     ['coding-standards/playwright', 'Review Playwright locators and browser assertions.'],
+    ['coding-standards/rust', 'Review src/lib.rs ownership and error handling.'],
     ['coding-standards/spring', 'Review Spring Boot transaction tests.'],
     ['coding-standards/swift', 'Review src/Actor.swift concurrency isolation.'],
   ])('selects %s from an ordinary prompt and restores it after compaction', (moduleId, prompt) => {

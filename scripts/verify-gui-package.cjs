@@ -7,8 +7,9 @@ const cp = require('child_process');
 const assert = require('assert');
 const crypto = require('crypto');
 const sourceRoot = path.resolve(__dirname, '..');
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran'];
-const requestedCodingStandards = ['coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/django', 'coding-standards/fortran', 'coding-standards/java', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/spring', 'coding-standards/swift'];
+const rustId = 'coding-standards/rust';
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId];
+const requestedCodingStandards = ['coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/django', 'coding-standards/fortran', 'coding-standards/java', 'coding-standards/jest', 'coding-standards/playwright', rustId, 'coding-standards/spring', 'coding-standards/swift'];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
 function check(name, callback) { const value = callback(); checks.push(name); return value; }
@@ -137,6 +138,26 @@ async function verify(consumer, packageRoot) {
     command(['validate', expected[7]]);
     assert(command(['show', expected[7], 'examples/Inventory.swift', '--format', 'text']).stdout.includes('actor Inventory'));
   });
+  for (const query of ['Rust', 'rUsT-StAnDaRdS', rustId, 'ownership', 'unsafe-rust', 'msrv']) {
+    check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(rustId)));
+  }
+  check('installed Rust metadata, source inspection, and every declared asset match exact counts', () => {
+    const rust = discoverModules().find(module => module.fullName === rustId);
+    const manifest = JSON.parse(fs.readFileSync(path.join(rust.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(rust.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'rust-standards');
+    assert.strictEqual(manifest.language, 'rust');
+    assert.strictEqual(metadata.name, 'rust-standards');
+    assert.strictEqual(metadata.language, 'rust');
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(rust.path), manifest.augment.characterCount);
+    for (const file of manifest.files) assert(fs.statSync(path.join(rust.path, file)).isFile(), `Unshipped Rust file: ${file}`);
+    assert(command(['validate', rustId]).stdout.includes('Character count matches declaration'));
+    const shown = command(['show', rustId, 'examples/src/lib.rs', '--format', 'text']).stdout;
+    assert(shown.includes('Language: Rust'));
+    assert(shown.includes('pub fn receive'));
+  });
   check('packaged optional guidance, contracts and runtime assets are available', () => {
     const modules = discoverModules();
     for (const [id, assets] of [
@@ -187,6 +208,40 @@ async function verify(consumer, packageRoot) {
     assert(logs.join('\n').includes(`Manifest name: ${module.metadata.name}`));
     check(`GUI details/assets ${id}`, () => assert(logs.join('\n').includes(module.metadata.description)));
   }
+  const rustBeforeGui = read().modules;
+  await session([
+    { action: 'search' }, { searchTerm: ' rUsT-StAnDaRdS ' }, { linkNow: true },
+    { selectedModules: [rustId] }, { confirm: false },
+    { action: 'search' }, { searchTerm: 'Rust' }, { linkNow: true },
+    { selectedModules: [rustId] }, { confirm: true },
+    { action: 'browse-modules' }, { moduleId: rustId },
+    { asset: 'README.md' }, { asset: 'rules/03-errors-and-safety.md' }, { asset: 'examples/src/lib.rs' },
+    { asset: 'manage' }, { selectedModules: [rustId] },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed Rust GUI searches, cancels, links, refreshes, browses static files, and unlinks safely', () => {
+    assert.deepStrictEqual(read().modules, rustBeforeGui);
+    assert(read().settings.custom);
+    for (const text of ['Manifest name: rust-standards', 'Linked version: 1.0.0', 'Linked version: (not linked)',
+      '# Rust Coding Standards', '# Minimize unsafe Rust', 'pub fn receive', 'No changes made.']) {
+      assert(logs.join('\n').includes(text));
+    }
+    assert(!fs.existsSync(path.join(consumer, '.augx-decision')));
+    assert(!fs.existsSync(path.join(consumer, 'node_modules')));
+  });
+  command(['link', rustId]);
+  command(['link', rustId]);
+  check('installed Rust CLI repeat link is idempotent and preserves unrelated records', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === rustId).length, 1);
+    assert(command(['list', '--linked', '--json']).stdout.includes(rustId));
+  });
+  command(['unlink', rustId]);
+  check('installed Rust CLI unlink restores unrelated project state', () => {
+    assert.deepStrictEqual(read().modules, rustBeforeGui);
+    assert(read().settings.custom);
+  });
   await session([
     { action: 'search' }, { searchTerm: ' jEsT-StAnDaRdS ' }, { linkNow: true },
     { selectedModules: [jestId] }, { confirm: false },
@@ -497,6 +552,7 @@ async function verify(consumer, packageRoot) {
     ['coding-standards/java', 'Review src/Client.java API design.'],
     ['coding-standards/jest', 'Review Jest fake timers and mocks.'],
     ['coding-standards/playwright', 'Review Playwright locators and browser assertions.'],
+    [rustId, 'Review src/lib.rs ownership and error handling.'],
     ['coding-standards/spring', 'Review Spring Boot transaction tests.'],
     ['coding-standards/swift', 'Review src/Actor.swift concurrency isolation.']
   ];

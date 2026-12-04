@@ -1187,6 +1187,7 @@ const PROJECT_AGNOSTIC_SCAN_EXTENSIONS = new Set([
   '.c',
   '.cs',
   '.csproj',
+  '.rs',
   '.swift',
   '.C',
   '.cpp',

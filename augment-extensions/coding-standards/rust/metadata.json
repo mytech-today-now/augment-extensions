@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "name": "rust-standards",
+  "displayName": "Rust Coding Standards",
+  "description": "Project-agnostic Rust guidance for editions, ownership, APIs, errors, unsafe code, concurrency, testing, tooling, security, and performance.",
+  "type": "coding-standards",
+  "language": "rust",
+  "tags": [
+    "rust",
+    "rust-standards",
+    "rust-lang",
+    "cargo",
+    "ownership",
+    "borrowing",
+    "lifetimes",
+    "traits",
+    "error-handling",
+    "unsafe-rust",
+    "async",
+    "concurrency",
+    "testing",
+    "msrv",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 26599,
+  "lastUpdated": "2026-12-04",
+  "files": {
+    "rules": [
+      "01-project-baselines-and-structure.md",
+      "02-ownership-types-and-apis.md",
+      "03-errors-and-safety.md",
+      "04-concurrency-and-async.md",
+      "05-testing-quality-and-performance.md"
+    ],
+    "examples": [
+      "README.md",
+      "Cargo.toml",
+      "src/lib.rs"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md"
+    ]
+  }
+}

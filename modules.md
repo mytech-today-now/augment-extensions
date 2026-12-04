@@ -181,6 +181,20 @@ augx link coding-standards/swift
 augx show coding-standards/swift README.md
 ```
 
+### Rust Coding Standards
+- **Module**: `coding-standards/rust`
+- **Version**: 1.0.0
+- **Character Count**: ~26,599
+- **Description**: Project-agnostic Rust guidance for editions, ownership, APIs, errors, unsafe code, concurrency, testing, tooling, security, and performance.
+- **Contents**: Five focused rules, synchronized metadata, changelog, official references, and a dependency-free Cargo example using Rust 2021 with a Rust 1.70 MSRV.
+- **Baseline policy**: The consuming project's configured edition, compiler, target, and MSRV remain authoritative.
+
+**Usage**:
+```bash
+augx link coding-standards/rust
+augx show coding-standards/rust README.md
+```
+
 ### Fortran Coding Standards
 - **Module**: `coding-standards/fortran`
 - **Version**: 1.0.0

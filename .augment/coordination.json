@@ -751,11 +751,13 @@
         "bd-ue0e",
         "bd-cawe",
         "bd-tfd8",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-c9cp"
       ],
       "relatedRules": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "character-count-management.md"
       ],
       "affectedFiles": [
         "ai-prompts/compacted-context-2026-11-28.md",
@@ -822,7 +824,28 @@
         "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/proposal.md",
         "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/design.md",
         "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/specs/automatic-module-context/spec.md",
-        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/tasks.md"
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/tasks.md",
+        "augment-extensions/coding-standards/rust/CHANGELOG.md",
+        "augment-extensions/coding-standards/rust/README.md",
+        "augment-extensions/coding-standards/rust/examples/Cargo.toml",
+        "augment-extensions/coding-standards/rust/examples/README.md",
+        "augment-extensions/coding-standards/rust/examples/src/lib.rs",
+        "augment-extensions/coding-standards/rust/metadata.json",
+        "augment-extensions/coding-standards/rust/module.json",
+        "augment-extensions/coding-standards/rust/rules/01-project-baselines-and-structure.md",
+        "augment-extensions/coding-standards/rust/rules/02-ownership-types-and-apis.md",
+        "augment-extensions/coding-standards/rust/rules/03-errors-and-safety.md",
+        "augment-extensions/coding-standards/rust/rules/04-concurrency-and-async.md",
+        "augment-extensions/coding-standards/rust/rules/05-testing-quality-and-performance.md",
+        "cli/src/commands/__tests__/rust-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/specs/coding-standards/rust/spec.md",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/rust/spec.md"
       ],
       "dependencies": []
     },
@@ -1468,6 +1491,53 @@
         "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/tasks.md"
       ],
       "dependencies": []
+    },
+    "coding-standards/rust": {
+      "path": "openspec/specs/coding-standards/rust/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-c9cp",
+        "bd-u5h9"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "affectedFiles": [
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/coding-standards/rust/CHANGELOG.md",
+        "augment-extensions/coding-standards/rust/README.md",
+        "augment-extensions/coding-standards/rust/examples/Cargo.toml",
+        "augment-extensions/coding-standards/rust/examples/README.md",
+        "augment-extensions/coding-standards/rust/examples/src/lib.rs",
+        "augment-extensions/coding-standards/rust/metadata.json",
+        "augment-extensions/coding-standards/rust/module.json",
+        "augment-extensions/coding-standards/rust/rules/01-project-baselines-and-structure.md",
+        "augment-extensions/coding-standards/rust/rules/02-ownership-types-and-apis.md",
+        "augment-extensions/coding-standards/rust/rules/03-errors-and-safety.md",
+        "augment-extensions/coding-standards/rust/rules/04-concurrency-and-async.md",
+        "augment-extensions/coding-standards/rust/rules/05-testing-quality-and-performance.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/rust-module.integration.test.ts",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/specs/coding-standards/rust/spec.md",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/tasks.md",
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/specs/coding-standards/rust/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/automatic-module-context.test.ts",
+        ".augment/coordination.json"
+      ]
     }
   },
   "tasks": {
@@ -4631,6 +4701,87 @@
         "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/tasks.md"
       ],
       "dependencies": []
+    },
+    "bd-c9cp": {
+      "title": "Add Rust coding standards module and Rust source integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/coding-standards/rust/CHANGELOG.md",
+        "augment-extensions/coding-standards/rust/README.md",
+        "augment-extensions/coding-standards/rust/examples/Cargo.toml",
+        "augment-extensions/coding-standards/rust/examples/README.md",
+        "augment-extensions/coding-standards/rust/examples/src/lib.rs",
+        "augment-extensions/coding-standards/rust/metadata.json",
+        "augment-extensions/coding-standards/rust/module.json",
+        "augment-extensions/coding-standards/rust/rules/01-project-baselines-and-structure.md",
+        "augment-extensions/coding-standards/rust/rules/02-ownership-types-and-apis.md",
+        "augment-extensions/coding-standards/rust/rules/03-errors-and-safety.md",
+        "augment-extensions/coding-standards/rust/rules/04-concurrency-and-async.md",
+        "augment-extensions/coding-standards/rust/rules/05-testing-quality-and-performance.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/rust-module.integration.test.ts",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/specs/coding-standards/rust/spec.md",
+        "openspec/changes/archive/2026-12-04-rust-coding-standards/tasks.md",
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/specs/coding-standards/rust/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/automatic-module-context.test.ts"
+      ],
+      "dependencies": []
+    },
+    "bd-u5h9": {
+      "title": "Verify Rust 1.70 MSRV and run Cargo tests on supported targets",
+      "status": "open",
+      "relatedSpecs": [
+        "coding-standards/rust"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/coding-standards/rust/CHANGELOG.md",
+        "augment-extensions/coding-standards/rust/README.md",
+        "augment-extensions/coding-standards/rust/examples/Cargo.toml",
+        "augment-extensions/coding-standards/rust/examples/README.md",
+        "augment-extensions/coding-standards/rust/examples/src/lib.rs",
+        "augment-extensions/coding-standards/rust/metadata.json",
+        "augment-extensions/coding-standards/rust/module.json",
+        "augment-extensions/coding-standards/rust/rules/01-project-baselines-and-structure.md",
+        "augment-extensions/coding-standards/rust/rules/02-ownership-types-and-apis.md",
+        "augment-extensions/coding-standards/rust/rules/03-errors-and-safety.md",
+        "augment-extensions/coding-standards/rust/rules/04-concurrency-and-async.md",
+        "augment-extensions/coding-standards/rust/rules/05-testing-quality-and-performance.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/rust-module.integration.test.ts",
+        "modules.md",
+        "openspec/specs/coding-standards/rust/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -6475,12 +6626,14 @@
         "bd-rx6f",
         "bd-1d5q",
         "bd-eyon",
-        "bd-tlbp"
+        "bd-tlbp",
+        "bd-c9cp"
       ],
       "governedBy": [
         "terminal-manager",
         "automatic-module-context",
-        "coding-standards/django-standards"
+        "coding-standards/django-standards",
+        "coding-standards/rust"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -6564,11 +6717,14 @@
         "bd-tlbp",
         "bd-wxm4",
         "bd-jc7t",
-        "bd-333f"
+        "bd-333f",
+        "bd-c9cp"
       ],
       "governedBy": [
         "terminal-manager",
-        "cli-version"
+        "cli-version",
+        "coding-standards/rust",
+        "automatic-module-context"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -7547,7 +7703,8 @@
         "bd-wivg",
         "bd-zhgt",
         "bd-zo9n",
-        "bd-5zpr"
+        "bd-5zpr",
+        "bd-u5h9"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -7578,7 +7735,8 @@
         "skill-metadata-runtime-validation",
         "module-update-aggregate-outcome",
         "ci-release-validation-gate",
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "coding-standards/rust"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -8117,7 +8275,9 @@
         "bd-wivg",
         "bd-zhgt",
         "bd-zo9n",
-        "bd-5zpr"
+        "bd-5zpr",
+        "bd-c9cp",
+        "bd-u5h9"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8144,7 +8304,8 @@
         "skill-metadata-runtime-validation",
         "module-update-aggregate-outcome",
         "ci-release-validation-gate",
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "coding-standards/rust"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -8190,7 +8351,9 @@
         "bd-hf3s",
         "bd-4s3e",
         "bd-5zpr",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-c9cp",
+        "bd-u5h9"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8203,7 +8366,8 @@
         "jev-init-onboarding",
         "mcp-config-integrity",
         "vitest-coverage-thresholds",
-        "module-update-aggregate-outcome"
+        "module-update-aggregate-outcome",
+        "coding-standards/rust"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -8747,7 +8911,9 @@
         "bd-1d5q",
         "bd-eyon",
         "bd-wxm4",
-        "bd-jc7t"
+        "bd-jc7t",
+        "bd-c9cp",
+        "bd-u5h9"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8755,7 +8921,9 @@
         "workflows/decision-layer",
         "terminal-manager",
         "jev-init-onboarding",
-        "coding-standards/django-standards"
+        "coding-standards/django-standards",
+        "coding-standards/rust",
+        "automatic-module-context"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -8780,7 +8948,9 @@
         "bd-1d5q",
         "bd-eyon",
         "bd-wxm4",
-        "bd-jc7t"
+        "bd-jc7t",
+        "bd-c9cp",
+        "bd-u5h9"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8788,7 +8958,9 @@
         "workflows/decision-layer",
         "terminal-manager",
         "jev-init-onboarding",
-        "coding-standards/django-standards"
+        "coding-standards/django-standards",
+        "coding-standards/rust",
+        "automatic-module-context"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9271,11 +9443,14 @@
         "bd-eyon",
         "bd-wxm4",
         "bd-jc7t",
-        "bd-0wh3"
+        "bd-0wh3",
+        "bd-c9cp"
       ],
       "governedBy": [
         "workflows/agent-engineering",
-        "workflows/decision-layer"
+        "workflows/decision-layer",
+        "coding-standards/rust",
+        "automatic-module-context"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9487,14 +9662,17 @@
       "modifiedBy": [
         "bd-fa9h",
         "bd-7u43",
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-c9cp"
       ],
       "governedBy": [
-        "automatic-module-context"
+        "automatic-module-context",
+        "coding-standards/rust"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "character-count-management.md"
       ]
     },
     "docs/reports/automatic-module-rule-refresh-2026-11-27.md": {
@@ -9515,15 +9693,18 @@
       "modifiedBy": [
         "bd-fa9h",
         "bd-tfd8",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-c9cp"
       ],
       "governedBy": [
         "automatic-module-context",
-        "module-update-aggregate-outcome"
+        "module-update-aggregate-outcome",
+        "coding-standards/rust"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "character-count-management.md"
       ]
     },
     "openspec/changes/archive/2026-11-27-automatic-module-rule-refresh/proposal.md": {
@@ -9582,14 +9763,17 @@
       "createdBy": "bd-fa9h",
       "modifiedBy": [
         "bd-fa9h",
-        "bd-7u43"
+        "bd-7u43",
+        "bd-c9cp"
       ],
       "governedBy": [
-        "automatic-module-context"
+        "automatic-module-context",
+        "coding-standards/rust"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "character-count-management.md"
       ]
     },
     "scripts/check-wsl-augx.sh": {
@@ -12666,6 +12850,335 @@
         "module-development.md",
         "no-em-dash.md",
         "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/rust/CHANGELOG.md": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp",
+        "bd-u5h9"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/rust/README.md": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp",
+        "bd-u5h9"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/rust/examples/Cargo.toml": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp",
+        "bd-u5h9"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/rust/examples/README.md": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp",
+        "bd-u5h9"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/rust/examples/src/lib.rs": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp",
+        "bd-u5h9"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/rust/metadata.json": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp",
+        "bd-u5h9"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/rust/module.json": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp",
+        "bd-u5h9"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/rust/rules/01-project-baselines-and-structure.md": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp",
+        "bd-u5h9"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/rust/rules/02-ownership-types-and-apis.md": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp",
+        "bd-u5h9"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/rust/rules/03-errors-and-safety.md": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp",
+        "bd-u5h9"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/rust/rules/04-concurrency-and-async.md": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp",
+        "bd-u5h9"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/rust/rules/05-testing-quality-and-performance.md": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp",
+        "bd-u5h9"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "cli/src/commands/__tests__/rust-module.integration.test.ts": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp",
+        "bd-u5h9"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-rust-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-rust-coding-standards/README.md": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-rust-coding-standards/design.md": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-rust-coding-standards/proposal.md": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-rust-coding-standards/specs/automatic-module-context/spec.md": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-rust-coding-standards/specs/coding-standards/rust/spec.md": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-rust-coding-standards/tasks.md": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/specs/coding-standards/rust/spec.md": {
+      "createdBy": "bd-c9cp",
+      "modifiedBy": [
+        "bd-c9cp",
+        "bd-u5h9"
+      ],
+      "governedBy": [
+        "coding-standards/rust",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
       ]
     }
   }

@@ -1,0 +1,48 @@
+{
+  "name": "rust-standards",
+  "version": "1.0.0",
+  "displayName": "Rust Coding Standards",
+  "description": "Project-agnostic Rust guidance for editions, ownership, APIs, errors, unsafe code, concurrency, testing, tooling, security, and performance.",
+  "type": "coding-standards",
+  "language": "rust",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "rust",
+    "rust-standards",
+    "rust-lang",
+    "cargo",
+    "ownership",
+    "borrowing",
+    "lifetimes",
+    "traits",
+    "error-handling",
+    "unsafe-rust",
+    "async",
+    "concurrency",
+    "testing",
+    "msrv",
+    "coding-standards"
+  ],
+  "files": [
+    "module.json",
+    "metadata.json",
+    "README.md",
+    "CHANGELOG.md",
+    "rules/01-project-baselines-and-structure.md",
+    "rules/02-ownership-types-and-apis.md",
+    "rules/03-errors-and-safety.md",
+    "rules/04-concurrency-and-async.md",
+    "rules/05-testing-quality-and-performance.md",
+    "examples/README.md",
+    "examples/Cargo.toml",
+    "examples/src/lib.rs"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 26599,
+    "priority": "high",
+    "category": "coding-standards",
+    "language": "rust"
+  }
+}

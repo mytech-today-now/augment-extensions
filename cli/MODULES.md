@@ -351,6 +351,23 @@ augx link coding-standards/q
 augx link coding-standards/react
 ```
 
+### Rust Coding Standards
+- **Module**: `coding-standards/rust`
+- **Version**: 1.0.0
+- **Character Count**: ~26,599
+- **Description**: Project-agnostic Rust guidance for editions, ownership, APIs, errors, unsafe code, concurrency, testing, tooling, security, and performance.
+- **Contents**:
+  - 01 project baselines and structure
+  - 02 ownership types and apis
+  - 03 errors and safety
+  - 04 concurrency and async
+  - 05 testing quality and performance
+
+**Usage**:
+```bash
+augx link coding-standards/rust
+```
+
 ### Spring Framework and Spring Boot Standards
 - **Module**: `coding-standards/spring`
 - **Version**: 1.0.0
@@ -920,10 +937,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 54
-- **Coding Standards**: 22
+- **Total Modules**: 55
+- **Coding Standards**: 23
 - **Domain Rules**: 22
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,018,300
+- **Total Character Count**: ~4,044,899

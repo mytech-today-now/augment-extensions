@@ -111,7 +111,7 @@ const EXTENSION_TERMS: Record<string, string[]> = {
   '.for': ['fortran'], '.ftn': ['fortran'], '.go': ['go'], '.html': ['html'], '.java': ['java'],
   '.js': ['javascript'], '.jsx': ['javascript', 'react'], '.md': ['markdown'],
   '.php': ['php'], '.py': ['python'], '.q': ['q'], '.scss': ['css'], '.sh': ['bash'],
-  '.sql': ['sql', 'database'], '.swift': ['swift'], '.ts': ['typescript'], '.tsx': ['typescript', 'react'],
+  '.rs': ['rust'], '.sql': ['sql', 'database'], '.swift': ['swift'], '.ts': ['typescript'], '.tsx': ['typescript', 'react'],
   '.vue': ['javascript'], '.yaml': ['yaml'], '.yml': ['yaml'],
 };
 

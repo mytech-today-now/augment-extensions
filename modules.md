@@ -238,6 +238,21 @@ augx link coding-standards/google-cloud
 augx show coding-standards/google-cloud README.md
 ```
 
+### Apache Cordova Coding Standards
+- **Module**: `coding-standards/cordova`
+- **Version**: 1.0.0
+- **Character Count**: ~42,298
+- **Description**: Project-agnostic Apache Cordova guidance for CLI workflows, platform compatibility, bridge and lifecycle behavior, plugin permissions, WebView security, testing, and signing.
+- **Contents**: Seven focused rules, dated official references, a lifecycle example, and a platform validation matrix. Cordova is a framework and has no programming-language mapping.
+
+Search Apache Cordova, Cordova, cordova-android, cordova-ios, or cordova-browser in `augx gui`. The static examples require no Cordova installation, native SDK, account, or device.
+
+**Usage**:
+```sh
+augx link coding-standards/cordova
+augx show coding-standards/cordova README.md
+```
+
 ### Fortran Coding Standards
 - **Module**: `coding-standards/fortran`
 - **Version**: 1.0.0

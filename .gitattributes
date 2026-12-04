@@ -13,4 +13,5 @@ augment-extensions/coding-standards/jest/** text eol=lf
 augment-extensions/coding-standards/playwright/** text eol=lf
 augment-extensions/coding-standards/aws/** text eol=lf
 augment-extensions/coding-standards/azure/** text eol=lf
+augment-extensions/coding-standards/cordova/** text eol=lf
 skills/**/*.md text eol=lf

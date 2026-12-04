@@ -78,6 +78,25 @@ augx link coding-standards/bash
 augx link coding-standards/c
 ```
 
+### Apache Cordova Coding Standards
+- **Module**: `coding-standards/cordova`
+- **Version**: 1.0.0
+- **Character Count**: ~42,298
+- **Description**: Project-agnostic Apache Cordova guidance for project structure, platform builds, the WebView bridge, plugins, security, testing, accessibility, and release delivery.
+- **Contents**:
+  - 01 project structure and cli
+  - 02 platform compatibility and builds
+  - 03 bridge events and lifecycle
+  - 04 plugin selection and permissions
+  - 05 webview content security
+  - 06 testing accessibility and diagnostics
+  - 07 release and signing
+
+**Usage**:
+```bash
+augx link coding-standards/cordova
+```
+
 ### C++ Coding Standards
 - **Module**: `coding-standards/cpp`
 - **Version**: 1.0.0
@@ -991,10 +1010,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 58
-- **Coding Standards**: 26
+- **Total Modules**: 59
+- **Coding Standards**: 27
 - **Domain Rules**: 22
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,161,934
+- **Total Character Count**: ~4,204,232

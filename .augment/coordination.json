@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-04T21:52:57.589Z",
+  "lastUpdated": "2026-12-04T22:47:48.607Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -1665,6 +1665,54 @@
         "openspec/specs/coding-standards/README.md",
         "openspec/specs/coding-standards/google-cloud/spec.md",
         "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/cordova": {
+      "path": "openspec/specs/coding-standards/cordova/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-gvb6"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "augment-extensions/coding-standards/cordova/module.json",
+        "augment-extensions/coding-standards/cordova/metadata.json",
+        "augment-extensions/coding-standards/cordova/README.md",
+        "augment-extensions/coding-standards/cordova/CHANGELOG.md",
+        "augment-extensions/coding-standards/cordova/sources.md",
+        "augment-extensions/coding-standards/cordova/rules/01-project-structure-and-cli.md",
+        "augment-extensions/coding-standards/cordova/rules/02-platform-compatibility-and-builds.md",
+        "augment-extensions/coding-standards/cordova/rules/03-bridge-events-and-lifecycle.md",
+        "augment-extensions/coding-standards/cordova/rules/04-plugin-selection-and-permissions.md",
+        "augment-extensions/coding-standards/cordova/rules/05-webview-content-security.md",
+        "augment-extensions/coding-standards/cordova/rules/06-testing-accessibility-and-diagnostics.md",
+        "augment-extensions/coding-standards/cordova/rules/07-release-and-signing.md",
+        "augment-extensions/coding-standards/cordova/examples/README.md",
+        "augment-extensions/coding-standards/cordova/examples/www/js/lifecycle-state.js",
+        "augment-extensions/coding-standards/cordova/examples/decision/platform-validation-matrix.md",
+        "cli/src/commands/__tests__/cordova-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/cordova/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/.openspec.yaml",
+        "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/README.md",
+        "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/design.md",
+        "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/proposal.md",
+        "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/tasks.md",
+        "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/specs/coding-standards/cordova/spec.md",
+        "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/specs/terminal-manager/spec.md"
       ],
       "dependencies": []
     }
@@ -5076,6 +5124,54 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-gvb6": {
+      "title": "Add Cordova coding standards module and GUI package coverage",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/cordova"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "augment-extensions/coding-standards/cordova/module.json",
+        "augment-extensions/coding-standards/cordova/metadata.json",
+        "augment-extensions/coding-standards/cordova/README.md",
+        "augment-extensions/coding-standards/cordova/CHANGELOG.md",
+        "augment-extensions/coding-standards/cordova/sources.md",
+        "augment-extensions/coding-standards/cordova/rules/01-project-structure-and-cli.md",
+        "augment-extensions/coding-standards/cordova/rules/02-platform-compatibility-and-builds.md",
+        "augment-extensions/coding-standards/cordova/rules/03-bridge-events-and-lifecycle.md",
+        "augment-extensions/coding-standards/cordova/rules/04-plugin-selection-and-permissions.md",
+        "augment-extensions/coding-standards/cordova/rules/05-webview-content-security.md",
+        "augment-extensions/coding-standards/cordova/rules/06-testing-accessibility-and-diagnostics.md",
+        "augment-extensions/coding-standards/cordova/rules/07-release-and-signing.md",
+        "augment-extensions/coding-standards/cordova/examples/README.md",
+        "augment-extensions/coding-standards/cordova/examples/www/js/lifecycle-state.js",
+        "augment-extensions/coding-standards/cordova/examples/decision/platform-validation-matrix.md",
+        "cli/src/commands/__tests__/cordova-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/cordova/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/.openspec.yaml",
+        "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/README.md",
+        "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/design.md",
+        "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/proposal.md",
+        "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/tasks.md",
+        "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/specs/coding-standards/cordova/spec.md",
+        "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/specs/terminal-manager/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -5091,12 +5187,14 @@
           "augment-extensions/spec",
           "coding-standards/aws",
           "coding-standards/azure",
-          "coding-standards/google-cloud"
+          "coding-standards/google-cloud",
+          "coding-standards/cordova"
         ],
         "tasks": [
           "bd-k0z6",
           "bd-0fyb",
-          "bd-xjv0"
+          "bd-xjv0",
+          "bd-gvb6"
         ]
       },
       "priority": "high"
@@ -5127,12 +5225,14 @@
           "cross-platform/mcp-template",
           "coding-standards/aws",
           "coding-standards/azure",
-          "coding-standards/google-cloud"
+          "coding-standards/google-cloud",
+          "coding-standards/cordova"
         ],
         "tasks": [
           "bd-k0z6",
           "bd-0fyb",
-          "bd-xjv0"
+          "bd-xjv0",
+          "bd-gvb6"
         ]
       },
       "priority": "medium"
@@ -5150,12 +5250,14 @@
           "cross-platform/mcp-template",
           "coding-standards/aws",
           "coding-standards/azure",
-          "coding-standards/google-cloud"
+          "coding-standards/google-cloud",
+          "coding-standards/cordova"
         ],
         "tasks": [
           "bd-k0z6",
           "bd-0fyb",
-          "bd-xjv0"
+          "bd-xjv0",
+          "bd-gvb6"
         ]
       },
       "priority": "high"
@@ -6742,14 +6844,17 @@
       "createdBy": "bd-lluw",
       "modifiedBy": [
         "bd-lluw",
-        "bd-333f"
+        "bd-333f",
+        "bd-gvb6"
       ],
       "governedBy": [
-        "terminal-manager"
+        "terminal-manager",
+        "coding-standards/cordova"
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "module-development.md"
+        "module-development.md",
+        "character-count-management.md"
       ]
     },
     "cli/src/commands/__tests__/gui-repo-filtering.test.ts": {
@@ -7036,7 +7141,8 @@
         "bd-c9cp",
         "bd-k0z6",
         "bd-0fyb",
-        "bd-xjv0"
+        "bd-xjv0",
+        "bd-gvb6"
       ],
       "governedBy": [
         "terminal-manager",
@@ -7045,7 +7151,8 @@
         "automatic-module-context",
         "coding-standards/aws",
         "coding-standards/azure",
-        "coding-standards/google-cloud"
+        "coding-standards/google-cloud",
+        "coding-standards/cordova"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -8031,7 +8138,8 @@
         "bd-0fyb",
         "bd-4kul",
         "bd-u9tg",
-        "bd-xjv0"
+        "bd-xjv0",
+        "bd-gvb6"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -8066,7 +8174,8 @@
         "coding-standards/rust",
         "coding-standards/aws",
         "coding-standards/azure",
-        "coding-standards/google-cloud"
+        "coding-standards/google-cloud",
+        "coding-standards/cordova"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -8612,7 +8721,8 @@
         "bd-k0z6",
         "bd-0fyb",
         "bd-4kul",
-        "bd-xjv0"
+        "bd-xjv0",
+        "bd-gvb6"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8643,7 +8753,8 @@
         "coding-standards/rust",
         "coding-standards/aws",
         "coding-standards/azure",
-        "coding-standards/google-cloud"
+        "coding-standards/google-cloud",
+        "coding-standards/cordova"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -8651,10 +8762,11 @@
         "character-count-management.md",
         "augment-extensions-workflow.md",
         "coordination-system.md"
-      ]
+      ],
+      "createdBy": "bd-gvb6"
     },
     "README.md": {
-      "createdBy": null,
+      "createdBy": "bd-gvb6",
       "modifiedBy": [
         "bd-6dd52bd3",
         "bd-03ab60a1",
@@ -8695,7 +8807,8 @@
         "bd-k0z6",
         "bd-0fyb",
         "bd-4kul",
-        "bd-xjv0"
+        "bd-xjv0",
+        "bd-gvb6"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8712,7 +8825,8 @@
         "coding-standards/rust",
         "coding-standards/aws",
         "coding-standards/azure",
-        "coding-standards/google-cloud"
+        "coding-standards/google-cloud",
+        "coding-standards/cordova"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9240,7 +9354,7 @@
       ]
     },
     "modules.md": {
-      "createdBy": null,
+      "createdBy": "bd-gvb6",
       "modifiedBy": [
         "bd-a51d89bc",
         "bd-b51a",
@@ -9262,7 +9376,8 @@
         "bd-k0z6",
         "bd-0fyb",
         "bd-4kul",
-        "bd-xjv0"
+        "bd-xjv0",
+        "bd-gvb6"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9275,7 +9390,8 @@
         "automatic-module-context",
         "coding-standards/aws",
         "coding-standards/azure",
-        "coding-standards/google-cloud"
+        "coding-standards/google-cloud",
+        "coding-standards/cordova"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9284,7 +9400,7 @@
       ]
     },
     "cli/MODULES.md": {
-      "createdBy": null,
+      "createdBy": "bd-gvb6",
       "modifiedBy": [
         "bd-a51d89bc",
         "bd-b51a",
@@ -9305,7 +9421,8 @@
         "bd-u5h9",
         "bd-k0z6",
         "bd-0fyb",
-        "bd-xjv0"
+        "bd-xjv0",
+        "bd-gvb6"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9318,7 +9435,8 @@
         "automatic-module-context",
         "coding-standards/aws",
         "coding-standards/azure",
-        "coding-standards/google-cloud"
+        "coding-standards/google-cloud",
+        "coding-standards/cordova"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9804,7 +9922,8 @@
         "bd-0wh3",
         "bd-c9cp",
         "bd-k0z6",
-        "bd-0fyb"
+        "bd-0fyb",
+        "bd-gvb6"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -9812,7 +9931,8 @@
         "coding-standards/rust",
         "automatic-module-context",
         "coding-standards/aws",
-        "coding-standards/azure"
+        "coding-standards/azure",
+        "coding-standards/cordova"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10638,19 +10758,22 @@
         "bd-rx6f",
         "bd-k0z6",
         "bd-0fyb",
-        "bd-xjv0"
+        "bd-xjv0",
+        "bd-gvb6"
       ],
       "governedBy": [
         "coding-standards/django-standards",
         "coding-standards/aws",
         "coding-standards/azure",
-        "coding-standards/google-cloud"
+        "coding-standards/google-cloud",
+        "coding-standards/cordova"
       ],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
         "character-count-management.md"
-      ]
+      ],
+      "createdBy": "bd-gvb6"
     },
     "openspec/specs/coding-standards/django-standards.md": {
       "createdBy": "bd-rx6f",
@@ -14423,6 +14546,342 @@
       ],
       "governedBy": [
         "coding-standards/google-cloud"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cordova/module.json": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cordova/metadata.json": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cordova/README.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cordova/CHANGELOG.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cordova/sources.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cordova/rules/01-project-structure-and-cli.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cordova/rules/02-platform-compatibility-and-builds.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cordova/rules/03-bridge-events-and-lifecycle.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cordova/rules/04-plugin-selection-and-permissions.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cordova/rules/05-webview-content-security.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cordova/rules/06-testing-accessibility-and-diagnostics.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cordova/rules/07-release-and-signing.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cordova/examples/README.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cordova/examples/www/js/lifecycle-state.js": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/cordova/examples/decision/platform-validation-matrix.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "cli/src/commands/__tests__/cordova-module.integration.test.ts": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/specs/coding-standards/cordova/spec.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/.openspec.yaml": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/README.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/design.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/proposal.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/tasks.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/specs/coding-standards/cordova/spec.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-gvb6",
+      "modifiedBy": [
+        "bd-gvb6"
+      ],
+      "governedBy": [
+        "coding-standards/cordova"
       ],
       "rulesApplied": [
         "module-development.md",

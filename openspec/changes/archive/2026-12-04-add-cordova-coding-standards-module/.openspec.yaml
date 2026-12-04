@@ -1,0 +1,5 @@
+schema: spec-driven
+created: 2026-12-04
+goal: Deliver a complete Cordova standards module with sourced rules, safe
+  examples, exact metadata, catalog entries, and focused discovery, GUI, and
+  package regression coverage.

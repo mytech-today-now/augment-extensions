@@ -1,0 +1,55 @@
+{
+  "name": "cordova-standards",
+  "version": "1.0.0",
+  "displayName": "Apache Cordova Coding Standards",
+  "description": "Project-agnostic Apache Cordova guidance for project structure, platform builds, the WebView bridge, plugins, security, testing, accessibility, and release delivery.",
+  "type": "coding-standards",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "cordova",
+    "apache cordova",
+    "apache-cordova",
+    "cordova cli",
+    "cordova platform",
+    "cordova-android",
+    "cordova-ios",
+    "cordova-browser",
+    "cordova plugins",
+    "cordova config.xml",
+    "hybrid mobile app",
+    "webview native bridge",
+    "mobile application security",
+    "mobile app testing",
+    "device permissions",
+    "mobile accessibility"
+  ],
+  "files": [
+    "module.json",
+    "metadata.json",
+    "README.md",
+    "CHANGELOG.md",
+    "sources.md",
+    "rules/01-project-structure-and-cli.md",
+    "rules/02-platform-compatibility-and-builds.md",
+    "rules/03-bridge-events-and-lifecycle.md",
+    "rules/04-plugin-selection-and-permissions.md",
+    "rules/05-webview-content-security.md",
+    "rules/06-testing-accessibility-and-diagnostics.md",
+    "rules/07-release-and-signing.md",
+    "examples/README.md",
+    "examples/www/js/lifecycle-state.js",
+    "examples/decision/platform-validation-matrix.md"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 42298,
+    "priority": "high",
+    "category": "coding-standards",
+    "autoLoad": false
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  }
+}

@@ -26,6 +26,12 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Scope**: Cross-language Google Cloud guidance for resource hierarchy, IAM, workload identity, API reliability, data protection, resilience, infrastructure changes, observability, and cost.
 - **Contents**: Six focused rules and static Terraform examples for scoped project IAM and private Cloud Storage. Google Cloud remains a platform capability with no programming-language mapping. GCS is a search alias, not a separate Storage-only module.
 
+### [Apache Cordova Coding Standards](./cordova/spec.md)
+- **Module**: `augment-extensions/coding-standards/cordova/`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic Cordova CLI and project structure, platform and toolchain compatibility, native bridge and app lifecycle, plugins and permissions, WebView content security, testing and diagnostics, and signing.
+- **Contents**: Seven focused rules, official references checked on 2026-12-04, a lifecycle code example, and a platform validation matrix. Cordova is a framework with no programming-language mapping.
+
 ### [Django Coding Standards](./django-standards.md)
 - **Module**: `augment-extensions/coding-standards/django/`
 - **Version**: 1.0.0

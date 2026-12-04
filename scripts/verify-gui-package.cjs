@@ -11,8 +11,9 @@ const rustId = 'coding-standards/rust';
 const awsId = 'coding-standards/aws';
 const azureId = 'coding-standards/azure';
 const googleCloudId = 'coding-standards/google-cloud';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId];
-const requestedCodingStandards = ['coding-standards/aws', googleCloudId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/django', 'coding-standards/fortran', 'coding-standards/java', 'coding-standards/jest', 'coding-standards/playwright', rustId, 'coding-standards/spring', 'coding-standards/swift'];
+const cordovaId = 'coding-standards/cordova';
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId];
+const requestedCodingStandards = ['coding-standards/aws', cordovaId, googleCloudId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/django', 'coding-standards/fortran', 'coding-standards/java', 'coding-standards/jest', 'coding-standards/playwright', rustId, 'coding-standards/spring', 'coding-standards/swift'];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
 function check(name, callback) { const value = callback(); checks.push(name); return value; }
@@ -88,7 +89,7 @@ async function verify(consumer, packageRoot) {
   });
   const listed = check('recent canonical additions packaged and discoverable', () => JSON.parse(command(['list', '--json']).stdout));
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
-  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId]]) {
+  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId]]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
   }
   const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
@@ -254,6 +255,32 @@ async function verify(consumer, packageRoot) {
     assert(command(['show', googleCloudId, 'rules/02-authentication-and-api-reliability.md', '--format', 'text']).stdout.includes('Application Default Credentials'));
     assert(command(['show', googleCloudId, 'examples/iam/project-log-writer.tf', '--format', 'text']).stdout.includes('roles/logging.logWriter'));
     assert(command(['show', googleCloudId, 'examples/storage/private-object-ingest.tf', '--format', 'text']).stdout.includes('public_access_prevention'));
+  });
+  check('installed Cordova metadata, every GUI asset, aliases, validation, and examples survive packaging', () => {
+    const cordova = discoverModules().find(module => module.fullName === cordovaId);
+    assert(cordova, 'Packaged Cordova module is missing');
+    const manifest = JSON.parse(fs.readFileSync(path.join(cordova.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(cordova.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'cordova-standards');
+    assert.strictEqual(manifest.displayName, 'Apache Cordova Coding Standards');
+    assert.strictEqual(manifest.language, undefined);
+    assert.strictEqual(manifest.augment.language, undefined);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.language, undefined);
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(cordova.path), manifest.augment.characterCount);
+    for (const file of manifest.files) assert(fs.statSync(path.join(cordova.path, file)).isFile(), `Unshipped Cordova file: ${file}`);
+    const assets = getGuiModuleAssets(cordova);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples|templates|schemas|scripts)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets, 'Packaged Cordova GUI assets differ from its full manifest inventory');
+    for (const asset of ['README.md', 'rules/01-project-structure-and-cli.md', 'rules/05-webview-content-security.md',
+      'rules/07-release-and-signing.md', 'examples/README.md', 'examples/www/js/lifecycle-state.js',
+      'examples/decision/platform-validation-matrix.md']) assert(assets.includes(asset), `Missing packaged Cordova GUI asset ${asset}`);
+    assert(command(['validate', cordovaId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', cordovaId, 'README.md', '--format', 'text']).stdout.includes('# Apache Cordova Coding Standards'));
+    assert(command(['show', cordovaId, 'rules/05-webview-content-security.md', '--format', 'text']).stdout.includes('plugin-enabled WebView'));
+    assert(command(['show', cordovaId, 'examples/www/js/lifecycle-state.js', '--format', 'text']).stdout.includes('deviceready'));
   });
   check('packaged optional guidance, contracts and runtime assets are available', () => {
     const modules = discoverModules();
@@ -791,8 +818,16 @@ async function verifyTarball(tarball, additionalNode) {
   const results = [];
   for (const executable of [process.execPath, additionalNode && path.resolve(additionalNode)].filter(Boolean)) {
     const consumer = path.join(workspace, `project unicodé ${results.length}`); fs.mkdirSync(consumer);
-    const result = cp.spawnSync(executable, [__filename, '--consumer', consumer, packageRoot], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 180000, maxBuffer: 10485760 });
-    if (result.status !== 0) throw new Error(`Packed GUI consumer failed: ${result.stdout}\n${result.stderr}`);
+    const result = cp.spawnSync(executable, [__filename, '--consumer', consumer, packageRoot], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 300000, maxBuffer: 10485760 });
+    if (result.status !== 0) {
+      const failure = [
+        `status=${result.status}; signal=${result.signal || '(none)'}`,
+        result.error ? `spawnError=${result.error.code || '(unknown)'}: ${result.error.message}` : '',
+        result.stderr,
+        result.stdout
+      ].filter(Boolean).join('\n');
+      throw new Error(`Packed GUI consumer failed:\n${failure}`);
+    }
     const lines = result.stdout.trim().split(/\r?\n/);
     results.push(JSON.parse(lines[lines.length - 1]));
   }

@@ -380,15 +380,23 @@ Every command below is implemented by the `augx` binary shipped from `cli/`. Fla
 
 #### `augx init`
 
-Initialize Augment Extensions in the current project. Creates `.augment/extensions.json`, installs the `.augment/rules/character-count-management.md` and `.augment/rules/no-em-dash.md` rules, generates `.augment/COMMAND_HELP.md` with help text for the detected workflow tools, and (when `.beads/` is present) wires Beads integration. Interactive init also offers optional Jev setup after base initialization.
+Initialize Augment Extensions in the current project. Creates `.augment/extensions.json`, installs the `.augment/rules/character-count-management.md` and `.augment/rules/no-em-dash.md` rules, and generates `.augment/COMMAND_HELP.md` for Augx plus the integrations detected from repository files. Beads is detected from `.beads/` and OpenSpec from `openspec/`; globally installed commands alone do not enable either integration. Interactive init also offers optional Jev setup after base initialization.
 
 ```bash
 augx init                          # interactive
 augx init -y                       # accept optional-rule defaults, skip Jev without consent
 augx init --no-optional-rules      # skip optional-rule prompts; Jev remains separate
 augx init --from-submodule         # initialize when augment-extensions/ is a git submodule
-augx init beads                    # nested subcommand: stand up Beads task tracking
+augx init beads                    # initialize only Beads project files
+augx init Beads                    # same Beads mode, case-insensitive
+augx init openspec                 # initialize only OpenSpec
+augx init OpenSpec                 # same OpenSpec mode, case-insensitive
+augx init open spec                # accepted two-word OpenSpec alias
+augx init Open Spec                # two-word alias, case-insensitive
+augx init OPENSPEC                 # OpenSpec mode, case-insensitive
 ```
+
+The explicit Beads mode creates only missing Beads files, `scripts/completed.jsonl`, and prints Beads next steps. The OpenSpec mode runs the installed `openspec init --tools none --scope project --no-animation` command only when `openspec/` is absent, then shows where to find its project guidance. Augx does not install either tool. These explicit modes do not rerun core Augx setup or the other integration.
 
 #### `augx self-remove`
 
@@ -730,7 +738,7 @@ Open **Jev / TypeSafe Decision Workflow** for setup planning, explicit installat
 
 ### Help reference
 
-After `augx init`, the file `.augment/COMMAND_HELP.md` is regenerated and contains the comprehensive help text for every workflow tool detected in the project (Augx, Beads, OpenSpec). Agents and humans can read it without invoking any command. It is regenerated each time `augx init` runs.
+After `augx init`, `.augment/COMMAND_HELP.md` contains help text for Augx and whichever Beads or OpenSpec repository directories are present. It does not infer project integrations from globally installed commands. Augx refreshes the file only while its generated-content ownership hash is intact. An edited or unmarked existing file is preserved with a warning.
 
 ## Cross-Platform Distribution
 

@@ -109,84 +109,14 @@ contextCommand
   .requiredOption('--host <host>', 'Host: codex or claude-code')
   .action(contextRefreshCommand);
 
-// Init command with subcommands
+// Init command. The variadic argument supports the two-word OpenSpec alias.
 const initCmd = program
-  .command('init')
-  .description('Initialize Augment Extensions and offer optional Jev setup (includes Beads integration if .beads/ exists)')
+  .command('init [integration...]')
+  .description('Initialize Augment Extensions, or only Beads or OpenSpec (openspec, open spec; names are case-insensitive)')
   .option('--from-submodule', 'Initialize from existing submodule')
   .option('-y, --yes', 'Accept optional-rule defaults; does not enable Jev or provider access (non-interactive)')
   .option('--no-optional-rules', 'Skip optional-rule prompts; Jev onboarding remains separate')
-  .action(initCommand);
-
-// Init beads subcommand
-initCmd
-  .command('beads')
-  .description('Initialize Beads task tracking in current project')
-  .action(() => {
-    const fs = require('fs');
-    const path = require('path');
-    const chalk = require('chalk');
-
-    console.log(chalk.blue('\nðŸ“‹ Initializing Beads task tracking...\n'));
-
-    const beadsDir = path.join(process.cwd(), '.beads');
-    const beadsIssuesPath = path.join(beadsDir, 'issues.jsonl');
-    const beadsConfigPath = path.join(beadsDir, 'config.json');
-    const scriptsDir = path.join(process.cwd(), 'scripts');
-    const completedPath = path.join(scriptsDir, 'completed.jsonl');
-
-    // Create .beads directory
-    if (!fs.existsSync(beadsDir)) {
-      fs.mkdirSync(beadsDir, { recursive: true });
-      console.log(chalk.green('âœ“ Created .beads directory'));
-    } else {
-      console.log(chalk.gray('â€¢ .beads directory already exists'));
-    }
-
-    // Create issues.jsonl
-    if (!fs.existsSync(beadsIssuesPath)) {
-      fs.writeFileSync(beadsIssuesPath, '', 'utf-8');
-      console.log(chalk.green('âœ“ Created .beads/issues.jsonl'));
-    } else {
-      console.log(chalk.gray('â€¢ .beads/issues.jsonl already exists'));
-    }
-
-    // Create config.json
-    if (!fs.existsSync(beadsConfigPath)) {
-      const beadsConfig = {
-        version: '1.0.0',
-        project: path.basename(process.cwd()),
-        created: new Date().toISOString()
-      };
-      fs.writeFileSync(beadsConfigPath, JSON.stringify(beadsConfig, null, 2), 'utf-8');
-      console.log(chalk.green('âœ“ Created .beads/config.json'));
-    } else {
-      console.log(chalk.gray('â€¢ .beads/config.json already exists'));
-    }
-
-    // Create scripts directory
-    if (!fs.existsSync(scriptsDir)) {
-      fs.mkdirSync(scriptsDir, { recursive: true });
-      console.log(chalk.green('âœ“ Created scripts directory'));
-    } else {
-      console.log(chalk.gray('â€¢ scripts directory already exists'));
-    }
-
-    // Create completed.jsonl
-    if (!fs.existsSync(completedPath)) {
-      fs.writeFileSync(completedPath, '', 'utf-8');
-      console.log(chalk.green('âœ“ Created scripts/completed.jsonl'));
-    } else {
-      console.log(chalk.gray('â€¢ scripts/completed.jsonl already exists'));
-    }
-
-    console.log(chalk.green('\nâœ“ Beads initialization complete!\n'));
-    console.log(chalk.gray('Next steps:'));
-    console.log(chalk.cyan('  â€¢ Create tasks: bd create "Task title" -p 1'));
-    console.log(chalk.cyan('  â€¢ List tasks: bd list'));
-    console.log(chalk.cyan('  â€¢ Close tasks: bd close <task-id>'));
-    console.log(chalk.cyan('  â€¢ View completed: augx show completed\n'));
-  });
+  .action((integrationArgs: string[] | undefined) => initCommand(initCmd.opts(), integrationArgs));
 
 program
   .command('gui')

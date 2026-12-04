@@ -6,6 +6,7 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
+import { createHash } from 'crypto';
 import {
   captureCommand,
   CommandCaptureError,
@@ -39,6 +40,24 @@ const DEFAULT_TOOLS: Tool[] = [
   { name: 'OpenSpec', command: 'openspec', directory: 'openspec' },
   { name: 'Augx', command: 'augx', directory: '.augment' }
 ];
+
+const GENERATED_HELP_MARKER = '<!-- augx-generated:command-help sha256:';
+
+function renderOwnedCommandHelp(markdown: string): string {
+  const body = markdown.replace(/\r\n?/g, '\n');
+  const hash = createHash('sha256').update(body, 'utf8').digest('hex');
+  return `${GENERATED_HELP_MARKER}${hash} -->\n${body}`;
+}
+
+function hasIntactCommandHelpMarker(content: string): boolean {
+  const normalized = content.replace(/\r\n?/g, '\n');
+  const match = normalized.match(/^<!-- augx-generated:command-help sha256:([0-9a-f]{64}) -->\n/);
+  if (!match) return false;
+
+  const body = normalized.slice(match[0].length);
+  const actualHash = createHash('sha256').update(body, 'utf8').digest('hex');
+  return actualHash === match[1];
+}
 
 /**
  * Subcommand detection patterns
@@ -397,21 +416,31 @@ export async function extractCommandHelp(
   // Generate Markdown
   console.log('\n📝 Generating Markdown output...');
   const markdown = generateMarkdown(helpMap);
+  const ownedMarkdown = renderOwnedCommandHelp(markdown);
 
   // Write to file if output path provided
   if (outputPath) {
     const fullPath = path.join(repoRoot, outputPath);
     const dir = path.dirname(fullPath);
 
+    if (fs.existsSync(fullPath)) {
+      const existing = fs.readFileSync(fullPath, 'utf8');
+      if (!hasIntactCommandHelpMarker(existing)) {
+        throw new Error(
+          'Existing command help has no intact Augx ownership marker; the file was preserved. Move it or restore its generated contents before rerunning `augx init`.'
+        );
+      }
+    }
+
     // Ensure directory exists
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
 
-    fs.writeFileSync(fullPath, markdown, 'utf8');
+    fs.writeFileSync(fullPath, ownedMarkdown, 'utf8');
     console.log(`✅ Command help reference generated: ${outputPath}`);
   }
 
-  return markdown;
+  return ownedMarkdown;
 }
 

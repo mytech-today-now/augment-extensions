@@ -50,13 +50,15 @@ Each module contains:
 - `augx show linked` - Show all linked modules
 - `augx show all` - Show all available modules
 - `augx search <term>` - Search for modules
+- `augx init beads` - Initialize only Beads project files
+- `augx init openspec` - Initialize only OpenSpec; `OpenSpec`, `OPENSPEC`, `open spec`, and `Open Spec` are accepted
 - `augx update` - Update all linked modules
 - `augx version` - Show CLI version (`augx --version`, `augx -V`, and `augx --v` also work)
 - `augx --help` - Show CLI help (`augx -h` and `augx --h` also work on Linux and Windows)
 
 ### Command Help Reference
 
-When `augx init` is run, the CLI automatically generates `.augment/COMMAND_HELP.md` containing comprehensive help documentation for all detected workflow tools (Beads, OpenSpec, Augx).
+When plain `augx init` is run, the CLI generates `.augment/COMMAND_HELP.md` for Augx and any integrations detected from repository-local files: `.beads/` for Beads and `openspec/` for OpenSpec. A globally installed executable alone does not enable an integration. An existing command-help file is refreshed only when its Augx ownership hash is intact; edited or unmarked files are preserved.
 
 **For AI Agents:**
 
@@ -80,7 +82,7 @@ bd create "Implement feature X" -p 1
 
 **Benefits:**
 - **No trial-and-error**: AI agents know exact command syntax before execution
-- **Always current**: Regenerated on `augx init` to reflect latest tool versions
+- **Refreshable**: Regenerated on `augx init` while its ownership hash remains intact
 - **Comprehensive**: Includes main commands and all subcommands (up to 3 levels deep)
 - **Multi-tool**: Single reference for all workflow tools in the project
 

@@ -9,14 +9,16 @@ import {
   installNoEmojiRule,
   InstallRulesResult
 } from '../utils/install-rules';
-import { extractCommandHelp } from '../utils/extractCommandHelp';
+import { detectTools, extractCommandHelp } from '../utils/extractCommandHelp';
 import { getInteractivePrompt, type InteractivePrompt } from '../utils/interactive-prompt';
 import { runJevInitOnboarding } from '../utils/init-jev';
+import { initializeOpenSpecProject } from '../utils/init-integrations';
 import { CommandCaptureError } from '../utils/process';
 
 interface InitOptions {
   fromSubmodule?: boolean;
   yes?: boolean;
+  integration?: string[];
   // Commander maps `--no-optional-rules` to `optionalRules: false`;
   // when the flag is omitted the value is `true` (default).
   optionalRules?: boolean;
@@ -33,6 +35,17 @@ interface OptionalRuleSpec {
 
 const INIT_PROMPT_UNAVAILABLE_MESSAGE =
   'Interactive prompts are unavailable in this terminal. Re-run `augx init` from an interactive TTY.';
+
+export type InitIntegration = 'beads' | 'openspec';
+
+export function parseInitIntegration(args: string[] | undefined): InitIntegration | null {
+  if (!args || args.length === 0) return null;
+
+  const normalized = args.join(' ').trim().toLowerCase().replace(/\s+/g, ' ');
+  if (normalized === 'beads') return 'beads';
+  if (normalized === 'openspec' || normalized === 'open spec') return 'openspec';
+  return null;
+}
 
 const OPTIONAL_RULES: OptionalRuleSpec[] = [
   {
@@ -113,7 +126,90 @@ async function maybeInstallOptionalRules(
   }
 }
 
-export async function initCommand(options: InitOptions): Promise<void> {
+function initializeBeadsFiles(targetDir: string): void {
+  const beadsDir = path.join(targetDir, '.beads');
+  const beadsIssuesPath = path.join(beadsDir, 'issues.jsonl');
+  const beadsConfigPath = path.join(beadsDir, 'config.json');
+  const scriptsDir = path.join(targetDir, 'scripts');
+  const completedPath = path.join(scriptsDir, 'completed.jsonl');
+
+  if (!fs.existsSync(beadsDir)) {
+    fs.mkdirSync(beadsDir, { recursive: true });
+    console.log(chalk.green('✓ Created .beads directory'));
+  }
+
+  if (!fs.existsSync(beadsIssuesPath)) {
+    fs.writeFileSync(beadsIssuesPath, '', 'utf-8');
+    console.log(chalk.green('✓ Created .beads/issues.jsonl'));
+  }
+
+  if (!fs.existsSync(beadsConfigPath)) {
+    const beadsConfig = {
+      version: '1.0.0',
+      project: path.basename(targetDir),
+      created: new Date().toISOString()
+    };
+    fs.writeFileSync(beadsConfigPath, JSON.stringify(beadsConfig, null, 2), 'utf-8');
+    console.log(chalk.green('✓ Created .beads/config.json'));
+  }
+
+  if (!fs.existsSync(scriptsDir)) {
+    fs.mkdirSync(scriptsDir, { recursive: true });
+    console.log(chalk.green('✓ Created scripts directory'));
+  }
+
+  if (!fs.existsSync(completedPath)) {
+    fs.writeFileSync(completedPath, '', 'utf-8');
+    console.log(chalk.green('✓ Created scripts/completed.jsonl'));
+  }
+}
+
+async function initIntegration(integration: InitIntegration, targetDir: string): Promise<void> {
+  if (integration === 'beads') {
+    console.log(chalk.bold.blue('\n📋 Initializing Beads integration\n'));
+    initializeBeadsFiles(targetDir);
+    console.log(chalk.green('✓ Beads initialization complete. Existing files were preserved.'));
+    console.log(chalk.gray('Next steps:'));
+    console.log(chalk.cyan('  • Create tasks: bd create "Task title" -p 1'));
+    console.log(chalk.cyan('  • List tasks: bd list'));
+    console.log(chalk.cyan('  • Close tasks: bd close <task-id>'));
+    console.log(chalk.cyan('  • View completed: augx show completed\n'));
+    return;
+  }
+
+  const openspecDir = path.join(targetDir, 'openspec');
+  if (fs.existsSync(openspecDir)) {
+    console.log(chalk.gray('OpenSpec is already present. Existing OpenSpec files were preserved.'));
+    console.log(chalk.gray('OpenSpec project guidance is in openspec/. Run `openspec --help` for available commands.'));
+    return;
+  }
+
+  console.log(chalk.bold.blue('\n📋 Initializing OpenSpec integration\n'));
+  await initializeOpenSpecProject(targetDir);
+  console.log(chalk.green('✓ OpenSpec initialization complete.'));
+  console.log(chalk.gray('OpenSpec project guidance is in openspec/. Run `openspec --help` for available commands.'));
+}
+
+export async function initCommand(options: InitOptions, integrationArgs = options.integration): Promise<void> {
+  const targetDir = process.cwd();
+  if (integrationArgs && integrationArgs.length > 0) {
+    const integration = parseInitIntegration(integrationArgs);
+    if (!integration) {
+      console.error(chalk.red('Unknown init integration. Use `augx init beads`, `augx init openspec`, or `augx init open spec`.'));
+      process.exitCode = 1;
+      return;
+    }
+
+    try {
+      await initIntegration(integration, targetDir);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(chalk.red(message));
+      process.exitCode = 1;
+    }
+    return;
+  }
+
   console.log(chalk.bold.blue('\n🚀 Initializing Augment Extensions\n'));
 
   try {
@@ -121,7 +217,7 @@ export async function initCommand(options: InitOptions): Promise<void> {
     const augmentDir = path.join(process.cwd(), '.augment');
     const extensionsConfig = path.join(augmentDir, 'extensions.json');
     const hasExistingConfig = fs.existsSync(extensionsConfig);
-    const needsPromptSupport = hasExistingConfig || (!options.yes && options.optionalRules !== false);
+    const needsPromptSupport = (!options.yes && hasExistingConfig) || (!options.yes && options.optionalRules !== false);
     const promptApi = needsPromptSupport || !options.yes ? await getInteractivePrompt() : null;
 
     if (needsPromptSupport && !promptApi) {
@@ -130,7 +226,8 @@ export async function initCommand(options: InitOptions): Promise<void> {
       return;
     }
 
-    if (hasExistingConfig) {
+    let overwriteExistingConfig = false;
+    if (hasExistingConfig && !options.yes) {
       const { overwrite } = await promptApi!.prompt([
         {
           type: 'confirm',
@@ -144,6 +241,9 @@ export async function initCommand(options: InitOptions): Promise<void> {
         console.log(chalk.yellow('Initialization cancelled.'));
         return;
       }
+      overwriteExistingConfig = true;
+    } else if (hasExistingConfig) {
+      console.log(chalk.gray('Existing extensions.json was retained (--yes does not overwrite project configuration).'));
     }
 
     // Create .augment directory if it doesn't exist
@@ -162,8 +262,10 @@ export async function initCommand(options: InitOptions): Promise<void> {
       }
     };
 
-    fs.writeFileSync(extensionsConfig, JSON.stringify(config, null, 2));
-    console.log(chalk.green('✓ Created extensions.json'));
+    if (!hasExistingConfig || overwriteExistingConfig) {
+      fs.writeFileSync(extensionsConfig, JSON.stringify(config, null, 2));
+      console.log(chalk.green(hasExistingConfig ? '✓ Recreated extensions.json' : '✓ Created extensions.json'));
+    }
 
     // Update or create AGENTS.md
     const agentsPath = path.join(process.cwd(), 'AGENTS.md');
@@ -247,7 +349,7 @@ Check \`.augment/extensions.json\` for currently linked modules.
     console.log(chalk.blue('\n📖 Extracting command help for workflow tools...\n'));
     try {
       const helpOutputPath = '.augment/COMMAND_HELP.md';
-      await extractCommandHelp(process.cwd(), helpOutputPath);
+      await extractCommandHelp(process.cwd(), helpOutputPath, detectTools(process.cwd()));
       console.log(chalk.green('✓ Command help reference generated'));
     } catch (error: any) {
       const message = error instanceof CommandCaptureError
@@ -257,53 +359,15 @@ Check \`.augment/extensions.json\` for currently linked modules.
       console.log(chalk.gray('You can manually run: augx extract-help'));
     }
 
-    // Initialize .beads directory and completed.jsonl
+    // Configure Beads only when this project already contains Beads artifacts.
     const beadsDir = path.join(process.cwd(), '.beads');
     const beadsIssuesPath = path.join(beadsDir, 'issues.jsonl');
-    const beadsConfigPath = path.join(beadsDir, 'config.json');
 
-    // Check if Beads should be initialized (either .beads exists or issues.jsonl exists)
     const shouldInitBeads = fs.existsSync(beadsDir) || fs.existsSync(beadsIssuesPath);
 
     if (shouldInitBeads) {
       console.log(chalk.blue('\n📋 Initializing Beads integration...\n'));
-
-      // Create .beads directory if it doesn't exist
-      if (!fs.existsSync(beadsDir)) {
-        fs.mkdirSync(beadsDir, { recursive: true });
-        console.log(chalk.green('✓ Created .beads directory'));
-      }
-
-      // Create issues.jsonl if it doesn't exist
-      if (!fs.existsSync(beadsIssuesPath)) {
-        fs.writeFileSync(beadsIssuesPath, '', 'utf-8');
-        console.log(chalk.green('✓ Created .beads/issues.jsonl'));
-      }
-
-      // Create config.json if it doesn't exist
-      if (!fs.existsSync(beadsConfigPath)) {
-        const beadsConfig = {
-          version: '1.0.0',
-          project: path.basename(process.cwd()),
-          created: new Date().toISOString()
-        };
-        fs.writeFileSync(beadsConfigPath, JSON.stringify(beadsConfig, null, 2), 'utf-8');
-        console.log(chalk.green('✓ Created .beads/config.json'));
-      }
-
-      // Create scripts directory if it doesn't exist
-      const scriptsDir = path.join(process.cwd(), 'scripts');
-      if (!fs.existsSync(scriptsDir)) {
-        fs.mkdirSync(scriptsDir, { recursive: true });
-        console.log(chalk.green('✓ Created scripts directory'));
-      }
-
-      // Create completed.jsonl if it doesn't exist
-      const completedPath = path.join(scriptsDir, 'completed.jsonl');
-      if (!fs.existsSync(completedPath)) {
-        fs.writeFileSync(completedPath, '', 'utf-8');
-        console.log(chalk.green('✓ Created scripts/completed.jsonl'));
-      }
+      initializeBeadsFiles(process.cwd());
     }
 
     // Optional Jev gates run after base initialization and cannot block it.

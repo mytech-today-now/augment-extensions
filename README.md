@@ -2,7 +2,7 @@
 
 **Reusable augmentation modules for Augment Code AI, with cross-platform distribution to Claude Code, Cursor, Windsurf, and GitHub Copilot.**
 
-[![Version](https://img.shields.io/badge/version-3.7.2-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.7.3-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
@@ -10,7 +10,7 @@ Augment Extensions is the structural layer between your rule modules and the AI 
 
 The repository exists because rule content for AI agents has outgrown the surfaces individual tools provide. Each tool reserves a small budget for instructions the agent sees before it reasons about your code. Augment Code allocates roughly 49,400 characters to `.augment/`. Cursor, Windsurf, Copilot, and Claude Code each have their own constraints. The modules here live outside those budgets, are loaded on demand, and are emitted into the tool-native shapes those budgets expect, so the same module set can drive every tool without manual duplication.
 
-Current version: **3.7.2**. This patch makes `augx update` report persisted successes, unchanged modules, skipped pins, and failures accurately. A partial update keeps successful saved changes, gives safe failure reasons and targeted retry guidance, and exits nonzero while failures remain. See the [3.7.2 release notes](CHANGELOG.md#372---2026-12-03) and [3.7.1 release notes](CHANGELOG.md#371---2026-12-03) for the Vitest 4 coverage gate introduced in the previous patch.
+Current version: **3.7.3**. This patch adds Rust coding standards with a dependency-free Rust 2021 example declaring Rust 1.70, automatic Rust source context, and CLI, GUI and package integration. It also includes the Playwright standards module, updates Beads storage guidance, and stops tracking machine-specific host hooks. See the [3.7.3 release notes](CHANGELOG.md#373---2026-12-04), [3.7.2 release notes](CHANGELOG.md#372---2026-12-03), and [3.7.1 release notes](CHANGELOG.md#371---2026-12-03).
 
 Optional, guided Jev / TypeSafe setup remains available through interactive `augx init`. The [3.6.1 release notes](CHANGELOG.md#361---2026-11-28) describe the company information added to the terminal manager's Exit message.
 
@@ -21,6 +21,7 @@ Optional, guided Jev / TypeSafe setup remains available through interactive `aug
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
+- [What's New in 3.7.3](#whats-new-in-373)
 - [What's New in 3.7.2](#whats-new-in-372)
 - [What's New in 3.7.1](#whats-new-in-371)
 - [What's New in 3.6.1](#whats-new-in-361)
@@ -188,6 +189,12 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 ```
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
+
+### What's New in 3.7.3
+
+- **Rust Coding Standards** add ownership, API, error, safety, concurrency and testing guidance, plus a standard-library-only Rust 2021 example that declares Rust 1.70.
+- **Rust integration** adds automatic source context and synchronized catalog, CLI, GUI and package checks.
+- **Playwright and workflow updates** add browser testing guidance and examples, update Beads storage documentation, and stop tracking machine-specific host hook files.
 
 ### What's New in 3.7.2
 

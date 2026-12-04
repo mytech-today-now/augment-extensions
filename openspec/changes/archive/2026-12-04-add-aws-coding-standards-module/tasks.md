@@ -15,4 +15,4 @@
 
 - [x] 3.1 Update coordination records for the OpenSpec capability, Beads task `bd-k0z6`, module assets, tests, catalog, and package verifier.
 - [x] 3.2 Run focused tests and CLI checks, build, package consumer verification, catalog generation/check, OpenSpec validation, whitespace and no-em-dash scans; record unavailable checks accurately.
-- [ ] 3.3 Archive the OpenSpec change after its artifacts and implementation checks are complete, close the Beads task, sync Beads, and confirm the requested changes are committed and pushed.
+- [x] 3.3 Archive the OpenSpec change after its artifacts and implementation checks are complete, close the Beads task, sync Beads, and confirm the requested changes are committed and pushed.

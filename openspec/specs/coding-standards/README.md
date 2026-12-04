@@ -8,6 +8,12 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 
 ## Specifications
 
+### [AWS Coding Standards](./aws/spec.md)
+- **Module**: `augment-extensions/coding-standards/aws/`
+- **Version**: 1.0.0
+- **Scope**: Cross-language guidance for AWS identity, SDK use, data protection, resilience, infrastructure changes, operations, and cost.
+- **Contents**: Six focused rules and static IAM and CloudFormation examples. AWS remains a platform capability with no programming-language mapping.
+
 ### [Django Coding Standards](./django-standards.md)
 - **Module**: `augment-extensions/coding-standards/django/`
 - **Version**: 1.0.0

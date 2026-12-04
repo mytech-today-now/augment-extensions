@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-03T17:43:36.891Z",
+  "lastUpdated": "2026-12-04T20:08:28.147Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -1538,6 +1538,50 @@
         "tests/automatic-module-context.test.ts",
         ".augment/coordination.json"
       ]
+    },
+    "coding-standards/aws": {
+      "path": "openspec/specs/coding-standards/aws/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-k0z6"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/coding-standards/aws/CHANGELOG.md",
+        "augment-extensions/coding-standards/aws/examples/cloudformation/s3-ingest-bucket.yaml",
+        "augment-extensions/coding-standards/aws/examples/iam/scoped-s3-read.json",
+        "augment-extensions/coding-standards/aws/examples/README.md",
+        "augment-extensions/coding-standards/aws/metadata.json",
+        "augment-extensions/coding-standards/aws/module.json",
+        "augment-extensions/coding-standards/aws/README.md",
+        "augment-extensions/coding-standards/aws/rules/01-account-boundaries-and-identity.md",
+        "augment-extensions/coding-standards/aws/rules/02-sdk-and-api-patterns.md",
+        "augment-extensions/coding-standards/aws/rules/03-data-network-and-secrets.md",
+        "augment-extensions/coding-standards/aws/rules/04-resilience-and-recovery.md",
+        "augment-extensions/coding-standards/aws/rules/05-infrastructure-change-safety.md",
+        "augment-extensions/coding-standards/aws/rules/06-operations-cost-and-validation.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/aws-module.integration.test.ts",
+        "modules.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/aws/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/automatic-module-context.test.ts",
+        "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/.openspec.yaml",
+        "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/design.md",
+        "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/proposal.md",
+        "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/specs/coding-standards/aws/spec.md",
+        "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/tasks.md"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -4782,6 +4826,50 @@
         "openspec/specs/coding-standards/rust/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-k0z6": {
+      "title": "Add AWS coding standards module",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/aws"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/coding-standards/aws/CHANGELOG.md",
+        "augment-extensions/coding-standards/aws/examples/cloudformation/s3-ingest-bucket.yaml",
+        "augment-extensions/coding-standards/aws/examples/iam/scoped-s3-read.json",
+        "augment-extensions/coding-standards/aws/examples/README.md",
+        "augment-extensions/coding-standards/aws/metadata.json",
+        "augment-extensions/coding-standards/aws/module.json",
+        "augment-extensions/coding-standards/aws/README.md",
+        "augment-extensions/coding-standards/aws/rules/01-account-boundaries-and-identity.md",
+        "augment-extensions/coding-standards/aws/rules/02-sdk-and-api-patterns.md",
+        "augment-extensions/coding-standards/aws/rules/03-data-network-and-secrets.md",
+        "augment-extensions/coding-standards/aws/rules/04-resilience-and-recovery.md",
+        "augment-extensions/coding-standards/aws/rules/05-infrastructure-change-safety.md",
+        "augment-extensions/coding-standards/aws/rules/06-operations-cost-and-validation.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/aws-module.integration.test.ts",
+        "modules.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/aws/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/automatic-module-context.test.ts",
+        "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/.openspec.yaml",
+        "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/design.md",
+        "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/proposal.md",
+        "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/specs/coding-standards/aws/spec.md",
+        "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/tasks.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -4794,9 +4882,12 @@
         ],
         "specs": [
           "testing/functional-tests",
-          "augment-extensions/spec"
+          "augment-extensions/spec",
+          "coding-standards/aws"
         ],
-        "tasks": []
+        "tasks": [
+          "bd-k0z6"
+        ]
       },
       "priority": "high"
     },
@@ -4823,9 +4914,12 @@
           "cross-platform/export-command",
           "cross-platform/mirror-hook",
           "cross-platform/coordination-export-block",
-          "cross-platform/mcp-template"
+          "cross-platform/mcp-template",
+          "coding-standards/aws"
         ],
-        "tasks": []
+        "tasks": [
+          "bd-k0z6"
+        ]
       },
       "priority": "medium"
     },
@@ -4839,9 +4933,12 @@
           "cross-platform/export-command",
           "cross-platform/mirror-hook",
           "cross-platform/coordination-export-block",
-          "cross-platform/mcp-template"
+          "cross-platform/mcp-template",
+          "coding-standards/aws"
         ],
-        "tasks": []
+        "tasks": [
+          "bd-k0z6"
+        ]
       },
       "priority": "high"
     },
@@ -6718,13 +6815,15 @@
         "bd-wxm4",
         "bd-jc7t",
         "bd-333f",
-        "bd-c9cp"
+        "bd-c9cp",
+        "bd-k0z6"
       ],
       "governedBy": [
         "terminal-manager",
         "cli-version",
         "coding-standards/rust",
-        "automatic-module-context"
+        "automatic-module-context",
+        "coding-standards/aws"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -7704,7 +7803,8 @@
         "bd-zhgt",
         "bd-zo9n",
         "bd-5zpr",
-        "bd-u5h9"
+        "bd-u5h9",
+        "bd-k0z6"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -7736,7 +7836,8 @@
         "module-update-aggregate-outcome",
         "ci-release-validation-gate",
         "vitest-coverage-thresholds",
-        "coding-standards/rust"
+        "coding-standards/rust",
+        "coding-standards/aws"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -8277,7 +8378,8 @@
         "bd-zo9n",
         "bd-5zpr",
         "bd-c9cp",
-        "bd-u5h9"
+        "bd-u5h9",
+        "bd-k0z6"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8305,7 +8407,8 @@
         "module-update-aggregate-outcome",
         "ci-release-validation-gate",
         "vitest-coverage-thresholds",
-        "coding-standards/rust"
+        "coding-standards/rust",
+        "coding-standards/aws"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -8353,7 +8456,8 @@
         "bd-5zpr",
         "bd-km1j",
         "bd-c9cp",
-        "bd-u5h9"
+        "bd-u5h9",
+        "bd-k0z6"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8367,7 +8471,8 @@
         "mcp-config-integrity",
         "vitest-coverage-thresholds",
         "module-update-aggregate-outcome",
-        "coding-standards/rust"
+        "coding-standards/rust",
+        "coding-standards/aws"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -8913,7 +9018,8 @@
         "bd-wxm4",
         "bd-jc7t",
         "bd-c9cp",
-        "bd-u5h9"
+        "bd-u5h9",
+        "bd-k0z6"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8923,7 +9029,8 @@
         "jev-init-onboarding",
         "coding-standards/django-standards",
         "coding-standards/rust",
-        "automatic-module-context"
+        "automatic-module-context",
+        "coding-standards/aws"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -8950,7 +9057,8 @@
         "bd-wxm4",
         "bd-jc7t",
         "bd-c9cp",
-        "bd-u5h9"
+        "bd-u5h9",
+        "bd-k0z6"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8960,7 +9068,8 @@
         "jev-init-onboarding",
         "coding-standards/django-standards",
         "coding-standards/rust",
-        "automatic-module-context"
+        "automatic-module-context",
+        "coding-standards/aws"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9444,13 +9553,15 @@
         "bd-wxm4",
         "bd-jc7t",
         "bd-0wh3",
-        "bd-c9cp"
+        "bd-c9cp",
+        "bd-k0z6"
       ],
       "governedBy": [
         "workflows/agent-engineering",
         "workflows/decision-layer",
         "coding-standards/rust",
-        "automatic-module-context"
+        "automatic-module-context",
+        "coding-standards/aws"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9764,11 +9875,13 @@
       "modifiedBy": [
         "bd-fa9h",
         "bd-7u43",
-        "bd-c9cp"
+        "bd-c9cp",
+        "bd-k0z6"
       ],
       "governedBy": [
         "automatic-module-context",
-        "coding-standards/rust"
+        "coding-standards/rust",
+        "coding-standards/aws"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10271,10 +10384,12 @@
     },
     "openspec/specs/coding-standards/README.md": {
       "modifiedBy": [
-        "bd-rx6f"
+        "bd-rx6f",
+        "bd-k0z6"
       ],
       "governedBy": [
-        "coding-standards/django-standards"
+        "coding-standards/django-standards",
+        "coding-standards/aws"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -13174,6 +13289,286 @@
       "governedBy": [
         "coding-standards/rust",
         "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/aws/CHANGELOG.md": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/aws/examples/cloudformation/s3-ingest-bucket.yaml": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/aws/examples/iam/scoped-s3-read.json": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/aws/examples/README.md": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/aws/metadata.json": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/aws/module.json": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/aws/README.md": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/aws/rules/01-account-boundaries-and-identity.md": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/aws/rules/02-sdk-and-api-patterns.md": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/aws/rules/03-data-network-and-secrets.md": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/aws/rules/04-resilience-and-recovery.md": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/aws/rules/05-infrastructure-change-safety.md": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/aws/rules/06-operations-cost-and-validation.md": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "cli/src/commands/__tests__/aws-module.integration.test.ts": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/specs/coding-standards/aws/spec.md": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/.openspec.yaml": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/design.md": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/proposal.md": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/specs/coding-standards/aws/spec.md": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/tasks.md": {
+      "createdBy": "bd-k0z6",
+      "modifiedBy": [
+        "bd-k0z6"
+      ],
+      "governedBy": [
+        "coding-standards/aws"
       ],
       "rulesApplied": [
         "module-development.md",

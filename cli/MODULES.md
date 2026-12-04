@@ -17,6 +17,24 @@ augx link <module-name>
 
 ## Coding Standards
 
+### AWS Coding Standards
+- **Module**: `coding-standards/aws`
+- **Version**: 1.0.0
+- **Character Count**: ~35,195
+- **Description**: Cross-language AWS guidance for identity, SDK usage, data protection, resilience, infrastructure changes, operations, and cost.
+- **Contents**:
+  - 01 account boundaries and identity
+  - 02 sdk and api patterns
+  - 03 data network and secrets
+  - 04 resilience and recovery
+  - 05 infrastructure change safety
+  - 06 operations cost and validation
+
+**Usage**:
+```bash
+augx link coding-standards/aws
+```
+
 ### Bash Coding Standards
 - **Module**: `coding-standards/bash`
 - **Version**: 1.0.0
@@ -937,10 +955,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 55
-- **Coding Standards**: 23
+- **Total Modules**: 56
+- **Coding Standards**: 24
 - **Domain Rules**: 22
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,044,899
+- **Total Character Count**: ~4,080,094

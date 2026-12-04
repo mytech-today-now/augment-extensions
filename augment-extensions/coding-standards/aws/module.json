@@ -1,0 +1,51 @@
+{
+  "name": "aws-standards",
+  "version": "1.0.0",
+  "displayName": "AWS Coding Standards",
+  "description": "Cross-language AWS guidance for identity, SDK usage, data protection, resilience, infrastructure changes, operations, and cost.",
+  "type": "coding-standards",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "aws",
+    "amazon web services",
+    "amazon-web-services",
+    "aws-cloud",
+    "aws-security",
+    "iam",
+    "aws-sdk",
+    "cloudformation",
+    "infrastructure-as-code",
+    "least-privilege",
+    "well-architected",
+    "cloud-security",
+    "cloud-resilience",
+    "cost-optimization"
+  ],
+  "files": [
+    "module.json",
+    "metadata.json",
+    "README.md",
+    "CHANGELOG.md",
+    "rules/01-account-boundaries-and-identity.md",
+    "rules/02-sdk-and-api-patterns.md",
+    "rules/03-data-network-and-secrets.md",
+    "rules/04-resilience-and-recovery.md",
+    "rules/05-infrastructure-change-safety.md",
+    "rules/06-operations-cost-and-validation.md",
+    "examples/README.md",
+    "examples/iam/scoped-s3-read.json",
+    "examples/cloudformation/s3-ingest-bucket.yaml"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 35195,
+    "priority": "high",
+    "category": "coding-standards",
+    "autoLoad": false
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  }
+}

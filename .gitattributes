@@ -11,4 +11,5 @@ augment-extensions/coding-standards/swift/** text eol=lf
 augment-extensions/coding-standards/rust/** text eol=lf
 augment-extensions/coding-standards/jest/** text eol=lf
 augment-extensions/coding-standards/playwright/** text eol=lf
+augment-extensions/coding-standards/aws/** text eol=lf
 skills/**/*.md text eol=lf

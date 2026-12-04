@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "name": "aws-standards",
+  "displayName": "AWS Coding Standards",
+  "description": "Cross-language AWS guidance for identity, SDK usage, data protection, resilience, infrastructure changes, operations, and cost.",
+  "type": "coding-standards",
+  "tags": [
+    "aws",
+    "amazon web services",
+    "amazon-web-services",
+    "aws-cloud",
+    "aws-security",
+    "iam",
+    "aws-sdk",
+    "cloudformation",
+    "infrastructure-as-code",
+    "least-privilege",
+    "well-architected",
+    "cloud-security",
+    "cloud-resilience",
+    "cost-optimization"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 35195,
+  "lastUpdated": "2026-12-04",
+  "files": {
+    "rules": [
+      "01-account-boundaries-and-identity.md",
+      "02-sdk-and-api-patterns.md",
+      "03-data-network-and-secrets.md",
+      "04-resilience-and-recovery.md",
+      "05-infrastructure-change-safety.md",
+      "06-operations-cost-and-validation.md"
+    ],
+    "examples": [
+      "README.md",
+      "iam/scoped-s3-read.json",
+      "cloudformation/s3-ingest-bucket.yaml"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md"
+    ]
+  }
+}

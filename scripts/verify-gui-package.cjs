@@ -8,8 +8,9 @@ const assert = require('assert');
 const crypto = require('crypto');
 const sourceRoot = path.resolve(__dirname, '..');
 const rustId = 'coding-standards/rust';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId];
-const requestedCodingStandards = ['coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/django', 'coding-standards/fortran', 'coding-standards/java', 'coding-standards/jest', 'coding-standards/playwright', rustId, 'coding-standards/spring', 'coding-standards/swift'];
+const awsId = 'coding-standards/aws';
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId];
+const requestedCodingStandards = ['coding-standards/aws', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/django', 'coding-standards/fortran', 'coding-standards/java', 'coding-standards/jest', 'coding-standards/playwright', rustId, 'coding-standards/spring', 'coding-standards/swift'];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
 function check(name, callback) { const value = callback(); checks.push(name); return value; }
@@ -85,7 +86,7 @@ async function verify(consumer, packageRoot) {
   });
   const listed = check('recent canonical additions packaged and discoverable', () => JSON.parse(command(['list', '--json']).stdout));
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
-  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]]]) {
+  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId]]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
   }
   const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
@@ -157,6 +158,31 @@ async function verify(consumer, packageRoot) {
     const shown = command(['show', rustId, 'examples/src/lib.rs', '--format', 'text']).stdout;
     assert(shown.includes('Language: Rust'));
     assert(shown.includes('pub fn receive'));
+  });
+  for (const query of ['AWS', 'aWs-StAnDaRdS', awsId, 'Amazon Web Services', 'IAM', 'well-architected']) {
+    check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(awsId)));
+  }
+  check('installed AWS metadata, static assets, and exact recursive count survive packaging', () => {
+    const aws = discoverModules().find(module => module.fullName === awsId);
+    assert(aws, 'Packaged AWS module is missing');
+    const manifest = JSON.parse(fs.readFileSync(path.join(aws.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(aws.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'aws-standards');
+    assert.strictEqual(manifest.language, undefined);
+    assert.strictEqual(metadata.name, 'aws-standards');
+    assert.strictEqual(metadata.language, undefined);
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(aws.path), manifest.augment.characterCount);
+    for (const file of manifest.files) assert(fs.statSync(path.join(aws.path, file)).isFile(), `Unshipped AWS file: ${file}`);
+    const assets = getGuiModuleAssets(aws);
+    for (const asset of ['README.md', 'rules/01-account-boundaries-and-identity.md', 'rules/06-operations-cost-and-validation.md',
+      'examples/iam/scoped-s3-read.json', 'examples/cloudformation/s3-ingest-bucket.yaml']) {
+      assert(assets.includes(asset), `Missing packaged AWS GUI asset ${asset}`);
+    }
+    assert(command(['validate', awsId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', awsId, 'examples/iam/scoped-s3-read.json', '--format', 'text']).stdout.includes('s3:GetObject'));
+    assert(command(['show', awsId, 'examples/cloudformation/s3-ingest-bucket.yaml', '--format', 'text']).stdout.includes('BlockPublicAcls'));
   });
   check('packaged optional guidance, contracts and runtime assets are available', () => {
     const modules = discoverModules();
@@ -543,6 +569,32 @@ async function verify(consumer, packageRoot) {
     assert.deepStrictEqual(read().modules[0], initial[0]);
     assert(read().settings.custom);
   });
+  if (read().modules.some(record => record.name === awsId)) command(['unlink', awsId]);
+  const unrelatedLinksBeforeAwsGui = read().modules;
+  await session([
+    { action: 'search' }, { searchTerm: 'Amazon Web Services' }, { linkNow: true },
+    { selectedModules: [awsId] }, { confirm: false },
+    { action: 'search' }, { searchTerm: 'AWS' }, { linkNow: true },
+    { selectedModules: [awsId] }, { confirm: true },
+    { action: 'browse-modules' }, { moduleId: awsId },
+    { asset: 'README.md' }, { asset: 'rules/01-account-boundaries-and-identity.md' },
+    { asset: 'examples/iam/scoped-s3-read.json' }, { asset: 'examples/cloudformation/s3-ingest-bucket.yaml' },
+    { asset: 'manage' }, { selectedModules: [awsId] },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed AWS GUI search, cancel, metadata, static assets, link, refresh and unlink preserve state', () => {
+    assert.deepStrictEqual(read().modules, unrelatedLinksBeforeAwsGui);
+    assert(read().settings.custom);
+    for (const text of ['Manifest name: aws-standards', 'Linked version: 1.0.0', 'Linked version: (not linked)',
+      '# AWS Coding Standards', 'short-lived credentials', 's3:GetObject', 'BlockPublicAcls', 'No changes made.']) {
+      assert(logs.join('\n').includes(text), `Missing installed AWS GUI text: ${text}`);
+    }
+    assert(!fs.existsSync(path.join(consumer, '.aws')));
+    assert(!fs.existsSync(path.join(consumer, 'node_modules')));
+  });
+  command(['link', awsId]);
   const { refreshContextForHost } = require(path.join(packageRoot, 'cli/dist/lib/context-refresh.js'));
   const automaticContextCases = [
     ['coding-standards/cpp', 'Review src/engine.cpp resource ownership.'],
@@ -553,6 +605,7 @@ async function verify(consumer, packageRoot) {
     ['coding-standards/jest', 'Review Jest fake timers and mocks.'],
     ['coding-standards/playwright', 'Review Playwright locators and browser assertions.'],
     [rustId, 'Review src/lib.rs ownership and error handling.'],
+    [awsId, 'Review AWS IAM role permissions and SDK retry behavior.'],
     ['coding-standards/spring', 'Review Spring Boot transaction tests.'],
     ['coding-standards/swift', 'Review src/Actor.swift concurrency isolation.']
   ];

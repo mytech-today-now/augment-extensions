@@ -313,7 +313,7 @@ A module is a directory under `augment-extensions/` with a `module.json` manifes
 
 Four module categories exist:
 
-- **coding-standards** - language- or framework-specific guidance. Currently shipped: Bash, C, C#, C++, CSS, Django, Fortran, Go, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Perl, PHP, PowerShell, Python, Q, React, Spring Framework and Spring Boot, Swift, TypeScript.
+- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: AWS, Bash, C, C#, C++, CSS, Django, Fortran, Go, HTML, HTML+CSS+JS, Java, JavaScript, Jest, PHP, Playwright, PowerShell, Python, Q, React, Rust, Spring Framework and Spring Boot, Swift, TypeScript.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), MCP, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with its own vendor and domain palettes.
 - **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.
@@ -326,7 +326,9 @@ The [C# Coding Standards](augment-extensions/coding-standards/csharp/README.md) 
 
 The [Rust Coding Standards](augment-extensions/coding-standards/rust/README.md) module covers editions, MSRV, ownership, APIs, errors, unsafe code, concurrency, testing, security, and performance. Its example uses Rust 2021, MSRV 1.70, and only the standard library; consuming project configuration remains authoritative. Search Rust in `augx gui` or link it with `augx link coding-standards/rust`.
 
-The [Django](augment-extensions/coding-standards/django/README.md), [Fortran](augment-extensions/coding-standards/fortran/README.md), [Java](augment-extensions/coding-standards/java/README.md), [Jest](augment-extensions/coding-standards/jest/README.md), [Playwright](augment-extensions/coding-standards/playwright/README.md), [Spring](augment-extensions/coding-standards/spring/README.md), and [Swift](augment-extensions/coding-standards/swift/README.md) standards are also independently discoverable. All ten (`cpp`, `csharp`, `django`, `fortran`, `java`, `jest`, `playwright`, `rust`, `spring`, and `swift`) can be searched, inspected, selected, and linked independently in `augx gui`; you can also link any of them with `augx link coding-standards/<name>`.
+The [AWS Coding Standards](augment-extensions/coding-standards/aws/README.md) module provides cross-language guidance for AWS identity, SDKs, data protection, resilience, infrastructure changes, operations, and cost. AWS is not mapped to a source extension. Its declared metadata tags make it searchable and eligible for automatic context when linked and relevant. Search AWS or Amazon Web Services in `augx gui`, or link `coding-standards/aws`.
+
+The [Django](augment-extensions/coding-standards/django/README.md), [Fortran](augment-extensions/coding-standards/fortran/README.md), [Java](augment-extensions/coding-standards/java/README.md), [Jest](augment-extensions/coding-standards/jest/README.md), [Playwright](augment-extensions/coding-standards/playwright/README.md), [Spring](augment-extensions/coding-standards/spring/README.md), and [Swift](augment-extensions/coding-standards/swift/README.md) standards are also independently discoverable. All eleven (`aws`, `cpp`, `csharp`, `django`, `fortran`, `java`, `jest`, `playwright`, `rust`, `spring`, and `swift`) can be searched, inspected, selected, and linked independently in `augx gui`; you can also link any of them with `augx link coding-standards/<name>`.
 
 The [Decision Layer workflow](augment-extensions/workflows/decision-layer/README.md) adds an optional TypeSafe integration with project-local software setup, eleven typed decision capabilities, bounded local workers, independent artifact verification, recovery, and labeled evaluation. Link it with `augx link workflows/decision-layer` and explicitly run setup. To enable selective native chat judgments once, use `augx decision setup --host codex --automatic --requests 6` (or `--host claude-code`) after reviewing the dry-run and public-data consent. Restart and trust/approve the project in the host. Saved runtime policy controls requests; ordinary discovery and static exports do not activate it. See the module guide for exact host support, fixtures, verification gaps, limits and removal.
 
@@ -339,7 +341,7 @@ augx context setup --host all
 augx context status
 ```
 
-This adds project lifecycle hooks to `.codex/hooks.json` and `.claude/settings.json`. Trust the Codex project configuration and review its hook, or approve the Claude Code project settings when prompted. Each user prompt is evaluated against linked module metadata, rule headings, referenced rule paths, and supported source paths. All nine coding standards described above are eligible for automatic selection when linked and relevant. Matching current rule files are reread and injected with their canonical module ID, version, source path, and SHA-256 hash. After compaction or resume, the saved module IDs are refreshed before the next model request. This context matcher is separate from the optional Jev / TypeSafe Decision Layer workflow.
+This adds project lifecycle hooks to `.codex/hooks.json` and `.claude/settings.json`. Trust the Codex project configuration and review its hook, or approve the Claude Code project settings when prompted. Each user prompt is evaluated against linked module metadata, rule headings, referenced rule paths, and supported source paths. All eleven coding standards described above are eligible for automatic selection when linked and relevant. Matching current rule files are reread and injected with their canonical module ID, version, source path, and SHA-256 hash. After compaction or resume, the saved module IDs are refreshed before the next model request. This context matcher is separate from the optional Jev / TypeSafe Decision Layer workflow.
 
 In this repository, these generated hook files stay local and are excluded from Git because their commands contain absolute executable and checkout paths. Run setup in each checkout and rerun it after moving the checkout or changing the Node.js installation. Keep shared host configuration in separately maintained files.
 
@@ -1243,7 +1245,7 @@ The curated root index is `modules.md`. The generated CLI catalog is `cli/MODULE
 
 ### coding-standards
 
-`bash`, `c`, `cpp`, `csharp`, `css`, `django`, `fortran`, `go`, `html`, `html-css-js`, `java`, `javascript`, `jest`, `perl`, `php`, `playwright`, `powershell`, `python`, `q-sharp`, `react`, `rust`, `spring`, `swift`, `typescript`.
+`aws`, `bash`, `c`, `cpp`, `csharp`, `css`, `django`, `fortran`, `go`, `html`, `html-css-js`, `java`, `jest`, `js`, `php`, `playwright`, `powershell`, `python`, `q`, `react`, `rust`, `spring`, `swift`, `typescript`.
 
 The [Playwright Testing Standards](augment-extensions/coding-standards/playwright/README.md) module covers TypeScript and JavaScript browser/API tests, selectors, fixtures, authentication, browser projects, CI and debugging, with runnable local examples. Link `coding-standards/playwright` or find it in `augx gui` by searching `playwright`, `e2e`, or `web-first-assertions`.
 

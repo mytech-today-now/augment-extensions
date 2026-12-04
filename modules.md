@@ -195,6 +195,19 @@ augx link coding-standards/rust
 augx show coding-standards/rust README.md
 ```
 
+### AWS Coding Standards
+- **Module**: `coding-standards/aws`
+- **Version**: 1.0.0
+- **Character Count**: ~35,195
+- **Description**: Cross-language AWS guidance for identity, SDK usage, data protection, resilience, infrastructure changes, operations, and cost.
+- **Contents**: Six focused rules, synchronized metadata, primary AWS references, a scoped IAM policy, and a static CloudFormation S3 example. AWS is a platform and is not mapped to a source extension.
+
+**Usage**:
+```bash
+augx link coding-standards/aws
+augx show coding-standards/aws README.md
+```
+
 ### Fortran Coding Standards
 - **Module**: `coding-standards/fortran`
 - **Version**: 1.0.0
@@ -1020,9 +1033,10 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 47
-- **Coding Standards**: 15
-- **Domain Rules**: 22
+- **Total Modules**: 56
+- **Coding Standards**: 24
+- **Domain Rules**: 21
+- **Visual Design**: 1
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4

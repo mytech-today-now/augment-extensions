@@ -132,6 +132,25 @@ describe('automatic linked module rule refresh', () => {
     expect(_contextRefreshInternals.promptTerms('src/lib.rst').has('rust')).toBe(false);
   });
 
+  it('selects linked AWS guidance from metadata tags without an AWS file-extension mapping', () => {
+    const root = temporaryRoot('aws-metadata');
+    const aws = discoverModules().find((module) => module.fullName === 'coding-standards/aws');
+    expect(aws).toBeDefined();
+    manifest(root, [{ name: aws!.fullName, version: aws!.metadata.version }]);
+
+    expect(_contextRefreshInternals.promptTerms('infra/main.tf').has('aws')).toBe(false);
+    expect(_contextRefreshInternals.promptTerms('infra/main.yaml').has('aws')).toBe(false);
+    const result = refreshContextForHost('codex', hookInput(
+      root,
+      'aws-metadata-session',
+      'UserPromptSubmit',
+      'Review the AWS IAM policy and AWS SDK retry behavior.',
+    ), optionsFor(root, [aws!]));
+
+    expect(result.modules.map((item) => item.id)).toContain('coding-standards/aws');
+    expect(result.additionalContext).toContain('Account Boundaries and Identity');
+  });
+
   it('uses nested augment.language metadata to select a linked module', () => {
     const root = temporaryRoot('augment-language');
     const fixture = makeModule(root, 'coding-standards/language-metadata', '1.0.0', {

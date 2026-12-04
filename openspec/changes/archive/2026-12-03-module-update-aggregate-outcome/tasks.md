@@ -11,5 +11,5 @@
 
 ## Workflow follow-up
 
-- Validate and archive this change after implementation and verification are complete.
-- Close Beads issue `bd-km1j` only after the OpenSpec change validates and the requested checks complete.
+- [x] Validate the aggregate requirement, sync it to `openspec/specs/automatic-module-context/spec.md`, and archive this change as `2026-12-03-module-update-aggregate-outcome`.
+- [x] Close and sync Beads issue `bd-km1j` after strict spec and archived-change validation passed.

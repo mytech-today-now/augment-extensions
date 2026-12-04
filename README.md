@@ -2,7 +2,7 @@
 
 **Reusable augmentation modules for Augment Code AI, with cross-platform distribution to Claude Code, Cursor, Windsurf, and GitHub Copilot.**
 
-[![Version](https://img.shields.io/badge/version-3.7.1-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.7.2-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
@@ -10,7 +10,9 @@ Augment Extensions is the structural layer between your rule modules and the AI 
 
 The repository exists because rule content for AI agents has outgrown the surfaces individual tools provide. Each tool reserves a small budget for instructions the agent sees before it reasons about your code. Augment Code allocates roughly 49,400 characters to `.augment/`. Cursor, Windsurf, Copilot, and Claude Code each have their own constraints. The modules here live outside those budgets, are loaded on demand, and are emitted into the tool-native shapes those budgets expect, so the same module set can drive every tool without manual duplication.
 
-Current version: 3.7.1. This patch release adds a Vitest 4 coverage gate with explicit source inventory, separate from Jest, plus a focused rehearsal for threshold failures and recovery. The 3.6.1 release added myTech.Today service information, website and resume links, and a sales contact to the terminal manager's Exit message. Optional, guided Jev / TypeSafe setup remains available through interactive `augx init`. See the [3.7.1 release notes](CHANGELOG.md#371---2026-12-03) and [3.6.1 release notes](CHANGELOG.md#361---2026-11-28).
+Current version: **3.7.2**. This patch makes `augx update` report persisted successes, unchanged modules, skipped pins, and failures accurately. A partial update keeps successful saved changes, gives safe failure reasons and targeted retry guidance, and exits nonzero while failures remain. See the [3.7.2 release notes](CHANGELOG.md#372---2026-12-03) and [3.7.1 release notes](CHANGELOG.md#371---2026-12-03) for the Vitest 4 coverage gate introduced in the previous patch.
+
+Optional, guided Jev / TypeSafe setup remains available through interactive `augx init`. The [3.6.1 release notes](CHANGELOG.md#361---2026-11-28) describe the company information added to the terminal manager's Exit message.
 
 ## Table of Contents
 
@@ -19,6 +21,7 @@ Current version: 3.7.1. This patch release adds a Vitest 4 coverage gate with ex
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
+- [What's New in 3.7.2](#whats-new-in-372)
 - [What's New in 3.7.1](#whats-new-in-371)
 - [What's New in 3.6.1](#whats-new-in-361)
 - [What's New in 3.6.0](#whats-new-in-360)
@@ -185,6 +188,11 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 ```
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
+
+### What's New in 3.7.2
+
+- **Aggregate module update results** separate persisted updates, unchanged modules, skipped pins, and failures so scripts can distinguish full success from partial completion.
+- **Safe partial update recovery** preserves successful saved changes, reports failures with safe reason codes and targeted retry guidance, and returns a nonzero status while failures remain. A failed manifest save preserves the prior manifest and reports zero committed updates.
 
 ### What's New in 3.7.1
 
@@ -509,6 +517,8 @@ augx update --module coding-standards/typescript
 augx update --cli                 # update the CLI to latest
 augx update --all                 # update CLI and modules
 ```
+
+The command summary distinguishes persisted updates, unchanged modules, skipped pins, and failures. When some module updates fail, successful saved updates remain in the manifest, Augx prints `Update partially completed; some modules were not changed.`, and the command exits nonzero. Retry only the failed modules with `augx update --module <module>`. If the final manifest save fails, the previous manifest remains unchanged and the summary reports zero committed updates.
 
 #### `augx upgrade <module>`
 

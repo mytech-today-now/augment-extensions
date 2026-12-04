@@ -22,6 +22,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Stop tracking generated Codex and Claude Code hook files with machine-specific executable paths; preserve local copies and document setup for each checkout
 
+## [3.7.2] - 2026-12-03
+
+### Improved
+
+- Make `augx update` report persisted successes, unchanged modules, skipped pins, and failures as separate aggregate outcomes
+- Preserve successful partial updates while reporting safe failure reasons, targeted retry guidance, and a nonzero process status when failures remain
+
+### Fixed
+
+- Preserve the prior manifest and report zero committed updates when the final atomic save fails
+- Keep module parser details out of user-facing errors
+- Update current release documentation and export snapshots to 3.7.2
+
 ## [3.7.1] - 2026-12-03
 
 ### Improved

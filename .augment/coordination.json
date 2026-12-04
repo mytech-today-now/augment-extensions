@@ -816,7 +816,13 @@
         "openspec/changes/module-update-aggregate-outcome/proposal.md",
         "openspec/changes/module-update-aggregate-outcome/design.md",
         "openspec/changes/module-update-aggregate-outcome/specs/automatic-module-context/spec.md",
-        "openspec/changes/module-update-aggregate-outcome/tasks.md"
+        "openspec/changes/module-update-aggregate-outcome/tasks.md",
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/.openspec.yaml",
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/README.md",
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/proposal.md",
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/design.md",
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/tasks.md"
       ],
       "dependencies": []
     },
@@ -1299,8 +1305,8 @@
       "dependencies": []
     },
     "module-update-aggregate-outcome": {
-      "path": "openspec/changes/module-update-aggregate-outcome/proposal.md",
-      "status": "active",
+      "path": "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/proposal.md",
+      "status": "complete",
       "relatedTasks": [
         "bd-km1j"
       ],
@@ -1315,12 +1321,23 @@
         "cli/src/cli.ts",
         "cli/src/commands/update.ts",
         "tests/unit/commands/update.test.ts",
-        "openspec/changes/module-update-aggregate-outcome/.openspec.yaml",
-        "openspec/changes/module-update-aggregate-outcome/README.md",
-        "openspec/changes/module-update-aggregate-outcome/proposal.md",
-        "openspec/changes/module-update-aggregate-outcome/design.md",
-        "openspec/changes/module-update-aggregate-outcome/specs/automatic-module-context/spec.md",
-        "openspec/changes/module-update-aggregate-outcome/tasks.md"
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/.openspec.yaml",
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/README.md",
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/proposal.md",
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/design.md",
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/tasks.md",
+        "openspec/specs/automatic-module-context/spec.md",
+        "CHANGELOG.md",
+        "README.md",
+        "VERSION",
+        "docs/NPM_PUBLISHING.md",
+        "package.json",
+        "package-lock.json",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules"
       ],
       "dependencies": []
     },
@@ -4451,7 +4468,7 @@
     },
     "bd-km1j": {
       "title": "Module update reports completion with per-module failures",
-      "status": "in_progress",
+      "status": "closed",
       "relatedSpecs": [
         "automatic-module-context",
         "module-update-aggregate-outcome"
@@ -4467,12 +4484,23 @@
         "cli/src/cli.ts",
         "cli/src/commands/update.ts",
         "tests/unit/commands/update.test.ts",
-        "openspec/changes/module-update-aggregate-outcome/.openspec.yaml",
-        "openspec/changes/module-update-aggregate-outcome/README.md",
-        "openspec/changes/module-update-aggregate-outcome/proposal.md",
-        "openspec/changes/module-update-aggregate-outcome/design.md",
-        "openspec/changes/module-update-aggregate-outcome/specs/automatic-module-context/spec.md",
-        "openspec/changes/module-update-aggregate-outcome/tasks.md"
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/.openspec.yaml",
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/README.md",
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/proposal.md",
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/design.md",
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/tasks.md",
+        "openspec/specs/automatic-module-context/spec.md",
+        "CHANGELOG.md",
+        "README.md",
+        "VERSION",
+        "docs/NPM_PUBLISHING.md",
+        "package.json",
+        "package-lock.json",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules"
       ],
       "dependencies": []
     },
@@ -6095,12 +6123,14 @@
         "bd-ji2l",
         "bd-b6fb",
         "bd-zhgt",
-        "bd-5zpr"
+        "bd-5zpr",
+        "bd-km1j"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "ci-release-validation-gate",
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "module-update-aggregate-outcome"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -6117,12 +6147,14 @@
         "bd-ji2l",
         "bd-b6fb",
         "bd-zhgt",
-        "bd-5zpr"
+        "bd-5zpr",
+        "bd-km1j"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "ci-release-validation-gate",
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "module-update-aggregate-outcome"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -6138,12 +6170,14 @@
         "bd-ryya",
         "bd-ji2l",
         "bd-zhgt",
-        "bd-5zpr"
+        "bd-5zpr",
+        "bd-km1j"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "ci-release-validation-gate",
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "module-update-aggregate-outcome"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -6159,12 +6193,14 @@
         "bd-ryya",
         "bd-ji2l",
         "bd-zhgt",
-        "bd-5zpr"
+        "bd-5zpr",
+        "bd-km1j"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "ci-release-validation-gate",
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "module-update-aggregate-outcome"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -6181,12 +6217,14 @@
         "bd-2zfk",
         "bd-ryya",
         "bd-ji2l",
-        "bd-5zpr"
+        "bd-5zpr",
+        "bd-km1j"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "cli-version",
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "module-update-aggregate-outcome"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -6207,12 +6245,14 @@
         "bd-8vzc",
         "bd-ue0e",
         "bd-jc7t",
-        "bd-5zpr"
+        "bd-5zpr",
+        "bd-km1j"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "cli-version",
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "module-update-aggregate-outcome"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -7869,7 +7909,8 @@
         "bd-ryya",
         "bd-ji2l",
         "bd-333f",
-        "bd-5zpr"
+        "bd-5zpr",
+        "bd-km1j"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7879,7 +7920,8 @@
         "portable-cli-process-execution",
         "wsl-augx-install",
         "cli-version",
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "module-update-aggregate-outcome"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -7903,13 +7945,15 @@
         "bd-2zfk",
         "bd-ryya",
         "bd-ji2l",
-        "bd-5zpr"
+        "bd-5zpr",
+        "bd-km1j"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "portable-cli-process-execution",
         "cli-version",
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "module-update-aggregate-outcome"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -8145,7 +8189,8 @@
         "bd-ji2l",
         "bd-hf3s",
         "bd-4s3e",
-        "bd-5zpr"
+        "bd-5zpr",
+        "bd-km1j"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8157,7 +8202,8 @@
         "cli-version",
         "jev-init-onboarding",
         "mcp-config-integrity",
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "module-update-aggregate-outcome"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -8425,13 +8471,15 @@
         "bd-ryya",
         "bd-ji2l",
         "bd-zhgt",
-        "bd-5zpr"
+        "bd-5zpr",
+        "bd-km1j"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "cli-version",
         "ci-release-validation-gate",
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "module-update-aggregate-outcome"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9466,10 +9514,12 @@
       "createdBy": "bd-fa9h",
       "modifiedBy": [
         "bd-fa9h",
-        "bd-tfd8"
+        "bd-tfd8",
+        "bd-km1j"
       ],
       "governedBy": [
-        "automatic-module-context"
+        "automatic-module-context",
+        "module-update-aggregate-outcome"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12282,84 +12332,6 @@
         "coordination-system.md"
       ]
     },
-    "openspec/changes/module-update-aggregate-outcome/.openspec.yaml": {
-      "governedBy": [
-        "module-update-aggregate-outcome",
-        "automatic-module-context"
-      ],
-      "createdBy": "bd-km1j",
-      "modifiedBy": [],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/module-update-aggregate-outcome/README.md": {
-      "governedBy": [
-        "module-update-aggregate-outcome",
-        "automatic-module-context"
-      ],
-      "createdBy": "bd-km1j",
-      "modifiedBy": [],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/module-update-aggregate-outcome/proposal.md": {
-      "governedBy": [
-        "module-update-aggregate-outcome",
-        "automatic-module-context"
-      ],
-      "createdBy": "bd-km1j",
-      "modifiedBy": [],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/module-update-aggregate-outcome/design.md": {
-      "governedBy": [
-        "module-update-aggregate-outcome",
-        "automatic-module-context"
-      ],
-      "createdBy": "bd-km1j",
-      "modifiedBy": [],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/module-update-aggregate-outcome/specs/automatic-module-context/spec.md": {
-      "governedBy": [
-        "module-update-aggregate-outcome",
-        "automatic-module-context"
-      ],
-      "createdBy": "bd-km1j",
-      "modifiedBy": [],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/module-update-aggregate-outcome/tasks.md": {
-      "governedBy": [
-        "module-update-aggregate-outcome",
-        "automatic-module-context"
-      ],
-      "createdBy": "bd-km1j",
-      "modifiedBy": [],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "coordination-system.md"
-      ]
-    },
     ".github/workflows/release-validation.yml": {
       "governedBy": [
         "ci-release-validation-gate",
@@ -12614,6 +12586,84 @@
       "createdBy": "bd-5zpr",
       "modifiedBy": [],
       "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/.openspec.yaml": {
+      "governedBy": [
+        "module-update-aggregate-outcome",
+        "automatic-module-context"
+      ],
+      "createdBy": "bd-km1j",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/README.md": {
+      "governedBy": [
+        "module-update-aggregate-outcome",
+        "automatic-module-context"
+      ],
+      "createdBy": "bd-km1j",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/proposal.md": {
+      "governedBy": [
+        "module-update-aggregate-outcome",
+        "automatic-module-context"
+      ],
+      "createdBy": "bd-km1j",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/design.md": {
+      "governedBy": [
+        "module-update-aggregate-outcome",
+        "automatic-module-context"
+      ],
+      "createdBy": "bd-km1j",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/specs/automatic-module-context/spec.md": {
+      "governedBy": [
+        "module-update-aggregate-outcome",
+        "automatic-module-context"
+      ],
+      "createdBy": "bd-km1j",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/tasks.md": {
+      "governedBy": [
+        "module-update-aggregate-outcome",
+        "automatic-module-context"
+      ],
+      "createdBy": "bd-km1j",
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
         "no-em-dash.md",
         "coordination-system.md"
       ]

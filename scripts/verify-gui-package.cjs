@@ -9,7 +9,8 @@ const crypto = require('crypto');
 const sourceRoot = path.resolve(__dirname, '..');
 const rustId = 'coding-standards/rust';
 const awsId = 'coding-standards/aws';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId];
+const azureId = 'coding-standards/azure';
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId];
 const requestedCodingStandards = ['coding-standards/aws', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/django', 'coding-standards/fortran', 'coding-standards/java', 'coding-standards/jest', 'coding-standards/playwright', rustId, 'coding-standards/spring', 'coding-standards/swift'];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
@@ -86,7 +87,7 @@ async function verify(consumer, packageRoot) {
   });
   const listed = check('recent canonical additions packaged and discoverable', () => JSON.parse(command(['list', '--json']).stdout));
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
-  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId]]) {
+  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId]]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
   }
   const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
@@ -183,6 +184,31 @@ async function verify(consumer, packageRoot) {
     assert(command(['validate', awsId]).stdout.includes('Character count matches declaration'));
     assert(command(['show', awsId, 'examples/iam/scoped-s3-read.json', '--format', 'text']).stdout.includes('s3:GetObject'));
     assert(command(['show', awsId, 'examples/cloudformation/s3-ingest-bucket.yaml', '--format', 'text']).stdout.includes('BlockPublicAcls'));
+  });
+  check('installed Azure metadata, static assets, and exact recursive count survive packaging', () => {
+    const azure = discoverModules().find(module => module.fullName === azureId);
+    assert(azure, 'Packaged Azure module is missing');
+    const manifest = JSON.parse(fs.readFileSync(path.join(azure.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(azure.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'azure-standards');
+    assert.strictEqual(manifest.language, undefined);
+    assert.strictEqual(manifest.augment.language, undefined);
+    assert.strictEqual(metadata.name, 'azure-standards');
+    assert.strictEqual(metadata.language, undefined);
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(azure.path), manifest.augment.characterCount);
+    for (const file of manifest.files) assert(fs.statSync(path.join(azure.path, file)).isFile(), `Unshipped Azure file: ${file}`);
+    const assets = getGuiModuleAssets(azure);
+    for (const asset of ['README.md', 'rules/01-identity-and-authorization.md', 'rules/06-observability-cost-and-verification.md',
+      'examples/authorization/workload-blob-reader.role.json', 'examples/arm/secure-storage-account.json']) {
+      assert(assets.includes(asset), `Missing packaged Azure GUI asset ${asset}`);
+    }
+    assert(command(['validate', azureId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', azureId, 'README.md', '--format', 'text']).stdout.includes('# Azure Coding Standards'));
+    assert(command(['show', azureId, 'rules/02-managed-identities-and-sdk-reliability.md', '--format', 'text']).stdout.includes('managed identity'));
+    assert(command(['show', azureId, 'examples/authorization/workload-blob-reader.role.json', '--format', 'text']).stdout.includes('DataActions'));
+    assert(command(['show', azureId, 'examples/arm/secure-storage-account.json', '--format', 'text']).stdout.includes('allowSharedKeyAccess'));
   });
   check('packaged optional guidance, contracts and runtime assets are available', () => {
     const modules = discoverModules();
@@ -593,6 +619,43 @@ async function verify(consumer, packageRoot) {
     }
     assert(!fs.existsSync(path.join(consumer, '.aws')));
     assert(!fs.existsSync(path.join(consumer, 'node_modules')));
+  });
+  if (read().modules.some(record => record.name === azureId)) command(['unlink', azureId]);
+  const unrelatedLinksBeforeAzureGui = read().modules;
+  await session([
+    { action: 'search' }, { searchTerm: 'Azure RBAC' }, { linkNow: true },
+    { selectedModules: [azureId] }, { confirm: false },
+    { action: 'search' }, { searchTerm: 'Microsoft Azure' }, { linkNow: true },
+    { selectedModules: [azureId] }, { confirm: true },
+    { action: 'browse-modules' }, { moduleId: azureId },
+    { asset: 'README.md' }, { asset: 'rules/01-identity-and-authorization.md' },
+    { asset: 'rules/06-observability-cost-and-verification.md' },
+    { asset: 'examples/authorization/workload-blob-reader.role.json' },
+    { asset: 'examples/arm/secure-storage-account.json' },
+    { asset: 'manage' }, { selectedModules: [azureId] },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed Azure GUI search, cancel, metadata, static assets, link and unlink preserve state', () => {
+    assert.deepStrictEqual(read().modules, unrelatedLinksBeforeAzureGui);
+    assert(read().settings.custom);
+    for (const text of ['Manifest name: azure-standards', 'Linked version: 1.0.0', 'Linked version: (not linked)',
+      '# Azure Coding Standards', 'Microsoft Entra', 'DataActions', 'allowSharedKeyAccess', 'No changes made.']) {
+      assert(logs.join('\n').includes(text), `Missing installed Azure GUI text: ${text}`);
+    }
+    assert(!fs.existsSync(path.join(consumer, '.azure')));
+    assert(!fs.existsSync(path.join(consumer, 'node_modules')));
+  });
+  command(['link', azureId]);
+  check('installed Azure CLI linking is independent and preserves unrelated records', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === azureId).length, 1);
+    assert(command(['list', '--linked', '--json']).stdout.includes(azureId));
+  });
+  command(['unlink', azureId]);
+  check('installed Azure CLI unlink restores unrelated project state', () => {
+    assert.deepStrictEqual(read().modules, unrelatedLinksBeforeAzureGui);
+    assert(read().settings.custom);
   });
   command(['link', awsId]);
   const { refreshContextForHost } = require(path.join(packageRoot, 'cli/dist/lib/context-refresh.js'));

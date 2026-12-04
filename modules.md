@@ -208,6 +208,21 @@ augx link coding-standards/aws
 augx show coding-standards/aws README.md
 ```
 
+### Azure Coding Standards
+- **Module**: `coding-standards/azure`
+- **Version**: 1.0.0
+- **Character Count**: ~42,857
+- **Description**: Cross-language Azure guidance for Microsoft Entra identity, Azure RBAC, SDK reliability, data and network protection, resilience, infrastructure changes, observability, and cost.
+- **Contents**: Six focused rules, synchronized metadata, current Microsoft Learn references, a scoped Azure RBAC role, and a static ARM storage account example.
+
+Azure is a cloud platform, not a programming language. Pair it with the consuming project's actual language and framework standards. Search Azure, Microsoft Azure, Azure SDK, Azure RBAC, or Azure security in `augx gui`.
+
+**Usage**:
+```sh
+augx link coding-standards/azure
+augx show coding-standards/azure README.md
+```
+
 ### Fortran Coding Standards
 - **Module**: `coding-standards/fortran`
 - **Version**: 1.0.0
@@ -1033,11 +1048,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 56
-- **Coding Standards**: 24
+- **Total Modules**: 57
+- **Coding Standards**: 25
 - **Domain Rules**: 21
 - **Visual Design**: 1
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~3,698,005
+- **Total Character Count**: ~4,122,951

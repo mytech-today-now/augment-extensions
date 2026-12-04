@@ -14,6 +14,12 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Scope**: Cross-language guidance for AWS identity, SDK use, data protection, resilience, infrastructure changes, operations, and cost.
 - **Contents**: Six focused rules and static IAM and CloudFormation examples. AWS remains a platform capability with no programming-language mapping.
 
+### [Azure Coding Standards](./azure/spec.md)
+- **Module**: `augment-extensions/coding-standards/azure/`
+- **Version**: 1.0.0
+- **Scope**: Cross-language guidance for Microsoft Entra identity, Azure RBAC, managed identities, SDK reliability, data and network protection, resilience, infrastructure changes, observability, and cost.
+- **Contents**: Six focused rules and static Azure RBAC and ARM examples. Azure remains a platform capability with no programming-language mapping.
+
 ### [Django Coding Standards](./django-standards.md)
 - **Module**: `augment-extensions/coding-standards/django/`
 - **Version**: 1.0.0

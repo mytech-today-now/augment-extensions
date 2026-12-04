@@ -1,0 +1,15 @@
+{
+  "Name": "Example Workload Blob Reader",
+  "Id": "<ROLE_DEFINITION_GUID>",
+  "IsCustom": true,
+  "Description": "Illustrative read-only Blob data access for an approved workload.",
+  "Actions": [],
+  "NotActions": [],
+  "DataActions": [
+    "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+  ],
+  "NotDataActions": [],
+  "AssignableScopes": [
+    "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>"
+  ]
+}

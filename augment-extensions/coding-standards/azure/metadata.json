@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "name": "azure-standards",
+  "displayName": "Azure Coding Standards",
+  "description": "Cross-language Azure guidance for Microsoft Entra identity, Azure RBAC, SDK reliability, data and network protection, resilience, infrastructure changes, observability, and cost.",
+  "type": "coding-standards",
+  "tags": [
+    "azure",
+    "microsoft azure",
+    "azure-cloud",
+    "azure sdk",
+    "azure-sdk",
+    "azure rbac",
+    "azure-rbac",
+    "azure security",
+    "azure-security",
+    "microsoft entra",
+    "managed identity",
+    "managed identities",
+    "azure key vault",
+    "key vault",
+    "azure resource manager",
+    "arm templates",
+    "bicep",
+    "azure monitor",
+    "well-architected",
+    "cloud security",
+    "cloud resilience",
+    "cost management",
+    "infrastructure as code",
+    "least privilege"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 42857,
+  "lastUpdated": "2026-12-04",
+  "files": {
+    "rules": [
+      "01-identity-and-authorization.md",
+      "02-managed-identities-and-sdk-reliability.md",
+      "03-data-protection-and-network-boundaries.md",
+      "04-resilience-and-recovery.md",
+      "05-infrastructure-change-safety.md",
+      "06-observability-cost-and-verification.md"
+    ],
+    "examples": [
+      "README.md",
+      "authorization/workload-blob-reader.role.json",
+      "arm/secure-storage-account.json"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md"
+    ]
+  }
+}

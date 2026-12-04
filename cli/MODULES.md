@@ -35,6 +35,24 @@ augx link <module-name>
 augx link coding-standards/aws
 ```
 
+### Azure Coding Standards
+- **Module**: `coding-standards/azure`
+- **Version**: 1.0.0
+- **Character Count**: ~42,857
+- **Description**: Cross-language Azure guidance for Microsoft Entra identity, Azure RBAC, SDK reliability, data and network protection, resilience, infrastructure changes, observability, and cost.
+- **Contents**:
+  - 01 identity and authorization
+  - 02 managed identities and sdk reliability
+  - 03 data protection and network boundaries
+  - 04 resilience and recovery
+  - 05 infrastructure change safety
+  - 06 observability cost and verification
+
+**Usage**:
+```bash
+augx link coding-standards/azure
+```
+
 ### Bash Coding Standards
 - **Module**: `coding-standards/bash`
 - **Version**: 1.0.0
@@ -955,10 +973,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 56
-- **Coding Standards**: 24
+- **Total Modules**: 57
+- **Coding Standards**: 25
 - **Domain Rules**: 22
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,080,094
+- **Total Character Count**: ~4,122,951

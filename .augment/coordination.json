@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-04T20:08:28.147Z",
+  "lastUpdated": "2026-12-04T20:44:27.890Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -1580,6 +1580,49 @@
         "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/proposal.md",
         "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/specs/coding-standards/aws/spec.md",
         "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/tasks.md"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/azure": {
+      "path": "openspec/specs/coding-standards/azure/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-0fyb"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "augment-extensions/coding-standards/azure/CHANGELOG.md",
+        "augment-extensions/coding-standards/azure/README.md",
+        "augment-extensions/coding-standards/azure/module.json",
+        "augment-extensions/coding-standards/azure/metadata.json",
+        "augment-extensions/coding-standards/azure/rules/01-identity-and-authorization.md",
+        "augment-extensions/coding-standards/azure/rules/02-managed-identities-and-sdk-reliability.md",
+        "augment-extensions/coding-standards/azure/rules/03-data-protection-and-network-boundaries.md",
+        "augment-extensions/coding-standards/azure/rules/04-resilience-and-recovery.md",
+        "augment-extensions/coding-standards/azure/rules/05-infrastructure-change-safety.md",
+        "augment-extensions/coding-standards/azure/rules/06-observability-cost-and-verification.md",
+        "augment-extensions/coding-standards/azure/examples/README.md",
+        "augment-extensions/coding-standards/azure/examples/authorization/workload-blob-reader.role.json",
+        "augment-extensions/coding-standards/azure/examples/arm/secure-storage-account.json",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/azure-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/azure/spec.md",
+        "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/.openspec.yaml",
+        "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/design.md",
+        "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/proposal.md",
+        "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/specs/coding-standards/azure/spec.md",
+        "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/tasks.md"
       ],
       "dependencies": []
     }
@@ -4870,6 +4913,49 @@
         "openspec/changes/archive/2026-12-04-add-aws-coding-standards-module/tasks.md"
       ],
       "dependencies": []
+    },
+    "bd-0fyb": {
+      "title": "Add Azure coding standards module and verify GUI CLI package lifecycle",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/azure"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "augment-extensions/coding-standards/azure/CHANGELOG.md",
+        "augment-extensions/coding-standards/azure/README.md",
+        "augment-extensions/coding-standards/azure/module.json",
+        "augment-extensions/coding-standards/azure/metadata.json",
+        "augment-extensions/coding-standards/azure/rules/01-identity-and-authorization.md",
+        "augment-extensions/coding-standards/azure/rules/02-managed-identities-and-sdk-reliability.md",
+        "augment-extensions/coding-standards/azure/rules/03-data-protection-and-network-boundaries.md",
+        "augment-extensions/coding-standards/azure/rules/04-resilience-and-recovery.md",
+        "augment-extensions/coding-standards/azure/rules/05-infrastructure-change-safety.md",
+        "augment-extensions/coding-standards/azure/rules/06-observability-cost-and-verification.md",
+        "augment-extensions/coding-standards/azure/examples/README.md",
+        "augment-extensions/coding-standards/azure/examples/authorization/workload-blob-reader.role.json",
+        "augment-extensions/coding-standards/azure/examples/arm/secure-storage-account.json",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/azure-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/azure/spec.md",
+        "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/.openspec.yaml",
+        "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/design.md",
+        "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/proposal.md",
+        "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/specs/coding-standards/azure/spec.md",
+        "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/tasks.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -4883,10 +4969,12 @@
         "specs": [
           "testing/functional-tests",
           "augment-extensions/spec",
-          "coding-standards/aws"
+          "coding-standards/aws",
+          "coding-standards/azure"
         ],
         "tasks": [
-          "bd-k0z6"
+          "bd-k0z6",
+          "bd-0fyb"
         ]
       },
       "priority": "high"
@@ -4915,10 +5003,12 @@
           "cross-platform/mirror-hook",
           "cross-platform/coordination-export-block",
           "cross-platform/mcp-template",
-          "coding-standards/aws"
+          "coding-standards/aws",
+          "coding-standards/azure"
         ],
         "tasks": [
-          "bd-k0z6"
+          "bd-k0z6",
+          "bd-0fyb"
         ]
       },
       "priority": "medium"
@@ -4934,10 +5024,12 @@
           "cross-platform/mirror-hook",
           "cross-platform/coordination-export-block",
           "cross-platform/mcp-template",
-          "coding-standards/aws"
+          "coding-standards/aws",
+          "coding-standards/azure"
         ],
         "tasks": [
-          "bd-k0z6"
+          "bd-k0z6",
+          "bd-0fyb"
         ]
       },
       "priority": "high"
@@ -6816,14 +6908,16 @@
         "bd-jc7t",
         "bd-333f",
         "bd-c9cp",
-        "bd-k0z6"
+        "bd-k0z6",
+        "bd-0fyb"
       ],
       "governedBy": [
         "terminal-manager",
         "cli-version",
         "coding-standards/rust",
         "automatic-module-context",
-        "coding-standards/aws"
+        "coding-standards/aws",
+        "coding-standards/azure"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -7804,7 +7898,8 @@
         "bd-zo9n",
         "bd-5zpr",
         "bd-u5h9",
-        "bd-k0z6"
+        "bd-k0z6",
+        "bd-0fyb"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -7837,7 +7932,8 @@
         "ci-release-validation-gate",
         "vitest-coverage-thresholds",
         "coding-standards/rust",
-        "coding-standards/aws"
+        "coding-standards/aws",
+        "coding-standards/azure"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -8379,7 +8475,8 @@
         "bd-5zpr",
         "bd-c9cp",
         "bd-u5h9",
-        "bd-k0z6"
+        "bd-k0z6",
+        "bd-0fyb"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8408,7 +8505,8 @@
         "ci-release-validation-gate",
         "vitest-coverage-thresholds",
         "coding-standards/rust",
-        "coding-standards/aws"
+        "coding-standards/aws",
+        "coding-standards/azure"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -8457,7 +8555,8 @@
         "bd-km1j",
         "bd-c9cp",
         "bd-u5h9",
-        "bd-k0z6"
+        "bd-k0z6",
+        "bd-0fyb"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8472,7 +8571,8 @@
         "vitest-coverage-thresholds",
         "module-update-aggregate-outcome",
         "coding-standards/rust",
-        "coding-standards/aws"
+        "coding-standards/aws",
+        "coding-standards/azure"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9019,7 +9119,8 @@
         "bd-jc7t",
         "bd-c9cp",
         "bd-u5h9",
-        "bd-k0z6"
+        "bd-k0z6",
+        "bd-0fyb"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9030,7 +9131,8 @@
         "coding-standards/django-standards",
         "coding-standards/rust",
         "automatic-module-context",
-        "coding-standards/aws"
+        "coding-standards/aws",
+        "coding-standards/azure"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9058,7 +9160,8 @@
         "bd-jc7t",
         "bd-c9cp",
         "bd-u5h9",
-        "bd-k0z6"
+        "bd-k0z6",
+        "bd-0fyb"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9069,7 +9172,8 @@
         "coding-standards/django-standards",
         "coding-standards/rust",
         "automatic-module-context",
-        "coding-standards/aws"
+        "coding-standards/aws",
+        "coding-standards/azure"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9554,14 +9658,16 @@
         "bd-jc7t",
         "bd-0wh3",
         "bd-c9cp",
-        "bd-k0z6"
+        "bd-k0z6",
+        "bd-0fyb"
       ],
       "governedBy": [
         "workflows/agent-engineering",
         "workflows/decision-layer",
         "coding-standards/rust",
         "automatic-module-context",
-        "coding-standards/aws"
+        "coding-standards/aws",
+        "coding-standards/azure"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10385,11 +10491,13 @@
     "openspec/specs/coding-standards/README.md": {
       "modifiedBy": [
         "bd-rx6f",
-        "bd-k0z6"
+        "bd-k0z6",
+        "bd-0fyb"
       ],
       "governedBy": [
         "coding-standards/django-standards",
-        "coding-standards/aws"
+        "coding-standards/aws",
+        "coding-standards/azure"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -13569,6 +13677,286 @@
       ],
       "governedBy": [
         "coding-standards/aws"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/azure/CHANGELOG.md": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/azure/README.md": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/azure/module.json": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/azure/metadata.json": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/azure/rules/01-identity-and-authorization.md": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/azure/rules/02-managed-identities-and-sdk-reliability.md": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/azure/rules/03-data-protection-and-network-boundaries.md": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/azure/rules/04-resilience-and-recovery.md": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/azure/rules/05-infrastructure-change-safety.md": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/azure/rules/06-observability-cost-and-verification.md": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/azure/examples/README.md": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/azure/examples/authorization/workload-blob-reader.role.json": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/azure/examples/arm/secure-storage-account.json": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "cli/src/commands/__tests__/azure-module.integration.test.ts": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/specs/coding-standards/azure/spec.md": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/.openspec.yaml": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/design.md": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/proposal.md": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/specs/coding-standards/azure/spec.md": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-add-azure-coding-standards-module/tasks.md": {
+      "createdBy": "bd-0fyb",
+      "modifiedBy": [
+        "bd-0fyb"
+      ],
+      "governedBy": [
+        "coding-standards/azure"
       ],
       "rulesApplied": [
         "module-development.md",

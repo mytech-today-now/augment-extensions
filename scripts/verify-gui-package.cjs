@@ -12,8 +12,17 @@ const awsId = 'coding-standards/aws';
 const azureId = 'coding-standards/azure';
 const googleCloudId = 'coding-standards/google-cloud';
 const cordovaId = 'coding-standards/cordova';
+const pythonId = 'coding-standards/python';
 const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId];
-const requestedCodingStandards = ['coding-standards/aws', cordovaId, googleCloudId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/django', 'coding-standards/fortran', 'coding-standards/java', 'coding-standards/jest', 'coding-standards/playwright', rustId, 'coding-standards/spring', 'coding-standards/swift'];
+const requestedCodingStandards = [
+  'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
+  cordovaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css',
+  'coding-standards/django', 'coding-standards/fortran', 'coding-standards/go', googleCloudId,
+  'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
+  'coding-standards/js', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
+  'coding-standards/powershell', 'coding-standards/python', 'coding-standards/q', 'coding-standards/react',
+  rustId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript'
+];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
 function check(name, callback) { const value = callback(); checks.push(name); return value; }
@@ -325,6 +334,19 @@ async function verify(consumer, packageRoot) {
       assert.deepStrictEqual(errors, [], `Installed manager diagnostics: ${errors.join('\n')}`);
     } finally { console.log = originalLog; console.error = originalError; }
   };
+  let browsedCodingStandardIds = [];
+  await session([
+    { action: 'browse-coding-standards' }, { moduleId: 'coding-standards/perl' },
+    { asset: 'README.md' }, { asset: 'rules/perl-standards.md' }, { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const moduleList = questions.find(question => question.name === 'moduleId');
+    if (moduleList) browsedCodingStandardIds = moduleList.choices.map(choice => choice.value).filter(value => requestedCodingStandards.includes(value));
+  });
+  check('installed GUI category browsing includes every requested coding standard and reads Perl guidance', () => {
+    assert.deepStrictEqual([...browsedCodingStandardIds].sort(), [...requestedCodingStandards].sort());
+    assert(logs.join('\n').includes('Manifest name: perl-standards'));
+    assert(logs.join('\n').includes('# Perl Coding Standard'));
+  });
   for (const id of expected) {
     const module = discoverModules().find(m => m.fullName === id);
     assert(module && getGuiModuleAssets(module).includes('README.md'));
@@ -639,15 +661,17 @@ async function verify(consumer, packageRoot) {
       assert(!fs.existsSync(path.join(consumer, '.augx-decision/software')));
     });
   }
+  const preservedPythonLink = read().modules.filter(record => record.name === pythonId);
   for (const id of requestedCodingStandards) {
-    if (read().modules.some(record => record.name === id)) command(['unlink', id]);
+    if (id !== pythonId && read().modules.some(record => record.name === id)) command(['unlink', id]);
   }
   const unrelatedLinksBeforeGuiSelection = read().modules;
   for (const id of requestedCodingStandards) {
     let selectable = false;
+    const alreadyLinked = read().modules.some(record => record.name === id);
     await session([
       { action: 'search' }, { searchTerm: id }, { linkNow: true },
-      { selectedModules: [id] }, { confirm: true }, { action: 'exit' }
+      { selectedModules: [id] }, ...(alreadyLinked ? [] : [{ confirm: true }]), { action: 'exit' }
     ], questions => {
       const checkbox = questions.find(question => question.name === 'selectedModules');
       if (checkbox) {
@@ -661,10 +685,12 @@ async function verify(consumer, packageRoot) {
     });
   }
   check('all requested GUI links preserve unrelated project configuration', () => {
-    const linkedIds = read().modules.map(record => record.name);
+    const finalModules = read().modules;
+    const linkedIds = finalModules.map(record => record.name);
     for (const id of requestedCodingStandards) assert.strictEqual(linkedIds.filter(linkedId => linkedId === id).length, 1);
-    assert.deepStrictEqual(read().modules.filter(record => !requestedCodingStandards.includes(record.name)), unrelatedLinksBeforeGuiSelection);
-    assert.deepStrictEqual(read().modules[0], initial[0]);
+    assert.deepStrictEqual(finalModules.filter(record => !requestedCodingStandards.includes(record.name)), unrelatedLinksBeforeGuiSelection.filter(record => !requestedCodingStandards.includes(record.name)));
+    assert.deepStrictEqual(finalModules.filter(record => record.name === pythonId), preservedPythonLink);
+    assert.deepStrictEqual(finalModules[0], initial[0]);
     assert(read().settings.custom);
   });
   if (read().modules.some(record => record.name === awsId)) command(['unlink', awsId]);

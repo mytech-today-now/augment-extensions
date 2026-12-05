@@ -152,6 +152,40 @@ describe('GUI Components', () => {
 
       expect(filterModulesForGui([module])).toEqual([module]);
     });
+
+    it('offers a browse path containing every discovered coding-standards module', async () => {
+      const modules = [
+        { fullName: 'coding-standards/perl', metadata: { name: 'perl-standards', version: '1.0.0', displayName: 'Perl Coding Standards', description: 'Perl guidance', type: 'coding-standards' } },
+        { fullName: 'coding-standards/python', metadata: { name: 'python-standards', version: '1.0.0', displayName: 'Python Coding Standards', description: 'Python guidance', type: 'coding-standards' } },
+        { fullName: 'workflows/openspec', metadata: { name: 'openspec', version: '1.0.0', displayName: 'OpenSpec', description: 'Workflow guidance', type: 'workflows' } }
+      ];
+      let mainMenuChoices: Array<{ value: string }> = [];
+      let browseChoices: Array<{ value: string }> = [];
+      let mainMenuVisits = 0;
+
+      mockFs.existsSync.mockReturnValue(true);
+      mockFs.readFileSync.mockReturnValue(JSON.stringify({ modules: [] }));
+      mockModuleSystem.discoverModules.mockReturnValue(modules as any);
+      mockModuleSystem.discoverCollections.mockReturnValue([]);
+      mockPrompt.mockImplementation(async questions => {
+        const question = questions[0] as any;
+        if (question.name === 'action') {
+          mainMenuVisits++;
+          mainMenuChoices = question.choices;
+          return { action: mainMenuVisits === 1 ? 'browse-coding-standards' : 'exit' };
+        }
+        if (question.name === 'moduleId') {
+          browseChoices = question.choices;
+          return { moduleId: 'back' };
+        }
+        throw new Error(`Unexpected GUI prompt: ${question.name}`);
+      });
+
+      await guiCommand();
+
+      expect(mainMenuChoices).toContainEqual(expect.objectContaining({ value: 'browse-coding-standards' }));
+      expect(browseChoices.map(choice => choice.value)).toEqual(['coding-standards/perl', 'coding-standards/python', 'back']);
+    });
   });
 
   describe('Multi-Selection', () => {

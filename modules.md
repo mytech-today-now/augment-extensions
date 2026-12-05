@@ -389,6 +389,22 @@ augx link coding-standards/typescript
 augx link coding-standards/php
 ```
 
+### Perl Coding Standards
+- **Module**: `coding-standards/perl`
+- **Version**: 1.0.0
+- **Character Count**: 9,217
+- **Description**: Project-agnostic Perl guidance for naming, formatting, modules, errors, security, testing, and tooling across Perl 5 codebases.
+- **Contents**:
+  - Project layout, naming, formatting, and documentation
+  - Modern language features and regular expressions
+  - Error handling, security, testing, and performance
+  - Perl developer tooling
+
+**Usage**:
+```bash
+augx link coding-standards/perl
+```
+
 ### Go Coding Standards
 - **Module**: `coding-standards/go`
 - **Version**: 1.0.0
@@ -1080,11 +1096,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 57
-- **Coding Standards**: 25
+- **Total Modules**: 60
+- **Coding Standards**: 28
 - **Domain Rules**: 21
 - **Visual Design**: 1
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~4,122,951
+- **Total Character Count**: ~4,265,525

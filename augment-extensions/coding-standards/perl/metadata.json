@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "name": "perl-standards",
+  "displayName": "Perl Coding Standards",
+  "description": "Project-agnostic Perl guidance for naming, formatting, modules, errors, security, testing, and tooling across Perl 5 codebases.",
+  "type": "coding-standards",
+  "language": "perl",
+  "tags": [
+    "perl",
+    "perl-standards",
+    "perl-5",
+    "cpan",
+    "perltidy",
+    "perlcritic",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 9217,
+  "lastUpdated": "2026-12-04",
+  "files": {
+    "rules": [
+      "perl-standards.md"
+    ],
+    "examples": [
+      "README.md",
+      "safe-line-count.pl"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md"
+    ]
+  }
+}

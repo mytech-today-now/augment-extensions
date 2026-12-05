@@ -66,6 +66,7 @@ export async function runModuleManager(
       const { action } = await prompt.prompt([{ type: 'list', name: 'action', message: 'What would you like to do?', pageSize: pageSize(), choices: [
         { name: 'Link / Unlink Modules', value: 'link-modules' },
         { name: 'Link Collection', value: 'link-collection' },
+        { name: 'Browse Coding Standards & Tools', value: 'browse-coding-standards' },
         { name: 'Search Modules', value: 'search' },
         { name: 'Browse Module Details and Usage', value: 'browse-modules' },
         { name: 'Jev / TypeSafe Decision Workflow', value: 'decision' },
@@ -88,6 +89,10 @@ export async function runModuleManager(
           console.log('Keyboard Shortcuts: Up/Down to navigate, Space to toggle checkboxes, Enter to confirm.');
           console.log('Checkboxes: a toggles all, i inverts selection. Use Back or Cancel choices to return. Ctrl+C exits the menu.');
         } else if (action === 'link-modules') await manageModulesInteractive(modules, project, prompt);
+        else if (action === 'browse-coding-standards') {
+          const codingStandards = modules.filter(module => module.metadata.type === 'coding-standards');
+          await browseModulesInteractive(codingStandards, project, prompt);
+        }
         else if (action === 'search') await searchModulesInteractive(modules, project, prompt);
         else if (action === 'link-collection') await linkCollectionInteractive(collections, project, prompt);
         else if (action === 'browse-modules') await browseModulesInteractive(modules, project, prompt);

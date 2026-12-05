@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-05T01:44:55.782Z",
+  "lastUpdated": "2026-12-05T05:22:53.817Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -196,7 +196,8 @@
         "bd-eyon",
         "bd-wxm4",
         "bd-jc7t",
-        "bd-cawe"
+        "bd-cawe",
+        "bd-w3s0"
       ],
       "relatedRules": [
         "module-development.md",
@@ -1715,6 +1716,40 @@
         "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/specs/terminal-manager/spec.md"
       ],
       "dependencies": []
+    },
+    "expose-all-coding-standards-in-gui": {
+      "path": "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-w3s0"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "modules.md",
+        "cli/MODULES.md",
+        "augment-extensions/coding-standards/perl/CHANGELOG.md",
+        "augment-extensions/coding-standards/perl/README.md",
+        "augment-extensions/coding-standards/perl/examples/README.md",
+        "augment-extensions/coding-standards/perl/examples/safe-line-count.pl",
+        "augment-extensions/coding-standards/perl/metadata.json",
+        "augment-extensions/coding-standards/perl/module.json",
+        "augment-extensions/coding-standards/perl/rules/perl-standards.md",
+        "cli/src/commands/gui-module-manager.ts",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/proposal.md",
+        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/design.md",
+        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/tasks.md"
+      ]
     }
   },
   "tasks": {
@@ -5222,6 +5257,42 @@
         "cli/src/commands/__tests__/typescript-module.integration.test.ts"
       ],
       "dependencies": []
+    },
+    "bd-w3s0": {
+      "title": "Expose all coding standards in augx gui",
+      "status": "closed",
+      "relatedSpecs": [
+        "expose-all-coding-standards-in-gui",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "modules.md",
+        "cli/MODULES.md",
+        "augment-extensions/coding-standards/perl/CHANGELOG.md",
+        "augment-extensions/coding-standards/perl/README.md",
+        "augment-extensions/coding-standards/perl/examples/README.md",
+        "augment-extensions/coding-standards/perl/examples/safe-line-count.pl",
+        "augment-extensions/coding-standards/perl/metadata.json",
+        "augment-extensions/coding-standards/perl/module.json",
+        "augment-extensions/coding-standards/perl/rules/perl-standards.md",
+        "cli/src/commands/gui-module-manager.ts",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/proposal.md",
+        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/design.md",
+        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/tasks.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -6895,16 +6966,19 @@
       "modifiedBy": [
         "bd-lluw",
         "bd-333f",
-        "bd-gvb6"
+        "bd-gvb6",
+        "bd-w3s0"
       ],
       "governedBy": [
         "terminal-manager",
-        "coding-standards/cordova"
+        "coding-standards/cordova",
+        "expose-all-coding-standards-in-gui"
       ],
       "rulesApplied": [
         "no-em-dash.md",
         "module-development.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/commands/__tests__/gui-repo-filtering.test.ts": {
@@ -6959,14 +7033,16 @@
         "bd-tysx",
         "bd-ncix",
         "bd-0wh3",
-        "bd-qsua"
+        "bd-qsua",
+        "bd-w3s0"
       ],
       "governedBy": [
         "terminal-manager",
         "skill-dependency-resolution",
         "2026-12-02-skill-cache-request-contracts",
         "skill-frontmatter-discovery",
-        "skill-metadata-runtime-validation"
+        "skill-metadata-runtime-validation",
+        "expose-all-coding-standards-in-gui"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -6997,15 +7073,18 @@
         "bd-lluw",
         "bd-ilua",
         "bd-l5wr",
-        "bd-333f"
+        "bd-333f",
+        "bd-w3s0"
       ],
       "governedBy": [
         "terminal-manager",
-        "cli-version"
+        "cli-version",
+        "expose-all-coding-standards-in-gui"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/commands/gui.ts": {
@@ -7192,7 +7271,8 @@
         "bd-k0z6",
         "bd-0fyb",
         "bd-xjv0",
-        "bd-gvb6"
+        "bd-gvb6",
+        "bd-w3s0"
       ],
       "governedBy": [
         "terminal-manager",
@@ -7202,12 +7282,14 @@
         "coding-standards/aws",
         "coding-standards/azure",
         "coding-standards/google-cloud",
-        "coding-standards/cordova"
+        "coding-standards/cordova",
+        "expose-all-coding-standards-in-gui"
       ],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "tests/decision-bridge.test.ts": {
@@ -8190,7 +8272,8 @@
         "bd-u9tg",
         "bd-xjv0",
         "bd-gvb6",
-        "bd-xump"
+        "bd-xump",
+        "bd-w3s0"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -8226,7 +8309,8 @@
         "coding-standards/aws",
         "coding-standards/azure",
         "coding-standards/google-cloud",
-        "coding-standards/cordova"
+        "coding-standards/cordova",
+        "expose-all-coding-standards-in-gui"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -8774,7 +8858,8 @@
         "bd-4kul",
         "bd-xjv0",
         "bd-gvb6",
-        "bd-xump"
+        "bd-xump",
+        "bd-w3s0"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8806,7 +8891,8 @@
         "coding-standards/aws",
         "coding-standards/azure",
         "coding-standards/google-cloud",
-        "coding-standards/cordova"
+        "coding-standards/cordova",
+        "expose-all-coding-standards-in-gui"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -9431,7 +9517,8 @@
         "bd-4kul",
         "bd-xjv0",
         "bd-gvb6",
-        "bd-xump"
+        "bd-xump",
+        "bd-w3s0"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9445,12 +9532,14 @@
         "coding-standards/aws",
         "coding-standards/azure",
         "coding-standards/google-cloud",
-        "coding-standards/cordova"
+        "coding-standards/cordova",
+        "expose-all-coding-standards-in-gui"
       ],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "cli/MODULES.md": {
@@ -9477,7 +9566,8 @@
         "bd-0fyb",
         "bd-xjv0",
         "bd-gvb6",
-        "bd-xump"
+        "bd-xump",
+        "bd-w3s0"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9491,12 +9581,14 @@
         "coding-standards/aws",
         "coding-standards/azure",
         "coding-standards/google-cloud",
-        "coding-standards/cordova"
+        "coding-standards/cordova",
+        "expose-all-coding-standards-in-gui"
       ],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/workflows/agent-engineering/examples/contracts.cjs": {
@@ -9978,7 +10070,8 @@
         "bd-c9cp",
         "bd-k0z6",
         "bd-0fyb",
-        "bd-gvb6"
+        "bd-gvb6",
+        "bd-w3s0"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -9987,12 +10080,14 @@
         "automatic-module-context",
         "coding-standards/aws",
         "coding-standards/azure",
-        "coding-standards/cordova"
+        "coding-standards/cordova",
+        "expose-all-coding-standards-in-gui"
       ],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/commands/skill.ts": {
@@ -15315,6 +15410,160 @@
         "module-development.md",
         "no-em-dash.md",
         "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/perl/CHANGELOG.md": {
+      "createdBy": "bd-w3s0",
+      "modifiedBy": [
+        "bd-w3s0"
+      ],
+      "governedBy": [
+        "expose-all-coding-standards-in-gui"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/perl/README.md": {
+      "createdBy": "bd-w3s0",
+      "modifiedBy": [
+        "bd-w3s0"
+      ],
+      "governedBy": [
+        "expose-all-coding-standards-in-gui"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/perl/examples/README.md": {
+      "createdBy": "bd-w3s0",
+      "modifiedBy": [
+        "bd-w3s0"
+      ],
+      "governedBy": [
+        "expose-all-coding-standards-in-gui"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/perl/examples/safe-line-count.pl": {
+      "createdBy": "bd-w3s0",
+      "modifiedBy": [
+        "bd-w3s0"
+      ],
+      "governedBy": [
+        "expose-all-coding-standards-in-gui"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/perl/metadata.json": {
+      "createdBy": "bd-w3s0",
+      "modifiedBy": [
+        "bd-w3s0"
+      ],
+      "governedBy": [
+        "expose-all-coding-standards-in-gui"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/perl/module.json": {
+      "createdBy": "bd-w3s0",
+      "modifiedBy": [
+        "bd-w3s0"
+      ],
+      "governedBy": [
+        "expose-all-coding-standards-in-gui"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/perl/rules/perl-standards.md": {
+      "createdBy": "bd-w3s0",
+      "modifiedBy": [
+        "bd-w3s0"
+      ],
+      "governedBy": [
+        "expose-all-coding-standards-in-gui"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/proposal.md": {
+      "createdBy": "bd-w3s0",
+      "modifiedBy": [
+        "bd-w3s0"
+      ],
+      "governedBy": [
+        "expose-all-coding-standards-in-gui"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/design.md": {
+      "createdBy": "bd-w3s0",
+      "modifiedBy": [
+        "bd-w3s0"
+      ],
+      "governedBy": [
+        "expose-all-coding-standards-in-gui"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-w3s0",
+      "modifiedBy": [
+        "bd-w3s0"
+      ],
+      "governedBy": [
+        "expose-all-coding-standards-in-gui"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/tasks.md": {
+      "createdBy": "bd-w3s0",
+      "modifiedBy": [
+        "bd-w3s0"
+      ],
+      "governedBy": [
+        "expose-all-coding-standards-in-gui"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     }
   }

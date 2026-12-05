@@ -296,6 +296,19 @@ augx link coding-standards/jest
 augx link coding-standards/js
 ```
 
+### Perl Coding Standards
+- **Module**: `coding-standards/perl`
+- **Version**: 1.0.0
+- **Character Count**: ~9,217
+- **Description**: Project-agnostic Perl guidance for naming, formatting, modules, errors, security, testing, and tooling across Perl 5 codebases.
+- **Contents**:
+  - Perl standards
+
+**Usage**:
+```bash
+augx link coding-standards/perl
+```
+
 ### PHP Coding Standards
 - **Module**: `coding-standards/php`
 - **Version**: 1.0.0
@@ -1010,10 +1023,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 59
-- **Coding Standards**: 27
+- **Total Modules**: 60
+- **Coding Standards**: 28
 - **Domain Rules**: 22
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,256,308
+- **Total Character Count**: ~4,265,525

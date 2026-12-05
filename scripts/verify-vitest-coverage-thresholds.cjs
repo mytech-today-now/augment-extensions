@@ -11,6 +11,9 @@ const vitestCli = path.join(repoRoot, 'node_modules', 'vitest', 'vitest.mjs');
 const coverageRunner = path.join(__dirname, 'run-vitest-coverage.cjs');
 const artifactRoot = path.join(repoRoot, 'test-artifacts');
 const unverifiedMessage = 'Coverage gate did not run; release coverage is unverified.';
+const coverageInventory = require('./vitest-coverage-inventory.json');
+const { hasCoverageInventory } = require('./run-vitest-coverage.cjs');
+const requiredMetrics = ['lines', 'branches', 'functions', 'statements'];
 
 function writeFile(root, relativePath, content) {
   const filePath = path.join(root, relativePath);
@@ -57,6 +60,32 @@ function run() {
   fs.mkdirSync(artifactRoot, { recursive: true });
   const fixtureRoot = fs.mkdtempSync(path.join(artifactRoot, 'vitest-threshold-rehearsal-'));
   const configPath = path.join(fixtureRoot, 'vitest.config.mjs');
+
+  const inventoryReports = path.join(fixtureRoot, 'inventory-validation');
+  const completeReportDirectory = path.join(inventoryReports, 'complete');
+  const completeCoverage = Object.fromEntries(coverageInventory.map(filePath => [path.resolve(repoRoot, filePath), {}]));
+  const completeSummary = {
+    total: Object.fromEntries(requiredMetrics.map(metric => [metric, { pct: 100 }]))
+  };
+  fs.mkdirSync(completeReportDirectory, { recursive: true });
+  fs.writeFileSync(path.join(completeReportDirectory, 'coverage-final.json'), JSON.stringify(completeCoverage), 'utf8');
+  fs.writeFileSync(path.join(completeReportDirectory, 'coverage-summary.json'), JSON.stringify(completeSummary), 'utf8');
+  assert.equal(hasCoverageInventory(completeReportDirectory), true, 'Every declared source must satisfy the inventory check.');
+
+  const missingReportDirectory = path.join(inventoryReports, 'missing-source');
+  const missingCoverage = { ...completeCoverage };
+  delete missingCoverage[path.resolve(repoRoot, coverageInventory[0])];
+  fs.mkdirSync(missingReportDirectory, { recursive: true });
+  fs.writeFileSync(path.join(missingReportDirectory, 'coverage-final.json'), JSON.stringify(missingCoverage), 'utf8');
+  fs.writeFileSync(path.join(missingReportDirectory, 'coverage-summary.json'), JSON.stringify(completeSummary), 'utf8');
+  assert.equal(hasCoverageInventory(missingReportDirectory), false, 'A report missing one declared source must be rejected.');
+
+  const extraReportDirectory = path.join(inventoryReports, 'unexpected-source');
+  const extraCoverage = { ...completeCoverage, [path.join(repoRoot, 'cli', 'src', 'unlisted.ts')]: {} };
+  fs.mkdirSync(extraReportDirectory, { recursive: true });
+  fs.writeFileSync(path.join(extraReportDirectory, 'coverage-final.json'), JSON.stringify(extraCoverage), 'utf8');
+  fs.writeFileSync(path.join(extraReportDirectory, 'coverage-summary.json'), JSON.stringify(completeSummary), 'utf8');
+  assert.equal(hasCoverageInventory(extraReportDirectory), false, 'A report with undeclared sources must be rejected.');
 
   writeFile(fixtureRoot, 'src/covered.ts', [
     'export function classify(value: number): string {',
@@ -182,7 +211,7 @@ function run() {
   assert.notEqual(unsupportedRun.status, 0, 'An unsupported coverage provider must fail the wrapper.');
   assert.ok(unsupportedOutput.includes(unverifiedMessage), 'An unsupported coverage provider must print the unverified message.');
 
-  console.log('Vitest coverage rehearsal passed: under-covered sources failed all four metrics, fully covered sources passed, incomplete inventory and unsupported provider were rejected with the unverified message.');
+  console.log('Vitest coverage rehearsal passed: under-covered sources failed all four metrics, fully covered sources passed, missing and unexpected inventory sources and unsupported providers were rejected with the unverified message.');
   console.log(`Coverage rehearsal artifacts: ${path.relative(repoRoot, fixtureRoot).replace(/\\/g, '/')}`);
 }
 

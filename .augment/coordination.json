@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-05T06:39:27.000Z",
+  "lastUpdated": "2026-12-05T21:20:31.827Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -1480,7 +1480,13 @@
         "openspec/changes/archive/2026-12-04-automate-github-releases/proposal.md",
         "openspec/changes/archive/2026-12-04-automate-github-releases/design.md",
         "openspec/changes/archive/2026-12-04-automate-github-releases/tasks.md",
-        "openspec/changes/archive/2026-12-04-automate-github-releases/specs/ci-release-validation/spec.md"
+        "openspec/changes/archive/2026-12-04-automate-github-releases/specs/ci-release-validation/spec.md",
+        "scripts/vitest-coverage-inventory.json",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/.openspec.yaml",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/proposal.md",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/design.md",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/tasks.md",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/specs/ci-release-validation/spec.md"
       ],
       "dependencies": []
     },
@@ -1781,6 +1787,32 @@
         "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/tasks.md"
       ]
+    },
+    "restore-vitest-release-coverage": {
+      "path": "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-2875"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "vitest.config.ts",
+        "scripts/run-vitest-coverage.cjs",
+        "scripts/verify-vitest-coverage-thresholds.cjs",
+        "scripts/vitest-coverage-inventory.json",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/.openspec.yaml",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/proposal.md",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/design.md",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/tasks.md",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/specs/ci-release-validation/spec.md",
+        "openspec/specs/ci-release-validation/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -5346,7 +5378,17 @@
       ],
       "outputFiles": [
         ".augment/coordination.json",
-        ".beads/issues.jsonl"
+        ".beads/issues.jsonl",
+        "vitest.config.ts",
+        "scripts/run-vitest-coverage.cjs",
+        "scripts/verify-vitest-coverage-thresholds.cjs",
+        "scripts/vitest-coverage-inventory.json",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/.openspec.yaml",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/proposal.md",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/design.md",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/tasks.md",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/specs/ci-release-validation/spec.md",
+        "openspec/specs/ci-release-validation/spec.md"
       ],
       "dependencies": []
     },
@@ -5486,7 +5528,8 @@
           "bd-k0z6",
           "bd-0fyb",
           "bd-xjv0",
-          "bd-gvb6"
+          "bd-gvb6",
+          "bd-2875"
         ]
       },
       "priority": "high"
@@ -5517,7 +5560,9 @@
           "augment-config/standardized-structure",
           "cross-platform/coordination-export-block"
         ],
-        "tasks": []
+        "tasks": [
+          "bd-2875"
+        ]
       },
       "priority": "high"
     }
@@ -8425,7 +8470,8 @@
         "coding-standards/google-cloud",
         "coding-standards/cordova",
         "ci-release-validation",
-        "expose-all-coding-standards-in-gui"
+        "expose-all-coding-standards-in-gui",
+        "restore-vitest-release-coverage"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -9011,7 +9057,8 @@
         "coding-standards/google-cloud",
         "coding-standards/cordova",
         "ci-release-validation",
-        "expose-all-coding-standards-in-gui"
+        "expose-all-coding-standards-in-gui",
+        "restore-vitest-release-coverage"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -9289,12 +9336,14 @@
         "bd-6dd52bd3",
         "bd-1d5q",
         "bd-5zpr",
-        "bd-htsp"
+        "bd-htsp",
+        "bd-2875"
       ],
       "governedBy": [
         "testing/functional-tests",
         "vitest-coverage-thresholds",
-        "ci-release-validation"
+        "ci-release-validation",
+        "restore-vitest-release-coverage"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -13364,12 +13413,14 @@
       "governedBy": [
         "ci-release-validation-gate",
         "ci-release-validation",
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "restore-vitest-release-coverage"
       ],
       "createdBy": "bd-zhgt",
       "modifiedBy": [
         "bd-5zpr",
-        "bd-htsp"
+        "bd-htsp",
+        "bd-2875"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -13463,10 +13514,14 @@
     },
     "scripts/run-vitest-coverage.cjs": {
       "governedBy": [
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "ci-release-validation",
+        "restore-vitest-release-coverage"
       ],
       "createdBy": "bd-5zpr",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-2875"
+      ],
       "rulesApplied": [
         "no-em-dash.md",
         "coordination-system.md"
@@ -13474,10 +13529,14 @@
     },
     "scripts/verify-vitest-coverage-thresholds.cjs": {
       "governedBy": [
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "ci-release-validation",
+        "restore-vitest-release-coverage"
       ],
       "createdBy": "bd-5zpr",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-2875"
+      ],
       "rulesApplied": [
         "no-em-dash.md",
         "coordination-system.md"
@@ -15839,6 +15898,78 @@
       ],
       "rulesApplied": [
         "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "scripts/vitest-coverage-inventory.json": {
+      "createdBy": "bd-2875",
+      "modifiedBy": [],
+      "governedBy": [
+        "ci-release-validation",
+        "restore-vitest-release-coverage"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/.openspec.yaml": {
+      "createdBy": "bd-2875",
+      "modifiedBy": [],
+      "governedBy": [
+        "ci-release-validation",
+        "restore-vitest-release-coverage"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/proposal.md": {
+      "createdBy": "bd-2875",
+      "modifiedBy": [],
+      "governedBy": [
+        "ci-release-validation",
+        "restore-vitest-release-coverage"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/design.md": {
+      "createdBy": "bd-2875",
+      "modifiedBy": [],
+      "governedBy": [
+        "ci-release-validation",
+        "restore-vitest-release-coverage"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/tasks.md": {
+      "createdBy": "bd-2875",
+      "modifiedBy": [],
+      "governedBy": [
+        "ci-release-validation",
+        "restore-vitest-release-coverage"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/specs/ci-release-validation/spec.md": {
+      "createdBy": "bd-2875",
+      "modifiedBy": [],
+      "governedBy": [
+        "ci-release-validation",
+        "restore-vitest-release-coverage"
+      ],
+      "rulesApplied": [
         "no-em-dash.md",
         "coordination-system.md"
       ]

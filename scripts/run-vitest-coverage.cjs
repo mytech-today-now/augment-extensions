@@ -4,13 +4,11 @@ const { spawnSync } = require('node:child_process');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const coverageInventory = require('./vitest-coverage-inventory.json');
 
 const repoRoot = path.resolve(__dirname, '..');
 const unverifiedMessage = 'Coverage gate did not run; release coverage is unverified.';
-const expectedFiles = [
-  path.join(repoRoot, 'cli', 'src', 'cli.ts'),
-  path.join(repoRoot, 'augment-extensions', 'workflows', 'decision-layer', 'runtime', 'common.cjs')
-];
+const expectedFiles = coverageInventory.map(filePath => path.resolve(repoRoot, filePath));
 const requiredMetrics = ['lines', 'branches', 'functions', 'statements'];
 
 function normalizedPath(filePath) {
@@ -38,8 +36,9 @@ function hasCoverageInventory(reportDirectory) {
     const reportFiles = Object.keys(coverage).map(normalizedPath);
     if (reportFiles.length === 0 || reportFiles.some(isExcludedReportPath)) return false;
 
-    const expected = expectedFiles.map(filePath => normalizedPath(filePath));
-    if (!expected.every(filePath => reportFiles.includes(filePath))) return false;
+    const expected = expectedFiles.map(filePath => normalizedPath(filePath)).sort();
+    const actual = reportFiles.sort();
+    if (actual.length !== expected.length || !expected.every((filePath, index) => filePath === actual[index])) return false;
 
     return requiredMetrics.every(metric => Number.isFinite(summary.total?.[metric]?.pct));
   } catch {

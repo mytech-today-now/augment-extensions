@@ -2,17 +2,17 @@
 
 **Reusable, versioned AI coding guidance for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot.**
 
-[![Version](https://img.shields.io/badge/version-3.7.3-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.7.4-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
-[Quickstart](#quickstart) · [Module catalog](./modules.md) · [CLI reference](#cli-reference) · [FAQ](./docs/FAQ.md) · [Latest release](./CHANGELOG.md#373---2026-12-04) · [Contributing](./CONTRIBUTING.md) · [Support](https://github.com/mytech-today-now/augment-extensions/issues)
+[Quickstart](#quickstart) · [Module catalog](./modules.md) · [CLI reference](#cli-reference) · [FAQ](./docs/FAQ.md) · [Latest release](./CHANGELOG.md#374---2026-12-04) · [Contributing](./CONTRIBUTING.md) · [Support](https://github.com/mytech-today-now/augment-extensions/issues)
 
 Augment Extensions is for developers and teams who want to keep project guidance in one source across supported AI coding tools. It combines a library of versioned coding standards, domain rules, workflows, and examples with the `augx` CLI.
 
 Use `augx` to find modules, link them into projects, mirror individual modules into tool-native rule directories, or export the linked set as a tool-native rules file. This lets projects reuse and review the same guidance across supported tools without maintaining separate hand-written copies.
 
-Current version: **3.7.3**. This patch adds Rust coding standards with a dependency-free Rust 2021 example declaring Rust 1.70, automatic Rust source context, and CLI, GUI and package integration. It also includes the Playwright standards module, updates Beads storage guidance, and stops tracking machine-specific host hooks. See the [3.7.3 release notes](CHANGELOG.md#373---2026-12-04), [3.7.2 release notes](CHANGELOG.md#372---2026-12-03), and [3.7.1 release notes](CHANGELOG.md#371---2026-12-03).
+Current version: **3.7.4**. This patch synchronizes the workspace and package version metadata and refreshes current-version documentation. See the [3.7.4 release notes](CHANGELOG.md#374---2026-12-04), [3.7.3 release notes](CHANGELOG.md#373---2026-12-04), and [3.7.2 release notes](CHANGELOG.md#372---2026-12-03).
 
 ## Table of Contents
 
@@ -21,6 +21,7 @@ Current version: **3.7.3**. This patch adds Rust coding standards with a depende
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
+- [What's New in 3.7.4](#whats-new-in-374)
 - [What's New in 3.7.3](#whats-new-in-373)
 - [What's New in 3.7.2](#whats-new-in-372)
 - [What's New in 3.7.1](#whats-new-in-371)
@@ -189,6 +190,10 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 ```
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
+
+### What's New in 3.7.4
+
+- **Patch release metadata** synchronizes the workspace and package version metadata and refreshes current-version documentation.
 
 ### What's New in 3.7.3
 

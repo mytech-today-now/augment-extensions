@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.7.4] - 2026-12-04
+
+### Changed
+
+- Synchronize the workspace and package version metadata and refresh current-version documentation for this patch release.
+
 ## [3.7.3] - 2026-12-04
 
 ### Added

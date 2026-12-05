@@ -11,7 +11,7 @@ Guide for publishing the `augx` CLI to npm.
 ## Package Information
 
 - **Package name**: `@mytechtoday/augment-extensions`
-- **Current version**: See the root `VERSION` file (3.7.3)
+- **Current version**: See the root `VERSION` file (3.7.4)
 - **Scope**: `@mytechtoday` (scoped package)
 - **Access**: Public
 - **Binary**: `augx` command

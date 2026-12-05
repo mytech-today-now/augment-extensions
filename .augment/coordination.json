@@ -3585,7 +3585,15 @@
         "tests/unit/modules/submodule-discovery.test.ts",
         "tests/unit/utils/extractCommandHelp.integration.test.ts",
         "vitest.config.ts",
-        "__tests__/test-all.test.ts"
+        "__tests__/test-all.test.ts",
+        "augment-extensions/coding-standards/jest/README.md",
+        "augment-extensions/coding-standards/jest/examples/README.md",
+        "augment-extensions/coding-standards/jest/examples/javascript/package.json",
+        "augment-extensions/coding-standards/jest/examples/typescript/package.json",
+        "augment-extensions/coding-standards/jest/metadata.json",
+        "augment-extensions/coding-standards/jest/module.json",
+        "cli/MODULES.md",
+        "modules.md"
       ],
       "dependencies": []
     },

@@ -265,7 +265,7 @@ augx link coding-standards/java
 ### Jest Testing Standards
 - **Module**: `coding-standards/jest`
 - **Version**: 1.0.0
-- **Character Count**: ~41,220
+- **Character Count**: ~41,565
 - **Description**: Version-aware Jest guidance for configuration, behavior tests, async work, mocks, timers, TypeScript, environments, coverage, CI and diagnosis.
 - **Contents**:
   - 01 baseline and configuration
@@ -1029,4 +1029,4 @@ augx link workflows/wordpress-plugin
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,265,525
+- **Total Character Count**: ~4,265,870

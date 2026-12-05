@@ -19,6 +19,12 @@ Guide for publishing the `augx` CLI to npm.
 - **Publisher contact**: sales@mytech.today
 - **Publisher website**: https://mytech.today
 
+## GitHub Release and npm Registry Responsibilities
+
+GitHub Releases are created automatically by the [release validation workflow](GITHUB_RELEASE_AUTOMATION.md). Each release has the validated `package.tgz`, its SHA-256 checksum, a provenance file, and changelog notes. This repository does not configure automatic npm registry publication.
+
+For routine changes, do not run `npm version` or edit version tags. Automation uses root `VERSION`, synchronizes package metadata, and selects the release version. If a change intentionally requires a higher stable version, update `VERSION` on the source branch and use the [version sync command](../VERSIONING.md) to keep both package lock versions aligned.
+
 ## Pre-Publishing Checklist
 
 ### 1. Build the CLI
@@ -53,15 +59,9 @@ npm pack --dry-run --json
 
 Review the JSON file list before publishing. `npm pack` writes an archive named for the package and synchronized version when you need to inspect the actual tarball.
 
-### 4. Update Version
+### 4. Review the Release Version
 
-```bash
-# Edit VERSION using the rules in VERSIONING.md, then preview the package metadata sync
-pnpm run version:sync:dry-run
-
-# Synchronize package.json and package-lock.json without installing or resolving dependencies
-pnpm run version:sync:force
-```
+Check the root `VERSION` and latest published GitHub Release. Routine patch selection and package metadata synchronization are handled by the main-branch release workflow. Use `npm run version:sync:dry-run` and `npm run version:sync:force` only when a source change deliberately selects a higher stable version.
 
 ## Publishing Steps
 
@@ -71,26 +71,19 @@ pnpm run version:sync:force
 # 1. Login to npm
 npm login
 
-# 2. Build the package
-npm run build
+# 2. Download and checksum-verify package.tgz from the validated GitHub Release
 
-# 3. Publish (first time)
-npm publish --access public
+# 3. Publish that exact archive
+npm publish ./package.tgz --access public
 ```
 
 ### Subsequent Releases
 
-```bash
-# 1. Set VERSION and synchronize package metadata
-pnpm run version:sync:dry-run
-pnpm run version:sync:force
+1. Wait for the matching GitHub Release and verify its tag, source commit, `provenance.json`, and `package.tgz.sha256`.
+2. Download `package.tgz` from that release and verify its checksum against `package.tgz.sha256`.
+3. After authenticating with the authorized npm account, publish the validated archive with `npm publish ./package.tgz --access public`.
 
-# 2. Build
-npm run build
-
-# 3. Publish
-npm publish
-```
+Do not rebuild a different tarball for the npm registry publication. The CI workflow does not run `npm publish` and does not need an npm token.
 
 ## Post-Publishing
 
@@ -132,17 +125,9 @@ augx link <module>
 \`\`\`
 ```
 
-### 3. Create GitHub Release
+### 3. Verify GitHub Release
 
-```bash
-# Tag the release
-release_version=$(cat VERSION)
-git tag "v${release_version}"
-git push origin "v${release_version}"
-
-# Create release on GitHub
-# Go to: https://github.com/mytech-today-now/augment/releases/new
-```
+The main-branch workflow creates the version tag and GitHub Release after all required candidate checks pass. Confirm the release notes, source commit, package archive, checksum, and provenance before using the tarball for the separate npm registry publication.
 
 ## Troubleshooting
 
@@ -170,9 +155,9 @@ rm -rf cli/dist
 npm run build
 ```
 
-## Automated Release Validation
+## Automated Release Validation and GitHub Releases
 
-The `.github/workflows/release-validation.yml` workflow runs on pushes and pull requests. It covers Node.js 22, 24, and 26 on Ubuntu and Windows. Each matrix job runs:
+The `.github/workflows/release-validation.yml` workflow runs on pushes and pull requests. A nightly scan recovers pending release work. It covers Node.js 22, 24, and 26 on Ubuntu and Windows. Each matrix job runs:
 
 - `npm ci`
 - `npm run verify:dist` for lint, build, and the disposable packed-consumer smoke
@@ -183,40 +168,15 @@ The `.github/workflows/release-validation.yml` workflow runs on pushes and pull 
 
 The Vitest gate measures `cli/src/**/*.{ts,tsx}` and executable workflow sources under `augment-extensions/workflows/**/*.{js,cjs,mjs,ts,tsx}`. It excludes tests, test files, examples, declarations, configuration files, and generated `dist/` output. The gate writes unique reports under ignored `test-artifacts/vitest-coverage/` directories so earlier reports are preserved. If the coverage provider is unavailable or the report lacks valid source inventory, the command fails with `Coverage gate did not run; release coverage is unverified.` and does not claim the threshold check passed.
 
-Its stable aggregate status is named **Release validation required**.
+Its stable aggregate status is named **Release validation required**. A trusted main-branch path plans a release for every unreleased main commit and validates each exact versioned candidate on the same matrix. It publishes the exact validated tarball and provenance to a GitHub Release only after all candidates pass.
 
-The packed-consumer smoke installs the local tarball and its runtime dependencies from the public npm registry. This registry access needs no npm credential and does not call a model provider. The workflow grants read-only `contents` permission, does not use secrets, does not synchronize Beads, and never publishes a package.
+The packed-consumer smoke installs the local tarball and its runtime dependencies from the public npm registry. This registry access needs no npm credential and does not call a model provider. Pull request and non-main validation jobs have read-only `contents` permission, do not use provider secrets, do not synchronize Beads, and never publish a package. Only the isolated trusted main-branch publisher receives `contents: write` for the guarded version commit, tags, and GitHub Releases; it does not publish to npm.
 
-The workflow reports validation results but does not make them required for merging. Repository administrators must configure branch protection or a ruleset to require **Release validation required** separately. This workflow does not change those settings. Package publication remains a separate, intentional operation.
+The workflow does not change branch protection or rulesets. Repository administrators must configure branch protection or a ruleset to require **Release validation required** separately and verify that policy permits the version metadata fast-forward, tags, and GitHub Release write. **Release candidates required** aggregates the post-merge candidate matrix and gates publication. npm registry publication remains a separate, intentional operation.
 
-## Publishing Automation (Future)
+## npm Registry Automation Status
 
-### GitHub Actions
-
-Create `.github/workflows/publish.yml`:
-
-```yaml
-name: Publish to npm
-
-on:
-  release:
-    types: [created]
-
-jobs:
-  publish:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
-        with:
-          node-version: '18'
-          registry-url: 'https://registry.npmjs.org'
-      - run: npm ci
-      - run: npm run build
-      - run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-```
+No npm registry publishing workflow or npm publishing credential is configured by this change. Use the manual archive publication steps above when registry publication is separately authorized.
 
 ## Version Strategy
 

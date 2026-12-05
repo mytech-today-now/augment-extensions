@@ -14,6 +14,8 @@ Use `augx` to find modules, link them into projects, mirror individual modules i
 
 Current version: **3.7.4**. This patch synchronizes the workspace and package version metadata and refreshes current-version documentation. See the [3.7.4 release notes](CHANGELOG.md#374---2026-12-04), [3.7.3 release notes](CHANGELOG.md#373---2026-12-04), and [3.7.2 release notes](CHANGELOG.md#372---2026-12-03).
 
+The main-branch workflow plans a release for each unreleased commit and publishes its GitHub Release only after the exact candidate passes validation. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).
+
 ## Table of Contents
 
 - [Why This Exists](#why-this-exists)

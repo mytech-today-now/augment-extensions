@@ -2,14 +2,24 @@ name: Release validation
 
 on:
   push:
+    branches: ['**']
   pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
 
 permissions:
   contents: read
 
+concurrency:
+  group: release-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+  queue: max
+
 jobs:
   validate:
     name: Checks (${{ matrix.os }}, Node ${{ matrix.node-version }})
+    if: ${{ github.event_name != 'schedule' }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -70,7 +80,7 @@ jobs:
           exit 1
 
       - name: Report incomplete matrix
-        if: ${{ always() && needs.validate.result == 'skipped' }}
+        if: ${{ always() && needs.validate.result == 'skipped' && github.event_name != 'schedule' }}
         run: |
           echo "Release validation incomplete; required check did not run."
           exit 1
@@ -78,3 +88,225 @@ jobs:
       - name: Confirm matrix success
         if: ${{ always() && needs.validate.result == 'success' }}
         run: echo "All release validation matrix jobs passed."
+
+      - name: Confirm scheduled release scan
+        if: ${{ always() && needs.validate.result == 'skipped' && github.event_name == 'schedule' }}
+        run: echo "Scheduled run scans unreleased main history and validates release candidates."
+
+  prepare-release:
+    name: Plan main releases
+    if: ${{ always() && needs.required.result == 'success' && (github.event_name == 'schedule' || (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch'))) }}
+    needs: [required]
+    runs-on: ubuntu-latest
+    outputs:
+      has_candidates: ${{ steps.plan.outputs.has_candidates }}
+    steps:
+      - name: Check out complete main history
+        uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22.x'
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Plan every unreleased main commit
+        id: plan
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PLAN_DIRECTORY: ${{ runner.temp }}/release-plan
+        run: node scripts/release-automation.cjs plan --output "$PLAN_DIRECTORY"
+
+      - name: Upload release plan and candidate bundle
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: release-plan-${{ github.run_id }}
+          path: ${{ runner.temp }}/release-plan
+          if-no-files-found: error
+          retention-days: 2
+
+  validate-release:
+    name: Release candidates (${{ matrix.os }}, Node ${{ matrix.node-version }})
+    if: ${{ needs.prepare-release.outputs.has_candidates == 'true' }}
+    needs: [prepare-release]
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node-version: ['22.x', '24.x', '26.x']
+    steps:
+      - name: Check out workflow event source
+        uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Download release plan and candidate bundle
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        with:
+          name: release-plan-${{ github.run_id }}
+          path: ${{ runner.temp }}/release-plan
+
+      - name: Read the planned main commit
+        id: release-plan
+        env:
+          PLAN_FILE: ${{ runner.temp }}/release-plan/release-plan.json
+        run: node -e "const fs=require('fs'); const p=JSON.parse(fs.readFileSync(process.env.PLAN_FILE,'utf8')); if(!/^[0-9a-f]{40}$/i.test(p.mainHead) || !Array.isArray(p.items) || p.items.length===0) process.exit(1); fs.appendFileSync(process.env.GITHUB_OUTPUT,'main_head='+p.mainHead+String.fromCharCode(10))"
+
+      - name: Fetch and check out exact release candidate
+        env:
+          CANDIDATE_BUNDLE: ${{ runner.temp }}/release-plan/candidates.bundle
+        run: |
+          if command -v cygpath >/dev/null 2>&1; then CANDIDATE_BUNDLE="$(cygpath -u "$CANDIDATE_BUNDLE")"; fi
+          git fetch "$CANDIDATE_BUNDLE" refs/heads/augx-release-candidates:refs/remotes/augx/release-candidates
+        shell: bash
+
+      - name: Check out trusted release helper
+        uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+        with:
+          ref: ${{ steps.release-plan.outputs.main_head }}
+          path: .release-control
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Validate each exact release candidate
+        env:
+          PLAN_FILE: ${{ runner.temp }}/release-plan/release-plan.json
+          ASSET_DIRECTORY: ${{ runner.temp }}/release-assets
+          VALIDATE_OS: ${{ runner.os }}
+          VALIDATE_NODE: ${{ matrix.node-version }}
+        run: |
+          set -euo pipefail
+          while IFS=$'\t' read -r candidate_commit release_version source_commit; do
+            echo "Validating v${release_version} at ${candidate_commit} from ${source_commit}"
+            git checkout --detach "$candidate_commit"
+            test "$(git rev-parse HEAD)" = "$candidate_commit"
+            node -e "if(require('fs').readFileSync('VERSION','utf8').trim()!==process.argv[1]) process.exit(1)" "$release_version"
+            node -e "const fs=require('fs'),path=require('path'); const root=path.resolve(process.env.GITHUB_WORKSPACE); const target=path.resolve(root,'cli','dist'); if(!target.startsWith(root+path.sep)) process.exit(1); fs.rmSync(target,{recursive:true,force:true})"
+            npm ci
+            npm run verify:dist
+            npm exec -- tsc --noEmit --project cli/tsconfig.json
+            npm test -- --runInBand
+            npm run test:vitest:coverage -- --maxWorkers=1 --no-file-parallelism
+            if [[ "$VALIDATE_OS" == "Linux" && "$VALIDATE_NODE" == "22.x" ]]; then
+              node .release-control/scripts/release-automation.cjs pack-assets --version "$release_version" --source "$source_commit" --commit "$candidate_commit" --directory "$ASSET_DIRECTORY/release-assets-$release_version"
+            fi
+          done < <(node -e "const p=JSON.parse(require('fs').readFileSync(process.env.PLAN_FILE,'utf8')); for(const i of p.items) console.log([i.candidateCommit,i.version,i.sourceCommit].join('\\t'))")
+        shell: bash
+
+      - name: Rehearse Vitest coverage thresholds
+        if: ${{ success() && matrix.os == 'ubuntu-latest' && matrix.node-version == '22.x' }}
+        run: npm run test:vitest:coverage:rehearsal
+
+      - name: Upload exact validated release assets
+        if: ${{ success() && matrix.os == 'ubuntu-latest' && matrix.node-version == '22.x' }}
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: validated-release-assets
+          path: ${{ runner.temp }}/release-assets
+          if-no-files-found: error
+          retention-days: 7
+
+  required-release:
+    name: Release candidates required
+    if: ${{ always() }}
+    needs: [prepare-release, validate-release]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report planning failure
+        if: ${{ always() && (needs.prepare-release.result == 'failure' || needs.prepare-release.result == 'cancelled') }}
+        run: |
+          echo "Release planning failed; no tags or releases may be published."
+          exit 1
+
+      - name: Report candidate validation failure
+        if: ${{ always() && needs.prepare-release.outputs.has_candidates == 'true' && needs.validate-release.result != 'success' }}
+        run: |
+          echo "At least one exact release candidate failed validation."
+          exit 1
+
+      - name: Confirm candidate validation
+        if: ${{ always() && needs.prepare-release.outputs.has_candidates == 'true' && needs.validate-release.result == 'success' }}
+        run: echo "Every release candidate passed the full platform and Node matrix."
+
+      - name: Confirm no pending release candidate
+        if: ${{ always() && needs.prepare-release.result == 'success' && needs.prepare-release.outputs.has_candidates != 'true' }}
+        run: echo "No unreleased main commits were found."
+
+      - name: Confirm release flow was not selected
+        if: ${{ always() && needs.prepare-release.result == 'skipped' }}
+        run: echo "Release planning is not enabled for this ref or event."
+
+  publish:
+    name: Publish validated GitHub releases
+    if: ${{ needs.prepare-release.outputs.has_candidates == 'true' && needs.required-release.result == 'success' }}
+    needs: [required, prepare-release, validate-release, required-release]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out main for a guarded fast-forward
+        uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Download release plan and candidate bundle
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        with:
+          name: release-plan-${{ github.run_id }}
+          path: ${{ runner.temp }}/release-plan
+
+      - name: Download candidate package artifacts
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        with:
+          name: validated-release-assets
+          path: ${{ runner.temp }}/release-assets
+
+      - name: Read the planned main commit
+        id: release-plan
+        env:
+          PLAN_FILE: ${{ runner.temp }}/release-plan/release-plan.json
+        run: node -e "const fs=require('fs'); const p=JSON.parse(fs.readFileSync(process.env.PLAN_FILE,'utf8')); if(!/^[0-9a-f]{40}$/i.test(p.mainHead)) process.exit(1); fs.appendFileSync(process.env.GITHUB_OUTPUT,'main_head='+p.mainHead+String.fromCharCode(10))"
+
+      - name: Fetch validated release candidates
+        env:
+          CANDIDATE_BUNDLE: ${{ runner.temp }}/release-plan/candidates.bundle
+        run: |
+          if command -v cygpath >/dev/null 2>&1; then CANDIDATE_BUNDLE="$(cygpath -u "$CANDIDATE_BUNDLE")"; fi
+          git fetch "$CANDIDATE_BUNDLE" refs/heads/augx-release-candidates:refs/remotes/augx/release-candidates
+        shell: bash
+
+      - name: Check out the exact planned release helper
+        env:
+          PLAN_MAIN_HEAD: ${{ steps.release-plan.outputs.main_head }}
+        run: git checkout --detach "$PLAN_MAIN_HEAD"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22.x'
+
+      - name: Install helper dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
+
+      - name: Synchronize main and publish verified GitHub releases
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PLAN_FILE: ${{ runner.temp }}/release-plan/release-plan.json
+          ASSET_DIRECTORY: ${{ runner.temp }}/release-assets
+        run: node scripts/release-automation.cjs publish --plan "$PLAN_FILE" --assets "$ASSET_DIRECTORY"

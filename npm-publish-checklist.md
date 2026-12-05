@@ -2,105 +2,75 @@
 
 Quick checklist for publishing Augment Extensions to npm.
 
+GitHub Releases are created by the main-branch workflow. npm registry publication stays manual and uses the exact `package.tgz` attached to a validated GitHub Release. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and [NPM_PUBLISHING.md](docs/NPM_PUBLISHING.md).
+
 ## ✅ Pre-Publishing Checklist
 
 ### One-Time Setup
 - [ ] Create npm account at https://www.npmjs.com/signup
 - [ ] Login to npm: `npm login`
 - [ ] Verify login: `npm whoami`
-- [ ] Create npm organization "augment-extensions" (or use personal scope)
-- [ ] Update `package.json` repository URL with your GitHub username
+- [ ] Request publish access to the `@mytechtoday` npm scope
 
 ### Before Each Publish
 - [ ] All code changes committed to git
 - [ ] All tests passing: `npm test`
 - [ ] Build succeeds: `npm run build`
-- [ ] Version number updated: `npm version patch|minor|major`
-- [ ] CHANGELOG.md updated (if exists)
-- [ ] README.md is current
+- [ ] Verify the GitHub Release version, source commit, and provenance
+- [ ] Download `package.tgz` and verify its SHA-256 checksum
+- [ ] Confirm the changelog notes and README version summary match the GitHub Release
 - [ ] Module character counts are accurate
 
 ## 📦 Publishing Steps
 
-### 1. Prepare
+### 1. Prepare the Validated Archive
 ```bash
-# Ensure clean working directory
-git status
-
-# Install dependencies
-npm install
-
-# Build the project
-npm run build
+# Download package.tgz and package.tgz.sha256 from the validated GitHub Release
+sha256sum -c package.tgz.sha256
 ```
 
 ### 2. Test Locally (Optional but Recommended)
 ```bash
-# Create test package
-npm pack
-
-# Install locally
-npm install -g ./augment-extensions-cli-0.1.0.tgz
+# Install the validated archive locally
+npm install -g ./package.tgz
 
 # Test CLI
 augx --version
 augx list
 
 # Uninstall test
-npm uninstall -g @augment-extensions/cli
+npm uninstall -g @mytechtoday/augment-extensions
 ```
 
 ### 3. Dry Run
 ```bash
 # See what will be published
-npm publish --dry-run
+npm publish ./package.tgz --dry-run
 ```
 
 ### 4. Publish
 ```bash
 # Actually publish to npm
-npm publish
+npm publish ./package.tgz --access public
 ```
 
 ### 5. Verify
 ```bash
 # Check npm website
-# https://www.npmjs.com/package/@augment-extensions/cli
+# https://www.npmjs.com/package/@mytechtoday/augment-extensions
 
 # Install and test
-npm install -g @augment-extensions/cli
+npm install -g @mytechtoday/augment-extensions
 augx --version
 ```
 
-### 6. Tag and Push
-```bash
-# Push version tag to GitHub
-git push
-git push --tags
-```
+### 6. Verify the GitHub Release
+
+The main-branch workflow creates the tag and GitHub Release after the source commit and exact release candidate pass validation. Do not create or push a release tag manually.
 
 ## 🔄 Updating Versions
 
-### Patch (0.1.0 → 0.1.1) - Bug fixes
-```bash
-npm version patch
-git push && git push --tags
-npm publish
-```
-
-### Minor (0.1.0 → 0.2.0) - New features
-```bash
-npm version minor
-git push && git push --tags
-npm publish
-```
-
-### Major (0.1.0 → 1.0.0) - Breaking changes
-```bash
-npm version major
-git push && git push --tags
-npm publish
-```
+The root `VERSION` file remains authoritative. The release workflow assigns the next unused patch version for routine changes or honors a valid higher stable version selected in the source commit. It synchronizes package metadata, changelog, and README, then creates a validated GitHub Release. Do not run `npm version`, create a tag, or push release metadata by hand. Registry publication is the separate manual process described above.
 
 ## 🚨 Common Issues
 
@@ -149,19 +119,18 @@ npm run build
 ## 🎯 Quick Commands
 
 ```bash
-# First time publish
+# First npm registry publish after a GitHub Release exists
 npm login
-npm run build
-npm publish --dry-run
-npm publish
+sha256sum -c package.tgz.sha256
+npm publish ./package.tgz --dry-run
+npm publish ./package.tgz --access public
 
-# Update and republish
-npm version patch
-git push && git push --tags
-npm publish
+# Subsequent npm registry publish
+# Download and verify the matching package.tgz from the GitHub Release
+npm publish ./package.tgz --access public
 
 # Test installation
-npm install -g @augment-extensions/cli
+npm install -g @mytechtoday/augment-extensions
 augx --version
 ```
 
@@ -169,7 +138,7 @@ augx --version
 
 - [ ] Verify package on npm website
 - [ ] Test global installation
-- [ ] Create GitHub release
+- [ ] Verify the automatically created GitHub Release
 - [ ] Update documentation
 - [ ] Announce on social media
 - [ ] Monitor for issues

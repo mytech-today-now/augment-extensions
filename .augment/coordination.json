@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-05T05:22:53.817Z",
+  "lastUpdated": "2026-12-05T06:39:27.000Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -273,7 +273,18 @@
         "tests/unit/commands/update.test.ts",
         "vitest.config.ts",
         "cli/src/commands/__tests__/playwright-module.integration.test.ts",
-        "docs/reports/playwright-module-2026-11-29.md"
+        "docs/reports/playwright-module-2026-11-29.md",
+        "augment-extensions/coding-standards/perl/CHANGELOG.md",
+        "augment-extensions/coding-standards/perl/README.md",
+        "augment-extensions/coding-standards/perl/examples/README.md",
+        "augment-extensions/coding-standards/perl/examples/safe-line-count.pl",
+        "augment-extensions/coding-standards/perl/metadata.json",
+        "augment-extensions/coding-standards/perl/module.json",
+        "augment-extensions/coding-standards/perl/rules/perl-standards.md",
+        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/proposal.md",
+        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/design.md",
+        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/tasks.md"
       ],
       "dependencies": []
     },
@@ -1408,7 +1419,10 @@
       "status": "active",
       "relatedTasks": [
         "bd-zhgt",
-        "bd-5zpr"
+        "bd-5zpr",
+        "bd-htsp",
+        "bd-2875",
+        "bd-67na"
       ],
       "relatedRules": [
         "no-em-dash.md",
@@ -1452,7 +1466,21 @@
         "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/proposal.md",
         "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/design.md",
         "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/specs/ci-release-validation/spec.md",
-        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/tasks.md"
+        "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/tasks.md",
+        "CONTRIBUTING.md",
+        "VERSIONING.md",
+        "docs/GITHUB_RELEASE_AUTOMATION.md",
+        "npm-publish-checklist.md",
+        "publishing.md",
+        "release.ps1",
+        "scripts/bump-and-push.ps1",
+        "scripts/release-automation.cjs",
+        "cli/src/utils/__tests__/release-automation.test.ts",
+        "openspec/changes/archive/2026-12-04-automate-github-releases/.openspec.yaml",
+        "openspec/changes/archive/2026-12-04-automate-github-releases/proposal.md",
+        "openspec/changes/archive/2026-12-04-automate-github-releases/design.md",
+        "openspec/changes/archive/2026-12-04-automate-github-releases/tasks.md",
+        "openspec/changes/archive/2026-12-04-automate-github-releases/specs/ci-release-validation/spec.md"
       ],
       "dependencies": []
     },
@@ -1556,6 +1584,7 @@
         ".beads/issues.jsonl",
         ".gitattributes",
         "README.md",
+        "ai-prompts/aws.md",
         "augment-extensions/coding-standards/aws/CHANGELOG.md",
         "augment-extensions/coding-standards/aws/examples/cloudformation/s3-ingest-bucket.yaml",
         "augment-extensions/coding-standards/aws/examples/iam/scoped-s3-read.json",
@@ -1600,6 +1629,7 @@
         ".beads/issues.jsonl",
         ".gitattributes",
         "README.md",
+        "ai-prompts/azure.md",
         "modules.md",
         "augment-extensions/coding-standards/azure/CHANGELOG.md",
         "augment-extensions/coding-standards/azure/README.md",
@@ -1685,6 +1715,7 @@
         ".beads/issues.jsonl",
         ".gitattributes",
         "README.md",
+        "ai-prompts/cordova.md",
         "modules.md",
         "cli/MODULES.md",
         "augment-extensions/coding-standards/cordova/module.json",
@@ -1996,6 +2027,7 @@
       "outputFiles": [
         ".augment/coordination.json",
         ".beads/issues.jsonl",
+        "ai-prompts/typescript-version-upgrade.md",
         "README.md",
         "CHANGELOG.md",
         "VERSION",
@@ -5011,6 +5043,7 @@
         ".beads/issues.jsonl",
         ".gitattributes",
         "README.md",
+        "ai-prompts/aws.md",
         "augment-extensions/coding-standards/aws/CHANGELOG.md",
         "augment-extensions/coding-standards/aws/examples/cloudformation/s3-ingest-bucket.yaml",
         "augment-extensions/coding-standards/aws/examples/iam/scoped-s3-read.json",
@@ -5055,6 +5088,7 @@
         ".beads/issues.jsonl",
         ".gitattributes",
         "README.md",
+        "ai-prompts/azure.md",
         "modules.md",
         "augment-extensions/coding-standards/azure/CHANGELOG.md",
         "augment-extensions/coding-standards/azure/README.md",
@@ -5176,6 +5210,7 @@
         ".beads/issues.jsonl",
         ".gitattributes",
         "README.md",
+        "ai-prompts/cordova.md",
         "modules.md",
         "cli/MODULES.md",
         "augment-extensions/coding-standards/cordova/module.json",
@@ -5220,6 +5255,7 @@
       "outputFiles": [
         ".augment/coordination.json",
         ".beads/issues.jsonl",
+        "ai-prompts/typescript-version-upgrade.md",
         "README.md",
         "modules.md",
         "cli/MODULES.md",
@@ -5255,6 +5291,78 @@
         "augment-extensions/coding-standards/typescript/rules/type-patterns.md",
         "tests/automatic-module-context.test.ts",
         "cli/src/commands/__tests__/typescript-module.integration.test.ts"
+      ],
+      "dependencies": []
+    },
+    "bd-htsp": {
+      "title": "Automate versioned GitHub releases after main validation",
+      "status": "closed",
+      "relatedSpecs": [
+        "ci-release-validation"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".github/workflows/release-validation.yml",
+        "CONTRIBUTING.md",
+        "CHANGELOG.md",
+        "README.md",
+        "VERSIONING.md",
+        "docs/GITHUB_RELEASE_AUTOMATION.md",
+        "docs/NPM_PUBLISHING.md",
+        "npm-publish-checklist.md",
+        "publishing.md",
+        "release.ps1",
+        "scripts/bump-and-push.ps1",
+        "scripts/release-automation.cjs",
+        "cli/src/utils/__tests__/release-automation.test.ts",
+        "vitest.config.ts",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
+        "openspec/specs/ci-release-validation/spec.md",
+        "openspec/changes/archive/2026-12-04-automate-github-releases/.openspec.yaml",
+        "openspec/changes/archive/2026-12-04-automate-github-releases/proposal.md",
+        "openspec/changes/archive/2026-12-04-automate-github-releases/design.md",
+        "openspec/changes/archive/2026-12-04-automate-github-releases/tasks.md",
+        "openspec/changes/archive/2026-12-04-automate-github-releases/specs/ci-release-validation/spec.md"
+      ],
+      "dependencies": []
+    },
+    "bd-2875": {
+      "title": "Restore the Vitest release coverage gate",
+      "status": "open",
+      "relatedSpecs": [
+        "ci-release-validation"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
+    },
+    "bd-67na": {
+      "title": "Stabilize module search performance in release validation",
+      "status": "open",
+      "relatedSpecs": [
+        "ci-release-validation"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
       ],
       "dependencies": []
     },
@@ -6293,14 +6401,17 @@
         "bd-x55u",
         "bd-zwo0",
         "bd-2zfk",
-        "bd-ryya"
+        "bd-ryya",
+        "bd-htsp"
       ],
       "governedBy": [
-        "cli-version"
+        "cli-version",
+        "ci-release-validation"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     },
     "openspec/archive/add-cli-version-command/tasks.md": {
@@ -8273,6 +8384,9 @@
         "bd-xjv0",
         "bd-gvb6",
         "bd-xump",
+        "bd-htsp",
+        "bd-2875",
+        "bd-67na",
         "bd-w3s0"
       ],
       "governedBy": [
@@ -8310,6 +8424,7 @@
         "coding-standards/azure",
         "coding-standards/google-cloud",
         "coding-standards/cordova",
+        "ci-release-validation",
         "expose-all-coding-standards-in-gui"
       ],
       "rulesApplied": [
@@ -8859,6 +8974,9 @@
         "bd-xjv0",
         "bd-gvb6",
         "bd-xump",
+        "bd-htsp",
+        "bd-2875",
+        "bd-67na",
         "bd-w3s0"
       ],
       "governedBy": [
@@ -8892,6 +9010,7 @@
         "coding-standards/azure",
         "coding-standards/google-cloud",
         "coding-standards/cordova",
+        "ci-release-validation",
         "expose-all-coding-standards-in-gui"
       ],
       "rulesApplied": [
@@ -8947,7 +9066,8 @@
         "bd-4kul",
         "bd-xjv0",
         "bd-gvb6",
-        "bd-xump"
+        "bd-xump",
+        "bd-htsp"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8965,7 +9085,8 @@
         "coding-standards/aws",
         "coding-standards/azure",
         "coding-standards/google-cloud",
-        "coding-standards/cordova"
+        "coding-standards/cordova",
+        "ci-release-validation"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9167,11 +9288,13 @@
       "modifiedBy": [
         "bd-6dd52bd3",
         "bd-1d5q",
-        "bd-5zpr"
+        "bd-5zpr",
+        "bd-htsp"
       ],
       "governedBy": [
         "testing/functional-tests",
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "ci-release-validation"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9234,14 +9357,16 @@
         "bd-ji2l",
         "bd-zhgt",
         "bd-5zpr",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-htsp"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "cli-version",
         "ci-release-validation-gate",
         "vitest-coverage-thresholds",
-        "module-update-aggregate-outcome"
+        "module-update-aggregate-outcome",
+        "ci-release-validation"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9253,15 +9378,18 @@
     "publishing.md": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-03ab60a1"
+        "bd-03ab60a1",
+        "bd-htsp"
       ],
       "governedBy": [
-        "augment-extensions/spec"
+        "augment-extensions/spec",
+        "ci-release-validation"
       ],
       "rulesApplied": [
         "module-development.md",
         "augment-extensions-workflow.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     },
     "ai-prompts/agent-harness-loops-graphs-prompt.md": {
@@ -13163,11 +13291,13 @@
     ".github/workflows/release-validation.yml": {
       "governedBy": [
         "ci-release-validation-gate",
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "ci-release-validation"
       ],
       "createdBy": "bd-zhgt",
       "modifiedBy": [
-        "bd-5zpr"
+        "bd-5zpr",
+        "bd-htsp"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -13238,7 +13368,8 @@
       ],
       "createdBy": "bd-zhgt",
       "modifiedBy": [
-        "bd-5zpr"
+        "bd-5zpr",
+        "bd-htsp"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -15412,8 +15543,163 @@
         "character-count-management.md"
       ]
     },
+    "CONTRIBUTING.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-htsp"
+      ],
+      "governedBy": [
+        "ci-release-validation"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "docs/GITHUB_RELEASE_AUTOMATION.md": {
+      "createdBy": "bd-htsp",
+      "modifiedBy": [
+        "bd-htsp"
+      ],
+      "governedBy": [
+        "ci-release-validation"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "npm-publish-checklist.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-htsp"
+      ],
+      "governedBy": [
+        "ci-release-validation"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "release.ps1": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-htsp"
+      ],
+      "governedBy": [
+        "ci-release-validation"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "scripts/bump-and-push.ps1": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-htsp"
+      ],
+      "governedBy": [
+        "ci-release-validation"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "scripts/release-automation.cjs": {
+      "createdBy": "bd-htsp",
+      "modifiedBy": [
+        "bd-htsp"
+      ],
+      "governedBy": [
+        "ci-release-validation"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/utils/__tests__/release-automation.test.ts": {
+      "createdBy": "bd-htsp",
+      "modifiedBy": [
+        "bd-htsp"
+      ],
+      "governedBy": [
+        "ci-release-validation"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-automate-github-releases/.openspec.yaml": {
+      "createdBy": "bd-htsp",
+      "modifiedBy": [
+        "bd-htsp"
+      ],
+      "governedBy": [
+        "ci-release-validation"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-automate-github-releases/proposal.md": {
+      "createdBy": "bd-htsp",
+      "modifiedBy": [
+        "bd-htsp"
+      ],
+      "governedBy": [
+        "ci-release-validation"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-automate-github-releases/design.md": {
+      "createdBy": "bd-htsp",
+      "modifiedBy": [
+        "bd-htsp"
+      ],
+      "governedBy": [
+        "ci-release-validation"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-automate-github-releases/tasks.md": {
+      "createdBy": "bd-htsp",
+      "modifiedBy": [
+        "bd-htsp"
+      ],
+      "governedBy": [
+        "ci-release-validation"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-04-automate-github-releases/specs/ci-release-validation/spec.md": {
+      "createdBy": "bd-htsp",
+      "modifiedBy": [
+        "bd-htsp"
+      ],
+      "governedBy": [
+        "ci-release-validation"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
     "augment-extensions/coding-standards/perl/CHANGELOG.md": {
-      "createdBy": "bd-w3s0",
       "modifiedBy": [
         "bd-w3s0"
       ],
@@ -15427,7 +15713,6 @@
       ]
     },
     "augment-extensions/coding-standards/perl/README.md": {
-      "createdBy": "bd-w3s0",
       "modifiedBy": [
         "bd-w3s0"
       ],
@@ -15441,7 +15726,6 @@
       ]
     },
     "augment-extensions/coding-standards/perl/examples/README.md": {
-      "createdBy": "bd-w3s0",
       "modifiedBy": [
         "bd-w3s0"
       ],
@@ -15455,7 +15739,6 @@
       ]
     },
     "augment-extensions/coding-standards/perl/examples/safe-line-count.pl": {
-      "createdBy": "bd-w3s0",
       "modifiedBy": [
         "bd-w3s0"
       ],
@@ -15469,7 +15752,6 @@
       ]
     },
     "augment-extensions/coding-standards/perl/metadata.json": {
-      "createdBy": "bd-w3s0",
       "modifiedBy": [
         "bd-w3s0"
       ],
@@ -15483,7 +15765,6 @@
       ]
     },
     "augment-extensions/coding-standards/perl/module.json": {
-      "createdBy": "bd-w3s0",
       "modifiedBy": [
         "bd-w3s0"
       ],
@@ -15497,7 +15778,6 @@
       ]
     },
     "augment-extensions/coding-standards/perl/rules/perl-standards.md": {
-      "createdBy": "bd-w3s0",
       "modifiedBy": [
         "bd-w3s0"
       ],
@@ -15511,7 +15791,6 @@
       ]
     },
     "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/proposal.md": {
-      "createdBy": "bd-w3s0",
       "modifiedBy": [
         "bd-w3s0"
       ],
@@ -15525,7 +15804,6 @@
       ]
     },
     "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/design.md": {
-      "createdBy": "bd-w3s0",
       "modifiedBy": [
         "bd-w3s0"
       ],
@@ -15539,12 +15817,12 @@
       ]
     },
     "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/specs/terminal-manager/spec.md": {
-      "createdBy": "bd-w3s0",
       "modifiedBy": [
         "bd-w3s0"
       ],
       "governedBy": [
-        "expose-all-coding-standards-in-gui"
+        "expose-all-coding-standards-in-gui",
+        "terminal-manager"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -15553,7 +15831,6 @@
       ]
     },
     "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/tasks.md": {
-      "createdBy": "bd-w3s0",
       "modifiedBy": [
         "bd-w3s0"
       ],

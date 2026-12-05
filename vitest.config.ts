@@ -21,8 +21,11 @@ export default defineConfig({
     // These fixtures use Jest and remain covered by npm test.
     exclude: [
       ...configDefaults.exclude,
+      'cli/src/utils/__tests__/extractCommandHelp.test.ts',
+      'cli/src/utils/__tests__/init-integrations.test.ts',
       'cli/src/utils/__tests__/decision-runner-hosts.test.ts',
-      'cli/src/utils/__tests__/init-jev.test.ts'
+      'cli/src/utils/__tests__/init-jev.test.ts',
+      'cli/src/utils/__tests__/release-automation.test.ts'
     ],
     coverage: {
       provider: 'v8',

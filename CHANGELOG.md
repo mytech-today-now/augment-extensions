@@ -8,6 +8,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Plan ordered GitHub release candidates for unreleased main commits, validate each exact candidate across the supported Node.js and operating system matrix, and publish its validated package archive, checksum, and provenance after all candidates pass.
+- Add reusable coding-standards implementation prompts for AWS, Azure, Cordova, and TypeScript.
+
+### Changed
+
+- Retire local release scripts that stage broad working-tree changes or push release tags manually; keep npm registry publication separate from GitHub Releases.
+
+### Fixed
+
+- Refresh cross-platform export snapshots to match the current workspace version and keep Jest-only suites out of the Vitest inventory.
+
 ## [3.7.4] - 2026-12-04
 
 ### Changed

@@ -1,31 +1,19 @@
 # Publishing Guide
 
-This guide explains how to publish the Augment Extensions CLI to **npm** and **GitHub Packages**.
+This guide covers the separate manual npm and GitHub Packages registry operations. GitHub Releases are created automatically by `.github/workflows/release-validation.yml`; that workflow does not publish to either package registry. For its validation, versioning, and retry behavior, see [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md).
 
 The package publisher identity is **myTech.Today**. Keep `package.json` author metadata aligned with [docs/company-profile.md](./docs/company-profile.md); publisher contact is [sales@mytech.today](mailto:sales@mytech.today), and the company website is [mytech.today](https://mytech.today).
 
-## Quick Start: Automated Publishing (Recommended)
+## Quick Start: Publish the Validated npm Archive
 
-The package automatically publishes to both registries when you push a git tag:
+After the matching GitHub Release is published, download `package.tgz` and `package.tgz.sha256` from its assets. Verify the checksum, then publish that exact archive with the authorized npm account:
 
 ```bash
-# After committing your changes
-git tag -a v2.5.0 -m "Release v2.5.0"
-git push origin main
-git push origin v2.5.0
+sha256sum -c package.tgz.sha256
+npm publish ./package.tgz --access public
 ```
 
-The GitHub Actions workflow (`.github/workflows/publish.yml`) will automatically:
-1. Build the package
-2. Publish to npm registry
-3. Publish to GitHub Packages registry
-
-### Required Secrets
-
-Ensure `NPM_TOKEN` is set in your repository secrets:
-- Go to: Repository Settings → Secrets and variables → Actions
-- Add secret: `NPM_TOKEN` (your npm authentication token)
-- `GITHUB_TOKEN` is automatically provided by GitHub Actions
+The repository workflow does not use an npm publishing token. Do not create or push release tags manually.
 
 ---
 
@@ -124,62 +112,36 @@ Or use your personal scope:
 
 ### Step 1: Prepare the Code
 
-```bash
-# Make sure all changes are committed
-git status
+Wait until the main-branch workflow creates the matching GitHub Release. Review its tag, changelog body, source commit, and provenance before downloading the package archive.
 
-# Commit any pending changes
-git add .
-git commit -m "Prepare for npm publish"
-git push
-```
+### Step 2: Verify the Release Archive
 
-### Step 2: Build the Project
-
-```bash
-# Install dependencies
-npm install
-
-# Build TypeScript to JavaScript
-npm run build
-
-# Verify dist/ folder was created
-ls dist/
-```
+Run `sha256sum -c package.tgz.sha256` in the directory containing the downloaded asset. Do not rebuild a different tarball for the npm registry.
 
 ### Step 3: Test the Package Locally (Optional)
 
 ```bash
-# Create a tarball to see what will be published
-npm pack
-
-# This creates a .tgz file - inspect it
-tar -tzf augment-extensions-cli-0.1.0.tgz
+# Inspect the validated tarball
+tar -tzf package.tgz
 
 # Test install locally
-npm install -g ./augment-extensions-cli-0.1.0.tgz
+npm install -g ./package.tgz
 
 # Test the CLI
 augx --version
 
 # Uninstall test version
-npm uninstall -g @augment-extensions/cli
+npm uninstall -g @mytechtoday/augment-extensions
 ```
 
-### Step 4: Run Tests (if available)
+### Step 4: Publish to npm
 
 ```bash
-npm test
-```
+# Dry run to see what will be published
+npm publish ./package.tgz --dry-run
 
-### Step 5: Publish to npm
-
-```bash
-# Dry run to see what will be published (recommended first time)
-npm publish --dry-run
-
-# Actually publish
-npm publish
+# Publish the same validated artifact
+npm publish ./package.tgz --access public
 ```
 
 If you get an error about the package name being taken, you'll need to:
@@ -190,10 +152,10 @@ If you get an error about the package name being taken, you'll need to:
 
 ```bash
 # Check on npm website
-# https://www.npmjs.com/package/@augment-extensions/cli
+# https://www.npmjs.com/package/@mytechtoday/augment-extensions
 
 # Or install it globally to test
-npm install -g @augment-extensions/cli
+npm install -g @mytechtoday/augment-extensions
 
 # Test it works
 augx --version
@@ -202,38 +164,7 @@ augx list
 
 ## Updating/Publishing New Versions
 
-### 1. Update Version Number
-
-Use npm's version command (automatically creates git tag):
-
-```bash
-# Patch version (0.1.0 -> 0.1.1) - bug fixes
-npm version patch
-
-# Minor version (0.1.0 -> 0.2.0) - new features
-npm version minor
-
-# Major version (0.1.0 -> 1.0.0) - breaking changes
-npm version major
-```
-
-This will:
-- Update `package.json` version
-- Create a git commit
-- Create a git tag
-
-### 2. Push Changes
-
-```bash
-git push
-git push --tags
-```
-
-### 3. Publish
-
-```bash
-npm publish
-```
+The main-branch release workflow assigns an unused patch version for routine changes or honors a valid higher stable version selected in the source commit. It synchronizes package metadata, changelog, and README, then creates the GitHub tag and Release after the exact candidate passes the full check matrix. Do not run `npm version`, create a release tag, or push release metadata by hand. Publish the exact release asset to npm only when that separate publication is authorized.
 
 ## Troubleshooting
 
@@ -263,10 +194,10 @@ npm run build
 
 ## Best Practices
 
-1. **Always test before publishing**: Use `npm publish --dry-run`
+1. **Verify the validated archive**: Check release provenance and the package checksum before registry publication.
 2. **Use semantic versioning**: Follow semver.org guidelines
 3. **Update CHANGELOG**: Document changes between versions
-4. **Tag releases**: Use git tags for version tracking
+4. **Verify the automatic GitHub Release**: The workflow creates it after main validation.
 5. **Test installation**: Install globally and test CLI works
 6. **Keep augment-extensions/ updated**: Ensure all extension modules are current
 
@@ -291,18 +222,18 @@ Files excluded (see `.npmignore`):
 
 After publishing:
 
-1. **Announce**: Share on social media, forums, etc.
+1. **Verify the automatic GitHub Release**: Confirm its notes, tag, archive, checksum, and provenance.
 2. **Monitor**: Watch for issues on GitHub
 3. **Update docs**: Keep README.md current
-4. **Add badges**: Add npm version badge to README
-5. **Create releases**: Use GitHub releases for major versions
+4. **Add badges**: Keep the npm version badge aligned with registry publication.
+5. **Publish the npm archive separately**: Use the verified release tarball when registry publication is authorized.
 
 ## npm Badge for README
 
 Add this to your README.md:
 
 ```markdown
-[![npm version](https://badge.fury.io/js/%40augment-extensions%2Fcli.svg)](https://www.npmjs.com/package/@augment-extensions/cli)
-[![npm downloads](https://img.shields.io/npm/dm/@augment-extensions/cli.svg)](https://www.npmjs.com/package/@augment-extensions/cli)
+[![npm version](https://img.shields.io/npm/v/%40mytechtoday%2Faugment-extensions.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
+[![npm downloads](https://img.shields.io/npm/dm/%40mytechtoday%2Faugment-extensions.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 ```
 

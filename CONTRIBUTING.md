@@ -104,6 +104,10 @@ Follow [Semantic Versioning](https://semver.org/):
 - **MINOR** (1.0.0 → 1.1.0): New rules or examples added
 - **PATCH** (1.0.0 → 1.0.1): Bug fixes, typos, clarifications
 
+Each new commit delivered to `main` is processed by the existing GitHub Actions release workflow. If required checks pass, it assigns an unused patch version unless the source commit already selects a valid higher stable version. It synchronizes package metadata and generates the release changelog and README version links. Do not run `npm version`, create a release tag, or push a release commit by hand. The exact candidate is tested across the repository's supported Node.js and operating system matrix before GitHub publication.
+
+The workflow publishes a GitHub Release with the validated package tarball, checksum, and source/version provenance. npm registry publication remains separate and manual. Read [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and [Versioning](VERSIONING.md) for retry behavior and release details.
+
 ## Submission Process
 
 ### 1. Fork Repository

@@ -1,0 +1,114 @@
+# Spec Delta
+
+## MODIFIED Requirements
+
+### Requirement: Cover source and packed-package checks
+
+Each validation matrix entry SHALL use the lockfile-based dependency install and run distribution verification, CLI typechecking, the Jest inventory, and the Vitest inventory. The Vitest inventory SHALL enforce its configured coverage thresholds against an explicit CLI and executable workflow source inventory, separately from Jest coverage. Each main-branch release candidate SHALL be checked at its exact generated commit with the same matrix before publication.
+
+#### Scenario: Maintained Node and operating-system matrix
+- **WHEN** validation runs for a proposed change or release candidate
+- **THEN** the checks cover Node.js 22, 24, and 26 on Windows and Linux
+
+#### Scenario: Packed consumer inspection
+- **WHEN** distribution verification checks the package tarball
+- **THEN** a disposable consumer can run help and list commands, inspect representative module content, and find required module assets
+
+#### Scenario: Distinct Jest and Vitest coverage inventories
+- **WHEN** the release workflow runs both test inventories
+- **THEN** Jest runs independently and the Vitest coverage report measures the configured CLI and executable workflow sources without combining Jest coverage data
+
+#### Scenario: Threshold failure and recovery rehearsal
+- **WHEN** the coverage rehearsal runs with an untested production source and with all fixture sources covered
+- **THEN** the first run fails its thresholds, the second run passes, and the report includes the untested production source
+
+#### Scenario: Exact release candidate validation
+- **WHEN** a main-branch commit has a versioned release candidate
+- **THEN** all required checks run against that candidate commit before its tag or GitHub Release is created
+
+### Requirement: Keep pull-request validation read-only
+
+Pull request and non-main validation SHALL receive read-only repository contents permissions, require no provider credentials, mutate no Beads state, and publish neither npm packages nor GitHub Releases. Only the trusted main-branch release job SHALL receive the write permission needed to synchronize a validated release commit and publish its GitHub Release.
+
+#### Scenario: Untrusted pull request
+- **WHEN** an untrusted pull request runs the workflow
+- **THEN** its checks require no provider secret and its repository token has no write permission
+
+#### Scenario: Package publication remains intentional
+- **WHEN** pull request validation completes successfully
+- **THEN** no npm package or GitHub Release is published and no release-write permission is granted
+
+#### Scenario: Main release permissions are isolated
+- **WHEN** a validated main-branch candidate reaches release publication
+- **THEN** only the trusted release job receives repository contents write permission
+
+### Requirement: Keep enforcement separate from workflow behavior
+
+Adding or running the workflow SHALL NOT change repository branch-protection or ruleset settings; administrators can require its stable aggregate status separately.
+
+#### Scenario: Workflow is present without required-check configuration
+- **WHEN** the workflow is added to the repository
+- **THEN** branch protection remains unchanged and its enforcement state is reported separately
+
+#### Scenario: Repository policy blocks a release write
+- **WHEN** repository policy rejects the validated main fast-forward, tag, or GitHub Release write
+- **THEN** release publication stops without bypassing or changing that policy
+
+## ADDED Requirements
+
+
+### Requirement: Create one ordered version for each new main-branch commit
+
+The release process SHALL account for every commit in a main-branch push and assign each an unused, monotonically increasing stable semantic version before building its release artifact. It SHALL honor a valid higher version selected in the source tree and otherwise increment the patch version.
+
+#### Scenario: Main push contains multiple commits
+- **WHEN** a push adds multiple commits to main
+- **THEN** the workflow creates one ordered versioned release candidate for every added commit
+
+#### Scenario: Routine compatible change
+- **WHEN** a source commit does not select a higher valid stable version than the latest release
+- **THEN** its candidate uses the next unused patch version
+
+#### Scenario: Invalid or incomplete push evidence
+- **WHEN** the workflow cannot verify the complete set and order of commits in the main push
+- **THEN** it stops before publishing any release for that push
+
+### Requirement: Keep release source and version metadata aligned
+
+Each versioned candidate SHALL contain the source commit's content, the selected version in `VERSION` and synchronized npm metadata, an accurate changelog entry, and current README version links. Its GitHub tag SHALL resolve to that exact candidate commit.
+
+#### Scenario: Versioned release candidate
+- **WHEN** release preparation completes for a source commit
+- **THEN** the candidate contains the source tree and synchronized version, changelog, and README metadata
+
+#### Scenario: Main version synchronization
+- **WHEN** the latest candidate has passed all required checks
+- **THEN** the workflow advances main to that candidate only by a fast-forward update
+
+### Requirement: Publish only validated and traceable release artifacts
+
+The workflow SHALL publish a GitHub Release only after its exact candidate passes every required check. The release SHALL include the validated npm tarball, a SHA-256 checksum, and provenance identifying the candidate, source commit, and version. It SHALL NOT publish to the npm registry or deploy to an unconfigured environment.
+
+#### Scenario: Successful validated release
+- **WHEN** a release candidate and its packed artifact pass all required checks
+- **THEN** the workflow creates the matching `v<version>` GitHub Release with that exact artifact and provenance
+
+#### Scenario: Validation failure
+- **WHEN** any required candidate check or package build fails
+- **THEN** no tag or GitHub Release is created for that candidate
+
+### Requirement: Make version allocation and publication retry-safe
+
+Main-branch release work SHALL be serialized. Retries and duplicate event delivery SHALL reuse an existing candidate and complete at most one matching GitHub Release; an invalid version or conflicting tag or release SHALL stop publication without replacing existing remote data.
+
+#### Scenario: Duplicate delivery or retry
+- **WHEN** a release event is delivered again or a publication job is retried
+- **THEN** the workflow reuses the matching versioned candidate and does not create a duplicate tag or release
+
+#### Scenario: Conflicting tag
+- **WHEN** the selected version tag already points to another commit
+- **THEN** publication stops and the existing tag remains unchanged
+
+#### Scenario: Concurrent main pushes
+- **WHEN** multiple main-branch release runs are pending
+- **THEN** release candidates are processed serially without version collisions

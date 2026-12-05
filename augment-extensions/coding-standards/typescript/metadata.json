@@ -1,46 +1,61 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "name": "typescript-standards",
   "displayName": "TypeScript Standards",
-  "description": "Comprehensive TypeScript coding standards and best practices including modern features, tooling, testing, architecture, and security",
+  "description": "Project-agnostic TypeScript guidance for type semantics, runtime boundaries, compiler configuration, APIs, and testing.",
   "type": "coding-standards",
   "language": "typescript",
   "tags": [
     "typescript",
+    "typescript-standards",
     "coding-standards",
-    "best-practices",
+    "type-system",
     "type-safety",
-    "modern-typescript",
-    "tooling",
+    "inference",
+    "narrowing",
+    "generics",
+    "runtime-validation",
+    "tsconfig",
+    "esm",
+    "commonjs",
+    "declaration-files",
+    "async",
     "testing",
-    "architecture",
-    "security",
     "monorepo"
   ],
   "compatibility": {
     "augmentMinVersion": "1.0.0",
-    "nodeMinVersion": "18.0.0",
     "typescriptMinVersion": "5.0.0"
   },
-  "characterCount": 25000,
-  "lastUpdated": "2026-02-25",
+  "characterCount": 77076,
+  "lastUpdated": "2026-12-04",
   "files": {
     "rules": [
-      "naming-conventions.md",
-      "type-patterns.md",
-      "modern-features.md",
+      "architecture.md",
       "error-handling.md",
-      "tooling.md",
+      "modern-features.md",
+      "monorepo.md",
+      "naming-conventions.md",
       "security-performance.md",
       "testing.md",
-      "architecture.md",
-      "monorepo.md"
+      "tooling.md",
+      "type-patterns.md"
     ],
     "examples": [
-      "eslint-flat-config.js",
-      "biome.json",
-      "vitest-setup.ts"
+      "README.md",
+      "monorepo-config/README.md",
+      "monorepo-config/packages/app/index.ts",
+      "monorepo-config/packages/app/tsconfig.json",
+      "monorepo-config/packages/core/index.ts",
+      "monorepo-config/packages/core/tsconfig.json",
+      "monorepo-config/tsconfig.base.json",
+      "monorepo-config/tsconfig.solution.json",
+      "runtime-boundary.ts",
+      "type-system.ts"
+    ],
+    "documentation": [
+      "CHANGELOG.md",
+      "README.md"
     ]
   }
 }
-

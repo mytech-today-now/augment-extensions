@@ -348,11 +348,13 @@ augx link coding-standards/react
 
 ### TypeScript Standards
 - **Module**: `coding-standards/typescript`
-- **Version**: 1.0.0
-- **Character Count**: ~6,416
-- **Description**: Comprehensive TypeScript coding standards and best practices
+- **Version**: 2.1.0
+- **Character Count**: 77,076 characters
+- **Description**: Project-agnostic TypeScript guidance for type semantics, runtime boundaries, compiler configuration, APIs, and testing.
 - **Contents**:
-  - Naming conventions
+  - Nine topic-focused rules and official TypeScript references
+  - Dependency-free type-system and runtime-boundary examples
+  - Optional TypeScript project-reference example
 
 **Usage**:
 ```bash

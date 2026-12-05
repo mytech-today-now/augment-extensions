@@ -1,625 +1,92 @@
-# Modern TypeScript Features (5.0-5.6+)
+# TypeScript Features by Compiler Version
 
-Comprehensive guide to modern TypeScript features introduced in versions 5.0 through 5.6+.
+Use language features supported by the consuming project's pinned TypeScript compiler, JavaScript runtime, and build tool. A newer syntax feature may need a newer compiler, runtime support, or emitted helper. Do not upgrade a project just to adopt a feature.
 
-## Table of Contents
-- [Const Type Parameters (5.0)](#const-type-parameters-50)
-- [Inferred Type Predicates (5.5)](#inferred-type-predicates-55)
-- [Satisfies Operator (4.9/5.0)](#satisfies-operator-4950)
-- [Variance Annotations (4.7)](#variance-annotations-47)
-- [Declaration Merging Patterns](#declaration-merging-patterns)
-- [Template Literal Types](#template-literal-types)
-- [Const Assertions](#const-assertions)
+**Version snapshot:** the official TypeScript 6.0 release notes were checked on 2026-12-04. The repository's installed compiler for this module work is TypeScript 5.9.3. The included code examples target TypeScript 5.0 or later and are checked separately.
 
----
+## Contents
 
-## Const Type Parameters (5.0)
+- [Feature guide](#feature-guide)
+- [Decorators need a mode check](#decorators-need-a-mode-check)
+- [Using declarations need runtime support](#using-declarations-need-runtime-support)
+- [Upgrade deliberately](#upgrade-deliberately)
 
-TypeScript 5.0 introduced `const` type parameters, which infer the most specific type possible.
+## Feature guide
 
-### Basic Usage
+| Feature | Minimum TypeScript version | Good fit | Check before use |
+|---|---:|---|---|
+| `satisfies` | 4.9 | Check a value against a contract while keeping useful inferred details | It is a static check and can contextually type an expression. It does not validate data at runtime. |
+| `const` type parameters | 5.0 | Preserve literal inference for an API that benefits from precise input types | It can make inferred types readonly and more specific. Keep constraints compatible with readonly inputs. |
+| Standard decorators | 5.0 | Decorate classes and members using the newer decorator model | This model differs from the legacy `experimentalDecorators` mode and has different type and emit behavior. |
+| Explicit resource management, `using` | 5.2 | Dispose resources whose objects implement the disposal protocol | Check the runtime or polyfill for the required disposal symbols and verify target and emit behavior. |
+| `NoInfer<T>` | 5.4 | Prevent one argument from becoming an inference source when another argument should determine a type parameter | Use only when it makes the API's inference contract clearer. |
+| Inferred type predicates | 5.5 | Let the compiler infer a predicate for some simple boolean-returning functions | Inspect the inferred type; do not use it as a substitute for a runtime check of an external value. |
 
-```typescript
-// ❌ Before: Generic type loses literal types
-function makeArray<T>(items: T[]): T[] {
-  return items;
-}
+Confirm the exact feature details in the linked release notes. This table is a navigation aid, not a substitute for the compiler version in the project.
 
-const numbers = makeArray([1, 2, 3]); // Type: number[]
+### `satisfies` and literal-preserving APIs
 
-// ✅ After: Const type parameter preserves literal types
-function makeArrayConst<const T>(items: T[]): T[] {
-  return items;
-}
+Use `satisfies` for static configuration and registries when you want both a conformance check and useful inference. Use an annotation instead when consumers should see only the broader declared contract.
 
-const numbersConst = makeArrayConst([1, 2, 3]); // Type: [1, 2, 3]
+```ts
+type Method = "GET" | "POST";
+type Route = { method: Method; path: string };
+
+const routes = {
+  health: { method: "GET", path: "/health" },
+} satisfies Record<string, Route>;
+
+routes.health.method; // "GET"
 ```
 
-### Practical Example: Configuration Objects
+It remains possible for a type assertion or later mutation to violate a runtime expectation. Keep external input validation separate. See [Type Patterns](type-patterns.md).
 
-```typescript
-// ✅ Preserve exact configuration shape
-function defineConfig<const T extends Record<string, unknown>>(config: T): T {
-  return config;
+### `const` type parameters
+
+A `const` type parameter asks the compiler to prefer const-like inference for inline arguments. It does not make a value immutable at runtime and does not require every caller to pass a literal.
+
+```ts
+function defineNames<const Names extends readonly string[]>(names: Names): Names {
+  return names;
 }
 
-const appConfig = defineConfig({
-  apiUrl: 'https://api.example.com',
-  timeout: 5000,
-  retries: 3,
-  features: {
-    darkMode: true,
-    analytics: false
-  }
-} as const);
-
-// Type is preserved exactly:
-// {
-//   readonly apiUrl: "https://api.example.com";
-//   readonly timeout: 5000;
-//   readonly retries: 3;
-//   readonly features: {
-//     readonly darkMode: true;
-//     readonly analytics: false;
-//   };
-// }
-
-// This enables autocomplete and type safety
-appConfig.apiUrl; // ✅ Type: "https://api.example.com"
-appConfig.timeout; // ✅ Type: 5000
+const names = defineNames(["Ada", "Lin"]);
+// readonly ["Ada", "Lin"]
 ```
 
-### Route Definitions
+Avoid requiring literal precision if callers need ordinary mutable arrays or broad strings. Keep the simpler generic when exact literals do not improve the API.
 
-```typescript
-// ✅ Type-safe route definitions
-function defineRoutes<const T extends readonly Route[]>(routes: T): T {
-  return routes;
-}
+## Decorators need a mode check
 
-interface Route {
-  path: string;
-  method: 'GET' | 'POST' | 'PUT' | 'DELETE';
-  handler: string;
-}
+TypeScript 5.0 supports the newer ECMAScript decorator model and continues to support legacy decorators with `experimentalDecorators`. These models are not interchangeable. The newer model does not support parameter decorators and is not compatible with `emitDecoratorMetadata`; many existing frameworks depend on the legacy behavior.
 
-const routes = defineRoutes([
-  { path: '/users', method: 'GET', handler: 'getUsers' },
-  { path: '/users/:id', method: 'GET', handler: 'getUser' },
-  { path: '/users', method: 'POST', handler: 'createUser' },
-] as const);
+Before changing decorator syntax or configuration, inspect the project's compiler options and framework documentation. Do not copy a decorator implementation across modes without checking its signature, emit, and runtime behavior. See the official [Decorators handbook](https://www.typescriptlang.org/docs/handbook/decorators) and [TypeScript 5.0 release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html).
 
-// Type: readonly [
-//   { readonly path: "/users"; readonly method: "GET"; readonly handler: "getUsers"; },
-//   { readonly path: "/users/:id"; readonly method: "GET"; readonly handler: "getUser"; },
-//   { readonly path: "/users"; readonly method: "POST"; readonly handler: "createUser"; }
-// ]
+## Using declarations need runtime support
 
-type RoutePaths = typeof routes[number]['path'];
-// Type: "/users" | "/users/:id"
-```
+`using` and `await using` model deterministic resource disposal at scope exit. A resource must implement the corresponding synchronous or asynchronous disposal protocol. TypeScript can check declarations, but the runtime must provide the required symbols and execution behavior, or the application must supply compatible support.
 
----
+Use ordinary `try`/`finally` when it is more portable or makes cleanup order clearer. Check the target runtime and the official [TypeScript 5.2 release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html) before adopting explicit resource management.
 
-## Inferred Type Predicates (5.5)
+## Upgrade deliberately
 
-TypeScript 5.5 can automatically infer type predicates from function implementations.
+TypeScript 6.0 is an official transition release toward the planned TypeScript 7.0 native compiler. Its release notes document option deprecations and changes to some defaults. Treat these as version-specific behavior: check the actual pinned compiler, read the migration notes, and set project-critical options explicitly rather than depending on defaults.
 
-### Before vs After
+A safe compiler upgrade reviews:
 
-```typescript
-// ❌ Before: Manual type predicate
-function isString(value: unknown): value is string {
-  return typeof value === 'string';
-}
+1. The exact `typescript` version in the lockfile and the command used in CI.
+2. `tsconfig` inheritance, defaults, deprecated options, and supported build tools.
+3. Declaration output and package consumer behavior for libraries.
+4. Runtime or bundler behavior for emitted JavaScript and module imports.
+5. The project's full type check, tests, and generated artifacts.
 
-// ✅ After: Inferred type predicate (TS 5.5+)
-function isString(value: unknown) {
-  return typeof value === 'string';
-}
-// TypeScript infers: value is string
-
-// Works with arrays too
-function filterStrings(items: unknown[]) {
-  return items.filter(isString);
-}
-// Return type: string[]
-```
-
-### Complex Type Guards
-
-```typescript
-interface User {
-  id: number;
-  name: string;
-  email: string;
-}
-
-interface Admin extends User {
-  role: 'admin';
-  permissions: string[];
-}
-
-// ✅ Inferred type predicate
-function isAdmin(user: User) {
-  return 'role' in user && user.role === 'admin';
-}
-// TypeScript infers: user is Admin
-
-function processUser(user: User) {
-  if (isAdmin(user)) {
-    // ✅ TypeScript knows user is Admin here
-    console.log(user.permissions);
-  }
-}
-```
-
-### Array Filtering
-
-```typescript
-interface Product {
-  id: number;
-  name: string;
-  price: number | null;
-}
-
-const products: Product[] = [
-  { id: 1, name: 'Widget', price: 10 },
-  { id: 2, name: 'Gadget', price: null },
-  { id: 3, name: 'Doohickey', price: 15 },
-];
-
-// ✅ Inferred type predicate
-function hasPrice(product: Product) {
-  return product.price !== null;
-}
-
-const productsWithPrices = products.filter(hasPrice);
-// Type: Product[] where price is number (not null)
-```
-
----
-
-## Satisfies Operator (4.9/5.0)
-
-The `satisfies` operator validates types without widening them.
-
-### Basic Usage
-
-```typescript
-// ❌ Problem: Type annotation widens the type
-const config: Record<string, string | number> = {
-  apiUrl: 'https://api.example.com',
-  timeout: 5000
-};
-
-config.apiUrl.toUpperCase(); // ❌ Error: Property 'toUpperCase' does not exist on type 'string | number'
-
-// ✅ Solution: Use satisfies to validate without widening
-const configSatisfies = {
-  apiUrl: 'https://api.example.com',
-  timeout: 5000
-} satisfies Record<string, string | number>;
-
-configSatisfies.apiUrl.toUpperCase(); // ✅ Works! Type is still "https://api.example.com"
-configSatisfies.timeout.toFixed(2); // ✅ Works! Type is still 5000
-```
-
-### Color Palette Example
-
-```typescript
-type RGB = readonly [red: number, green: number, blue: number];
-type Color = string | RGB;
-
-// ✅ Validate structure while preserving exact types
-const palette = {
-  primary: '#007bff',
-  secondary: [128, 128, 128],
-  success: '#28a745',
-  danger: [255, 0, 0],
-  warning: '#ffc107'
-} satisfies Record<string, Color>;
-
-// Type is preserved:
-palette.primary; // Type: "#007bff"
-palette.secondary; // Type: [128, 128, 128]
-
-// But validation ensures correctness:
-const invalid = {
-  primary: '#007bff',
-  secondary: [128, 128] // ❌ Error: Type '[number, number]' is not assignable to type 'Color'
-} satisfies Record<string, Color>;
-```
-
-### API Response Validation
-
-```typescript
-interface ApiResponse<T> {
-  data: T;
-  status: number;
-  message: string;
-}
-
-// ✅ Validate response shape while preserving data type
-const userResponse = {
-  data: { id: 1, name: 'Alice', email: 'alice@example.com' },
-  status: 200,
-  message: 'Success'
-} satisfies ApiResponse<{ id: number; name: string; email: string }>;
-
-userResponse.data.name; // ✅ Type: string (not widened to unknown)
-```
-
----
-
-## Variance Annotations (4.7)
-
-TypeScript 4.7 introduced explicit variance annotations for better type safety.
-
-### Covariance (`out`)
-
-```typescript
-// ✅ Explicitly mark type parameter as covariant (output-only)
-interface Producer<out T> {
-  produce(): T;
-}
-
-// This is safe because T only appears in output positions
-const stringProducer: Producer<string> = { produce: () => 'hello' };
-const unknownProducer: Producer<unknown> = stringProducer; // ✅ OK
-```
-
-### Contravariance (`in`)
-
-```typescript
-// ✅ Explicitly mark type parameter as contravariant (input-only)
-interface Consumer<in T> {
-  consume(value: T): void;
-}
-
-// This is safe because T only appears in input positions
-const unknownConsumer: Consumer<unknown> = { consume: (value) => console.log(value) };
-const stringConsumer: Consumer<string> = unknownConsumer; // ✅ OK
-```
-
-### Invariance (default)
-
-```typescript
-// Default: Type parameter is invariant (both input and output)
-interface Box<T> {
-  get(): T;
-  set(value: T): void;
-}
-
-// ❌ Not safe to assign
-const stringBox: Box<string> = { get: () => 'hello', set: (v) => {} };
-const unknownBox: Box<unknown> = stringBox; // ❌ Error
-```
-
-### Practical Example: Event Emitter
-
-```typescript
-// ✅ Use variance annotations for type-safe event emitter
-interface EventEmitter<out Events extends Record<string, unknown>> {
-  on<K extends keyof Events>(event: K, handler: (data: Events[K]) => void): void;
-  emit<K extends keyof Events>(event: K, data: Events[K]): void;
-}
-
-interface AppEvents {
-  userLogin: { userId: number; timestamp: Date };
-  userLogout: { userId: number };
-  error: { message: string; code: number };
-}
-
-const emitter: EventEmitter<AppEvents> = {
-  on: (event, handler) => {},
-  emit: (event, data) => {}
-};
-
-// ✅ Type-safe event handling
-emitter.on('userLogin', (data) => {
-  console.log(data.userId); // ✅ Type: number
-  console.log(data.timestamp); // ✅ Type: Date
-});
-```
-
----
-
-## Declaration Merging Patterns
-
-TypeScript allows merging multiple declarations of the same name.
-
-### Interface Merging
-
-```typescript
-// ✅ Extend existing interfaces
-interface User {
-  id: number;
-  name: string;
-}
-
-interface User {
-  email: string;
-  createdAt: Date;
-}
-
-// Merged interface:
-const user: User = {
-  id: 1,
-  name: 'Alice',
-  email: 'alice@example.com',
-  createdAt: new Date()
-};
-```
-
-### Module Augmentation
-
-```typescript
-// ✅ Augment third-party modules
-import 'express';
-
-declare module 'express' {
-  interface Request {
-    user?: {
-      id: number;
-      email: string;
-    };
-  }
-}
-
-// Now Request has user property
-app.get('/profile', (req, res) => {
-  if (req.user) {
-    res.json({ id: req.user.id, email: req.user.email });
-  }
-});
-```
-
-### Global Augmentation
-
-```typescript
-// ✅ Add properties to global objects
-declare global {
-  interface Window {
-    analytics?: {
-      track(event: string, properties?: Record<string, unknown>): void;
-    };
-  }
-}
-
-// Now window.analytics is typed
-window.analytics?.track('page_view', { path: '/home' });
-```
-
-### Namespace Merging
-
-```typescript
-// ✅ Merge namespace with class
-class Album {
-  constructor(public title: string) {}
-}
-
-namespace Album {
-  export function fromJSON(json: { title: string }): Album {
-    return new Album(json.title);
-  }
-
-  export function validate(title: string): boolean {
-    return title.length > 0 && title.length <= 100;
-  }
-}
-
-// Use both class and namespace
-const album = new Album('Abbey Road');
-const albumFromJSON = Album.fromJSON({ title: 'Revolver' });
-const isValid = Album.validate('Rubber Soul');
-```
-
----
-
-## Template Literal Types
-
-Advanced string manipulation at the type level.
-
-### Basic Template Literals
-
-```typescript
-// ✅ Create string literal types dynamically
-type EventName = 'click' | 'focus' | 'blur';
-type EventHandler = `on${Capitalize<EventName>}`;
-// Type: "onClick" | "onFocus" | "onBlur"
-
-type HTTPMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
-type Endpoint = `/api/${Lowercase<HTTPMethod>}`;
-// Type: "/api/get" | "/api/post" | "/api/put" | "/api/delete"
-```
-
-### CSS-in-JS Type Safety
-
-```typescript
-// ✅ Type-safe CSS properties
-type CSSUnit = 'px' | 'em' | 'rem' | '%' | 'vh' | 'vw';
-type CSSValue<T extends number> = `${T}${CSSUnit}`;
-
-interface Spacing {
-  margin: CSSValue<number>;
-  padding: CSSValue<number>;
-}
-
-const spacing: Spacing = {
-  margin: '16px', // ✅ OK
-  padding: '2rem', // ✅ OK
-};
-
-const invalid: Spacing = {
-  margin: '16', // ❌ Error: Type '"16"' is not assignable to type 'CSSValue<number>'
-  padding: '2rem',
-};
-```
-
-### API Route Type Safety
-
-```typescript
-// ✅ Type-safe API routes
-type HTTPMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
-type Resource = 'users' | 'posts' | 'comments';
-type APIRoute = `/${Resource}` | `/${Resource}/:id`;
-
-type RouteHandler<M extends HTTPMethod, R extends APIRoute> = {
-  method: M;
-  path: R;
-  handler: (req: Request, res: Response) => void;
-};
-
-const getUsersRoute: RouteHandler<'GET', '/users'> = {
-  method: 'GET',
-  path: '/users',
-  handler: (req, res) => {}
-};
-
-const getUserRoute: RouteHandler<'GET', '/users/:id'> = {
-  method: 'GET',
-  path: '/users/:id',
-  handler: (req, res) => {}
-};
-```
-
-### Database Query Builder
-
-```typescript
-// ✅ Type-safe query builder
-type SQLOperator = 'SELECT' | 'INSERT' | 'UPDATE' | 'DELETE';
-type TableName = 'users' | 'posts' | 'comments';
-type Query<Op extends SQLOperator, Table extends TableName> = `${Op} * FROM ${Table}`;
-
-function executeQuery<Op extends SQLOperator, Table extends TableName>(
-  query: Query<Op, Table>
-): void {
-  console.log(query);
-}
-
-executeQuery('SELECT * FROM users'); // ✅ OK
-executeQuery('SELECT * FROM posts'); // ✅ OK
-executeQuery('SELECT * FROM invalid'); // ❌ Error
-```
-
----
-
-## Const Assertions
-
-Use `as const` to create deeply readonly types with literal values.
-
-### Object Const Assertions
-
-```typescript
-// ❌ Without const assertion
-const config = {
-  apiUrl: 'https://api.example.com',
-  timeout: 5000,
-  retries: 3
-};
-// Type: { apiUrl: string; timeout: number; retries: number }
-
-// ✅ With const assertion
-const configConst = {
-  apiUrl: 'https://api.example.com',
-  timeout: 5000,
-  retries: 3
-} as const;
-// Type: {
-//   readonly apiUrl: "https://api.example.com";
-//   readonly timeout: 5000;
-//   readonly retries: 3;
-// }
-```
-
-### Array Const Assertions
-
-```typescript
-// ❌ Without const assertion
-const colors = ['red', 'green', 'blue'];
-// Type: string[]
-
-// ✅ With const assertion
-const colorsConst = ['red', 'green', 'blue'] as const;
-// Type: readonly ["red", "green", "blue"]
-
-type Color = typeof colorsConst[number];
-// Type: "red" | "green" | "blue"
-```
-
-### Enum Alternative
-
-```typescript
-// ✅ Use const assertion instead of enum
-const Status = {
-  PENDING: 'pending',
-  APPROVED: 'approved',
-  REJECTED: 'rejected'
-} as const;
-
-type StatusValue = typeof Status[keyof typeof Status];
-// Type: "pending" | "approved" | "rejected"
-
-function updateStatus(status: StatusValue) {
-  console.log(status);
-}
-
-updateStatus(Status.PENDING); // ✅ OK
-updateStatus('pending'); // ✅ OK
-updateStatus('invalid'); // ❌ Error
-```
-
----
-
-## Best Practices
-
-1. **Use const type parameters** when you need to preserve exact literal types
-2. **Leverage inferred type predicates** to reduce boilerplate in type guards
-3. **Use satisfies** to validate types without widening them
-4. **Apply variance annotations** for better type safety in generic interfaces
-5. **Use declaration merging** to extend third-party types safely
-6. **Leverage template literal types** for type-safe string manipulation
-7. **Use const assertions** instead of enums for better type inference
-8. **Combine features** for maximum type safety and developer experience
-
----
-
-## Migration Guide
-
-### From TypeScript 4.x to 5.x
-
-```typescript
-// Before (TS 4.x)
-function makeArray<T>(items: T[]): T[] {
-  return items;
-}
-
-// After (TS 5.0+)
-function makeArray<const T>(items: T[]): T[] {
-  return items;
-}
-
-// Before (TS 4.x)
-function isString(value: unknown): value is string {
-  return typeof value === 'string';
-}
-
-// After (TS 5.5+)
-function isString(value: unknown) {
-  return typeof value === 'string';
-}
-// Type predicate is inferred automatically
-```
-
----
+Do not describe an upcoming feature, proposal, or release-candidate behavior as a generally available language guarantee.
 
 ## References
 
-- [TypeScript 5.0 Release Notes](https://devblogs.microsoft.com/typescript/announcing-typescript-5-0/)
-- [TypeScript 5.5 Release Notes](https://devblogs.microsoft.com/typescript/announcing-typescript-5-5/)
-- [TypeScript Handbook - Advanced Types](https://www.typescriptlang.org/docs/handbook/2/types-from-types.html)
-- [Template Literal Types](https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html)
-
-
-
+- [TypeScript 4.9 release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html)
+- [TypeScript 5.0 release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html)
+- [TypeScript 5.2 release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html)
+- [TypeScript 5.4 release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html)
+- [TypeScript 5.5 release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html)
+- [TypeScript 6.0 release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html)

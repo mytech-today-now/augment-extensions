@@ -504,7 +504,7 @@ Link a module into the current project. Records the entry in `.augment/extension
 
 ```bash
 augx link coding-standards/typescript
-augx link coding-standards/typescript --version 2.0.0
+augx link coding-standards/typescript --version 2.1.0
 augx link coding-standards/typescript --mirror cursor
 augx link coding-standards/typescript --mirror cursor,windsurf
 augx link coding-standards/typescript --mirror all --verbose
@@ -526,8 +526,8 @@ augx unlink coding-standards/typescript --force
 Select and load a specific module version, optionally pinning it for the project.
 
 ```bash
-augx use coding-standards/typescript --version 2.0.0
-augx use coding-standards/typescript --version 2.0.0 --pin
+augx use coding-standards/typescript --version 2.1.0
+augx use coding-standards/typescript --version 2.1.0 --pin
 ```
 
 ### Module maintenance
@@ -773,7 +773,7 @@ Every exported file starts with a five-line HTML-comment banner. For Cursor, the
 <!-- augx-version: 3.6.2 -->
 <!-- generated-at: 2026-05-25T21:13:00Z -->
 <!-- source-hash: a1b2c3d4e5f60718 -->
-<!-- modules: coding-standards/typescript@2.0.0, workflows/cross-platform@1.0.0 -->
+<!-- modules: coding-standards/typescript@2.1.0, workflows/cross-platform@1.0.0 -->
 ```
 
 | Field | Meaning |
@@ -1135,10 +1135,10 @@ augment-extensions/<category>/<module-name>/
 {
   "id": "coding-standards/typescript",
   "name": "TypeScript Standards",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "category": "coding-standards",
-  "description": "TypeScript coding conventions, type safety, and module structure.",
-  "rules": ["rules/naming-conventions.md", "rules/type-safety.md"],
+  "description": "Project-agnostic TypeScript guidance for type semantics, runtime boundaries, compiler configuration, APIs, and testing.",
+  "rules": ["rules/naming-conventions.md", "rules/type-patterns.md"],
   "dependencies": [],
   "tags": ["typescript", "language"]
 }

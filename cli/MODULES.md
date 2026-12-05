@@ -476,9 +476,9 @@ augx link coding-standards/swift
 
 ### TypeScript Standards
 - **Module**: `coding-standards/typescript`
-- **Version**: 2.0.0
-- **Character Count**: ~25,000
-- **Description**: Comprehensive TypeScript coding standards and best practices including modern features, tooling, testing, architecture, and security
+- **Version**: 2.1.0
+- **Character Count**: ~77,076
+- **Description**: Project-agnostic TypeScript guidance for type semantics, runtime boundaries, compiler configuration, APIs, and testing.
 - **Contents**:
   - Architecture
   - Error handling
@@ -1016,4 +1016,4 @@ augx link workflows/wordpress-plugin
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,204,232
+- **Total Character Count**: ~4,256,308

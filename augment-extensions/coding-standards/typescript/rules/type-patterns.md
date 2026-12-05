@@ -1,750 +1,232 @@
-# Advanced Type Patterns
+# TypeScript Type System and API Patterns
 
-Comprehensive guide to advanced TypeScript type patterns for building robust, type-safe applications.
+TypeScript checks JavaScript programs using a mostly structural, intentionally not fully sound type system. Use types to make relationships visible and mistakes easier to find. Do not treat a successful type check as proof that runtime values satisfy a declaration.
 
-## Table of Contents
-- [Branded Types](#branded-types)
-- [Discriminated Unions](#discriminated-unions)
-- [Type-Level Programming](#type-level-programming)
-- [Opaque Types](#opaque-types)
-- [Recursive Conditional Types](#recursive-conditional-types)
-- [Mapped Types](#mapped-types)
-- [Utility Type Patterns](#utility-type-patterns)
+## Contents
 
----
+- [Static types and inference](#static-types-and-inference)
+- [Narrowing and runtime checks](#narrowing-and-runtime-checks)
+- [Special types and assertions](#special-types-and-assertions)
+- [Object shapes, optional properties, and readonly](#object-shapes-optional-properties-and-readonly)
+- [Unions, intersections, and exhaustiveness](#unions-intersections-and-exhaustiveness)
+- [Functions, callbacks, and variance](#functions-callbacks-and-variance)
+- [Generics and type operators](#generics-and-type-operators)
+- [Branded types and type-level complexity](#branded-types-and-type-level-complexity)
 
-## Branded Types
+## Static types and inference
 
-Branded types (also called nominal types) prevent accidental mixing of structurally identical types.
+Type annotations and most type declarations are erased from emitted JavaScript. TypeScript generally does not insert checks that validate a value from a request, file, environment variable, database, plugin, or `JSON.parse`. Put runtime checks at those boundaries. See [Security and Performance](security-performance.md).
 
-### Basic Branded Type
+TypeScript assignability is primarily structural: an object with the required compatible members can be assigned to an object type, even if it has additional members. `interface` and object `type` aliases do not create nominal types. The compiler also permits some unsound assignments for JavaScript compatibility. See the official [Type Compatibility](https://www.typescriptlang.org/docs/handbook/type-compatibility.html) discussion.
 
-```typescript
-// ✅ Create branded types using unique symbols
-type Brand<K, T> = K & { __brand: T };
+Let inference preserve useful information. Add an annotation when it communicates a public contract, prevents an overly broad inference, or clarifies a complex expression. Avoid spelling out a type the compiler already infers clearly.
 
-type UserId = Brand<number, 'UserId'>;
-type ProductId = Brand<number, 'ProductId'>;
-type OrderId = Brand<number, 'OrderId'>;
+Literal widening depends on context. A `const` string binding keeps its literal type, while a mutable `let` widens to `string`. Properties inside a mutable object literal usually widen too. `as const` preserves literal values and makes the inferred properties and tuples readonly in the type system; it does not freeze the object at runtime.
 
-// Helper functions to create branded values
-function createUserId(id: number): UserId {
-  return id as UserId;
-}
+```ts
+const fixedMode = "safe"; // "safe"
+let selectedMode = "safe"; // string
 
-function createProductId(id: number): ProductId {
-  return id as ProductId;
-}
-
-// Usage
-const userId = createUserId(123);
-const productId = createProductId(456);
-
-function getUserById(id: UserId): User {
-  // Implementation
-}
-
-getUserById(userId); // ✅ OK
-getUserById(productId); // ❌ Error: Argument of type 'ProductId' is not assignable to parameter of type 'UserId'
-getUserById(123); // ❌ Error: Argument of type 'number' is not assignable to parameter of type 'UserId'
+const defaults = { mode: "safe" }; // { mode: string }
+const frozenDefaults = { mode: "safe" } as const;
+// { readonly mode: "safe" }
 ```
 
-### Email Validation with Branded Types
+Contextual typing flows from an expected type into expressions such as callbacks and object literals. Prefer it when it makes a local callback clearer. Check the inferred type in the editor when a generic or overload makes the result surprising.
 
-```typescript
-// ✅ Type-safe email addresses
-type Email = Brand<string, 'Email'>;
+### Excess property checks
 
-function createEmail(value: string): Email | null {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(value) ? (value as Email) : null;
+Fresh object literals receive an extra check for misspelled or unexpected properties. This is a typo check, not an exact-object or runtime validation guarantee. After a value is stored in a variable, ordinary structural assignability permits extra properties:
+
+```ts
+interface Point {
+  x: number;
+  y: number;
 }
 
-function sendEmail(to: Email, subject: string, body: string): void {
-  console.log(`Sending email to ${to}`);
-}
+const labeledPoint = { x: 1, y: 2, label: "origin" };
+const point: Point = labeledPoint; // structurally compatible
 
-const email = createEmail('user@example.com');
-if (email) {
-  sendEmail(email, 'Hello', 'World'); // ✅ OK
-}
-
-sendEmail('invalid@', 'Hello', 'World'); // ❌ Error: Argument of type 'string' is not assignable to parameter of type 'Email'
+// A direct object literal is checked for the extra property:
+// const pointWithTypo: Point = { x: 1, y: 2, lable: "origin" };
 ```
 
-### URL Validation
+Use a runtime schema or explicit validation when exact keys matter at a trust boundary.
 
-```typescript
-// ✅ Type-safe URLs
-type URL = Brand<string, 'URL'>;
+## Narrowing and runtime checks
 
-function createURL(value: string): URL | null {
-  try {
-    new globalThis.URL(value);
-    return value as URL;
-  } catch {
-    return null;
-  }
+Control-flow analysis narrows unions after checks TypeScript understands. Write checks that are true for the runtime value, and keep the check near the operation that depends on it.
+
+```ts
+function formatId(id: string | number): string {
+  if (typeof id === "string") return id.trim();
+  return id.toFixed(0);
 }
 
-function fetchData(url: URL): Promise<Response> {
-  return fetch(url);
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
-
-const url = createURL('https://api.example.com/users');
-if (url) {
-  fetchData(url); // ✅ OK
-}
-
-fetchData('not-a-url'); // ❌ Error
 ```
 
-### Positive Numbers
+`typeof`, equality checks, `instanceof`, discriminants, and the `in` operator can narrow types. Truthiness is not a substitute for checking the exact domain condition: `0`, `""`, and `false` are valid values in many models. An `in` test checks for a property at runtime, including inherited properties. Choose a stronger own-property check if ownership is part of the contract.
 
-```typescript
-// ✅ Branded type for positive numbers
-type PositiveNumber = Brand<number, 'PositiveNumber'>;
+A user-defined type predicate such as `value is User` is a promise to the compiler. Its body must establish every invariant represented by `User`. A predicate that only checks one field does not validate the whole object. Use an assertion function only when it performs the corresponding check and throws or otherwise prevents invalid continuation.
 
-function createPositiveNumber(value: number): PositiveNumber | null {
-  return value > 0 ? (value as PositiveNumber) : null;
-}
+## Special types and assertions
 
-function calculateDiscount(price: PositiveNumber, percentage: PositiveNumber): number {
-  return price * (percentage / 100);
-}
+| Type or operator | Practical meaning | Guidance |
+|---|---|---|
+| `unknown` | Any value, but not usable until narrowed | Use at untrusted boundaries and in general-purpose catch handlers. |
+| `any` | Disables checking through that value | Contain legacy or generated escape hatches, add a comment, and narrow immediately. Avoid allowing it to spread. |
+| `never` | No possible value | Use for unreachable states and exhaustive union checks. |
+| `void` | A function's result is intentionally ignored | It is common for callbacks. It is not the same as `undefined` in every assignability context. |
+| `null`, `undefined` | Distinct JavaScript values | With `strictNullChecks`, model and handle them explicitly. |
+| `as Type` | Compile-time assertion | Emits no validation. Use only when an external invariant is established elsewhere. |
+| postfix `!` | Removes `null` and `undefined` from the static type | Emits no check. Prefer a branch, early return, or validated helper. |
 
-const price = createPositiveNumber(100);
-const discount = createPositiveNumber(10);
+Prefer `unknown` over `any` when the value is not yet understood. An assignment from `unknown` to a specific type must be justified by a runtime check or a narrow assertion at a trusted boundary.
 
-if (price && discount) {
-  calculateDiscount(price, discount); // ✅ OK
-}
+Use `satisfies` (TypeScript 4.9+) to check an expression against a contract while keeping the expression's inferred type. It is often useful for configuration and lookup objects:
 
-calculateDiscount(100, 10); // ❌ Error
-calculateDiscount(-50, 10); // ❌ Error (caught at runtime by createPositiveNumber)
+```ts
+type Route = { method: "GET" | "POST"; path: `/${string}` };
+
+const routes = {
+  health: { method: "GET", path: "/health" },
+  create: { method: "POST", path: "/items" },
+} satisfies Record<string, Route>;
+
+routes.health.method; // inferred as "GET"
 ```
 
----
+`satisfies` is still a static check. It neither parses nor validates data read at runtime. Its target can contextually type parts of an expression, so it is not a promise that every subexpression retains exactly the type it would have without the operator.
 
-## Discriminated Unions
+Use `never` to make union handling exhaustive:
 
-Discriminated unions (tagged unions) enable type-safe handling of different variants.
+```ts
+type State =
+  | { kind: "loading" }
+  | { kind: "ready"; count: number }
+  | { kind: "failed"; message: string };
 
-### Basic Discriminated Union
+function assertNever(value: never): never {
+  throw new Error(`Unhandled state: ${JSON.stringify(value)}`);
+}
 
-```typescript
-// ✅ Define discriminated union with type field
-type Success<T> = {
-  type: 'success';
-  data: T;
-};
-
-type Error = {
-  type: 'error';
-  error: string;
-  code: number;
-};
-
-type Loading = {
-  type: 'loading';
-};
-
-type Result<T> = Success<T> | Error | Loading;
-
-// Type-safe handling
-function handleResult<T>(result: Result<T>): void {
-  switch (result.type) {
-    case 'success':
-      console.log(result.data); // ✅ TypeScript knows result is Success<T>
-      break;
-    case 'error':
-      console.log(result.error, result.code); // ✅ TypeScript knows result is Error
-      break;
-    case 'loading':
-      console.log('Loading...'); // ✅ TypeScript knows result is Loading
-      break;
+function describe(state: State): string {
+  switch (state.kind) {
+    case "loading": return "Loading";
+    case "ready": return `Loaded ${state.count}`;
+    case "failed": return state.message;
+    default: return assertNever(state);
   }
 }
 ```
 
-### API Response Pattern
+Keep thrown values and arbitrary JSON out of `any`; see [Error Handling](error-handling.md) and [Testing](testing.md).
 
-```typescript
-// ✅ Type-safe API responses
-type ApiSuccess<T> = {
-  status: 'success';
-  data: T;
-  timestamp: Date;
-};
+## Object shapes, optional properties, and readonly
 
-type ApiError = {
-  status: 'error';
-  message: string;
-  code: number;
-  details?: Record<string, unknown>;
-};
+Use required properties for facts every valid value must contain. An optional property describes possible absence. `property?: T` and `property: T | undefined` are not identical: the second requires the property to exist. With `exactOptionalPropertyTypes`, assigning explicit `undefined` to an optional property is also distinguished from omitting it.
 
-type ApiResponse<T> = ApiSuccess<T> | ApiError;
+Prefer specific property names to an index signature. A broad signature such as `[key: string]: any` erases useful checks. If arbitrary keys are part of the design, use an appropriate value type, often `unknown`, and consider `noUncheckedIndexedAccess` so a missing lookup is represented as `undefined`.
 
-async function fetchUser(id: number): Promise<ApiResponse<User>> {
-  try {
-    const response = await fetch(`/api/users/${id}`);
-    const data = await response.json();
-    return {
-      status: 'success',
-      data,
-      timestamp: new Date()
-    };
-  } catch (error) {
-    return {
-      status: 'error',
-      message: error.message,
-      code: 500
-    };
+```ts
+interface Environment {
+  readonly mode: "development" | "production";
+  readonly [name: string]: string | undefined;
+}
+
+declare const environment: Environment;
+const optionalValue = environment["CUSTOM_VALUE"];
+```
+
+`readonly` and `Readonly<T>` constrain writes through a particular static view. They are shallow and do not freeze the runtime object or remove mutable aliases. Copy, freeze, or encapsulate data when runtime immutability is required. See [Compiler Options](tooling.md).
+
+Use interfaces or aliases for public object contracts according to readability and composition needs. Intersections combine requirements, but duplicate incompatible properties can make a type impossible to construct. Prefer a named union or a clearer domain model when an intersection becomes difficult to explain.
+
+## Unions, intersections, and exhaustiveness
+
+Use a union when a value has one of several alternatives. Add a literal discriminant when callers need to branch safely. Keep each variant's unique data on that variant instead of making every field optional.
+
+```ts
+type SaveResult =
+  | { kind: "saved"; id: string }
+  | { kind: "rejected"; reason: "conflict" | "invalid" };
+
+function message(result: SaveResult): string {
+  if (result.kind === "saved") return `Saved ${result.id}`;
+  return `Save failed: ${result.reason}`;
+}
+```
+
+Use intersections to compose independent requirements when their properties agree. An intersection is not object spread and does not resolve conflicting property types. Use a mapped or utility type when transforming an existing shape is more direct.
+
+Built-in utility types such as `Pick`, `Omit`, `Partial`, `Required`, `Readonly`, `Record`, `Exclude`, `Extract`, `Parameters`, `ReturnType`, and `Awaited` are useful for local derivations. Read their result and keep public API types named. `Partial<T>` is shallow and does not mean that a partial value is valid for every operation.
+
+## Functions, callbacks, and variance
+
+Type functions by the relationship callers need. A generic is useful when an input and output preserve a relationship; it adds noise when the type parameter appears only once and no inference benefit results.
+
+```ts
+function getProperty<ObjectType, Key extends keyof ObjectType>(
+  object: ObjectType,
+  key: Key,
+): ObjectType[Key] {
+  return object[key];
+}
+```
+
+Use overloads when call shapes differ and each call needs a distinct return type. Keep the implementation signature broad enough to handle every overload. Prefer a union signature when the same return type is valid for all inputs. Overloads can be hard to call through a union value, so test how real callers use them.
+
+Function parameter types affect assignability. Under `strictFunctionTypes`, function properties are checked more safely for parameter variance. Method parameters retain a bivariant compatibility exception for historical reasons. Do not rely on the exception for callback safety; use strict settings and test callback APIs with narrower and wider parameter types.
+
+TypeScript can infer variance from how a generic parameter is used. Explicit `in` and `out` annotations are advanced tools for rare cases, not a way to repair a confusing public API. Read the [Type Compatibility](https://www.typescriptlang.org/docs/handbook/type-compatibility.html) notes before changing variance-sensitive declarations.
+
+`void` callbacks intentionally let callers ignore a return value. A function returning a value can be assigned to a `() => void` callback, but the callback's consumer must not assume it will use that result. For promises, see [Error Handling](error-handling.md).
+
+## Generics and type operators
+
+Add a generic when it captures a reusable relationship and inference can fill it in. Constrain a type parameter only as much as needed. `keyof`, indexed access (`T[K]`), `typeof`, and built-in utility types often express a useful relationship without a custom framework.
+
+Use mapped types to transform properties, conditional types to select based on assignability, and `infer` to extract a component from a matched type. Template-literal types can validate or derive string shapes at compile time. These techniques do not validate runtime strings.
+
+```ts
+type Mutable<T> = { -readonly [Key in keyof T]: T[Key] };
+type ElementOf<Value> = Value extends readonly (infer Element)[] ? Element : never;
+type EventName<Domain extends string> = `${Domain}:${"created" | "deleted"}`;
+```
+
+Prefer a direct interface or function over a conditional type when it communicates the same contract. Avoid deep recursive transformations and giant unions in hot public declarations: they can make errors unreadable and increase compiler work. Measure compiler performance before optimizing type complexity.
+
+## Branded types and type-level complexity
+
+Brands can keep semantically different primitives distinct inside a typed program, but they do not validate values and can be bypassed with assertions. Create them only in a constructor or parser that checks the invariant:
+
+```ts
+declare const userIdBrand: unique symbol;
+type UserId = string & { readonly [userIdBrand]: true };
+
+function parseUserId(value: unknown): UserId {
+  if (typeof value !== "string" || value.length === 0) {
+    throw new TypeError("Expected a non-empty user ID");
   }
-}
-
-// Usage
-const result = await fetchUser(123);
-if (result.status === 'success') {
-  console.log(result.data.name); // ✅ TypeScript knows result is ApiSuccess<User>
-} else {
-  console.log(result.message); // ✅ TypeScript knows result is ApiError
+  return value as UserId;
 }
 ```
 
-### Form State Management
+Keep branded values serializable as their underlying value and revalidate them when they cross an untyped or external boundary. Use an object or class when identity or runtime behavior must also be enforced.
 
-```typescript
-// ✅ Type-safe form states
-type FormIdle = {
-  state: 'idle';
-};
-
-type FormSubmitting = {
-  state: 'submitting';
-  progress: number;
-};
-
-type FormSuccess = {
-  state: 'success';
-  message: string;
-  redirectUrl?: string;
-};
-
-type FormError = {
-  state: 'error';
-  errors: Record<string, string[]>;
-  canRetry: boolean;
-};
-
-type FormState = FormIdle | FormSubmitting | FormSuccess | FormError;
-
-function renderForm(formState: FormState) {
-  switch (formState.state) {
-    case 'idle':
-      return '<form>...</form>';
-    case 'submitting':
-      return `<div>Submitting... ${formState.progress}%</div>`;
-    case 'success':
-      return `<div>${formState.message}</div>`;
-    case 'error':
-      return `<div>Errors: ${Object.keys(formState.errors).length}</div>`;
-  }
-}
-```
-
-### Payment Method Pattern
-
-```typescript
-// ✅ Type-safe payment methods
-type CreditCard = {
-  type: 'credit_card';
-  cardNumber: string;
-  expiryDate: string;
-  cvv: string;
-};
-
-type PayPal = {
-  type: 'paypal';
-  email: string;
-};
-
-type BankTransfer = {
-  type: 'bank_transfer';
-  accountNumber: string;
-  routingNumber: string;
-};
-
-type PaymentMethod = CreditCard | PayPal | BankTransfer;
-
-function processPayment(method: PaymentMethod, amount: number): void {
-  switch (method.type) {
-    case 'credit_card':
-      console.log(`Charging ${amount} to card ${method.cardNumber}`);
-      break;
-    case 'paypal':
-      console.log(`Charging ${amount} to PayPal account ${method.email}`);
-      break;
-    case 'bank_transfer':
-      console.log(`Transferring ${amount} from account ${method.accountNumber}`);
-      break;
-  }
-}
-```
-
----
-
-## Type-Level Programming
-
-Perform computations at the type level using TypeScript's type system.
-
-### Type-Level Arithmetic
-
-```typescript
-// ✅ Type-level number operations
-type Length<T extends readonly unknown[]> = T['length'];
-
-type Increment<N extends number> = [unknown, ...Array<N>]['length'];
-type Decrement<N extends number> = Array<N> extends [unknown, ...infer Rest] ? Rest['length'] : 0;
-
-type Five = Increment<4>; // Type: 5
-type Three = Decrement<4>; // Type: 3
-```
-
-### Type-Level String Manipulation
-
-```typescript
-// ✅ Advanced string manipulation
-type Split<S extends string, D extends string> =
-  S extends `${infer T}${D}${infer U}`
-    ? [T, ...Split<U, D>]
-    : [S];
-
-type Parts = Split<'hello-world-foo', '-'>; // Type: ["hello", "world", "foo"]
-
-type Join<T extends readonly string[], D extends string> =
-  T extends readonly [infer F extends string, ...infer R extends readonly string[]]
-    ? R extends readonly []
-      ? F
-      : `${F}${D}${Join<R, D>}`
-    : '';
-
-type Joined = Join<['hello', 'world', 'foo'], '-'>; // Type: "hello-world-foo"
-```
-
-### Type-Level Filtering
-
-```typescript
-// ✅ Filter types from union
-type Filter<T, U> = T extends U ? T : never;
-
-type Numbers = 1 | 2 | 'a' | 'b' | 3;
-type OnlyNumbers = Filter<Numbers, number>; // Type: 1 | 2 | 3
-
-type Exclude<T, U> = T extends U ? never : T;
-type OnlyStrings = Exclude<Numbers, number>; // Type: "a" | "b"
-```
-
-### Deep Readonly
-
-```typescript
-// ✅ Recursively make all properties readonly
-type DeepReadonly<T> = {
-  readonly [P in keyof T]: T[P] extends object
-    ? T[P] extends Function
-      ? T[P]
-      : DeepReadonly<T[P]>
-    : T[P];
-};
-
-interface Config {
-  database: {
-    host: string;
-    port: number;
-    credentials: {
-      username: string;
-      password: string;
-    };
-  };
-  cache: {
-    enabled: boolean;
-    ttl: number;
-  };
-}
-
-type ReadonlyConfig = DeepReadonly<Config>;
-// All nested properties are readonly
-```
-
-### Deep Partial
-
-```typescript
-// ✅ Recursively make all properties optional
-type DeepPartial<T> = {
-  [P in keyof T]?: T[P] extends object
-    ? T[P] extends Function
-      ? T[P]
-      : DeepPartial<T[P]>
-    : T[P];
-};
-
-type PartialConfig = DeepPartial<Config>;
-// All nested properties are optional
-```
-
----
-
-## Opaque Types
-
-Opaque types hide implementation details while providing type safety.
-
-### Basic Opaque Type
-
-```typescript
-// ✅ Create opaque type using unique symbol
-declare const opaqueSymbol: unique symbol;
-
-type Opaque<K, T> = K & { readonly [opaqueSymbol]: T };
-
-type JWT = Opaque<string, 'JWT'>;
-type SessionId = Opaque<string, 'SessionId'>;
-
-function createJWT(payload: object): JWT {
-  // Implementation
-  return 'encoded.jwt.token' as JWT;
-}
-
-function verifyJWT(token: JWT): object {
-  // Implementation
-  return {};
-}
-
-const token = createJWT({ userId: 123 });
-verifyJWT(token); // ✅ OK
-verifyJWT('random-string'); // ❌ Error
-```
-
-### Database ID Pattern
-
-```typescript
-// ✅ Type-safe database IDs
-type DatabaseId<T extends string> = Opaque<string, T>;
-
-type UserId = DatabaseId<'User'>;
-type PostId = DatabaseId<'Post'>;
-type CommentId = DatabaseId<'Comment'>;
-
-function createUserId(id: string): UserId {
-  return id as UserId;
-}
-
-function createPostId(id: string): PostId {
-  return id as PostId;
-}
-
-function getUser(id: UserId): Promise<User> {
-  return fetch(`/api/users/${id}`).then(r => r.json());
-}
-
-function getPost(id: PostId): Promise<Post> {
-  return fetch(`/api/posts/${id}`).then(r => r.json());
-}
-
-const userId = createUserId('user-123');
-const postId = createPostId('post-456');
-
-getUser(userId); // ✅ OK
-getUser(postId); // ❌ Error: Argument of type 'PostId' is not assignable to parameter of type 'UserId'
-```
-
----
-
-## Recursive Conditional Types
-
-Build complex type transformations using recursion.
-
-### Deep Flatten
-
-```typescript
-// ✅ Recursively flatten nested arrays
-type Flatten<T> = T extends readonly (infer U)[]
-  ? Flatten<U>
-  : T;
-
-type Nested = [1, [2, [3, [4, 5]]]];
-type Flat = Flatten<Nested>; // Type: 1 | 2 | 3 | 4 | 5
-```
-
-### Deep Pick
-
-```typescript
-// ✅ Pick nested properties using dot notation
-type DeepPick<T, K extends string> =
-  K extends `${infer K1}.${infer K2}`
-    ? K1 extends keyof T
-      ? { [P in K1]: DeepPick<T[K1], K2> }
-      : never
-    : K extends keyof T
-      ? { [P in K]: T[P] }
-      : never;
-
-interface User {
-  id: number;
-  profile: {
-    name: string;
-    address: {
-      street: string;
-      city: string;
-      country: string;
-    };
-  };
-}
-
-type UserCity = DeepPick<User, 'profile.address.city'>;
-// Type: { profile: { address: { city: string } } }
-```
-
-### Path to Property
-
-```typescript
-// ✅ Generate all possible paths to properties
-type Paths<T, Prefix extends string = ''> = {
-  [K in keyof T]: T[K] extends object
-    ? T[K] extends Function
-      ? `${Prefix}${K & string}`
-      : `${Prefix}${K & string}` | Paths<T[K], `${Prefix}${K & string}.`>
-    : `${Prefix}${K & string}`;
-}[keyof T];
-
-type UserPaths = Paths<User>;
-// Type: "id" | "profile" | "profile.name" | "profile.address" |
-//       "profile.address.street" | "profile.address.city" | "profile.address.country"
-```
-
-### JSON Serialization
-
-```typescript
-// ✅ Type-safe JSON serialization
-type Serializable<T> = T extends string | number | boolean | null
-  ? T
-  : T extends Date
-    ? string
-    : T extends Array<infer U>
-      ? Array<Serializable<U>>
-      : T extends object
-        ? { [K in keyof T]: Serializable<T[K]> }
-        : never;
-
-interface UserWithDate {
-  id: number;
-  name: string;
-  createdAt: Date;
-  metadata: {
-    lastLogin: Date;
-    preferences: {
-      theme: string;
-    };
-  };
-}
-
-type SerializedUser = Serializable<UserWithDate>;
-// Type: {
-//   id: number;
-//   name: string;
-//   createdAt: string;  // Date becomes string
-//   metadata: {
-//     lastLogin: string;  // Date becomes string
-//     preferences: {
-//       theme: string;
-//     };
-//   };
-// }
-```
-
----
-
-## Mapped Types
-
-Transform existing types into new types.
-
-### Make Properties Optional
-
-```typescript
-// ✅ Make specific properties optional
-type MakeOptional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;
-
-interface User {
-  id: number;
-  name: string;
-  email: string;
-  phone: string;
-}
-
-type UserWithOptionalContact = MakeOptional<User, 'email' | 'phone'>;
-// Type: {
-//   id: number;
-//   name: string;
-//   email?: string;
-//   phone?: string;
-// }
-```
-
-### Make Properties Required
-
-```typescript
-// ✅ Make specific properties required
-type MakeRequired<T, K extends keyof T> = Omit<T, K> & Required<Pick<T, K>>;
-
-interface PartialUser {
-  id?: number;
-  name?: string;
-  email?: string;
-}
-
-type UserWithRequiredId = MakeRequired<PartialUser, 'id'>;
-// Type: {
-//   id: number;
-//   name?: string;
-//   email?: string;
-// }
-```
-
-### Mutable
-
-```typescript
-// ✅ Remove readonly modifiers
-type Mutable<T> = {
-  -readonly [P in keyof T]: T[P];
-};
-
-interface ReadonlyUser {
-  readonly id: number;
-  readonly name: string;
-}
-
-type MutableUser = Mutable<ReadonlyUser>;
-// Type: {
-//   id: number;
-//   name: string;
-// }
-```
-
-### Nullable
-
-```typescript
-// ✅ Make all properties nullable
-type Nullable<T> = {
-  [P in keyof T]: T[P] | null;
-};
-
-interface User {
-  id: number;
-  name: string;
-  email: string;
-}
-
-type NullableUser = Nullable<User>;
-// Type: {
-//   id: number | null;
-//   name: string | null;
-//   email: string | null;
-// }
-```
-
----
-
-## Utility Type Patterns
-
-Advanced patterns using TypeScript's built-in utility types.
-
-### Extract Function Parameters
-
-```typescript
-// ✅ Extract parameter types from function
-type Parameters<T extends (...args: any) => any> = T extends (...args: infer P) => any ? P : never;
-
-function createUser(name: string, email: string, age: number): User {
-  return { id: 1, name, email, age };
-}
-
-type CreateUserParams = Parameters<typeof createUser>;
-// Type: [name: string, email: string, age: number]
-```
-
-### Extract Return Type
-
-```typescript
-// ✅ Extract return type from function
-type ReturnType<T extends (...args: any) => any> = T extends (...args: any) => infer R ? R : never;
-
-type UserReturnType = ReturnType<typeof createUser>;
-// Type: User
-```
-
-### Awaited Type
-
-```typescript
-// ✅ Unwrap Promise types
-type Awaited<T> = T extends Promise<infer U> ? Awaited<U> : T;
-
-async function fetchUser(): Promise<User> {
-  return { id: 1, name: 'Alice', email: 'alice@example.com' };
-}
-
-type FetchedUser = Awaited<ReturnType<typeof fetchUser>>;
-// Type: User
-```
-
-### Constructor Parameters
-
-```typescript
-// ✅ Extract constructor parameter types
-type ConstructorParameters<T extends abstract new (...args: any) => any> =
-  T extends abstract new (...args: infer P) => any ? P : never;
-
-class User {
-  constructor(public name: string, public email: string) {}
-}
-
-type UserConstructorParams = ConstructorParameters<typeof User>;
-// Type: [name: string, email: string]
-```
-
----
-
-## Best Practices
-
-1. **Use branded types** for domain-specific primitives (IDs, emails, URLs)
-2. **Leverage discriminated unions** for state management and API responses
-3. **Apply type-level programming** for complex type transformations
-4. **Use opaque types** to hide implementation details
-5. **Employ recursive conditional types** for deep type operations
-6. **Utilize mapped types** for type transformations
-7. **Combine patterns** for maximum type safety
-8. **Document complex types** with comments explaining the pattern
-9. **Test types** using type assertions and test files
-10. **Keep types simple** when possible - complexity should serve a purpose
-
----
-
-## Examples
-
-See the `examples/` directory for complete working examples:
-- `examples/branded-types.ts` - Branded type implementations
-- `examples/discriminated-unions.ts` - Union type patterns
-- `examples/type-level-programming.ts` - Advanced type computations
-- `examples/opaque-types.ts` - Opaque type patterns
-- `examples/recursive-types.ts` - Recursive type transformations
-
----
+Type-level programming should reduce repeated mistakes, not become a second application language. Name intermediate types, add compile-time examples for public utilities, and choose a simpler representation if diagnostics require readers to mentally execute several recursive conditional types.
 
 ## References
 
-- [TypeScript Handbook - Advanced Types](https://www.typescriptlang.org/docs/handbook/2/types-from-types.html)
-- [TypeScript Deep Dive - Advanced Types](https://basarat.gitbook.io/typescript/type-system)
-- [Type Challenges](https://github.com/type-challenges/type-challenges)
-- [Branded Types in TypeScript](https://egghead.io/blog/using-branded-types-in-typescript)
-
-
-
+- [Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)
+- [Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)
+- [Object Types](https://www.typescriptlang.org/docs/handbook/2/objects.html)
+- [More on Functions](https://www.typescriptlang.org/docs/handbook/2/functions.html)
+- [Generics](https://www.typescriptlang.org/docs/handbook/2/generics.html)
+- [Creating Types from Types](https://www.typescriptlang.org/docs/handbook/2/types-from-types.html)
+- [Conditional Types](https://www.typescriptlang.org/docs/handbook/2/conditional-types.html)
+- [Mapped Types](https://www.typescriptlang.org/docs/handbook/2/mapped-types.html)
+- [Utility Types](https://www.typescriptlang.org/docs/handbook/utility-types.html)

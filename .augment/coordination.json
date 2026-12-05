@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-04T22:47:48.607Z",
+  "lastUpdated": "2026-12-05T01:44:55.782Z",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -5172,6 +5172,56 @@
         "openspec/changes/archive/2026-12-04-add-cordova-coding-standards-module/specs/terminal-manager/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-xump": {
+      "title": "Upgrade TypeScript coding standards module to v2.1.0",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "augment-extensions/coding-standards/typescript/CHANGELOG.md",
+        "augment-extensions/coding-standards/typescript/README.md",
+        "augment-extensions/coding-standards/typescript/VERSION",
+        "augment-extensions/coding-standards/typescript/module.json",
+        "augment-extensions/coding-standards/typescript/metadata.json",
+        "augment-extensions/coding-standards/typescript/examples/biome.json",
+        "augment-extensions/coding-standards/typescript/examples/eslint-flat-config.js",
+        "augment-extensions/coding-standards/typescript/examples/vitest-setup.ts",
+        "augment-extensions/coding-standards/typescript/examples/README.md",
+        "augment-extensions/coding-standards/typescript/examples/type-system.ts",
+        "augment-extensions/coding-standards/typescript/examples/runtime-boundary.ts",
+        "augment-extensions/coding-standards/typescript/examples/monorepo-config/README.md",
+        "augment-extensions/coding-standards/typescript/examples/monorepo-config/package.json",
+        "augment-extensions/coding-standards/typescript/examples/monorepo-config/pnpm-workspace.yaml",
+        "augment-extensions/coding-standards/typescript/examples/monorepo-config/turbo.json",
+        "augment-extensions/coding-standards/typescript/examples/monorepo-config/tsconfig.base.json",
+        "augment-extensions/coding-standards/typescript/examples/monorepo-config/tsconfig.solution.json",
+        "augment-extensions/coding-standards/typescript/examples/monorepo-config/packages/app/index.ts",
+        "augment-extensions/coding-standards/typescript/examples/monorepo-config/packages/app/tsconfig.json",
+        "augment-extensions/coding-standards/typescript/examples/monorepo-config/packages/core/index.ts",
+        "augment-extensions/coding-standards/typescript/examples/monorepo-config/packages/core/tsconfig.json",
+        "augment-extensions/coding-standards/typescript/rules/architecture.md",
+        "augment-extensions/coding-standards/typescript/rules/error-handling.md",
+        "augment-extensions/coding-standards/typescript/rules/modern-features.md",
+        "augment-extensions/coding-standards/typescript/rules/monorepo.md",
+        "augment-extensions/coding-standards/typescript/rules/naming-conventions.md",
+        "augment-extensions/coding-standards/typescript/rules/security-performance.md",
+        "augment-extensions/coding-standards/typescript/rules/testing.md",
+        "augment-extensions/coding-standards/typescript/rules/tooling.md",
+        "augment-extensions/coding-standards/typescript/rules/type-patterns.md",
+        "tests/automatic-module-context.test.ts",
+        "cli/src/commands/__tests__/typescript-module.integration.test.ts"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -8139,7 +8189,8 @@
         "bd-4kul",
         "bd-u9tg",
         "bd-xjv0",
-        "bd-gvb6"
+        "bd-gvb6",
+        "bd-xump"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -8722,7 +8773,8 @@
         "bd-0fyb",
         "bd-4kul",
         "bd-xjv0",
-        "bd-gvb6"
+        "bd-gvb6",
+        "bd-xump"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8808,7 +8860,8 @@
         "bd-0fyb",
         "bd-4kul",
         "bd-xjv0",
-        "bd-gvb6"
+        "bd-gvb6",
+        "bd-xump"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9377,7 +9430,8 @@
         "bd-0fyb",
         "bd-4kul",
         "bd-xjv0",
-        "bd-gvb6"
+        "bd-gvb6",
+        "bd-xump"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9422,7 +9476,8 @@
         "bd-k0z6",
         "bd-0fyb",
         "bd-xjv0",
-        "bd-gvb6"
+        "bd-gvb6",
+        "bd-xump"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10247,7 +10302,8 @@
         "bd-fa9h",
         "bd-7u43",
         "bd-c9cp",
-        "bd-k0z6"
+        "bd-k0z6",
+        "bd-xump"
       ],
       "governedBy": [
         "automatic-module-context",
@@ -14883,6 +14939,378 @@
       "governedBy": [
         "coding-standards/cordova"
       ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/CHANGELOG.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/README.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/VERSION": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/module.json": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/metadata.json": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/examples/biome.json": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/examples/eslint-flat-config.js": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/examples/vitest-setup.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/examples/README.md": {
+      "createdBy": "bd-xump",
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/examples/type-system.ts": {
+      "createdBy": "bd-xump",
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/examples/runtime-boundary.ts": {
+      "createdBy": "bd-xump",
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/examples/monorepo-config/README.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/examples/monorepo-config/package.json": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/examples/monorepo-config/pnpm-workspace.yaml": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/examples/monorepo-config/turbo.json": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/examples/monorepo-config/tsconfig.base.json": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/examples/monorepo-config/tsconfig.solution.json": {
+      "createdBy": "bd-xump",
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/examples/monorepo-config/packages/app/index.ts": {
+      "createdBy": "bd-xump",
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/examples/monorepo-config/packages/app/tsconfig.json": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/examples/monorepo-config/packages/core/index.ts": {
+      "createdBy": "bd-xump",
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/examples/monorepo-config/packages/core/tsconfig.json": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/rules/architecture.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/rules/error-handling.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/rules/modern-features.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/rules/monorepo.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/rules/naming-conventions.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/rules/security-performance.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/rules/testing.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/rules/tooling.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "augment-extensions/coding-standards/typescript/rules/type-patterns.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ]
+    },
+    "cli/src/commands/__tests__/typescript-module.integration.test.ts": {
+      "createdBy": "bd-xump",
+      "modifiedBy": [
+        "bd-xump"
+      ],
+      "governedBy": [],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",

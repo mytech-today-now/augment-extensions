@@ -1,47 +1,14 @@
-# Monorepo Configuration Examples
+# Optional TypeScript Project Reference Example
 
-This directory contains example configuration files for setting up a TypeScript monorepo using Turborepo.
+This static configuration shows a small build graph made from TypeScript project references. It demonstrates compiler boundaries only. It does not configure package resolution, workspace linking, a runtime, a bundler, or a task runner.
 
-## Files
+The shared [tsconfig.base.json](tsconfig.base.json) contains type-checking choices only. Each project selects its own emit options. The [solution config](tsconfig.solution.json) lists the projects, and the app project references the core project.
 
-- **turbo.json** - Turborepo pipeline configuration
-- **pnpm-workspace.yaml** - pnpm workspace configuration
-- **package.json** - Root package.json with scripts
-- **tsconfig.base.json** - Base TypeScript configuration
+With a compatible TypeScript compiler installed, run from this directory:
 
-## Usage
-
-1. Copy these files to your monorepo root
-2. Install dependencies: `pnpm install`
-3. Create your apps and packages directories
-4. Run `turbo run build` to build all packages
-
-## Directory Structure
-
-```
-my-monorepo/
-├── apps/
-│   ├── web/              # Next.js app
-│   └── api/              # Express API
-├── packages/
-│   ├── ui/               # Shared UI components
-│   ├── types/            # Shared TypeScript types
-│   └── config/           # Shared configurations
-├── turbo.json
-├── pnpm-workspace.yaml
-├── package.json
-└── tsconfig.base.json
+```sh
+tsc --build tsconfig.solution.json
+tsc --build tsconfig.solution.json --clean
 ```
 
-## Commands
-
-- `pnpm build` - Build all packages
-- `pnpm dev` - Start all dev servers
-- `pnpm lint` - Lint all packages
-- `pnpm test` - Run all tests
-- `pnpm type-check` - Type check all packages
-
-## Learn More
-
-See the main monorepo.md guide for detailed documentation.
-
+The first command emits JavaScript, declarations, and build metadata under dist/. The second removes those generated files. The example uses NodeNext resolution for its package-free fixture; a consuming project must select module and moduleResolution for its actual runtime or bundler.

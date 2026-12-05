@@ -191,7 +191,7 @@ describe('automatic linked module rule refresh', () => {
 
     const output = result.hookSpecificOutput as Record<string, unknown>;
     expect(output.hookEventName).toBe('UserPromptSubmit');
-    expect(String(output.additionalContext)).toContain('coding-standards/typescript v2.0.0 | rules/type-patterns.md');
+    expect(String(output.additionalContext)).toContain('coding-standards/typescript v2.1.0 | rules/type-patterns.md');
     expect(String(output.additionalContext)).toContain('SHA-256:');
     expect(String(output.additionalContext)).toContain(fs.readFileSync(path.join(moduleRoot, 'rules/type-patterns.md'), 'utf8'));
   });

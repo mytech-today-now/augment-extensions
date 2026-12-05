@@ -1,274 +1,103 @@
 # TypeScript Coding Standards
 
-> **Version 2.0.0** | Comprehensive TypeScript coding standards and best practices for Augment Code AI
+> Version 2.1.0 | Project-agnostic guidance for TypeScript language behavior, runtime boundaries, compiler configuration, APIs, and testing.
 
-## Table of Contents
+## Contents
 
 - [Overview](#overview)
-- [Installation](#installation)
-- [Quick Start](#quick-start)
-- [Module Contents](#module-contents)
-  - [Core Rules](#core-rules)
-  - [Advanced Topics](#advanced-topics)
-  - [Examples](#examples)
-- [Usage Guide](#usage-guide)
-- [Version History](#version-history)
-- [Contributing](#contributing)
+- [Version and compatibility](#version-and-compatibility)
+- [Usage](#usage)
+- [Setup](#setup)
+- [Rules](#rules)
+- [Examples](#examples)
+- [How to apply the guidance](#how-to-apply-the-guidance)
+- [Official references](#official-references)
+- [Character count](#character-count)
+- [Version history](#version-history)
 
 ## Overview
 
-This module provides comprehensive TypeScript coding standards that exceed the `.augment/` character limit (~25,000 characters). It covers everything from basic naming conventions to advanced architecture patterns, modern tooling, and security best practices.
+This module supports designing, writing, debugging, reviewing, and maintaining TypeScript in different runtimes and frameworks. It focuses on language semantics and broadly applicable engineering choices.
 
-### What's Included
+TypeScript performs static analysis and may emit JavaScript. Most type annotations are erased. A successful type check does not validate network responses, files, environment variables, database rows, plugin values, or other runtime input. The rules explain where compiler guarantees stop and runtime checks begin.
 
-- ✅ **9 comprehensive rule files** covering all aspects of TypeScript development
-- ✅ **Modern TypeScript 5.x features** including decorators and const type parameters
-- ✅ **Tooling guides** for ESLint, Biome, tsup, and Vitest
-- ✅ **Architecture patterns** for scalable applications
-- ✅ **Security & performance** best practices
-- ✅ **Monorepo support** with Turborepo and pnpm
-- ✅ **Real-world examples** with working configurations
+The module does not require React, Node.js, a bundler, a linter, a test runner, a runtime schema library, or a monorepo tool. Follow the consuming project's actual framework, runtime, compiler, package, security, and test contracts.
 
-## Installation
+## Version and compatibility
 
-### Using augx CLI (Recommended)
+The metadata and `VERSION` file identify this module as version 2.1.0. The runnable TypeScript examples use TypeScript 5.0 or later. Individual language features have their own minimum versions in [Modern Features](rules/modern-features.md); the examples' baseline does not require every newer feature.
 
-```bash
-# Link this module to your project
+The TypeScript 6.0 official release notes were checked on 2026-12-04. This checkout's installed TypeScript compiler is 5.9.3, so the included compile checks use 5.9.3. The local check does not establish behavior under TypeScript 6.0 or future releases. Always inspect the compiler pinned by the consuming project.
+
+No JavaScript runtime is required to read or link this static module. Each example states its assumptions in [Examples](examples/README.md).
+
+## Usage
+
+### Use with Augx
+
+Link the module by its canonical ID in the project that will use it:
+
+```sh
 augx link coding-standards/typescript
-
-# Verify installation
 augx list --linked
+augx show coding-standards/typescript README.md
 ```
 
-### Manual Installation
+Use `augx search TypeScript` to find it. In `augx gui`, search for TypeScript, review the canonical ID and version, and browse the README, rules, and examples as static text. The GUI does not execute examples.
 
-Copy the contents of this directory to your project's `.augment/extensions/` folder.
+## Setup
 
-## Quick Start
+Use an Augx CLI version supported by the consuming project. Run Augx commands from that project when linking or browsing its configured modules. Reading this extension's files does not require installing a TypeScript runtime or a validation library.
 
-### For AI Agents
+## Rules
 
-```bash
-# Query the module
-augx show typescript-standards
+| Rule | Use it for |
+|---|---|
+| [Naming Conventions](rules/naming-conventions.md) | Clear names for values, types, functions, members, files, and generics |
+| [Type Patterns](rules/type-patterns.md) | Structural typing, inference, narrowing, special types, object shapes, unions, generics, and type-level tools |
+| [Modern Features](rules/modern-features.md) | Version-aware language features and compiler upgrade checks |
+| [Error Handling](rules/error-handling.md) | Unknown caught values, error boundaries, result unions, and promises |
+| [Compiler and Package Tooling](rules/tooling.md) | Strictness, tsconfig, ESM/CommonJS, resolution, declarations, and build tools |
+| [Security and Performance](rules/security-performance.md) | Runtime validation, serialization, security boundaries, and measured performance |
+| [Testing](rules/testing.md) | Separate compile-time contracts from runtime behavior and package checks |
+| [Architecture](rules/architecture.md) | Functions, callbacks, object contracts, classes, modules, and API boundaries |
+| [Workspaces and Project Boundaries](rules/monorepo.md) | Optional project references and package boundaries in multi-project repositories |
 
-# Search for specific topics
-augx search "error handling"
-augx search "monorepo"
-```
+## Examples
 
-### For Developers
+See [Examples README](examples/README.md) for compiler and runtime assumptions.
 
-1. Link the module to your project
-2. Configure your IDE to use the provided ESLint/Biome configs
-3. Reference the rules when writing TypeScript code
-4. Use the examples as templates for your own configurations
+- [Type system examples](examples/type-system.ts): inference, generics, discriminated unions, exhaustiveness, optional properties, and expected type errors.
+- [Runtime boundary example](examples/runtime-boundary.ts): validate an unknown value and JSON before treating them as an internal message.
+- [Optional project-reference configuration](examples/monorepo-config/README.md): a small TypeScript build graph without a workspace manager or task runner.
 
-## Module Contents
+The type and runtime examples are dependency-free. They illustrate the rules and are not a complete application or a recommendation to change a project's compiler settings.
 
-### Core Rules
+## How to apply the guidance
 
-#### 1. [Naming Conventions](rules/naming-conventions.md)
-Comprehensive naming guidelines for variables, functions, classes, types, and more.
+1. Inspect the project's pinned TypeScript compiler, tsconfig chain, package configuration, runtime, build tool, and test command.
+2. Load only the rule files relevant to the current change.
+3. Separate compile-time claims from checks that must execute at runtime.
+4. Preserve the consuming project's public API and compatibility requirements.
+5. Validate the relevant types, runtime boundaries, and package output with the project's own tools.
 
-**Topics covered:**
-- Variable and function naming
-- Class and interface naming
-- Type and enum naming
-- File and directory naming
-- Constant naming patterns
+## Official references
 
-**Cross-references:** See [Type Patterns](rules/type-patterns.md) for branded types naming
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html)
+- [Type Compatibility](https://www.typescriptlang.org/docs/handbook/type-compatibility.html)
+- [Modules Reference](https://www.typescriptlang.org/docs/handbook/modules/reference.html)
+- [TSConfig Reference](https://www.typescriptlang.org/tsconfig/)
+- [Declaration Files: Publishing](https://www.typescriptlang.org/docs/handbook/declaration-files/publishing.html)
+- [Project References](https://www.typescriptlang.org/docs/handbook/project-references.html)
+- [TypeScript release notes](https://www.typescriptlang.org/docs/handbook/release-notes/overview.html)
 
----
+## Character count
 
-#### 2. [Type Patterns](rules/type-patterns.md)
-Advanced TypeScript type patterns and type-level programming.
+The verified recursive count is 77,076 UTF-16 code units, calculated by Augx's canonical character-count utility using JavaScript string length over every file in this module directory. It includes manifests, this README, the changelog, rules, examples, and `VERSION`. It measures the current checkout and is recalculated when these files change.
 
-**Topics covered:**
-- Branded types for type safety
-- Discriminated unions
-- Conditional types
-- Mapped types
-- Template literal types
-- Type-level programming
+## Version history
 
-**Cross-references:** See [Modern Features](rules/modern-features.md) for TypeScript 5.x features
+See [CHANGELOG.md](CHANGELOG.md) for the full history.
 
----
-
-#### 3. [Error Handling](rules/error-handling.md)
-Modern error handling patterns including Result types and Effect-TS.
-
-**Topics covered:**
-- Traditional try/catch patterns
-- Result types with Neverthrow
-- Effect-TS introduction
-- Error boundary patterns
-- Custom error classes
-
-**Cross-references:** See [Testing](rules/testing.md) for error testing strategies
-
----
-
-### Advanced Topics
-
-#### 4. [Modern Features](rules/modern-features.md)
-TypeScript 5.x features and modern language capabilities.
-
-**Topics covered:**
-- Decorators (Stage 3)
-- Const type parameters
-- `satisfies` operator
-- `using` declarations
-- Import attributes
-
-**Cross-references:** See [Type Patterns](rules/type-patterns.md) for advanced type usage
-
----
-
-#### 5. [Tooling](rules/tooling.md)
-Modern tooling setup and configuration.
-
-**Topics covered:**
-- ESLint flat config (ESLint 9+)
-- Biome setup and migration
-- tsup for library bundling
-- Vitest + MSW for testing
-
-**Cross-references:** See [Testing](rules/testing.md) for test configuration details
-
----
-
-#### 6. [Security & Performance](rules/security-performance.md)
-Security best practices and performance optimization.
-
-**Topics covered:**
-- Secure headers in Next.js
-- Type-safe runtime validation with Zod
-- Memoization patterns
-- Bundle analysis and optimization
-- Tree-shaking strategies
-
-**Cross-references:** See [Tooling](rules/tooling.md) for build optimization tools
-
----
-
-#### 7. [Testing](rules/testing.md)
-Comprehensive testing strategies and patterns.
-
-**Topics covered:**
-- Unit/integration/e2e testing patterns
-- Snapshot vs assertion testing
-- Property-based testing introduction
-- Test organization patterns
-- MSW for API mocking
-
-**Cross-references:** See [Tooling](rules/tooling.md) for Vitest setup
-
----
-
-#### 8. [Architecture](rules/architecture.md)
-Architectural patterns for scalable TypeScript applications.
-
-**Topics covered:**
-- Folder-by-convention vs folder-by-feature
-- Dependency inversion principles
-- Domain-driven design basics
-- Layered/clean/hexagonal architecture
-- Module boundaries
-
-**Cross-references:** See [Monorepo](rules/monorepo.md) for multi-package architecture
-
----
-
-#### 9. [Monorepo](rules/monorepo.md)
-Complete guide to TypeScript monorepo setup and management.
-
-**Topics covered:**
-- Turborepo configuration
-- pnpm workspaces
-- Shared TypeScript configs
-- Dependency management
-- Versioning with changesets
-
-**Cross-references:** See [Tooling](rules/tooling.md) for build tools
-
----
-
-### Examples
-
-#### Configuration Files
-
-- **[eslint-flat-config.js](examples/eslint-flat-config.js)** - ESLint 9+ flat config with TypeScript
-- **[biome.json](examples/biome.json)** - Biome configuration for linting and formatting
-- **[vitest-setup.ts](examples/vitest-setup.ts)** - Vitest configuration with MSW
-
-#### Monorepo Examples
-
-- **[monorepo-config/](examples/monorepo-config/)** - Complete monorepo setup examples
-
-## Usage Guide
-
-### For AI Code Generation
-
-When generating TypeScript code, AI agents should:
-
-1. **Check naming conventions** in [naming-conventions.md](rules/naming-conventions.md)
-2. **Use appropriate type patterns** from [type-patterns.md](rules/type-patterns.md)
-3. **Follow error handling** guidelines from [error-handling.md](rules/error-handling.md)
-4. **Apply modern features** when appropriate from [modern-features.md](rules/modern-features.md)
-5. **Consider architecture** patterns from [architecture.md](rules/architecture.md)
-
-### For Code Review
-
-Use this module as a reference when reviewing TypeScript code:
-
-- Check naming consistency
-- Verify type safety practices
-- Ensure proper error handling
-- Validate security practices
-- Review test coverage
-
-## Version History
-
-See [CHANGELOG.md](CHANGELOG.md) for detailed version history.
-
-### Current Version: 2.0.0 (2026-02-25)
-
-**Major additions:**
-- Modern TypeScript 5.x features guide
-- Comprehensive tooling setup (ESLint, Biome, tsup, Vitest)
-- Security and performance best practices
-- Testing strategies guide
-- Architecture patterns
-- Monorepo support
-
-### Previous Versions
-
-- **1.0.0** (2024-01-01) - Initial release with core standards
-
-## Contributing
-
-To contribute to this module:
-
-1. Follow the existing structure and formatting
-2. Add cross-references to related sections
-3. Include practical examples
-4. Update the table of contents
-5. Update CHANGELOG.md with your changes
-6. Increment version in VERSION file
-
-## Metadata
-
-- **Character Count:** ~25,000 characters
-- **Files:** 9 rule files + 3 example files
-- **Compatibility:** Augment Code AI 1.0.0+, Node.js 18+, TypeScript 5.0+
-- **License:** MIT
-- **Author:** Augment Extensions
-
----
-
-**Need help?** Use `augx show typescript-standards` to view this module's content or `augx search <topic>` to find specific information.
-
+- 2.1.0 (2026-12-04): Expanded type-system, runtime-boundary, compiler, module, testing, and security guidance. Replaced framework and tool-specific examples with dependency-free language and runtime examples.
+- 2.0.0 (2026-02-25): Expanded and reorganized the module. The original 1.0.0 Git tree contains the README and naming conventions; its other listed rules and example were not present in that checkout.

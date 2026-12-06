@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "name": "ai-development",
+  "displayName": "AI Development",
+  "description": "Cross-language RAG and Hugging Face model guidance for embeddings, tuning, inference, evaluation, and safe AI systems.",
+  "type": "domain-rules",
+  "tags": [
+    "ai-development",
+    "ai development",
+    "rag",
+    "retrieval-augmented-generation",
+    "retrieval augmented generation",
+    "huggingface",
+    "hugging face",
+    "transformers",
+    "datasets",
+    "tokenizers",
+    "accelerate",
+    "peft",
+    "lora",
+    "qlora",
+    "diffusers",
+    "embeddings",
+    "vector-store",
+    "vector store",
+    "vector database",
+    "llm"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 49843,
+  "lastUpdated": "2026-12-05",
+  "files": {
+    "rules": [
+      "01-data-loading-and-chunking.md",
+      "02-embeddings-and-indexes.md",
+      "03-retrieval-prompting-and-grounded-generation.md",
+      "04-huggingface-ecosystem.md",
+      "05-fine-tuning-and-adaptation.md",
+      "06-inference-serving-and-evaluation.md",
+      "07-security-privacy-and-reliability.md",
+      "08-project-organization-testing-and-observability.md"
+    ],
+    "examples": [
+      "README.md",
+      "rag-reference/README.md",
+      "rag-reference/data/evaluation.jsonl",
+      "rag-reference/data/knowledge.jsonl",
+      "rag-reference/rag_reference.py",
+      "rag-reference/requirements.txt",
+      "rag-reference/test_rag_reference.py"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md"
+    ]
+  }
+}

@@ -45,7 +45,7 @@
   ],
   "dependencies": [],
   "augment": {
-    "characterCount": 41220,
+    "characterCount": 41565,
     "priority": "high",
     "category": "coding-standards"
   }

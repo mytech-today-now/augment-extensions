@@ -10,11 +10,11 @@ Jest is a testing framework, not a programming language. Keep general JavaScript
 
 Linking supplies static guidance. It does not install Jest, change consumer scripts or configuration, run examples, or contact a provider. Browsing assets in `augx gui` is also static. Use an initialized Augx project and a CLI that supports ordinary coding-standards modules; metadata retains the established Augment minimum `1.0.0`.
 
-Discover the consumer's actual Node, Jest, TypeScript, transformer, framework adapter and package-manager versions before applying a recipe. Augx's CLI runtime minimum is Node 16.0.0. The runnable examples target Jest 29.7.0 with Node 16.10 or newer compatible with the selected dependencies. These are separate contracts. Do not upgrade the application's runner to use this guidance.
+Discover the consumer's actual Node, Jest, TypeScript, transformer, framework adapter and package-manager versions before applying a recipe. Augx's CLI runtime minimum is Node 16.0.0. The runnable examples target Jest 30.5.2 and Node versions supported by that release. This is an example baseline, not an instruction to upgrade a consuming application's runner. The CLI runtime and example runner have separate Node contracts; follow the consumer's versions.
 
-The TypeScript example uses TypeScript 5.9.3, ts-jest 29.4.15 and explicit `@jest/globals` 29.7.0 imports, plus a separate `tsc --noEmit` check. It avoids relying on ambient Jest or Vitest globals. Match runtime packages and types to the project's Jest major. See the [example guide](examples/README.md) for exact versions, placement and commands.
+The TypeScript example uses TypeScript 5.9.3, ts-jest 29.4.15 and explicit `@jest/globals` 30.5.2 imports, plus a separate `tsc --noEmit` check. It avoids relying on ambient Jest or Vitest globals. Match runtime packages and types to the project's Jest major. See the [example guide](examples/README.md) for exact versions, placement and commands.
 
-Jest 30 raises the Node minimum to 18 and its TypeScript type definitions require TypeScript 5.4 or newer. It also changes discovery defaults, removes deprecated matcher aliases and uses a newer JSDOM. Treat adoption as a separate, tested migration. See the [official Jest 30 upgrade guide](https://jestjs.io/docs/upgrading-to-jest30).
+Jest 30 raises the Node minimum to 18.14 and its TypeScript type definitions require TypeScript 5.4 or newer. It also changes discovery defaults, removes deprecated matcher aliases and uses a newer JSDOM. The supplied examples exercise Jest 30.5.2; a consumer using another major should treat its own upgrade as a separate, tested migration. See the [official Jest 30 upgrade guide](https://jestjs.io/docs/upgrading-to-jest30).
 
 ## Usage
 
@@ -69,11 +69,11 @@ The complete relative file inventory is in `module.json`. Metadata groups rules,
 
 ## Character Count
 
-The exact recursive count is 41,220. It includes both metadata files, this documentation and all example source. The count uses JavaScript string length, as implemented by the repository's `calculateModuleCharacterCount`. Module-scoped `.gitattributes` enforces LF for reproducible Windows/Linux checkouts.
+The exact recursive count is 41,565. It includes both metadata files, this documentation and all example source. The count uses JavaScript string length, as implemented by the repository's `calculateModuleCharacterCount`. Module-scoped `.gitattributes` enforces LF for reproducible Windows/Linux checkouts.
 
 ## Official references
 
-Read the version matching the consumer. The executable baseline follows Jest 29.7 documentation, while upgrade notes describe a separate major.
+Read the version matching the consumer. The supplied examples target Jest 30.5.2. Rule sections retain Jest 29.7-specific API notes where needed; use the matching documentation for the consumer's runner and the upgrade guide when moving from 29 to 30.
 
 - [Jest 29.7 getting started](https://jestjs.io/docs/29.7/getting-started): runner setup and TypeScript choices.
 - [Jest 29.7 configuration](https://jestjs.io/docs/29.7/configuration): discovery, transforms, environment and coverage options.

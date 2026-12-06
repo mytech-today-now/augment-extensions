@@ -153,9 +153,9 @@ Search `playwright`, `e2e`, `browser-testing`, or `web-first-assertions` in the 
 ### Jest Testing Standards
 - **Module**: `coding-standards/jest`
 - **Version**: 1.0.0
-- **Character Count**: 41,220
+- **Character Count**: 41,565
 - **Description**: Version-aware Jest guidance for configuration, behavior tests, async work, mocks, timers, TypeScript, environments, coverage, CI and diagnosis.
-- **Contents**: Five focused rules, synchronized metadata, changelog, official references, and isolated JavaScript/TypeScript Jest 29.7 examples.
+- **Contents**: Five focused rules, synchronized metadata, changelog, official references, and isolated JavaScript/TypeScript Jest 30.5.2 examples.
 
 **Usage**:
 
@@ -658,6 +658,25 @@ augx show visual-design rules/index.md
 augx link domain-rules/api-design
 ```
 
+### AI Development
+- **Module**: `domain-rules/ai-development`
+- **Version**: 1.0.0
+- **Character Count**: ~49,843
+- **Description**: Cross-language guidance for RAG architecture, Hugging Face model workflows, embeddings, fine-tuning, inference, evaluation, and safe AI systems.
+- **Contents**:
+  - Data loading, chunking, embeddings, vector indexes, retrieval, citations, and grounded generation
+  - Transformers, Datasets, Tokenizers, Accelerate, PEFT, LoRA, QLoRA, Diffusers, and Hub model cards
+  - Fine-tuning, inference, evaluation, privacy, prompt injection, testing, and operations
+  - Offline standard-library Python RAG reference with tests and evaluation fixtures
+
+**Usage**:
+```bash
+augx link domain-rules/ai-development
+augx search "hugging face"
+```
+
+See the [AI Development guide](augment-extensions/domain-rules/ai-development/README.md) for baselines, limitations, and primary references.
+
 ### Database Design Guidelines
 - **Module**: `domain-rules/database`
 - **Version**: 1.0.0
@@ -1103,4 +1122,4 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~4,265,525
+- **Total Character Count**: ~4,265,870

@@ -4,7 +4,7 @@ These are two independent private fixtures, not Augx modules. Copy either direct
 
 ## JavaScript baseline
 
-Place `javascript/package.json`, `jest.config.cjs`, `cart.cjs`, `cart.spec.cjs`, `reminder.cjs` and `reminder.spec.cjs` together in the disposable fixture root. Use Node >=16.10 compatible with Jest 29.7.0, and npm. Inside that directory:
+Place `javascript/package.json`, `jest.config.cjs`, `cart.cjs`, `cart.spec.cjs`, `reminder.cjs` and `reminder.spec.cjs` together in the disposable fixture root. Use Node 18.14, 20, 22 or 24 and newer, matching Jest 30.5.2's supported releases, and npm. Inside that directory:
 
 ```sh
 npm install
@@ -15,7 +15,7 @@ npm test
 
 ## TypeScript baseline
 
-Place all five files in `typescript/` together in another disposable root. This fixture pins Jest and `@jest/globals` 29.7.0, ts-jest 29.4.15 and TypeScript 5.9.3. It uses CommonJS output, strict typing, explicit Jest imports, `types: []` to avoid ambient runner conflicts and `skipLibCheck` for library declarations. The explicit application/test type check remains enabled.
+Place all five files in `typescript/` together in another disposable root. This fixture pins Jest and `@jest/globals` 30.5.2, ts-jest 29.4.15 and TypeScript 5.9.3. It uses CommonJS output, strict typing, explicit Jest imports, `types: []` to avoid ambient runner conflicts and `skipLibCheck` for library declarations. The explicit application/test type check remains enabled.
 
 ```sh
 npm install

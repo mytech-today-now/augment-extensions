@@ -1,5 +1,6 @@
 import { configDefaults, defineConfig } from 'vitest/config';
 import path from 'path';
+import coverageInventory from './scripts/vitest-coverage-inventory.json';
 
 const coverageReportsDirectory = process.env.AUGX_VITEST_COVERAGE_REPORTS
   || path.resolve(__dirname, 'test-artifacts', 'vitest-coverage', `run-${Date.now()}-${process.pid}`);
@@ -29,10 +30,7 @@ export default defineConfig({
     ],
     coverage: {
       provider: 'v8',
-      include: [
-        'cli/src/**/*.{ts,tsx}',
-        'augment-extensions/workflows/**/*.{js,cjs,mjs,ts,tsx}'
-      ],
+      include: coverageInventory,
       reporter: ['text', 'json', 'json-summary', 'html', 'lcov'],
       reportsDirectory: coverageReportsDirectory,
       exclude: [

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "commonjs",
-  "engines": { "node": "^16.10.0 || >=18.0.0" },
+  "engines": { "node": "^18.14.0 || ^20.0.0 || ^22.0.0 || >=24.0.0" },
   "scripts": { "test": "jest --config jest.config.cjs --ci --runInBand" },
-  "devDependencies": { "jest": "29.7.0", "@jest/globals": "29.7.0" }
+  "devDependencies": { "jest": "30.5.2", "@jest/globals": "30.5.2" }
 }

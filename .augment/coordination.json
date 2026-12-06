@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-05T06:39:27.000Z",
+  "lastUpdated": "2026-12-06",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -103,7 +103,8 @@
         "bd-ryya",
         "bd-ji2l",
         "bd-b6fb",
-        "bd-cawe"
+        "bd-cawe",
+        "bd-min2"
       ],
       "relatedRules": [
         "module-development.md",
@@ -197,7 +198,8 @@
         "bd-wxm4",
         "bd-jc7t",
         "bd-cawe",
-        "bd-w3s0"
+        "bd-w3s0",
+        "bd-o0cp"
       ],
       "relatedRules": [
         "module-development.md",
@@ -284,7 +286,27 @@
         "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/proposal.md",
         "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/design.md",
         "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/specs/terminal-manager/spec.md",
-        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/tasks.md"
+        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/tasks.md",
+        "cli/src/commands/__tests__/ai-development-module.integration.test.ts",
+        "augment-extensions/domain-rules/ai-development/CHANGELOG.md",
+        "augment-extensions/domain-rules/ai-development/examples/rag-reference/data/evaluation.jsonl",
+        "augment-extensions/domain-rules/ai-development/examples/rag-reference/data/knowledge.jsonl",
+        "augment-extensions/domain-rules/ai-development/examples/rag-reference/rag_reference.py",
+        "augment-extensions/domain-rules/ai-development/examples/rag-reference/README.md",
+        "augment-extensions/domain-rules/ai-development/examples/rag-reference/requirements.txt",
+        "augment-extensions/domain-rules/ai-development/examples/rag-reference/test_rag_reference.py",
+        "augment-extensions/domain-rules/ai-development/examples/README.md",
+        "augment-extensions/domain-rules/ai-development/metadata.json",
+        "augment-extensions/domain-rules/ai-development/module.json",
+        "augment-extensions/domain-rules/ai-development/README.md",
+        "augment-extensions/domain-rules/ai-development/rules/01-data-loading-and-chunking.md",
+        "augment-extensions/domain-rules/ai-development/rules/02-embeddings-and-indexes.md",
+        "augment-extensions/domain-rules/ai-development/rules/03-retrieval-prompting-and-grounded-generation.md",
+        "augment-extensions/domain-rules/ai-development/rules/04-huggingface-ecosystem.md",
+        "augment-extensions/domain-rules/ai-development/rules/05-fine-tuning-and-adaptation.md",
+        "augment-extensions/domain-rules/ai-development/rules/06-inference-serving-and-evaluation.md",
+        "augment-extensions/domain-rules/ai-development/rules/07-security-privacy-and-reliability.md",
+        "augment-extensions/domain-rules/ai-development/rules/08-project-organization-testing-and-observability.md"
       ],
       "dependencies": []
     },
@@ -1422,7 +1444,8 @@
         "bd-5zpr",
         "bd-htsp",
         "bd-2875",
-        "bd-67na"
+        "bd-67na",
+        "bd-min2"
       ],
       "relatedRules": [
         "no-em-dash.md",
@@ -1480,7 +1503,13 @@
         "openspec/changes/archive/2026-12-04-automate-github-releases/proposal.md",
         "openspec/changes/archive/2026-12-04-automate-github-releases/design.md",
         "openspec/changes/archive/2026-12-04-automate-github-releases/tasks.md",
-        "openspec/changes/archive/2026-12-04-automate-github-releases/specs/ci-release-validation/spec.md"
+        "openspec/changes/archive/2026-12-04-automate-github-releases/specs/ci-release-validation/spec.md",
+        "scripts/vitest-coverage-inventory.json",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/.openspec.yaml",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/proposal.md",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/design.md",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/tasks.md",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/specs/ci-release-validation/spec.md"
       ],
       "dependencies": []
     },
@@ -1781,6 +1810,32 @@
         "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/tasks.md"
       ]
+    },
+    "restore-vitest-release-coverage": {
+      "path": "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-2875"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "vitest.config.ts",
+        "scripts/run-vitest-coverage.cjs",
+        "scripts/verify-vitest-coverage-thresholds.cjs",
+        "scripts/vitest-coverage-inventory.json",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/.openspec.yaml",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/proposal.md",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/design.md",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/tasks.md",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/specs/ci-release-validation/spec.md",
+        "openspec/specs/ci-release-validation/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -3553,7 +3608,15 @@
         "tests/unit/modules/submodule-discovery.test.ts",
         "tests/unit/utils/extractCommandHelp.integration.test.ts",
         "vitest.config.ts",
-        "__tests__/test-all.test.ts"
+        "__tests__/test-all.test.ts",
+        "augment-extensions/coding-standards/jest/README.md",
+        "augment-extensions/coding-standards/jest/examples/README.md",
+        "augment-extensions/coding-standards/jest/examples/javascript/package.json",
+        "augment-extensions/coding-standards/jest/examples/typescript/package.json",
+        "augment-extensions/coding-standards/jest/metadata.json",
+        "augment-extensions/coding-standards/jest/module.json",
+        "cli/MODULES.md",
+        "modules.md"
       ],
       "dependencies": []
     },
@@ -5346,13 +5409,23 @@
       ],
       "outputFiles": [
         ".augment/coordination.json",
-        ".beads/issues.jsonl"
+        ".beads/issues.jsonl",
+        "vitest.config.ts",
+        "scripts/run-vitest-coverage.cjs",
+        "scripts/verify-vitest-coverage-thresholds.cjs",
+        "scripts/vitest-coverage-inventory.json",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/.openspec.yaml",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/proposal.md",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/design.md",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/tasks.md",
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/specs/ci-release-validation/spec.md",
+        "openspec/specs/ci-release-validation/spec.md"
       ],
       "dependencies": []
     },
     "bd-67na": {
       "title": "Stabilize module search performance in release validation",
-      "status": "open",
+      "status": "in_progress",
       "relatedSpecs": [
         "ci-release-validation"
       ],
@@ -5362,7 +5435,8 @@
       ],
       "outputFiles": [
         ".augment/coordination.json",
-        ".beads/issues.jsonl"
+        ".beads/issues.jsonl",
+        "cli/src/utils/module-system.ts"
       ],
       "dependencies": []
     },
@@ -5399,6 +5473,95 @@
         "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/design.md",
         "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/tasks.md"
+      ],
+      "dependencies": []
+    },
+    "bd-od50": {
+      "title": "Fix Cargo stderr assumption in Rust integration test",
+      "status": "closed",
+      "relatedSpecs": [
+        "ci-release-validation",
+        "coding-standards/rust"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "no-em-dash.md",
+        "testing.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/__tests__/rust-module.integration.test.ts"
+      ],
+      "dependencies": []
+    },
+    "bd-o0cp": {
+      "title": "Implement AI Development guidance module",
+      "status": "closed",
+      "relatedSpecs": [
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/ai-development-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/domain-rules/ai-development/CHANGELOG.md",
+        "augment-extensions/domain-rules/ai-development/examples/rag-reference/data/evaluation.jsonl",
+        "augment-extensions/domain-rules/ai-development/examples/rag-reference/data/knowledge.jsonl",
+        "augment-extensions/domain-rules/ai-development/examples/rag-reference/rag_reference.py",
+        "augment-extensions/domain-rules/ai-development/examples/rag-reference/README.md",
+        "augment-extensions/domain-rules/ai-development/examples/rag-reference/requirements.txt",
+        "augment-extensions/domain-rules/ai-development/examples/rag-reference/test_rag_reference.py",
+        "augment-extensions/domain-rules/ai-development/examples/README.md",
+        "augment-extensions/domain-rules/ai-development/metadata.json",
+        "augment-extensions/domain-rules/ai-development/module.json",
+        "augment-extensions/domain-rules/ai-development/README.md",
+        "augment-extensions/domain-rules/ai-development/rules/01-data-loading-and-chunking.md",
+        "augment-extensions/domain-rules/ai-development/rules/02-embeddings-and-indexes.md",
+        "augment-extensions/domain-rules/ai-development/rules/03-retrieval-prompting-and-grounded-generation.md",
+        "augment-extensions/domain-rules/ai-development/rules/04-huggingface-ecosystem.md",
+        "augment-extensions/domain-rules/ai-development/rules/05-fine-tuning-and-adaptation.md",
+        "augment-extensions/domain-rules/ai-development/rules/06-inference-serving-and-evaluation.md",
+        "augment-extensions/domain-rules/ai-development/rules/07-security-privacy-and-reliability.md",
+        "augment-extensions/domain-rules/ai-development/rules/08-project-organization-testing-and-observability.md"
+      ],
+      "dependencies": []
+    },
+    "bd-min2": {
+      "title": "Prepare Augment Extensions 3.7.5 release",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "cli-version",
+        "ci-release-validation"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "VERSION",
+        "README.md",
+        "CHANGELOG.md",
+        "package.json",
+        "package-lock.json",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/module-system.ts",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md"
       ],
       "dependencies": []
     }
@@ -5486,7 +5649,8 @@
           "bd-k0z6",
           "bd-0fyb",
           "bd-xjv0",
-          "bd-gvb6"
+          "bd-gvb6",
+          "bd-2875"
         ]
       },
       "priority": "high"
@@ -5517,7 +5681,9 @@
           "augment-config/standardized-structure",
           "cross-platform/coordination-export-block"
         ],
-        "tasks": []
+        "tasks": [
+          "bd-2875"
+        ]
       },
       "priority": "high"
     }
@@ -6924,7 +7090,8 @@
         "bd-b6fb",
         "bd-zhgt",
         "bd-5zpr",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -6948,7 +7115,8 @@
         "bd-b6fb",
         "bd-zhgt",
         "bd-5zpr",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -6971,7 +7139,8 @@
         "bd-ji2l",
         "bd-zhgt",
         "bd-5zpr",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -6994,7 +7163,8 @@
         "bd-ji2l",
         "bd-zhgt",
         "bd-5zpr",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7018,7 +7188,8 @@
         "bd-ryya",
         "bd-ji2l",
         "bd-5zpr",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7046,7 +7217,8 @@
         "bd-ue0e",
         "bd-jc7t",
         "bd-5zpr",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7287,7 +7459,9 @@
         "bd-1d5q",
         "bd-eyon",
         "bd-tlbp",
-        "bd-c9cp"
+        "bd-c9cp",
+        "bd-67na",
+        "bd-min2"
       ],
       "governedBy": [
         "terminal-manager",
@@ -7383,7 +7557,8 @@
         "bd-0fyb",
         "bd-xjv0",
         "bd-gvb6",
-        "bd-w3s0"
+        "bd-w3s0",
+        "bd-o0cp"
       ],
       "governedBy": [
         "terminal-manager",
@@ -8387,7 +8562,10 @@
         "bd-htsp",
         "bd-2875",
         "bd-67na",
-        "bd-w3s0"
+        "bd-w3s0",
+        "bd-od50",
+        "bd-o0cp",
+        "bd-min2"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -8425,7 +8603,8 @@
         "coding-standards/google-cloud",
         "coding-standards/cordova",
         "ci-release-validation",
-        "expose-all-coding-standards-in-gui"
+        "expose-all-coding-standards-in-gui",
+        "restore-vitest-release-coverage"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -8758,7 +8937,8 @@
         "bd-333f",
         "bd-5zpr",
         "bd-km1j",
-        "bd-4kul"
+        "bd-4kul",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8794,7 +8974,8 @@
         "bd-ryya",
         "bd-ji2l",
         "bd-5zpr",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8977,7 +9158,10 @@
         "bd-htsp",
         "bd-2875",
         "bd-67na",
-        "bd-w3s0"
+        "bd-w3s0",
+        "bd-od50",
+        "bd-o0cp",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9011,7 +9195,8 @@
         "coding-standards/google-cloud",
         "coding-standards/cordova",
         "ci-release-validation",
-        "expose-all-coding-standards-in-gui"
+        "expose-all-coding-standards-in-gui",
+        "restore-vitest-release-coverage"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -9067,7 +9252,8 @@
         "bd-xjv0",
         "bd-gvb6",
         "bd-xump",
-        "bd-htsp"
+        "bd-htsp",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9289,12 +9475,14 @@
         "bd-6dd52bd3",
         "bd-1d5q",
         "bd-5zpr",
-        "bd-htsp"
+        "bd-htsp",
+        "bd-2875"
       ],
       "governedBy": [
         "testing/functional-tests",
         "vitest-coverage-thresholds",
-        "ci-release-validation"
+        "ci-release-validation",
+        "restore-vitest-release-coverage"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9646,7 +9834,8 @@
         "bd-xjv0",
         "bd-gvb6",
         "bd-xump",
-        "bd-w3s0"
+        "bd-w3s0",
+        "bd-o0cp"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9695,7 +9884,8 @@
         "bd-xjv0",
         "bd-gvb6",
         "bd-xump",
-        "bd-w3s0"
+        "bd-w3s0",
+        "bd-o0cp"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10199,7 +10389,8 @@
         "bd-k0z6",
         "bd-0fyb",
         "bd-gvb6",
-        "bd-w3s0"
+        "bd-w3s0",
+        "bd-o0cp"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -10209,7 +10400,8 @@
         "coding-standards/aws",
         "coding-standards/azure",
         "coding-standards/cordova",
-        "expose-all-coding-standards-in-gui"
+        "expose-all-coding-standards-in-gui",
+        "terminal-manager"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -13364,12 +13556,14 @@
       "governedBy": [
         "ci-release-validation-gate",
         "ci-release-validation",
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "restore-vitest-release-coverage"
       ],
       "createdBy": "bd-zhgt",
       "modifiedBy": [
         "bd-5zpr",
-        "bd-htsp"
+        "bd-htsp",
+        "bd-2875"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -13463,10 +13657,14 @@
     },
     "scripts/run-vitest-coverage.cjs": {
       "governedBy": [
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "ci-release-validation",
+        "restore-vitest-release-coverage"
       ],
       "createdBy": "bd-5zpr",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-2875"
+      ],
       "rulesApplied": [
         "no-em-dash.md",
         "coordination-system.md"
@@ -13474,10 +13672,14 @@
     },
     "scripts/verify-vitest-coverage-thresholds.cjs": {
       "governedBy": [
-        "vitest-coverage-thresholds"
+        "vitest-coverage-thresholds",
+        "ci-release-validation",
+        "restore-vitest-release-coverage"
       ],
       "createdBy": "bd-5zpr",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-2875"
+      ],
       "rulesApplied": [
         "no-em-dash.md",
         "coordination-system.md"
@@ -13823,16 +14025,19 @@
       "createdBy": "bd-c9cp",
       "modifiedBy": [
         "bd-c9cp",
-        "bd-u5h9"
+        "bd-u5h9",
+        "bd-od50"
       ],
       "governedBy": [
         "coding-standards/rust",
-        "automatic-module-context"
+        "automatic-module-context",
+        "ci-release-validation"
       ],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "testing.md"
       ]
     },
     "openspec/changes/archive/2026-12-04-rust-coding-standards/.openspec.yaml": {
@@ -15840,6 +16045,378 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "scripts/vitest-coverage-inventory.json": {
+      "createdBy": "bd-2875",
+      "modifiedBy": [],
+      "governedBy": [
+        "ci-release-validation",
+        "restore-vitest-release-coverage"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/.openspec.yaml": {
+      "createdBy": "bd-2875",
+      "modifiedBy": [],
+      "governedBy": [
+        "ci-release-validation",
+        "restore-vitest-release-coverage"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/proposal.md": {
+      "createdBy": "bd-2875",
+      "modifiedBy": [],
+      "governedBy": [
+        "ci-release-validation",
+        "restore-vitest-release-coverage"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/design.md": {
+      "createdBy": "bd-2875",
+      "modifiedBy": [],
+      "governedBy": [
+        "ci-release-validation",
+        "restore-vitest-release-coverage"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/tasks.md": {
+      "createdBy": "bd-2875",
+      "modifiedBy": [],
+      "governedBy": [
+        "ci-release-validation",
+        "restore-vitest-release-coverage"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/specs/ci-release-validation/spec.md": {
+      "createdBy": "bd-2875",
+      "modifiedBy": [],
+      "governedBy": [
+        "ci-release-validation",
+        "restore-vitest-release-coverage"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/ai-development-module.integration.test.ts": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/CHANGELOG.md": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/examples/rag-reference/data/evaluation.jsonl": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/examples/rag-reference/data/knowledge.jsonl": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/examples/rag-reference/rag_reference.py": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/examples/rag-reference/README.md": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/examples/rag-reference/requirements.txt": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/examples/rag-reference/test_rag_reference.py": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/examples/README.md": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/metadata.json": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/module.json": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/README.md": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/rules/01-data-loading-and-chunking.md": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/rules/02-embeddings-and-indexes.md": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/rules/03-retrieval-prompting-and-grounded-generation.md": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/rules/04-huggingface-ecosystem.md": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/rules/05-fine-tuning-and-adaptation.md": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/rules/06-inference-serving-and-evaluation.md": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/rules/07-security-privacy-and-reliability.md": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/ai-development/rules/08-project-organization-testing-and-observability.md": {
+      "createdBy": "bd-o0cp",
+      "modifiedBy": [
+        "bd-o0cp"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
         "coordination-system.md"
       ]
     }

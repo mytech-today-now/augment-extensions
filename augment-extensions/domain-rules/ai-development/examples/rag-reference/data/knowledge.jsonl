@@ -1,0 +1,3 @@
+{"source":"energy/solar.md","text":"Solar panels convert sunlight into direct current electricity. An inverter changes direct current into alternating current for household use.","metadata":{"access":"public","topic":"solar"}}
+{"source":"energy/wind.md","text":"Wind turbines convert moving air into mechanical rotation. A generator changes rotation into electrical energy.","metadata":{"access":"public","topic":"wind"}}
+{"source":"energy/storage.md","text":"Lithium ion batteries store electrical energy chemically and release it as direct current.","metadata":{"access":"public","topic":"storage"}}

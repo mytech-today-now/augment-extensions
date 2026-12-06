@@ -21,6 +21,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Refresh cross-platform export snapshots to match the current workspace version and keep Jest-only suites out of the Vitest inventory.
 
+## [3.7.5] - 2026-12-06
+
+### Added
+
+- Add cross-language AI Development guidance for RAG and Hugging Face workflows, with a dependency-free offline Python example and CLI, GUI, catalog, export, and mirror coverage.
+
+### Fixed
+
+- Make the offline RAG example abstain when retrieved evidence has no lexical overlap with the question.
+
 ## [3.7.4] - 2026-12-04
 
 ### Changed

@@ -1,0 +1,3 @@
+{"question":"How do solar panels convert sunlight into electricity?","expected_sources":["energy/solar.md"]}
+{"question":"How do wind turbines turn moving air into electricity?","expected_sources":["energy/wind.md"]}
+{"question":"What do lithium ion batteries do with electrical energy?","expected_sources":["energy/storage.md"]}

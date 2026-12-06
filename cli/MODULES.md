@@ -265,7 +265,7 @@ augx link coding-standards/java
 ### Jest Testing Standards
 - **Module**: `coding-standards/jest`
 - **Version**: 1.0.0
-- **Character Count**: ~41,220
+- **Character Count**: ~41,565
 - **Description**: Version-aware Jest guidance for configuration, behavior tests, async work, mocks, timers, TypeScript, environments, coverage, CI and diagnosis.
 - **Contents**:
   - 01 baseline and configuration
@@ -509,6 +509,26 @@ augx link coding-standards/typescript
 ```
 
 ## Domain Rules
+
+### AI Development
+- **Module**: `domain-rules/ai-development`
+- **Version**: 1.0.0
+- **Character Count**: ~49,843
+- **Description**: Cross-language RAG and Hugging Face model guidance for embeddings, tuning, inference, evaluation, and safe AI systems.
+- **Contents**:
+  - 01 data loading and chunking
+  - 02 embeddings and indexes
+  - 03 retrieval prompting and grounded generation
+  - 04 huggingface ecosystem
+  - 05 fine tuning and adaptation
+  - 06 inference serving and evaluation
+  - 07 security privacy and reliability
+  - 08 project organization testing and observability
+
+**Usage**:
+```bash
+augx link domain-rules/ai-development
+```
 
 ### API Design Guidelines
 - **Module**: `domain-rules/api-design`
@@ -1023,10 +1043,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 60
+- **Total Modules**: 61
 - **Coding Standards**: 28
-- **Domain Rules**: 22
+- **Domain Rules**: 23
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,265,525
+- **Total Character Count**: ~4,315,713

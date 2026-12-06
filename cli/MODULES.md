@@ -513,7 +513,7 @@ augx link coding-standards/typescript
 ### AI Development
 - **Module**: `domain-rules/ai-development`
 - **Version**: 1.0.0
-- **Character Count**: ~49,520
+- **Character Count**: ~49,843
 - **Description**: Cross-language RAG and Hugging Face model guidance for embeddings, tuning, inference, evaluation, and safe AI systems.
 - **Contents**:
   - 01 data loading and chunking
@@ -1049,4 +1049,4 @@ augx link workflows/wordpress-plugin
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,315,390
+- **Total Character Count**: ~4,315,713

@@ -51,7 +51,7 @@
     "rules/08-project-organization-testing-and-observability.md"
   ],
   "augment": {
-    "characterCount": 49520,
+    "characterCount": 49843,
     "priority": "high",
     "category": "domain-rules",
     "autoLoad": false

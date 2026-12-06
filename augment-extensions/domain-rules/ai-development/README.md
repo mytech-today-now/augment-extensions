@@ -1,16 +1,10 @@
 # AI Development
 
-Cross-language guidance for building Retrieval-Augmented Generation (RAG) systems and other AI applications using Hugging Face. Canonical module ID: `domain-rules/ai-development`.
+Cross-language RAG and Hugging Face guidance for AI development. Canonical ID: `domain-rules/ai-development`.
 
 ## Overview
 
-Use this module to design, build, evaluate, and operate AI systems across languages and frameworks. Pair it with the consuming project's language, framework, data, security, and deployment rules. Frameworks such as LangChain, LlamaIndex, Haystack, and Semantic Kernel are optional; no specific model, provider, vector store, or hardware is prescribed.
-
-## Key benefits
-
-- Connect ingestion, retrieval, generation, citations, and evaluation.
-- Cover Hugging Face data and model workflows with version and supply-chain checks.
-- Keep access, privacy, prompt injection, licensing, and reliability in scope.
+Use these rules to build and operate AI systems across languages. Pair them with project-specific language, data, security, and deployment guidance. LangChain, LlamaIndex, Haystack, and Semantic Kernel are optional; no model, provider, vector store, or hardware is prescribed.
 
 ## Contents
 
@@ -23,7 +17,7 @@ Use this module to design, build, evaluate, and operate AI systems across langua
 7. [Security and privacy](rules/07-security-privacy-and-reliability.md): injection, data handling, artifact trust, and recovery.
 8. [Project testing and observability](rules/08-project-organization-testing-and-observability.md): boundaries, CI, traces, and operations.
 
-The local example is in [`examples/README.md`](examples/README.md). Its hash embedder, in-memory store, and extractive generator are teaching doubles, not production components or Hugging Face inference.
+The runnable local example is in [`examples/README.md`](examples/README.md). It uses teaching doubles, not Hugging Face inference or production components.
 
 ## Setup
 
@@ -49,7 +43,7 @@ In `augx gui`, search an alias, inspect details and static assets, then manage t
 
 - The reference uses Python 3.10+ and the standard library only. It needs no network, key, download, or GPU.
 - Hugging Face APIs, artifact terms, and hardware support change. Check docs matching pinned packages and revisions.
-- No chunk size, model, metric, store, training method, or score is universal. The toy example proves no production quality or safety.
+- No chunk size, model, metric, store, training method, or score is universal. The toy example abstains on zero lexical overlap, but this teaching gate proves no production quality or safety.
 - Multimodal multi-vector retrieval, scale benchmarks, and production evaluation services are future work.
 
 ## Primary references
@@ -60,7 +54,7 @@ In `augx gui`, search an alias, inspect details and static assets, then manage t
 
 ## Character count
 
-The verified recursive character count is 49,520 characters.
+The verified recursive character count is 49,843 characters.
 
 ## Version
 

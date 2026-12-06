@@ -661,7 +661,7 @@ augx link domain-rules/api-design
 ### AI Development
 - **Module**: `domain-rules/ai-development`
 - **Version**: 1.0.0
-- **Character Count**: ~49,520
+- **Character Count**: ~49,843
 - **Description**: Cross-language guidance for RAG architecture, Hugging Face model workflows, embeddings, fine-tuning, inference, evaluation, and safe AI systems.
 - **Contents**:
   - Data loading, chunking, embeddings, vector indexes, retrieval, citations, and grounded generation

@@ -127,7 +127,7 @@ describe('AI Development domain rules integration', () => {
     for (const framework of ['LangChain', 'LlamaIndex', 'Haystack', 'Semantic Kernel']) {
       expect(readme).toContain(framework);
     }
-    expect(readme).toContain('Frameworks such as LangChain, LlamaIndex, Haystack, and Semantic Kernel are optional');
+    expect(readme).toContain('LangChain, LlamaIndex, Haystack, and Semantic Kernel are optional');
     for (const file of manifest.files) {
       const content = fs.readFileSync(path.join(modulePath, file), 'utf8');
       expect(content).not.toContain('\u2014');

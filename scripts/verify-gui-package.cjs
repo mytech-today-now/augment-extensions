@@ -308,7 +308,7 @@ async function verify(consumer, packageRoot) {
     for (const framework of ['LangChain', 'LlamaIndex', 'Haystack', 'Semantic Kernel']) {
       assert(readme.includes(framework), `Missing optional framework context ${framework}`);
     }
-    assert(readme.includes('Frameworks such as LangChain, LlamaIndex, Haystack, and Semantic Kernel are optional'));
+    assert(readme.includes('LangChain, LlamaIndex, Haystack, and Semantic Kernel are optional'));
     assert(command(['show', aiDevelopmentId, 'rules/04-huggingface-ecosystem.md', '--format', 'text']).stdout.includes('trust_remote_code'));
     assert(command(['show', aiDevelopmentId, 'examples/rag-reference/rag_reference.py', '--format', 'text']).stdout.includes('class ToyHashEmbedder'));
   });

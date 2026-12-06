@@ -263,6 +263,14 @@ def evaluate_answer(
     return AnswerChecks(citations_valid, grounded, coverage)
 
 
+def generate_guarded_answer(question: str, hits: Sequence[SearchHit]) -> Answer:
+    answer = ExcerptGenerator().generate(hits)
+    checks = evaluate_answer(question, answer, hits)
+    if answer.citations and (not checks.citations_valid or not checks.grounded or checks.query_term_coverage == 0.0):
+        return Answer(ABSTENTION, ())
+    return answer
+
+
 def run_evaluation(retriever: Retriever, evaluation_path: Path) -> tuple[int, int, int, int]:
     cases = []
     with evaluation_path.open("r", encoding="utf-8") as stream:
@@ -293,7 +301,7 @@ def run_evaluation(retriever: Retriever, evaluation_path: Path) -> tuple[int, in
         prompt = build_prompt(case["question"], hits)
         if not prompt:
             raise AssertionError("prompt construction returned an empty prompt")
-        answer = ExcerptGenerator().generate(hits)
+        answer = generate_guarded_answer(case["question"], hits)
         if evaluate_answer(case["question"], answer, hits).grounded:
             grounded_answers += 1
     return retrieved_expected, len(cases), grounded_answers, len(cases)
@@ -331,7 +339,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         hits = retriever.search(args.question, top_k=3, metadata_filter={"access": "public"})
         prompt = build_prompt(args.question, hits)
-        answer = ExcerptGenerator().generate(hits)
+        answer = generate_guarded_answer(args.question, hits)
         checks = evaluate_answer(args.question, answer, hits)
         print("== Prompt ==")
         print(prompt)

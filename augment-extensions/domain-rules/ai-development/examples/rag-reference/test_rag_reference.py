@@ -8,7 +8,7 @@ from pathlib import Path
 from rag_reference import (
     ABSTENTION, Answer, Document, ExcerptGenerator, InMemoryVectorStore,
     Retriever, ToyHashEmbedder, build_prompt, chunk_document, evaluate_answer,
-    load_jsonl, make_retriever, run_evaluation,
+    generate_guarded_answer, load_jsonl, make_retriever, run_evaluation,
 )
 
 
@@ -40,6 +40,12 @@ class RagReferenceTests(unittest.TestCase):
         checks = evaluate_answer("Mars", forged, solar)
         self.assertFalse(checks.citations_valid)
         self.assertFalse(checks.grounded)
+
+    def test_abstains_when_hash_collision_has_no_question_term_overlap(self) -> None:
+        question = "How do citations help a RAG answer?"
+        hits = self.retriever.search(question)
+        self.assertTrue(hits)
+        self.assertEqual(generate_guarded_answer(question, hits).text, ABSTENTION)
 
     def test_chunk_boundaries_overlap_and_invalid_geometry(self) -> None:
         chunks = chunk_document("notes.txt", "one two three four five six seven", max_words=3, overlap=1)

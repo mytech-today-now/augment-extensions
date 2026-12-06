@@ -5454,7 +5454,7 @@
     },
     "bd-od50": {
       "title": "Fix Cargo stderr assumption in Rust integration test",
-      "status": "in_progress",
+      "status": "closed",
       "relatedSpecs": [
         "ci-release-validation",
         "coding-standards/rust"

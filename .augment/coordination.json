@@ -5451,6 +5451,25 @@
         "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/tasks.md"
       ],
       "dependencies": []
+    },
+    "bd-od50": {
+      "title": "Fix Cargo stderr assumption in Rust integration test",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "ci-release-validation",
+        "coding-standards/rust"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "no-em-dash.md",
+        "testing.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/__tests__/rust-module.integration.test.ts"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -8440,7 +8459,8 @@
         "bd-htsp",
         "bd-2875",
         "bd-67na",
-        "bd-w3s0"
+        "bd-w3s0",
+        "bd-od50"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -9031,7 +9051,8 @@
         "bd-htsp",
         "bd-2875",
         "bd-67na",
-        "bd-w3s0"
+        "bd-w3s0",
+        "bd-od50"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -13890,16 +13911,19 @@
       "createdBy": "bd-c9cp",
       "modifiedBy": [
         "bd-c9cp",
-        "bd-u5h9"
+        "bd-u5h9",
+        "bd-od50"
       ],
       "governedBy": [
         "coding-standards/rust",
-        "automatic-module-context"
+        "automatic-module-context",
+        "ci-release-validation"
       ],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "testing.md"
       ]
     },
     "openspec/changes/archive/2026-12-04-rust-coding-standards/.openspec.yaml": {

@@ -299,7 +299,7 @@ cargoTest('runs the dependency-free example unit tests offline with Cargo', () =
       cwd: example, env: { ...process.env, CARGO_TARGET_DIR: target }, encoding: 'utf8',
       shell: false, windowsHide: true, timeout: 90000
     });
-    expect({ status: result.status, stderr: result.stderr }).toEqual({ status: 0, stderr: '' });
-    expect(result.stdout).toContain('4 passed');
+    expect(result.status).toBe(0);
+    expect(result.stdout + result.stderr).toContain('4 passed');
   });
 });

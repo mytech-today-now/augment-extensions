@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-05",
+  "lastUpdated": "2026-12-06",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -103,7 +103,8 @@
         "bd-ryya",
         "bd-ji2l",
         "bd-b6fb",
-        "bd-cawe"
+        "bd-cawe",
+        "bd-min2"
       ],
       "relatedRules": [
         "module-development.md",
@@ -1443,7 +1444,8 @@
         "bd-5zpr",
         "bd-htsp",
         "bd-2875",
-        "bd-67na"
+        "bd-67na",
+        "bd-min2"
       ],
       "relatedRules": [
         "no-em-dash.md",
@@ -5423,7 +5425,7 @@
     },
     "bd-67na": {
       "title": "Stabilize module search performance in release validation",
-      "status": "open",
+      "status": "in_progress",
       "relatedSpecs": [
         "ci-release-validation"
       ],
@@ -5433,7 +5435,8 @@
       ],
       "outputFiles": [
         ".augment/coordination.json",
-        ".beads/issues.jsonl"
+        ".beads/issues.jsonl",
+        "cli/src/utils/module-system.ts"
       ],
       "dependencies": []
     },
@@ -5531,6 +5534,34 @@
         "augment-extensions/domain-rules/ai-development/rules/06-inference-serving-and-evaluation.md",
         "augment-extensions/domain-rules/ai-development/rules/07-security-privacy-and-reliability.md",
         "augment-extensions/domain-rules/ai-development/rules/08-project-organization-testing-and-observability.md"
+      ],
+      "dependencies": []
+    },
+    "bd-min2": {
+      "title": "Prepare Augment Extensions 3.7.5 release",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "cli-version",
+        "ci-release-validation"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "VERSION",
+        "README.md",
+        "CHANGELOG.md",
+        "package.json",
+        "package-lock.json",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/module-system.ts",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md"
       ],
       "dependencies": []
     }
@@ -7059,7 +7090,8 @@
         "bd-b6fb",
         "bd-zhgt",
         "bd-5zpr",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7083,7 +7115,8 @@
         "bd-b6fb",
         "bd-zhgt",
         "bd-5zpr",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7106,7 +7139,8 @@
         "bd-ji2l",
         "bd-zhgt",
         "bd-5zpr",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7129,7 +7163,8 @@
         "bd-ji2l",
         "bd-zhgt",
         "bd-5zpr",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7153,7 +7188,8 @@
         "bd-ryya",
         "bd-ji2l",
         "bd-5zpr",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7181,7 +7217,8 @@
         "bd-ue0e",
         "bd-jc7t",
         "bd-5zpr",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -7422,7 +7459,9 @@
         "bd-1d5q",
         "bd-eyon",
         "bd-tlbp",
-        "bd-c9cp"
+        "bd-c9cp",
+        "bd-67na",
+        "bd-min2"
       ],
       "governedBy": [
         "terminal-manager",
@@ -8525,7 +8564,8 @@
         "bd-67na",
         "bd-w3s0",
         "bd-od50",
-        "bd-o0cp"
+        "bd-o0cp",
+        "bd-min2"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -8897,7 +8937,8 @@
         "bd-333f",
         "bd-5zpr",
         "bd-km1j",
-        "bd-4kul"
+        "bd-4kul",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -8933,7 +8974,8 @@
         "bd-ryya",
         "bd-ji2l",
         "bd-5zpr",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9118,7 +9160,8 @@
         "bd-67na",
         "bd-w3s0",
         "bd-od50",
-        "bd-o0cp"
+        "bd-o0cp",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9209,7 +9252,8 @@
         "bd-xjv0",
         "bd-gvb6",
         "bd-xump",
-        "bd-htsp"
+        "bd-htsp",
+        "bd-min2"
       ],
       "governedBy": [
         "augment-extensions/spec",

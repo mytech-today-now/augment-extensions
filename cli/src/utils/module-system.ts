@@ -875,6 +875,22 @@ export function findModule(moduleName: string): Module | null {
 
   const modulesDir = getModulesDir();
 
+  // Short names normally match a top-level module directory. Check those direct
+  // locations first so a hit does not traverse every nested module directory.
+  if (fs.existsSync(modulesDir) && MODULE_NAME_SEGMENT_PATTERN.test(normalizedName)) {
+    for (const category of fs.readdirSync(modulesDir, { withFileTypes: true })) {
+      if (!category.isDirectory()) continue;
+
+      const modulePath = path.join(modulesDir, category.name, normalizedName);
+      if (!fs.existsSync(path.join(modulePath, 'module.json'))) continue;
+
+      const module = loadModule(modulePath);
+      if (module && (module.fullName === normalizedName ||
+          module.metadata.name === normalizedName ||
+          module.fullName.endsWith(`/${normalizedName}`))) return module;
+    }
+  }
+
   // If moduleName looks path-like (nested ID, absolute path, or separator usage),
   // resolve it through the containment gate instead of falling back to discovery.
   if (normalizedName.includes('/') || normalizedName.includes('\\') || path.isAbsolute(normalizedName)) {

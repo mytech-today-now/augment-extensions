@@ -658,6 +658,25 @@ augx show visual-design rules/index.md
 augx link domain-rules/api-design
 ```
 
+### AI Development
+- **Module**: `domain-rules/ai-development`
+- **Version**: 1.0.0
+- **Character Count**: ~49,520
+- **Description**: Cross-language guidance for RAG architecture, Hugging Face model workflows, embeddings, fine-tuning, inference, evaluation, and safe AI systems.
+- **Contents**:
+  - Data loading, chunking, embeddings, vector indexes, retrieval, citations, and grounded generation
+  - Transformers, Datasets, Tokenizers, Accelerate, PEFT, LoRA, QLoRA, Diffusers, and Hub model cards
+  - Fine-tuning, inference, evaluation, privacy, prompt injection, testing, and operations
+  - Offline standard-library Python RAG reference with tests and evaluation fixtures
+
+**Usage**:
+```bash
+augx link domain-rules/ai-development
+augx search "hugging face"
+```
+
+See the [AI Development guide](augment-extensions/domain-rules/ai-development/README.md) for baselines, limitations, and primary references.
+
 ### Database Design Guidelines
 - **Module**: `domain-rules/database`
 - **Version**: 1.0.0

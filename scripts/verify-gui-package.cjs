@@ -12,8 +12,9 @@ const awsId = 'coding-standards/aws';
 const azureId = 'coding-standards/azure';
 const googleCloudId = 'coding-standards/google-cloud';
 const cordovaId = 'coding-standards/cordova';
+const aiDevelopmentId = 'domain-rules/ai-development';
 const pythonId = 'coding-standards/python';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css',
@@ -264,6 +265,52 @@ async function verify(consumer, packageRoot) {
     assert(command(['show', googleCloudId, 'rules/02-authentication-and-api-reliability.md', '--format', 'text']).stdout.includes('Application Default Credentials'));
     assert(command(['show', googleCloudId, 'examples/iam/project-log-writer.tf', '--format', 'text']).stdout.includes('roles/logging.logWriter'));
     assert(command(['show', googleCloudId, 'examples/storage/private-object-ingest.tf', '--format', 'text']).stdout.includes('public_access_prevention'));
+  });
+  for (const query of [
+    'ai-development', 'AI Development', 'RAG', 'retrieval-augmented-generation',
+    'HuggingFace', 'hugging face', 'Transformers', 'embeddings', 'vector-store', 'LLM',
+  ]) {
+    check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(aiDevelopmentId)));
+  }
+  check('installed AI Development metadata, static assets, and exact recursive count survive packaging', () => {
+    const aiDevelopment = discoverModules().find(module => module.fullName === aiDevelopmentId);
+    assert(aiDevelopment, 'Packaged AI Development module is missing');
+    const manifest = JSON.parse(fs.readFileSync(path.join(aiDevelopment.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(aiDevelopment.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'ai-development');
+    assert.strictEqual(manifest.displayName, 'AI Development');
+    assert.strictEqual(manifest.type, 'domain-rules');
+    assert.strictEqual(manifest.language, undefined);
+    assert.strictEqual(manifest.augment.language, undefined);
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(aiDevelopment.path), manifest.augment.characterCount);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    for (const file of manifest.files) assert(fs.statSync(path.join(aiDevelopment.path, file)).isFile(), `Unshipped AI Development file: ${file}`);
+    const assets = getGuiModuleAssets(aiDevelopment);
+    const declaredBrowseAssets = manifest.files.filter(file => file === 'README.md'
+      || /^(rules|examples|templates|schemas|scripts)\//.test(file)
+      || file === 'runtime/contracts.d.ts').sort();
+    assert.deepStrictEqual(assets, declaredBrowseAssets, 'Packaged AI Development GUI assets differ from its full manifest inventory');
+    for (const asset of [
+      'README.md', 'rules/01-data-loading-and-chunking.md',
+      'rules/08-project-organization-testing-and-observability.md', 'examples/README.md',
+      'examples/rag-reference/rag_reference.py', 'examples/rag-reference/test_rag_reference.py',
+      'examples/rag-reference/data/evaluation.jsonl',
+    ]) assert(assets.includes(asset), `Missing packaged AI Development GUI asset ${asset}`);
+    assert(command(['validate', aiDevelopmentId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', aiDevelopmentId, 'README.md', '--format', 'text']).stdout.includes('# AI Development'));
+    const readme = fs.readFileSync(path.join(aiDevelopment.path, 'README.md'), 'utf8');
+    for (const framework of ['LangChain', 'LlamaIndex', 'Haystack', 'Semantic Kernel']) {
+      assert(readme.includes(framework), `Missing optional framework context ${framework}`);
+    }
+    assert(readme.includes('Frameworks such as LangChain, LlamaIndex, Haystack, and Semantic Kernel are optional'));
+    assert(command(['show', aiDevelopmentId, 'rules/04-huggingface-ecosystem.md', '--format', 'text']).stdout.includes('trust_remote_code'));
+    assert(command(['show', aiDevelopmentId, 'examples/rag-reference/rag_reference.py', '--format', 'text']).stdout.includes('class ToyHashEmbedder'));
   });
   check('installed Cordova metadata, every GUI asset, aliases, validation, and examples survive packaging', () => {
     const cordova = discoverModules().find(module => module.fullName === cordovaId);
@@ -579,6 +626,7 @@ async function verify(consumer, packageRoot) {
     assert(before.every(body => body.includes('# Ownership and lifetime') && body.includes('# Concurrency and deterministic lifetime') && body.includes('# Nullability and input contracts') && body.includes('# Async, cancellation and concurrency')));
     assert(before.every(body => !/bd-[a-z0-9]+/.test(body)));
     assert(before.every(body => body.includes('# Mocks and time')));
+    assert(before.every(body => body.includes('# Data Loading and Chunking') && body.includes('# Security, Privacy, and Reliability')));
     assert(before.every(body => ['tasks/list', 'tasks/get', 'dependencies/list', 'status/get'].every(operation => body.includes(operation))));
   });
   fs.appendFileSync(path.join(consumer, targets[0]), '\nRetained hand edit\n');
@@ -641,6 +689,33 @@ async function verify(consumer, packageRoot) {
     assert(!read().modules.some(m => m.name === expected[6]));
     assert(read().modules.some(m => m.name === 'coding-standards/c'));
     assert.deepStrictEqual(read().modules[0], initial[0]);
+  });
+  const modulesBeforeAiMirror = read().modules.filter(record => record.name !== aiDevelopmentId);
+  command(['unlink', aiDevelopmentId]);
+  command(['link', aiDevelopmentId]);
+  check('installed AI Development CLI linking and linked listing preserve other records', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === aiDevelopmentId).length, 1);
+    assert(command(['list', '--linked', '--json']).stdout.includes(aiDevelopmentId));
+  });
+  command(['unlink', aiDevelopmentId]);
+  command(['link', aiDevelopmentId, '--mirror', 'all']);
+  check('installed AI Development mirrors include all eight rules for all four tools', () => {
+    const module = discoverModules().find(candidate => candidate.fullName === aiDevelopmentId);
+    const titles = module.rules.map(file => fs.readFileSync(path.join(module.path, 'rules', file), 'utf8').split('\n')[0]);
+    const mirrors = JSON.parse(fs.readFileSync(path.join(consumer, '.augment/coordination.json'), 'utf8')).mirrors[aiDevelopmentId];
+    for (const tool of ['claude-code', 'cursor', 'windsurf', 'copilot']) {
+      const entries = mirrors.filter(entry => entry.tool === tool);
+      const expectedFileCount = tool === 'claude-code' ? module.rules.length : 1;
+      assert.strictEqual(entries.length, expectedFileCount, `Unexpected AI Development mirror count for ${tool}`);
+      const body = entries.map(entry => fs.readFileSync(path.join(consumer, entry.targetPath), 'utf8')).join('\n');
+      for (const title of titles) assert(body.includes(title), `Missing ${title} in installed ${tool} mirror`);
+    }
+  });
+  command(['unlink', aiDevelopmentId]);
+  check('installed AI Development unlink clears mirrors and preserves unrelated links', () => {
+    assert(!read().modules.some(record => record.name === aiDevelopmentId));
+    assert.deepStrictEqual(read().modules, modulesBeforeAiMirror);
+    assert(!JSON.parse(fs.readFileSync(path.join(consumer, '.augment/coordination.json'), 'utf8')).mirrors?.[aiDevelopmentId]);
   });
   check('unlink does not install or remove operational software', () => assert(!fs.existsSync(path.join(consumer, '.augx-decision'))));
   const nonTty = command(['gui']);

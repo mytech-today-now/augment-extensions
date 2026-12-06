@@ -1,0 +1,63 @@
+{
+  "name": "ai-development",
+  "version": "1.0.0",
+  "displayName": "AI Development",
+  "description": "Cross-language RAG and Hugging Face model guidance for embeddings, tuning, inference, evaluation, and safe AI systems.",
+  "type": "domain-rules",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "ai-development",
+    "ai development",
+    "rag",
+    "retrieval-augmented-generation",
+    "retrieval augmented generation",
+    "huggingface",
+    "hugging face",
+    "transformers",
+    "datasets",
+    "tokenizers",
+    "accelerate",
+    "peft",
+    "lora",
+    "qlora",
+    "diffusers",
+    "embeddings",
+    "vector-store",
+    "vector store",
+    "vector database",
+    "llm"
+  ],
+  "dependencies": [],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "examples/README.md",
+    "examples/rag-reference/README.md",
+    "examples/rag-reference/data/evaluation.jsonl",
+    "examples/rag-reference/data/knowledge.jsonl",
+    "examples/rag-reference/rag_reference.py",
+    "examples/rag-reference/requirements.txt",
+    "examples/rag-reference/test_rag_reference.py",
+    "metadata.json",
+    "module.json",
+    "rules/01-data-loading-and-chunking.md",
+    "rules/02-embeddings-and-indexes.md",
+    "rules/03-retrieval-prompting-and-grounded-generation.md",
+    "rules/04-huggingface-ecosystem.md",
+    "rules/05-fine-tuning-and-adaptation.md",
+    "rules/06-inference-serving-and-evaluation.md",
+    "rules/07-security-privacy-and-reliability.md",
+    "rules/08-project-organization-testing-and-observability.md"
+  ],
+  "augment": {
+    "characterCount": 49520,
+    "priority": "high",
+    "category": "domain-rules",
+    "autoLoad": false
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  }
+}

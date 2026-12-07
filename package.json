@@ -1,6 +1,6 @@
 {
     "name": "@mytechtoday/augment-extensions",
-    "version": "3.7.5",
+    "version": "3.8.0",
     "description": "CLI for managing reusable AI coding rules across Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot",
     "main": "cli/dist/index.js",
     "bin": {

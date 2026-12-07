@@ -2,7 +2,7 @@
 
 **Reusable, versioned AI coding guidance for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot.**
 
-[![Version](https://img.shields.io/badge/version-3.7.5-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.8.0-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
@@ -12,7 +12,7 @@ Augment Extensions is for developers and teams who want to keep project guidance
 
 Use `augx` to find modules, link them into projects, mirror individual modules into tool-native rule directories, or export the linked set as a tool-native rules file. This lets projects reuse and review the same guidance across supported tools without maintaining separate hand-written copies.
 
-Current version: **3.7.5**. This patch adds cross-language AI Development guidance for RAG and Hugging Face workflows, including a dependency-free offline example. See the [3.7.5 release notes](CHANGELOG.md#375---2026-12-06), [3.7.4 release notes](CHANGELOG.md#374---2026-12-04), and [3.7.3 release notes](CHANGELOG.md#373---2026-12-04).
+Current version: **3.8.0**. This update documents eight modules added since Rust Coding Standards: AWS, Azure, Cordova, Google Cloud, Perl, Python ML and AI, SQL, and AI Development. See [Modules Added Since Rust Coding Standards](#modules-added-since-rust-coding-standards) for their scope and module paths, plus the [3.7.5 release notes](CHANGELOG.md#375---2026-12-06), [3.7.4 release notes](CHANGELOG.md#374---2026-12-04), and [3.7.3 release notes](CHANGELOG.md#373---2026-12-04).
 
 The main-branch workflow plans a release for each unreleased commit and publishes its GitHub Release only after the exact candidate passes validation. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).
 
@@ -23,6 +23,7 @@ The main-branch workflow plans a release for each unreleased commit and publishe
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
+- [Modules Added Since Rust Coding Standards](#modules-added-since-rust-coding-standards)
 - [What's New in 3.7.5](#whats-new-in-375)
 - [What's New in 3.7.4](#whats-new-in-374)
 - [What's New in 3.7.3](#whats-new-in-373)
@@ -193,6 +194,17 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 ```
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
+
+### Modules Added Since Rust Coding Standards
+
+- **AWS Coding Standards** (`coding-standards/aws`) cover identity, SDK usage, data protection, resilience, infrastructure, operations, and cost.
+- **Azure Coding Standards** (`coding-standards/azure`) cover Entra identity, RBAC, SDK reliability, data and network protection, infrastructure, observability, and cost.
+- **Apache Cordova Coding Standards** (`coding-standards/cordova`) cover project structure, platform builds, WebView bridges, plugins, security, testing, accessibility, and releases.
+- **Google Cloud Coding Standards** (`coding-standards/google-cloud`) cover resource hierarchy, IAM, API reliability, data protection, resilience, infrastructure, observability, and cost.
+- **Perl Coding Standards** (`coding-standards/perl`) cover naming, formatting, modules, errors, security, testing, and tooling.
+- **Python ML and AI Coding Standards** (`coding-standards/python-ml-ai`) cover machine learning, data pipelines, model evaluation, LLM inference, operations, security, and privacy.
+- **SQL Coding Standards** (`coding-standards/sql`) cover dialect-aware queries, parameter binding, schema changes, performance, transactions, and testing.
+- **AI Development** (`domain-rules/ai-development`) covers cross-language RAG and Hugging Face workflows, including embeddings, tuning, inference, evaluation, and safe AI systems.
 
 ### What's New in 3.7.5
 
@@ -1264,13 +1276,13 @@ The curated root index is `modules.md`. The generated CLI catalog is `cli/MODULE
 
 ### coding-standards
 
-`aws`, `bash`, `c`, `cpp`, `csharp`, `css`, `django`, `fortran`, `go`, `html`, `html-css-js`, `java`, `jest`, `js`, `php`, `playwright`, `powershell`, `python`, `q`, `react`, `rust`, `spring`, `swift`, `typescript`.
+`aws`, `azure`, `bash`, `c`, `cordova`, `cpp`, `csharp`, `css`, `django`, `fortran`, `go`, `google-cloud`, `html`, `html-css-js`, `java`, `jest`, `js`, `perl`, `php`, `playwright`, `powershell`, `python`, `python-ml-ai`, `q`, `react`, `rust`, `spring`, `sql`, `swift`, `typescript`.
 
 The [Playwright Testing Standards](augment-extensions/coding-standards/playwright/README.md) module covers TypeScript and JavaScript browser/API tests, selectors, fixtures, authentication, browser projects, CI and debugging, with runnable local examples. Link `coding-standards/playwright` or find it in `augx gui` by searching `playwright`, `e2e`, or `web-first-assertions`.
 
 ### domain-rules
 
-`api-design`, `database`, `design`, `mcp`, `security`, `seo-sales-marketing`, `software-architecture`, `wordpress`, `wordpress-plugin`, plus the sibling `visual-design/` tree of vendor and domain palettes.
+`ai-development`, `api-design`, `database`, `design`, `mcp`, `security`, `seo-sales-marketing`, `software-architecture`, `wordpress`, `wordpress-plugin`, plus the sibling `visual-design/` tree of vendor and domain palettes.
 
 ### workflows
 

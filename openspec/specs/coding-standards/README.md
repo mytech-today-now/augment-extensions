@@ -57,6 +57,16 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
   - Testing (pytest, fixtures, parametrize)
   - Code quality tools (Black, Ruff, mypy, isort)
 
+### [Python ML and AI Coding Standards](./python-ml-ai/spec.md)
+- **Module**: `augment-extensions/coding-standards/python-ml-ai/`
+- **Canonical ID**: `coding-standards/python-ml-ai`
+- **Version**: 1.0.0
+- **Contents**:
+  - Reproducible project and dependency setup, numerical boundaries, and data pipelines
+  - Leakage-resistant evaluation, model development, experiment records, and profiling
+  - LLM inference and retrieval contracts, testing, serving, monitoring, security, and privacy
+- **Examples**: Small local Python examples with optional pandas and scikit-learn dependencies; no downloads or provider calls.
+
 ### [React Coding Standards](./react-standards.md)
 - **Module**: `augment-extensions/coding-standards/react/`
 - **Version**: 1.0.0 (planned)

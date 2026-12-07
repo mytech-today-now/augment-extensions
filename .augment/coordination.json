@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-06",
+  "lastUpdated": "2026-12-07",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -199,7 +199,8 @@
         "bd-jc7t",
         "bd-cawe",
         "bd-w3s0",
-        "bd-o0cp"
+        "bd-o0cp",
+        "bd-zbfb"
       ],
       "relatedRules": [
         "module-development.md",
@@ -306,7 +307,27 @@
         "augment-extensions/domain-rules/ai-development/rules/05-fine-tuning-and-adaptation.md",
         "augment-extensions/domain-rules/ai-development/rules/06-inference-serving-and-evaluation.md",
         "augment-extensions/domain-rules/ai-development/rules/07-security-privacy-and-reliability.md",
-        "augment-extensions/domain-rules/ai-development/rules/08-project-organization-testing-and-observability.md"
+        "augment-extensions/domain-rules/ai-development/rules/08-project-organization-testing-and-observability.md",
+        "cli/src/commands/__tests__/python-ml-ai-module.integration.test.ts",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/python-ml-ai/spec.md",
+        "augment-extensions/coding-standards/python-ml-ai/CHANGELOG.md",
+        "augment-extensions/coding-standards/python-ml-ai/README.md",
+        "augment-extensions/coding-standards/python-ml-ai/VERSION",
+        "augment-extensions/coding-standards/python-ml-ai/examples/README.md",
+        "augment-extensions/coding-standards/python-ml-ai/examples/llm_boundary.py",
+        "augment-extensions/coding-standards/python-ml-ai/examples/tabular_pipeline.py",
+        "augment-extensions/coding-standards/python-ml-ai/examples/test_llm_boundary.py",
+        "augment-extensions/coding-standards/python-ml-ai/metadata.json",
+        "augment-extensions/coding-standards/python-ml-ai/module.json",
+        "augment-extensions/coding-standards/python-ml-ai/rules/01-project-setup-and-reproducibility.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/02-arrays-tensors-and-data-boundaries.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/03-data-preparation-and-splitting.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/04-modeling-training-and-evaluation.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/05-llm-inference-and-retrieval.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/06-testing-serving-and-monitoring.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/07-security-privacy-and-supply-chain.md",
+        "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/specs/terminal-manager/spec.md"
       ],
       "dependencies": []
     },
@@ -1834,6 +1855,53 @@
         "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/tasks.md",
         "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/specs/ci-release-validation/spec.md",
         "openspec/specs/ci-release-validation/spec.md"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/python-ml-ai": {
+      "path": "openspec/specs/coding-standards/python-ml-ai/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-zbfb"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "cli/src/commands/__tests__/python-ml-ai-module.integration.test.ts",
+        "modules.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/python-ml-ai/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/coding-standards/python-ml-ai/CHANGELOG.md",
+        "augment-extensions/coding-standards/python-ml-ai/README.md",
+        "augment-extensions/coding-standards/python-ml-ai/VERSION",
+        "augment-extensions/coding-standards/python-ml-ai/examples/README.md",
+        "augment-extensions/coding-standards/python-ml-ai/examples/llm_boundary.py",
+        "augment-extensions/coding-standards/python-ml-ai/examples/tabular_pipeline.py",
+        "augment-extensions/coding-standards/python-ml-ai/examples/test_llm_boundary.py",
+        "augment-extensions/coding-standards/python-ml-ai/metadata.json",
+        "augment-extensions/coding-standards/python-ml-ai/module.json",
+        "augment-extensions/coding-standards/python-ml-ai/rules/01-project-setup-and-reproducibility.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/02-arrays-tensors-and-data-boundaries.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/03-data-preparation-and-splitting.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/04-modeling-training-and-evaluation.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/05-llm-inference-and-retrieval.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/06-testing-serving-and-monitoring.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/07-security-privacy-and-supply-chain.md",
+        "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/design.md",
+        "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/proposal.md",
+        "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/tasks.md",
+        "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/specs/coding-standards/python-ml-ai/spec.md",
+        "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/specs/terminal-manager/spec.md"
       ],
       "dependencies": []
     }
@@ -5607,6 +5675,54 @@
         "tests/sql-module.test.ts"
       ],
       "dependencies": []
+    },
+    "bd-zbfb": {
+      "title": "Add Python ML and AI coding standards module",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/python-ml-ai",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "cli/src/commands/__tests__/python-ml-ai-module.integration.test.ts",
+        "modules.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/python-ml-ai/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/coding-standards/python-ml-ai/CHANGELOG.md",
+        "augment-extensions/coding-standards/python-ml-ai/README.md",
+        "augment-extensions/coding-standards/python-ml-ai/VERSION",
+        "augment-extensions/coding-standards/python-ml-ai/examples/README.md",
+        "augment-extensions/coding-standards/python-ml-ai/examples/llm_boundary.py",
+        "augment-extensions/coding-standards/python-ml-ai/examples/tabular_pipeline.py",
+        "augment-extensions/coding-standards/python-ml-ai/examples/test_llm_boundary.py",
+        "augment-extensions/coding-standards/python-ml-ai/metadata.json",
+        "augment-extensions/coding-standards/python-ml-ai/module.json",
+        "augment-extensions/coding-standards/python-ml-ai/rules/01-project-setup-and-reproducibility.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/02-arrays-tensors-and-data-boundaries.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/03-data-preparation-and-splitting.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/04-modeling-training-and-evaluation.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/05-llm-inference-and-retrieval.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/06-testing-serving-and-monitoring.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/07-security-privacy-and-supply-chain.md",
+        "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/design.md",
+        "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/proposal.md",
+        "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/tasks.md",
+        "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/specs/coding-standards/python-ml-ai/spec.md",
+        "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/specs/terminal-manager/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -7293,7 +7409,8 @@
         "bd-lluw",
         "bd-333f",
         "bd-gvb6",
-        "bd-w3s0"
+        "bd-w3s0",
+        "bd-zbfb"
       ],
       "governedBy": [
         "terminal-manager",
@@ -7360,7 +7477,8 @@
         "bd-ncix",
         "bd-0wh3",
         "bd-qsua",
-        "bd-w3s0"
+        "bd-w3s0",
+        "bd-zbfb"
       ],
       "governedBy": [
         "terminal-manager",
@@ -7374,7 +7492,8 @@
         "module-development.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "character-count-management.md"
       ]
     },
     "cli/src/commands/gui-decision.ts": {
@@ -7602,7 +7721,8 @@
         "bd-gvb6",
         "bd-w3s0",
         "bd-o0cp",
-        "bd-wsy6"
+        "bd-wsy6",
+        "bd-zbfb"
       ],
       "governedBy": [
         "terminal-manager",
@@ -8610,7 +8730,8 @@
         "bd-od50",
         "bd-o0cp",
         "bd-min2",
-        "bd-wsy6"
+        "bd-wsy6",
+        "bd-zbfb"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -9206,7 +9327,8 @@
         "bd-w3s0",
         "bd-od50",
         "bd-o0cp",
-        "bd-min2"
+        "bd-min2",
+        "bd-zbfb"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9881,7 +10003,8 @@
         "bd-xump",
         "bd-w3s0",
         "bd-o0cp",
-        "bd-wsy6"
+        "bd-wsy6",
+        "bd-zbfb"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9932,7 +10055,8 @@
         "bd-xump",
         "bd-w3s0",
         "bd-o0cp",
-        "bd-wsy6"
+        "bd-wsy6",
+        "bd-zbfb"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -11278,19 +11402,22 @@
         "bd-k0z6",
         "bd-0fyb",
         "bd-xjv0",
-        "bd-gvb6"
+        "bd-gvb6",
+        "bd-zbfb"
       ],
       "governedBy": [
         "coding-standards/django-standards",
         "coding-standards/aws",
         "coding-standards/azure",
         "coding-standards/google-cloud",
-        "coding-standards/cordova"
+        "coding-standards/cordova",
+        "coding-standards/python-ml-ai"
       ],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -16722,6 +16849,367 @@
       "modifiedBy": [],
       "governedBy": [
         "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/python-ml-ai-module.integration.test.ts": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/python-ml-ai/spec.md": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/python-ml-ai/CHANGELOG.md": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/python-ml-ai/README.md": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/python-ml-ai/VERSION": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/python-ml-ai/examples/README.md": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/python-ml-ai/examples/llm_boundary.py": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/python-ml-ai/examples/tabular_pipeline.py": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/python-ml-ai/examples/test_llm_boundary.py": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/python-ml-ai/metadata.json": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/python-ml-ai/module.json": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/python-ml-ai/rules/01-project-setup-and-reproducibility.md": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/python-ml-ai/rules/02-arrays-tensors-and-data-boundaries.md": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/python-ml-ai/rules/03-data-preparation-and-splitting.md": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/python-ml-ai/rules/04-modeling-training-and-evaluation.md": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/python-ml-ai/rules/05-llm-inference-and-retrieval.md": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/python-ml-ai/rules/06-testing-serving-and-monitoring.md": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/python-ml-ai/rules/07-security-privacy-and-supply-chain.md": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/.openspec.yaml": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/design.md": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/proposal.md": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/tasks.md": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/specs/coding-standards/python-ml-ai/spec.md": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-zbfb",
+      "modifiedBy": [
+        "bd-zbfb"
+      ],
+      "governedBy": [
+        "coding-standards/python-ml-ai",
+        "terminal-manager"
       ],
       "rulesApplied": [
         "module-development.md",

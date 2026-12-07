@@ -401,6 +401,25 @@ augx link coding-standards/powershell
 augx link coding-standards/python
 ```
 
+### Python ML and AI Coding Standards
+- **Module**: `coding-standards/python-ml-ai`
+- **Version**: 1.0.0
+- **Character Count**: ~44,312
+- **Description**: Python guidance for machine learning, data pipelines, model evaluation, LLM inference, operations, security, and privacy.
+- **Contents**:
+  - 01 project setup and reproducibility
+  - 02 arrays tensors and data boundaries
+  - 03 data preparation and splitting
+  - 04 modeling training and evaluation
+  - 05 llm inference and retrieval
+  - 06 testing serving and monitoring
+  - 07 security privacy and supply chain
+
+**Usage**:
+```bash
+augx link coding-standards/python-ml-ai
+```
+
 ### Q# Coding Standards
 - **Module**: `coding-standards/q`
 - **Version**: 1.0.0
@@ -1064,10 +1083,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 62
-- **Coding Standards**: 29
+- **Total Modules**: 63
+- **Coding Standards**: 30
 - **Domain Rules**: 23
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,364,609
+- **Total Character Count**: ~4,408,921

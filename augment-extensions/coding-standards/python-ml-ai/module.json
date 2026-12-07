@@ -1,0 +1,56 @@
+{
+  "name": "python-ml-ai-standards",
+  "version": "1.0.0",
+  "displayName": "Python ML and AI Coding Standards",
+  "description": "Python guidance for machine learning, data pipelines, model evaluation, LLM inference, operations, security, and privacy.",
+  "type": "coding-standards",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "python",
+    "machine learning",
+    "machine-learning",
+    "ml",
+    "artificial intelligence",
+    "ai",
+    "data science",
+    "numpy",
+    "scikit-learn",
+    "pytorch",
+    "deep learning",
+    "llm",
+    "rag",
+    "model evaluation",
+    "ml security",
+    "ai privacy"
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "examples/README.md",
+    "examples/llm_boundary.py",
+    "examples/tabular_pipeline.py",
+    "examples/test_llm_boundary.py",
+    "metadata.json",
+    "module.json",
+    "rules/01-project-setup-and-reproducibility.md",
+    "rules/02-arrays-tensors-and-data-boundaries.md",
+    "rules/03-data-preparation-and-splitting.md",
+    "rules/04-modeling-training-and-evaluation.md",
+    "rules/05-llm-inference-and-retrieval.md",
+    "rules/06-testing-serving-and-monitoring.md",
+    "rules/07-security-privacy-and-supply-chain.md"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 44312,
+    "priority": "high",
+    "category": "coding-standards",
+    "autoLoad": false
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  }
+}

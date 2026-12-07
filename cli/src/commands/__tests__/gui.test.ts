@@ -157,6 +157,7 @@ describe('GUI Components', () => {
       const modules = [
         { fullName: 'coding-standards/perl', metadata: { name: 'perl-standards', version: '1.0.0', displayName: 'Perl Coding Standards', description: 'Perl guidance', type: 'coding-standards' } },
         { fullName: 'coding-standards/python', metadata: { name: 'python-standards', version: '1.0.0', displayName: 'Python Coding Standards', description: 'Python guidance', type: 'coding-standards' } },
+        { fullName: 'coding-standards/python-ml-ai', metadata: { name: 'python-ml-ai-standards', version: '1.0.0', displayName: 'Python ML and AI Coding Standards', description: 'Python machine learning and AI guidance', type: 'coding-standards' } },
         { fullName: 'workflows/openspec', metadata: { name: 'openspec', version: '1.0.0', displayName: 'OpenSpec', description: 'Workflow guidance', type: 'workflows' } }
       ];
       let mainMenuChoices: Array<{ value: string }> = [];
@@ -184,7 +185,9 @@ describe('GUI Components', () => {
       await guiCommand();
 
       expect(mainMenuChoices).toContainEqual(expect.objectContaining({ value: 'browse-coding-standards' }));
-      expect(browseChoices.map(choice => choice.value)).toEqual(['coding-standards/perl', 'coding-standards/python', 'back']);
+      expect(browseChoices.map(choice => choice.value)).toEqual([
+        'coding-standards/perl', 'coding-standards/python', 'coding-standards/python-ml-ai', 'back'
+      ]);
     });
   });
 

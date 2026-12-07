@@ -329,6 +329,26 @@ augx link coding-standards/spring
 augx link coding-standards/python
 ```
 
+### Python ML and AI Coding Standards
+- **Module**: `coding-standards/python-ml-ai`
+- **Version**: 1.0.0
+- **Character Count**: ~44,312
+- **Description**: Python guidance for machine learning, data pipelines, model evaluation, LLM inference, operations, security, and privacy.
+- **Contents**:
+  - Project setup, environment isolation, dependency policy, provenance, and reproducibility limits
+  - Array and tensor shapes, axes, dtypes, devices, memory, and data-boundary validation
+  - Schema handling, preprocessing, leakage-resistant evaluation, and group or temporal splits
+  - Model baselines, training, metrics, uncertainty, experiment records, and profiling
+  - LLM inference, context budgets, structured outputs, retrieval, and prompt-injection boundaries
+  - Testing, serving contracts, monitoring, drift, privacy, licensing, and artifact security
+  - Offline synthetic tabular and fake-client examples with optional dependencies declared
+
+**Usage**:
+```bash
+augx link coding-standards/python-ml-ai
+augx show coding-standards/python-ml-ai README.md
+```
+
 ### SQL Coding Standards
 - **Module**: `coding-standards/sql`
 - **Version**: 1.0.0

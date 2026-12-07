@@ -15,14 +15,15 @@ const cordovaId = 'coding-standards/cordova';
 const sqlId = 'coding-standards/sql';
 const aiDevelopmentId = 'domain-rules/ai-development';
 const pythonId = 'coding-standards/python';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId];
+const pythonMlAiId = 'coding-standards/python-ml-ai';
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
   'coding-standards/django', 'coding-standards/fortran', 'coding-standards/go', googleCloudId,
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
   'coding-standards/js', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
-  'coding-standards/powershell', 'coding-standards/python', 'coding-standards/q', 'coding-standards/react',
+  'coding-standards/powershell', pythonId, pythonMlAiId, 'coding-standards/q', 'coding-standards/react',
   rustId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript'
 ];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
@@ -103,6 +104,11 @@ async function verify(consumer, packageRoot) {
   for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
   }
+  check('Python search shows both general and ML/AI standards', () => {
+    const result = command(['search', 'Python']).stdout;
+    assert(result.includes(`Module: ${pythonId}`), `Missing ${pythonId} from Python search`);
+    assert(result.includes(`Module: ${pythonMlAiId}`), `Missing ${pythonMlAiId} from Python search`);
+  });
   const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
   const { filterModulesForGui, getGuiModuleAssets } = require(path.join(packageRoot, 'cli/dist/commands/gui-module-manager.js'));
   const { discoverModules } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
@@ -345,7 +351,8 @@ async function verify(consumer, packageRoot) {
       [expected[3], ['schemas/contracts.schema.json', 'templates/agent.json', 'examples/loop.cjs', 'examples/graphs.cjs', 'scripts/validate.cjs']],
       [expected[2], ['schemas/config.schema.json', 'runtime/contracts.d.ts', 'examples/config.json']],
       [expected[5], ['rules/ownership-and-lifetime.md', 'examples/CMakeLists.txt', 'examples/ownership.cpp', 'examples/quantity.hpp']],
-      [expected[6], ['rules/async-and-concurrency.md', 'examples/CSharpExamples.csproj', 'examples/NuGet.Config', 'examples/Program.cs', 'examples/Verification.cs']]
+      [expected[6], ['rules/async-and-concurrency.md', 'examples/CSharpExamples.csproj', 'examples/NuGet.Config', 'examples/Program.cs', 'examples/Verification.cs']],
+      [pythonMlAiId, ['rules/03-data-preparation-and-splitting.md', 'examples/README.md', 'examples/tabular_pipeline.py', 'examples/llm_boundary.py']]
     ]) {
       const module = modules.find(m => m.fullName === id);
       for (const asset of assets) assert(getGuiModuleAssets(module).includes(asset), `Missing packaged guidance ${id}/${asset}`);
@@ -375,6 +382,20 @@ async function verify(consumer, packageRoot) {
     assert.strictEqual(calculateModuleCharacterCount(sql.path), sqlManifest.augment.characterCount);
     assert(command(['show', sqlId, 'rules/security.md', '--format', 'text']).stdout.includes('Bind values'));
     assert(command(['show', sqlId, 'examples/parameterized-queries.sql', '--format', 'text']).stdout.includes('sp_executesql'));
+    const pythonMlAi = modules.find(module => module.fullName === pythonMlAiId);
+    assert(pythonMlAi, 'Packaged Python ML/AI standards module was not discoverable');
+    const pythonMlAiManifest = JSON.parse(fs.readFileSync(path.join(pythonMlAi.path, 'module.json'), 'utf8'));
+    const pythonMlAiMetadata = JSON.parse(fs.readFileSync(path.join(pythonMlAi.path, 'metadata.json'), 'utf8'));
+    for (const file of pythonMlAiManifest.files) {
+      assert(fs.statSync(path.join(pythonMlAi.path, file)).isFile(), `Unshipped Python ML/AI file: ${file}`);
+    }
+    assert.strictEqual(calculateModuleCharacterCount(pythonMlAi.path), pythonMlAiManifest.augment.characterCount);
+    assert.strictEqual(pythonMlAiMetadata.characterCount, pythonMlAiManifest.augment.characterCount);
+    assert.strictEqual(pythonMlAiMetadata.name, pythonMlAiManifest.name);
+    assert.strictEqual(pythonMlAiManifest.name, 'python-ml-ai-standards');
+    assert.notStrictEqual(pythonMlAiId, pythonId);
+    assert(command(['validate', pythonMlAiId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', pythonMlAiId, 'examples/llm_boundary.py', '--format', 'text']).stdout.includes('class FakeCompletionClient'));
   });
   const logs = [], errors = [];
   const originalLog = console.log, originalError = console.error;
@@ -410,6 +431,21 @@ async function verify(consumer, packageRoot) {
     assert(logs.join('\n').includes(`Manifest name: ${module.metadata.name}`));
     check(`GUI details/assets ${id}`, () => assert(logs.join('\n').includes(module.metadata.description)));
   }
+  await session([
+    { action: 'browse-modules' }, { moduleId: pythonMlAiId },
+    { asset: 'README.md' },
+    { asset: 'rules/03-data-preparation-and-splitting.md' },
+    { asset: 'examples/tabular_pipeline.py' },
+    { asset: 'examples/llm_boundary.py' },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI browses Python ML/AI documentation, rules, and examples as static content', () => {
+    for (const text of ['ID: coding-standards/python-ml-ai', 'Manifest name: python-ml-ai-standards',
+      '# Python ML and AI Coding Standards', 'Fit preprocessing inside the training boundary',
+      'estimator.fit(x_train, y_train)', 'class FakeCompletionClient']) {
+      assert(logs.join('\n').includes(text), `Missing static Python ML/AI content: ${text}`);
+    }
+  });
   const rustBeforeGui = read().modules;
   await session([
     { action: 'search' }, { searchTerm: ' rUsT-StAnDaRdS ' }, { linkNow: true },
@@ -750,7 +786,32 @@ async function verify(consumer, packageRoot) {
     if (id !== pythonId && read().modules.some(record => record.name === id)) command(['unlink', id]);
   }
   const unrelatedLinksBeforeGuiSelection = read().modules;
+  let pythonSearchChoices = [];
+  await session([
+    { action: 'search' }, { searchTerm: 'Python' }, { linkNow: true },
+    { selectedModules: [pythonId, pythonMlAiId] }, { confirm: false }, { action: 'exit' }
+  ], questions => {
+    const checkbox = questions.find(question => question.name === 'selectedModules');
+    if (checkbox) pythonSearchChoices = checkbox.choices
+      .filter(choice => choice.value === pythonId || choice.value === pythonMlAiId)
+      .map(choice => `${choice.name} ${choice.value}`);
+  });
+  check('installed GUI Python search distinguishes modules and cancellation writes nothing', () => {
+    assert(pythonSearchChoices.some(choice => choice.includes(pythonId)));
+    assert(pythonSearchChoices.some(choice => choice.includes(pythonMlAiId)));
+    assert.deepStrictEqual(read().modules, unrelatedLinksBeforeGuiSelection);
+  });
+  const pythonLinksBeforeMlAi = read().modules.filter(record => record.name === pythonId);
+  await session([
+    { action: 'search' }, { searchTerm: 'Python' }, { linkNow: true },
+    { selectedModules: [pythonId, pythonMlAiId] }, { confirm: true }, { action: 'exit' }
+  ]);
+  check('installed GUI links the ML/AI Python ID and preserves the general Python link', () => {
+    assert.deepStrictEqual(read().modules.filter(record => record.name === pythonId), pythonLinksBeforeMlAi);
+    assert.strictEqual(read().modules.filter(record => record.name === pythonMlAiId).length, 1);
+  });
   for (const id of requestedCodingStandards) {
+    if (id === pythonId || id === pythonMlAiId) continue; // The dedicated two-Python flow above covers prefix search and preserves both links.
     let selectable = false;
     const alreadyLinked = read().modules.some(record => record.name === id);
     await session([

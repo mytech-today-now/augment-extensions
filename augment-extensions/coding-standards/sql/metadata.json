@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "name": "sql-standards",
+  "displayName": "SQL Coding Standards",
+  "description": "Project-agnostic SQL guidance for dialect-aware query construction, secure parameter binding, schema changes, performance, transactions, and testing.",
+  "type": "coding-standards",
+  "language": "sql",
+  "tags": [
+    "sql",
+    "sql-standards",
+    "coding-standards",
+    "postgresql",
+    "postgres",
+    "mysql",
+    "mariadb",
+    "t-sql",
+    "sql-server",
+    "sqlite",
+    "oracle",
+    "query",
+    "parameterized-queries",
+    "injection",
+    "performance",
+    "ddl",
+    "transactions",
+    "testing"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 48896,
+  "lastUpdated": "2026-12-06",
+  "files": {
+    "rules": [
+      "style-and-formatting.md",
+      "dialect-awareness.md",
+      "query-construction.md",
+      "schema-and-ddl.md",
+      "security.md",
+      "performance.md",
+      "transactions-and-concurrency.md",
+      "error-handling-and-observability.md",
+      "testing-and-tooling.md"
+    ],
+    "examples": [
+      "README.md",
+      "basic-selects.sql",
+      "parameterized-queries.sql",
+      "schema-migrations.sql",
+      "dialect-notes.md"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md"
+    ]
+  }
+}

@@ -470,6 +470,27 @@ augx link coding-standards/rust
 augx link coding-standards/spring
 ```
 
+### SQL Coding Standards
+- **Module**: `coding-standards/sql`
+- **Version**: 1.0.0
+- **Character Count**: ~48,896
+- **Description**: Project-agnostic SQL guidance for dialect-aware query construction, secure parameter binding, schema changes, performance, transactions, and testing.
+- **Contents**:
+  - Dialect awareness
+  - Error handling and observability
+  - Performance
+  - Query construction
+  - Schema and ddl
+  - Security
+  - Style and formatting
+  - Testing and tooling
+  - Transactions and concurrency
+
+**Usage**:
+```bash
+augx link coding-standards/sql
+```
+
 ### Swift Coding Standards
 - **Module**: `coding-standards/swift`
 - **Version**: 1.0.0
@@ -1043,10 +1064,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 61
-- **Coding Standards**: 28
+- **Total Modules**: 62
+- **Coding Standards**: 29
 - **Domain Rules**: 23
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,315,713
+- **Total Character Count**: ~4,364,609

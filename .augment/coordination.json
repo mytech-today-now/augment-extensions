@@ -5564,6 +5564,49 @@
         "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md"
       ],
       "dependencies": []
+    },
+    "bd-wsy6": {
+      "title": "Add first-class SQL coding standards module",
+      "status": "closed",
+      "relatedSpecs": [
+        "augment-extensions/spec",
+        "automatic-module-context",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".gitattributes",
+        "augment-extensions/coding-standards/sql/CHANGELOG.md",
+        "augment-extensions/coding-standards/sql/examples/basic-selects.sql",
+        "augment-extensions/coding-standards/sql/examples/dialect-notes.md",
+        "augment-extensions/coding-standards/sql/examples/parameterized-queries.sql",
+        "augment-extensions/coding-standards/sql/examples/README.md",
+        "augment-extensions/coding-standards/sql/examples/schema-migrations.sql",
+        "augment-extensions/coding-standards/sql/metadata.json",
+        "augment-extensions/coding-standards/sql/module.json",
+        "augment-extensions/coding-standards/sql/README.md",
+        "augment-extensions/coding-standards/sql/rules/dialect-awareness.md",
+        "augment-extensions/coding-standards/sql/rules/error-handling-and-observability.md",
+        "augment-extensions/coding-standards/sql/rules/performance.md",
+        "augment-extensions/coding-standards/sql/rules/query-construction.md",
+        "augment-extensions/coding-standards/sql/rules/schema-and-ddl.md",
+        "augment-extensions/coding-standards/sql/rules/security.md",
+        "augment-extensions/coding-standards/sql/rules/style-and-formatting.md",
+        "augment-extensions/coding-standards/sql/rules/testing-and-tooling.md",
+        "augment-extensions/coding-standards/sql/rules/transactions-and-concurrency.md",
+        "augment-extensions/coding-standards/sql/VERSION",
+        "cli/MODULES.md",
+        "modules.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/sql-module.test.ts"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -7558,7 +7601,8 @@
         "bd-xjv0",
         "bd-gvb6",
         "bd-w3s0",
-        "bd-o0cp"
+        "bd-o0cp",
+        "bd-wsy6"
       ],
       "governedBy": [
         "terminal-manager",
@@ -8565,7 +8609,8 @@
         "bd-w3s0",
         "bd-od50",
         "bd-o0cp",
-        "bd-min2"
+        "bd-min2",
+        "bd-wsy6"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -9835,7 +9880,8 @@
         "bd-gvb6",
         "bd-xump",
         "bd-w3s0",
-        "bd-o0cp"
+        "bd-o0cp",
+        "bd-wsy6"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9885,7 +9931,8 @@
         "bd-gvb6",
         "bd-xump",
         "bd-w3s0",
-        "bd-o0cp"
+        "bd-o0cp",
+        "bd-wsy6"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10390,7 +10437,8 @@
         "bd-0fyb",
         "bd-gvb6",
         "bd-w3s0",
-        "bd-o0cp"
+        "bd-o0cp",
+        "bd-wsy6"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -16412,6 +16460,268 @@
       ],
       "governedBy": [
         "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "tests/sql-module.test.ts": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec",
+        "automatic-module-context",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/CHANGELOG.md": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/metadata.json": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/module.json": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/README.md": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/VERSION": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/examples/basic-selects.sql": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/examples/dialect-notes.md": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/examples/parameterized-queries.sql": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/examples/README.md": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/examples/schema-migrations.sql": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/rules/dialect-awareness.md": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/rules/error-handling-and-observability.md": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/rules/performance.md": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/rules/query-construction.md": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/rules/schema-and-ddl.md": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/rules/security.md": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/rules/style-and-formatting.md": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/rules/testing-and-tooling.md": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/sql/rules/transactions-and-concurrency.md": {
+      "createdBy": "bd-wsy6",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
       ],
       "rulesApplied": [
         "module-development.md",

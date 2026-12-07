@@ -12,12 +12,13 @@ const awsId = 'coding-standards/aws';
 const azureId = 'coding-standards/azure';
 const googleCloudId = 'coding-standards/google-cloud';
 const cordovaId = 'coding-standards/cordova';
+const sqlId = 'coding-standards/sql';
 const aiDevelopmentId = 'domain-rules/ai-development';
 const pythonId = 'coding-standards/python';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
-  cordovaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css',
+  cordovaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
   'coding-standards/django', 'coding-standards/fortran', 'coding-standards/go', googleCloudId,
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
   'coding-standards/js', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
@@ -99,7 +100,7 @@ async function verify(consumer, packageRoot) {
   });
   const listed = check('recent canonical additions packaged and discoverable', () => JSON.parse(command(['list', '--json']).stdout));
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
-  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId]]) {
+  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
   }
   const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
@@ -366,6 +367,14 @@ async function verify(consumer, packageRoot) {
     for (const file of csharpManifest.files) assert(fs.statSync(path.join(csharp.path, file)).isFile(), `Unshipped C# file: ${file}`);
     assert.strictEqual(calculateModuleCharacterCount(csharp.path), csharpManifest.augment.characterCount);
     assert(command(['show', expected[6], 'rules/async-and-concurrency.md', '--format', 'text']).stdout.includes('# Async, cancellation and concurrency'));
+    command(['validate', sqlId]);
+    const sql = modules.find(m => m.fullName === sqlId);
+    assert(sql, 'Packaged SQL standards module was not discoverable');
+    const sqlManifest = JSON.parse(fs.readFileSync(path.join(sql.path, 'module.json'), 'utf8'));
+    for (const file of sqlManifest.files) assert(fs.statSync(path.join(sql.path, file)).isFile(), `Unshipped SQL file: ${file}`);
+    assert.strictEqual(calculateModuleCharacterCount(sql.path), sqlManifest.augment.characterCount);
+    assert(command(['show', sqlId, 'rules/security.md', '--format', 'text']).stdout.includes('Bind values'));
+    assert(command(['show', sqlId, 'examples/parameterized-queries.sql', '--format', 'text']).stdout.includes('sp_executesql'));
   });
   const logs = [], errors = [];
   const originalLog = console.log, originalError = console.error;
@@ -887,6 +896,7 @@ async function verify(consumer, packageRoot) {
     ['coding-standards/java', 'Review src/Client.java API design.'],
     ['coding-standards/jest', 'Review Jest fake timers and mocks.'],
     ['coding-standards/playwright', 'Review Playwright locators and browser assertions.'],
+    [sqlId, 'Review src/reports/monthly_query.sql parameter binding and query plan.'],
     [rustId, 'Review src/lib.rs ownership and error handling.'],
     [awsId, 'Review AWS IAM role permissions and SDK retry behavior.'],
     [googleCloudId, 'Review Google Cloud project IAM and workload identity federation.'],

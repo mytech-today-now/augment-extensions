@@ -329,6 +329,23 @@ augx link coding-standards/spring
 augx link coding-standards/python
 ```
 
+### SQL Coding Standards
+- **Module**: `coding-standards/sql`
+- **Version**: 1.0.0
+- **Character Count**: ~48,896
+- **Description**: Project-agnostic SQL guidance for dialect-aware query construction, secure parameter binding, schema changes, performance, transactions, and testing across PostgreSQL, MySQL/MariaDB, SQL Server, SQLite, and Oracle.
+- **Contents**: Nine flat rules, synchronized metadata, official vendor references, and static query, parameter binding, migration, and dialect examples. This complements `domain-rules/database`, which covers broader database design and data-system topics.
+
+**Usage**:
+
+```sh
+augx link coding-standards/sql
+augx show coding-standards/sql
+augx gui
+```
+
+Search SQL or a dialect name in the terminal manager. Linking this module supplies static language guidance and does not require or connect to a database.
+
 ### React Patterns
 - **Module**: `coding-standards/react`
 - **Version**: 1.0.0

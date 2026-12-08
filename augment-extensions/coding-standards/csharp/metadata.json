@@ -1,15 +1,15 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "name": "csharp-standards",
   "displayName": "C# Coding Standards",
-  "description": "Version-aware C# and .NET guidance for baselines, types, nullability, resource lifetime, async cancellation, LINQ, reliability, security, and testing, with runnable net10.0 examples.",
+  "description": "Version-aware C# and .NET guidance for baselines, types, nullability, resource lifetime, async cancellation, LINQ, reliability, security, and testing, with runnable net10.0 and net11.0 examples.",
   "type": "coding-standards",
   "language": "csharp",
   "tags": ["csharp", "c#", "c sharp", "c-sharp", "dotnet", ".net", "coding-standards", "nullable", "async", "linq", "testing", "security"],
   "compatibility": {
     "augmentMinVersion": "1.0.0"
   },
-  "characterCount": 49887,
+  "characterCount": 49924,
   "lastUpdated": "2026-12-08",
   "files": {
     "rules": [

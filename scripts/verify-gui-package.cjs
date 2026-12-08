@@ -115,6 +115,11 @@ async function verify(consumer, packageRoot) {
   const { discoverModules } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
   const csharpModule = discoverModules().find(module => module.fullName === expected[6]);
   assert(csharpModule, 'Packaged C# standards module was not discovered');
+  check('packaged C# examples cover .NET 10 and .NET 11', () => {
+    const project = fs.readFileSync(path.join(csharpModule.path, 'examples', 'CSharpExamples.csproj'), 'utf8');
+    assert(project.includes('<TargetFrameworks>net10.0;net11.0</TargetFrameworks>'));
+    assert(!project.includes('<LangVersion>'), 'Examples should follow each TFM language default');
+  });
   check('installed manager exposes every packaged module and every declared browse asset', () => {
     const packageIds = discoverModuleIds(path.join(packageRoot, 'augment-extensions'));
     const modules = filterModulesForGui(discoverModules());

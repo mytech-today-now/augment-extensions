@@ -2,34 +2,32 @@
 
 ## Overview
 
-Version-aware, language-focused guidance for C# and .NET projects: baselines,
-types and APIs, nullability, resource lifetime, asynchronous work, collections,
-reliability, security, testing and tooling. This static Augx module provides
-readable rules and complete dependency-free examples. It does not install an SDK,
-enforce analyzers or execute code when linked, browsed, exported or mirrored.
+Version-aware C# and .NET guidance for baselines, APIs, nullability, resource
+lifetime, async work, collections, reliability, security and testing. Includes
+dependency-free examples; linking or browsing does not install an SDK, enforce
+analyzers or run code.
 
 Canonical ID: `coding-standards/csharp`. Manifest name: `csharp-standards`.
-Version: 1.1.0. C++, C and Q# have separate modules and independent links.
+Version: 1.2.0. C++, C and Q# have separate modules and independent links.
 Search spellings C#, csharp, C sharp and c-sharp are metadata tags, not alternative
 filesystem identities. No framework/workload is a mandatory dependency.
 
 ## Key Benefits
 
-- Inspect actual targets before recommending newer syntax or runtime APIs.
-- Express ownership, nullable contracts and cancellation with testable outcomes.
-- Reuse one rule set through CLI, terminal GUI, context refresh and tool exports.
-- Build/run complete examples without an external test package.
+- Match syntax and APIs to actual project targets.
+- Define ownership, nullability, cancellation and observable outcomes.
+- Use the same guidance in Augx CLI, GUI, context refresh and exports.
 
 ## Supported baselines
 
 Rules follow configured SDKs, target frameworks, language versions and analyzer
 policy, including constrained .NET Framework projects. The SDK builds code, a
 runtime executes it, a TFM selects APIs, LangVersion selects syntax, and .NET
-Standard defines shared APIs rather than a runtime. At the 2026-12-08 review,
-.NET 10 was a supported LTS release and .NET 8 had reached end of support. Check
-the current support policy when selecting a target. Examples use net10.0/C# 14
-as a teaching baseline, not a consumer minimum, and are not tested for .NET
-Framework. ASP.NET Core, EF Core, WPF, Unity, MAUI and Native AOT are conditional.
+Standard defines shared APIs rather than a runtime. At review on 2026-12-08,
+.NET 10 LTS and .NET 11 STS were supported through November 2028. Examples
+multi-target net10.0/C# 14 and net11.0/C# 15 using TFM language defaults. This is
+a teaching baseline, not a consumer minimum; .NET Framework is not tested.
+ASP.NET Core, EF Core, WPF, Unity, MAUI and Native AOT remain conditional.
 
 ## Installation
 
@@ -51,14 +49,12 @@ configuration when needed. For checkout validation after `npm run build`, use
 
 ## Usage in the terminal GUI
 
-Run `augx gui` in the consuming project, or `augx gui --project <directory>`.
-Search C#, csharp, C sharp, c-sharp, .NET or dotnet; browse the README, rules and
-examples. Select the canonical ID, review it, then confirm to save the link.
-Declining cancels. Search filters displayed choices; unlinking C# preserves
-unrelated modules and settings. Exports (`augx export --target all`) and mirrors
-(`augx link coding-standards/csharp --mirror cursor,windsurf`) are opt-in.
-Hand-edited targets retain ownership protection. Linking alone does not install
-a context-refresh hook or prove that a host loaded the rules.
+Run `augx gui` or `augx gui --project <directory>`. Search C#, csharp, C sharp,
+c-sharp, .NET or dotnet; browse the README, rules and examples. Confirm to link;
+declining cancels. Link and unlink preserve unrelated modules and settings.
+Exports (`augx export --target all`) and mirrors are opt-in, and hand-edited
+targets retain ownership protection. Linking alone does not install a hook or
+prove that a host loaded the rules.
 
 ## Contents
 
@@ -79,14 +75,14 @@ Rules stay flat because the loader does not recurse into rule subdirectories.
 
 ## Character Count
 
-49887 characters across all module files, including manifests and this README,
+49924 characters across all module files, including manifests and this README,
 computed using calculateModuleCharacterCount. This is a self-inclusive UTF-16
 string-length count, not bytes or only the loaded rules. LF checkout attributes
 keep it stable; counts must be recomputed to a fixed point after content changes.
 
 ## Version
 
-1.1.0, versioned independently of the Augx CLI.
+1.2.0, versioned independently of the Augx CLI.
 
 ## References
 

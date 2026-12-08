@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 - 2026-12-08
+
+- Added net11.0/C# 15 alongside net10.0/C# 14 in multi-target examples.
+- Documented current LTS/STS support and target-specific offline pack needs.
+- Added source and packaged assertions for both declared target frameworks.
+
 ## 1.1.0 - 2026-12-08
 
 - Added support-lifecycle guidance and clarified unset versus explicit default

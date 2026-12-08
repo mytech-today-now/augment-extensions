@@ -202,7 +202,8 @@
         "bd-w3s0",
         "bd-o0cp",
         "bd-zbfb",
-        "bd-zqd8"
+        "bd-zqd8",
+        "bd-nw54"
       ],
       "relatedRules": [
         "module-development.md",
@@ -5853,6 +5854,36 @@
         "tests/csharp-module.test.ts"
       ],
       "dependencies": []
+    },
+    "bd-nw54": {
+      "title": "Cover .NET 10 and .NET 11 in C# standards examples",
+      "status": "closed",
+      "relatedSpecs": [
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "augment-extensions/coding-standards/csharp/CHANGELOG.md",
+        "augment-extensions/coding-standards/csharp/README.md",
+        "augment-extensions/coding-standards/csharp/examples/CSharpExamples.csproj",
+        "augment-extensions/coding-standards/csharp/examples/README.md",
+        "augment-extensions/coding-standards/csharp/metadata.json",
+        "augment-extensions/coding-standards/csharp/module.json",
+        "augment-extensions/coding-standards/csharp/rules/baselines-and-organization.md",
+        "augment-extensions/coding-standards/csharp/rules/testing-and-tooling.md",
+        "cli/MODULES.md",
+        "modules.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/csharp-module.test.ts"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -6000,7 +6031,8 @@
       "createdBy": "bd-1d5q",
       "modifiedBy": [
         "bd-1d5q",
-        "bd-zqd8"
+        "bd-zqd8",
+        "bd-nw54"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6049,7 +6081,8 @@
       "createdBy": "bd-1d5q",
       "modifiedBy": [
         "bd-1d5q",
-        "bd-zqd8"
+        "bd-zqd8",
+        "bd-nw54"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6135,7 +6168,8 @@
       "createdBy": "bd-1d5q",
       "modifiedBy": [
         "bd-1d5q",
-        "bd-zqd8"
+        "bd-zqd8",
+        "bd-nw54"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6167,7 +6201,8 @@
       "createdBy": "bd-1d5q",
       "modifiedBy": [
         "bd-1d5q",
-        "bd-zqd8"
+        "bd-zqd8",
+        "bd-nw54"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6183,7 +6218,8 @@
       "createdBy": "bd-1d5q",
       "modifiedBy": [
         "bd-1d5q",
-        "bd-zqd8"
+        "bd-zqd8",
+        "bd-nw54"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6213,7 +6249,8 @@
       "createdBy": "bd-1d5q",
       "modifiedBy": [
         "bd-1d5q",
-        "bd-zqd8"
+        "bd-zqd8",
+        "bd-nw54"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6271,7 +6308,8 @@
       "createdBy": "bd-1d5q",
       "modifiedBy": [
         "bd-1d5q",
-        "bd-zqd8"
+        "bd-zqd8",
+        "bd-nw54"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6301,7 +6339,8 @@
       "createdBy": "bd-1d5q",
       "modifiedBy": [
         "bd-1d5q",
-        "bd-zqd8"
+        "bd-zqd8",
+        "bd-nw54"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6317,7 +6356,8 @@
       "createdBy": "bd-1d5q",
       "modifiedBy": [
         "bd-1d5q",
-        "bd-zqd8"
+        "bd-zqd8",
+        "bd-nw54"
       ],
       "governedBy": [
         "terminal-manager"
@@ -7874,7 +7914,8 @@
         "bd-wsy6",
         "bd-zbfb",
         "bd-ff0v",
-        "bd-zqd8"
+        "bd-zqd8",
+        "bd-nw54"
       ],
       "governedBy": [
         "terminal-manager",
@@ -8886,7 +8927,8 @@
         "bd-wsy6",
         "bd-zbfb",
         "bd-ff0v",
-        "bd-zqd8"
+        "bd-zqd8",
+        "bd-nw54"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -9492,7 +9534,8 @@
         "bd-min2",
         "bd-zbfb",
         "bd-ff0v",
-        "bd-zqd8"
+        "bd-zqd8",
+        "bd-nw54"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10171,7 +10214,8 @@
         "bd-wsy6",
         "bd-zbfb",
         "bd-ff0v",
-        "bd-zqd8"
+        "bd-zqd8",
+        "bd-nw54"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10226,7 +10270,8 @@
         "bd-wsy6",
         "bd-zbfb",
         "bd-ff0v",
-        "bd-zqd8"
+        "bd-zqd8",
+        "bd-nw54"
       ],
       "governedBy": [
         "augment-extensions/spec",

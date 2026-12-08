@@ -1,54 +1,50 @@
 # Executable C# examples
 
-Baseline: .NET 10 SDK/reference packs, net10.0 runtime and C# 14. This is an
-examples-only baseline, not a consumer minimum. Check the current support policy
-before selecting a project target. It requires no NuGet packages, test SDK,
-workloads, network services or provider keys. NuGet.Config
-clears package feeds; restore uses the SDK's installed reference packs. An SDK
-without the net10.0 reference pack cannot restore this project offline. Use a
-compatible SDK rather than enabling a feed without review.
+The project targets net10.0/C# 14 and net11.0/C# 15, with `LangVersion` unset so
+each TFM selects its compatible default. These are teaching targets, not consumer
+minimums; see the baseline rule for support lifecycle guidance. Use SDK 10+ with
+net10.0 packs or SDK 11+ with net11.0 packs. Building both offline needs SDK 11+
+and both reference packs because NuGet.Config clears package feeds. No packages,
+test SDK, workloads or services are required. SDK 8+ supports the artifacts option.
 
-From the Augx repository root:
+From the Augx repository root, build both targets and run the verification
+harness and valid input on each output:
 
 ```sh
 dotnet --info
 dotnet build augment-extensions/coding-standards/csharp/examples/CSharpExamples.csproj -c Release --artifacts-path test-artifacts/csharp-build
-dotnet test-artifacts/csharp-build/bin/CSharpExamples/release/CSharpExamples.dll --verify
-dotnet test-artifacts/csharp-build/bin/CSharpExamples/release/CSharpExamples.dll 42
+dotnet test-artifacts/csharp-build/bin/CSharpExamples/release_net10.0/CSharpExamples.dll --verify
+dotnet test-artifacts/csharp-build/bin/CSharpExamples/release_net10.0/CSharpExamples.dll 42
+dotnet test-artifacts/csharp-build/bin/CSharpExamples/release_net11.0/CSharpExamples.dll --verify
+dotnet test-artifacts/csharp-build/bin/CSharpExamples/release_net11.0/CSharpExamples.dll 42
 ```
 
-The final two commands print `verification passed` and
-`quantity=42 total=42 releases=1`, respectively, with exit 0. Use an absolute
-artifacts path when invoking from another directory, and quote paths with spaces.
-All generated files, including obj, belong outside this shipped directory. Do
-not run a bare build that creates bin/obj beside these examples. The .NET 8 SDK
-introduced the artifacts option; building this project needs the net10.0
-reference pack. No root global.json is imposed on Augx users.
+For each target, `--verify` prints `verification passed`; input `42` prints
+`quantity=42 total=42 releases=1`. To build one framework, pass
+`--framework net10.0` or `--framework net11.0`. Replace the TFM portion of the
+output directory in the run commands when using a different artifacts path.
+
+Run these rejection cases against each TFM output, replacing `<TFM>` with
+`net10.0` and then `net11.0`:
 
 ```sh
-dotnet test-artifacts/csharp-build/bin/CSharpExamples/release/CSharpExamples.dll invalid
-dotnet test-artifacts/csharp-build/bin/CSharpExamples/release/CSharpExamples.dll 1001
+dotnet test-artifacts/csharp-build/bin/CSharpExamples/release_<TFM>/CSharpExamples.dll invalid
+dotnet test-artifacts/csharp-build/bin/CSharpExamples/release_<TFM>/CSharpExamples.dll 1001
 ```
 
-Both expected-failure commands return 2 and print `rejected releases=1` to
-stderr. Do not combine them in an unchecked script that treats a nonzero exit as
-a passing test. No argument returns 2 with usage. The harness throws and exits
-nonzero for unexpected behavior in both Debug and Release builds. Run the
-executable with `--verify`; `dotnet test` is not its verification entry point.
+Each returns 2 and prints `rejected releases=1` to stderr. No argument returns
+2 with usage. Do not treat nonzero as success without checking the expected
+result. This executable harness, not `dotnet test`, is the verification entry
+point; unexpected behavior throws and exits nonzero in Debug and Release.
 
-- [Quantity.cs](Quantity.cs): immutable value contract, null/format/range parsing,
-  explicit equality and hashing.
-- [BatchReader.cs](BatchReader.cs): owned reader factory, async cancellation,
-  cleanup on every acquired-resource path, one-pass LINQ summary and checked sum.
-- [Program.cs](Program.cs): complete command entry point, truthful failure status
-  and a tracking reader. No raw rejected input is logged.
-- [Verification.cs](Verification.cs): boundary rejection, constructor invariant,
-  hash lookup, success/failure cleanup, pre-cancellation without acquisition,
-  signalled cancellation during an awaited read, single enumeration, empty data
-  and overflow. Its timeouts detect a hang; they do not schedule the cancellation.
+- [Quantity.cs](Quantity.cs): immutable value, parsing, range and equality.
+- [BatchReader.cs](BatchReader.cs): owned reader, cancellation, cleanup and
+  checked summary.
+- [Program.cs](Program.cs): command entry point, failure status and test reader.
+- [Verification.cs](Verification.cs): boundaries, cleanup, cancellation,
+  enumeration, empty input and overflow.
 
-The reader abstraction is an in-memory demonstration. It does not establish
-filesystem durability, network cancellation, multithreaded race freedom, or
-framework integration. IAsyncDisposable guidance is in the rules; TextReader
-owns synchronous cleanup here, so these examples use using rather than inventing
-an async disposal implementation.
+The reader is an in-memory demonstration. It does not prove filesystem
+durability, network cancellation, race freedom or framework integration.
+TextReader owns synchronous cleanup here, so the sample uses `using`; it does
+not invent an async disposal implementation.

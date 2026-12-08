@@ -21,10 +21,10 @@ Use `augx gui` to search canonical module metadata, inspect guidance and templat
 
 ### C# Coding Standards
 - **Module**: `coding-standards/csharp`
-- **Version**: 1.1.0
-- **Character Count**: ~49,887
-- **Description**: Version-aware C# and .NET guidance for baselines, types, nullability, resource lifetime, async cancellation, LINQ, reliability, security, and testing, with runnable net10.0 examples.
-- **Contents**: Eight flat rules, synchronized metadata, changelog, complete net10.0/C# 14 examples and a dependency-free behavior harness.
+- **Version**: 1.2.0
+- **Character Count**: ~49,924
+- **Description**: Version-aware C# and .NET guidance for baselines, types, nullability, resource lifetime, async cancellation, LINQ, reliability, security, and testing, with runnable net10.0 and net11.0 examples.
+- **Contents**: Eight flat rules, synchronized metadata, changelog, complete net10.0/C# 14 and net11.0/C# 15 examples and a dependency-free behavior harness.
 
 **Usage**:
 

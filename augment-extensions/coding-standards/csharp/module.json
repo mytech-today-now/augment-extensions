@@ -1,8 +1,8 @@
 {
   "name": "csharp-standards",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "displayName": "C# Coding Standards",
-  "description": "Version-aware C# and .NET guidance for baselines, types, nullability, resource lifetime, async cancellation, LINQ, reliability, security, and testing, with runnable net10.0 examples.",
+  "description": "Version-aware C# and .NET guidance for baselines, types, nullability, resource lifetime, async cancellation, LINQ, reliability, security, and testing, with runnable net10.0 and net11.0 examples.",
   "type": "coding-standards",
   "author": "Augment Extensions",
   "license": "MIT",
@@ -31,7 +31,7 @@
   ],
   "dependencies": [],
   "augment": {
-    "characterCount": 49887,
+    "characterCount": 49924,
     "priority": "high",
     "category": "coding-standards",
     "language": "csharp"

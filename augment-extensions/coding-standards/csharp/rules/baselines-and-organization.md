@@ -39,12 +39,16 @@ declarations arrived in C# 8; record classes in C# 9; file-scoped namespaces
 and record structs in C# 10; required members in C# 11; collection expressions
 in C# 12. These features do not mandate migration.
 
-The runnable examples deliberately declare a fixed teaching baseline:
+The runnable examples cover net10.0 and net11.0. Leave `LangVersion` unset so
+each TFM selects its matching stable language version: C# 14 for net10.0 and
+C# 15 for net11.0. At review on 2026-12-08 both targets were supported; .NET 10
+is LTS and .NET 11 is STS, with both support windows through November 2028.
+
+The multi-target project declares:
 
 ```xml
 <PropertyGroup>
-  <TargetFramework>net10.0</TargetFramework>
-  <LangVersion>14.0</LangVersion>
+  <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
   <Nullable>enable</Nullable>
 </PropertyGroup>
 ```

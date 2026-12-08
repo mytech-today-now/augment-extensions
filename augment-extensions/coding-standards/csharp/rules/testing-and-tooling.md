@@ -36,14 +36,16 @@ For this module, from the Augx repository root:
 
 ```sh
 dotnet build augment-extensions/coding-standards/csharp/examples/CSharpExamples.csproj -c Release --artifacts-path test-artifacts/csharp-build
-dotnet test-artifacts/csharp-build/bin/CSharpExamples/release/CSharpExamples.dll --verify
+dotnet test-artifacts/csharp-build/bin/CSharpExamples/release_net10.0/CSharpExamples.dll --verify
+dotnet test-artifacts/csharp-build/bin/CSharpExamples/release_net11.0/CSharpExamples.dll --verify
 ```
 
-The artifacts option requires SDK 8 or later. This project requires a compatible
-.NET 10 SDK and net10.0 reference pack to build, then a .NET 10 runtime to execute
-unless explicitly published self-contained through a separately reviewed
-workflow. See the example README for additional commands and the offline NuGet
-configuration. Normal Augx commands do not run these steps.
+The artifacts option requires SDK 8 or later. Use SDK 10+ with net10.0 packs and
+SDK 11+ with net11.0 packs; building both offline requires SDK 11+ and both packs.
+Build one target with `--framework net10.0` or `--framework net11.0` when only its
+pack is available. Execute each framework-specific output with its matching runtime.
+Self-contained publishing is outside this example's scope. See its README for
+commands. Normal Augx commands do not build or run examples.
 
 ## Scope portability evidence honestly
 

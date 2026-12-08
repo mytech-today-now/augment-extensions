@@ -203,7 +203,8 @@
         "bd-o0cp",
         "bd-zbfb",
         "bd-zqd8",
-        "bd-nw54"
+        "bd-nw54",
+        "bd-pcet"
       ],
       "relatedRules": [
         "module-development.md",
@@ -330,7 +331,8 @@
         "augment-extensions/coding-standards/python-ml-ai/rules/05-llm-inference-and-retrieval.md",
         "augment-extensions/coding-standards/python-ml-ai/rules/06-testing-serving-and-monitoring.md",
         "augment-extensions/coding-standards/python-ml-ai/rules/07-security-privacy-and-supply-chain.md",
-        "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/specs/terminal-manager/spec.md"
+        "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/specs/terminal-manager/spec.md",
+        "ai-prompts/angular.md"
       ],
       "dependencies": []
     },
@@ -5882,6 +5884,23 @@
         "modules.md",
         "scripts/verify-gui-package.cjs",
         "tests/csharp-module.test.ts"
+      ],
+      "dependencies": []
+    },
+    "bd-pcet": {
+      "title": "Draft Angular coding-standards module implementation prompt",
+      "status": "closed",
+      "relatedSpecs": [
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "ai-prompts/angular.md"
       ],
       "dependencies": []
     }
@@ -17536,6 +17555,19 @@
         "no-em-dash.md",
         "character-count-management.md",
         "coordination-system.md"
+      ]
+    },
+    "ai-prompts/angular.md": {
+      "createdBy": "bd-pcet",
+      "modifiedBy": [
+        "bd-pcet"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
       ]
     }
   }

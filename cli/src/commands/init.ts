@@ -217,31 +217,28 @@ export async function initCommand(options: InitOptions, integrationArgs = option
     const augmentDir = path.join(process.cwd(), '.augment');
     const extensionsConfig = path.join(augmentDir, 'extensions.json');
     const hasExistingConfig = fs.existsSync(extensionsConfig);
-    const needsPromptSupport = (!options.yes && hasExistingConfig) || (!options.yes && options.optionalRules !== false);
-    const promptApi = needsPromptSupport || !options.yes ? await getInteractivePrompt() : null;
-
-    if (needsPromptSupport && !promptApi) {
-      console.log(chalk.yellow(INIT_PROMPT_UNAVAILABLE_MESSAGE));
-      await runJevInitOnboarding(null, process.cwd());
-      return;
-    }
+    const promptApi = options.yes ? null : await getInteractivePrompt();
 
     let overwriteExistingConfig = false;
     if (hasExistingConfig && !options.yes) {
-      const { overwrite } = await promptApi!.prompt([
-        {
-          type: 'confirm',
-          name: 'overwrite',
-          message: 'Augment Extensions already initialized. Overwrite?',
-          default: false
-        }
-      ]);
+      if (!promptApi) {
+        console.log(chalk.gray('Existing extensions.json was retained because overwrite confirmation is unavailable.'));
+      } else {
+        const { overwrite } = await promptApi.prompt([
+          {
+            type: 'confirm',
+            name: 'overwrite',
+            message: 'Augment Extensions already initialized. Overwrite?',
+            default: false
+          }
+        ]);
 
-      if (!overwrite) {
-        console.log(chalk.yellow('Initialization cancelled.'));
-        return;
+        if (!overwrite) {
+          console.log(chalk.yellow('Initialization cancelled.'));
+          return;
+        }
+        overwriteExistingConfig = true;
       }
-      overwriteExistingConfig = true;
     } else if (hasExistingConfig) {
       console.log(chalk.gray('Existing extensions.json was retained (--yes does not overwrite project configuration).'));
     }

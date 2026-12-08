@@ -346,7 +346,8 @@
         "bd-veui",
         "bd-hufl",
         "bd-2zfk",
-        "bd-hf3s"
+        "bd-hf3s",
+        "bd-e07m"
       ],
       "relatedRules": [
         "module-development.md",
@@ -387,7 +388,8 @@
         "scripts/verify-decision-chat-hosts.cjs",
         "scripts/verify-decision-package.cjs",
         "tests/decision-chat.test.ts",
-        "tests/gui-decision.test.ts"
+        "tests/gui-decision.test.ts",
+        "cli/src/commands/init.ts"
       ],
       "dependencies": []
     },
@@ -5769,6 +5771,22 @@
         "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/tasks.md",
         "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/specs/coding-standards/python-ml-ai/spec.md",
         "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/specs/terminal-manager/spec.md"
+      ],
+      "dependencies": []
+    },
+    "bd-e07m": {
+      "title": "Continue augx init when Jev is skipped",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/decision-layer"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "cli/src/commands/init.ts",
+        ".augment/coordination.json"
       ],
       "dependencies": []
     }

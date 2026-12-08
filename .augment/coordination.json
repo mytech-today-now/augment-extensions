@@ -982,7 +982,15 @@
         "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/proposal.md",
         "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/design.md",
         "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/specs/mcp-config-integrity/spec.md",
-        "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/tasks.md"
+        "openspec/changes/archive/2026-12-02-mcp-add-argv-tokenization/tasks.md",
+        "cli/src/utils/mcp-http.ts",
+        "tests/integration/mcp-http.test.ts",
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/proposal.md",
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/design.md",
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/tasks.md",
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/specs/mcp-transport/spec.md",
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/specs/mcp-config-integrity/spec.md",
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/specs/mcp-wrapper-safety/spec.md"
       ],
       "dependencies": []
     },
@@ -1070,7 +1078,17 @@
         "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/design.md",
         "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/specs/mcp-wrapper-safety/spec.md",
         "openspec/changes/archive/2026-12-01-mcp-wrapper-safety/tasks.md",
-        "openspec/specs/mcp-wrapper-safety/spec.md"
+        "openspec/specs/mcp-wrapper-safety/spec.md",
+        "README.md",
+        "cli/src/cli.ts",
+        "cli/src/utils/mcp-http.ts",
+        "tests/integration/mcp-http.test.ts",
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/proposal.md",
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/design.md",
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/tasks.md",
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/specs/mcp-transport/spec.md",
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/specs/mcp-config-integrity/spec.md",
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/specs/mcp-wrapper-safety/spec.md"
       ],
       "dependencies": []
     },
@@ -1903,6 +1921,35 @@
         "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/tasks.md",
         "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/specs/coding-standards/python-ml-ai/spec.md",
         "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/specs/terminal-manager/spec.md"
+      ],
+      "dependencies": []
+    },
+    "mcp-transport": {
+      "path": "openspec/specs/mcp-transport/spec.md",
+      "status": "active",
+      "relatedTasks": [],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        "README.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/mcp.ts",
+        "cli/src/commands/__tests__/mcp.test.ts",
+        "cli/src/__tests__/cli.test.ts",
+        "cli/src/utils/mcp-http.ts",
+        "cli/src/utils/mcp-integration.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "tests/integration/mcp-http.test.ts",
+        "openspec/specs/mcp-transport/spec.md",
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/proposal.md",
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/design.md",
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/tasks.md",
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/specs/mcp-transport/spec.md",
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/specs/mcp-config-integrity/spec.md",
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/specs/mcp-wrapper-safety/spec.md"
       ],
       "dependencies": []
     }

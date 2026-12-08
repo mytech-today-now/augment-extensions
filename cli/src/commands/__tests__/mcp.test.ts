@@ -106,6 +106,19 @@ describe('MCP Commands', () => {
       expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('No MCP servers'));
     });
 
+    it('shows HTTP transport and a query-free endpoint in text output', async () => {
+      (mcpIntegration.loadMCPConfigs as jest.Mock).mockReturnValue([
+        { name: 'remote', transport: 'http', url: 'https://mcp.example.test/mcp?region=private-value' },
+      ]);
+
+      await mcpCommands.mcpListCommand();
+
+      const output = consoleLogSpy.mock.calls.map(([value]) => String(value)).join('\n');
+      expect(output).toContain('Transport: http');
+      expect(output).toContain('https://mcp.example.test/mcp');
+      expect(output).not.toContain('private-value');
+    });
+
     it('should output JSON when --json flag is used', async () => {
       const mockConfigs = [
         {
@@ -121,6 +134,31 @@ describe('MCP Commands', () => {
       await mcpCommands.mcpListCommand({ json: true });
 
       expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('"name": "test-server"'));
+    });
+
+    it('omits env values and HTTP query strings from JSON output', async () => {
+      (mcpIntegration.loadMCPConfigs as jest.Mock).mockReturnValue([
+        {
+          name: 'remote',
+          transport: 'http',
+          url: 'https://mcp.example.test/tools?region=private-value',
+        },
+        {
+          name: 'local',
+          command: 'node',
+          transport: 'stdio',
+          env: { TOKEN: 'private-env-value' },
+        },
+      ]);
+
+      await mcpCommands.mcpListCommand({ json: true });
+
+      const output = consoleLogSpy.mock.calls.map(([value]) => String(value)).join('\n');
+      expect(output).toContain('https://mcp.example.test/tools');
+      expect(output).not.toContain('private-value');
+      expect(output).not.toContain('private-env-value');
+      expect(output).not.toContain('"env"');
+      expect(output).not.toContain('"command"');
     });
   });
 
@@ -155,6 +193,64 @@ describe('MCP Commands', () => {
         args: ['C:\\Program Files\\server.js', '--flag', '', 'a & b', '|', '$HOME'],
         env: { SERVER_MODE: 'safe' }
       }));
+    });
+
+    it('adds an HTTP server without a process command and reports a sanitized endpoint', async () => {
+      (mcpIntegration.addMCPServer as jest.Mock).mockImplementation();
+
+      await mcpCommands.mcpAddCommand('remote', undefined, {
+        transport: 'http',
+        url: 'https://mcp.example.test/tools?region=private-value',
+      });
+
+      expect(mcpIntegration.addMCPServer).toHaveBeenCalledWith({
+        name: 'remote',
+        transport: 'http',
+        url: 'https://mcp.example.test/tools?region=private-value',
+      });
+      const output = consoleLogSpy.mock.calls.map(([value]) => String(value)).join('\n');
+      expect(output).toContain('https://mcp.example.test/tools');
+      expect(output).not.toContain('private-value');
+    });
+
+    it('rejects missing or unsafe HTTP endpoints without saving', async () => {
+      for (const url of [
+        undefined,
+        'file:///tmp/mcp',
+        'https://user:password@mcp.example.test/mcp',
+        'https://mcp.example.test/mcp?access_token=private-value',
+        'https://mcp.example.test/mcp?X-Api-Key=private-value',
+        'https://mcp.example.test/mcp?X-Goog-Signature=private-value',
+      ]) {
+        jest.clearAllMocks();
+        await mcpCommands.mcpAddCommand('remote', undefined, { transport: 'http', url });
+        expect(mcpIntegration.addMCPServer).not.toHaveBeenCalled();
+        expect(processExitSpy).toHaveBeenCalledWith(1);
+      }
+      const diagnostic = consoleErrorSpy.mock.calls.map(([value]) => String(value)).join('\n');
+      expect(diagnostic).not.toContain('private-value');
+      expect(diagnostic).not.toContain('access_token');
+    });
+
+    it('rejects HTTP process options without saving', async () => {
+      await mcpCommands.mcpAddCommand('remote', 'node', {
+        transport: 'http',
+        url: 'https://mcp.example.test/mcp',
+      });
+
+      expect(mcpIntegration.addMCPServer).not.toHaveBeenCalled();
+      expect(consoleErrorSpy).toHaveBeenCalledWith(
+        'HTTP transport does not accept a process command, --args, or --env.'
+      );
+      expect(processExitSpy).toHaveBeenCalledWith(1);
+    });
+
+    it.each(['websocket', ''])('rejects unsupported transport value %s before saving', async (transport) => {
+      await mcpCommands.mcpAddCommand('remote', undefined, { transport });
+
+      expect(mcpIntegration.addMCPServer).not.toHaveBeenCalled();
+      expect(consoleErrorSpy).toHaveBeenCalledWith('MCP transport must be stdio or http.');
+      expect(processExitSpy).toHaveBeenCalledWith(1);
     });
 
     it('rejects unterminated arguments before saving and preserves an existing registration', async () => {
@@ -265,21 +361,6 @@ describe('MCP Commands', () => {
         cwdSpy.mockRestore();
         fs.rmSync(repoRoot, { recursive: true, force: true });
       }
-    });
-
-    it('should reject HTTP transport with a clear message', async () => {
-      (mcpIntegration.addMCPServer as jest.Mock).mockImplementation(() => {
-        throw new Error('HTTP transport is not yet supported, use stdio');
-      });
-
-      await mcpCommands.mcpAddCommand('new-server', 'node server.js', {
-        transport: 'http' as any
-      });
-
-      expect(consoleErrorSpy).toHaveBeenCalledWith(
-        expect.stringContaining('Error adding MCP server: HTTP transport is not yet supported, use stdio')
-      );
-      expect(processExitSpy).toHaveBeenCalledWith(1);
     });
 
     it('should handle add errors', async () => {
@@ -424,28 +505,41 @@ describe('MCP Commands', () => {
       const mockResult = { success: true, data: 'result' };
       (mcpIntegration.executeMCPCommand as jest.Mock).mockResolvedValue(mockResult);
 
-      await mcpCommands.mcpExecCommand('test-server', 'test-tool', { args: '{"param": "value"}' });
+      await mcpCommands.mcpExecCommand('test-server', 'test-tool', { args: '{"token": "private-value"}' });
 
       expect(mcpIntegration.executeMCPCommand).toHaveBeenCalledWith(
         'test-server',
         'test-tool',
-        { param: 'value' }
+        { token: 'private-value' }
       );
       expect(consoleLogSpy).toHaveBeenCalled();
+      expect(consoleLogSpy.mock.calls.map(([value]) => String(value)).join('\n')).not.toContain('private-value');
+    });
+
+    it('reports malformed JSON arguments without echoing request content', async () => {
+      const sensitiveInput = '{"token":"private-value", broken';
+
+      await mcpCommands.mcpExecCommand('test-server', 'test-tool', { args: sensitiveInput });
+
+      expect(mcpIntegration.executeMCPCommand).not.toHaveBeenCalled();
+      const output = consoleErrorSpy.mock.calls.map(([value]) => String(value)).join('\n');
+      expect(output).toContain('MCP tool arguments must be valid JSON.');
+      expect(output).not.toContain('private-value');
+      expect(processExitSpy).toHaveBeenCalledWith(1);
     });
   });
 
   describe('mcpDiscoverCommand', () => {
     it('should surface discovery errors clearly', async () => {
       (mcpIntegration.discoverMCPTools as jest.Mock).mockRejectedValue(
-        new Error('HTTP transport is not yet supported, use stdio')
+        new Error('MCP HTTP request failed (ECONNREFUSED).')
       );
 
       await mcpCommands.mcpDiscoverCommand('legacy-server');
 
       expect(mcpIntegration.discoverMCPTools).toHaveBeenCalledWith('legacy-server');
       expect(consoleErrorSpy).toHaveBeenCalledWith(
-        expect.stringContaining('Error discovering tools: HTTP transport is not yet supported, use stdio')
+        expect.stringContaining('Error discovering tools: MCP HTTP request failed (ECONNREFUSED).')
       );
       expect(processExitSpy).toHaveBeenCalledWith(1);
     });

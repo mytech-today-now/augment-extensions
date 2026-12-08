@@ -24,6 +24,12 @@ import {
   UNSUPPORTED_MCP_TRANSPORT_MESSAGE,
   MCPServerConfig
 } from '../utils/mcp-integration';
+import {
+  MCP_HTTP_ENDPOINT_INVALID_MESSAGE,
+  MCP_HTTP_PROCESS_OPTIONS_MESSAGE,
+  formatMCPHttpEndpoint,
+  parseMCPHttpEndpoint
+} from '../utils/mcp-http';
 import { parseSkillCliArguments } from '../utils/skill-system';
 
 const MCP_ADD_UNTERMINATED_QUOTE_MESSAGE =
@@ -32,6 +38,8 @@ const MCP_ADD_INVALID_ENV_MESSAGE =
   'MCP server not added: --env must be a JSON object with string values.';
 const MCP_ADD_NOT_SAVED_MESSAGE =
   'MCP server was not saved; the existing configuration was retained.';
+const MCP_EXEC_INVALID_ARGS_MESSAGE =
+  'MCP tool arguments must be valid JSON.';
 
 function formatError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -190,12 +198,15 @@ export async function mcpListCommand(options: { json?: boolean } = {}): Promise<
 
     if (configs.length === 0) {
       console.log(chalk.yellow('No MCP servers configured'));
-      console.log(chalk.gray('\nAdd a server with: augx mcp add <name> <command>'));
+      console.log(chalk.gray('\nAdd a server with: augx mcp add <name> [command]'));
       return;
     }
 
     if (options.json) {
-      console.log(JSON.stringify(configs, null, 2));
+      const summaries = configs.map((config) => config.transport === 'http'
+        ? { name: config.name, transport: config.transport, url: formatMCPHttpEndpoint(config.url) }
+        : { name: config.name, transport: config.transport });
+      console.log(JSON.stringify(summaries, null, 2));
       return;
     }
 
@@ -204,13 +215,11 @@ export async function mcpListCommand(options: { json?: boolean } = {}): Promise<
 
     for (const config of configs) {
       console.log(chalk.green(`  ${config.name}`));
-      console.log(chalk.gray(`    Command: ${config.command}`));
       console.log(chalk.gray(`    Transport: ${config.transport}`));
-      if (config.url) {
-        console.log(chalk.gray(`    URL: ${config.url}`));
-      }
-      if (config.args && config.args.length > 0) {
-        console.log(chalk.gray(`    Args: ${config.args.join(' ')}`));
+      if (config.transport === 'http') {
+        console.log(chalk.gray(`    Endpoint: ${formatMCPHttpEndpoint(config.url)}`));
+      } else {
+        console.log(chalk.gray('    Process: configured'));
       }
     }
 
@@ -227,32 +236,63 @@ export async function mcpListCommand(options: { json?: boolean } = {}): Promise<
  */
 export async function mcpAddCommand(
   name: string,
-  command: string,
+  command?: string,
   options: {
     args?: string;
-    transport?: 'stdio';
+    transport?: string;
     env?: string;
+    url?: string;
   } = {}
 ): Promise<void> {
   try {
-    const args = parseMCPAddArguments(options.args);
-    const env = parseMCPAddEnvironment(options.env);
-    const config: MCPServerConfig = {
-      name,
-      command,
-      transport: (options.transport || 'stdio') as MCPServerConfig['transport'],
-      args,
-      env
-    };
+    const transport = options.transport ?? 'stdio';
+    let config: MCPServerConfig;
+
+    if (transport === 'http') {
+      if (command !== undefined || options.args !== undefined || options.env !== undefined) {
+        throw new Error(MCP_HTTP_PROCESS_OPTIONS_MESSAGE);
+      }
+      if (!options.url) {
+        throw new Error(MCP_HTTP_ENDPOINT_INVALID_MESSAGE);
+      }
+      const endpoint = parseMCPHttpEndpoint(options.url);
+      config = { name, transport: 'http', url: endpoint.toString() };
+    } else if (transport === 'stdio') {
+      if (!command || command.trim().length === 0) {
+        throw new Error('stdio transport requires a non-empty process command.');
+      }
+      if (options.url !== undefined) {
+        throw new Error('The --url option requires --transport http.');
+      }
+      config = {
+        name,
+        command,
+        transport: 'stdio',
+        args: parseMCPAddArguments(options.args),
+        env: parseMCPAddEnvironment(options.env)
+      };
+    } else {
+      throw new Error(UNSUPPORTED_MCP_TRANSPORT_MESSAGE);
+    }
 
     addMCPServer(config);
 
     console.log(chalk.green(`✓ Added MCP server: ${name}`));
-    console.log(chalk.gray(`  Command: ${command}`));
     console.log(chalk.gray(`  Transport: ${config.transport}`));
+    if (config.transport === 'http') {
+      console.log(chalk.gray(`  Endpoint: ${formatMCPHttpEndpoint(config.url)}`));
+    }
   } catch (error) {
     const message = formatError(error);
-    if (message === MCP_ADD_UNTERMINATED_QUOTE_MESSAGE || message === MCP_ADD_INVALID_ENV_MESSAGE) {
+    if (
+      message === MCP_ADD_UNTERMINATED_QUOTE_MESSAGE
+      || message === MCP_ADD_INVALID_ENV_MESSAGE
+      || message === MCP_HTTP_ENDPOINT_INVALID_MESSAGE
+      || message === MCP_HTTP_PROCESS_OPTIONS_MESSAGE
+      || message === 'stdio transport requires a non-empty process command.'
+      || message === 'The --url option requires --transport http.'
+      || message === UNSUPPORTED_MCP_TRANSPORT_MESSAGE
+    ) {
       console.error(chalk.red(message));
     } else {
       console.error(chalk.red(`Error adding MCP server: ${safeMCPAddFailure(error)}`));
@@ -292,10 +332,18 @@ export async function mcpExecCommand(
   } = {}
 ): Promise<void> {
   try {
-    const args = options.args ? JSON.parse(options.args) : {};
+    let args: unknown = {};
+    if (options.args) {
+      try {
+        args = JSON.parse(options.args);
+      } catch {
+        throw new Error(MCP_EXEC_INVALID_ARGS_MESSAGE);
+      }
+    }
 
-    console.log(chalk.blue(`Executing MCP tool: ${serverName}/${toolName}`));
-    console.log(chalk.gray(`Args: ${JSON.stringify(args)}\n`));
+    if (!options.json) {
+      console.log(chalk.blue(`Executing MCP tool: ${serverName}/${toolName}`));
+    }
 
     const result = await executeMCPCommand(serverName, toolName, args);
 
@@ -357,17 +405,19 @@ export async function mcpDiscoverCommand(
   options: { json?: boolean } = {}
 ): Promise<void> {
   try {
-    console.log(chalk.blue(`Discovering tools from MCP server: ${serverName}...`));
+    if (!options.json) {
+      console.log(chalk.blue(`Discovering tools from MCP server: ${serverName}...`));
+    }
 
     const tools = await discoverMCPTools(serverName);
 
-    if (tools.length === 0) {
-      console.log(chalk.yellow('\nNo tools discovered (or discovery not yet implemented)'));
+    if (options.json) {
+      console.log(JSON.stringify(tools, null, 2));
       return;
     }
 
-    if (options.json) {
-      console.log(JSON.stringify(tools, null, 2));
+    if (tools.length === 0) {
+      console.log(chalk.yellow('\nNo tools discovered'));
       return;
     }
 

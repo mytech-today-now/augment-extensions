@@ -13,6 +13,7 @@ import {
   removeMCPServer,
   resolveMCPWrapperTarget,
   MCP_CONFIG_READ_FAILURE_MESSAGE,
+  MCP_HTTP_ENDPOINT_INVALID_MESSAGE,
   MCP_WRAPPER_UNREPRESENTABLE_NAME_MESSAGE,
   UNSUPPORTED_MCP_TRANSPORT_MESSAGE,
 } from '../mcp-integration';
@@ -149,22 +150,59 @@ describe('MCP integration transport handling', () => {
     });
   });
 
-  it('rejects HTTP configs before saving them', () => {
+  it('saves HTTP server configs without a process command', () => {
     const repoRoot = newTempRoot();
 
-    expect(() =>
-      addMCPServer(
-        {
-          name: 'remote-beads',
-          command: 'python',
-          transport: 'http' as any,
-          url: 'https://example.invalid/mcp',
-        },
-        repoRoot
-      )
-    ).toThrow(UNSUPPORTED_MCP_TRANSPORT_MESSAGE);
+    addMCPServer({
+      name: 'remote-beads',
+      transport: 'http',
+      url: 'https://example.invalid/mcp',
+    }, repoRoot);
 
-    expect(fs.existsSync(path.join(repoRoot, '.augment', 'mcp', 'servers.json'))).toBe(false);
+    expect(loadMCPConfigs(repoRoot)).toEqual([{
+      name: 'remote-beads',
+      transport: 'http',
+      url: 'https://example.invalid/mcp',
+    }]);
+    expect(mockSpawn).not.toHaveBeenCalled();
+  });
+
+  it('rejects an invalid HTTP endpoint before changing existing config bytes', () => {
+    const repoRoot = newTempRoot();
+    const configFile = writeMCPConfigDocument(repoRoot, {
+      customSettings: { keep: true },
+      servers: [{ name: 'existing', command: 'node', transport: 'stdio' }],
+    });
+    const originalBytes = fs.readFileSync(configFile, 'utf-8');
+
+    expect(() => addMCPServer({
+      name: 'remote-beads',
+      transport: 'http',
+      url: 'file:///tmp/mcp',
+    } as any, repoRoot)).toThrow(MCP_HTTP_ENDPOINT_INVALID_MESSAGE);
+
+    expect(fs.readFileSync(configFile, 'utf-8')).toBe(originalBytes);
+  });
+
+  it.each([
+    ['missing URL', { name: 'remote-beads', transport: 'http' }],
+    ['credentials in URL', { name: 'remote-beads', transport: 'http', url: 'https://user:pass@example.invalid/mcp' }],
+    ['credential query value', { name: 'remote-beads', transport: 'http', url: 'https://example.invalid/mcp?access_token=private-value' }],
+    ['API key query value', { name: 'remote-beads', transport: 'http', url: 'https://example.invalid/mcp?X-Api-Key=private-value' }],
+    ['signed URL query value', { name: 'remote-beads', transport: 'http', url: 'https://example.invalid/mcp?X-Goog-Signature=private-value' }],
+    ['URL fragment', { name: 'remote-beads', transport: 'http', url: 'https://example.invalid/mcp#fragment' }],
+    ['process options on HTTP', { name: 'remote-beads', transport: 'http', url: 'https://example.invalid/mcp', command: 'node' }],
+    ['unsupported transport', { name: 'remote-beads', transport: 'websocket', url: 'https://example.invalid/mcp' }],
+  ])('rejects %s before changing existing config bytes', (_label, invalidConfig) => {
+    const repoRoot = newTempRoot();
+    const configFile = writeMCPConfigDocument(repoRoot, {
+      customSettings: { keep: true },
+      servers: [{ name: 'existing', command: 'node', transport: 'stdio' }],
+    });
+    const originalBytes = fs.readFileSync(configFile, 'utf-8');
+
+    expect(() => addMCPServer(invalidConfig as any, repoRoot)).toThrow();
+    expect(fs.readFileSync(configFile, 'utf-8')).toBe(originalBytes);
   });
 
   describe('MCP configuration integrity', () => {
@@ -468,6 +506,27 @@ describe('MCP integration transport handling', () => {
     );
   });
 
+  it('cancels a stdio request through the configured AbortSignal', async () => {
+    const repoRoot = newTempRoot();
+    writeServersConfig(repoRoot, [{
+      name: 'beads',
+      command: 'node',
+      transport: 'stdio',
+    }]);
+    const child = createMockChildProcess();
+    mockSpawn.mockReturnValue(child as any);
+    const controller = new AbortController();
+
+    const request = executeMCPCommand('beads', 'tasks/list', {}, repoRoot, {
+      signal: controller.signal,
+    });
+    controller.abort();
+
+    await expect(request).rejects.toThrow('was cancelled');
+    expect(child.kill).toHaveBeenCalledWith('SIGTERM');
+    child.emit('close', null, 'SIGTERM');
+  });
+
   it('persists literal argv and passes it unchanged to spawnCommand', async () => {
     const repoRoot = newTempRoot();
     const command = 'C:\\Program Files\\node.exe';
@@ -559,23 +618,6 @@ describe('MCP integration transport handling', () => {
     expect(child.kill).toHaveBeenCalledWith('SIGKILL');
   });
 
-  it('rejects HTTP execution configs before spawning a process', async () => {
-    const repoRoot = newTempRoot();
-    writeServersConfig(repoRoot, [
-      {
-        name: 'remote-beads',
-        command: 'node',
-        transport: 'http' as any,
-        url: 'https://example.invalid/mcp',
-      },
-    ]);
-
-    await expect(
-      executeMCPCommand('remote-beads', 'tasks/list', {}, repoRoot)
-    ).rejects.toThrow(UNSUPPORTED_MCP_TRANSPORT_MESSAGE);
-    expect(mockSpawn).not.toHaveBeenCalled();
-  });
-
   it('discovers tools from stdio servers without changing the transport path', async () => {
     const repoRoot = newTempRoot();
     writeServersConfig(repoRoot, [
@@ -626,23 +668,6 @@ describe('MCP integration transport handling', () => {
         stdio: ['pipe', 'pipe', 'pipe'],
       })
     );
-  });
-
-  it('rejects HTTP discovery configs before spawning a process', async () => {
-    const repoRoot = newTempRoot();
-    writeServersConfig(repoRoot, [
-      {
-        name: 'remote-beads',
-        command: 'node',
-        transport: 'http' as any,
-        url: 'https://example.invalid/mcp',
-      },
-    ]);
-
-    await expect(discoverMCPTools('remote-beads', repoRoot)).rejects.toThrow(
-      UNSUPPORTED_MCP_TRANSPORT_MESSAGE
-    );
-    expect(mockSpawn).not.toHaveBeenCalled();
   });
 
   it('returns an empty tool list when discovery closes cleanly without a response', async () => {

@@ -880,10 +880,11 @@ describe('CLI Command Parsing', () => {
       const mockAction = jest.fn();
       const mcpCmd = program.command('mcp');
       mcpCmd
-        .command('add <name> <command>')
+        .command('add <name> [command]')
         .option('--args <args>', 'Command arguments')
-        .option('--transport <type>', 'Transport type (stdio only)', 'stdio')
+        .option('--transport <type>', 'Transport type: stdio or http', 'stdio')
         .option('--env <json>', 'Environment variables')
+        .option('--url <endpoint>', 'HTTP endpoint')
         .action(mockAction);
 
       program.parse(['node', 'augx', 'mcp', 'add', 'test-server', 'node server.js']);
@@ -898,9 +899,10 @@ describe('CLI Command Parsing', () => {
       const mockAction = jest.fn();
       const mcpCmd = program.command('mcp');
       mcpCmd
-        .command('add <name> <command>')
-        .option('--transport <type>', 'Transport type (stdio only)', 'stdio')
+        .command('add <name> [command]')
+        .option('--transport <type>', 'Transport type: stdio or http', 'stdio')
         .option('--env <json>', 'Environment variables')
+        .option('--url <endpoint>', 'HTTP endpoint')
         .action(mockAction);
 
       program.parse([
@@ -915,6 +917,30 @@ describe('CLI Command Parsing', () => {
       expect(mockAction.mock.calls[0][1]).toBe('node server.js');
       expect(mockAction.mock.calls[0][2].transport).toBe('stdio');
       expect(mockAction.mock.calls[0][2].env).toBe('{"KEY":"value"}');
+    });
+
+    it('should parse HTTP MCP add without a command', () => {
+      const mockAction = jest.fn();
+      const mcpCmd = program.command('mcp');
+      mcpCmd
+        .command('add <name> [command]')
+        .option('--transport <type>', 'Transport type: stdio or http', 'stdio')
+        .option('--url <endpoint>', 'HTTP endpoint')
+        .action(mockAction);
+
+      program.parse([
+        'node', 'augx', 'mcp', 'add', 'remote',
+        '--transport', 'http',
+        '--url', 'https://mcp.example.test/mcp'
+      ]);
+
+      expect(mockAction).toHaveBeenCalled();
+      expect(mockAction.mock.calls[0][0]).toBe('remote');
+      expect(mockAction.mock.calls[0][1]).toBeUndefined();
+      expect(mockAction.mock.calls[0][2]).toMatchObject({
+        transport: 'http',
+        url: 'https://mcp.example.test/mcp'
+      });
     });
 
     it('should parse mcp remove command with name argument', () => {

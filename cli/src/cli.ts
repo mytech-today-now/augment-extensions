@@ -481,8 +481,8 @@ mcpCommand
   .action(mcpListCommand);
 
 mcpCommand
-  .command('add <name> <command>')
-  .description('Add MCP server configuration (stdio only)')
+  .command('add <name> [command]')
+  .description('Add an MCP server using stdio or Streamable HTTP transport')
   .option(
     '--args <args>',
     [
@@ -492,8 +492,9 @@ mcpCommand
       'Example: --args \'"C:\\Program Files\\server.js" --flag\''
     ].join(' ')
   )
-  .option('--transport <type>', 'Transport type (stdio only)', 'stdio')
+  .option('--transport <type>', 'Transport type: stdio (default) or http', 'stdio')
   .option('--env <json>', 'Environment variables (JSON)')
+  .option('--url <endpoint>', 'Absolute HTTP or HTTPS endpoint (required for HTTP transport)')
   .action(mcpAddCommand);
 
 mcpCommand

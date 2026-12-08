@@ -12,20 +12,39 @@ import * as yaml from 'js-yaml';
 import { type ChildProcess } from 'child_process';
 import { spawnCommand, spawnCommandSync } from './process';
 import { parseSkillCliCommand, parseSkillContent, validateSkillMetadata } from './skill-system';
+import {
+  discoverMCPHttpTools,
+  executeMCPHttpTool,
+  formatMCPHttpEndpoint,
+  MCP_HTTP_ENDPOINT_INVALID_MESSAGE,
+  MCP_HTTP_PROCESS_OPTIONS_MESSAGE,
+  parseMCPHttpEndpoint,
+} from './mcp-http';
 
 export const SUPPORTED_MCP_TRANSPORT = 'stdio' as const;
-export type MCPTransport = typeof SUPPORTED_MCP_TRANSPORT;
+export type MCPTransport = 'stdio' | 'http';
 export const UNSUPPORTED_MCP_TRANSPORT_MESSAGE =
-  'HTTP transport is not yet supported, use stdio';
+  'MCP transport must be stdio or http.';
 
-export interface MCPServerConfig {
+export interface MCPStdioServerConfig {
   name: string;
   command: string;
   args?: string[];
-  transport: MCPTransport;
+  transport: 'stdio';
   url?: string;
   env?: Record<string, string>;
 }
+
+export interface MCPHttpServerConfig {
+  name: string;
+  transport: 'http';
+  url: string;
+  command?: never;
+  args?: never;
+  env?: never;
+}
+
+export type MCPServerConfig = MCPStdioServerConfig | MCPHttpServerConfig;
 
 export interface MCPTool {
   name: string;
@@ -50,6 +69,7 @@ export interface MCPProcessOptions {
   timeoutMs?: number;
   outputLimitChars?: number;
   killGraceMs?: number;
+  signal?: AbortSignal;
 }
 
 const DEFAULT_MCP_PROCESS_TIMEOUT_MS = 10_000;
@@ -376,11 +396,30 @@ async function runMCPJSONRPCRequest<T>(
     throw new Error(`MCP server not found: ${serverName}`);
   }
 
+  const limits = resolveMCPProcessOptions(processOptions);
+
+  if (config.transport === 'http') {
+    if (request.method === 'tools/list') {
+      return await discoverMCPHttpTools(config.url, {
+        timeoutMs: limits.timeoutMs,
+        outputLimitChars: limits.outputLimitChars,
+        signal: processOptions.signal,
+      }) as T;
+    }
+
+    return await executeMCPHttpTool(config.url, toolName, request.params, {
+      timeoutMs: limits.timeoutMs,
+      outputLimitChars: limits.outputLimitChars,
+      signal: processOptions.signal,
+    }) as T;
+  }
+
   if (config.transport !== SUPPORTED_MCP_TRANSPORT) {
     throw new Error(UNSUPPORTED_MCP_TRANSPORT_MESSAGE);
   }
-
-  const limits = resolveMCPProcessOptions(processOptions);
+  if (processOptions.signal?.aborted) {
+    throw new Error('MCP request was cancelled.');
+  }
 
   return new Promise((resolve, reject) => {
     let child: ChildProcess;
@@ -419,6 +458,7 @@ async function runMCPJSONRPCRequest<T>(
       child.stderr?.off('data', onStderrData);
       child.off('error', onError);
       child.off('close', onClose);
+      processOptions.signal?.removeEventListener('abort', onAbort);
     };
 
     const settleResolve = (value: T): void => {
@@ -437,6 +477,11 @@ async function runMCPJSONRPCRequest<T>(
       }
 
       settled = true;
+      if (timeoutTimer) {
+        clearTimeout(timeoutTimer);
+        timeoutTimer = null;
+      }
+      processOptions.signal?.removeEventListener('abort', onAbort);
       reject(error);
     };
 
@@ -464,6 +509,14 @@ async function runMCPJSONRPCRequest<T>(
 
         cleanup();
       }, limits.killGraceMs);
+    };
+
+    const onAbort = (): void => {
+      if (settled || exited) {
+        return;
+      }
+      requestTermination();
+      settleReject(createMCPProcessError(serverName, toolName, 'was cancelled'));
     };
 
     const onStdoutLine = (line: string): void => {
@@ -618,6 +671,11 @@ async function runMCPJSONRPCRequest<T>(
     child.stderr?.on('data', onStderrData);
     child.on('error', onError);
     child.on('close', onClose);
+    processOptions.signal?.addEventListener('abort', onAbort, { once: true });
+    if (processOptions.signal?.aborted) {
+      onAbort();
+      return;
+    }
 
     try {
       child.stdin?.write(JSON.stringify(request) + '\n');
@@ -694,35 +752,57 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+function isStringMap(value: unknown): value is Record<string, string> {
+  return isRecord(value)
+    && (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null)
+    && Object.values(value).every((entry) => typeof entry === 'string');
+}
+
+function assertMCPServerConfig(value: unknown): asserts value is MCPServerConfig {
+  if (!isRecord(value) || typeof value.name !== 'string' || value.name.trim().length === 0) {
+    throw new Error('MCP server name must be a non-empty string.');
+  }
+
+  if (value.transport !== 'stdio' && value.transport !== 'http') {
+    throw new Error(UNSUPPORTED_MCP_TRANSPORT_MESSAGE);
+  }
+
+  if (value.transport === 'stdio') {
+    if (typeof value.command !== 'string' || value.command.trim().length === 0) {
+      throw new Error('stdio transport requires a non-empty process command.');
+    }
+    if (
+      value.args !== undefined
+      && (!Array.isArray(value.args) || value.args.some((argument) => typeof argument !== 'string'))
+    ) {
+      throw new Error('stdio transport arguments must be a string array.');
+    }
+    if (value.env !== undefined && !isStringMap(value.env)) {
+      throw new Error('stdio transport environment must be an object with string values.');
+    }
+    if (value.url !== undefined && typeof value.url !== 'string') {
+      throw new Error('MCP server URL must be a string.');
+    }
+    return;
+  }
+
+  if (
+    Object.prototype.hasOwnProperty.call(value, 'command')
+    || Object.prototype.hasOwnProperty.call(value, 'args')
+    || Object.prototype.hasOwnProperty.call(value, 'env')
+  ) {
+    throw new Error(MCP_HTTP_PROCESS_OPTIONS_MESSAGE);
+  }
+  parseMCPHttpEndpoint(value.url);
+}
+
 function isMCPServerConfig(value: unknown): value is MCPServerConfig {
-  if (!isRecord(value)) {
+  try {
+    assertMCPServerConfig(value);
+    return true;
+  } catch {
     return false;
   }
-
-  if (
-    typeof value.name !== 'string' ||
-    value.name.length === 0 ||
-    typeof value.command !== 'string' ||
-    typeof value.transport !== 'string'
-  ) {
-    return false;
-  }
-
-  if (
-    value.args !== undefined &&
-    (!Array.isArray(value.args) || value.args.some((argument) => typeof argument !== 'string'))
-  ) {
-    return false;
-  }
-
-  if (
-    value.env !== undefined &&
-    (!isRecord(value.env) || Object.values(value.env).some((entry) => typeof entry !== 'string'))
-  ) {
-    return false;
-  }
-
-  return value.url === undefined || typeof value.url === 'string';
 }
 
 function isMCPConfigDocument(value: unknown): value is MCPConfigDocument {
@@ -835,9 +915,7 @@ export function saveMCPConfigs(
  * Add MCP server configuration
  */
 export function addMCPServer(config: MCPServerConfig, repoRoot?: string): void {
-  if (config.transport !== SUPPORTED_MCP_TRANSPORT) {
-    throw new Error(UNSUPPORTED_MCP_TRANSPORT_MESSAGE);
-  }
+  assertMCPServerConfig(config);
 
   const document = readMCPConfigDocument(repoRoot);
   const configs = document.servers;
@@ -939,6 +1017,10 @@ export function generateMCPSkillWrapper(
     autoLoad: false
   };
 
+  const connectionDetails = config.transport === 'stdio'
+    ? `- **Command**: ${markdownCodeSpan(JSON.stringify(config.command) ?? '""')}`
+    : `- **Endpoint**: ${markdownCodeSpan(formatMCPHttpEndpoint(config.url))}`;
+
   let serializedMetadata: string;
   try {
     serializedMetadata = yaml.dump(metadata, {
@@ -969,7 +1051,7 @@ Or inject into context: ${markdownCodeSpan(`augx skill inject ${skillId}`)}.
 
 - **Server**: ${markdownCodeSpan(serverName)}
 - **Transport**: ${config.transport}
-- **Command**: ${markdownCodeSpan(JSON.stringify(config.command) ?? '""')}
+${connectionDetails}
 
 ## Notes
 

@@ -707,6 +707,7 @@ The `augx mcp` family configures and exercises MCP servers from the CLI.
 augx mcp list                                 # list configured MCP servers
 augx mcp list --json
 augx mcp add beads python --args="-m beads_mcp" --transport stdio
+augx mcp add remote-beads --transport http --url https://mcp.example.com/mcp
 augx mcp remove beads
 augx mcp exec beads tasks/list                # invoke a tool on a configured server
 augx mcp exec beads tasks/get --args '{"id":"bd-init"}' --json
@@ -716,7 +717,9 @@ augx mcp wrap beads tasks/list my-skill       # generate a skill wrapper for a t
 augx mcp generate-cli beads ./generated-cli   # generate a CLI from a server via mcporter
 ```
 
-HTTP transport is not yet supported, use stdio.
+HTTP registrations use the MCP Streamable HTTP transport. Augx sends the current `2026-07-28` per-request metadata and supports JSON and server-sent event responses. When a server returns an unrecognized HTTP 400 response, Augx can fall back to the earlier Streamable HTTP initialization and session flow. It does not use the deprecated HTTP+SSE transport.
+
+For HTTP, provide an absolute `http://` or `https://` endpoint with `--url` and omit the process command, `--args`, and `--env` options. HTTPS certificate validation stays enabled. Redirects are rejected, responses are size limited, and requests support timeouts and cancellation. Tool parameter annotations using `x-mcp-header` are sent as the protocol-defined `Mcp-Param-*` headers. Tool arguments and environment values are not printed by the CLI. The CLI has no HTTP authentication-header option. Do not put credentials in a URL; URL user information and common credential query parameters are rejected, and endpoint query strings are omitted from list and wrapper output.
 
 MCP configuration changes validate `.augment/mcp/servers.json` and save through a temporary file before replacing it. If the file is malformed, unreadable, or invalid, `augx mcp add` and `augx mcp remove` stop without saving changes. For recovery, keep a separate copy of the damaged file, restore a known-good copy to `.augment/mcp/servers.json`, and then retry the command. Adding a server may initialize a file only when it is genuinely missing. Valid changes preserve unrelated server entries and other top-level settings.
 

@@ -17,6 +17,26 @@ augx link <module-name>
 
 ## Coding Standards
 
+### Angular Coding Standards
+- **Module**: `coding-standards/angular`
+- **Version**: 1.0.0
+- **Character Count**: ~47,946
+- **Description**: Version-aware Angular application guidance for components, templates, dependency injection, state, forms, HTTP, security, accessibility, testing, and rendering.
+- **Contents**:
+  - 01 project structure and compatibility
+  - 02 components and templates
+  - 03 dependency injection and lifecycle
+  - 04 state signals and rxjs
+  - 05 forms routing and accessibility
+  - 06 http validation and errors
+  - 07 security and dom boundaries
+  - 08 testing performance and rendering
+
+**Usage**:
+```bash
+augx link coding-standards/angular
+```
+
 ### AWS Coding Standards
 - **Module**: `coding-standards/aws`
 - **Version**: 1.0.0
@@ -1083,10 +1103,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 63
-- **Coding Standards**: 30
+- **Total Modules**: 64
+- **Coding Standards**: 31
 - **Domain Rules**: 23
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,419,646
+- **Total Character Count**: ~4,467,592

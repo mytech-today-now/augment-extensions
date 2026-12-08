@@ -179,6 +179,26 @@ export function validateModuleMetadata(metadata: any): ValidationResult {
     errors.push('dependencies must be an array');
   }
 
+  // Validate the optional explicit module inventory before it is used by
+  // structure validation or package consumers.
+  if (metadata.files !== undefined) {
+    if (!Array.isArray(metadata.files)) {
+      errors.push('files must be an array');
+    } else {
+      metadata.files.forEach((file: unknown, index: number) => {
+        if (typeof file !== 'string' || file.trim().length === 0) {
+          errors.push(`files[${index}] must be a non-empty relative path`);
+          return;
+        }
+
+        const segments = file.replace(/\\/g, '/').split('/');
+        if (path.isAbsolute(file) || path.win32.isAbsolute(file) || segments.includes('..')) {
+          errors.push(`files[${index}] must stay within the module: ${file}`);
+        }
+      });
+    }
+  }
+
   // Validate augment.characterCount if present
   if (metadata.augment?.characterCount !== undefined) {
     if (typeof metadata.augment.characterCount !== 'number' || metadata.augment.characterCount < 0) {
@@ -1085,6 +1105,7 @@ export function isModule(name: string): boolean {
 export function validateModuleStructure(modulePath: string): ValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
+  let declaredFiles: unknown;
 
   // Check module.json exists
   const moduleJsonPath = path.join(modulePath, 'module.json');
@@ -1099,9 +1120,34 @@ export function validateModuleStructure(modulePath: string): ValidationResult {
     const metadataValidation = validateModuleMetadata(metadata);
     errors.push(...metadataValidation.errors);
     warnings.push(...metadataValidation.warnings);
+    declaredFiles = metadata.files;
   } catch (error) {
     errors.push(`Invalid JSON in module.json: ${error instanceof Error ? error.message : error}`);
     return { valid: false, errors, warnings };
+  }
+
+  if (Array.isArray(declaredFiles)) {
+    for (const declaredFile of declaredFiles) {
+      if (typeof declaredFile !== 'string' || declaredFile.trim().length === 0
+        || path.isAbsolute(declaredFile) || path.win32.isAbsolute(declaredFile)
+        || declaredFile.replace(/\\/g, '/').split('/').includes('..')) {
+        continue;
+      }
+
+      const resolution = resolveModuleFilePath(modulePath, declaredFile);
+      if (!resolution.path) {
+        errors.push(`Declared file is missing or resolves outside the module: ${declaredFile}`);
+        continue;
+      }
+
+      try {
+        if (!fs.statSync(resolution.path).isFile()) {
+          errors.push(`Declared path is not a file: ${declaredFile}`);
+        }
+      } catch {
+        errors.push(`Declared file is missing or unreadable: ${declaredFile}`);
+      }
+    }
   }
 
   // Check README.md exists
@@ -1272,7 +1318,7 @@ export function validateProjectAgnostic(modulePath: string): ValidationResult {
   ];
 
   const urlPatterns = [
-    /https?:\/\/(?!github\.com|npmjs\.com|pypi\.org|crates\.io|docs\.djangoproject\.com)[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,  // URLs (excluding common registries and official Django documentation)
+    /https?:\/\/(?!github\.com|npmjs\.com|pypi\.org|crates\.io|docs\.djangoproject\.com|angular\.dev)[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,  // URLs (excluding common registries and official framework documentation)
   ];
 
   function scanFile(filePath: string) {

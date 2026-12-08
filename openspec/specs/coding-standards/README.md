@@ -8,6 +8,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 
 ## Specifications
 
+### [Angular Coding Standards](./angular/spec.md)
+- **Module**: `augment-extensions/coding-standards/angular/`
+- **Canonical ID**: `coding-standards/angular`
+- **Version**: 1.0.0
+- **Scope**: Version-aware Angular application practices for components, templates, dependency injection, state, forms, routing, HTTP, security, accessibility, testing, and rendering.
+- **Compatibility**: Targets supported Angular 21 and 22. Examples use APIs available in Angular 21; Signal Forms are identified as a version-specific Angular 22 option.
+- **Examples**: Static signal-state and validated, cancellable search examples. General TypeScript guidance remains in the separate TypeScript module.
+
 ### [AWS Coding Standards](./aws/spec.md)
 - **Module**: `augment-extensions/coding-standards/aws/`
 - **Version**: 1.0.0

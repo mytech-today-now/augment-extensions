@@ -59,16 +59,23 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 
 #### Scenario: Browse all discovered coding standards
 
-- **GIVEN** the installed Augx package contains valid manifests for the 29 canonical modules listed in the search scenario
+- **GIVEN** the installed Augx package contains valid manifests for the 31 canonical modules listed in the search scenario
 - **WHEN** a user opens `Browse Coding Standards & Tools`
 - **THEN** the category list contains each canonical module for browsing and linking
 
 #### Scenario: Search and link every requested coding standard
 
-- **GIVEN** the installed Augx package contains all 29 requested module manifests
-- The canonical IDs are `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/django`, `coding-standards/fortran`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/react`, `coding-standards/rust`, `coding-standards/spring`, `coding-standards/swift`, and `coding-standards/typescript`.
+- **GIVEN** the installed Augx package contains all 31 requested module manifests
+- The canonical IDs are `coding-standards/angular`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/django`, `coding-standards/fortran`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/react`, `coding-standards/rust`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/swift`, and `coding-standards/typescript`.
 - **WHEN** a user searches for each canonical module ID and selects it for linking
 - **THEN** each module is linked under its canonical ID exactly once and unrelated existing links remain intact
+
+#### Scenario: Search distinguishes Angular from TypeScript and React
+
+- **GIVEN** the Angular, TypeScript, and React manifests are available
+- **WHEN** a user searches for `Angular`, `angular-standards`, or the Angular canonical ID
+- **THEN** the Angular module is discoverable by its own metadata
+- **AND** TypeScript and React remain separate coding-standards choices
 
 #### Scenario: Search distinguishes both Python modules
 

@@ -1,0 +1,68 @@
+{
+  "version": "1.0.0",
+  "name": "angular-standards",
+  "displayName": "Angular Coding Standards",
+  "description": "Version-aware Angular application guidance for components, templates, dependency injection, state, forms, HTTP, security, accessibility, testing, and rendering.",
+  "type": "coding-standards",
+  "framework": "angular",
+  "tags": [
+    "angular",
+    "angular-standards",
+    "angular-framework",
+    "angular-21",
+    "angular-22",
+    "typescript",
+    "components",
+    "templates",
+    "standalone",
+    "signals",
+    "rxjs",
+    "dependency-injection",
+    "forms",
+    "httpclient",
+    "security",
+    "accessibility",
+    "hydration",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0",
+    "angularVersions": [
+      "21.x",
+      "22.x"
+    ],
+    "exampleBaseline": "Angular 21",
+    "toolchain": "Use the official compatibility table for the exact Angular patch release."
+  },
+  "characterCount": 47946,
+  "lastUpdated": "2026-12-08",
+  "files": {
+    "rules": [
+      "01-project-structure-and-compatibility.md",
+      "02-components-and-templates.md",
+      "03-dependency-injection-and-lifecycle.md",
+      "04-state-signals-and-rxjs.md",
+      "05-forms-routing-and-accessibility.md",
+      "06-http-validation-and-errors.md",
+      "07-security-and-dom-boundaries.md",
+      "08-testing-performance-and-rendering.md"
+    ],
+    "examples": [
+      "README.md",
+      "search/catalog-api.service.ts",
+      "search/catalog-search.component.html",
+      "search/catalog-search.component.ts",
+      "state/selection-state.service.ts"
+    ],
+    "documentation": [
+      "CHANGELOG.md",
+      "README.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "metadata.json",
+      "module.json"
+    ]
+  }
+}

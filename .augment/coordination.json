@@ -204,7 +204,8 @@
         "bd-zbfb",
         "bd-zqd8",
         "bd-nw54",
-        "bd-pcet"
+        "bd-pcet",
+        "bd-jm6y"
       ],
       "relatedRules": [
         "module-development.md",
@@ -332,7 +333,35 @@
         "augment-extensions/coding-standards/python-ml-ai/rules/06-testing-serving-and-monitoring.md",
         "augment-extensions/coding-standards/python-ml-ai/rules/07-security-privacy-and-supply-chain.md",
         "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/specs/terminal-manager/spec.md",
-        "ai-prompts/angular.md"
+        "ai-prompts/angular.md",
+        "augment-extensions/coding-standards/angular/CHANGELOG.md",
+        "augment-extensions/coding-standards/angular/README.md",
+        "augment-extensions/coding-standards/angular/VERSION",
+        "augment-extensions/coding-standards/angular/examples/README.md",
+        "augment-extensions/coding-standards/angular/examples/search/catalog-api.service.ts",
+        "augment-extensions/coding-standards/angular/examples/search/catalog-search.component.html",
+        "augment-extensions/coding-standards/angular/examples/search/catalog-search.component.ts",
+        "augment-extensions/coding-standards/angular/examples/state/selection-state.service.ts",
+        "augment-extensions/coding-standards/angular/metadata.json",
+        "augment-extensions/coding-standards/angular/module.json",
+        "augment-extensions/coding-standards/angular/rules/01-project-structure-and-compatibility.md",
+        "augment-extensions/coding-standards/angular/rules/02-components-and-templates.md",
+        "augment-extensions/coding-standards/angular/rules/03-dependency-injection-and-lifecycle.md",
+        "augment-extensions/coding-standards/angular/rules/04-state-signals-and-rxjs.md",
+        "augment-extensions/coding-standards/angular/rules/05-forms-routing-and-accessibility.md",
+        "augment-extensions/coding-standards/angular/rules/06-http-validation-and-errors.md",
+        "augment-extensions/coding-standards/angular/rules/07-security-and-dom-boundaries.md",
+        "augment-extensions/coding-standards/angular/rules/08-testing-performance-and-rendering.md",
+        "augment-extensions/coding-standards/angular/sources.md",
+        "cli/src/commands/__tests__/angular-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/specs/coding-standards/angular/spec.md",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/angular/spec.md"
       ],
       "dependencies": []
     },
@@ -1957,6 +1986,58 @@
         "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/specs/mcp-transport/spec.md",
         "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/specs/mcp-config-integrity/spec.md",
         "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/specs/mcp-wrapper-safety/spec.md"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/angular": {
+      "path": "openspec/specs/coding-standards/angular/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-jm6y"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "augment-extensions/coding-standards/angular/CHANGELOG.md",
+        "augment-extensions/coding-standards/angular/README.md",
+        "augment-extensions/coding-standards/angular/VERSION",
+        "augment-extensions/coding-standards/angular/examples/README.md",
+        "augment-extensions/coding-standards/angular/examples/search/catalog-api.service.ts",
+        "augment-extensions/coding-standards/angular/examples/search/catalog-search.component.html",
+        "augment-extensions/coding-standards/angular/examples/search/catalog-search.component.ts",
+        "augment-extensions/coding-standards/angular/examples/state/selection-state.service.ts",
+        "augment-extensions/coding-standards/angular/metadata.json",
+        "augment-extensions/coding-standards/angular/module.json",
+        "augment-extensions/coding-standards/angular/rules/01-project-structure-and-compatibility.md",
+        "augment-extensions/coding-standards/angular/rules/02-components-and-templates.md",
+        "augment-extensions/coding-standards/angular/rules/03-dependency-injection-and-lifecycle.md",
+        "augment-extensions/coding-standards/angular/rules/04-state-signals-and-rxjs.md",
+        "augment-extensions/coding-standards/angular/rules/05-forms-routing-and-accessibility.md",
+        "augment-extensions/coding-standards/angular/rules/06-http-validation-and-errors.md",
+        "augment-extensions/coding-standards/angular/rules/07-security-and-dom-boundaries.md",
+        "augment-extensions/coding-standards/angular/rules/08-testing-performance-and-rendering.md",
+        "augment-extensions/coding-standards/angular/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/angular-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/specs/coding-standards/angular/spec.md",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/angular/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
     }
@@ -5903,6 +5984,60 @@
         "ai-prompts/angular.md"
       ],
       "dependencies": []
+    },
+    "bd-jm6y": {
+      "title": "Implement Angular coding-standards module and GUI integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "augment-extensions/coding-standards/angular/CHANGELOG.md",
+        "augment-extensions/coding-standards/angular/README.md",
+        "augment-extensions/coding-standards/angular/VERSION",
+        "augment-extensions/coding-standards/angular/examples/README.md",
+        "augment-extensions/coding-standards/angular/examples/search/catalog-api.service.ts",
+        "augment-extensions/coding-standards/angular/examples/search/catalog-search.component.html",
+        "augment-extensions/coding-standards/angular/examples/search/catalog-search.component.ts",
+        "augment-extensions/coding-standards/angular/examples/state/selection-state.service.ts",
+        "augment-extensions/coding-standards/angular/metadata.json",
+        "augment-extensions/coding-standards/angular/module.json",
+        "augment-extensions/coding-standards/angular/rules/01-project-structure-and-compatibility.md",
+        "augment-extensions/coding-standards/angular/rules/02-components-and-templates.md",
+        "augment-extensions/coding-standards/angular/rules/03-dependency-injection-and-lifecycle.md",
+        "augment-extensions/coding-standards/angular/rules/04-state-signals-and-rxjs.md",
+        "augment-extensions/coding-standards/angular/rules/05-forms-routing-and-accessibility.md",
+        "augment-extensions/coding-standards/angular/rules/06-http-validation-and-errors.md",
+        "augment-extensions/coding-standards/angular/rules/07-security-and-dom-boundaries.md",
+        "augment-extensions/coding-standards/angular/rules/08-testing-performance-and-rendering.md",
+        "augment-extensions/coding-standards/angular/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/angular-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/specs/coding-standards/angular/spec.md",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-08-add-angular-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/angular/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -7619,12 +7754,14 @@
         "bd-333f",
         "bd-gvb6",
         "bd-w3s0",
-        "bd-zbfb"
+        "bd-zbfb",
+        "bd-jm6y"
       ],
       "governedBy": [
         "terminal-manager",
         "coding-standards/cordova",
-        "expose-all-coding-standards-in-gui"
+        "expose-all-coding-standards-in-gui",
+        "coding-standards/angular"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -7832,18 +7969,21 @@
         "bd-tlbp",
         "bd-c9cp",
         "bd-67na",
-        "bd-min2"
+        "bd-min2",
+        "bd-jm6y"
       ],
       "governedBy": [
         "terminal-manager",
         "automatic-module-context",
         "coding-standards/django-standards",
-        "coding-standards/rust"
+        "coding-standards/rust",
+        "coding-standards/angular"
       ],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/utils/modules-catalog.ts": {
@@ -7934,7 +8074,8 @@
         "bd-zbfb",
         "bd-ff0v",
         "bd-zqd8",
-        "bd-nw54"
+        "bd-nw54",
+        "bd-jm6y"
       ],
       "governedBy": [
         "terminal-manager",
@@ -7946,7 +8087,8 @@
         "coding-standards/google-cloud",
         "coding-standards/cordova",
         "expose-all-coding-standards-in-gui",
-        "powershell-coding-standards"
+        "powershell-coding-standards",
+        "coding-standards/angular"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -8947,7 +9089,8 @@
         "bd-zbfb",
         "bd-ff0v",
         "bd-zqd8",
-        "bd-nw54"
+        "bd-nw54",
+        "bd-jm6y"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -8986,7 +9129,8 @@
         "coding-standards/cordova",
         "ci-release-validation",
         "expose-all-coding-standards-in-gui",
-        "restore-vitest-release-coverage"
+        "restore-vitest-release-coverage",
+        "coding-standards/angular"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -9554,7 +9698,8 @@
         "bd-zbfb",
         "bd-ff0v",
         "bd-zqd8",
-        "bd-nw54"
+        "bd-nw54",
+        "bd-jm6y"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9590,7 +9735,8 @@
         "ci-release-validation",
         "expose-all-coding-standards-in-gui",
         "restore-vitest-release-coverage",
-        "powershell-coding-standards"
+        "powershell-coding-standards",
+        "coding-standards/angular"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -10234,7 +10380,8 @@
         "bd-zbfb",
         "bd-ff0v",
         "bd-zqd8",
-        "bd-nw54"
+        "bd-nw54",
+        "bd-jm6y"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10250,7 +10397,8 @@
         "coding-standards/google-cloud",
         "coding-standards/cordova",
         "expose-all-coding-standards-in-gui",
-        "powershell-coding-standards"
+        "powershell-coding-standards",
+        "coding-standards/angular"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10290,7 +10438,8 @@
         "bd-zbfb",
         "bd-ff0v",
         "bd-zqd8",
-        "bd-nw54"
+        "bd-nw54",
+        "bd-jm6y"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10306,7 +10455,8 @@
         "coding-standards/google-cloud",
         "coding-standards/cordova",
         "expose-all-coding-standards-in-gui",
-        "powershell-coding-standards"
+        "powershell-coding-standards",
+        "coding-standards/angular"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10798,7 +10948,8 @@
         "bd-w3s0",
         "bd-o0cp",
         "bd-wsy6",
-        "bd-ff0v"
+        "bd-ff0v",
+        "bd-jm6y"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -10810,7 +10961,8 @@
         "coding-standards/cordova",
         "expose-all-coding-standards-in-gui",
         "terminal-manager",
-        "powershell-coding-standards"
+        "powershell-coding-standards",
+        "coding-standards/angular"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11640,7 +11792,8 @@
         "bd-0fyb",
         "bd-xjv0",
         "bd-gvb6",
-        "bd-zbfb"
+        "bd-zbfb",
+        "bd-jm6y"
       ],
       "governedBy": [
         "coding-standards/django-standards",
@@ -11648,7 +11801,9 @@
         "coding-standards/azure",
         "coding-standards/google-cloud",
         "coding-standards/cordova",
-        "coding-standards/python-ml-ai"
+        "coding-standards/python-ml-ai",
+        "coding-standards/angular",
+        "terminal-manager"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -17568,6 +17723,454 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/CHANGELOG.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/README.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/VERSION": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/examples/README.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/examples/search/catalog-api.service.ts": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/examples/search/catalog-search.component.html": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/examples/search/catalog-search.component.ts": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/examples/state/selection-state.service.ts": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/metadata.json": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/module.json": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/rules/01-project-structure-and-compatibility.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/rules/02-components-and-templates.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/rules/03-dependency-injection-and-lifecycle.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/rules/04-state-signals-and-rxjs.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/rules/05-forms-routing-and-accessibility.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/rules/06-http-validation-and-errors.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/rules/07-security-and-dom-boundaries.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/rules/08-testing-performance-and-rendering.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/angular/sources.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/angular-module.integration.test.ts": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/angular/spec.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-08-add-angular-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-08-add-angular-coding-standards/README.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-08-add-angular-coding-standards/design.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-08-add-angular-coding-standards/proposal.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-08-add-angular-coding-standards/specs/coding-standards/angular/spec.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-08-add-angular-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-08-add-angular-coding-standards/tasks.md": {
+      "createdBy": "bd-jm6y",
+      "modifiedBy": [
+        "bd-jm6y"
+      ],
+      "governedBy": [
+        "coding-standards/angular",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     }
   }

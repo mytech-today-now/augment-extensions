@@ -16,8 +16,9 @@ const sqlId = 'coding-standards/sql';
 const aiDevelopmentId = 'domain-rules/ai-development';
 const pythonId = 'coding-standards/python';
 const pythonMlAiId = 'coding-standards/python-ml-ai';
+const angularId = 'coding-standards/angular';
 const powershellId = 'coding-standards/powershell';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -25,7 +26,7 @@ const requestedCodingStandards = [
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
   'coding-standards/js', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', 'coding-standards/react',
-  rustId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript'
+  rustId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId
 ];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
@@ -47,6 +48,14 @@ function discoverModuleIds(modulesRoot) {
   };
   visit(modulesRoot);
   return [...new Set(ids)].sort();
+}
+
+function listModuleFiles(root, current = root) {
+  return fs.readdirSync(current, { withFileTypes: true }).flatMap(entry => {
+    const entryPath = path.join(current, entry.name);
+    if (entry.isDirectory()) return listModuleFiles(root, entryPath);
+    return [path.relative(root, entryPath).split(path.sep).join('/')];
+  });
 }
 
 function resolveNpmCli() {
@@ -393,7 +402,8 @@ async function verify(consumer, packageRoot) {
       [expected[2], ['schemas/config.schema.json', 'runtime/contracts.d.ts', 'examples/config.json']],
       [expected[5], ['rules/ownership-and-lifetime.md', 'examples/CMakeLists.txt', 'examples/ownership.cpp', 'examples/quantity.hpp']],
       [expected[6], ['rules/async-and-concurrency.md', 'examples/CSharpExamples.csproj', 'examples/NuGet.Config', 'examples/Program.cs', 'examples/Verification.cs']],
-      [pythonMlAiId, ['rules/03-data-preparation-and-splitting.md', 'examples/README.md', 'examples/tabular_pipeline.py', 'examples/llm_boundary.py']]
+      [pythonMlAiId, ['rules/03-data-preparation-and-splitting.md', 'examples/README.md', 'examples/tabular_pipeline.py', 'examples/llm_boundary.py']],
+      [angularId, ['README.md', 'rules/04-state-signals-and-rxjs.md', 'examples/README.md', 'examples/search/catalog-api.service.ts', 'examples/search/catalog-search.component.html']]
     ]) {
       const module = modules.find(m => m.fullName === id);
       for (const asset of assets) assert(getGuiModuleAssets(module).includes(asset), `Missing packaged guidance ${id}/${asset}`);
@@ -437,6 +447,30 @@ async function verify(consumer, packageRoot) {
     assert.notStrictEqual(pythonMlAiId, pythonId);
     assert(command(['validate', pythonMlAiId]).stdout.includes('Character count matches declaration'));
     assert(command(['show', pythonMlAiId, 'examples/llm_boundary.py', '--format', 'text']).stdout.includes('class FakeCompletionClient'));
+    const angular = modules.find(module => module.fullName === angularId);
+    assert(angular, 'Packaged Angular coding standards module was not discoverable');
+    const angularManifest = JSON.parse(fs.readFileSync(path.join(angular.path, 'module.json'), 'utf8'));
+    const angularMetadata = JSON.parse(fs.readFileSync(path.join(angular.path, 'metadata.json'), 'utf8'));
+    for (const file of angularManifest.files) {
+      assert(fs.statSync(path.join(angular.path, file)).isFile(), `Unshipped Angular file: ${file}`);
+    }
+    assert.strictEqual(angularManifest.framework, 'angular');
+    assert.strictEqual(angularManifest.language, undefined);
+    assert.strictEqual(angularMetadata.framework, 'angular');
+    assert.deepStrictEqual(angularManifest.files.slice().sort(), listModuleFiles(angular.path).sort());
+    assert.strictEqual(calculateModuleCharacterCount(angular.path), angularManifest.augment.characterCount);
+    assert.strictEqual(angularMetadata.characterCount, angularManifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(angular.path, 'VERSION'), 'utf8').trim(), angularManifest.version);
+    for (const query of ['Angular', 'angular-standards', 'angular-framework', 'angular-21', 'rxjs']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${angularId}`), `Packaged search missed Angular for ${query}`);
+      assert(!result.includes('Module: coding-standards/typescript'), `Angular search ${query} matched TypeScript unexpectedly`);
+      assert(!result.includes('Module: coding-standards/react'), `Angular search ${query} matched React unexpectedly`);
+    }
+    assert(command(['validate', angularId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', angularId, 'README.md', '--format', 'text']).stdout.includes('# Angular Coding Standards'));
+    assert(command(['show', angularId, 'rules/07-security-and-dom-boundaries.md', '--format', 'text']).stdout.includes('bypassSecurityTrustHtml'));
+    assert(command(['show', angularId, 'examples/search/catalog-search.component.html', '--format', 'text']).stdout.includes('role="status"'));
   });
   const logs = [], errors = [];
   const originalLog = console.log, originalError = console.error;

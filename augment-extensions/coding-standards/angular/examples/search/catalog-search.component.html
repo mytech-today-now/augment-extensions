@@ -1,0 +1,22 @@
+<label for="catalog-query">Search catalog</label>
+<input id="catalog-query" type="search" [formControl]="query" autocomplete="off">
+
+@switch (state().kind) {
+  @case ('loading') {
+    <p role="status">Searching catalog...</p>
+  }
+  @case ('error') {
+    <p role="alert">{{ state().message }}</p>
+  }
+  @case ('success') {
+    @if (state().items.length === 0) {
+      <p>No matching items.</p>
+    } @else {
+      <ul>
+        @for (item of state().items; track item.id) {
+          <li>{{ item.label }}</li>
+        }
+      </ul>
+    }
+  }
+}

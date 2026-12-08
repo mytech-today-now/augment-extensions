@@ -19,6 +19,21 @@ Use `augx gui` to search canonical module metadata, inspect guidance and templat
 
 ## Coding Standards
 
+### Angular Coding Standards
+- **Module**: `coding-standards/angular`
+- **Version**: 1.0.0
+- **Character Count**: ~47,946
+- **Description**: Version-aware Angular application guidance for components, templates, dependency injection, state, forms, HTTP, security, accessibility, testing, and rendering.
+- **Contents**: Eight focused rules and static examples for signal-owned state, validated HTTP responses, cancellable searches, and accessible loading and error states. Targets Angular 21 and 22, with API boundaries documented.
+
+**Usage**:
+
+```sh
+augx search Angular
+augx show coding-standards/angular
+augx link coding-standards/angular
+```
+
 ### C# Coding Standards
 - **Module**: `coding-standards/csharp`
 - **Version**: 1.2.0
@@ -1153,11 +1168,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 60
-- **Coding Standards**: 28
-- **Domain Rules**: 21
-- **Visual Design**: 1
+- **Total Modules**: 64
+- **Coding Standards**: 31
+- **Domain Rules**: 23
+- **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~4,265,870
+- **Total Character Count**: ~6,455,642

@@ -176,7 +176,10 @@ describe('MCP Streamable HTTP transport', () => {
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(path.join(configDir, 'servers.json'), JSON.stringify({
       settings: { preserve: true },
-      servers: [{ name: 'existing', command: 'node', transport: 'stdio' }],
+      servers: [
+        { name: 'existing', command: 'node', transport: 'stdio' },
+        { name: 'existing-python', command: 'python', transport: 'stdio' },
+      ],
     }, null, 2), 'utf8');
     const urlWithQuery = `${fixture.url}?region=private-value`;
 
@@ -189,6 +192,7 @@ describe('MCP Streamable HTTP transport', () => {
     const listed = JSON.parse(await runCLI(repoRoot, 'mcp', 'list', '--json'));
     expect(listed).toEqual([
       { name: 'existing', transport: 'stdio' },
+      { name: 'existing-python', transport: 'stdio' },
       { name: 'remote', transport: 'http', url: fixture.url },
     ]);
 
@@ -206,7 +210,10 @@ describe('MCP Streamable HTTP transport', () => {
     const saved = JSON.parse(fs.readFileSync(path.join(configDir, 'servers.json'), 'utf8'));
     expect(saved).toEqual({
       settings: { preserve: true },
-      servers: [{ name: 'existing', command: 'node', transport: 'stdio' }],
+      servers: [
+        { name: 'existing', command: 'node', transport: 'stdio' },
+        { name: 'existing-python', command: 'python', transport: 'stdio' },
+      ],
     });
   }, 15000);
 

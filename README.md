@@ -12,6 +12,13 @@ Augment Extensions is for developers and teams who want to keep project guidance
 
 Use `augx` to find modules, link them into projects, mirror individual modules into tool-native rule directories, or export the linked set as a tool-native rules file. This lets projects reuse and review the same guidance across supported tools without maintaining separate hand-written copies.
 
+Four module categories exist:
+
+- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: AWS, Bash, C, C#, C++, Cordova, CSS, Django, Fortran, Go, Google Cloud, HTML, HTML+CSS+JS, Java, JavaScript, Jest, PHP, Playwright, PowerShell, Python, Q, React, Rust, Spring Framework and Spring Boot, Swift, TypeScript.
+- **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), MCP, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with its own vendor and domain palettes.
+- **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
+- **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.
+
 Current version: **3.8.0**. This update documents eight modules added since Rust Coding Standards: AWS, Azure, Cordova, Google Cloud, Perl, Python ML and AI, SQL, and AI Development. See [Modules Added Since Rust Coding Standards](#modules-added-since-rust-coding-standards) for their scope and module paths, plus the [3.7.5 release notes](CHANGELOG.md#375---2026-12-06), [3.7.4 release notes](CHANGELOG.md#374---2026-12-04), and [3.7.3 release notes](CHANGELOG.md#373---2026-12-04).
 
 The main-branch workflow plans a release for each unreleased commit and publishes its GitHub Release only after the exact candidate passes validation. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).

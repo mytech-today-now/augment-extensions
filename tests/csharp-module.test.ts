@@ -67,7 +67,7 @@ describe('canonical C# module', () => {
       expect(metadata[key]).toEqual(manifest[key]);
     }
     expect(manifest.name).toBe('csharp-standards');
-    expect(manifest.version).toBe('1.0.0');
+    expect(manifest.version).toBe('1.1.0');
     expect(validateModuleMetadata(manifest).errors).toEqual([]);
     expect(validateModuleStructure(module.path).errors).toEqual([]);
     expect(validateModuleCategory(module).errors).toEqual([]);
@@ -95,7 +95,7 @@ describe('canonical C# module', () => {
     }
   });
 
-  it.each(['C#', 'csharp', ' C sharp ', 'c-sharp', 'CsHaRp', ' C# '])('discovers literal search %s without conflating C, C++, or Q#', query => {
+  it.each(['C#', 'csharp', ' C sharp ', 'c-sharp', 'CsHaRp', ' C# ', '.NET', 'dotnet'])('discovers literal search %s without conflating C, C++, or Q#', query => {
     const matches = discoverModules().filter(m => moduleMatchesSearch(m, query));
     expect(matches.map(m => m.fullName)).toContain(id);
     for (const other of ['c', 'cpp', 'q']) expect(matches.map(m => m.fullName)).not.toContain(`coding-standards/${other}`);
@@ -128,7 +128,7 @@ describe('canonical C# module', () => {
 describe('C# and C++ consumer integration', () => {
   it('lists, searches, shows all guidance, validates, links repeatedly and independently unlinks', () => {
     expect(JSON.parse(command(['list', '--json'])).some((m: any) => m.name === id)).toBe(true);
-    for (const query of ['C#', 'csharp', 'C sharp', 'c-sharp']) expect(command(['search', query])).toContain(id);
+    for (const query of ['C#', 'csharp', 'C sharp', 'c-sharp', '.NET', 'dotnet']) expect(command(['search', query])).toContain(id);
     expect(command(['show', id, 'examples/Program.cs', '--format', 'text'])).toMatch(/Language:\s+C#/);
     for (const language of [id, cpp]) {
       expect(command(['validate', language])).toContain('Validation passed');
@@ -138,6 +138,7 @@ describe('C# and C++ consumer integration', () => {
     }
     command(['link', id]); command(['link', id]);
     expect(read().modules.filter((m: any) => m.name === id)).toHaveLength(1);
+    expect(read().modules.find((m: any) => m.name === id)).toMatchObject({ name: id, version: '1.1.0' });
     expect(read().modules.slice(0, 3)).toEqual(initial);
     expect(command(['list', '--linked', '--json'])).toContain(id);
     const before = fs.readFileSync(configPath(), 'utf8');
@@ -163,6 +164,7 @@ describe('C# and C++ consumer integration', () => {
       if (checkbox) expect(checkbox.choices.map((c: any) => c.value)).toEqual([id]);
     });
     expect(read().modules.slice(0, 3)).toEqual(initial);
+    expect(read().modules.find((m: any) => m.name === id)).toMatchObject({ name: id, version: '1.1.0' });
     expect(read().settings.custom).toBe(true);
     for (const language of [id, cpp]) {
       const module = findModule(language)!;
@@ -239,7 +241,7 @@ describe('C# and C++ consumer integration', () => {
     ['src/order.c++', cpp], ['src/order.h++', cpp], ['src/order.C', cpp], ['src/order.CPP', cpp],
     ['C#', id], ['C++', cpp]
   ])('loads linked language guidance for the path %s through existing context refresh', (file, language) => {
-    fs.writeFileSync(configPath(), JSON.stringify({ modules: [{ name: id, version: '1.0.0' }, initial[1]] }));
+    fs.writeFileSync(configPath(), JSON.stringify({ modules: [{ name: id, version: '1.1.0' }, initial[1]] }));
     const result = refreshContextForHost('codex', { cwd: root, session_id: file, hook_event_name: 'UserPromptSubmit', prompt: `Inspect ${file}` }, {
       stateDirectory: path.join(root, 'context-state'), maxChars: 100000
     });
@@ -248,7 +250,7 @@ describe('C# and C++ consumer integration', () => {
   });
 
   it.each(['src/borrowed.h', 'src/legacy.c', 'unrelated-sentinel'])('does not infer C# or C++ from %s', file => {
-    fs.writeFileSync(configPath(), JSON.stringify({ modules: [{ name: id, version: '1.0.0' }, initial[1]] }));
+    fs.writeFileSync(configPath(), JSON.stringify({ modules: [{ name: id, version: '1.1.0' }, initial[1]] }));
     const result = refreshContextForHost('codex', { cwd: root, session_id: file, hook_event_name: 'UserPromptSubmit', prompt: `Inspect ${file}` }, {
       stateDirectory: path.join(root, 'context-state')
     });

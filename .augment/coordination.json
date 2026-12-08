@@ -201,7 +201,8 @@
         "bd-cawe",
         "bd-w3s0",
         "bd-o0cp",
-        "bd-zbfb"
+        "bd-zbfb",
+        "bd-zqd8"
       ],
       "relatedRules": [
         "module-development.md",
@@ -5821,6 +5822,37 @@
         "augment-extensions/coding-standards/powershell/examples/pester/Get-InventoryRecord.Tests.ps1"
       ],
       "dependencies": []
+    },
+    "bd-zqd8": {
+      "title": "Refresh C# standards for supported .NET baseline",
+      "status": "closed",
+      "relatedSpecs": [
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "augment-extensions/coding-standards/csharp/CHANGELOG.md",
+        "augment-extensions/coding-standards/csharp/README.md",
+        "augment-extensions/coding-standards/csharp/examples/CSharpExamples.csproj",
+        "augment-extensions/coding-standards/csharp/examples/README.md",
+        "augment-extensions/coding-standards/csharp/metadata.json",
+        "augment-extensions/coding-standards/csharp/module.json",
+        "augment-extensions/coding-standards/csharp/rules/async-and-concurrency.md",
+        "augment-extensions/coding-standards/csharp/rules/baselines-and-organization.md",
+        "augment-extensions/coding-standards/csharp/rules/testing-and-tooling.md",
+        "cli/MODULES.md",
+        "modules.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/csharp-module.test.ts"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -5967,7 +5999,8 @@
     "tests/csharp-module.test.ts": {
       "createdBy": "bd-1d5q",
       "modifiedBy": [
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-zqd8"
       ],
       "governedBy": [
         "terminal-manager"
@@ -5975,7 +6008,8 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "docs/reports/csharp-cpp-gui-2026-11-29.md": {
@@ -6014,7 +6048,8 @@
     "augment-extensions/coding-standards/csharp/rules/testing-and-tooling.md": {
       "createdBy": "bd-1d5q",
       "modifiedBy": [
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-zqd8"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6022,7 +6057,8 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/csharp/rules/resources-and-errors.md": {
@@ -6098,7 +6134,8 @@
     "augment-extensions/coding-standards/csharp/rules/baselines-and-organization.md": {
       "createdBy": "bd-1d5q",
       "modifiedBy": [
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-zqd8"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6106,13 +6143,15 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/csharp/rules/async-and-concurrency.md": {
       "createdBy": "bd-1d5q",
       "modifiedBy": [
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-zqd8"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6120,13 +6159,15 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/csharp/module.json": {
       "createdBy": "bd-1d5q",
       "modifiedBy": [
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-zqd8"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6134,13 +6175,15 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/csharp/metadata.json": {
       "createdBy": "bd-1d5q",
       "modifiedBy": [
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-zqd8"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6148,7 +6191,8 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/csharp/examples/Verification.cs": {
@@ -6168,7 +6212,8 @@
     "augment-extensions/coding-standards/csharp/examples/README.md": {
       "createdBy": "bd-1d5q",
       "modifiedBy": [
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-zqd8"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6176,7 +6221,8 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/csharp/examples/Quantity.cs": {
@@ -6224,7 +6270,8 @@
     "augment-extensions/coding-standards/csharp/examples/CSharpExamples.csproj": {
       "createdBy": "bd-1d5q",
       "modifiedBy": [
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-zqd8"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6232,7 +6279,8 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/csharp/examples/BatchReader.cs": {
@@ -6252,7 +6300,8 @@
     "augment-extensions/coding-standards/csharp/README.md": {
       "createdBy": "bd-1d5q",
       "modifiedBy": [
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-zqd8"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6260,13 +6309,15 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/csharp/CHANGELOG.md": {
       "createdBy": "bd-1d5q",
       "modifiedBy": [
-        "bd-1d5q"
+        "bd-1d5q",
+        "bd-zqd8"
       ],
       "governedBy": [
         "terminal-manager"
@@ -6274,7 +6325,8 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "tests/cpp-module.test.ts": {
@@ -7821,7 +7873,8 @@
         "bd-o0cp",
         "bd-wsy6",
         "bd-zbfb",
-        "bd-ff0v"
+        "bd-ff0v",
+        "bd-zqd8"
       ],
       "governedBy": [
         "terminal-manager",
@@ -8832,7 +8885,8 @@
         "bd-min2",
         "bd-wsy6",
         "bd-zbfb",
-        "bd-ff0v"
+        "bd-ff0v",
+        "bd-zqd8"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -9437,7 +9491,8 @@
         "bd-o0cp",
         "bd-min2",
         "bd-zbfb",
-        "bd-ff0v"
+        "bd-ff0v",
+        "bd-zqd8"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10115,7 +10170,8 @@
         "bd-o0cp",
         "bd-wsy6",
         "bd-zbfb",
-        "bd-ff0v"
+        "bd-ff0v",
+        "bd-zqd8"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10169,7 +10225,8 @@
         "bd-o0cp",
         "bd-wsy6",
         "bd-zbfb",
-        "bd-ff0v"
+        "bd-ff0v",
+        "bd-zqd8"
       ],
       "governedBy": [
         "augment-extensions/spec",

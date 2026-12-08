@@ -41,10 +41,11 @@ public static async Task<int> ReadCountAsync(
 }
 ```
 
-This .NET 8 excerpt borrows its reader. The owner disposes it. Cancellation is
-cooperative, not thread termination or automatic transaction rollback. Check
-cancellation before opening expensive resources if pre-cancelled input should
-have no acquisition side effects. Test cancellation after acquisition as well.
+This uses cancellation-aware reader APIs available since .NET 8 and borrows its
+reader. The owner disposes it. Cancellation is cooperative, not thread
+termination or automatic transaction rollback. Check cancellation before
+opening expensive resources if pre-cancelled input should have no acquisition
+side effects. Test cancellation after acquisition as well.
 
 ## Context and shared state
 

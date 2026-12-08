@@ -1,9 +1,11 @@
 # Executable C# examples
 
-Baseline: .NET 8 SDK/reference packs, net8.0 runtime and C# 12. No NuGet packages,
-test SDK, workloads, network services or provider keys are required. NuGet.Config
+Baseline: .NET 10 SDK/reference packs, net10.0 runtime and C# 14. This is an
+examples-only baseline, not a consumer minimum. Check the current support policy
+before selecting a project target. It requires no NuGet packages, test SDK,
+workloads, network services or provider keys. NuGet.Config
 clears package feeds; restore uses the SDK's installed reference packs. An SDK
-without the net8.0 reference pack cannot restore this project offline. Use a
+without the net10.0 reference pack cannot restore this project offline. Use a
 compatible SDK rather than enabling a feed without review.
 
 From the Augx repository root:
@@ -19,8 +21,9 @@ The final two commands print `verification passed` and
 `quantity=42 total=42 releases=1`, respectively, with exit 0. Use an absolute
 artifacts path when invoking from another directory, and quote paths with spaces.
 All generated files, including obj, belong outside this shipped directory. Do
-not run a bare build that creates bin/obj beside these examples. SDK 8 introduced
-the artifacts option; no root global.json is imposed on Augx users.
+not run a bare build that creates bin/obj beside these examples. The .NET 8 SDK
+introduced the artifacts option; building this project needs the net10.0
+reference pack. No root global.json is imposed on Augx users.
 
 ```sh
 dotnet test-artifacts/csharp-build/bin/CSharpExamples/release/CSharpExamples.dll invalid

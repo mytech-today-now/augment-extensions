@@ -39,10 +39,11 @@ dotnet build augment-extensions/coding-standards/csharp/examples/CSharpExamples.
 dotnet test-artifacts/csharp-build/bin/CSharpExamples/release/CSharpExamples.dll --verify
 ```
 
-The artifacts option requires SDK 8 or later. The example targets net8.0 and
-needs that runtime to execute unless explicitly published self-contained through
-a separately reviewed workflow. See the example README for additional commands
-and the offline NuGet configuration. Normal Augx commands do not run these steps.
+The artifacts option requires SDK 8 or later. This project requires a compatible
+.NET 10 SDK and net10.0 reference pack to build, then a .NET 10 runtime to execute
+unless explicitly published self-contained through a separately reviewed
+workflow. See the example README for additional commands and the offline NuGet
+configuration. Normal Augx commands do not run these steps.
 
 ## Scope portability evidence honestly
 

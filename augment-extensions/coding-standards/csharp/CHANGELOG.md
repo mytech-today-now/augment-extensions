@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 - 2026-12-08
+
+- Added support-lifecycle guidance and clarified unset versus explicit default
+  LangVersion behavior.
+- Refreshed examples to net10.0/C# 14 and synchronized metadata and catalogs.
+- Added packaged GUI search checks for .NET terms.
+
 ## 1.0.0 - 2026-11-29
 
 - Added eight version-aware C#/.NET language guidance files with primary references.

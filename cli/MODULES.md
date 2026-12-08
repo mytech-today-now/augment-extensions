@@ -118,9 +118,9 @@ augx link coding-standards/cpp
 
 ### C# Coding Standards
 - **Module**: `coding-standards/csharp`
-- **Version**: 1.0.0
-- **Character Count**: ~49,920
-- **Description**: Version-aware C# and .NET guidance for baselines, types, nullability, resource lifetime, async cancellation, LINQ, reliability, security, and testing, with runnable net8.0 examples.
+- **Version**: 1.1.0
+- **Character Count**: ~49,887
+- **Description**: Version-aware C# and .NET guidance for baselines, types, nullability, resource lifetime, async cancellation, LINQ, reliability, security, and testing, with runnable net10.0 examples.
 - **Contents**:
   - Async and concurrency
   - Baselines and organization
@@ -1089,4 +1089,4 @@ augx link workflows/wordpress-plugin
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,419,642
+- **Total Character Count**: ~4,419,609

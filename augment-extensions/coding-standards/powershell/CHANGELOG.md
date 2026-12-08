@@ -5,6 +5,19 @@ All notable changes to this module will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-08
+
+### Added
+
+- Expanded Pester guidance for discovery, test data, isolation, mocks, integration boundaries, CI, coverage, and Pester 5 to 6 migration.
+- Added a deterministic example with mocked HTTP behavior, validation failures, and provider errors.
+- Added Pester search tags and a complete manifest file inventory for GUI browsing and package checks.
+
+### Changed
+
+- Recommend Pester 6 for new projects while retaining examples that run with Pester 5.
+- Corrected the Augx dependency metadata and synchronized module version fields.
+
 ## [1.0.0] - 2026-02-25
 
 ### Added

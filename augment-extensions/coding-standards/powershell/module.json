@@ -1,11 +1,42 @@
 {
   "name": "powershell-standards",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "displayName": "PowerShell Coding Standards",
   "description": "Comprehensive PowerShell coding standards for professional, maintainable, and secure PowerShell code across automation, modules, DSC, cloud orchestration, administrative tools, cross-platform scripts, and legacy migrations.",
   "type": "coding-standards",
   "author": "Augment Extensions",
   "license": "MIT",
+  "files": [
+    "module.json",
+    "metadata.json",
+    "README.md",
+    "CHANGELOG.md",
+    "VERSION",
+    "rules/administrative-tools.md",
+    "rules/automation-scripts.md",
+    "rules/cloud-orchestration.md",
+    "rules/configuration-schema.md",
+    "rules/cross-platform-scripts.md",
+    "rules/dsc-configurations.md",
+    "rules/error-handling.md",
+    "rules/legacy-migrations.md",
+    "rules/modules-functions.md",
+    "rules/naming-conventions.md",
+    "rules/performance-optimization.md",
+    "rules/security-practices.md",
+    "rules/testing-guidelines.md",
+    "rules/universal-standards.md",
+    "examples/admin-example.ps1",
+    "examples/automation-example.ps1",
+    "examples/cloud-example.ps1",
+    "examples/cross-platform-example.ps1",
+    "examples/dsc-example.ps1",
+    "examples/legacy-migration-example.ps1",
+    "examples/module-example.psm1",
+    "examples/pester/README.md",
+    "examples/pester/Get-InventoryRecord.ps1",
+    "examples/pester/Get-InventoryRecord.Tests.ps1"
+  ],
   "keywords": [
     "powershell",
     "coding-standards",
@@ -22,8 +53,16 @@
     "security",
     "performance"
   ],
+  "tags": [
+    "powershell",
+    "pester",
+    "testing",
+    "unit testing",
+    "mocking",
+    "integration testing"
+  ],
   "augment": {
-    "characterCount": 162000,
+    "characterCount": 172721,
     "priority": "high",
     "category": "coding-standards",
     "appliesTo": {
@@ -129,7 +168,7 @@
           },
           "version": {
             "type": "string",
-            "default": "5.x"
+          "default": "6.x"
           }
         }
       },
@@ -148,7 +187,8 @@
       }
     }
   },
-  "dependencies": {
+  "dependencies": [],
+  "toolRequirements": {
     "powershell": {
       "PSScriptAnalyzer": ">=1.21.0",
       "Pester": ">=5.0.0"

@@ -1,268 +1,162 @@
 # PowerShell Testing Guidelines
 
-Comprehensive testing standards using Pester framework for PowerShell code.
+Use Pester to verify observable behavior at the boundaries a script or module owns. Keep tests repeatable, isolated from user and machine state, and aligned with the exact PowerShell and Pester versions selected by the consuming repository.
 
-## Pester Framework
+## Version and runtime contract
 
-### Installation
+This module recommends Pester 6 for new projects. Pester 5 remains supported by the examples in this module, which use APIs common to both major versions. The module manifest retains a Pester 5.0 minimum so existing projects can stay on their declared version. At the time of this module revision, the official Pester installation guidance describes version 5 as being in maintenance mode.
+
+- Check `PSVersionTable.PSVersion`, the installed Pester version, and the repository's declared version before changing test syntax or CI configuration.
+- Pester 6 supports Windows PowerShell 5.1 and PowerShell 7.4 or newer. Confirm the selected Pester and PowerShell pair against the official compatibility guidance.
+- Pin Pester in the repository's dependency or toolchain configuration. Do not depend on whichever version happens to be installed globally.
+- Install from a repository approved by the project, with an explicit scope and version. Do not bypass publisher checks to make an installation succeed.
+- Keep Pester, PowerShell, and operating system compatibility claims tied to the project's actual support matrix.
 
 ```powershell
-# Install Pester 5.x
-Install-Module -Name Pester -Force -SkipPublisherCheck
-
-# Verify installation
-Get-Module -Name Pester -ListAvailable
+$PSVersionTable.PSVersion
+Get-Module -Name Pester -ListAvailable |
+    Sort-Object -Property Version -Descending |
+    Select-Object -First 1 -Property Name, Version, ModuleBase
 ```
 
-### Test File Structure
+## Test file layout and phases
 
-**ALWAYS** follow these conventions:
+Pester discovers `*.Tests.ps1` files by default. Name tests after the behavior under test and keep them near the source or in the repository's established `tests/` tree.
 
-```powershell
-# Test files: *.Tests.ps1
-Get-UserData.ps1       # Source file
-Get-UserData.Tests.ps1 # Test file
-
-# Directory structure
+```text
 MyModule/
-├── Public/
-│   └── Get-UserData.ps1
-├── Private/
-│   └── Helper.ps1
-└── Tests/
-    ├── Public/
-    │   └── Get-UserData.Tests.ps1
-    └── Private/
-        └── Helper.Tests.ps1
+|-- Public/
+|   `-- Get-Record.ps1
+|-- Private/
+|   `-- Convert-Record.ps1
+`-- tests/
+    |-- Public/
+    |   `-- Get-Record.Tests.ps1
+    `-- Private/
+        `-- Convert-Record.Tests.ps1
 ```
 
-## Test Structure (Pester 5.x)
+Pester 5 and 6 separate test discovery from test execution. Put setup and test behavior inside Pester blocks. Top-level statements and code directly inside `Describe` or `Context` run during discovery, so keep them to test declarations and static data. Do not make network calls, read secrets, mutate files, or import machine configuration during discovery.
 
-### Describe, Context, It Blocks
+Use `BeforeAll` to import the code under test or create immutable shared input once for the current container or block. Use `BeforeEach` for state each test needs independently. Use `AfterEach` or `AfterAll` to release resources created by the corresponding setup. Cleanup should be safe when setup fails partway through.
+
+Use `BeforeDiscovery` only when tests must be generated from data that is available during discovery. Pass discovery data into `It` with `-TestCases`; do not expect a variable assigned in `BeforeAll` to exist while Pester is discovering cases. Prefer a short, explicit fixture list over reading external state to generate test cases.
 
 ```powershell
-# ✅ GOOD: Proper test structure
-Describe 'Get-UserData' {
-    BeforeAll {
-        # Setup runs once before all tests
-        $testUser = @{
-            Name = 'TestUser'
-            Email = 'test@example.com'
-        }
-    }
-    
-    Context 'When user exists' {
-        It 'Should return user data' {
-            # Arrange
-            $userId = 1
-            
-            # Act
-            $result = Get-UserData -UserId $userId
-            
-            # Assert
-            $result.Name | Should -Be 'TestUser'
-            $result.Email | Should -Be 'test@example.com'
-        }
-    }
-    
-    Context 'When user does not exist' {
-        It 'Should throw an error' {
-            # Arrange
-            $userId = 999
-            
-            # Act & Assert
-            { Get-UserData -UserId $userId } | Should -Throw
-        }
-    }
-    
-    AfterAll {
-        # Cleanup runs once after all tests
-        Remove-Variable -Name testUser -ErrorAction SilentlyContinue
+BeforeAll {
+    . (Join-Path $PSScriptRoot 'Get-Record.ps1')
+}
+
+Describe 'Get-Record' {
+    It 'returns the expected record for <RecordId>' -TestCases @(
+        @{ RecordId = 'record-1'; ExpectedName = 'Sample one' },
+        @{ RecordId = 'record-2'; ExpectedName = 'Sample two' }
+    ) {
+        param($RecordId, $ExpectedName)
+
+        $result = Get-Record -RecordId $RecordId
+
+        $result.Name | Should -Be $ExpectedName
     }
 }
 ```
 
-### BeforeEach and AfterEach
+## Behavior and assertions
+
+Write tests around public behavior and important contracts. Cover valid input, invalid input, boundary values, failure handling, and state changes that callers can observe. One test may use several assertions when together they describe one behavior.
+
+- Arrange the fixture, call the subject once, and assert the result or effect.
+- Assert the expected type, value, count, ordering, and error behavior when each is part of the contract.
+- Prefer explicit boolean assertions such as `Should -BeTrue` to relying on PowerShell truthiness.
+- Assert meaningful error type or stable message fragments. Avoid depending on localized operating system text or full stack traces.
+- For advanced functions, test parameter validation, pipeline input, `ShouldProcess` behavior, and output shape when those are public contracts.
+- Avoid assertions on private variables, incidental call order, or implementation details unless they protect a required side-effect boundary.
 
 ```powershell
-Describe 'Set-Configuration' {
-    BeforeEach {
-        # Runs before each test
-        $script:tempFile = New-TemporaryFile
+$result | Should -BeOfType [pscustomobject]
+$result.Id | Should -Be 'record-1'
+$result.Items | Should -HaveCount 2
+{ Get-Record -RecordId '' } | Should -Throw
+```
+
+## Fixtures and isolation
+
+Tests must not depend on developer credentials, live services, real user profiles, shared temporary paths, or machine-wide configuration. Prefer small inline fixtures and disposable resources.
+
+- Use Pester's `TestDrive:` for file behavior. It is cleaned up after its container, but changes to files created in a parent scope can remain visible to nested scopes during that run.
+- Use unique temporary locations only when the behavior requires a real filesystem feature that `TestDrive:` cannot represent. Remove them in cleanup, including failure paths.
+- Use process-local environment values and restore them after the test. Do not modify machine environment variables.
+- Do not modify the registry, services, scheduled tasks, firewall, cloud accounts, or installed modules in a unit test. Put such acceptance checks behind an explicit disposable environment.
+- Keep test data synthetic. Do not include real credentials, personal data, production identifiers, or downloaded model or data artifacts.
+- Make tests order independent. A test should pass when run alone, in a different order, or in a separate process.
+
+## Mocks and external boundaries
+
+Mock collaborators that cross a boundary such as HTTP, process execution, time, storage, or a privileged command. Test the subject's behavior and the important request contract, not the implementation details of the mocked tool.
+
+- Mock only the boundary required by the scenario. Do not mock the function or module behavior being tested.
+- Use `Should -Invoke` to assert meaningful call counts and parameters. Scope invocation assertions to the individual `It` unless the behavior intentionally spans a broader block.
+- If a mock uses a `-ParameterFilter`, also define a safe default mock for the same side-effecting command. In Pester 5 an unmatched filtered mock can fall through to the real command; Pester 6 fails an unmatched call when no default mock exists.
+- Do not let a test accidentally reach the real network, package manager, process, cloud, or host configuration because a parameter filter did not match.
+- Prefer dependency injection for application services when that makes behavior clearer. Use Pester mocks for PowerShell command boundaries and module-scoped functions when the test is specifically about those interactions.
+- Do not use a mock invocation count as a substitute for checking returned behavior.
+
+```powershell
+It 'uses the expected endpoint and maps the response' {
+    Mock Invoke-RestMethod {
+        [pscustomobject]@{ id = 'record-1'; name = 'Sample record' }
     }
-    
-    It 'Should save configuration' {
-        Set-Configuration -Path $tempFile -Value 'test'
-        $tempFile | Should -Exist
-    }
-    
-    AfterEach {
-        # Runs after each test
-        Remove-Item $tempFile -ErrorAction SilentlyContinue
+
+    $result = Get-Record -RecordId 'record-1'
+
+    $result.Name | Should -Be 'Sample record'
+    Should -Invoke Invoke-RestMethod -Times 1 -Exactly -ParameterFilter {
+        $Method -eq 'Get' -and $Uri.ToString() -like '*/records/record-1'
     }
 }
 ```
 
-## Assertions (Should)
+## Unit, integration, and platform tests
 
-### Common Assertions
+Separate fast unit tests from checks that depend on a process, operating system, service, database, permission, or installed tool. Label tests with stable tags such as `Unit`, `Integration`, or `WindowsOnly` when the project uses tag filtering.
 
-```powershell
-# Equality
-$result | Should -Be 'expected'
-$result | Should -Not -Be 'unexpected'
+- Unit tests use local fixtures and mocks to prove function contracts.
+- Integration tests exercise real component boundaries using disposable local resources or an explicitly approved test service.
+- Platform tests run only on the operating systems and PowerShell editions they claim to cover.
+- A mock, a parser check, or a successful Windows test does not prove Linux behavior, service state, cloud connectivity, or production safety.
+- Keep tests that verify cancellation, failure, cleanup, and preservation of pre-existing configuration.
 
-# Null checks
-$result | Should -BeNullOrEmpty
-$result | Should -Not -BeNullOrEmpty
+## Running Pester and CI
 
-# Type checks
-$result | Should -BeOfType [string]
-$result | Should -BeOfType [System.Collections.Hashtable]
-
-# Boolean
-$result | Should -BeTrue
-$result | Should -BeFalse
-
-# Exceptions
-{ Get-Item 'C:\NonExistent' } | Should -Throw
-{ Get-Item 'C:\NonExistent' } | Should -Throw -ExpectedMessage '*cannot find*'
-
-# File/Path
-'C:\Temp\file.txt' | Should -Exist
-'C:\Temp\file.txt' | Should -FileContentMatch 'pattern'
-
-# Collections
-$array | Should -Contain 'item'
-$array | Should -HaveCount 5
-```
-
-## Mocking
-
-### Mock Functions and Cmdlets
+Use the current `PesterConfiguration` interface for repeatable local and CI runs. It is supported by Pester 5 and 6 and avoids the deprecated Pester 4 parameter set.
 
 ```powershell
-Describe 'Send-Notification' {
-    It 'Should call Send-MailMessage' {
-        # Arrange
-        Mock Send-MailMessage { }
-        
-        # Act
-        Send-Notification -To 'user@example.com' -Message 'Test'
-        
-        # Assert
-        Should -Invoke Send-MailMessage -Times 1 -Exactly
-        Should -Invoke Send-MailMessage -ParameterFilter {
-            $To -eq 'user@example.com'
-        }
-    }
-}
+$configuration = New-PesterConfiguration
+$configuration.Run.Path = './tests'
+$configuration.Run.Exit = $true
+$configuration.Output.Verbosity = 'Detailed'
+Invoke-Pester -Configuration $configuration
 ```
 
-### Mock Return Values
+- Run the focused test file while editing, then run the complete configured suite before merging.
+- Make CI fail when tests fail. Preserve the test result and failure details as artifacts when the CI provider supports it.
+- Keep code coverage as a diagnostic for untested paths. A coverage percentage does not show that assertions are meaningful or that behavior is correct. Set a target only when the project owns and enforces that threshold.
+- Keep platform-dependent suites explicit. Report skipped, blocked, and unrun checks separately from passing automated tests.
+- Do not call a test suite complete if test discovery failed or no tests were discovered.
 
-```powershell
-Describe 'Get-ProcessedData' {
-    It 'Should process API response' {
-        # Arrange
-        Mock Invoke-RestMethod {
-            return @{
-                Status = 'Success'
-                Data = @('Item1', 'Item2')
-            }
-        }
-        
-        # Act
-        $result = Get-ProcessedData
-        
-        # Assert
-        $result.Data | Should -HaveCount 2
-    }
-}
-```
+## Pester 5 and 6 compatibility
 
-## Test Organization
+Pester 6 changes some behavior from Pester 5. Keep tests independent of shared discovery state between files. Always provide a default mock for an external side-effect command when filtered mocks are used. Prefer `New-PesterConfiguration` with `Run.Path`, `Run.Exit`, and explicit result options over legacy invocation parameters.
 
-### Unit Tests
+Before upgrading a repository, review its exact Pester release notes and run the suite with the new version. Check test discovery, mock behavior, test result format, platform support, and output consumed by CI. The module examples use classic `Should -Be` assertions available in the Pester 5 API; adopt major-version-specific assertion syntax only when the project's pinned version and migration plan support it.
 
-Test individual functions in isolation:
+## Official references
 
-```powershell
-Describe 'ConvertTo-TitleCase' -Tag 'Unit' {
-    It 'Should capitalize first letter of each word' {
-        $result = ConvertTo-TitleCase -Text 'hello world'
-        $result | Should -Be 'Hello World'
-    }
-}
-```
-
-### Integration Tests
-
-Test multiple components together:
-
-```powershell
-Describe 'User Management Integration' -Tag 'Integration' {
-    It 'Should create and retrieve user' {
-        # Create user
-        New-User -Name 'TestUser' -Email 'test@example.com'
-        
-        # Retrieve user
-        $user = Get-User -Name 'TestUser'
-        $user.Email | Should -Be 'test@example.com'
-    }
-}
-```
-
-## Running Tests
-
-### Command Line
-
-```powershell
-# Run all tests
-Invoke-Pester
-
-# Run specific file
-Invoke-Pester -Path .\Tests\Get-UserData.Tests.ps1
-
-# Run tests with tag
-Invoke-Pester -Tag 'Unit'
-
-# Generate code coverage
-Invoke-Pester -CodeCoverage .\Public\*.ps1 -CodeCoverageOutputFile coverage.xml
-```
-
-### Configuration File
-
-Create `PesterConfiguration.psd1`:
-
-```powershell
-@{
-    Run = @{
-        Path = './Tests'
-        Exit = $true
-    }
-    CodeCoverage = @{
-        Enabled = $true
-        Path = './Public/*.ps1', './Private/*.ps1'
-        OutputFormat = 'JaCoCo'
-    }
-    TestResult = @{
-        Enabled = $true
-        OutputFormat = 'NUnitXml'
-    }
-}
-```
-
-## Best Practices
-
-1. **Use Pester 5.x** - Latest version with improved performance
-2. **Follow AAA pattern** - Arrange, Act, Assert
-3. **One assertion per test** - Keep tests focused
-4. **Use descriptive names** - Test names should explain what is tested
-5. **Mock external dependencies** - Isolate unit tests
-6. **Use tags** - Organize tests (Unit, Integration, Slow)
-7. **Test edge cases** - Null, empty, invalid inputs
-8. **Aim for 80%+ coverage** - Use code coverage reports
-9. **Run tests in CI/CD** - Automate testing
-10. **Keep tests fast** - Unit tests should run in milliseconds
-
+- [Pester 5 quick start](https://pester.dev/docs/v5/quick-start)
+- [Pester 5 discovery and run phases](https://pester.dev/docs/v5/usage/discovery-and-run)
+- [Pester 5 setup and teardown](https://pester.dev/docs/v5/usage/setup-and-teardown)
+- [Pester 5 TestDrive](https://pester.dev/docs/v5/usage/testdrive)
+- [Pester 5 mocking](https://pester.dev/docs/v5/usage/mocking)
+- [Pester 5 configuration](https://pester.dev/docs/v5/usage/configuration)
+- [Pester 5 to 6 migration](https://pester.dev/docs/migrations/v5-to-v6)
+- [Pester installation and update](https://pester.dev/docs/v5/introduction/installation)

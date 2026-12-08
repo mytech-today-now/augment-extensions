@@ -356,8 +356,8 @@ augx link coding-standards/playwright
 
 ### PowerShell Coding Standards
 - **Module**: `coding-standards/powershell`
-- **Version**: 1.0.0
-- **Character Count**: ~162,000
+- **Version**: 1.1.0
+- **Character Count**: ~172,721
 - **Description**: Comprehensive PowerShell coding standards for professional, maintainable, and secure PowerShell code across automation, modules, DSC, cloud orchestration, administrative tools, cross-platform scripts, and legacy migrations.
 - **Contents**:
   - Administrative tools
@@ -1089,4 +1089,4 @@ augx link workflows/wordpress-plugin
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,408,921
+- **Total Character Count**: ~4,419,642

@@ -1,16 +1,30 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "powershell-standards",
   "displayName": "PowerShell Coding Standards",
   "description": "Comprehensive PowerShell coding standards for professional, maintainable, and secure PowerShell code across automation, modules, DSC, cloud orchestration, administrative tools, cross-platform scripts, and legacy migrations.",
   "type": "coding-standards",
-  "tags": null,
+  "tags": [
+    "powershell",
+    "pester",
+    "testing",
+    "unit testing",
+    "mocking",
+    "integration testing"
+  ],
+  "dependencies": [],
+  "toolRequirements": {
+    "powershell": {
+      "PSScriptAnalyzer": ">=1.21.0",
+      "Pester": ">=5.0.0"
+    }
+  },
   "compatibility": {
     "augmentMinVersion": "1.0.0",
     "nodeMinVersion": "18.0.0"
   },
-  "characterCount": 162000,
-  "lastUpdated": "2026-02-25",
+  "characterCount": 172721,
+  "lastUpdated": "2026-12-08",
   "files": {
     "rules": [
       "administrative-tools.md",
@@ -28,6 +42,21 @@
       "testing-guidelines.md",
       "universal-standards.md"
     ],
-    "examples": null
+    "examples": [
+      "admin-example.ps1",
+      "automation-example.ps1",
+      "cloud-example.ps1",
+      "cross-platform-example.ps1",
+      "dsc-example.ps1",
+      "legacy-migration-example.ps1",
+      "module-example.psm1",
+      "pester/README.md",
+      "pester/Get-InventoryRecord.ps1",
+      "pester/Get-InventoryRecord.Tests.ps1"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md"
+    ]
   }
 }

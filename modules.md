@@ -494,8 +494,8 @@ augx link coding-standards/go
 
 ### PowerShell Coding Standards
 - **Module**: `coding-standards/powershell`
-- **Version**: 1.0.0
-- **Character Count**: ~162,000
+- **Version**: 1.1.0
+- **Character Count**: 172,721
 - **Description**: Comprehensive PowerShell coding standards for professional, maintainable, and secure PowerShell code across automation, modules, DSC, cloud orchestration, administrative tools, cross-platform scripts, and legacy migrations
 - **Contents**:
   - Universal standards (naming, error handling, security, performance, testing)
@@ -509,7 +509,8 @@ augx link coding-standards/go
   - Legacy migrations (Windows PowerShell to PowerShell Core)
   - Category configuration system
   - PSScriptAnalyzer integration
-  - Pester testing framework
+  - Pester 6 guidance for test discovery, setup, isolation, assertions, mocks, CI, and version migration
+  - Offline Pester examples for HTTP-boundary mocks, invalid input, and provider failures
 
 **Usage**:
 ```bash
@@ -528,7 +529,7 @@ augx link coding-standards/powershell
   },
   "testing": {
     "framework": "Pester",
-    "version": "5.x"
+    "version": "6.x"
   }
 }
 ```

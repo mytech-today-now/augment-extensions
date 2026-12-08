@@ -6,14 +6,23 @@ Comprehensive PowerShell coding standards for professional, maintainable, and se
 
 This module provides AI-driven guidance for writing PowerShell code across diverse project types including automation scripts, modules, DSC configurations, cloud orchestration, administrative tools, cross-platform scripts, and legacy migrations.
 
-## Installation
+## Installation and use with Augx
 
-### With CLI (Future)
+### CLI
+
+The module is available through manifest-driven discovery and can be linked with:
+
 ```bash
+augx list
+augx search Pester
+augx show module coding-standards/powershell
 augx link coding-standards/powershell
 ```
 
-### Without CLI (Current)
+Use `augx gui` to search for PowerShell standards, browse the module README, rules, and examples, and link or unlink the canonical module ID.
+
+### Without the CLI
+
 Copy the contents of this module to your project's `.augment/` folder or reference it directly from this repository.
 
 ## Key Features
@@ -29,7 +38,10 @@ Copy the contents of this module to your project's `.augment/` folder or referen
 
 ```
 augment-extensions/coding-standards/powershell/
-├── module.json                          # Module metadata
+├── module.json                          # Discovery manifest and complete file inventory
+├── metadata.json                        # Catalog metadata and file groups
+├── VERSION                              # Module version
+├── CHANGELOG.md                         # Version history
 ├── README.md                            # This file
 ├── rules/
 │   ├── universal-standards.md          # Cross-cutting standards
@@ -53,7 +65,11 @@ augment-extensions/coding-standards/powershell/
     ├── cloud-example.ps1
     ├── admin-example.ps1
     ├── cross-platform-example.ps1
-    └── legacy-migration-example.ps1
+    ├── legacy-migration-example.ps1
+    └── pester/
+        ├── README.md
+        ├── Get-InventoryRecord.ps1
+        └── Get-InventoryRecord.Tests.ps1
 ```
 
 ## Core Guidelines
@@ -128,21 +144,24 @@ Create `.augment/powershell-config.json`:
   },
   "testing": {
     "framework": "Pester",
-    "version": "5.x"
+    "version": "6.x"
   }
 }
 ```
 
+The configuration example recommends Pester 6 for new projects. The module's deterministic example also uses APIs available in Pester 5. Check the PowerShell runtime and the repository's pinned Pester version before upgrading. See [Pester Testing Guidelines](rules/testing-guidelines.md) for discovery, isolation, mocks, CI, and compatibility guidance.
+
 ## Character Count
 
-**Total**: ~162,000 characters
+**Total**: 172,721 characters. This is the canonical recursive count from `calculateModuleCharacterCount`, including all files under this module.
 
 ## Contents
 
 - **6 Universal Rule Files**: Standards applying to all PowerShell projects
 - **1 Configuration Schema**: .augment/powershell-config.json schema documentation
 - **7 Category-Specific Rule Files**: Detailed guidance for each project type
-- **7 Code Examples**: Working examples for each category
+- **7 Category Examples**: Working examples for each PowerShell project category
+- **Pester Fixture**: Offline examples for mocked HTTP behavior, input validation, and failure handling
 
 ## Usage
 
@@ -150,5 +169,5 @@ The AI agent will automatically apply these standards when working with PowerShe
 
 ## Version
 
-**1.0.0** - Initial release
+**1.1.0** - Expanded Pester guidance and added an offline Pester 5 and 6 example. See [CHANGELOG.md](CHANGELOG.md).
 

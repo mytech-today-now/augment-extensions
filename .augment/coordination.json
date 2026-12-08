@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-07",
+  "lastUpdated": "2026-12-08",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -608,7 +608,8 @@
         "bd-ps6.2",
         "bd-ps6.3",
         "bd-ps6.4",
-        "bd-ps6.5"
+        "bd-ps6.5",
+        "bd-ff0v"
       ],
       "relatedRules": [
         "module-development.md",
@@ -5789,6 +5790,37 @@
         ".augment/coordination.json"
       ],
       "dependencies": []
+    },
+    "bd-ff0v": {
+      "title": "Expand PowerShell standards with modern Pester guidance",
+      "status": "closed",
+      "relatedSpecs": [
+        "powershell-coding-standards"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/coding-standards/powershell/module.json",
+        "augment-extensions/coding-standards/powershell/metadata.json",
+        "augment-extensions/coding-standards/powershell/README.md",
+        "augment-extensions/coding-standards/powershell/CHANGELOG.md",
+        "augment-extensions/coding-standards/powershell/VERSION",
+        "augment-extensions/coding-standards/powershell/rules/testing-guidelines.md",
+        "augment-extensions/coding-standards/powershell/examples/pester/README.md",
+        "augment-extensions/coding-standards/powershell/examples/pester/Get-InventoryRecord.ps1",
+        "augment-extensions/coding-standards/powershell/examples/pester/Get-InventoryRecord.Tests.ps1"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -7788,7 +7820,8 @@
         "bd-w3s0",
         "bd-o0cp",
         "bd-wsy6",
-        "bd-zbfb"
+        "bd-zbfb",
+        "bd-ff0v"
       ],
       "governedBy": [
         "terminal-manager",
@@ -7799,7 +7832,8 @@
         "coding-standards/azure",
         "coding-standards/google-cloud",
         "coding-standards/cordova",
-        "expose-all-coding-standards-in-gui"
+        "expose-all-coding-standards-in-gui",
+        "powershell-coding-standards"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -8797,7 +8831,8 @@
         "bd-o0cp",
         "bd-min2",
         "bd-wsy6",
-        "bd-zbfb"
+        "bd-zbfb",
+        "bd-ff0v"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -8849,27 +8884,34 @@
     "augment-extensions/coding-standards/powershell/module.json": {
       "createdBy": "bd-4t4f",
       "modifiedBy": [
-        "bd-ps6.4"
+        "bd-ps6.4",
+        "bd-ff0v"
       ],
       "governedBy": [
         "powershell-coding-standards"
       ],
       "rulesApplied": [
         "module-development.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/README.md": {
       "createdBy": "bd-4t4f",
       "modifiedBy": [
-        "bd-ps6.4"
+        "bd-ps6.4",
+        "bd-ff0v"
       ],
       "governedBy": [
         "powershell-coding-standards"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-unnecessary-docs.md"
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "MODULES.md": {
@@ -9394,7 +9436,8 @@
         "bd-od50",
         "bd-o0cp",
         "bd-min2",
-        "bd-zbfb"
+        "bd-zbfb",
+        "bd-ff0v"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9429,7 +9472,8 @@
         "coding-standards/cordova",
         "ci-release-validation",
         "expose-all-coding-standards-in-gui",
-        "restore-vitest-release-coverage"
+        "restore-vitest-release-coverage",
+        "powershell-coding-standards"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -10070,7 +10114,8 @@
         "bd-w3s0",
         "bd-o0cp",
         "bd-wsy6",
-        "bd-zbfb"
+        "bd-zbfb",
+        "bd-ff0v"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10085,7 +10130,8 @@
         "coding-standards/azure",
         "coding-standards/google-cloud",
         "coding-standards/cordova",
-        "expose-all-coding-standards-in-gui"
+        "expose-all-coding-standards-in-gui",
+        "powershell-coding-standards"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10122,7 +10168,8 @@
         "bd-w3s0",
         "bd-o0cp",
         "bd-wsy6",
-        "bd-zbfb"
+        "bd-zbfb",
+        "bd-ff0v"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10137,7 +10184,8 @@
         "coding-standards/azure",
         "coding-standards/google-cloud",
         "coding-standards/cordova",
-        "expose-all-coding-standards-in-gui"
+        "expose-all-coding-standards-in-gui",
+        "powershell-coding-standards"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10628,7 +10676,8 @@
         "bd-gvb6",
         "bd-w3s0",
         "bd-o0cp",
-        "bd-wsy6"
+        "bd-wsy6",
+        "bd-ff0v"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -10639,7 +10688,8 @@
         "coding-standards/azure",
         "coding-standards/cordova",
         "expose-all-coding-standards-in-gui",
-        "terminal-manager"
+        "terminal-manager",
+        "powershell-coding-standards"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -17276,6 +17326,108 @@
       "governedBy": [
         "coding-standards/python-ml-ai",
         "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/powershell/metadata.json": {
+      "modifiedBy": [
+        "bd-ff0v"
+      ],
+      "governedBy": [
+        "powershell-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/powershell/CHANGELOG.md": {
+      "modifiedBy": [
+        "bd-ff0v"
+      ],
+      "governedBy": [
+        "powershell-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/powershell/VERSION": {
+      "createdBy": "bd-ff0v",
+      "modifiedBy": [
+        "bd-ff0v"
+      ],
+      "governedBy": [
+        "powershell-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/powershell/rules/testing-guidelines.md": {
+      "modifiedBy": [
+        "bd-ff0v"
+      ],
+      "governedBy": [
+        "powershell-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/powershell/examples/pester/README.md": {
+      "createdBy": "bd-ff0v",
+      "modifiedBy": [
+        "bd-ff0v"
+      ],
+      "governedBy": [
+        "powershell-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/powershell/examples/pester/Get-InventoryRecord.ps1": {
+      "createdBy": "bd-ff0v",
+      "modifiedBy": [
+        "bd-ff0v"
+      ],
+      "governedBy": [
+        "powershell-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/powershell/examples/pester/Get-InventoryRecord.Tests.ps1": {
+      "createdBy": "bd-ff0v",
+      "modifiedBy": [
+        "bd-ff0v"
+      ],
+      "governedBy": [
+        "powershell-coding-standards"
       ],
       "rulesApplied": [
         "module-development.md",

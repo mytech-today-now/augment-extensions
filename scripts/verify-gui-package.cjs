@@ -16,6 +16,7 @@ const sqlId = 'coding-standards/sql';
 const aiDevelopmentId = 'domain-rules/ai-development';
 const pythonId = 'coding-standards/python';
 const pythonMlAiId = 'coding-standards/python-ml-ai';
+const powershellId = 'coding-standards/powershell';
 const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
@@ -23,7 +24,7 @@ const requestedCodingStandards = [
   'coding-standards/django', 'coding-standards/fortran', 'coding-standards/go', googleCloudId,
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
   'coding-standards/js', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
-  'coding-standards/powershell', pythonId, pythonMlAiId, 'coding-standards/q', 'coding-standards/react',
+  powershellId, pythonId, pythonMlAiId, 'coding-standards/q', 'coding-standards/react',
   rustId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript'
 ];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
@@ -154,6 +155,39 @@ async function verify(consumer, packageRoot) {
     assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
     assert(command(['validate', jestId]).stdout.includes('Character count matches declaration'));
     assert(command(['show', 'module', jestId, 'examples/typescript/quantity.spec.ts', '--format', 'text']).stdout.includes('rejects invalid quantity'));
+  });
+  for (const query of ['PowerShell', 'pOwErShElL', 'Pester', 'Pester testing', powershellId]) {
+    check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(powershellId)));
+  }
+  check('installed PowerShell Pester metadata, complete inventory, and exact counts survive packaging', () => {
+    const module = discoverModules().find(candidate => candidate.fullName === powershellId);
+    assert(module, 'Packaged PowerShell standards module is missing');
+    const manifest = JSON.parse(fs.readFileSync(path.join(module.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(module.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    const actualFiles = [];
+    const collectFiles = directory => {
+      for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+        const entryPath = path.join(directory, entry.name);
+        if (entry.isDirectory()) collectFiles(entryPath);
+        else if (entry.isFile()) actualFiles.push(path.relative(module.path, entryPath).split(path.sep).join('/'));
+      }
+    };
+    collectFiles(module.path);
+    assert.strictEqual(manifest.name, 'powershell-standards');
+    assert.strictEqual(manifest.version, '1.1.0');
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.strictEqual(manifest.toolRequirements.powershell.Pester, '>=5.0.0');
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(module.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(module.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    assert.deepStrictEqual([...manifest.files].sort(), actualFiles.sort(), 'PowerShell manifest inventory must include every packaged module file');
+    assert(command(['validate', powershellId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', 'module', powershellId, 'rules/testing-guidelines.md', '--format', 'text']).stdout.includes('Pester 5 and 6 compatibility'));
+    assert(command(['show', 'module', powershellId, 'examples/pester/Get-InventoryRecord.Tests.ps1', '--format', 'text']).stdout.includes('rejects an invalid identifier'));
   });
   for (const query of ['Swift', 'swift-standards', expected[7], 'swiftpm', 'sendable']) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(expected[7])));
@@ -444,6 +478,36 @@ async function verify(consumer, packageRoot) {
       '# Python ML and AI Coding Standards', 'Fit preprocessing inside the training boundary',
       'estimator.fit(x_train, y_train)', 'class FakeCompletionClient']) {
       assert(logs.join('\n').includes(text), `Missing static Python ML/AI content: ${text}`);
+    }
+  });
+  const powershellBeforeGui = read().modules;
+  await session([
+    { action: 'search' }, { searchTerm: 'pEsTeR' }, { linkNow: true },
+    { selectedModules: [powershellId] }, { confirm: true },
+    { action: 'exit' }
+  ]);
+  check('installed GUI searches and links PowerShell while preserving existing links', () => {
+    const linkedNames = read().modules.map(module => module.name);
+    assert(linkedNames.includes(powershellId));
+    for (const existing of powershellBeforeGui) assert(linkedNames.includes(existing.name), `Existing link was lost: ${existing.name}`);
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: powershellId },
+    { asset: 'README.md' },
+    { asset: 'rules/testing-guidelines.md' },
+    { asset: 'examples/pester/README.md' },
+    { asset: 'examples/pester/Get-InventoryRecord.Tests.ps1' },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI browses Pester guidance and examples, then restores the original links', () => {
+    const linkedNames = read().modules.map(module => module.name);
+    assert.deepStrictEqual(read().modules, powershellBeforeGui, 'GUI fixture must clean up its temporary PowerShell link');
+    assert(!linkedNames.includes(powershellId), 'Temporary PowerShell link should be removed after the GUI scenario');
+    for (const text of ['Manifest name: powershell-standards', 'Available version: 1.1.0',
+      '# PowerShell Coding Standards', '# PowerShell Testing Guidelines', '# Pester example',
+      'rejects an invalid identifier without calling the external boundary']) {
+      assert(logs.join('\n').includes(text), `Missing installed PowerShell GUI content: ${text}`);
     }
   });
   const rustBeforeGui = read().modules;

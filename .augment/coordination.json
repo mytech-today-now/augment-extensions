@@ -209,7 +209,8 @@
         "bd-uslh",
         "bd-8li9",
         "bd-w1u9",
-        "bd-4jju"
+        "bd-4jju",
+        "bd-g9w6"
       ],
       "relatedRules": [
         "module-development.md",
@@ -221,6 +222,7 @@
         ".gitattributes",
         "README.md",
         "ai-prompts/angular.md",
+        "ai-prompts/kotlin.md",
         "augment-extensions/coding-standards/angular/CHANGELOG.md",
         "augment-extensions/coding-standards/angular/README.md",
         "augment-extensions/coding-standards/angular/VERSION",
@@ -6291,6 +6293,23 @@
         ".augment/coordination.json",
         ".beads/issues.jsonl",
         "ai-prompts/angular.md"
+      ],
+      "dependencies": []
+    },
+    "bd-g9w6": {
+      "title": "Create Kotlin module implementation prompt",
+      "status": "closed",
+      "relatedSpecs": [
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "ai-prompts/kotlin.md"
       ],
       "dependencies": []
     },
@@ -18376,6 +18395,19 @@
       "createdBy": "bd-pcet",
       "modifiedBy": [
         "bd-pcet"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "ai-prompts/kotlin.md": {
+      "createdBy": "bd-g9w6",
+      "modifiedBy": [
+        "bd-g9w6"
       ],
       "governedBy": [
         "terminal-manager"

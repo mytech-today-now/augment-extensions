@@ -132,6 +132,12 @@ describe('automatic linked module rule refresh', () => {
     expect(_contextRefreshInternals.promptTerms('src/lib.rst').has('rust')).toBe(false);
   });
 
+  it.each(['.R', '.r'])('recognizes R source suffix %s without treating ordinary R text as a language signal', (extension) => {
+    expect(_contextRefreshInternals.promptTerms(`analysis/report${extension}`).has('r-language')).toBe(true);
+    expect(_contextRefreshInternals.promptTerms('Review the report.').has('r-language')).toBe(false);
+    expect(_contextRefreshInternals.promptTerms('src/lib.rs').has('rust')).toBe(true);
+  });
+
   it('selects linked AWS guidance from metadata tags without an AWS file-extension mapping', () => {
     const root = temporaryRoot('aws-metadata');
     const aws = discoverModules().find((module) => module.fullName === 'coding-standards/aws');
@@ -231,6 +237,7 @@ describe('automatic linked module rule refresh', () => {
     ['coding-standards/java', 'Review src/Client.java API design.'],
     ['coding-standards/jest', 'Review Jest fake timers and mocks.'],
     ['coding-standards/playwright', 'Review Playwright locators and browser assertions.'],
+    ['coding-standards/r', 'Review analysis/report.R transformations and missing values.'],
     ['coding-standards/rust', 'Review src/lib.rs ownership and error handling.'],
     ['coding-standards/spring', 'Review Spring Boot transaction tests.'],
     ['coding-standards/swift', 'Review src/Actor.swift concurrency isolation.'],

@@ -115,6 +115,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Examples**: Dependency-free Ruby examples for a validated catalog, block-based file handling, and fixed-argument process execution.
 - **Baseline policy**: The consuming project's pinned Ruby version and support matrix remain authoritative. The examples use Ruby 3.4-compatible syntax.
 
+### [R Coding Standards](./r/spec.md)
+- **Module**: `augment-extensions/coding-standards/r/`
+- **Canonical ID**: `coding-standards/r`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic base R guidance for data types, transformations, function contracts, lexical scope, conditions, package APIs, testing, reproducibility, imports, security, and measured performance.
+- **Compatibility**: Does not impose a minimum R version. The latest stable release checked is R 4.6.2, released 2026-10-29; the consuming project's declared baseline remains authoritative.
+- **Examples**: Six offline, dependency-free base R examples. Posit and tidyverse references are optional; the module does not require them.
+
 ### [HTML/CSS/JavaScript Coding Standards](./html-css-js-standards.md)
 - **Module**: `augment-extensions/coding-standards/html-css-js/`
 - **Version**: 1.0.0 (planned)

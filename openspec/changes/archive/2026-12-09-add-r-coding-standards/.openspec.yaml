@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-09
+goal: Deliver the R module, authored implementation prompt, tests, package
+  inventory, catalogs, and OpenSpec records.

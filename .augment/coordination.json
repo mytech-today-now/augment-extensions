@@ -208,7 +208,8 @@
         "bd-jm6y",
         "bd-uslh",
         "bd-8li9",
-        "bd-w1u9"
+        "bd-w1u9",
+        "bd-4jju"
       ],
       "relatedRules": [
         "module-development.md",
@@ -376,7 +377,42 @@
         "openspec/changes/archive/2026-12-09-add-dart-coding-standards/proposal.md",
         "openspec/changes/archive/2026-12-09-add-dart-coding-standards/specs/coding-standards/dart/spec.md",
         "openspec/changes/archive/2026-12-09-add-dart-coding-standards/specs/terminal-manager/spec.md",
-        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/tasks.md"
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/tasks.md",
+        "ai-prompts/R.md",
+        "augment-extensions/coding-standards/r/CHANGELOG.md",
+        "augment-extensions/coding-standards/r/README.md",
+        "augment-extensions/coding-standards/r/VERSION",
+        "augment-extensions/coding-standards/r/examples/README.md",
+        "augment-extensions/coding-standards/r/examples/conditions_and_connections.R",
+        "augment-extensions/coding-standards/r/examples/function_contracts.R",
+        "augment-extensions/coding-standards/r/examples/profile_measurement.R",
+        "augment-extensions/coding-standards/r/examples/reproducible_resampling.R",
+        "augment-extensions/coding-standards/r/examples/validated_import.R",
+        "augment-extensions/coding-standards/r/examples/validated_transform.R",
+        "augment-extensions/coding-standards/r/metadata.json",
+        "augment-extensions/coding-standards/r/module.json",
+        "augment-extensions/coding-standards/r/rules/01-baseline-and-organization.md",
+        "augment-extensions/coding-standards/r/rules/02-data-types-and-transformations.md",
+        "augment-extensions/coding-standards/r/rules/03-functions-scoping-and-side-effects.md",
+        "augment-extensions/coding-standards/r/rules/04-control-flow-iteration-and-performance.md",
+        "augment-extensions/coding-standards/r/rules/05-errors-conditions-and-resources.md",
+        "augment-extensions/coding-standards/r/rules/06-packages-documentation-and-dependencies.md",
+        "augment-extensions/coding-standards/r/rules/07-testing-reproducibility-and-data-import.md",
+        "augment-extensions/coding-standards/r/rules/08-security-and-performance.md",
+        "augment-extensions/coding-standards/r/sources.md",
+        "cli/src/commands/__tests__/r-module.integration.test.ts",
+        "cli/src/commands/show.ts",
+        "tests/automatic-module-context.test.ts",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/coding-standards/r/spec.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/tasks.md",
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/specs/coding-standards/r/spec.md"
       ],
       "dependencies": []
     },
@@ -859,7 +895,8 @@
         "bd-cawe",
         "bd-tfd8",
         "bd-km1j",
-        "bd-c9cp"
+        "bd-c9cp",
+        "bd-4jju"
       ],
       "relatedRules": [
         "module-development.md",
@@ -952,7 +989,42 @@
         "openspec/changes/archive/2026-12-04-rust-coding-standards/specs/automatic-module-context/spec.md",
         "openspec/changes/archive/2026-12-04-rust-coding-standards/specs/coding-standards/rust/spec.md",
         "openspec/changes/archive/2026-12-04-rust-coding-standards/tasks.md",
-        "openspec/specs/coding-standards/rust/spec.md"
+        "openspec/specs/coding-standards/rust/spec.md",
+        "ai-prompts/R.md",
+        "augment-extensions/coding-standards/r/CHANGELOG.md",
+        "augment-extensions/coding-standards/r/README.md",
+        "augment-extensions/coding-standards/r/VERSION",
+        "augment-extensions/coding-standards/r/examples/README.md",
+        "augment-extensions/coding-standards/r/examples/conditions_and_connections.R",
+        "augment-extensions/coding-standards/r/examples/function_contracts.R",
+        "augment-extensions/coding-standards/r/examples/profile_measurement.R",
+        "augment-extensions/coding-standards/r/examples/reproducible_resampling.R",
+        "augment-extensions/coding-standards/r/examples/validated_import.R",
+        "augment-extensions/coding-standards/r/examples/validated_transform.R",
+        "augment-extensions/coding-standards/r/metadata.json",
+        "augment-extensions/coding-standards/r/module.json",
+        "augment-extensions/coding-standards/r/rules/01-baseline-and-organization.md",
+        "augment-extensions/coding-standards/r/rules/02-data-types-and-transformations.md",
+        "augment-extensions/coding-standards/r/rules/03-functions-scoping-and-side-effects.md",
+        "augment-extensions/coding-standards/r/rules/04-control-flow-iteration-and-performance.md",
+        "augment-extensions/coding-standards/r/rules/05-errors-conditions-and-resources.md",
+        "augment-extensions/coding-standards/r/rules/06-packages-documentation-and-dependencies.md",
+        "augment-extensions/coding-standards/r/rules/07-testing-reproducibility-and-data-import.md",
+        "augment-extensions/coding-standards/r/rules/08-security-and-performance.md",
+        "augment-extensions/coding-standards/r/sources.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/r-module.integration.test.ts",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/coding-standards/r/spec.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/r/spec.md",
+        "openspec/specs/terminal-manager/spec.md"
       ],
       "dependencies": []
     },
@@ -2215,6 +2287,68 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "coding-standards/r": {
+      "path": "openspec/specs/coding-standards/r/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-4jju",
+        "bd-36ge"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".gitattributes",
+        "README.md",
+        "ai-prompts/R.md",
+        "augment-extensions/coding-standards/r/CHANGELOG.md",
+        "augment-extensions/coding-standards/r/README.md",
+        "augment-extensions/coding-standards/r/VERSION",
+        "augment-extensions/coding-standards/r/examples/README.md",
+        "augment-extensions/coding-standards/r/examples/conditions_and_connections.R",
+        "augment-extensions/coding-standards/r/examples/function_contracts.R",
+        "augment-extensions/coding-standards/r/examples/profile_measurement.R",
+        "augment-extensions/coding-standards/r/examples/reproducible_resampling.R",
+        "augment-extensions/coding-standards/r/examples/validated_import.R",
+        "augment-extensions/coding-standards/r/examples/validated_transform.R",
+        "augment-extensions/coding-standards/r/metadata.json",
+        "augment-extensions/coding-standards/r/module.json",
+        "augment-extensions/coding-standards/r/rules/01-baseline-and-organization.md",
+        "augment-extensions/coding-standards/r/rules/02-data-types-and-transformations.md",
+        "augment-extensions/coding-standards/r/rules/03-functions-scoping-and-side-effects.md",
+        "augment-extensions/coding-standards/r/rules/04-control-flow-iteration-and-performance.md",
+        "augment-extensions/coding-standards/r/rules/05-errors-conditions-and-resources.md",
+        "augment-extensions/coding-standards/r/rules/06-packages-documentation-and-dependencies.md",
+        "augment-extensions/coding-standards/r/rules/07-testing-reproducibility-and-data-import.md",
+        "augment-extensions/coding-standards/r/rules/08-security-and-performance.md",
+        "augment-extensions/coding-standards/r/sources.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/r-module.integration.test.ts",
+        "cli/src/commands/show.ts",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/coding-standards/r/spec.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/tasks.md",
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/r/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/automatic-module-context.test.ts"
+      ]
     }
   },
   "tasks": {
@@ -6393,6 +6527,87 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-4jju": {
+      "title": "Add R coding standards module and verify GUI integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/r",
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "ai-prompts/R.md",
+        "augment-extensions/coding-standards/r/CHANGELOG.md",
+        "augment-extensions/coding-standards/r/README.md",
+        "augment-extensions/coding-standards/r/VERSION",
+        "augment-extensions/coding-standards/r/examples/README.md",
+        "augment-extensions/coding-standards/r/examples/conditions_and_connections.R",
+        "augment-extensions/coding-standards/r/examples/function_contracts.R",
+        "augment-extensions/coding-standards/r/examples/profile_measurement.R",
+        "augment-extensions/coding-standards/r/examples/reproducible_resampling.R",
+        "augment-extensions/coding-standards/r/examples/validated_import.R",
+        "augment-extensions/coding-standards/r/examples/validated_transform.R",
+        "augment-extensions/coding-standards/r/metadata.json",
+        "augment-extensions/coding-standards/r/module.json",
+        "augment-extensions/coding-standards/r/rules/01-baseline-and-organization.md",
+        "augment-extensions/coding-standards/r/rules/02-data-types-and-transformations.md",
+        "augment-extensions/coding-standards/r/rules/03-functions-scoping-and-side-effects.md",
+        "augment-extensions/coding-standards/r/rules/04-control-flow-iteration-and-performance.md",
+        "augment-extensions/coding-standards/r/rules/05-errors-conditions-and-resources.md",
+        "augment-extensions/coding-standards/r/rules/06-packages-documentation-and-dependencies.md",
+        "augment-extensions/coding-standards/r/rules/07-testing-reproducibility-and-data-import.md",
+        "augment-extensions/coding-standards/r/rules/08-security-and-performance.md",
+        "augment-extensions/coding-standards/r/sources.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/r-module.integration.test.ts",
+        "cli/src/commands/show.ts",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/coding-standards/r/spec.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-09-add-r-coding-standards/tasks.md",
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/r/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/automatic-module-context.test.ts"
+      ],
+      "dependencies": []
+    },
+    "bd-36ge": {
+      "title": "Run R module examples with an available R runtime",
+      "status": "open",
+      "relatedSpecs": [
+        "coding-standards/r"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
+      ],
+      "outputFiles": [
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -6409,13 +6624,16 @@
           "coding-standards/aws",
           "coding-standards/azure",
           "coding-standards/google-cloud",
-          "coding-standards/cordova"
+          "coding-standards/cordova",
+          "coding-standards/r"
         ],
         "tasks": [
           "bd-k0z6",
           "bd-0fyb",
           "bd-xjv0",
-          "bd-gvb6"
+          "bd-gvb6",
+          "bd-4jju",
+          "bd-36ge"
         ]
       },
       "priority": "high"
@@ -6447,13 +6665,16 @@
           "coding-standards/aws",
           "coding-standards/azure",
           "coding-standards/google-cloud",
-          "coding-standards/cordova"
+          "coding-standards/cordova",
+          "coding-standards/r"
         ],
         "tasks": [
           "bd-k0z6",
           "bd-0fyb",
           "bd-xjv0",
-          "bd-gvb6"
+          "bd-gvb6",
+          "bd-4jju",
+          "bd-36ge"
         ]
       },
       "priority": "medium"
@@ -6472,14 +6693,17 @@
           "coding-standards/aws",
           "coding-standards/azure",
           "coding-standards/google-cloud",
-          "coding-standards/cordova"
+          "coding-standards/cordova",
+          "coding-standards/r"
         ],
         "tasks": [
           "bd-k0z6",
           "bd-0fyb",
           "bd-xjv0",
           "bd-gvb6",
-          "bd-2875"
+          "bd-2875",
+          "bd-4jju",
+          "bd-36ge"
         ]
       },
       "priority": "high"
@@ -6508,10 +6732,14 @@
         "specs": [
           "harmonize-workflows",
           "augment-config/standardized-structure",
-          "cross-platform/coordination-export-block"
+          "cross-platform/coordination-export-block",
+          "coding-standards/r",
+          "terminal-manager",
+          "automatic-module-context"
         ],
         "tasks": [
-          "bd-2875"
+          "bd-2875",
+          "bd-4jju"
         ]
       },
       "priority": "high"
@@ -8112,7 +8340,8 @@
         "bd-zbfb",
         "bd-jm6y",
         "bd-8li9",
-        "bd-w1u9"
+        "bd-w1u9",
+        "bd-4jju"
       ],
       "governedBy": [
         "terminal-manager",
@@ -8120,7 +8349,8 @@
         "expose-all-coding-standards-in-gui",
         "coding-standards/angular",
         "coding-standards/ruby",
-        "coding-standards/dart"
+        "coding-standards/dart",
+        "coding-standards/r"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -8331,7 +8561,8 @@
         "bd-min2",
         "bd-jm6y",
         "bd-8li9",
-        "bd-w1u9"
+        "bd-w1u9",
+        "bd-4jju"
       ],
       "governedBy": [
         "terminal-manager",
@@ -8340,7 +8571,8 @@
         "coding-standards/rust",
         "coding-standards/angular",
         "coding-standards/ruby",
-        "coding-standards/dart"
+        "coding-standards/dart",
+        "coding-standards/r"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -8440,7 +8672,8 @@
         "bd-nw54",
         "bd-jm6y",
         "bd-8li9",
-        "bd-w1u9"
+        "bd-w1u9",
+        "bd-4jju"
       ],
       "governedBy": [
         "terminal-manager",
@@ -8455,7 +8688,8 @@
         "powershell-coding-standards",
         "coding-standards/angular",
         "coding-standards/ruby",
-        "coding-standards/dart"
+        "coding-standards/dart",
+        "coding-standards/r"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9460,7 +9694,8 @@
         "bd-jm6y",
         "bd-zfky",
         "bd-8li9",
-        "bd-w1u9"
+        "bd-w1u9",
+        "bd-4jju"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -9502,7 +9737,8 @@
         "restore-vitest-release-coverage",
         "coding-standards/angular",
         "coding-standards/ruby",
-        "coding-standards/dart"
+        "coding-standards/dart",
+        "coding-standards/r"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -10078,7 +10314,9 @@
         "bd-jm6y",
         "bd-zfky",
         "bd-8li9",
-        "bd-w1u9"
+        "bd-w1u9",
+        "bd-4jju",
+        "bd-36ge"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10117,7 +10355,8 @@
         "powershell-coding-standards",
         "coding-standards/angular",
         "coding-standards/ruby",
-        "coding-standards/dart"
+        "coding-standards/dart",
+        "coding-standards/r"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -10175,7 +10414,8 @@
         "bd-xump",
         "bd-htsp",
         "bd-min2",
-        "bd-w1u9"
+        "bd-w1u9",
+        "bd-4jju"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10195,7 +10435,8 @@
         "coding-standards/google-cloud",
         "coding-standards/cordova",
         "ci-release-validation",
-        "coding-standards/dart"
+        "coding-standards/dart",
+        "coding-standards/r"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10766,7 +11007,8 @@
         "bd-nw54",
         "bd-jm6y",
         "bd-8li9",
-        "bd-w1u9"
+        "bd-w1u9",
+        "bd-4jju"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10785,7 +11027,8 @@
         "powershell-coding-standards",
         "coding-standards/angular",
         "coding-standards/ruby",
-        "coding-standards/dart"
+        "coding-standards/dart",
+        "coding-standards/r"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10828,7 +11071,8 @@
         "bd-nw54",
         "bd-jm6y",
         "bd-8li9",
-        "bd-w1u9"
+        "bd-w1u9",
+        "bd-4jju"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10847,7 +11091,8 @@
         "powershell-coding-standards",
         "coding-standards/angular",
         "coding-standards/ruby",
-        "coding-standards/dart"
+        "coding-standards/dart",
+        "coding-standards/r"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11341,7 +11586,8 @@
         "bd-wsy6",
         "bd-ff0v",
         "bd-jm6y",
-        "bd-w1u9"
+        "bd-w1u9",
+        "bd-4jju"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -11355,7 +11601,8 @@
         "terminal-manager",
         "powershell-coding-standards",
         "coding-standards/angular",
-        "coding-standards/dart"
+        "coding-standards/dart",
+        "coding-standards/r"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11540,14 +11787,18 @@
       "createdBy": "bd-fa9h",
       "modifiedBy": [
         "bd-fa9h",
-        "bd-m02e"
+        "bd-m02e",
+        "bd-4jju"
       ],
       "governedBy": [
-        "automatic-module-context"
+        "automatic-module-context",
+        "coding-standards/r"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/lib/context-hosts.ts": {
@@ -11569,16 +11820,19 @@
         "bd-fa9h",
         "bd-7u43",
         "bd-1d5q",
-        "bd-c9cp"
+        "bd-c9cp",
+        "bd-4jju"
       ],
       "governedBy": [
         "automatic-module-context",
-        "coding-standards/rust"
+        "coding-standards/rust",
+        "coding-standards/r"
       ],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "docs/reports/automatic-module-rule-refresh-2026-11-27.md": {
@@ -11600,17 +11854,21 @@
         "bd-fa9h",
         "bd-tfd8",
         "bd-km1j",
-        "bd-c9cp"
+        "bd-c9cp",
+        "bd-4jju"
       ],
       "governedBy": [
         "automatic-module-context",
         "module-update-aggregate-outcome",
-        "coding-standards/rust"
+        "coding-standards/rust",
+        "coding-standards/r",
+        "terminal-manager"
       ],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "openspec/changes/archive/2026-11-27-automatic-module-rule-refresh/proposal.md": {
@@ -11672,17 +11930,20 @@
         "bd-7u43",
         "bd-c9cp",
         "bd-k0z6",
-        "bd-xump"
+        "bd-xump",
+        "bd-4jju"
       ],
       "governedBy": [
         "automatic-module-context",
         "coding-standards/rust",
-        "coding-standards/aws"
+        "coding-standards/aws",
+        "coding-standards/r"
       ],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "scripts/check-wsl-augx.sh": {
@@ -12188,7 +12449,8 @@
         "bd-zbfb",
         "bd-jm6y",
         "bd-8li9",
-        "bd-w1u9"
+        "bd-w1u9",
+        "bd-4jju"
       ],
       "governedBy": [
         "coding-standards/django-standards",
@@ -12200,7 +12462,8 @@
         "coding-standards/angular",
         "terminal-manager",
         "coding-standards/ruby",
-        "coding-standards/dart"
+        "coding-standards/dart",
+        "coding-standards/r"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -18858,12 +19121,15 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-8li9",
-        "bd-w1u9"
+        "bd-w1u9",
+        "bd-4jju"
       ],
       "governedBy": [
         "coding-standards/ruby",
         "terminal-manager",
-        "coding-standards/dart"
+        "coding-standards/dart",
+        "coding-standards/r",
+        "automatic-module-context"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -19419,6 +19685,517 @@
       ],
       "governedBy": [
         "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "ai-prompts/R.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/CHANGELOG.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/README.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/VERSION": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/examples/README.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/examples/conditions_and_connections.R": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/examples/function_contracts.R": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/examples/profile_measurement.R": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/examples/reproducible_resampling.R": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/examples/validated_import.R": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/examples/validated_transform.R": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/metadata.json": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/module.json": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/rules/01-baseline-and-organization.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/rules/02-data-types-and-transformations.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/rules/03-functions-scoping-and-side-effects.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/rules/04-control-flow-iteration-and-performance.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/rules/05-errors-conditions-and-resources.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/rules/06-packages-documentation-and-dependencies.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/rules/07-testing-reproducibility-and-data-import.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/rules/08-security-and-performance.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/r/sources.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/r-module.integration.test.ts": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-add-r-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-add-r-coding-standards/README.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-add-r-coding-standards/design.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-add-r-coding-standards/proposal.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/automatic-module-context/spec.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/coding-standards/r/spec.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-add-r-coding-standards/tasks.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/r/spec.md": {
+      "createdBy": "bd-4jju",
+      "modifiedBy": [
+        "bd-4jju"
+      ],
+      "governedBy": [
+        "coding-standards/r",
+        "terminal-manager"
       ],
       "rulesApplied": [
         "module-development.md",

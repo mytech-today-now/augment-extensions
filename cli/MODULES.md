@@ -498,6 +498,26 @@ augx link coding-standards/python-ml-ai
 augx link coding-standards/q
 ```
 
+### R Coding Standards
+- **Module**: `coding-standards/r`
+- **Version**: 1.0.0
+- **Character Count**: ~41,035
+- **Description**: Project-agnostic R guidance for data, functions, packages, testing, reproducibility, security, and performance.
+- **Contents**:
+  - 01 baseline and organization
+  - 02 data types and transformations
+  - 03 functions scoping and side effects
+  - 04 control flow iteration and performance
+  - 05 errors conditions and resources
+  - 06 packages documentation and dependencies
+  - 07 testing reproducibility and data import
+  - 08 security and performance
+
+**Usage**:
+```bash
+augx link coding-standards/r
+```
+
 ### React Patterns
 - **Module**: `coding-standards/react`
 - **Version**: 1.0.0
@@ -1162,10 +1182,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 67
-- **Coding Standards**: 34
+- **Total Modules**: 68
+- **Coding Standards**: 35
 - **Domain Rules**: 23
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,587,534
+- **Total Character Count**: ~4,628,569

@@ -507,6 +507,25 @@ augx show coding-standards/ruby README.md
 augx link coding-standards/ruby
 ```
 
+### R Coding Standards
+- **Module**: `coding-standards/r`
+- **Version**: 1.0.0
+- **Character Count**: ~41,035
+- **Description**: Project-agnostic R guidance for data, functions, packages, testing, reproducibility, security, and performance.
+- **Contents**:
+  - Eight focused base R rules covering the language, data, APIs, conditions, packages, tests, imports, and security
+  - Six offline base R examples for validation, data import, closures, conditions, reproducibility, and measurement
+  - Dated R Core and optional tidyverse references, with no imposed minimum R version
+
+Search `r-language`, `base-r`, or `r-standards` in `augx gui`. Link `coding-standards/r`; the GUI browses the module as static text and does not execute R code or install a runtime.
+
+**Usage**:
+```bash
+augx search r-language
+augx show coding-standards/r README.md
+augx link coding-standards/r
+```
+
 ### Go Coding Standards
 - **Module**: `coding-standards/go`
 - **Version**: 1.0.0

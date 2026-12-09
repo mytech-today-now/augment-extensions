@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0",
+  "name": "r-standards",
+  "displayName": "R Coding Standards",
+  "description": "Project-agnostic R guidance for data, functions, packages, testing, reproducibility, security, and performance.",
+  "type": "coding-standards",
+  "language": "r",
+  "tags": [
+    "r",
+    "r-language",
+    "r-programming",
+    "r-standards",
+    "base-r",
+    "cran",
+    "r-core",
+    "vectors",
+    "data-frames",
+    "missing-values",
+    "data-import",
+    "statistics",
+    "reproducibility",
+    "r-packages",
+    "rscript",
+    "tidyverse",
+    "data.table",
+    "shiny",
+    "bioconductor",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "exampleBaseline": "Base R examples; each consuming project's declared R baseline remains authoritative.",
+    "latestStableChecked": "R 4.6.2, released 2026-10-29"
+  },
+  "characterCount": 41035,
+  "lastUpdated": "2026-12-09",
+  "files": {
+    "rules": [
+      "01-baseline-and-organization.md",
+      "02-data-types-and-transformations.md",
+      "03-functions-scoping-and-side-effects.md",
+      "04-control-flow-iteration-and-performance.md",
+      "05-errors-conditions-and-resources.md",
+      "06-packages-documentation-and-dependencies.md",
+      "07-testing-reproducibility-and-data-import.md",
+      "08-security-and-performance.md"
+    ],
+    "examples": [
+      "README.md",
+      "conditions_and_connections.R",
+      "function_contracts.R",
+      "profile_measurement.R",
+      "reproducible_resampling.R",
+      "validated_import.R",
+      "validated_transform.R"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "metadata.json",
+      "module.json"
+    ]
+  }
+}

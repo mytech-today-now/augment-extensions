@@ -109,11 +109,11 @@ Setup SHALL preserve unrelated host settings, detect malformed configuration and
 
 ### Requirement: Requested coding standards are eligible for automatic context selection
 
-Prompt relevance SHALL consider linked C++, C#, Django, Fortran, Java, Jest, Playwright, Rust, Spring, and Swift modules using their canonical metadata and recognized source suffixes.
+Prompt relevance SHALL consider linked C++, C#, Django, Fortran, Java, Jest, Playwright, R, Rust, Spring, and Swift modules using their canonical metadata and recognized source suffixes.
 
 #### Scenario: Prompt terms select a requested coding standard
 - **GIVEN** the relevant requested coding-standard module is linked in the nearest Augx project
-- **WHEN** a user prompt refers to C++, C#, Django, Fortran, Java, Jest, Playwright, Rust, Spring, or Swift work
+- **WHEN** a user prompt refers to C++, C#, Django, Fortran, Java, Jest, Playwright, R, Rust, Spring, or Swift work
 - **THEN** the refresh selects the matching linked module's relevant rules for that prompt
 
 #### Scenario: Fortran and Swift file suffixes select their linked modules
@@ -125,6 +125,11 @@ Prompt relevance SHALL consider linked C++, C#, Django, Fortran, Java, Jest, Pla
 - **GIVEN** the Rust coding-standard module is linked in the nearest Augx project
 - **WHEN** a user prompt refers to a `.rs` source file
 - **THEN** the refresh selects the linked Rust module for that prompt
+
+#### Scenario: R source suffix selects its linked module
+- **GIVEN** the R coding-standard module is linked in the nearest Augx project
+- **WHEN** a user prompt refers to a `.R` or `.r` source file
+- **THEN** the refresh selects the linked R module for that prompt
 
 #### Scenario: Requested module selection returns after compaction
 - **GIVEN** a prompt selected one of the requested linked coding-standard modules before compaction

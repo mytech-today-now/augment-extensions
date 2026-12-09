@@ -86,7 +86,9 @@ describe('validateProjectAgnostic', () => {
     ['F# signature', '.fsi'],
     ['F# script', '.fsx'],
     ['F# project', '.fsproj'],
-    ['Dart source', '.dart']
+    ['Dart source', '.dart'],
+    ['R source', '.R'],
+    ['R source lowercase', '.r']
   ])('scans %s files for project-specific paths', (_label, extension) => {
     const relativePath = `examples/Sample${extension}`;
     withModuleFixture(
@@ -167,6 +169,33 @@ describe('validateProjectAgnostic', () => {
           'Potential project-specific URL in unrecognized.md: https://unrecognized.example',
           'Potential project-specific URL in lookalike.md: https://dart.dev.attacker.example',
           'Potential project-specific URL in lookalike.dart: https://pub.dev.attacker.example'
+        ]));
+      }
+    );
+  });
+
+  it('allows exact official R documentation hosts and warns about unknown or lookalike URLs', () => {
+    withModuleFixture(
+      {
+        'docs/sources.md': [
+          'https://cran.r-project.org/doc/manuals/r-release/R-lang.html',
+          'https://cran.r-project.org/doc/manuals/r-release/R-exts.html',
+          'https://style.tidyverse.org/syntax.html',
+          'https://unrecognized.example/project/'
+        ].join('\n'),
+        'docs/lookalike.md': 'https://style.tidyverse.org.attacker.example/project/\n',
+        'examples/lookalike.R': 'endpoint <- "https://cran.r-project.org.attacker.example/project"\n'
+      },
+      modulePath => {
+        const result = validateProjectAgnostic(modulePath);
+
+        expect(result.valid).toBe(true);
+        expect(result.errors).toEqual([]);
+        expect(result.warnings).toHaveLength(3);
+        expect(result.warnings).toEqual(expect.arrayContaining([
+          'Potential project-specific URL in sources.md: https://unrecognized.example',
+          'Potential project-specific URL in lookalike.md: https://style.tidyverse.org.attacker.example',
+          'Potential project-specific URL in lookalike.R: https://cran.r-project.org.attacker.example'
         ]));
       }
     );

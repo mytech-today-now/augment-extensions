@@ -19,16 +19,17 @@ const pythonMlAiId = 'coding-standards/python-ml-ai';
 const angularId = 'coding-standards/angular';
 const rubyId = 'coding-standards/ruby';
 const dartId = 'coding-standards/dart';
+const rId = 'coding-standards/r';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, rubyId, dartId, fsharpId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, rubyId, dartId, rId, fsharpId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
   'coding-standards/django', 'coding-standards/fortran', fsharpId, 'coding-standards/go', googleCloudId,
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
   'coding-standards/js', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
-  powershellId, pythonId, pythonMlAiId, 'coding-standards/q', 'coding-standards/react',
+  powershellId, pythonId, pythonMlAiId, 'coding-standards/q', rId, 'coding-standards/react',
   rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId
 ];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
@@ -170,6 +171,46 @@ async function verify(consumer, packageRoot) {
       assert.strictEqual(result.split('Module: ' + dartId).length - 1, 1, 'Dart search returned duplicate modules for ' + query);
     }
     assert(!command(['search', 'Flutter']).stdout.includes('Module: ' + dartId));
+  });
+  const rModule = discoverModules().find(module => module.fullName === rId);
+  check('installed R metadata, exact inventory, static assets, search, list, and validation survive packaging', () => {
+    assert(rModule, 'Packaged R coding standards module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(rModule.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(rModule.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'r-standards');
+    assert.strictEqual(manifest.displayName, 'R Coding Standards');
+    assert.strictEqual(manifest.language, 'r');
+    assert.strictEqual(manifest.framework, undefined);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.strictEqual(metadata.language, 'r');
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(metadata.compatibility, manifest.compatibility);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(rModule.path).sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(rModule.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(rModule.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    for (const file of manifest.files) assert(fs.statSync(path.join(rModule.path, file)).isFile(), 'Unshipped R file: ' + file);
+    const assets = getGuiModuleAssets(rModule);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    assert(command(['validate', rId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', rId, 'README.md', '--format', 'text']).stdout.includes('# R Coding Standards'));
+    assert(command(['show', rId, 'rules/08-security-and-performance.md', '--format', 'text']).stdout.includes('Treat external input as untrusted'));
+    assert(command(['show', rId, 'examples/validated_import.R', '--format', 'text']).stdout.includes('read.delim'));
+    const listed = JSON.parse(command(['list', '--json']).stdout);
+    assert.strictEqual(listed.filter(module => module.name === rId).length, 1);
+    for (const query of [rId, 'r-standards', 'r-language', 'base-r', 'cran', 'data-import']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + rId), 'Packaged R search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + rId).length - 1, 1, 'R search returned duplicate modules for ' + query);
+    }
+    assert(!new RegExp('Module: ' + rId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z0-9._-])')
+      .test(command(['search', 'Rust']).stdout));
   });
   const csharpModule = discoverModules().find(module => module.fullName === expected[6]);
   assert(csharpModule, 'Packaged C# standards module was not discovered');
@@ -696,6 +737,47 @@ async function verify(consumer, packageRoot) {
   command(['unlink', dartId]);
   check('repeated installed Dart CLI unlink restores prior project state', () => {
     assert.deepStrictEqual(read().modules, linksBeforeDartGui);
+  });
+  const rModuleAssets = getGuiModuleAssets(rModule);
+  await session([
+    { action: 'browse-modules' }, { moduleId: rId },
+    ...rModuleAssets.map(asset => ({ asset })),
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI browses R guidance and examples as static content', () => {
+    for (const text of ['ID: ' + rId, 'Manifest name: r-standards',
+      '# R Coding Standards', 'is.na(x)',
+      'Treat external input as untrusted', 'read.delim(', 'set.seed(2026)']) {
+      assert(logs.join('\n').includes(text), 'Missing packaged R GUI content: ' + text);
+    }
+    assert(rModuleAssets.includes('examples/validated_transform.R'));
+  });
+  const linksBeforeRGui = read().modules;
+  await session([
+    { action: 'search' }, { searchTerm: 'r-standards' }, { linkNow: true },
+    { selectedModules: [rId] }, { confirm: true }, { action: 'exit' }
+  ]);
+  check('installed GUI searches and links R once while preserving existing links', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === rId).length, 1);
+    for (const existing of linksBeforeRGui) assert(read().modules.some(record => record.name === existing.name), `Existing link was lost: ${existing.name}`);
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: rId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI unlinks R without changing prior links', () => {
+    assert.deepStrictEqual(read().modules, linksBeforeRGui);
+  });
+  command(['link', rId]);
+  command(['link', rId]);
+  check('repeated installed R CLI linking remains exact-once and preserves prior links', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === rId).length, 1);
+    for (const existing of linksBeforeRGui) assert(read().modules.some(record => record.name === existing.name), `Existing link was lost: ${existing.name}`);
+  });
+  command(['unlink', rId]);
+  command(['unlink', rId]);
+  check('repeated installed R CLI unlink restores prior project state', () => {
+    assert.deepStrictEqual(read().modules, linksBeforeRGui);
   });
   const powershellBeforeGui = read().modules;
   await session([
@@ -1279,6 +1361,7 @@ async function verify(consumer, packageRoot) {
     ['coding-standards/java', 'Review src/Client.java API design.'],
     ['coding-standards/jest', 'Review Jest fake timers and mocks.'],
     ['coding-standards/playwright', 'Review Playwright locators and browser assertions.'],
+    [rId, 'Review analysis/report.R transformations and missing values.'],
     [sqlId, 'Review src/reports/monthly_query.sql parameter binding and query plan.'],
     [rustId, 'Review src/lib.rs ownership and error handling.'],
     [awsId, 'Review AWS IAM role permissions and SDK retry behavior.'],

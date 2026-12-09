@@ -46,11 +46,26 @@ export interface Module {
 /** Search canonical metadata without inventing aliases or a second module registry. */
 export function moduleMatchesSearch(module: Module, query: string): boolean {
   const term = query.trim().toLowerCase();
+  if (/^[a-z0-9._-]+\/[a-z0-9._-]+$/.test(term)) {
+    return module.fullName.toLowerCase() === term;
+  }
   const metadata = module.metadata;
-  return [module.fullName, metadata.name, metadata.displayName, metadata.description,
+  const searchable = [module.fullName, metadata.name, metadata.displayName, metadata.description,
     metadata.type, ...(metadata.tags || [])]
     .filter((value): value is string => typeof value === 'string')
-    .join(' ').toLowerCase().includes(term);
+    .join(' ').toLowerCase();
+  if (/^[a-z]$/.test(term) || term.includes('-')) {
+    let index = searchable.indexOf(term);
+    while (index !== -1) {
+      const before = index === 0 || !/[a-z0-9+#]/.test(searchable[index - 1]);
+      const afterIndex = index + term.length;
+      const after = afterIndex === searchable.length || !/[a-z0-9+#]/.test(searchable[afterIndex]);
+      if (before && after) return true;
+      index = searchable.indexOf(term, index + 1);
+    }
+    return false;
+  }
+  return searchable.includes(term);
 }
 
 /**
@@ -1256,6 +1271,8 @@ const PROJECT_AGNOSTIC_SCAN_EXTENSIONS = new Set([
   '.rs',
   '.swift',
   '.dart',
+  '.R',
+  '.r',
   '.C',
   '.cpp',
   '.cc',
@@ -1323,7 +1340,7 @@ export function validateProjectAgnostic(modulePath: string): ValidationResult {
   ];
 
   const urlPatterns = [
-    /https?:\/\/(?!(?:github\.com|npmjs\.com|pypi\.org|crates\.io|pub\.dev|dart\.dev|api\.dart\.dev|docs\.djangoproject\.com|angular\.dev|www\.ruby-lang\.org|docs\.ruby-lang\.org|ruby-lang\.org|guides\.rubygems\.org|rubygems\.org|bundler\.io|docs\.rubocop\.org|rubystyle\.guide|sorbet\.org)(?::\d+)?(?:[/?#]|$))[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,  // URLs (excluding common registries and official language documentation)
+    /https?:\/\/(?!(?:github\.com|npmjs\.com|pypi\.org|crates\.io|pub\.dev|dart\.dev|api\.dart\.dev|docs\.djangoproject\.com|angular\.dev|www\.ruby-lang\.org|docs\.ruby-lang\.org|ruby-lang\.org|guides\.rubygems\.org|rubygems\.org|bundler\.io|docs\.rubocop\.org|rubystyle\.guide|sorbet\.org|cran\.r-project\.org|style\.tidyverse\.org)(?::\d+)?(?:[/?#]|$))[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,  // URLs (excluding common registries and official language documentation)
   ];
 
   function scanFile(filePath: string) {

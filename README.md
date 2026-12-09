@@ -14,7 +14,7 @@ Use `augx` to find modules, link them into projects, mirror individual modules i
 
 Four module categories exist:
 
-- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: AWS, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, Go, Google Cloud, HTML, HTML+CSS+JS, Java, JavaScript, Jest, PHP, Playwright, PowerShell, Python, Q, React, Rust, Spring Framework and Spring Boot, Swift, TypeScript.
+- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, Go, Google Cloud, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, TypeScript.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), MCP, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with its own vendor and domain palettes.
 - **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.
@@ -210,6 +210,7 @@ Link only the modules you need. Run `augx gui` to browse modules, inspect their 
 - **Google Cloud Coding Standards** (`coding-standards/google-cloud`) cover resource hierarchy, IAM, API reliability, data protection, resilience, infrastructure, observability, and cost.
 - **Perl Coding Standards** (`coding-standards/perl`) cover naming, formatting, modules, errors, security, testing, and tooling.
 - **Python ML and AI Coding Standards** (`coding-standards/python-ml-ai`) cover machine learning, data pipelines, model evaluation, LLM inference, operations, security, and privacy.
+- **R Coding Standards** (`coding-standards/r`) cover base R data types, functions, package APIs, testing, reproducibility, imports, security, and performance. The six examples are offline and dependency-free.
 - **SQL Coding Standards** (`coding-standards/sql`) cover dialect-aware queries, parameter binding, schema changes, performance, transactions, and testing.
 - **AI Development** (`domain-rules/ai-development`) covers cross-language RAG and Hugging Face workflows, including embeddings, tuning, inference, evaluation, and safe AI systems.
 
@@ -345,7 +346,7 @@ A module is a directory under `augment-extensions/` with a `module.json` manifes
 
 Four module categories exist:
 
-- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: AWS, Bash, C, C#, C++, Cordova, CSS, Django, Fortran, Go, Google Cloud, HTML, HTML+CSS+JS, Java, JavaScript, Jest, PHP, Playwright, PowerShell, Python, Q, React, Rust, Spring Framework and Spring Boot, Swift, TypeScript.
+- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, Go, Google Cloud, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, TypeScript.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), MCP, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with its own vendor and domain palettes.
 - **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.

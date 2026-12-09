@@ -495,6 +495,26 @@ augx link coding-standards/q
 augx link coding-standards/react
 ```
 
+### Ruby Coding Standards
+- **Module**: `coding-standards/ruby`
+- **Version**: 1.0.0
+- **Character Count**: ~49,421
+- **Description**: Project-agnostic Ruby guidance for compatibility, idiomatic code, APIs, errors, security, concurrency, testing, tooling, and performance.
+- **Contents**:
+  - 01 baselines and organization
+  - 02 idioms and object design
+  - 03 collections and resource lifecycle
+  - 04 errors and boundaries
+  - 05 gems and public apis
+  - 06 testing and tooling
+  - 07 concurrency performance and observability
+  - 08 security and process boundaries
+
+**Usage**:
+```bash
+augx link coding-standards/ruby
+```
+
 ### Rust Coding Standards
 - **Module**: `coding-standards/rust`
 - **Version**: 1.0.0
@@ -1122,10 +1142,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 65
-- **Coding Standards**: 32
+- **Total Modules**: 66
+- **Coding Standards**: 33
 - **Domain Rules**: 23
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,500,211
+- **Total Character Count**: ~4,549,632

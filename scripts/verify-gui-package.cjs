@@ -17,9 +17,10 @@ const aiDevelopmentId = 'domain-rules/ai-development';
 const pythonId = 'coding-standards/python';
 const pythonMlAiId = 'coding-standards/python-ml-ai';
 const angularId = 'coding-standards/angular';
+const rubyId = 'coding-standards/ruby';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, fsharpId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, rubyId, fsharpId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -27,7 +28,7 @@ const requestedCodingStandards = [
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
   'coding-standards/js', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', 'coding-standards/react',
-  rustId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId
+  rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId
 ];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
@@ -444,7 +445,8 @@ async function verify(consumer, packageRoot) {
       [expected[5], ['rules/ownership-and-lifetime.md', 'examples/CMakeLists.txt', 'examples/ownership.cpp', 'examples/quantity.hpp']],
       [expected[6], ['rules/async-and-concurrency.md', 'examples/CSharpExamples.csproj', 'examples/NuGet.Config', 'examples/Program.cs', 'examples/Verification.cs']],
       [pythonMlAiId, ['rules/03-data-preparation-and-splitting.md', 'examples/README.md', 'examples/tabular_pipeline.py', 'examples/llm_boundary.py']],
-      [angularId, ['README.md', 'rules/04-state-signals-and-rxjs.md', 'examples/README.md', 'examples/search/catalog-api.service.ts', 'examples/search/catalog-search.component.html']]
+      [angularId, ['README.md', 'rules/04-state-signals-and-rxjs.md', 'examples/README.md', 'examples/search/catalog-api.service.ts', 'examples/search/catalog-search.component.html']],
+      [rubyId, ['README.md', 'rules/08-security-and-process-boundaries.md', 'examples/README.md', 'examples/catalog.rb', 'examples/safe_line_count.rb']]
     ]) {
       const module = modules.find(m => m.fullName === id);
       for (const asset of assets) assert(getGuiModuleAssets(module).includes(asset), `Missing packaged guidance ${id}/${asset}`);
@@ -513,6 +515,44 @@ async function verify(consumer, packageRoot) {
     assert(command(['show', angularId, 'rules/07-security-and-dom-boundaries.md', '--format', 'text']).stdout.includes('bypassSecurityTrustHtml'));
     assert(command(['show', angularId, 'examples/search/catalog-search.component.html', '--format', 'text']).stdout.includes('role="status"'));
   });
+  check('installed Ruby metadata, exact static assets, searches, and CLI validation survive packaging', () => {
+    const rubyModules = discoverModules().filter(module => module.fullName === rubyId);
+    assert.strictEqual(rubyModules.length, 1, 'Packaged Ruby ID must be discovered exactly once');
+    const ruby = rubyModules[0];
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert(ruby, 'Packaged Ruby coding standards module was not discoverable');
+    const rubyManifest = JSON.parse(fs.readFileSync(path.join(ruby.path, 'module.json'), 'utf8'));
+    const rubyMetadata = JSON.parse(fs.readFileSync(path.join(ruby.path, 'metadata.json'), 'utf8'));
+    assert.strictEqual(rubyManifest.name, 'ruby-standards');
+    assert.strictEqual(rubyManifest.displayName, 'Ruby Coding Standards');
+    assert.strictEqual(rubyManifest.language, 'ruby');
+    assert.strictEqual(rubyManifest.framework, undefined);
+    assert.strictEqual(rubyMetadata.name, rubyManifest.name);
+    assert.strictEqual(rubyMetadata.language, 'ruby');
+    assert.strictEqual(rubyMetadata.framework, undefined);
+    assert.deepStrictEqual(rubyManifest.files.slice().sort(), listModuleFiles(ruby.path).sort());
+    assert.strictEqual(calculateModuleCharacterCount(ruby.path), rubyManifest.augment.characterCount);
+    assert.strictEqual(rubyMetadata.characterCount, rubyManifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(ruby.path, 'VERSION'), 'utf8').trim(), rubyManifest.version);
+    for (const file of rubyManifest.files) assert(fs.statSync(path.join(ruby.path, file)).isFile(), 'Unshipped Ruby file: ' + file);
+    const assets = getGuiModuleAssets(ruby);
+    for (const asset of ['README.md', 'rules/05-gems-and-public-apis.md', 'rules/08-security-and-process-boundaries.md',
+      'examples/README.md', 'examples/catalog.rb', 'examples/safe_line_count.rb', 'examples/safe_process.rb']) {
+      assert(assets.includes(asset), 'Missing packaged Ruby GUI asset ' + asset);
+    }
+    assert(command(['validate', rubyId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', rubyId, 'README.md', '--format', 'text']).stdout.includes('# Ruby Coding Standards'));
+    assert(command(['show', rubyId, 'rules/08-security-and-process-boundaries.md', '--format', 'text']).stdout.includes('Marshal.load'));
+    assert(command(['show', rubyId, 'examples/safe_process.rb', '--format', 'text']).stdout.includes('Open3.capture3'));
+    for (const query of ['Ruby', 'ruby-standards', 'ruby-4.0', 'cruby', 'bundler']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + rubyId), 'Packaged Ruby search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + rubyId).length - 1, 1, 'Ruby search returned duplicate modules for ' + query);
+      assert(!result.includes('Module: ' + pythonId), 'Ruby search unexpectedly matched Python for ' + query);
+      assert(!result.includes('Module: coding-standards/perl'), 'Ruby search unexpectedly matched Perl for ' + query);
+    }
+    assert(!command(['search', 'Rails']).stdout.includes('Module: ' + rubyId));
+  });
   const logs = [], errors = [];
   const originalLog = console.log, originalError = console.error;
   const session = async (answers, inspect) => {
@@ -560,6 +600,19 @@ async function verify(consumer, packageRoot) {
       '# Python ML and AI Coding Standards', 'Fit preprocessing inside the training boundary',
       'estimator.fit(x_train, y_train)', 'class FakeCompletionClient']) {
       assert(logs.join('\n').includes(text), `Missing static Python ML/AI content: ${text}`);
+    }
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: rubyId },
+    { asset: 'README.md' },
+    { asset: 'rules/08-security-and-process-boundaries.md' },
+    { asset: 'examples/catalog.rb' },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI browses Ruby README, security rule, and example as static content', () => {
+    for (const text of ['ID: coding-standards/ruby', 'Manifest name: ruby-standards',
+      '# Ruby Coding Standards', 'Never pass untrusted or user-controlled input', 'class Catalog']) {
+      assert(logs.join('\n').includes(text), 'Missing packaged Ruby GUI content: ' + text);
     }
   });
   const powershellBeforeGui = read().modules;

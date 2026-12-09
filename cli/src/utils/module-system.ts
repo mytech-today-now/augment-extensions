@@ -1322,7 +1322,7 @@ export function validateProjectAgnostic(modulePath: string): ValidationResult {
   ];
 
   const urlPatterns = [
-    /https?:\/\/(?!github\.com|npmjs\.com|pypi\.org|crates\.io|docs\.djangoproject\.com|angular\.dev)[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,  // URLs (excluding common registries and official framework documentation)
+    /https?:\/\/(?!(?:github\.com|npmjs\.com|pypi\.org|crates\.io|docs\.djangoproject\.com|angular\.dev|www\.ruby-lang\.org|docs\.ruby-lang\.org|ruby-lang\.org|guides\.rubygems\.org|rubygems\.org|bundler\.io|docs\.rubocop\.org|rubystyle\.guide|sorbet\.org)(?::\d+)?(?:[/?#]|$))[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,  // URLs (excluding common registries and official language documentation)
   ];
 
   function scanFile(filePath: string) {

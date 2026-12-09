@@ -99,6 +99,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
   - Styling (CSS Modules, Styled Components, Tailwind)
   - Error handling (Error Boundaries, async errors)
 
+### [Ruby Coding Standards](./ruby/spec.md)
+- **Module**: `augment-extensions/coding-standards/ruby/`
+- **Canonical ID**: `coding-standards/ruby`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic Ruby compatibility, idioms, object design, collections, resource lifecycle, errors, gems, testing, concurrency, security, performance, and observability.
+- **Examples**: Dependency-free Ruby examples for a validated catalog, block-based file handling, and fixed-argument process execution.
+- **Baseline policy**: The consuming project's pinned Ruby version and support matrix remain authoritative. The examples use Ruby 3.4-compatible syntax.
+
 ### [HTML/CSS/JavaScript Coding Standards](./html-css-js-standards.md)
 - **Module**: `augment-extensions/coding-standards/html-css-js/`
 - **Version**: 1.0.0 (planned)

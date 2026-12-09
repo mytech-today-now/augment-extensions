@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0",
+  "name": "ruby-standards",
+  "displayName": "Ruby Coding Standards",
+  "description": "Project-agnostic Ruby guidance for compatibility, idiomatic code, APIs, errors, security, concurrency, testing, tooling, and performance.",
+  "type": "coding-standards",
+  "language": "ruby",
+  "tags": [
+    "ruby",
+    "ruby-standards",
+    "ruby-lang",
+    "ruby-3.3",
+    "ruby-3.4",
+    "ruby-4.0",
+    "cruby",
+    "bundler",
+    "gems",
+    "enumerable",
+    "blocks",
+    "duck-typing",
+    "exceptions",
+    "thread-safety",
+    "ractor",
+    "security",
+    "testing",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0",
+    "maintainedRubyLinesChecked": [
+      "3.3.x legacy maintenance",
+      "3.4.x normal maintenance",
+      "4.0.x normal maintenance"
+    ],
+    "exampleBaseline": "Ruby 3.4"
+  },
+  "characterCount": 49421,
+  "lastUpdated": "2026-12-08",
+  "files": {
+    "rules": [
+      "01-baselines-and-organization.md",
+      "02-idioms-and-object-design.md",
+      "03-collections-and-resource-lifecycle.md",
+      "04-errors-and-boundaries.md",
+      "05-gems-and-public-apis.md",
+      "06-testing-and-tooling.md",
+      "07-concurrency-performance-and-observability.md",
+      "08-security-and-process-boundaries.md"
+    ],
+    "examples": [
+      "README.md",
+      "catalog.rb",
+      "safe_line_count.rb",
+      "safe_process.rb"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "metadata.json",
+      "module.json"
+    ]
+  }
+}

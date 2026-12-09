@@ -115,6 +115,35 @@ describe('validateProjectAgnostic', () => {
     );
   });
 
+  it('allows exact official Ruby documentation hosts but still warns about unrecognized and lookalike URLs', () => {
+    withModuleFixture(
+      {
+        'docs/sources.md': [
+          'https://www.ruby-lang.org/en/downloads/releases/',
+          'https://docs.ruby-lang.org/en/4.0/Marshal.html',
+          'https://guides.rubygems.org/specification-reference/',
+          'https://bundler.io/man/bundle-install.1.html',
+          'https://docs.rubocop.org/rubocop/',
+          'https://rubystyle.guide/',
+          'https://sorbet.org/docs',
+          'https://unrecognized.example/project/'
+        ].join('\n'),
+        'docs/lookalike.md': 'https://rubystyle.guide.attacker.example/project/'
+      },
+      modulePath => {
+        const result = validateProjectAgnostic(modulePath);
+
+        expect(result.valid).toBe(true);
+        expect(result.errors).toEqual([]);
+        expect(result.warnings).toHaveLength(2);
+        expect(result.warnings).toEqual(expect.arrayContaining([
+          'Potential project-specific URL in sources.md: https://unrecognized.example',
+          'Potential project-specific URL in lookalike.md: https://rubystyle.guide.attacker.example'
+        ]));
+      }
+    );
+  });
+
   it('does not scan generated or binary files', () => {
     withModuleFixture(
       {

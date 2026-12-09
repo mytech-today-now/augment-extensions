@@ -472,6 +472,24 @@ augx link coding-standards/php
 augx link coding-standards/perl
 ```
 
+### Ruby Coding Standards
+- **Module**: `coding-standards/ruby`
+- **Version**: 1.0.0
+- **Character Count**: 49,421
+- **Description**: Project-agnostic Ruby guidance for compatibility, idiomatic code, APIs, errors, security, concurrency, testing, tooling, and performance.
+- **Contents**:
+  - Ruby version baselines, code organization, naming, and formatting
+  - Object design, collections, blocks, exceptions, and public gem APIs
+  - Testing, optional tooling, concurrency, security, resource lifecycle, performance, and observability
+  - Dependency-free examples using Ruby standard libraries
+
+**Usage**:
+```bash
+augx search ruby
+augx show coding-standards/ruby README.md
+augx link coding-standards/ruby
+```
+
 ### Go Coding Standards
 - **Module**: `coding-standards/go`
 - **Version**: 1.0.0

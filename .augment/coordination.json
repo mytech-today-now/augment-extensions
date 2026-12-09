@@ -206,7 +206,8 @@
         "bd-nw54",
         "bd-pcet",
         "bd-jm6y",
-        "bd-uslh"
+        "bd-uslh",
+        "bd-8li9"
       ],
       "relatedRules": [
         "module-development.md",
@@ -215,125 +216,8 @@
       "affectedFiles": [
         ".augment/coordination.json",
         ".beads/issues.jsonl",
-        "README.md",
-        "cli/MODULES.md",
-        "cli/docs/GUI_ARCHITECTURE.md",
-        "cli/docs/GUI_CONFIGURATION.md",
-        "cli/src/cli.ts",
-        "cli/src/commands/__tests__/gui-repo-filtering.test.ts",
-        "cli/src/commands/__tests__/gui.test.ts",
-        "cli/src/commands/decision.ts",
-        "cli/src/commands/gui-decision.ts",
-        "cli/src/commands/gui-module-manager.ts",
-        "cli/src/commands/gui.ts",
-        "cli/src/commands/link.ts",
-        "cli/src/commands/search.ts",
-        "cli/src/commands/unlink.ts",
-        "cli/src/types/gui.ts",
-        "cli/src/utils/decision-runner.ts",
-        "cli/src/utils/gui-helpers.ts",
-        "cli/src/utils/module-system.ts",
-        "cli/src/utils/modules-catalog.ts",
-        "docs/reports/gui-integration-2026-11-26.md",
-        "docs/reports/gui-windows-test-reliability-follow-up.md",
-        "modules.md",
-        "openspec/archive/integrate-gui-modules/proposal.md",
-        "openspec/archive/integrate-gui-modules/specs/terminal-manager/spec.md",
-        "openspec/archive/integrate-gui-modules/tasks.md",
-        "openspec/specs/terminal-manager/spec.md",
-        "scripts/verify-gui-package.cjs",
-        "tests/decision-bridge.test.ts",
-        "tests/gui-decision.test.ts",
-        "tests/gui-integration.test.ts",
-        "cli/src/utils/extensions-config.ts",
-        "docs/reports/gui-integration-2026-11-27.md",
-        "augment-extensions/workflows/cross-platform/module.json",
-        "augment-extensions/workflows/cross-platform/README.md",
-        "augment-extensions/workflows/cross-platform/rules/export-guide.md",
-        "augment-extensions/workflows/cross-platform/rules/mirror-guide.md",
-        "augment-extensions/workflows/cross-platform/rules/drift-resolution.md",
-        "augment-extensions/workflows/cross-platform/examples/end-to-end-session.md",
-        "package.json",
         ".gitattributes",
-        "augment-extensions/coding-standards/csharp/CHANGELOG.md",
-        "augment-extensions/coding-standards/csharp/README.md",
-        "augment-extensions/coding-standards/csharp/examples/BatchReader.cs",
-        "augment-extensions/coding-standards/csharp/examples/CSharpExamples.csproj",
-        "augment-extensions/coding-standards/csharp/examples/NuGet.Config",
-        "augment-extensions/coding-standards/csharp/examples/Program.cs",
-        "augment-extensions/coding-standards/csharp/examples/Quantity.cs",
-        "augment-extensions/coding-standards/csharp/examples/README.md",
-        "augment-extensions/coding-standards/csharp/examples/Verification.cs",
-        "augment-extensions/coding-standards/csharp/metadata.json",
-        "augment-extensions/coding-standards/csharp/module.json",
-        "augment-extensions/coding-standards/csharp/rules/async-and-concurrency.md",
-        "augment-extensions/coding-standards/csharp/rules/baselines-and-organization.md",
-        "augment-extensions/coding-standards/csharp/rules/collections-linq-and-performance.md",
-        "augment-extensions/coding-standards/csharp/rules/naming-types-and-apis.md",
-        "augment-extensions/coding-standards/csharp/rules/nullability-and-contracts.md",
-        "augment-extensions/coding-standards/csharp/rules/reliability-and-security.md",
-        "augment-extensions/coding-standards/csharp/rules/resources-and-errors.md",
-        "augment-extensions/coding-standards/csharp/rules/testing-and-tooling.md",
-        "cli/src/lib/context-refresh.ts",
-        "cli/src/utils/__tests__/mcp-integration.test.ts",
-        "docs/reports/csharp-cpp-gui-2026-11-29.md",
-        "module-development.md",
-        "tests/csharp-module.test.ts",
-        "tests/unit/commands/update.test.ts",
-        "vitest.config.ts",
-        "cli/src/commands/__tests__/playwright-module.integration.test.ts",
-        "docs/reports/playwright-module-2026-11-29.md",
-        "augment-extensions/coding-standards/perl/CHANGELOG.md",
-        "augment-extensions/coding-standards/perl/README.md",
-        "augment-extensions/coding-standards/perl/examples/README.md",
-        "augment-extensions/coding-standards/perl/examples/safe-line-count.pl",
-        "augment-extensions/coding-standards/perl/metadata.json",
-        "augment-extensions/coding-standards/perl/module.json",
-        "augment-extensions/coding-standards/perl/rules/perl-standards.md",
-        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/proposal.md",
-        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/design.md",
-        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/specs/terminal-manager/spec.md",
-        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/tasks.md",
-        "cli/src/commands/__tests__/ai-development-module.integration.test.ts",
-        "augment-extensions/domain-rules/ai-development/CHANGELOG.md",
-        "augment-extensions/domain-rules/ai-development/examples/rag-reference/data/evaluation.jsonl",
-        "augment-extensions/domain-rules/ai-development/examples/rag-reference/data/knowledge.jsonl",
-        "augment-extensions/domain-rules/ai-development/examples/rag-reference/rag_reference.py",
-        "augment-extensions/domain-rules/ai-development/examples/rag-reference/README.md",
-        "augment-extensions/domain-rules/ai-development/examples/rag-reference/requirements.txt",
-        "augment-extensions/domain-rules/ai-development/examples/rag-reference/test_rag_reference.py",
-        "augment-extensions/domain-rules/ai-development/examples/README.md",
-        "augment-extensions/domain-rules/ai-development/metadata.json",
-        "augment-extensions/domain-rules/ai-development/module.json",
-        "augment-extensions/domain-rules/ai-development/README.md",
-        "augment-extensions/domain-rules/ai-development/rules/01-data-loading-and-chunking.md",
-        "augment-extensions/domain-rules/ai-development/rules/02-embeddings-and-indexes.md",
-        "augment-extensions/domain-rules/ai-development/rules/03-retrieval-prompting-and-grounded-generation.md",
-        "augment-extensions/domain-rules/ai-development/rules/04-huggingface-ecosystem.md",
-        "augment-extensions/domain-rules/ai-development/rules/05-fine-tuning-and-adaptation.md",
-        "augment-extensions/domain-rules/ai-development/rules/06-inference-serving-and-evaluation.md",
-        "augment-extensions/domain-rules/ai-development/rules/07-security-privacy-and-reliability.md",
-        "augment-extensions/domain-rules/ai-development/rules/08-project-organization-testing-and-observability.md",
-        "cli/src/commands/__tests__/python-ml-ai-module.integration.test.ts",
-        "openspec/specs/coding-standards/README.md",
-        "openspec/specs/coding-standards/python-ml-ai/spec.md",
-        "augment-extensions/coding-standards/python-ml-ai/CHANGELOG.md",
-        "augment-extensions/coding-standards/python-ml-ai/README.md",
-        "augment-extensions/coding-standards/python-ml-ai/VERSION",
-        "augment-extensions/coding-standards/python-ml-ai/examples/README.md",
-        "augment-extensions/coding-standards/python-ml-ai/examples/llm_boundary.py",
-        "augment-extensions/coding-standards/python-ml-ai/examples/tabular_pipeline.py",
-        "augment-extensions/coding-standards/python-ml-ai/examples/test_llm_boundary.py",
-        "augment-extensions/coding-standards/python-ml-ai/metadata.json",
-        "augment-extensions/coding-standards/python-ml-ai/module.json",
-        "augment-extensions/coding-standards/python-ml-ai/rules/01-project-setup-and-reproducibility.md",
-        "augment-extensions/coding-standards/python-ml-ai/rules/02-arrays-tensors-and-data-boundaries.md",
-        "augment-extensions/coding-standards/python-ml-ai/rules/03-data-preparation-and-splitting.md",
-        "augment-extensions/coding-standards/python-ml-ai/rules/04-modeling-training-and-evaluation.md",
-        "augment-extensions/coding-standards/python-ml-ai/rules/05-llm-inference-and-retrieval.md",
-        "augment-extensions/coding-standards/python-ml-ai/rules/06-testing-serving-and-monitoring.md",
-        "augment-extensions/coding-standards/python-ml-ai/rules/07-security-privacy-and-supply-chain.md",
-        "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/specs/terminal-manager/spec.md",
+        "README.md",
         "ai-prompts/angular.md",
         "augment-extensions/coding-standards/angular/CHANGELOG.md",
         "augment-extensions/coding-standards/angular/README.md",
@@ -354,7 +238,115 @@
         "augment-extensions/coding-standards/angular/rules/07-security-and-dom-boundaries.md",
         "augment-extensions/coding-standards/angular/rules/08-testing-performance-and-rendering.md",
         "augment-extensions/coding-standards/angular/sources.md",
+        "augment-extensions/coding-standards/csharp/CHANGELOG.md",
+        "augment-extensions/coding-standards/csharp/README.md",
+        "augment-extensions/coding-standards/csharp/examples/BatchReader.cs",
+        "augment-extensions/coding-standards/csharp/examples/CSharpExamples.csproj",
+        "augment-extensions/coding-standards/csharp/examples/NuGet.Config",
+        "augment-extensions/coding-standards/csharp/examples/Program.cs",
+        "augment-extensions/coding-standards/csharp/examples/Quantity.cs",
+        "augment-extensions/coding-standards/csharp/examples/README.md",
+        "augment-extensions/coding-standards/csharp/examples/Verification.cs",
+        "augment-extensions/coding-standards/csharp/metadata.json",
+        "augment-extensions/coding-standards/csharp/module.json",
+        "augment-extensions/coding-standards/csharp/rules/async-and-concurrency.md",
+        "augment-extensions/coding-standards/csharp/rules/baselines-and-organization.md",
+        "augment-extensions/coding-standards/csharp/rules/collections-linq-and-performance.md",
+        "augment-extensions/coding-standards/csharp/rules/naming-types-and-apis.md",
+        "augment-extensions/coding-standards/csharp/rules/nullability-and-contracts.md",
+        "augment-extensions/coding-standards/csharp/rules/reliability-and-security.md",
+        "augment-extensions/coding-standards/csharp/rules/resources-and-errors.md",
+        "augment-extensions/coding-standards/csharp/rules/testing-and-tooling.md",
+        "augment-extensions/coding-standards/perl/CHANGELOG.md",
+        "augment-extensions/coding-standards/perl/README.md",
+        "augment-extensions/coding-standards/perl/examples/README.md",
+        "augment-extensions/coding-standards/perl/examples/safe-line-count.pl",
+        "augment-extensions/coding-standards/perl/metadata.json",
+        "augment-extensions/coding-standards/perl/module.json",
+        "augment-extensions/coding-standards/perl/rules/perl-standards.md",
+        "augment-extensions/coding-standards/python-ml-ai/CHANGELOG.md",
+        "augment-extensions/coding-standards/python-ml-ai/README.md",
+        "augment-extensions/coding-standards/python-ml-ai/VERSION",
+        "augment-extensions/coding-standards/python-ml-ai/examples/README.md",
+        "augment-extensions/coding-standards/python-ml-ai/examples/llm_boundary.py",
+        "augment-extensions/coding-standards/python-ml-ai/examples/tabular_pipeline.py",
+        "augment-extensions/coding-standards/python-ml-ai/examples/test_llm_boundary.py",
+        "augment-extensions/coding-standards/python-ml-ai/metadata.json",
+        "augment-extensions/coding-standards/python-ml-ai/module.json",
+        "augment-extensions/coding-standards/python-ml-ai/rules/01-project-setup-and-reproducibility.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/02-arrays-tensors-and-data-boundaries.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/03-data-preparation-and-splitting.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/04-modeling-training-and-evaluation.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/05-llm-inference-and-retrieval.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/06-testing-serving-and-monitoring.md",
+        "augment-extensions/coding-standards/python-ml-ai/rules/07-security-privacy-and-supply-chain.md",
+        "augment-extensions/domain-rules/ai-development/CHANGELOG.md",
+        "augment-extensions/domain-rules/ai-development/README.md",
+        "augment-extensions/domain-rules/ai-development/examples/README.md",
+        "augment-extensions/domain-rules/ai-development/examples/rag-reference/README.md",
+        "augment-extensions/domain-rules/ai-development/examples/rag-reference/data/evaluation.jsonl",
+        "augment-extensions/domain-rules/ai-development/examples/rag-reference/data/knowledge.jsonl",
+        "augment-extensions/domain-rules/ai-development/examples/rag-reference/rag_reference.py",
+        "augment-extensions/domain-rules/ai-development/examples/rag-reference/requirements.txt",
+        "augment-extensions/domain-rules/ai-development/examples/rag-reference/test_rag_reference.py",
+        "augment-extensions/domain-rules/ai-development/metadata.json",
+        "augment-extensions/domain-rules/ai-development/module.json",
+        "augment-extensions/domain-rules/ai-development/rules/01-data-loading-and-chunking.md",
+        "augment-extensions/domain-rules/ai-development/rules/02-embeddings-and-indexes.md",
+        "augment-extensions/domain-rules/ai-development/rules/03-retrieval-prompting-and-grounded-generation.md",
+        "augment-extensions/domain-rules/ai-development/rules/04-huggingface-ecosystem.md",
+        "augment-extensions/domain-rules/ai-development/rules/05-fine-tuning-and-adaptation.md",
+        "augment-extensions/domain-rules/ai-development/rules/06-inference-serving-and-evaluation.md",
+        "augment-extensions/domain-rules/ai-development/rules/07-security-privacy-and-reliability.md",
+        "augment-extensions/domain-rules/ai-development/rules/08-project-organization-testing-and-observability.md",
+        "augment-extensions/workflows/cross-platform/README.md",
+        "augment-extensions/workflows/cross-platform/examples/end-to-end-session.md",
+        "augment-extensions/workflows/cross-platform/module.json",
+        "augment-extensions/workflows/cross-platform/rules/drift-resolution.md",
+        "augment-extensions/workflows/cross-platform/rules/export-guide.md",
+        "augment-extensions/workflows/cross-platform/rules/mirror-guide.md",
+        "cli/MODULES.md",
+        "cli/docs/GUI_ARCHITECTURE.md",
+        "cli/docs/GUI_CONFIGURATION.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/__tests__/ai-development-module.integration.test.ts",
         "cli/src/commands/__tests__/angular-module.integration.test.ts",
+        "cli/src/commands/__tests__/fsharp-module.integration.test.ts",
+        "cli/src/commands/__tests__/gui-repo-filtering.test.ts",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "cli/src/commands/__tests__/playwright-module.integration.test.ts",
+        "cli/src/commands/__tests__/python-ml-ai-module.integration.test.ts",
+        "cli/src/commands/__tests__/ruby-module.integration.test.ts",
+        "cli/src/commands/decision.ts",
+        "cli/src/commands/gui-decision.ts",
+        "cli/src/commands/gui-module-manager.ts",
+        "cli/src/commands/gui.ts",
+        "cli/src/commands/link.ts",
+        "cli/src/commands/search.ts",
+        "cli/src/commands/unlink.ts",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/types/gui.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "cli/src/utils/decision-runner.ts",
+        "cli/src/utils/extensions-config.ts",
+        "cli/src/utils/gui-helpers.ts",
+        "cli/src/utils/module-system.ts",
+        "cli/src/utils/modules-catalog.ts",
+        "docs/reports/csharp-cpp-gui-2026-11-29.md",
+        "docs/reports/gui-integration-2026-11-26.md",
+        "docs/reports/gui-integration-2026-11-27.md",
+        "docs/reports/gui-windows-test-reliability-follow-up.md",
+        "docs/reports/playwright-module-2026-11-29.md",
+        "module-development.md",
+        "modules.md",
+        "openspec/archive/integrate-gui-modules/proposal.md",
+        "openspec/archive/integrate-gui-modules/specs/terminal-manager/spec.md",
+        "openspec/archive/integrate-gui-modules/tasks.md",
+        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/design.md",
+        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/proposal.md",
+        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/tasks.md",
+        "openspec/changes/archive/2026-12-07-add-python-ml-ai-standards/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-08-add-angular-coding-standards/.openspec.yaml",
         "openspec/changes/archive/2026-12-08-add-angular-coding-standards/README.md",
         "openspec/changes/archive/2026-12-08-add-angular-coding-standards/design.md",
@@ -362,8 +354,19 @@
         "openspec/changes/archive/2026-12-08-add-angular-coding-standards/specs/coding-standards/angular/spec.md",
         "openspec/changes/archive/2026-12-08-add-angular-coding-standards/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-08-add-angular-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/specs/coding-standards/README.md",
         "openspec/specs/coding-standards/angular/spec.md",
-        "cli/src/commands/__tests__/fsharp-module.integration.test.ts"
+        "openspec/specs/coding-standards/python-ml-ai/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "package.json",
+        "scripts/verify-gui-package.cjs",
+        "tests/csharp-module.test.ts",
+        "tests/decision-bridge.test.ts",
+        "tests/gui-decision.test.ts",
+        "tests/gui-integration.test.ts",
+        "tests/unit/commands/update.test.ts",
+        "vitest.config.ts"
       ],
       "dependencies": []
     },
@@ -2096,6 +2099,57 @@
         "openspec/specs/terminal-manager/spec.md",
         "scripts/verify-gui-package.cjs"
       ]
+    },
+    "coding-standards/ruby": {
+      "path": "openspec/specs/coding-standards/ruby/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-8li9"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "augment-extensions/coding-standards/ruby/CHANGELOG.md",
+        "augment-extensions/coding-standards/ruby/README.md",
+        "augment-extensions/coding-standards/ruby/VERSION",
+        "augment-extensions/coding-standards/ruby/examples/README.md",
+        "augment-extensions/coding-standards/ruby/examples/catalog.rb",
+        "augment-extensions/coding-standards/ruby/examples/safe_line_count.rb",
+        "augment-extensions/coding-standards/ruby/examples/safe_process.rb",
+        "augment-extensions/coding-standards/ruby/metadata.json",
+        "augment-extensions/coding-standards/ruby/module.json",
+        "augment-extensions/coding-standards/ruby/rules/01-baselines-and-organization.md",
+        "augment-extensions/coding-standards/ruby/rules/02-idioms-and-object-design.md",
+        "augment-extensions/coding-standards/ruby/rules/03-collections-and-resource-lifecycle.md",
+        "augment-extensions/coding-standards/ruby/rules/04-errors-and-boundaries.md",
+        "augment-extensions/coding-standards/ruby/rules/05-gems-and-public-apis.md",
+        "augment-extensions/coding-standards/ruby/rules/06-testing-and-tooling.md",
+        "augment-extensions/coding-standards/ruby/rules/07-concurrency-performance-and-observability.md",
+        "augment-extensions/coding-standards/ruby/rules/08-security-and-process-boundaries.md",
+        "augment-extensions/coding-standards/ruby/sources.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/ruby-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/specs/coding-standards/ruby/spec.md",
+        "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/ruby/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -6166,6 +6220,58 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-8li9": {
+      "title": "Add Ruby coding standards module and verify GUI/package lifecycle",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/ruby",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "augment-extensions/coding-standards/ruby/CHANGELOG.md",
+        "augment-extensions/coding-standards/ruby/README.md",
+        "augment-extensions/coding-standards/ruby/VERSION",
+        "augment-extensions/coding-standards/ruby/examples/README.md",
+        "augment-extensions/coding-standards/ruby/examples/catalog.rb",
+        "augment-extensions/coding-standards/ruby/examples/safe_line_count.rb",
+        "augment-extensions/coding-standards/ruby/examples/safe_process.rb",
+        "augment-extensions/coding-standards/ruby/metadata.json",
+        "augment-extensions/coding-standards/ruby/module.json",
+        "augment-extensions/coding-standards/ruby/rules/01-baselines-and-organization.md",
+        "augment-extensions/coding-standards/ruby/rules/02-idioms-and-object-design.md",
+        "augment-extensions/coding-standards/ruby/rules/03-collections-and-resource-lifecycle.md",
+        "augment-extensions/coding-standards/ruby/rules/04-errors-and-boundaries.md",
+        "augment-extensions/coding-standards/ruby/rules/05-gems-and-public-apis.md",
+        "augment-extensions/coding-standards/ruby/rules/06-testing-and-tooling.md",
+        "augment-extensions/coding-standards/ruby/rules/07-concurrency-performance-and-observability.md",
+        "augment-extensions/coding-standards/ruby/rules/08-security-and-process-boundaries.md",
+        "augment-extensions/coding-standards/ruby/sources.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/ruby-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/specs/coding-standards/ruby/spec.md",
+        "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/ruby/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -7883,13 +7989,15 @@
         "bd-gvb6",
         "bd-w3s0",
         "bd-zbfb",
-        "bd-jm6y"
+        "bd-jm6y",
+        "bd-8li9"
       ],
       "governedBy": [
         "terminal-manager",
         "coding-standards/cordova",
         "expose-all-coding-standards-in-gui",
-        "coding-standards/angular"
+        "coding-standards/angular",
+        "coding-standards/ruby"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -8098,14 +8206,16 @@
         "bd-c9cp",
         "bd-67na",
         "bd-min2",
-        "bd-jm6y"
+        "bd-jm6y",
+        "bd-8li9"
       ],
       "governedBy": [
         "terminal-manager",
         "automatic-module-context",
         "coding-standards/django-standards",
         "coding-standards/rust",
-        "coding-standards/angular"
+        "coding-standards/angular",
+        "coding-standards/ruby"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -8203,7 +8313,8 @@
         "bd-ff0v",
         "bd-zqd8",
         "bd-nw54",
-        "bd-jm6y"
+        "bd-jm6y",
+        "bd-8li9"
       ],
       "governedBy": [
         "terminal-manager",
@@ -8216,7 +8327,8 @@
         "coding-standards/cordova",
         "expose-all-coding-standards-in-gui",
         "powershell-coding-standards",
-        "coding-standards/angular"
+        "coding-standards/angular",
+        "coding-standards/ruby"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9219,7 +9331,8 @@
         "bd-zqd8",
         "bd-nw54",
         "bd-jm6y",
-        "bd-zfky"
+        "bd-zfky",
+        "bd-8li9"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -9259,7 +9372,8 @@
         "ci-release-validation",
         "expose-all-coding-standards-in-gui",
         "restore-vitest-release-coverage",
-        "coding-standards/angular"
+        "coding-standards/angular",
+        "coding-standards/ruby"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -9833,7 +9947,8 @@
         "bd-zqd8",
         "bd-nw54",
         "bd-jm6y",
-        "bd-zfky"
+        "bd-zfky",
+        "bd-8li9"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9870,7 +9985,8 @@
         "expose-all-coding-standards-in-gui",
         "restore-vitest-release-coverage",
         "powershell-coding-standards",
-        "coding-standards/angular"
+        "coding-standards/angular",
+        "coding-standards/ruby"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -10515,7 +10631,8 @@
         "bd-ff0v",
         "bd-zqd8",
         "bd-nw54",
-        "bd-jm6y"
+        "bd-jm6y",
+        "bd-8li9"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10532,7 +10649,8 @@
         "coding-standards/cordova",
         "expose-all-coding-standards-in-gui",
         "powershell-coding-standards",
-        "coding-standards/angular"
+        "coding-standards/angular",
+        "coding-standards/ruby"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10573,7 +10691,8 @@
         "bd-ff0v",
         "bd-zqd8",
         "bd-nw54",
-        "bd-jm6y"
+        "bd-jm6y",
+        "bd-8li9"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10590,7 +10709,8 @@
         "coding-standards/cordova",
         "expose-all-coding-standards-in-gui",
         "powershell-coding-standards",
-        "coding-standards/angular"
+        "coding-standards/angular",
+        "coding-standards/ruby"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11927,7 +12047,8 @@
         "bd-xjv0",
         "bd-gvb6",
         "bd-zbfb",
-        "bd-jm6y"
+        "bd-jm6y",
+        "bd-8li9"
       ],
       "governedBy": [
         "coding-standards/django-standards",
@@ -11937,7 +12058,8 @@
         "coding-standards/cordova",
         "coding-standards/python-ml-ai",
         "coding-standards/angular",
-        "terminal-manager"
+        "terminal-manager",
+        "coding-standards/ruby"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -18318,6 +18440,419 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ruby/CHANGELOG.md": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ruby/README.md": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ruby/VERSION": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ruby/examples/README.md": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ruby/examples/catalog.rb": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ruby/examples/safe_line_count.rb": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ruby/examples/safe_process.rb": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ruby/metadata.json": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ruby/module.json": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ruby/rules/01-baselines-and-organization.md": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ruby/rules/02-idioms-and-object-design.md": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ruby/rules/03-collections-and-resource-lifecycle.md": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ruby/rules/04-errors-and-boundaries.md": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ruby/rules/05-gems-and-public-apis.md": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ruby/rules/06-testing-and-tooling.md": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ruby/rules/07-concurrency-performance-and-observability.md": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ruby/rules/08-security-and-process-boundaries.md": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ruby/sources.md": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/__tests__/utils/module-system.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/ruby-module.integration.test.ts": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/design.md": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/proposal.md": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/specs/coding-standards/ruby/spec.md": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/tasks.md": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/ruby/spec.md": {
+      "createdBy": "bd-8li9",
+      "modifiedBy": [
+        "bd-8li9"
+      ],
+      "governedBy": [
+        "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
         "coordination-system.md"
       ]
     }

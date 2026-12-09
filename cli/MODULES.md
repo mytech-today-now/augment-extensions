@@ -37,6 +37,25 @@ augx link <module-name>
 augx link coding-standards/angular
 ```
 
+### Assembly Coding Standards
+- **Module**: `coding-standards/assembly`
+- **Version**: 1.0.0
+- **Character Count**: ~42,306
+- **Description**: Project-agnostic low-level guidance with scoped x86-64 NASM, Linux ELF64, and System V AMD64 ABI examples.
+- **Contents**:
+  - 01 portable engineering principles
+  - 02 target and nasm baseline
+  - 03 x86 64 instructions and data
+  - 04 system v abi and c interoperability
+  - 05 memory bounds and reliability
+  - 06 testing debugging and performance
+  - 07 security and platform boundaries
+
+**Usage**:
+```bash
+augx link coding-standards/assembly
+```
+
 ### AWS Coding Standards
 - **Module**: `coding-standards/aws`
 - **Version**: 1.0.0
@@ -1201,10 +1220,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 69
-- **Coding Standards**: 36
+- **Total Modules**: 70
+- **Coding Standards**: 37
 - **Domain Rules**: 23
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,667,650
+- **Total Character Count**: ~4,709,956

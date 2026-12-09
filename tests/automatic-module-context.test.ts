@@ -138,6 +138,20 @@ describe('automatic linked module rule refresh', () => {
     expect(_contextRefreshInternals.promptTerms('src/lib.rs').has('rust')).toBe(true);
   });
 
+  it.each(['.asm', '.s', '.S'])('maps Assembly source suffix %s to generic Assembly only', (extension) => {
+    const terms = _contextRefreshInternals.promptTerms(`src/engine${extension}`);
+    expect(terms.has('assembly')).toBe(true);
+    expect(terms.has('nasm')).toBe(false);
+    expect(terms.has('x86-64')).toBe(false);
+    expect(terms.has('elf64')).toBe(false);
+    expect(terms.has('linux')).toBe(false);
+  });
+
+  it('does not infer Assembly from an unknown or lookalike suffix', () => {
+    const terms = _contextRefreshInternals.promptTerms('src/engine.s86');
+    expect(terms.has('assembly')).toBe(false);
+  });
+
   it('selects linked AWS guidance from metadata tags without an AWS file-extension mapping', () => {
     const root = temporaryRoot('aws-metadata');
     const aws = discoverModules().find((module) => module.fullName === 'coding-standards/aws');

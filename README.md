@@ -14,7 +14,7 @@ Use `augx` to find modules, link them into projects, mirror individual modules i
 
 Four module categories exist:
 
-- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, Go, Google Cloud, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, TypeScript.
+- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, Go, Google Cloud, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, TypeScript.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), MCP, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with its own vendor and domain palettes.
 - **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.
@@ -204,6 +204,7 @@ Link only the modules you need. Run `augx gui` to browse modules, inspect their 
 
 ### Modules Added Since Rust Coding Standards
 
+- [**Assembly Coding Standards**](augment-extensions/coding-standards/assembly/README.md) (`coding-standards/assembly`) provide architecture-aware engineering guidance scoped to x86-64 NASM, Linux ELF64, and the System V AMD64 ABI. Search `Assembly`, `asm`, `NASM`, or `x86-64` in `augx gui`, then choose `Browse Coding Standards & Tools` to inspect assets and manage the link. CLI usage: `augx search NASM`, `augx show coding-standards/assembly README.md`, and `augx link coding-standards/assembly`.
 - **AWS Coding Standards** (`coding-standards/aws`) cover identity, SDK usage, data protection, resilience, infrastructure, operations, and cost.
 - **Azure Coding Standards** (`coding-standards/azure`) cover Entra identity, RBAC, SDK reliability, data and network protection, infrastructure, observability, and cost.
 - **Apache Cordova Coding Standards** (`coding-standards/cordova`) cover project structure, platform builds, WebView bridges, plugins, security, testing, accessibility, and releases.

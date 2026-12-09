@@ -1,0 +1,77 @@
+{
+  "version": "1.0.0",
+  "name": "assembly-standards",
+  "displayName": "Assembly Coding Standards",
+  "description": "Project-agnostic low-level guidance with scoped x86-64 NASM, Linux ELF64, and System V AMD64 ABI examples.",
+  "type": "coding-standards",
+  "language": "assembly",
+  "tags": [
+    "assembly",
+    "assembly-language",
+    "assembly-standards",
+    "coding-standards/assembly",
+    "asm",
+    "assembler",
+    "nasm",
+    "nasm-intel-syntax",
+    "x86-64",
+    "x86_64",
+    "amd64",
+    "intel-64",
+    "elf64",
+    "System V ABI",
+    "system-v-abi",
+    "sysv-abi",
+    "calling-conventions",
+    "low-level-programming",
+    "machine-code",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "architecture": "x86-64 in 64-bit long mode",
+    "assemblerDialect": "NASM Intel syntax",
+    "objectFormat": "ELF64",
+    "operatingSystem": "Linux user space for examples",
+    "abi": "System V AMD64 psABI for C examples",
+    "exampleTooling": "NASM with ELF64 output and a Linux x86-64 C11 compiler",
+    "excludedTargets": [
+      "MASM",
+      "GNU AT&T syntax",
+      "Microsoft x64 ABI",
+      "32-bit x86",
+      "ARM and AArch64",
+      "RISC-V",
+      "kernel and firmware code",
+      "direct system calls"
+    ]
+  },
+  "characterCount": 42306,
+  "lastUpdated": "2026-12-09",
+  "files": {
+    "rules": [
+      "01-portable-engineering-principles.md",
+      "02-target-and-nasm-baseline.md",
+      "03-x86-64-instructions-and-data.md",
+      "04-system-v-abi-and-c-interoperability.md",
+      "05-memory-bounds-and-reliability.md",
+      "06-testing-debugging-and-performance.md",
+      "07-security-and-platform-boundaries.md"
+    ],
+    "examples": [
+      "README.md",
+      "bounded_sum.asm",
+      "copy_bytes.asm",
+      "verify.c"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "metadata.json",
+      "module.json"
+    ]
+  }
+}

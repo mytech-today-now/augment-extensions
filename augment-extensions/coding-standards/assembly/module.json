@@ -1,0 +1,80 @@
+{
+  "name": "assembly-standards",
+  "version": "1.0.0",
+  "displayName": "Assembly Coding Standards",
+  "description": "Project-agnostic low-level guidance with scoped x86-64 NASM, Linux ELF64, and System V AMD64 ABI examples.",
+  "type": "coding-standards",
+  "language": "assembly",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "assembly",
+    "assembly-language",
+    "assembly-standards",
+    "coding-standards/assembly",
+    "asm",
+    "assembler",
+    "nasm",
+    "nasm-intel-syntax",
+    "x86-64",
+    "x86_64",
+    "amd64",
+    "intel-64",
+    "elf64",
+    "System V ABI",
+    "system-v-abi",
+    "sysv-abi",
+    "calling-conventions",
+    "low-level-programming",
+    "machine-code",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "architecture": "x86-64 in 64-bit long mode",
+    "assemblerDialect": "NASM Intel syntax",
+    "objectFormat": "ELF64",
+    "operatingSystem": "Linux user space for examples",
+    "abi": "System V AMD64 psABI for C examples",
+    "exampleTooling": "NASM with ELF64 output and a Linux x86-64 C11 compiler",
+    "excludedTargets": [
+      "MASM",
+      "GNU AT&T syntax",
+      "Microsoft x64 ABI",
+      "32-bit x86",
+      "ARM and AArch64",
+      "RISC-V",
+      "kernel and firmware code",
+      "direct system calls"
+    ]
+  },
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "examples/README.md",
+    "examples/bounded_sum.asm",
+    "examples/copy_bytes.asm",
+    "examples/verify.c",
+    "metadata.json",
+    "module.json",
+    "rules/01-portable-engineering-principles.md",
+    "rules/02-target-and-nasm-baseline.md",
+    "rules/03-x86-64-instructions-and-data.md",
+    "rules/04-system-v-abi-and-c-interoperability.md",
+    "rules/05-memory-bounds-and-reliability.md",
+    "rules/06-testing-debugging-and-performance.md",
+    "rules/07-security-and-platform-boundaries.md",
+    "sources.md"
+  ],
+  "dependencies": [],
+  "augment": {
+    "minVersion": "1.0.0",
+    "characterCount": 42306,
+    "priority": "high",
+    "category": "coding-standards"
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  }
+}

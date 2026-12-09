@@ -211,7 +211,8 @@
         "bd-w1u9",
         "bd-4jju",
         "bd-g9w6",
-        "bd-hs81"
+        "bd-hs81",
+        "bd-fr1m"
       ],
       "relatedRules": [
         "module-development.md",
@@ -440,7 +441,8 @@
         "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/specs/coding-standards/kotlin/spec.md",
         "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/tasks.md",
-        "openspec/specs/coding-standards/kotlin/spec.md"
+        "openspec/specs/coding-standards/kotlin/spec.md",
+        "cli/src/commands/__tests__/assembly-module.integration.test.ts"
       ],
       "dependencies": []
     },
@@ -924,7 +926,8 @@
         "bd-tfd8",
         "bd-km1j",
         "bd-c9cp",
-        "bd-4jju"
+        "bd-4jju",
+        "bd-fr1m"
       ],
       "relatedRules": [
         "module-development.md",
@@ -2425,6 +2428,67 @@
         "openspec/specs/coding-standards/kotlin/spec.md",
         "openspec/specs/terminal-manager/spec.md",
         "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/assembly": {
+      "path": "openspec/changes/add-assembly-coding-standards/specs/coding-standards/assembly/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-fr1m"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "CHANGELOG.md",
+        "README.md",
+        "VERSION",
+        "augment-extensions/coding-standards/assembly/CHANGELOG.md",
+        "augment-extensions/coding-standards/assembly/README.md",
+        "augment-extensions/coding-standards/assembly/VERSION",
+        "augment-extensions/coding-standards/assembly/examples/README.md",
+        "augment-extensions/coding-standards/assembly/examples/bounded_sum.asm",
+        "augment-extensions/coding-standards/assembly/examples/copy_bytes.asm",
+        "augment-extensions/coding-standards/assembly/examples/verify.c",
+        "augment-extensions/coding-standards/assembly/metadata.json",
+        "augment-extensions/coding-standards/assembly/module.json",
+        "augment-extensions/coding-standards/assembly/rules/01-portable-engineering-principles.md",
+        "augment-extensions/coding-standards/assembly/rules/02-target-and-nasm-baseline.md",
+        "augment-extensions/coding-standards/assembly/rules/03-x86-64-instructions-and-data.md",
+        "augment-extensions/coding-standards/assembly/rules/04-system-v-abi-and-c-interoperability.md",
+        "augment-extensions/coding-standards/assembly/rules/05-memory-bounds-and-reliability.md",
+        "augment-extensions/coding-standards/assembly/rules/06-testing-debugging-and-performance.md",
+        "augment-extensions/coding-standards/assembly/rules/07-security-and-platform-boundaries.md",
+        "augment-extensions/coding-standards/assembly/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/assembly-module.integration.test.ts",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/add-assembly-coding-standards/.openspec.yaml",
+        "openspec/changes/add-assembly-coding-standards/README.md",
+        "openspec/changes/add-assembly-coding-standards/design.md",
+        "openspec/changes/add-assembly-coding-standards/proposal.md",
+        "openspec/changes/add-assembly-coding-standards/specs/automatic-module-context/spec.md",
+        "openspec/changes/add-assembly-coding-standards/specs/coding-standards/assembly/spec.md",
+        "openspec/changes/add-assembly-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/add-assembly-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "package-lock.json",
+        "package.json",
+        "scripts/verify-gui-package.cjs",
+        "tests/automatic-module-context.test.ts",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules"
       ],
       "dependencies": []
     }
@@ -6769,6 +6833,69 @@
         ".augment/coordination.json",
         ".beads/issues.jsonl"
       ]
+    },
+    "bd-fr1m": {
+      "title": "Add Assembly coding standards module",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "coding-standards/assembly",
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "CHANGELOG.md",
+        "README.md",
+        "VERSION",
+        "augment-extensions/coding-standards/assembly/CHANGELOG.md",
+        "augment-extensions/coding-standards/assembly/README.md",
+        "augment-extensions/coding-standards/assembly/VERSION",
+        "augment-extensions/coding-standards/assembly/examples/README.md",
+        "augment-extensions/coding-standards/assembly/examples/bounded_sum.asm",
+        "augment-extensions/coding-standards/assembly/examples/copy_bytes.asm",
+        "augment-extensions/coding-standards/assembly/examples/verify.c",
+        "augment-extensions/coding-standards/assembly/metadata.json",
+        "augment-extensions/coding-standards/assembly/module.json",
+        "augment-extensions/coding-standards/assembly/rules/01-portable-engineering-principles.md",
+        "augment-extensions/coding-standards/assembly/rules/02-target-and-nasm-baseline.md",
+        "augment-extensions/coding-standards/assembly/rules/03-x86-64-instructions-and-data.md",
+        "augment-extensions/coding-standards/assembly/rules/04-system-v-abi-and-c-interoperability.md",
+        "augment-extensions/coding-standards/assembly/rules/05-memory-bounds-and-reliability.md",
+        "augment-extensions/coding-standards/assembly/rules/06-testing-debugging-and-performance.md",
+        "augment-extensions/coding-standards/assembly/rules/07-security-and-platform-boundaries.md",
+        "augment-extensions/coding-standards/assembly/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/assembly-module.integration.test.ts",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/add-assembly-coding-standards/.openspec.yaml",
+        "openspec/changes/add-assembly-coding-standards/README.md",
+        "openspec/changes/add-assembly-coding-standards/design.md",
+        "openspec/changes/add-assembly-coding-standards/proposal.md",
+        "openspec/changes/add-assembly-coding-standards/specs/automatic-module-context/spec.md",
+        "openspec/changes/add-assembly-coding-standards/specs/coding-standards/assembly/spec.md",
+        "openspec/changes/add-assembly-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/add-assembly-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "package-lock.json",
+        "package.json",
+        "scripts/verify-gui-package.cjs",
+        "tests/automatic-module-context.test.ts",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules"
+      ],
+      "dependencies": []
     }
   },
   "rules": {

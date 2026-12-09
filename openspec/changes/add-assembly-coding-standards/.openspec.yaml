@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-09
+goal: Deliver an x86-64 NASM Linux ELF64 System V ABI module with verified
+  discovery, GUI, context, package, and release behavior.

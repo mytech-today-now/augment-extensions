@@ -103,6 +103,7 @@ const STOP_WORDS = new Set([
   'type', 'types', 'typing', 'for', 'the', 'are', 'was', 'were', 'has', 'had', 'its', 'not',
 ]);
 const EXTENSION_TERMS: Record<string, string[]> = {
+  '.asm': ['assembly'], '.s': ['assembly'],
   '.c': ['c'], '.cs': ['csharp'], '.csproj': ['csharp'],
   '.fs': ['fsharp'], '.fsi': ['fsharp'], '.fsx': ['fsharp'], '.fsproj': ['fsharp'],
   '.cc': ['cpp'], '.cpp': ['cpp'], '.cxx': ['cpp'], '.c++': ['cpp'],

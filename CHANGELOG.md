@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add scoped Assembly coding standards for x86-64 NASM, Linux ELF64, and the System V AMD64 ABI, with generic source-context aliases and offline C interoperability examples.
 - Plan ordered GitHub release candidates for unreleased main commits, validate each exact candidate across the supported Node.js and operating system matrix, and publish its validated package archive, checksum, and provenance after all candidates pass.
 - Add reusable coding-standards implementation prompts for AWS, Azure, Cordova, and TypeScript.
 

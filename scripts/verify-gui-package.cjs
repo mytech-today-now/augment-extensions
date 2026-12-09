@@ -20,10 +20,11 @@ const angularId = 'coding-standards/angular';
 const rubyId = 'coding-standards/ruby';
 const dartId = 'coding-standards/dart';
 const kotlinId = 'coding-standards/kotlin';
+const assemblyId = 'coding-standards/assembly';
 const rId = 'coding-standards/r';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, rubyId, dartId, kotlinId, rId, fsharpId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, kotlinId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -31,7 +32,7 @@ const requestedCodingStandards = [
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
   'coding-standards/js', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', rId, 'coding-standards/react',
-  rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId
+  rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, assemblyId
 ];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
@@ -145,6 +146,35 @@ async function verify(consumer, packageRoot) {
   const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
   const { filterModulesForGui, getGuiModuleAssets } = require(path.join(packageRoot, 'cli/dist/commands/gui-module-manager.js'));
   const { discoverModules } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+  const assemblyModule = discoverModules().find(module => module.fullName === assemblyId);
+  check('installed Assembly metadata, complete inventory, static assets, search, and validation survive packaging', () => {
+    assert(assemblyModule, 'Packaged Assembly coding standards module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(assemblyModule.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(assemblyModule.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'assembly-standards');
+    assert.strictEqual(manifest.displayName, 'Assembly Coding Standards');
+    assert.strictEqual(manifest.language, 'assembly');
+    assert.deepStrictEqual(manifest.compatibility, metadata.compatibility);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(assemblyModule.path).sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(assemblyModule.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(assemblyModule.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    for (const file of manifest.files) assert(fs.statSync(path.join(assemblyModule.path, file)).isFile(), `Unshipped Assembly file: ${file}`);
+    const assets = getGuiModuleAssets(assemblyModule);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    assert(command(['validate', assemblyId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', assemblyId, 'README.md', '--format', 'text']).stdout.includes('# Assembly Coding Standards'));
+    assert(command(['show', assemblyId, 'examples/bounded_sum.asm', '--format', 'text']).stdout.includes('sum_u64'));
+    for (const query of [assemblyId, 'Assembly', 'ASM', 'NASM', 'x86-64', 'AMD64', 'ELF64', 'System V ABI']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${assemblyId}`), `Packaged Assembly search missed ${query}`);
+      assert.strictEqual(result.split(`Module: ${assemblyId}`).length - 1, 1, `Assembly search returned duplicate modules for ${query}`);
+    }
+    const browsable = filterModulesForGui(discoverModules());
+    assert.strictEqual(browsable.filter(module => module.fullName === assemblyId).length, 1);
+  });
   const dartModule = discoverModules().find(module => module.fullName === dartId);
   check('installed Dart metadata, complete inventory, static assets, searches, and validation survive packaging', () => {
     assert(dartModule, 'Packaged Dart coding standards module was not discovered');

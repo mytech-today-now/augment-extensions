@@ -24,6 +24,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Compatibility**: Targets supported Angular 21 and 22. Examples use APIs available in Angular 21; Signal Forms are identified as a version-specific Angular 22 option.
 - **Examples**: Static signal-state and validated, cancellable search examples. General TypeScript guidance remains in the separate TypeScript module.
 
+### [Assembly Coding Standards](./assembly/spec.md)
+- **Module**: `augment-extensions/coding-standards/assembly/`
+- **Canonical ID**: `coding-standards/assembly`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic low-level engineering with target-specific guidance for x86-64 NASM, Linux ELF64, and the System V AMD64 ABI.
+- **Compatibility**: MASM, GNU AT&T syntax, Microsoft x64, other processor families, kernel, firmware, and direct system-call code are outside this module's scope.
+- **Examples**: Offline NASM functions and a standard C11 harness with explicit memory and overflow contracts.
+
 ### [Dart Coding Standards](./dart/spec.md)
 - **Module**: `augment-extensions/coding-standards/dart/`
 - **Canonical ID**: `coding-standards/dart`

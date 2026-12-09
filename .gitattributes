@@ -16,6 +16,7 @@ augment-extensions/coding-standards/aws/** text eol=lf
 augment-extensions/coding-standards/azure/** text eol=lf
 augment-extensions/coding-standards/cordova/** text eol=lf
 augment-extensions/coding-standards/angular/** text eol=lf
+augment-extensions/coding-standards/assembly/** text eol=lf
 augment-extensions/coding-standards/sql/** text eol=lf
 augment-extensions/coding-standards/perl/** text eol=lf
 augment-extensions/coding-standards/powershell/** text eol=lf

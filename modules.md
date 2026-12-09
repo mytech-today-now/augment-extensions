@@ -34,6 +34,24 @@ augx show coding-standards/angular
 augx link coding-standards/angular
 ```
 
+### Assembly Coding Standards
+- **Module**: `coding-standards/assembly`
+- **Version**: 1.0.0
+- **Character Count**: ~42,306
+- **Description**: Project-agnostic low-level guidance scoped to x86-64 NASM, Linux ELF64, and the System V AMD64 ABI.
+- **Contents**: Seven focused rules, synchronized metadata, official references, and offline C interoperability examples with explicit pointer and length contracts.
+
+**Usage**:
+
+```sh
+augx search NASM
+augx show coding-standards/assembly README.md
+augx link coding-standards/assembly
+augx gui
+```
+
+In `augx gui`, search for Assembly, asm, NASM, or x86-64, then browse `Browse Coding Standards & Tools`. Suffixes such as `.asm`, `.s`, and `.S` add only generic Assembly relevance; consult the module guide before applying any target-specific rule.
+
 ### C# Coding Standards
 - **Module**: `coding-standards/csharp`
 - **Version**: 1.2.0

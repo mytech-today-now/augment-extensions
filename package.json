@@ -35,6 +35,7 @@
         "test:unit": "vitest run tests/unit",
         "test:integration": "vitest run tests/integration",
         "lint": "node ./node_modules/eslint/bin/eslint.js --ext .ts cli/src",
+        "verify:angular-templates": "node scripts/verify-angular-templates.mjs",
         "verify:gui-package": "npm run build && node scripts/verify-gui-package.cjs",
         "verify:dist": "npm run lint && npm run verify:gui-package && node -e \"require('child_process').execFileSync(process.execPath, ['cli/dist/cli.js', '--help'], { stdio: 'ignore' });\"",
         "prepare": "npm run build",
@@ -123,6 +124,7 @@
         "yaml": "^2.3.0"
     },
     "devDependencies": {
+        "@angular/compiler": "^21.2.27",
         "@types/highlight.js": "^9.12.4",
         "@types/ink": "^0.5.2",
         "@types/inquirer": "^9.0.0",

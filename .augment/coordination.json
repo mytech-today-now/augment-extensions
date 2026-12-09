@@ -1993,7 +1993,8 @@
       "path": "openspec/specs/coding-standards/angular/spec.md",
       "status": "active",
       "relatedTasks": [
-        "bd-jm6y"
+        "bd-jm6y",
+        "bd-zfky"
       ],
       "relatedRules": [
         "module-development.md",
@@ -2037,6 +2038,9 @@
         "openspec/specs/coding-standards/README.md",
         "openspec/specs/coding-standards/angular/spec.md",
         "openspec/specs/terminal-manager/spec.md",
+        "package-lock.json",
+        "package.json",
+        "scripts/verify-angular-templates.mjs",
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
@@ -6038,6 +6042,26 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-zfky": {
+      "title": "Add Angular compiler-based example template verification",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/angular"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "package.json",
+        "package-lock.json",
+        "scripts/verify-angular-templates.mjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -9090,7 +9114,8 @@
         "bd-ff0v",
         "bd-zqd8",
         "bd-nw54",
-        "bd-jm6y"
+        "bd-jm6y",
+        "bd-zfky"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -9471,7 +9496,8 @@
         "bd-5zpr",
         "bd-km1j",
         "bd-4kul",
-        "bd-min2"
+        "bd-min2",
+        "bd-zfky"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9482,7 +9508,8 @@
         "wsl-augx-install",
         "cli-version",
         "vitest-coverage-thresholds",
-        "module-update-aggregate-outcome"
+        "module-update-aggregate-outcome",
+        "coding-standards/angular"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9508,14 +9535,16 @@
         "bd-ji2l",
         "bd-5zpr",
         "bd-km1j",
-        "bd-min2"
+        "bd-min2",
+        "bd-zfky"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "portable-cli-process-execution",
         "cli-version",
         "vitest-coverage-thresholds",
-        "module-update-aggregate-outcome"
+        "module-update-aggregate-outcome",
+        "coding-standards/angular"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9699,7 +9728,8 @@
         "bd-ff0v",
         "bd-zqd8",
         "bd-nw54",
-        "bd-jm6y"
+        "bd-jm6y",
+        "bd-zfky"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -18170,6 +18200,20 @@
         "module-development.md",
         "no-em-dash.md",
         "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "scripts/verify-angular-templates.mjs": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-zfky"
+      ],
+      "governedBy": [
+        "coding-standards/angular"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     }

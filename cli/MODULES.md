@@ -205,6 +205,25 @@ augx link coding-standards/django
 augx link coding-standards/fortran
 ```
 
+### F# Coding Standards
+- **Module**: `coding-standards/fsharp`
+- **Version**: 1.0.0
+- **Character Count**: ~32,619
+- **Description**: Project-agnostic F# guidance for language and SDK baselines, functional design, state, errors, collections, asynchronous .NET interop, reliability, security, and testing.
+- **Contents**:
+  - 01 baselines and organization
+  - 02 functional design and types
+  - 03 state collections and evaluation
+  - 04 validation errors and resources
+  - 05 async tasks and concurrency
+  - 06 dotnet interop and security
+  - 07 testing tooling and documentation
+
+**Usage**:
+```bash
+augx link coding-standards/fsharp
+```
+
 ### Go Coding Standards
 - **Module**: `coding-standards/go`
 - **Version**: 1.0.0
@@ -1103,10 +1122,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 64
-- **Coding Standards**: 31
+- **Total Modules**: 65
+- **Coding Standards**: 32
 - **Domain Rules**: 23
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,467,592
+- **Total Character Count**: ~4,500,211

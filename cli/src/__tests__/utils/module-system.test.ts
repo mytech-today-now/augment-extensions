@@ -81,6 +81,25 @@ describe('validateProjectAgnostic', () => {
     });
   });
 
+  it.each([
+    ['F# source', '.fs'],
+    ['F# signature', '.fsi'],
+    ['F# script', '.fsx'],
+    ['F# project', '.fsproj']
+  ])('scans %s files for project-specific paths', (_label, extension) => {
+    const relativePath = `examples/Sample${extension}`;
+    withModuleFixture(
+      { [relativePath]: 'let projectRoot = "C:\\Users\\alice\\project"\n' },
+      modulePath => {
+        const result = validateProjectAgnostic(modulePath);
+
+        expect(result.valid).toBe(true);
+        expect(result.errors).toEqual([]);
+        expect(result.warnings).toEqual([`Potential hardcoded path in Sample${extension}: C:\\`]);
+      }
+    );
+  });
+
   it('keeps markdown files clean when they do not contain project-specific content', () => {
     withModuleFixture(
       {

@@ -104,6 +104,7 @@ const STOP_WORDS = new Set([
 ]);
 const EXTENSION_TERMS: Record<string, string[]> = {
   '.c': ['c'], '.cs': ['csharp'], '.csproj': ['csharp'],
+  '.fs': ['fsharp'], '.fsi': ['fsharp'], '.fsx': ['fsharp'], '.fsproj': ['fsharp'],
   '.cc': ['cpp'], '.cpp': ['cpp'], '.cxx': ['cpp'], '.c++': ['cpp'],
   '.hh': ['cpp'], '.hpp': ['cpp'], '.hxx': ['cpp'], '.h++': ['cpp'],
   '.css': ['css'], '.f': ['fortran'], '.f03': ['fortran'], '.f08': ['fortran'],

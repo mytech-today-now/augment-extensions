@@ -18,11 +18,12 @@ const pythonId = 'coding-standards/python';
 const pythonMlAiId = 'coding-standards/python-ml-ai';
 const angularId = 'coding-standards/angular';
 const powershellId = 'coding-standards/powershell';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId];
+const fsharpId = 'coding-standards/fsharp';
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, fsharpId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
-  'coding-standards/django', 'coding-standards/fortran', 'coding-standards/go', googleCloudId,
+  'coding-standards/django', 'coding-standards/fortran', fsharpId, 'coding-standards/go', googleCloudId,
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
   'coding-standards/js', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', 'coding-standards/react',
@@ -111,9 +112,18 @@ async function verify(consumer, packageRoot) {
   });
   const listed = check('recent canonical additions packaged and discoverable', () => JSON.parse(command(['list', '--json']).stdout));
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
-  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
+  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
   }
+  check('F# search aliases remain independent from C#, Q#, and Fortran', () => {
+    for (const query of ['F#', 'fsharp', 'F sharp', 'f-sharp']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${fsharpId}`), `Search omitted ${fsharpId} for ${query}`);
+      for (const unrelated of ['coding-standards/csharp', 'coding-standards/q', 'coding-standards/fortran']) {
+        assert(!result.includes(`Module: ${unrelated}`), `Search ${query} returned unrelated ${unrelated}`);
+      }
+    }
+  });
   check('Python search shows both general and ML/AI standards', () => {
     const result = command(['search', 'Python']).stdout;
     assert(result.includes(`Module: ${pythonId}`), `Missing ${pythonId} from Python search`);
@@ -128,6 +138,37 @@ async function verify(consumer, packageRoot) {
     const project = fs.readFileSync(path.join(csharpModule.path, 'examples', 'CSharpExamples.csproj'), 'utf8');
     assert(project.includes('<TargetFrameworks>net10.0;net11.0</TargetFrameworks>'));
     assert(!project.includes('<LangVersion>'), 'Examples should follow each TFM language default');
+  });
+  const fsharpModule = discoverModules().find(module => module.fullName === fsharpId);
+  check('packaged F# manifest, complete inventory, static assets, and exact count survive installation', () => {
+    assert(fsharpModule, 'Packaged F# standards module is missing');
+    const manifest = JSON.parse(fs.readFileSync(path.join(fsharpModule.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(fsharpModule.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    const actualFiles = [];
+    const collectFiles = directory => {
+      for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+        const entryPath = path.join(directory, entry.name);
+        if (entry.isDirectory()) collectFiles(entryPath);
+        else if (entry.isFile()) actualFiles.push(path.relative(fsharpModule.path, entryPath).split(path.sep).join('/'));
+      }
+    };
+    collectFiles(fsharpModule.path);
+    assert.strictEqual(manifest.name, 'fsharp-standards');
+    assert.strictEqual(manifest.language, 'fsharp');
+    assert.deepStrictEqual(manifest.tags.filter(tag => ['f#', 'fsharp', 'f sharp', 'f-sharp'].includes(tag)), ['f#', 'fsharp', 'f sharp', 'f-sharp']);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.language, manifest.language);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual([...manifest.files].sort(), actualFiles.sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(fsharpModule.path), manifest.augment.characterCount);
+    const assets = getGuiModuleAssets(fsharpModule);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    assert(command(['validate', fsharpId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', fsharpId, 'README.md', '--format', 'text']).stdout.includes('# F# Coding Standards'));
+    assert(command(['show', fsharpId, 'examples/Program.fs', '--format', 'text']).stdout.includes('let countWordsAsync'));
   });
   check('installed manager exposes every packaged module and every declared browse asset', () => {
     const packageIds = discoverModuleIds(path.join(packageRoot, 'augment-extensions'));
@@ -728,6 +769,41 @@ async function verify(consumer, packageRoot) {
     assert(!read().modules.some(m => m.name === expected[6]));
     assert(read().modules.some(m => m.name === expected[5]));
   });
+  if (read().modules.some(module => module.name === fsharpId)) command(['unlink', fsharpId]);
+  const unrelatedLinksBeforeFsharpGui = read().modules;
+  await session([
+    { action: 'search' }, { searchTerm: 'F#' }, { linkNow: true }, { selectedModules: [fsharpId] }, { confirm: false },
+    { action: 'search' }, { searchTerm: 'f-sharp' }, { linkNow: true }, { selectedModules: [fsharpId] }, { confirm: true },
+    { action: 'browse-modules' }, { moduleId: fsharpId },
+    { asset: 'README.md' }, { asset: 'rules/05-async-tasks-and-concurrency.md' }, { asset: 'examples/Program.fs' },
+    { asset: 'manage' }, { selectedModules: [fsharpId] },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed F# GUI search, cancellation, static assets, link, refresh, and unlink preserve state', () => {
+    assert.deepStrictEqual(read().modules, unrelatedLinksBeforeFsharpGui);
+    assert(read().settings.custom);
+    for (const text of ['Manifest name: fsharp-standards', 'Linked version: 1.0.0', '# F# Coding Standards',
+      '# Async, Tasks, and Concurrency', 'let countWordsAsync']) {
+      assert(logs.join('\n').includes(text), `Missing installed F# GUI text: ${text}`);
+    }
+    assert(!fs.existsSync(path.join(consumer, '.dotnet')));
+    assert(!fs.existsSync(path.join(consumer, 'node_modules')));
+    assert(!fs.existsSync(path.join(consumer, '.augx-decision')));
+  });
+  command(['link', fsharpId]);
+  command(['link', fsharpId]);
+  check('installed F# CLI linking is idempotent and independently listed', () => {
+    assert.strictEqual(read().modules.filter(module => module.name === fsharpId).length, 1);
+    assert(command(['list', '--linked', '--json']).stdout.includes(fsharpId));
+  });
+  command(['unlink', fsharpId]);
+  command(['unlink', fsharpId]);
+  check('installed F# CLI repeated unlink preserves unrelated records', () => {
+    assert.deepStrictEqual(read().modules, unrelatedLinksBeforeFsharpGui);
+    assert(read().settings.custom);
+  });
   command(['link', expected[6]]);
   command(['link', 'coding-standards/c']);
   command(['link', expected[5]]);
@@ -1061,6 +1137,10 @@ async function verify(consumer, packageRoot) {
     ['coding-standards/csharp', 'Review src/Worker.cs async cancellation.'],
     ['coding-standards/django', 'Review the Django ORM migration behavior.'],
     ['coding-standards/fortran', 'Review src/kernel.f90 numerical arrays.'],
+    [fsharpId, 'Review src/Program.fs functional types and task cancellation.'],
+    [fsharpId, 'Review src/Program.fsi public signatures.'],
+    [fsharpId, 'Review scripts/maintenance.fsx input handling.'],
+    [fsharpId, 'Review src/Application.fsproj compile order.'],
     ['coding-standards/java', 'Review src/Client.java API design.'],
     ['coding-standards/jest', 'Review Jest fake timers and mocks.'],
     ['coding-standards/playwright', 'Review Playwright locators and browser assertions.'],

@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0",
+  "name": "fsharp-standards",
+  "displayName": "F# Coding Standards",
+  "description": "Project-agnostic F# guidance for language and SDK baselines, functional design, state, errors, collections, asynchronous .NET interop, reliability, security, and testing.",
+  "type": "coding-standards",
+  "language": "fsharp",
+  "tags": [
+    "f#",
+    "fsharp",
+    "f sharp",
+    "f-sharp",
+    "fsharp-standards",
+    "functional-programming",
+    "dotnet",
+    ".net",
+    "coding-standards",
+    "result",
+    "discriminated-unions",
+    "async",
+    "task",
+    "testing",
+    "security"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 32619,
+  "lastUpdated": "2026-12-08",
+  "files": {
+    "rules": [
+      "01-baselines-and-organization.md",
+      "02-functional-design-and-types.md",
+      "03-state-collections-and-evaluation.md",
+      "04-validation-errors-and-resources.md",
+      "05-async-tasks-and-concurrency.md",
+      "06-dotnet-interop-and-security.md",
+      "07-testing-tooling-and-documentation.md"
+    ],
+    "examples": [
+      "README.md",
+      "FSharpExamples.fsproj",
+      "NuGet.Config",
+      "Program.fs",
+      "sample.txt"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md"
+    ]
+  }
+}

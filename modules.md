@@ -286,6 +286,21 @@ augx show coding-standards/cordova README.md
 augx link coding-standards/fortran
 ```
 
+### F# Coding Standards
+- **Module**: `coding-standards/fsharp`
+- **Version**: 1.0.0
+- **Description**: Project-agnostic F# guidance for language and SDK baselines, functional design, state, errors, collections, asynchronous .NET interop, security, and testing.
+- **Contents**: Seven flat rules, synchronized manifests, official Microsoft references, and a dependency-free .NET example project.
+- **Baseline policy**: The consuming project's SDK, target framework, language version, runtime, packages, and platform support remain authoritative.
+
+**Usage**:
+```sh
+augx link coding-standards/fsharp
+augx show coding-standards/fsharp README.md
+```
+
+Search `F#`, `fsharp`, `F sharp`, or `f-sharp` in the terminal manager. See the [F# guide](augment-extensions/coding-standards/fsharp/README.md) for example requirements and supported CLI, GUI, and context-refresh behavior.
+
 ### Django Coding Standards
 - **Module**: `coding-standards/django`
 - **Version**: 1.0.0
@@ -1168,8 +1183,8 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 64
-- **Coding Standards**: 31
+- **Total Modules**: 65
+- **Coding Standards**: 32
 - **Domain Rules**: 23
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6

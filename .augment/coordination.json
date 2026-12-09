@@ -205,7 +205,8 @@
         "bd-zqd8",
         "bd-nw54",
         "bd-pcet",
-        "bd-jm6y"
+        "bd-jm6y",
+        "bd-uslh"
       ],
       "relatedRules": [
         "module-development.md",
@@ -361,7 +362,8 @@
         "openspec/changes/archive/2026-12-08-add-angular-coding-standards/specs/coding-standards/angular/spec.md",
         "openspec/changes/archive/2026-12-08-add-angular-coding-standards/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-08-add-angular-coding-standards/tasks.md",
-        "openspec/specs/coding-standards/angular/spec.md"
+        "openspec/specs/coding-standards/angular/spec.md",
+        "cli/src/commands/__tests__/fsharp-module.integration.test.ts"
       ],
       "dependencies": []
     },
@@ -2044,6 +2046,56 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "coding-standards/fsharp": {
+      "path": "openspec/specs/coding-standards/fsharp/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-uslh"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "augment-extensions/coding-standards/fsharp/CHANGELOG.md",
+        "augment-extensions/coding-standards/fsharp/README.md",
+        "augment-extensions/coding-standards/fsharp/examples/FSharpExamples.fsproj",
+        "augment-extensions/coding-standards/fsharp/examples/NuGet.Config",
+        "augment-extensions/coding-standards/fsharp/examples/Program.fs",
+        "augment-extensions/coding-standards/fsharp/examples/README.md",
+        "augment-extensions/coding-standards/fsharp/examples/sample.txt",
+        "augment-extensions/coding-standards/fsharp/metadata.json",
+        "augment-extensions/coding-standards/fsharp/module.json",
+        "augment-extensions/coding-standards/fsharp/rules/01-baselines-and-organization.md",
+        "augment-extensions/coding-standards/fsharp/rules/02-functional-design-and-types.md",
+        "augment-extensions/coding-standards/fsharp/rules/03-state-collections-and-evaluation.md",
+        "augment-extensions/coding-standards/fsharp/rules/04-validation-errors-and-resources.md",
+        "augment-extensions/coding-standards/fsharp/rules/05-async-tasks-and-concurrency.md",
+        "augment-extensions/coding-standards/fsharp/rules/06-dotnet-interop-and-security.md",
+        "augment-extensions/coding-standards/fsharp/rules/07-testing-tooling-and-documentation.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/fsharp-module.integration.test.ts",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-08-add-fsharp-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-08-add-fsharp-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-08-add-fsharp-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-08-add-fsharp-coding-standards/specs/coding-standards/fsharp/spec.md",
+        "openspec/changes/archive/2026-12-08-add-fsharp-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-08-add-fsharp-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/fsharp/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ]
     }
   },
   "tasks": {
@@ -6060,6 +6112,58 @@
         "package.json",
         "package-lock.json",
         "scripts/verify-angular-templates.mjs"
+      ],
+      "dependencies": []
+    },
+    "bd-uslh": {
+      "title": "Add complete F# coding standards module and verify CLI GUI package lifecycle",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/fsharp",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "augment-extensions/coding-standards/fsharp/CHANGELOG.md",
+        "augment-extensions/coding-standards/fsharp/README.md",
+        "augment-extensions/coding-standards/fsharp/examples/FSharpExamples.fsproj",
+        "augment-extensions/coding-standards/fsharp/examples/NuGet.Config",
+        "augment-extensions/coding-standards/fsharp/examples/Program.fs",
+        "augment-extensions/coding-standards/fsharp/examples/README.md",
+        "augment-extensions/coding-standards/fsharp/examples/sample.txt",
+        "augment-extensions/coding-standards/fsharp/metadata.json",
+        "augment-extensions/coding-standards/fsharp/module.json",
+        "augment-extensions/coding-standards/fsharp/rules/01-baselines-and-organization.md",
+        "augment-extensions/coding-standards/fsharp/rules/02-functional-design-and-types.md",
+        "augment-extensions/coding-standards/fsharp/rules/03-state-collections-and-evaluation.md",
+        "augment-extensions/coding-standards/fsharp/rules/04-validation-errors-and-resources.md",
+        "augment-extensions/coding-standards/fsharp/rules/05-async-tasks-and-concurrency.md",
+        "augment-extensions/coding-standards/fsharp/rules/06-dotnet-interop-and-security.md",
+        "augment-extensions/coding-standards/fsharp/rules/07-testing-tooling-and-documentation.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/fsharp-module.integration.test.ts",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-08-add-fsharp-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-08-add-fsharp-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-08-add-fsharp-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-08-add-fsharp-coding-standards/specs/coding-standards/fsharp/spec.md",
+        "openspec/changes/archive/2026-12-08-add-fsharp-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-08-add-fsharp-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/fsharp/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
     }

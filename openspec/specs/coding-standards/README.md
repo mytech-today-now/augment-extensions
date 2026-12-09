@@ -8,6 +8,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 
 ## Specifications
 
+### [F# Coding Standards](./fsharp/spec.md)
+- **Module**: `augment-extensions/coding-standards/fsharp/`
+- **Canonical ID**: `coding-standards/fsharp`
+- **Version**: 1.0.0
+- **Scope**: Baseline-aware F# language guidance for functional design, types, state, validation, collections, async and task interoperation, .NET APIs, security, testing, and tooling.
+- **Examples**: Dependency-free .NET console project demonstrating domain modeling, `Result`, sequences, and cancellation-aware task interoperation.
+- **Baseline policy**: The consuming project's selected SDK, target framework, language version, runtime, packages, and platforms remain authoritative.
+
 ### [Angular Coding Standards](./angular/spec.md)
 - **Module**: `augment-extensions/coding-standards/angular/`
 - **Canonical ID**: `coding-standards/angular`

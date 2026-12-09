@@ -355,6 +355,25 @@ augx link coding-standards/jest
 augx link coding-standards/js
 ```
 
+### Kotlin Coding Standards
+- **Module**: `coding-standards/kotlin`
+- **Version**: 1.0.0
+- **Character Count**: ~39,081
+- **Description**: Project-agnostic Kotlin guidance for compatibility, type-safe APIs, data modeling, errors, concurrency, testing, security, and platform boundaries.
+- **Contents**:
+  - 01 project baselines and structure
+  - 02 types nullability and apis
+  - 03 data modeling collections and functions
+  - 04 errors and resource ownership
+  - 05 concurrency coroutines and flow
+  - 06 testing security and performance
+  - 07 platform boundaries and interop
+
+**Usage**:
+```bash
+augx link coding-standards/kotlin
+```
+
 ### Perl Coding Standards
 - **Module**: `coding-standards/perl`
 - **Version**: 1.0.0
@@ -1182,10 +1201,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 68
-- **Coding Standards**: 35
+- **Total Modules**: 69
+- **Coding Standards**: 36
 - **Domain Rules**: 23
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,628,569
+- **Total Character Count**: ~4,667,650

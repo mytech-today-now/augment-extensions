@@ -148,6 +148,23 @@ augx link coding-standards/html-css-js  # Deprecated
 augx link coding-standards/java
 ```
 
+### Kotlin Coding Standards
+- **Module**: `coding-standards/kotlin`
+- **Version**: 1.0.0
+- **Character Count**: 39,081
+- **Description**: Project-agnostic Kotlin guidance for baselines, nullability, API and data modeling, collections, errors, structured concurrency, testing, security, performance, and platform boundaries.
+- **Contents**: Seven focused rules, synchronized manifests, dated official references, and deterministic examples for validated values, exhaustive state modeling, JVM resource handling, and scoped coroutine aggregation.
+- **Baseline policy**: The consuming project's configured compiler, language/API versions, target, dependencies, and platform support remain authoritative. Android, Kotlin/JVM, and Kotlin Multiplatform guidance is conditional.
+
+**Usage**:
+```sh
+augx search kotlin
+augx link coding-standards/kotlin
+augx show coding-standards/kotlin README.md
+```
+
+See the [Kotlin module guide](augment-extensions/coding-standards/kotlin/README.md) for prerequisites, example commands, and platform limits. Linking supplies static guidance and does not install a Kotlin toolchain.
+
 ### Playwright Testing Standards
 - **Module**: `coding-standards/playwright`
 - **Version**: 1.0.0

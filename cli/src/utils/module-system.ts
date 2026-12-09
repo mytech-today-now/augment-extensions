@@ -1251,6 +1251,8 @@ export function calculateModuleCharacterCount(modulePath: string): number {
 const PROJECT_AGNOSTIC_SCAN_EXTENSIONS = new Set([
   '.md',
   '.json',
+  '.kt',
+  '.kts',
   '.ts',
   '.js',
   '.css',
@@ -1340,7 +1342,7 @@ export function validateProjectAgnostic(modulePath: string): ValidationResult {
   ];
 
   const urlPatterns = [
-    /https?:\/\/(?!(?:github\.com|npmjs\.com|pypi\.org|crates\.io|pub\.dev|dart\.dev|api\.dart\.dev|docs\.djangoproject\.com|angular\.dev|www\.ruby-lang\.org|docs\.ruby-lang\.org|ruby-lang\.org|guides\.rubygems\.org|rubygems\.org|bundler\.io|docs\.rubocop\.org|rubystyle\.guide|sorbet\.org|cran\.r-project\.org|style\.tidyverse\.org)(?::\d+)?(?:[/?#]|$))[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,  // URLs (excluding common registries and official language documentation)
+    /https?:\/\/(?!(?:github\.com|npmjs\.com|pypi\.org|crates\.io|pub\.dev|dart\.dev|api\.dart\.dev|docs\.djangoproject\.com|angular\.dev|www\.ruby-lang\.org|docs\.ruby-lang\.org|ruby-lang\.org|guides\.rubygems\.org|rubygems\.org|bundler\.io|docs\.rubocop\.org|rubystyle\.guide|sorbet\.org|cran\.r-project\.org|style\.tidyverse\.org|kotlinlang\.org|developer\.android\.com|cheatsheetseries\.owasp\.org)(?::\d+)?(?:[/?#]|$))[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,  // URLs (excluding common registries and official language documentation)
   ];
 
   function scanFile(filePath: string) {

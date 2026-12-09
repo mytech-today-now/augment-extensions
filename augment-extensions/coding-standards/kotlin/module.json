@@ -1,0 +1,52 @@
+{
+  "name": "kotlin-standards",
+  "version": "1.0.0",
+  "displayName": "Kotlin Coding Standards",
+  "description": "Project-agnostic Kotlin guidance for compatibility, type-safe APIs, data modeling, errors, concurrency, testing, security, and platform boundaries.",
+  "type": "coding-standards",
+  "language": "kotlin",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "kotlin",
+    "kotlin-standards",
+    "kotlin-lang",
+    "kotlin-language",
+    "kotlin-coroutines",
+    "kotlin-jvm",
+    "kotlin-android",
+    "kotlin-multiplatform",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "compilerBaseline": "No minimum is imposed. Follow the consuming project's configured compiler, language and API versions, plugins, and targets.",
+    "platforms": "Common Kotlin examples use language and standard library features. One example is Kotlin/JVM-specific. The coroutine example requires the consuming project's selected kotlinx.coroutines version and a supported target."
+  },
+  "files": [
+    "module.json",
+    "metadata.json",
+    "VERSION",
+    "README.md",
+    "CHANGELOG.md",
+    "sources.md",
+    "rules/01-project-baselines-and-structure.md",
+    "rules/02-types-nullability-and-apis.md",
+    "rules/03-data-modeling-collections-and-functions.md",
+    "rules/04-errors-and-resource-ownership.md",
+    "rules/05-concurrency-coroutines-and-flow.md",
+    "rules/06-testing-security-and-performance.md",
+    "rules/07-platform-boundaries-and-interop.md",
+    "examples/README.md",
+    "examples/ValidatedQuantity.kt",
+    "examples/ExhaustiveState.kt",
+    "examples/JvmResourceHandling.kt",
+    "examples/ScopedAggregation.kt"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 39081,
+    "priority": "high",
+    "category": "coding-standards",
+    "language": "kotlin"
+  }
+}

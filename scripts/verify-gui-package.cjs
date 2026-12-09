@@ -19,13 +19,14 @@ const pythonMlAiId = 'coding-standards/python-ml-ai';
 const angularId = 'coding-standards/angular';
 const rubyId = 'coding-standards/ruby';
 const dartId = 'coding-standards/dart';
+const kotlinId = 'coding-standards/kotlin';
 const rId = 'coding-standards/r';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, rubyId, dartId, rId, fsharpId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, rubyId, dartId, kotlinId, rId, fsharpId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
-  cordovaId, dartId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
+  cordovaId, dartId, kotlinId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
   'coding-standards/django', 'coding-standards/fortran', fsharpId, 'coding-standards/go', googleCloudId,
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
   'coding-standards/js', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
@@ -115,7 +116,7 @@ async function verify(consumer, packageRoot) {
   });
   const listed = check('recent canonical additions packaged and discoverable', () => JSON.parse(command(['list', '--json']).stdout));
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
-  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
+  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], [kotlinId, kotlinId], ['Kotlin', kotlinId], ['KOTLIN', kotlinId], ['Kotlin Coding Standards', kotlinId], ['kotlin-standards', kotlinId], ['kotlin-lang', kotlinId], ['kotlin-language', kotlinId], ['kotlin-coroutines', kotlinId], ['kotlin-jvm', kotlinId], ['kotlin-android', kotlinId], ['kotlin-multiplatform', kotlinId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
   }
   check('F# search aliases remain independent from C#, Q#, and Fortran', () => {
@@ -125,6 +126,15 @@ async function verify(consumer, packageRoot) {
       for (const unrelated of ['coding-standards/csharp', 'coding-standards/q', 'coding-standards/fortran']) {
         assert(!result.includes(`Module: ${unrelated}`), `Search ${query} returned unrelated ${unrelated}`);
       }
+    }
+  });
+  check('Kotlin search stays separate from Java and Spring', () => {
+    for (const query of ['Kotlin', 'kotlin-standards', 'kotlin-lang', 'kotlin-language']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${kotlinId}`), `Search omitted ${kotlinId} for ${query}`);
+      assert(!result.includes('Module: coding-standards/java'), `Search ${query} returned Java`);
+      assert(!result.includes('Module: coding-standards/spring'), `Search ${query} returned Spring`);
+      assert.strictEqual(result.split(`Module: ${kotlinId}`).length - 1, 1, `Search ${query} returned Kotlin more than once`);
     }
   });
   check('Python search shows both general and ML/AI standards', () => {
@@ -171,6 +181,48 @@ async function verify(consumer, packageRoot) {
       assert.strictEqual(result.split('Module: ' + dartId).length - 1, 1, 'Dart search returned duplicate modules for ' + query);
     }
     assert(!command(['search', 'Flutter']).stdout.includes('Module: ' + dartId));
+  });
+  const kotlinModule = discoverModules().find(module => module.fullName === kotlinId);
+  check('installed Kotlin metadata, complete inventory, static assets, and validation survive packaging', () => {
+    assert(kotlinModule, 'Packaged Kotlin coding standards module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(kotlinModule.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(kotlinModule.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'kotlin-standards');
+    assert.strictEqual(manifest.displayName, 'Kotlin Coding Standards');
+    assert.strictEqual(manifest.language, 'kotlin');
+    assert.strictEqual(manifest.framework, undefined);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.strictEqual(metadata.language, 'kotlin');
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(metadata.compatibility, manifest.compatibility);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(kotlinModule.path).sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(kotlinModule.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(kotlinModule.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    for (const file of manifest.files) assert(fs.statSync(path.join(kotlinModule.path, file)).isFile(), 'Unshipped Kotlin file: ' + file);
+    const assets = getGuiModuleAssets(kotlinModule);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    assert(command(['validate', kotlinId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', kotlinId, 'README.md', '--format', 'text']).stdout.includes('# Kotlin Coding Standards'));
+    assert(command(['show', kotlinId, 'rules/05-concurrency-coroutines-and-flow.md', '--format', 'text']).stdout.includes('Structured concurrency'));
+    assert(command(['show', kotlinId, 'examples/ScopedAggregation.kt', '--format', 'text']).stdout.includes('coroutineScope'));
+    const listedKotlin = JSON.parse(command(['list', '--json']).stdout).filter(module => module.name === kotlinId);
+    assert.strictEqual(listedKotlin.length, 1);
+    for (const query of [kotlinId, 'Kotlin', 'KOTLIN', 'Kotlin Coding Standards', 'kotlin-standards', 'kotlin-lang', 'kotlin-language', 'kotlin-coroutines', 'kotlin-jvm', 'kotlin-android', 'kotlin-multiplatform']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + kotlinId), 'Packaged Kotlin search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + kotlinId).length - 1, 1, 'Packaged Kotlin search returned duplicates for ' + query);
+      assert(!result.includes('Module: coding-standards/java'), 'Kotlin query returned Java: ' + query);
+      assert(!result.includes('Module: coding-standards/spring'), 'Kotlin query returned Spring: ' + query);
+    }
+    assert(!command(['search', 'Java']).stdout.includes('Module: ' + kotlinId));
+    assert(!command(['search', 'Spring']).stdout.includes('Module: ' + kotlinId));
   });
   const rModule = discoverModules().find(module => module.fullName === rId);
   check('installed R metadata, exact inventory, static assets, search, list, and validation survive packaging', () => {
@@ -658,6 +710,25 @@ async function verify(consumer, packageRoot) {
     assert.deepStrictEqual([...browsedCodingStandardIds].sort(), [...requestedCodingStandards].sort());
     assert(logs.join('\n').includes('Manifest name: perl-standards'));
     assert(logs.join('\n').includes('# Perl Coding Standard'));
+  });
+  const packagedKotlin = discoverModules().find(module => module.fullName === kotlinId);
+  assert(packagedKotlin, 'Packaged Kotlin module disappeared before GUI browsing');
+  const packagedKotlinAssets = getGuiModuleAssets(packagedKotlin);
+  await session([
+    { action: 'browse-coding-standards' }, { moduleId: kotlinId },
+    ...packagedKotlinAssets.map(asset => ({ asset })),
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI browses all Kotlin README, rules, and examples as static content', () => {
+    const guiOutput = logs.join('\n');
+    assert(packagedKotlinAssets.includes('README.md'));
+    assert(packagedKotlinAssets.some(asset => asset.startsWith('rules/')));
+    assert(packagedKotlinAssets.some(asset => asset.startsWith('examples/')));
+    for (const asset of packagedKotlinAssets) {
+      const content = fs.readFileSync(path.join(packagedKotlin.path, asset), 'utf8').trim();
+      assert(content.length > 0, 'Empty packaged Kotlin GUI asset: ' + asset);
+      assert(guiOutput.includes(content.slice(0, Math.min(content.length, 100))), 'GUI did not display packaged Kotlin asset: ' + asset);
+    }
   });
   for (const id of expected) {
     const module = discoverModules().find(m => m.fullName === id);
@@ -1395,7 +1466,7 @@ async function verifyTarball(tarball, additionalNode) {
   const results = [];
   for (const executable of [process.execPath, additionalNode && path.resolve(additionalNode)].filter(Boolean)) {
     const consumer = path.join(workspace, `project unicodé ${results.length}`); fs.mkdirSync(consumer);
-    const result = cp.spawnSync(executable, [__filename, '--consumer', consumer, packageRoot], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 300000, maxBuffer: 10485760 });
+    const result = cp.spawnSync(executable, [__filename, '--consumer', consumer, packageRoot], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 600000, maxBuffer: 10485760 });
     if (result.status !== 0) {
       const failure = [
         `status=${result.status}; signal=${result.signal || '(none)'}`,

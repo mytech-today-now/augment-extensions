@@ -32,6 +32,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Compatibility**: Uses a Dart 3.0 baseline. The consuming project's declared SDK, language version, runtime, dependencies, and platform targets remain authoritative.
 - **Examples**: Dependency-free Dart SDK examples for records and patterns, JSON validation, stream cleanup, and native isolate work.
 
+### [Kotlin Coding Standards](./kotlin/spec.md)
+- **Module**: `augment-extensions/coding-standards/kotlin/`
+- **Canonical ID**: `coding-standards/kotlin`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic Kotlin guidance for type and nullability contracts, APIs, data modeling, collections, errors, resources, structured concurrency, Flow, testing, security, performance, and interoperability.
+- **Compatibility**: The consuming project's compiler, language/API versions, target, dependencies, and platform support remain authoritative. Android, Kotlin/JVM, and Kotlin Multiplatform guidance is conditional.
+- **Examples**: Dependency-free common and JVM examples plus a `kotlinx.coroutines` example with explicit prerequisites and commands.
+
 ### [AWS Coding Standards](./aws/spec.md)
 - **Module**: `augment-extensions/coding-standards/aws/`
 - **Version**: 1.0.0

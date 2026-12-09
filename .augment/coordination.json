@@ -210,7 +210,8 @@
         "bd-8li9",
         "bd-w1u9",
         "bd-4jju",
-        "bd-g9w6"
+        "bd-g9w6",
+        "bd-hs81"
       ],
       "relatedRules": [
         "module-development.md",
@@ -414,7 +415,32 @@
         "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-09-add-r-coding-standards/tasks.md",
         "openspec/specs/automatic-module-context/spec.md",
-        "openspec/specs/coding-standards/r/spec.md"
+        "openspec/specs/coding-standards/r/spec.md",
+        "augment-extensions/coding-standards/kotlin/CHANGELOG.md",
+        "augment-extensions/coding-standards/kotlin/README.md",
+        "augment-extensions/coding-standards/kotlin/VERSION",
+        "augment-extensions/coding-standards/kotlin/examples/ExhaustiveState.kt",
+        "augment-extensions/coding-standards/kotlin/examples/JvmResourceHandling.kt",
+        "augment-extensions/coding-standards/kotlin/examples/README.md",
+        "augment-extensions/coding-standards/kotlin/examples/ScopedAggregation.kt",
+        "augment-extensions/coding-standards/kotlin/examples/ValidatedQuantity.kt",
+        "augment-extensions/coding-standards/kotlin/metadata.json",
+        "augment-extensions/coding-standards/kotlin/module.json",
+        "augment-extensions/coding-standards/kotlin/rules/01-project-baselines-and-structure.md",
+        "augment-extensions/coding-standards/kotlin/rules/02-types-nullability-and-apis.md",
+        "augment-extensions/coding-standards/kotlin/rules/03-data-modeling-collections-and-functions.md",
+        "augment-extensions/coding-standards/kotlin/rules/04-errors-and-resource-ownership.md",
+        "augment-extensions/coding-standards/kotlin/rules/05-concurrency-coroutines-and-flow.md",
+        "augment-extensions/coding-standards/kotlin/rules/06-testing-security-and-performance.md",
+        "augment-extensions/coding-standards/kotlin/rules/07-platform-boundaries-and-interop.md",
+        "augment-extensions/coding-standards/kotlin/sources.md",
+        "cli/src/commands/__tests__/kotlin-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/specs/coding-standards/kotlin/spec.md",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/kotlin/spec.md"
       ],
       "dependencies": []
     },
@@ -2351,6 +2377,56 @@
         "scripts/verify-gui-package.cjs",
         "tests/automatic-module-context.test.ts"
       ]
+    },
+    "coding-standards/kotlin": {
+      "path": "openspec/specs/coding-standards/kotlin/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-hs81"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "augment-extensions/coding-standards/kotlin/CHANGELOG.md",
+        "augment-extensions/coding-standards/kotlin/README.md",
+        "augment-extensions/coding-standards/kotlin/VERSION",
+        "augment-extensions/coding-standards/kotlin/examples/ExhaustiveState.kt",
+        "augment-extensions/coding-standards/kotlin/examples/JvmResourceHandling.kt",
+        "augment-extensions/coding-standards/kotlin/examples/README.md",
+        "augment-extensions/coding-standards/kotlin/examples/ScopedAggregation.kt",
+        "augment-extensions/coding-standards/kotlin/examples/ValidatedQuantity.kt",
+        "augment-extensions/coding-standards/kotlin/metadata.json",
+        "augment-extensions/coding-standards/kotlin/module.json",
+        "augment-extensions/coding-standards/kotlin/rules/01-project-baselines-and-structure.md",
+        "augment-extensions/coding-standards/kotlin/rules/02-types-nullability-and-apis.md",
+        "augment-extensions/coding-standards/kotlin/rules/03-data-modeling-collections-and-functions.md",
+        "augment-extensions/coding-standards/kotlin/rules/04-errors-and-resource-ownership.md",
+        "augment-extensions/coding-standards/kotlin/rules/05-concurrency-coroutines-and-flow.md",
+        "augment-extensions/coding-standards/kotlin/rules/06-testing-security-and-performance.md",
+        "augment-extensions/coding-standards/kotlin/rules/07-platform-boundaries-and-interop.md",
+        "augment-extensions/coding-standards/kotlin/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/kotlin-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/specs/coding-standards/kotlin/spec.md",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/kotlin/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -6627,6 +6703,72 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-hs81": {
+      "title": "Implement Kotlin coding standards module",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "coding-standards/kotlin",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "augment-extensions/coding-standards/kotlin/CHANGELOG.md",
+        "augment-extensions/coding-standards/kotlin/README.md",
+        "augment-extensions/coding-standards/kotlin/VERSION",
+        "augment-extensions/coding-standards/kotlin/examples/ExhaustiveState.kt",
+        "augment-extensions/coding-standards/kotlin/examples/JvmResourceHandling.kt",
+        "augment-extensions/coding-standards/kotlin/examples/README.md",
+        "augment-extensions/coding-standards/kotlin/examples/ScopedAggregation.kt",
+        "augment-extensions/coding-standards/kotlin/examples/ValidatedQuantity.kt",
+        "augment-extensions/coding-standards/kotlin/metadata.json",
+        "augment-extensions/coding-standards/kotlin/module.json",
+        "augment-extensions/coding-standards/kotlin/rules/01-project-baselines-and-structure.md",
+        "augment-extensions/coding-standards/kotlin/rules/02-types-nullability-and-apis.md",
+        "augment-extensions/coding-standards/kotlin/rules/03-data-modeling-collections-and-functions.md",
+        "augment-extensions/coding-standards/kotlin/rules/04-errors-and-resource-ownership.md",
+        "augment-extensions/coding-standards/kotlin/rules/05-concurrency-coroutines-and-flow.md",
+        "augment-extensions/coding-standards/kotlin/rules/06-testing-security-and-performance.md",
+        "augment-extensions/coding-standards/kotlin/rules/07-platform-boundaries-and-interop.md",
+        "augment-extensions/coding-standards/kotlin/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/kotlin-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/specs/coding-standards/kotlin/spec.md",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/kotlin/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "bd-mfzc": {
+      "title": "Triage standalone and comprehensive Jest init failures",
+      "status": "open",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "cli/src/commands/__tests__/init.test.ts",
+        "cli/src/commands/init.ts",
+        "test-all.ts",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ]
     }
   },
   "rules": {

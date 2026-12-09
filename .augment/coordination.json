@@ -369,7 +369,14 @@
         "tests/unit/commands/update.test.ts",
         "vitest.config.ts",
         "cli/src/__tests__/utils/module-system.test.ts",
-        "cli/src/commands/__tests__/dart-module.integration.test.ts"
+        "cli/src/commands/__tests__/dart-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/specs/coding-standards/dart/spec.md",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/tasks.md"
       ],
       "dependencies": []
     },
@@ -2155,7 +2162,7 @@
       "dependencies": []
     },
     "coding-standards/dart": {
-      "path": "openspec/changes/add-dart-coding-standards/specs/coding-standards/dart/spec.md",
+      "path": "openspec/specs/coding-standards/dart/spec.md",
       "status": "active",
       "relatedTasks": [
         "bd-w1u9"
@@ -2195,14 +2202,15 @@
         "cli/src/commands/__tests__/dart-module.integration.test.ts",
         "cli/src/utils/module-system.ts",
         "modules.md",
-        "openspec/changes/add-dart-coding-standards/.openspec.yaml",
-        "openspec/changes/add-dart-coding-standards/README.md",
-        "openspec/changes/add-dart-coding-standards/design.md",
-        "openspec/changes/add-dart-coding-standards/proposal.md",
-        "openspec/changes/add-dart-coding-standards/specs/coding-standards/dart/spec.md",
-        "openspec/changes/add-dart-coding-standards/specs/terminal-manager/spec.md",
-        "openspec/changes/add-dart-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/specs/coding-standards/dart/spec.md",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/tasks.md",
         "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/dart/spec.md",
         "openspec/specs/terminal-manager/spec.md",
         "scripts/verify-gui-package.cjs"
       ],
@@ -6332,7 +6340,7 @@
     },
     "bd-w1u9": {
       "title": "Add Dart coding standards module and verify GUI/package lifecycle",
-      "status": "in_progress",
+      "status": "closed",
       "relatedSpecs": [
         "coding-standards/dart",
         "terminal-manager"
@@ -6372,14 +6380,15 @@
         "cli/src/commands/__tests__/dart-module.integration.test.ts",
         "cli/src/utils/module-system.ts",
         "modules.md",
-        "openspec/changes/add-dart-coding-standards/.openspec.yaml",
-        "openspec/changes/add-dart-coding-standards/README.md",
-        "openspec/changes/add-dart-coding-standards/design.md",
-        "openspec/changes/add-dart-coding-standards/proposal.md",
-        "openspec/changes/add-dart-coding-standards/specs/coding-standards/dart/spec.md",
-        "openspec/changes/add-dart-coding-standards/specs/terminal-manager/spec.md",
-        "openspec/changes/add-dart-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/specs/coding-standards/dart/spec.md",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-09-add-dart-coding-standards/tasks.md",
         "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/dart/spec.md",
         "openspec/specs/terminal-manager/spec.md",
         "scripts/verify-gui-package.cjs"
       ],
@@ -19291,7 +19300,7 @@
         "coordination-system.md"
       ]
     },
-    "openspec/changes/add-dart-coding-standards/.openspec.yaml": {
+    "openspec/changes/archive/2026-12-09-add-dart-coding-standards/.openspec.yaml": {
       "createdBy": "bd-w1u9",
       "modifiedBy": [
         "bd-w1u9"
@@ -19307,7 +19316,7 @@
         "coordination-system.md"
       ]
     },
-    "openspec/changes/add-dart-coding-standards/README.md": {
+    "openspec/changes/archive/2026-12-09-add-dart-coding-standards/README.md": {
       "createdBy": "bd-w1u9",
       "modifiedBy": [
         "bd-w1u9"
@@ -19323,7 +19332,7 @@
         "coordination-system.md"
       ]
     },
-    "openspec/changes/add-dart-coding-standards/design.md": {
+    "openspec/changes/archive/2026-12-09-add-dart-coding-standards/design.md": {
       "createdBy": "bd-w1u9",
       "modifiedBy": [
         "bd-w1u9"
@@ -19339,7 +19348,7 @@
         "coordination-system.md"
       ]
     },
-    "openspec/changes/add-dart-coding-standards/proposal.md": {
+    "openspec/changes/archive/2026-12-09-add-dart-coding-standards/proposal.md": {
       "createdBy": "bd-w1u9",
       "modifiedBy": [
         "bd-w1u9"
@@ -19355,7 +19364,7 @@
         "coordination-system.md"
       ]
     },
-    "openspec/changes/add-dart-coding-standards/specs/coding-standards/dart/spec.md": {
+    "openspec/changes/archive/2026-12-09-add-dart-coding-standards/specs/coding-standards/dart/spec.md": {
       "createdBy": "bd-w1u9",
       "modifiedBy": [
         "bd-w1u9"
@@ -19371,7 +19380,7 @@
         "coordination-system.md"
       ]
     },
-    "openspec/changes/add-dart-coding-standards/specs/terminal-manager/spec.md": {
+    "openspec/changes/archive/2026-12-09-add-dart-coding-standards/specs/terminal-manager/spec.md": {
       "createdBy": "bd-w1u9",
       "modifiedBy": [
         "bd-w1u9"
@@ -19387,7 +19396,7 @@
         "coordination-system.md"
       ]
     },
-    "openspec/changes/add-dart-coding-standards/tasks.md": {
+    "openspec/changes/archive/2026-12-09-add-dart-coding-standards/tasks.md": {
       "createdBy": "bd-w1u9",
       "modifiedBy": [
         "bd-w1u9"
@@ -19395,6 +19404,21 @@
       "governedBy": [
         "coding-standards/dart",
         "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/dart/spec.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
       ],
       "rulesApplied": [
         "module-development.md",

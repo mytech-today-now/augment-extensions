@@ -14,7 +14,7 @@
 ## 3. Integrated verification
 
 - [x] 3.1 Run the focused Dart module integration test, build, lint, catalog check, OpenSpec validation, and package verifier; record exact results and any toolchain limits.
-- [ ] 3.2 Review the final diff, synchronized recursive count, exact inventory, no-em-dash constraint, and clean push result.
+- [x] 3.2 Review the final diff, synchronized recursive count, exact inventory, no-em-dash constraint, and clean push result.
 
 ## Workflow follow-up
 

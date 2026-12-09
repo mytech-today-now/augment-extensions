@@ -6706,7 +6706,7 @@
     },
     "bd-hs81": {
       "title": "Implement Kotlin coding standards module",
-      "status": "in_progress",
+      "status": "closed",
       "relatedSpecs": [
         "coding-standards/kotlin",
         "terminal-manager"

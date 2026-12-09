@@ -24,6 +24,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Compatibility**: Targets supported Angular 21 and 22. Examples use APIs available in Angular 21; Signal Forms are identified as a version-specific Angular 22 option.
 - **Examples**: Static signal-state and validated, cancellable search examples. General TypeScript guidance remains in the separate TypeScript module.
 
+### [Dart Coding Standards](./dart/spec.md)
+- **Module**: `augment-extensions/coding-standards/dart/`
+- **Canonical ID**: `coding-standards/dart`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic Dart guidance for SDK compatibility, types, APIs, collections, asynchronous code, package security, testing, and maintenance.
+- **Compatibility**: Uses a Dart 3.0 baseline. The consuming project's declared SDK, language version, runtime, dependencies, and platform targets remain authoritative.
+- **Examples**: Dependency-free Dart SDK examples for records and patterns, JSON validation, stream cleanup, and native isolate work.
+
 ### [AWS Coding Standards](./aws/spec.md)
 - **Module**: `augment-extensions/coding-standards/aws/`
 - **Version**: 1.0.0

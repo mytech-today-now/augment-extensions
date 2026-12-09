@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-08",
+  "lastUpdated": "2026-12-09",
   "specs": {
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
@@ -207,7 +207,8 @@
         "bd-pcet",
         "bd-jm6y",
         "bd-uslh",
-        "bd-8li9"
+        "bd-8li9",
+        "bd-w1u9"
       ],
       "relatedRules": [
         "module-development.md",
@@ -366,7 +367,9 @@
         "tests/gui-decision.test.ts",
         "tests/gui-integration.test.ts",
         "tests/unit/commands/update.test.ts",
-        "vitest.config.ts"
+        "vitest.config.ts",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/dart-module.integration.test.ts"
       ],
       "dependencies": []
     },
@@ -2146,6 +2149,60 @@
         "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/tasks.md",
         "openspec/specs/coding-standards/README.md",
         "openspec/specs/coding-standards/ruby/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/dart": {
+      "path": "openspec/changes/add-dart-coding-standards/specs/coding-standards/dart/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-w1u9"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/coding-standards/dart/CHANGELOG.md",
+        "augment-extensions/coding-standards/dart/README.md",
+        "augment-extensions/coding-standards/dart/VERSION",
+        "augment-extensions/coding-standards/dart/examples/README.md",
+        "augment-extensions/coding-standards/dart/examples/async_stream.dart",
+        "augment-extensions/coding-standards/dart/examples/catalog.dart",
+        "augment-extensions/coding-standards/dart/examples/isolated_checksum.dart",
+        "augment-extensions/coding-standards/dart/examples/validated_config.dart",
+        "augment-extensions/coding-standards/dart/metadata.json",
+        "augment-extensions/coding-standards/dart/module.json",
+        "augment-extensions/coding-standards/dart/rules/01-project-baseline-and-style.md",
+        "augment-extensions/coding-standards/dart/rules/02-types-and-api-contracts.md",
+        "augment-extensions/coding-standards/dart/rules/03-collections-and-data-modeling.md",
+        "augment-extensions/coding-standards/dart/rules/04-asynchrony-and-concurrency.md",
+        "augment-extensions/coding-standards/dart/rules/05-errors-and-resource-boundaries.md",
+        "augment-extensions/coding-standards/dart/rules/06-packages-and-public-apis.md",
+        "augment-extensions/coding-standards/dart/rules/07-security-and-platform-boundaries.md",
+        "augment-extensions/coding-standards/dart/rules/08-testing-and-maintenance.md",
+        "augment-extensions/coding-standards/dart/sources.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/dart-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/add-dart-coding-standards/.openspec.yaml",
+        "openspec/changes/add-dart-coding-standards/README.md",
+        "openspec/changes/add-dart-coding-standards/design.md",
+        "openspec/changes/add-dart-coding-standards/proposal.md",
+        "openspec/changes/add-dart-coding-standards/specs/coding-standards/dart/spec.md",
+        "openspec/changes/add-dart-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/add-dart-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
         "openspec/specs/terminal-manager/spec.md",
         "scripts/verify-gui-package.cjs"
       ],
@@ -6272,6 +6329,61 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-w1u9": {
+      "title": "Add Dart coding standards module and verify GUI/package lifecycle",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "coding-standards/dart",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/coding-standards/dart/CHANGELOG.md",
+        "augment-extensions/coding-standards/dart/README.md",
+        "augment-extensions/coding-standards/dart/VERSION",
+        "augment-extensions/coding-standards/dart/examples/README.md",
+        "augment-extensions/coding-standards/dart/examples/async_stream.dart",
+        "augment-extensions/coding-standards/dart/examples/catalog.dart",
+        "augment-extensions/coding-standards/dart/examples/isolated_checksum.dart",
+        "augment-extensions/coding-standards/dart/examples/validated_config.dart",
+        "augment-extensions/coding-standards/dart/metadata.json",
+        "augment-extensions/coding-standards/dart/module.json",
+        "augment-extensions/coding-standards/dart/rules/01-project-baseline-and-style.md",
+        "augment-extensions/coding-standards/dart/rules/02-types-and-api-contracts.md",
+        "augment-extensions/coding-standards/dart/rules/03-collections-and-data-modeling.md",
+        "augment-extensions/coding-standards/dart/rules/04-asynchrony-and-concurrency.md",
+        "augment-extensions/coding-standards/dart/rules/05-errors-and-resource-boundaries.md",
+        "augment-extensions/coding-standards/dart/rules/06-packages-and-public-apis.md",
+        "augment-extensions/coding-standards/dart/rules/07-security-and-platform-boundaries.md",
+        "augment-extensions/coding-standards/dart/rules/08-testing-and-maintenance.md",
+        "augment-extensions/coding-standards/dart/sources.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/dart-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/add-dart-coding-standards/.openspec.yaml",
+        "openspec/changes/add-dart-coding-standards/README.md",
+        "openspec/changes/add-dart-coding-standards/design.md",
+        "openspec/changes/add-dart-coding-standards/proposal.md",
+        "openspec/changes/add-dart-coding-standards/specs/coding-standards/dart/spec.md",
+        "openspec/changes/add-dart-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/add-dart-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -7990,14 +8102,16 @@
         "bd-w3s0",
         "bd-zbfb",
         "bd-jm6y",
-        "bd-8li9"
+        "bd-8li9",
+        "bd-w1u9"
       ],
       "governedBy": [
         "terminal-manager",
         "coding-standards/cordova",
         "expose-all-coding-standards-in-gui",
         "coding-standards/angular",
-        "coding-standards/ruby"
+        "coding-standards/ruby",
+        "coding-standards/dart"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -8207,7 +8321,8 @@
         "bd-67na",
         "bd-min2",
         "bd-jm6y",
-        "bd-8li9"
+        "bd-8li9",
+        "bd-w1u9"
       ],
       "governedBy": [
         "terminal-manager",
@@ -8215,7 +8330,8 @@
         "coding-standards/django-standards",
         "coding-standards/rust",
         "coding-standards/angular",
-        "coding-standards/ruby"
+        "coding-standards/ruby",
+        "coding-standards/dart"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -8314,7 +8430,8 @@
         "bd-zqd8",
         "bd-nw54",
         "bd-jm6y",
-        "bd-8li9"
+        "bd-8li9",
+        "bd-w1u9"
       ],
       "governedBy": [
         "terminal-manager",
@@ -8328,7 +8445,8 @@
         "expose-all-coding-standards-in-gui",
         "powershell-coding-standards",
         "coding-standards/angular",
-        "coding-standards/ruby"
+        "coding-standards/ruby",
+        "coding-standards/dart"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9332,7 +9450,8 @@
         "bd-nw54",
         "bd-jm6y",
         "bd-zfky",
-        "bd-8li9"
+        "bd-8li9",
+        "bd-w1u9"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -9373,7 +9492,8 @@
         "expose-all-coding-standards-in-gui",
         "restore-vitest-release-coverage",
         "coding-standards/angular",
-        "coding-standards/ruby"
+        "coding-standards/ruby",
+        "coding-standards/dart"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -9948,7 +10068,8 @@
         "bd-nw54",
         "bd-jm6y",
         "bd-zfky",
-        "bd-8li9"
+        "bd-8li9",
+        "bd-w1u9"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9986,7 +10107,8 @@
         "restore-vitest-release-coverage",
         "powershell-coding-standards",
         "coding-standards/angular",
-        "coding-standards/ruby"
+        "coding-standards/ruby",
+        "coding-standards/dart"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -10043,7 +10165,8 @@
         "bd-gvb6",
         "bd-xump",
         "bd-htsp",
-        "bd-min2"
+        "bd-min2",
+        "bd-w1u9"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10062,7 +10185,8 @@
         "coding-standards/azure",
         "coding-standards/google-cloud",
         "coding-standards/cordova",
-        "ci-release-validation"
+        "ci-release-validation",
+        "coding-standards/dart"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10632,7 +10756,8 @@
         "bd-zqd8",
         "bd-nw54",
         "bd-jm6y",
-        "bd-8li9"
+        "bd-8li9",
+        "bd-w1u9"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10650,7 +10775,8 @@
         "expose-all-coding-standards-in-gui",
         "powershell-coding-standards",
         "coding-standards/angular",
-        "coding-standards/ruby"
+        "coding-standards/ruby",
+        "coding-standards/dart"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10692,7 +10818,8 @@
         "bd-zqd8",
         "bd-nw54",
         "bd-jm6y",
-        "bd-8li9"
+        "bd-8li9",
+        "bd-w1u9"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10710,7 +10837,8 @@
         "expose-all-coding-standards-in-gui",
         "powershell-coding-standards",
         "coding-standards/angular",
-        "coding-standards/ruby"
+        "coding-standards/ruby",
+        "coding-standards/dart"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11203,7 +11331,8 @@
         "bd-o0cp",
         "bd-wsy6",
         "bd-ff0v",
-        "bd-jm6y"
+        "bd-jm6y",
+        "bd-w1u9"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -11216,7 +11345,8 @@
         "expose-all-coding-standards-in-gui",
         "terminal-manager",
         "powershell-coding-standards",
-        "coding-standards/angular"
+        "coding-standards/angular",
+        "coding-standards/dart"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12048,7 +12178,8 @@
         "bd-gvb6",
         "bd-zbfb",
         "bd-jm6y",
-        "bd-8li9"
+        "bd-8li9",
+        "bd-w1u9"
       ],
       "governedBy": [
         "coding-standards/django-standards",
@@ -12059,7 +12190,8 @@
         "coding-standards/python-ml-ai",
         "coding-standards/angular",
         "terminal-manager",
-        "coding-standards/ruby"
+        "coding-standards/ruby",
+        "coding-standards/dart"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -18716,11 +18848,13 @@
     "cli/src/__tests__/utils/module-system.test.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-8li9"
+        "bd-8li9",
+        "bd-w1u9"
       ],
       "governedBy": [
         "coding-standards/ruby",
-        "terminal-manager"
+        "terminal-manager",
+        "coding-standards/dart"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -18848,6 +18982,419 @@
       ],
       "governedBy": [
         "coding-standards/ruby"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/CHANGELOG.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/README.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/VERSION": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/examples/README.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/examples/async_stream.dart": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/examples/catalog.dart": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/examples/isolated_checksum.dart": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/examples/validated_config.dart": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/metadata.json": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/module.json": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/rules/01-project-baseline-and-style.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/rules/02-types-and-api-contracts.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/rules/03-collections-and-data-modeling.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/rules/04-asynchrony-and-concurrency.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/rules/05-errors-and-resource-boundaries.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/rules/06-packages-and-public-apis.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/rules/07-security-and-platform-boundaries.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/rules/08-testing-and-maintenance.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/dart/sources.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/dart-module.integration.test.ts": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-dart-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-dart-coding-standards/README.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-dart-coding-standards/design.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-dart-coding-standards/proposal.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-dart-coding-standards/specs/coding-standards/dart/spec.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-dart-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-dart-coding-standards/tasks.md": {
+      "createdBy": "bd-w1u9",
+      "modifiedBy": [
+        "bd-w1u9"
+      ],
+      "governedBy": [
+        "coding-standards/dart",
+        "terminal-manager"
       ],
       "rulesApplied": [
         "module-development.md",

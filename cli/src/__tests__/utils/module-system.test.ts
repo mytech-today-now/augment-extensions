@@ -85,7 +85,8 @@ describe('validateProjectAgnostic', () => {
     ['F# source', '.fs'],
     ['F# signature', '.fsi'],
     ['F# script', '.fsx'],
-    ['F# project', '.fsproj']
+    ['F# project', '.fsproj'],
+    ['Dart source', '.dart']
   ])('scans %s files for project-specific paths', (_label, extension) => {
     const relativePath = `examples/Sample${extension}`;
     withModuleFixture(
@@ -139,6 +140,33 @@ describe('validateProjectAgnostic', () => {
         expect(result.warnings).toEqual(expect.arrayContaining([
           'Potential project-specific URL in sources.md: https://unrecognized.example',
           'Potential project-specific URL in lookalike.md: https://rubystyle.guide.attacker.example'
+        ]));
+      }
+    );
+  });
+
+  it('allows exact official Dart documentation and package hosts but warns about lookalikes', () => {
+    withModuleFixture(
+      {
+        'docs/sources.md': [
+          'https://dart.dev/language/records',
+          'https://api.dart.dev/dart-async/Future/timeout.html',
+          'https://pub.dev/packages/test'
+        ].join('\n'),
+        'docs/unrecognized.md': 'https://unrecognized.example/project/\n',
+        'docs/lookalike.md': 'https://dart.dev.attacker.example/project/\n',
+        'examples/lookalike.dart': 'const endpoint = "https://pub.dev.attacker.example/project";\n'
+      },
+      modulePath => {
+        const result = validateProjectAgnostic(modulePath);
+
+        expect(result.valid).toBe(true);
+        expect(result.errors).toEqual([]);
+        expect(result.warnings).toHaveLength(3);
+        expect(result.warnings).toEqual(expect.arrayContaining([
+          'Potential project-specific URL in unrecognized.md: https://unrecognized.example',
+          'Potential project-specific URL in lookalike.md: https://dart.dev.attacker.example',
+          'Potential project-specific URL in lookalike.dart: https://pub.dev.attacker.example'
         ]));
       }
     );

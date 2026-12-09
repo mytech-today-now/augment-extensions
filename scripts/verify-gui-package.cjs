@@ -18,12 +18,13 @@ const pythonId = 'coding-standards/python';
 const pythonMlAiId = 'coding-standards/python-ml-ai';
 const angularId = 'coding-standards/angular';
 const rubyId = 'coding-standards/ruby';
+const dartId = 'coding-standards/dart';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, rubyId, fsharpId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, rubyId, dartId, fsharpId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
-  cordovaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
+  cordovaId, dartId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
   'coding-standards/django', 'coding-standards/fortran', fsharpId, 'coding-standards/go', googleCloudId,
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
   'coding-standards/js', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
@@ -133,6 +134,43 @@ async function verify(consumer, packageRoot) {
   const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
   const { filterModulesForGui, getGuiModuleAssets } = require(path.join(packageRoot, 'cli/dist/commands/gui-module-manager.js'));
   const { discoverModules } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+  const dartModule = discoverModules().find(module => module.fullName === dartId);
+  check('installed Dart metadata, complete inventory, static assets, searches, and validation survive packaging', () => {
+    assert(dartModule, 'Packaged Dart coding standards module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(dartModule.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(dartModule.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'dart-standards');
+    assert.strictEqual(manifest.displayName, 'Dart Coding Standards');
+    assert.strictEqual(manifest.language, 'dart');
+    assert.strictEqual(manifest.framework, undefined);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.strictEqual(metadata.language, 'dart');
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(metadata.compatibility, manifest.compatibility);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(dartModule.path).sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(dartModule.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(dartModule.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    for (const file of manifest.files) assert(fs.statSync(path.join(dartModule.path, file)).isFile(), 'Unshipped Dart file: ' + file);
+    const assets = getGuiModuleAssets(dartModule);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    assert(command(['validate', dartId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', dartId, 'README.md', '--format', 'text']).stdout.includes('# Dart Coding Standards'));
+    assert(command(['show', dartId, 'rules/07-security-and-platform-boundaries.md', '--format', 'text']).stdout.includes('compiled client application'));
+    assert(command(['show', dartId, 'examples/isolated_checksum.dart', '--format', 'text']).stdout.includes('Isolate.run'));
+    for (const query of ['Dart', 'dart-standards', 'dart-sdk', 'dart-3.0', 'dartlang', 'pub.dev', 'sound-null-safety', 'dart-analyzer']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + dartId), 'Packaged Dart search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + dartId).length - 1, 1, 'Dart search returned duplicate modules for ' + query);
+    }
+    assert(!command(['search', 'Flutter']).stdout.includes('Module: ' + dartId));
+  });
   const csharpModule = discoverModules().find(module => module.fullName === expected[6]);
   assert(csharpModule, 'Packaged C# standards module was not discovered');
   check('packaged C# examples cover .NET 10 and .NET 11', () => {
@@ -614,6 +652,50 @@ async function verify(consumer, packageRoot) {
       '# Ruby Coding Standards', 'Never pass untrusted or user-controlled input', 'class Catalog']) {
       assert(logs.join('\n').includes(text), 'Missing packaged Ruby GUI content: ' + text);
     }
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: dartId },
+    { asset: 'README.md' },
+    { asset: 'rules/02-types-and-api-contracts.md' },
+    { asset: 'rules/04-asynchrony-and-concurrency.md' },
+    { asset: 'examples/README.md' },
+    { asset: 'examples/catalog.dart' },
+    { asset: 'examples/isolated_checksum.dart' },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI browses Dart guidance and examples as static content', () => {
+    for (const text of ['ID: ' + dartId, 'Manifest name: dart-standards',
+      '# Dart Coding Standards', 'Records are immutable', 'does not have universal built-in cancellation',
+      'class Product', 'Isolate.run']) {
+      assert(logs.join('\n').includes(text), 'Missing packaged Dart GUI content: ' + text);
+    }
+  });
+  const linksBeforeDartGui = read().modules;
+  await session([
+    { action: 'search' }, { searchTerm: 'dart-standards' }, { linkNow: true },
+    { selectedModules: [dartId] }, { confirm: true }, { action: 'exit' }
+  ]);
+  check('installed GUI searches and links Dart once while preserving existing links', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === dartId).length, 1);
+    for (const existing of linksBeforeDartGui) assert(read().modules.some(record => record.name === existing.name), `Existing link was lost: ${existing.name}`);
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: dartId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI unlinks Dart without changing prior links', () => {
+    assert.deepStrictEqual(read().modules, linksBeforeDartGui);
+  });
+  command(['link', dartId]);
+  command(['link', dartId]);
+  check('repeated installed Dart CLI linking remains exact-once and preserves prior links', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === dartId).length, 1);
+    for (const existing of linksBeforeDartGui) assert(read().modules.some(record => record.name === existing.name), `Existing link was lost: ${existing.name}`);
+  });
+  command(['unlink', dartId]);
+  command(['unlink', dartId]);
+  check('repeated installed Dart CLI unlink restores prior project state', () => {
+    assert.deepStrictEqual(read().modules, linksBeforeDartGui);
   });
   const powershellBeforeGui = read().modules;
   await session([

@@ -268,6 +268,23 @@ augx link coding-standards/cordova
 augx show coding-standards/cordova README.md
 ```
 
+### Dart Coding Standards
+- **Module**: `coding-standards/dart`
+- **Version**: 1.0.0
+- **Character Count**: ~37,902
+- **Description**: Project-agnostic Dart guidance for SDK compatibility, types, APIs, collections, asynchronous code, package security, testing, and maintenance.
+- **Contents**: Eight focused rules and Dart 3.0-compatible, dependency-free examples for records, validated JSON, streams, and isolates.
+- **Baseline policy**: The consuming project's SDK, language version, runtime, dependencies, and platform support remain authoritative.
+
+Search `Dart`, `dart-standards`, `dart-sdk`, `records`, or `isolates` in `augx gui`. Examples require a Dart 3.0 or later SDK and make no network requests.
+
+**Usage**:
+```sh
+augx search dart
+augx show coding-standards/dart README.md
+augx link coding-standards/dart
+```
+
 ### Fortran Coding Standards
 - **Module**: `coding-standards/fortran`
 - **Version**: 1.0.0

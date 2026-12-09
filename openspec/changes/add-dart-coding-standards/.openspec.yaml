@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-09
+goal: Ship a substantive, verifiable Dart coding standards module without
+  changing generic GUI behavior.

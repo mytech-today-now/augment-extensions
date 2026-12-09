@@ -170,6 +170,26 @@ augx link coding-standards/csharp
 augx link coding-standards/css
 ```
 
+### Dart Coding Standards
+- **Module**: `coding-standards/dart`
+- **Version**: 1.0.0
+- **Character Count**: ~37,902
+- **Description**: Project-agnostic Dart guidance for SDK compatibility, types, APIs, collections, asynchronous code, package security, testing, and maintenance.
+- **Contents**:
+  - 01 project baseline and style
+  - 02 types and api contracts
+  - 03 collections and data modeling
+  - 04 asynchrony and concurrency
+  - 05 errors and resource boundaries
+  - 06 packages and public apis
+  - 07 security and platform boundaries
+  - 08 testing and maintenance
+
+**Usage**:
+```bash
+augx link coding-standards/dart
+```
+
 ### Django Coding Standards
 - **Module**: `coding-standards/django`
 - **Version**: 1.0.0
@@ -1142,10 +1162,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 66
-- **Coding Standards**: 33
+- **Total Modules**: 67
+- **Coding Standards**: 34
 - **Domain Rules**: 23
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,549,632
+- **Total Character Count**: ~4,587,534

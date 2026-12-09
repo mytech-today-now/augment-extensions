@@ -1,0 +1,70 @@
+{
+  "version": "1.0.0",
+  "name": "dart-standards",
+  "displayName": "Dart Coding Standards",
+  "description": "Project-agnostic Dart guidance for SDK compatibility, types, APIs, collections, asynchronous code, package security, testing, and maintenance.",
+  "type": "coding-standards",
+  "language": "dart",
+  "tags": [
+    "dart",
+    "dart-language",
+    "dart-standards",
+    "dart-sdk",
+    "dart-3",
+    "dart-3.0",
+    "dart-3.14",
+    "dartlang",
+    "effective-dart",
+    "sound-null-safety",
+    "null-safety",
+    "generics",
+    "records",
+    "patterns",
+    "futures",
+    "streams",
+    "isolates",
+    "pub",
+    "pub.dev",
+    "dart-format",
+    "dart-analyzer",
+    "package-security",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "minimumSdk": "Dart SDK 3.0.0",
+    "languageVersion": "Dart language version 3.0",
+    "exampleBaseline": "Dart 3.0-compatible syntax and SDK libraries",
+    "latestStableChecked": "Dart 3.14, released 2026-11-11"
+  },
+  "characterCount": 37902,
+  "lastUpdated": "2026-12-09",
+  "files": {
+    "rules": [
+      "01-project-baseline-and-style.md",
+      "02-types-and-api-contracts.md",
+      "03-collections-and-data-modeling.md",
+      "04-asynchrony-and-concurrency.md",
+      "05-errors-and-resource-boundaries.md",
+      "06-packages-and-public-apis.md",
+      "07-security-and-platform-boundaries.md",
+      "08-testing-and-maintenance.md"
+    ],
+    "examples": [
+      "README.md",
+      "async_stream.dart",
+      "catalog.dart",
+      "isolated_checksum.dart",
+      "validated_config.dart"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "metadata.json",
+      "module.json"
+    ]
+  }
+}

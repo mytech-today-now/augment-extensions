@@ -22,7 +22,10 @@ import {
   MCP_WRAPPER_SAVE_FAILURE_MESSAGE,
   MCP_WRAPPER_UNREPRESENTABLE_NAME_MESSAGE,
   UNSUPPORTED_MCP_TRANSPORT_MESSAGE,
-  MCPServerConfig
+  MCPServerConfig,
+  hasLegacyMCPEnvironmentValues,
+  isMCPEnvironmentReference,
+  MCP_LEGACY_ENV_WARNING_MESSAGE
 } from '../utils/mcp-integration';
 import {
   MCP_HTTP_ENDPOINT_INVALID_MESSAGE,
@@ -36,6 +39,10 @@ const MCP_ADD_UNTERMINATED_QUOTE_MESSAGE =
   'MCP server not added: arguments contain an unterminated quote.';
 const MCP_ADD_INVALID_ENV_MESSAGE =
   'MCP server not added: --env must be a JSON object with string values.';
+const MCP_ADD_PLAINTEXT_ENV_MESSAGE =
+  'MCP server not added: each --env value must be a full ${NAME} environment reference. Use --allow-plaintext-env only when you understand values will be stored as plaintext in .augment/mcp/servers.json.';
+const MCP_ADD_PLAINTEXT_ENV_WARNING =
+  'Warning: --allow-plaintext-env stores literal MCP environment values as plaintext in .augment/mcp/servers.json, which may be committed. Values are not displayed.';
 const MCP_ADD_NOT_SAVED_MESSAGE =
   'MCP server was not saved; the existing configuration was retained.';
 const MCP_EXEC_INVALID_ARGS_MESSAGE =
@@ -74,7 +81,10 @@ function isStringMap(value: unknown): value is Record<string, string> {
     && Object.values(value).every(entry => typeof entry === 'string');
 }
 
-function parseMCPAddEnvironment(value: string | undefined): Record<string, string> | undefined {
+function parseMCPAddEnvironment(
+  value: string | undefined,
+  allowPlaintext: boolean
+): Record<string, string> | undefined {
   if (value === undefined) {
     return undefined;
   }
@@ -88,6 +98,10 @@ function parseMCPAddEnvironment(value: string | undefined): Record<string, strin
 
   if (!isStringMap(parsed)) {
     throw new Error(MCP_ADD_INVALID_ENV_MESSAGE);
+  }
+
+  if (!allowPlaintext && Object.values(parsed).some(environmentValue => !isMCPEnvironmentReference(environmentValue))) {
+    throw new Error(MCP_ADD_PLAINTEXT_ENV_MESSAGE);
   }
 
   return parsed;
@@ -195,6 +209,9 @@ function writeMCPWrapperWithoutOverwrite(
 export async function mcpListCommand(options: { json?: boolean } = {}): Promise<void> {
   try {
     const configs = loadMCPConfigs();
+    if (configs.some(hasLegacyMCPEnvironmentValues)) {
+      console.error(chalk.yellow(MCP_LEGACY_ENV_WARNING_MESSAGE));
+    }
 
     if (configs.length === 0) {
       console.log(chalk.yellow('No MCP servers configured'));
@@ -241,6 +258,7 @@ export async function mcpAddCommand(
     args?: string;
     transport?: string;
     env?: string;
+    allowPlaintextEnv?: boolean;
     url?: string;
   } = {}
 ): Promise<void> {
@@ -269,10 +287,14 @@ export async function mcpAddCommand(
         command,
         transport: 'stdio',
         args: parseMCPAddArguments(options.args),
-        env: parseMCPAddEnvironment(options.env)
+        env: parseMCPAddEnvironment(options.env, options.allowPlaintextEnv === true)
       };
     } else {
       throw new Error(UNSUPPORTED_MCP_TRANSPORT_MESSAGE);
+    }
+
+    if (options.allowPlaintextEnv && config.transport === 'stdio' && hasLegacyMCPEnvironmentValues(config)) {
+      console.error(chalk.yellow(MCP_ADD_PLAINTEXT_ENV_WARNING));
     }
 
     addMCPServer(config);
@@ -287,6 +309,7 @@ export async function mcpAddCommand(
     if (
       message === MCP_ADD_UNTERMINATED_QUOTE_MESSAGE
       || message === MCP_ADD_INVALID_ENV_MESSAGE
+      || message === MCP_ADD_PLAINTEXT_ENV_MESSAGE
       || message === MCP_HTTP_ENDPOINT_INVALID_MESSAGE
       || message === MCP_HTTP_PROCESS_OPTIONS_MESSAGE
       || message === 'stdio transport requires a non-empty process command.'

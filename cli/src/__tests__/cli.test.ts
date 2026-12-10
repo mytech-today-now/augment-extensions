@@ -902,13 +902,15 @@ describe('CLI Command Parsing', () => {
         .command('add <name> [command]')
         .option('--transport <type>', 'Transport type: stdio or http', 'stdio')
         .option('--env <json>', 'Environment variables')
+        .option('--allow-plaintext-env', 'Explicitly store literal environment values as plaintext')
         .option('--url <endpoint>', 'HTTP endpoint')
         .action(mockAction);
 
       program.parse([
         'node', 'augx', 'mcp', 'add', 'test-server', 'node server.js',
         '--transport', 'stdio',
-        '--env', '{"KEY":"value"}'
+        '--env', '{"KEY":"${KEY}"}',
+        '--allow-plaintext-env'
       ]);
 
       // Commander passes: (arg1, arg2, options, command)
@@ -916,7 +918,8 @@ describe('CLI Command Parsing', () => {
       expect(mockAction.mock.calls[0][0]).toBe('test-server');
       expect(mockAction.mock.calls[0][1]).toBe('node server.js');
       expect(mockAction.mock.calls[0][2].transport).toBe('stdio');
-      expect(mockAction.mock.calls[0][2].env).toBe('{"KEY":"value"}');
+      expect(mockAction.mock.calls[0][2].env).toBe('{"KEY":"${KEY}"}');
+      expect(mockAction.mock.calls[0][2].allowPlaintextEnv).toBe(true);
     });
 
     it('should parse HTTP MCP add without a command', () => {

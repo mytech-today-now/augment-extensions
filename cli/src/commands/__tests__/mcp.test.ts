@@ -21,7 +21,7 @@ function writeMCPServerConfig(repoRoot: string, serverName: string): void {
   );
 }
 
-function useRealMCPWrapperHelpers(): typeof mcpIntegration {
+function useRealMCPCommandHelpers(): typeof mcpIntegration {
   const realMCPIntegration = jest.requireActual('../../utils/mcp-integration') as typeof mcpIntegration;
   (mcpIntegration.resolveMCPWrapperTarget as jest.Mock).mockImplementation(
     realMCPIntegration.resolveMCPWrapperTarget
@@ -29,6 +29,12 @@ function useRealMCPWrapperHelpers(): typeof mcpIntegration {
   (mcpIntegration.generateMCPSkillWrapper as jest.Mock).mockImplementation(
     (serverName: string, toolName: string, skillId: string, category: string) =>
       realMCPIntegration.generateMCPSkillWrapper(serverName, toolName, skillId, category)
+  );
+  (mcpIntegration.isMCPEnvironmentReference as jest.Mock).mockImplementation(
+    realMCPIntegration.isMCPEnvironmentReference
+  );
+  (mcpIntegration.hasLegacyMCPEnvironmentValues as jest.Mock).mockImplementation(
+    realMCPIntegration.hasLegacyMCPEnvironmentValues
   );
   return realMCPIntegration;
 }
@@ -64,6 +70,7 @@ describe('MCP Commands', () => {
     consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation();
     processExitSpy = jest.spyOn(process, 'exit').mockImplementation() as any;
     jest.clearAllMocks();
+    useRealMCPCommandHelpers();
   });
 
   afterEach(() => {
@@ -160,6 +167,25 @@ describe('MCP Commands', () => {
       expect(output).not.toContain('"env"');
       expect(output).not.toContain('"command"');
     });
+
+    it('warns about legacy literal environment values without displaying them', async () => {
+      (mcpIntegration.loadMCPConfigs as jest.Mock).mockReturnValue([
+        {
+          name: 'local',
+          command: 'node',
+          transport: 'stdio',
+          env: { TOKEN: 'legacy-private-value' },
+        },
+      ]);
+
+      await mcpCommands.mcpListCommand({ json: true });
+
+      const diagnostic = consoleErrorSpy.mock.calls.map(([value]) => String(value)).join('\n');
+      expect(diagnostic).toContain('legacy literal environment values');
+      expect(diagnostic).not.toContain('legacy-private-value');
+      const output = consoleLogSpy.mock.calls.map(([value]) => String(value)).join('\n');
+      expect(output).not.toContain('legacy-private-value');
+    });
   });
 
   describe('mcpAddCommand', () => {
@@ -183,7 +209,7 @@ describe('MCP Commands', () => {
 
       await mcpCommands.mcpAddCommand('new-server', 'node', {
         args: '"C:\\Program Files\\server.js" --flag "" "a & b" "|" "$HOME"',
-        env: JSON.stringify({ SERVER_MODE: 'safe' })
+        env: JSON.stringify({ SERVER_MODE: '${SERVER_MODE}' })
       });
 
       expect(mcpIntegration.addMCPServer).toHaveBeenCalledWith(expect.objectContaining({
@@ -191,8 +217,79 @@ describe('MCP Commands', () => {
         command: 'node',
         transport: 'stdio',
         args: ['C:\\Program Files\\server.js', '--flag', '', 'a & b', '|', '$HOME'],
-        env: { SERVER_MODE: 'safe' }
+        env: { SERVER_MODE: '${SERVER_MODE}' }
       }));
+    });
+
+    it('persists a quoted environment reference instead of the parent process value', async () => {
+      const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-mcp-env-reference-'));
+      const configFile = path.join(repoRoot, '.augment', 'mcp', 'servers.json');
+      const variableName = 'AUGX_TEST_MCP_ADD_SECRET';
+      const secret = 'mcp-add-secret-must-not-be-persisted';
+      const previousValue = process.env[variableName];
+      const cwdSpy = jest.spyOn(process, 'cwd').mockReturnValue(repoRoot);
+      const realMCPIntegration = jest.requireActual('../../utils/mcp-integration') as typeof mcpIntegration;
+      process.env[variableName] = secret;
+      (mcpIntegration.addMCPServer as jest.Mock).mockImplementation((config: mcpIntegration.MCPServerConfig) =>
+        realMCPIntegration.addMCPServer(config, repoRoot)
+      );
+
+      try {
+        await mcpCommands.mcpAddCommand('private-server', 'node', {
+          env: JSON.stringify({ API_TOKEN: `\${${variableName}}` }),
+        });
+
+        const savedBytes = fs.readFileSync(configFile, 'utf-8');
+        expect(JSON.parse(savedBytes).servers[0].env).toEqual({ API_TOKEN: `\${${variableName}}` });
+        expect(savedBytes).not.toContain(secret);
+        if (process.platform !== 'win32') {
+          expect(fs.statSync(configFile).mode & 0o777).toBe(0o600);
+        }
+      } finally {
+        cwdSpy.mockRestore();
+        if (previousValue === undefined) {
+          delete process.env[variableName];
+        } else {
+          process.env[variableName] = previousValue;
+        }
+        fs.rmSync(repoRoot, { recursive: true, force: true });
+      }
+    });
+
+    it('rejects literal environment values unless plaintext storage is explicitly enabled', async () => {
+      const value = 'private-test-token-should-not-print';
+
+      await mcpCommands.mcpAddCommand('new-server', 'node', {
+        env: JSON.stringify({ TOKEN: value }),
+      });
+
+      const diagnostics = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
+      expect(diagnostics).toContain('Use --allow-plaintext-env only when you understand values will be stored as plaintext');
+      expect(diagnostics).not.toContain(value);
+      expect(mcpIntegration.addMCPServer).not.toHaveBeenCalled();
+      expect(processExitSpy).toHaveBeenCalledWith(1);
+    });
+
+    it('warns before explicitly saving literal environment values without printing them', async () => {
+      const value = 'private-test-token-should-not-print';
+
+      await mcpCommands.mcpAddCommand('new-server', 'node', {
+        env: JSON.stringify({ TOKEN: value }),
+        allowPlaintextEnv: true,
+      });
+
+      expect(mcpIntegration.addMCPServer).toHaveBeenCalledWith(expect.objectContaining({
+        name: 'new-server',
+        env: { TOKEN: value },
+      }));
+      const warning = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
+      expect(warning).toContain('--allow-plaintext-env stores literal MCP environment values as plaintext');
+      expect(warning).not.toContain(value);
+      const output = consoleLogSpy.mock.calls.map(([message]) => String(message)).join('\n');
+      expect(output).not.toContain(value);
+      expect(consoleErrorSpy.mock.invocationCallOrder[0]).toBeLessThan(
+        (mcpIntegration.addMCPServer as jest.Mock).mock.invocationCallOrder[0]
+      );
     });
 
     it('adds an HTTP server without a process command and reports a sanitized endpoint', async () => {
@@ -323,7 +420,7 @@ describe('MCP Commands', () => {
       });
 
       await mcpCommands.mcpAddCommand('new-server', 'node', {
-        env: JSON.stringify({ TOKEN: 'private-env-value' })
+        env: JSON.stringify({ TOKEN: '${PRIVATE_TOKEN}' })
       });
 
       const diagnostics = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
@@ -347,7 +444,7 @@ describe('MCP Commands', () => {
       try {
         await mcpCommands.mcpAddCommand('new-server', 'node', {
           args: '"C:\\Program Files\\server.js"',
-          env: JSON.stringify({ TOKEN: 'private-env-value' })
+          env: JSON.stringify({ TOKEN: '${PRIVATE_TOKEN}' })
         });
 
         const diagnostics = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
@@ -381,7 +478,7 @@ describe('MCP Commands', () => {
       });
 
       await mcpCommands.mcpAddCommand('new-server', 'node server.js', {
-        env: JSON.stringify({ API_TOKEN: secretValue }),
+        env: JSON.stringify({ API_TOKEN: '${PRIVATE_TOKEN}' }),
       });
 
       const diagnostics = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
@@ -620,7 +717,7 @@ describe('MCP Commands', () => {
       const serverName = 'agent, [prod] `north`';
       const toolName = 'search "items" && | namespace/query';
       writeMCPServerConfig(repoRoot, serverName);
-      const realMCPIntegration = useRealMCPWrapperHelpers();
+      const realMCPIntegration = useRealMCPCommandHelpers();
       const realSkillSystem = jest.requireActual('../../utils/skill-system') as typeof import('../../utils/skill-system');
       (mcpIntegration.executeMCPCommand as jest.Mock).mockResolvedValue({ ok: true });
 
@@ -668,7 +765,7 @@ describe('MCP Commands', () => {
       const cwdSpy = jest.spyOn(process, 'cwd').mockReturnValue(repoRoot);
       const serverName = 'safe-server';
       writeMCPServerConfig(repoRoot, serverName);
-      useRealMCPWrapperHelpers();
+      useRealMCPCommandHelpers();
       const skillsDir = path.join(repoRoot, 'skills');
 
       try {
@@ -692,7 +789,7 @@ describe('MCP Commands', () => {
       const cwdSpy = jest.spyOn(process, 'cwd').mockReturnValue(repoRoot);
       const serverName = 'safe-server';
       writeMCPServerConfig(repoRoot, serverName);
-      useRealMCPWrapperHelpers();
+      useRealMCPCommandHelpers();
       const skillsDir = path.join(repoRoot, 'skills', 'integration');
       const outputPath = path.join(skillsDir, 'safe-wrapper.md');
       const existingBytes = 'User-authored skill that must remain untouched.\n';
@@ -719,7 +816,7 @@ describe('MCP Commands', () => {
       const cwdSpy = jest.spyOn(process, 'cwd').mockReturnValue(repoRoot);
       const serverName = 'safe-server';
       writeMCPServerConfig(repoRoot, serverName);
-      useRealMCPWrapperHelpers();
+      useRealMCPCommandHelpers();
       const skillsDir = path.join(repoRoot, 'skills', 'integration');
       const untouchedPath = path.join(skillsDir, 'user-authored.md');
       const untouchedBytes = 'Keep this separate skill unchanged.\n';
@@ -755,7 +852,7 @@ describe('MCP Commands', () => {
       const cwdSpy = jest.spyOn(process, 'cwd').mockReturnValue(repoRoot);
       const serverName = 'safe-server';
       writeMCPServerConfig(repoRoot, serverName);
-      useRealMCPWrapperHelpers();
+      useRealMCPCommandHelpers();
       const skillsDir = path.join(repoRoot, 'skills', 'integration');
       const untouchedPath = path.join(skillsDir, 'user-authored.md');
       const untouchedBytes = 'Preserve this existing skill.\n';

@@ -94,6 +94,50 @@ The CLI MUST reject an unterminated argument quote or an --env value that is not
 - **WHEN** a user adds a server with environment JSON that is invalid, not an object, or contains a non-string value
 - **THEN** the CLI exits nonzero with a sanitized diagnostic and preserves existing registrations
 
+### Requirement: MCP stdio environment references resolve at launch
+Stdio `--env` entries MUST use exact `${NAME}` references by default. Augx MUST resolve each reference from the parent process environment immediately before spawn and MUST fail before spawn when a referenced variable is absent. Augx diagnostics MUST NOT include resolved values. Failure diagnostics MUST redact configured environment values if child output echoes them.
+
+#### Scenario: Save a reference without persisting its value
+- **WHEN** a user adds a stdio server with `--env '{"API_TOKEN":"${API_TOKEN}"}'`
+- **THEN** the config stores the reference, not the resolved value, and the file remains eligible for source control
+
+#### Scenario: Resolve an environment reference at spawn
+- **WHEN** the parent process defines a variable referenced by a stdio server
+- **THEN** Augx passes the resolved value to the child process immediately before spawn without writing or logging that value
+
+#### Scenario: Reject a missing environment reference
+- **WHEN** a referenced parent-process variable is absent
+- **THEN** Augx reports a sanitized failure and does not spawn the MCP server
+
+#### Scenario: Redact echoed values from failure diagnostics
+- **WHEN** a failing stdio server echoes a configured environment value to captured output
+- **THEN** Augx redacts the value from the resulting diagnostic
+
+### Requirement: MCP plaintext environment values require explicit opt-in
+The CLI MUST reject literal `--env` values unless `--allow-plaintext-env` is explicitly supplied. With that option, Augx MUST explain before saving that values are stored as plaintext in `.augment/mcp/servers.json`.
+
+#### Scenario: Require explicit opt-in for literal values
+- **WHEN** a user supplies a literal `--env` value without `--allow-plaintext-env`
+- **THEN** Augx rejects the add without changing the config or displaying the value
+
+#### Scenario: Warn before explicit plaintext persistence
+- **WHEN** a user supplies a literal `--env` value with `--allow-plaintext-env`
+- **THEN** Augx prints a plaintext-persistence warning before saving and does not display the value
+
+### Requirement: Legacy MCP literal values remain compatible with warning
+Existing literal values MUST remain usable for compatibility. Augx MUST warn when a listed or started stdio server uses them without displaying their contents.
+
+#### Scenario: Preserve legacy literal configuration safely
+- **WHEN** a configured stdio server contains a legacy literal environment value
+- **THEN** Augx continues to pass it to the child for compatibility and warns without displaying the value
+
+### Requirement: MCP configuration files use owner-only permissions
+On POSIX systems, `.augment/mcp/servers.json` MUST use owner-only `0600` permissions after creation or replacement, even when the previous file had broader permissions.
+
+#### Scenario: Restrict MCP config file mode
+- **WHEN** Augx creates or replaces `.augment/mcp/servers.json` on a POSIX system
+- **THEN** the resulting file mode is owner-only `0600`, including when the previous file was more permissive
+
 ### Requirement: MCP add validates transport-specific fields
 
 The CLI MUST accept `stdio` as the default transport with a non-empty process command and accept `http` with an absolute HTTP or HTTPS endpoint URL. HTTP entries MUST omit process, argument, and environment fields; invalid transports and URLs MUST fail before configuration changes.

@@ -25,6 +25,65 @@ export const SUPPORTED_MCP_TRANSPORT = 'stdio' as const;
 export type MCPTransport = 'stdio' | 'http';
 export const UNSUPPORTED_MCP_TRANSPORT_MESSAGE =
   'MCP transport must be stdio or http.';
+export const MCP_LEGACY_ENV_WARNING_MESSAGE =
+  'MCP stdio configuration contains legacy literal environment values; they remain supported for compatibility but may be committed. Replace them with "${NAME}" references. Values are not displayed.';
+
+const MCP_ENVIRONMENT_REFERENCE_PATTERN = /^\$\{([A-Za-z_][A-Za-z0-9_]*)\}$/;
+
+export function isMCPEnvironmentReference(value: string): boolean {
+  return MCP_ENVIRONMENT_REFERENCE_PATTERN.test(value);
+}
+
+export function hasLegacyMCPEnvironmentValues(config: MCPServerConfig): boolean {
+  return config.transport === 'stdio'
+    && Object.values(config.env ?? {}).some(value => !isMCPEnvironmentReference(value));
+}
+
+interface ResolvedMCPEnvironment {
+  values: Record<string, string>;
+  sensitiveValues: string[];
+  hasLegacyValues: boolean;
+}
+
+function resolveMCPEnvironment(env: Record<string, string> | undefined): ResolvedMCPEnvironment {
+  const values = Object.create(null) as Record<string, string>;
+  const sensitiveValues: string[] = [];
+  let hasLegacyValues = false;
+
+  for (const [key, configuredValue] of Object.entries(env ?? {})) {
+    const reference = configuredValue.match(MCP_ENVIRONMENT_REFERENCE_PATTERN);
+    if (reference) {
+      const resolvedValue = process.env[reference[1]];
+      if (resolvedValue === undefined) {
+        throw new Error(`MCP environment variable "${reference[1]}" is not set in the parent process.`);
+      }
+      values[key] = resolvedValue;
+      if (resolvedValue.length > 0) {
+        sensitiveValues.push(resolvedValue);
+      }
+      continue;
+    }
+
+    values[key] = configuredValue;
+    hasLegacyValues = true;
+    if (configuredValue.length > 0) {
+      sensitiveValues.push(configuredValue);
+    }
+  }
+
+  return { values, sensitiveValues, hasLegacyValues };
+}
+
+function redactMCPDiagnosticText(value: string, sensitiveValues: string[]): string {
+  let redacted = value;
+  const uniqueValues = [...new Set(sensitiveValues)].sort((left, right) => right.length - left.length);
+  for (const sensitiveValue of uniqueValues) {
+    if (sensitiveValue.length > 0) {
+      redacted = redacted.split(sensitiveValue).join('[REDACTED]');
+    }
+  }
+  return redacted;
+}
 
 export interface MCPStdioServerConfig {
   name: string;
@@ -421,16 +480,37 @@ async function runMCPJSONRPCRequest<T>(
     throw new Error('MCP request was cancelled.');
   }
 
+  const configuredEnvironment = resolveMCPEnvironment(config.env);
+  if (configuredEnvironment.hasLegacyValues) {
+    process.emitWarning(MCP_LEGACY_ENV_WARNING_MESSAGE, {
+      code: 'AUGX_MCP_LEGACY_ENV',
+    });
+  }
+
   return new Promise((resolve, reject) => {
+    const createSafeProcessError = (summary: string, details: string[] = []): Error =>
+      createMCPProcessError(
+        serverName,
+        toolName,
+        redactMCPDiagnosticText(summary, configuredEnvironment.sensitiveValues),
+        details.map(detail => redactMCPDiagnosticText(detail, configuredEnvironment.sensitiveValues))
+      );
+    const capturedOutputDetails = (): string[] => buildStdoutStderrDetails(
+      stdout,
+      stderr,
+      limits.outputLimitChars
+    ).map(detail => redactMCPDiagnosticText(detail, configuredEnvironment.sensitiveValues));
     let child: ChildProcess;
 
     try {
       child = spawnCommand(config.command, config.args || [], {
         stdio: ['pipe', 'pipe', 'pipe'],
-        env: { ...process.env, ...config.env }
+        env: { ...process.env, ...configuredEnvironment.values }
       });
     } catch (error) {
-      reject(new Error(`Failed to spawn MCP server: ${error instanceof Error ? error.message : String(error)}`));
+      reject(createSafeProcessError(
+        `Failed to spawn MCP server: ${error instanceof Error ? error.message : String(error)}`
+      ));
       return;
     }
 
@@ -543,11 +623,9 @@ async function runMCPJSONRPCRequest<T>(
 
       requestTermination();
       settleReject(
-        createMCPProcessError(
-          serverName,
-          toolName,
+        createSafeProcessError(
           interpretation.message,
-          buildStdoutStderrDetails(stdout, stderr, limits.outputLimitChars)
+          capturedOutputDetails()
         )
       );
     };
@@ -583,7 +661,7 @@ async function runMCPJSONRPCRequest<T>(
       }
 
       cleanup();
-      reject(new Error(`Failed to spawn MCP server: ${error.message}`));
+      reject(createSafeProcessError(`Failed to spawn MCP server: ${error.message}`));
     };
 
     const onClose = (code: number | null, signal: NodeJS.Signals | null): void => {
@@ -606,11 +684,9 @@ async function runMCPJSONRPCRequest<T>(
 
       if (signal) {
         settleReject(
-          createMCPProcessError(
-            serverName,
-            toolName,
+          createSafeProcessError(
             `terminated by signal ${signal}`,
-            buildStdoutStderrDetails(stdout, stderr, limits.outputLimitChars)
+            capturedOutputDetails()
           )
         );
         cleanup();
@@ -619,11 +695,9 @@ async function runMCPJSONRPCRequest<T>(
 
       if (code !== 0) {
         settleReject(
-          createMCPProcessError(
-            serverName,
-            toolName,
+          createSafeProcessError(
             `exited with code ${code ?? 'unknown'}`,
-            buildStdoutStderrDetails(stdout, stderr, limits.outputLimitChars)
+            capturedOutputDetails()
           )
         );
         cleanup();
@@ -641,11 +715,9 @@ async function runMCPJSONRPCRequest<T>(
       }
 
       settleReject(
-        createMCPProcessError(
-          serverName,
-          toolName,
+        createSafeProcessError(
           'completed without a valid JSON-RPC response',
-          buildStdoutStderrDetails(stdout, stderr, limits.outputLimitChars)
+          capturedOutputDetails()
         )
       );
       cleanup();
@@ -658,11 +730,9 @@ async function runMCPJSONRPCRequest<T>(
 
       requestTermination();
       settleReject(
-        createMCPProcessError(
-          serverName,
-          toolName,
+        createSafeProcessError(
           `timed out after ${limits.timeoutMs}ms`,
-          buildStdoutStderrDetails(stdout, stderr, limits.outputLimitChars)
+          capturedOutputDetails()
         )
       );
     }, limits.timeoutMs);
@@ -683,10 +753,11 @@ async function runMCPJSONRPCRequest<T>(
     } catch (error) {
       cleanup();
       reject(
-        new Error(
+        createSafeProcessError(
           `Failed to write MCP request for ${formatMCPCommandTarget(serverName, toolName)}: ${
             error instanceof Error ? error.message : String(error)
-          }`
+          }`,
+          capturedOutputDetails()
         )
       );
     }
@@ -877,14 +948,18 @@ export function saveMCPConfigs(
     throw new MCPConfigWriteError('configuration directory creation');
   }
 
-  let fileMode = 0o600;
   try {
-    fileMode = fs.statSync(configFile).mode & 0o777;
+    fs.statSync(configFile);
   } catch (error) {
     if (!hasErrorCode(error, 'ENOENT')) {
       throw new MCPConfigWriteError('destination metadata read');
     }
   }
+
+  // MCP configuration may contain legacy literal values, so every replacement
+  // is written with owner-only POSIX permissions instead of inheriting a broad
+  // mode from an existing project file.
+  const fileMode = 0o600;
 
   const temporaryFile = path.join(
     configDir,

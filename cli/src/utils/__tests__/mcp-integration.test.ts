@@ -1,6 +1,7 @@
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
+import { execFileSync, spawnSync } from 'child_process';
 import { EventEmitter } from 'events';
 import { spawnCommand } from '../process';
 import { vi } from 'vitest';
@@ -104,9 +105,11 @@ function restoreFsMocks(): void {
 
 describe('MCP integration transport handling', () => {
   const tempRoots: string[] = [];
+  let warningSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
     mockSpawn.mockReset();
+    warningSpy = vi.spyOn(process, 'emitWarning').mockImplementation(() => {});
   });
 
   afterEach(() => {
@@ -115,6 +118,8 @@ describe('MCP integration transport handling', () => {
     }
 
     restoreFsMocks();
+    warningSpy.mockRestore();
+    vi.unstubAllEnvs();
     vi.useRealTimers();
   });
 
@@ -148,6 +153,46 @@ describe('MCP integration transport handling', () => {
       transport: 'stdio',
       args: ['-m', 'beads_mcp'],
     });
+  });
+
+  it('stores environment references in a trackable file without secret bytes and restricts file permissions', () => {
+    const repoRoot = newTempRoot();
+    const token = 'private-mcp-token-that-must-not-be-persisted';
+    const reference = '${AUGX_TEST_MCP_TOKEN}';
+    vi.stubEnv('AUGX_TEST_MCP_TOKEN', token);
+
+    addMCPServer({
+      name: 'private-server',
+      command: 'node',
+      transport: 'stdio',
+      env: { API_TOKEN: reference },
+    }, repoRoot);
+
+    const configFile = path.join(repoRoot, '.augment', 'mcp', 'servers.json');
+    const firstBytes = fs.readFileSync(configFile, 'utf-8');
+    expect(firstBytes).toContain(reference);
+    expect(firstBytes).not.toContain(token);
+    if (process.platform !== 'win32') {
+      expect(fs.statSync(configFile).mode & 0o777).toBe(0o600);
+      fs.chmodSync(configFile, 0o644);
+      addMCPServer({
+        name: 'second-server',
+        command: 'node',
+        transport: 'stdio',
+      }, repoRoot);
+      expect(fs.statSync(configFile).mode & 0o777).toBe(0o600);
+    }
+
+    const repositoryGitignore = path.resolve(__dirname, '../../../../.gitignore');
+    fs.copyFileSync(repositoryGitignore, path.join(repoRoot, '.gitignore'));
+    execFileSync('git', ['init', '--quiet'], { cwd: repoRoot, stdio: 'ignore' });
+    const ignoreCheck = spawnSync(
+      'git',
+      ['check-ignore', '--quiet', '--no-index', '--', '.augment/mcp/servers.json'],
+      { cwd: repoRoot, encoding: 'utf-8' }
+    );
+    expect(ignoreCheck.error).toBeUndefined();
+    expect(ignoreCheck.status).toBe(1);
   });
 
   it('saves HTTP server configs without a process command', () => {
@@ -504,6 +549,110 @@ describe('MCP integration transport handling', () => {
     expect(child.stdin.write).toHaveBeenCalledWith(
       expect.stringContaining('"method":"tools/tasks/list"')
     );
+  });
+
+  it('resolves full-value environment references only for spawn and rejects missing variables before spawn', async () => {
+    const repoRoot = newTempRoot();
+    const secret = 'resolved-mcp-token-must-not-be-written';
+    const reference = '${AUGX_MCP_TEST_RESOLVED_TOKEN}';
+    vi.stubEnv('AUGX_MCP_TEST_RESOLVED_TOKEN', secret);
+    const configFile = writeMCPConfigDocument(repoRoot, {
+      servers: [{
+        name: 'private-server',
+        command: 'node',
+        transport: 'stdio',
+        env: { API_TOKEN: reference },
+      }],
+    });
+    const child = createMockChildProcess();
+    mockSpawn.mockReturnValue(child as any);
+
+    const resultPromise = executeMCPCommand('private-server', 'tasks/list', {}, repoRoot);
+    child.stdout.emit('data', Buffer.from(JSON.stringify({ jsonrpc: '2.0', id: 1, result: { ok: true } }) + '\n'));
+    child.emit('close', 0, null);
+    await expect(resultPromise).resolves.toEqual({ ok: true });
+
+    expect(mockSpawn).toHaveBeenCalledWith('node', [], expect.objectContaining({
+      env: expect.objectContaining({ API_TOKEN: secret }),
+    }));
+    const savedBytes = fs.readFileSync(configFile, 'utf-8');
+    expect(savedBytes).toContain(reference);
+    expect(savedBytes).not.toContain(secret);
+    expect(warningSpy).not.toHaveBeenCalled();
+
+    const missingRepoRoot = newTempRoot();
+    const missingVariable = 'AUGX_MCP_TEST_MISSING_TOKEN_7C4B';
+    delete process.env[missingVariable];
+    writeServersConfig(missingRepoRoot, [{
+      name: 'missing-variable-server',
+      command: 'node',
+      transport: 'stdio',
+      env: { API_TOKEN: `\${${missingVariable}}` },
+    }]);
+    mockSpawn.mockClear();
+
+    let missingError: unknown;
+    try {
+      await executeMCPCommand('missing-variable-server', 'tasks/list', {}, missingRepoRoot);
+    } catch (error) {
+      missingError = error;
+    }
+
+    expect(missingError).toBeInstanceOf(Error);
+    expect((missingError as Error).message).toContain(`"${missingVariable}" is not set`);
+    expect(mockSpawn).not.toHaveBeenCalled();
+  });
+
+  it('keeps legacy literal environment values working and warns without displaying them', async () => {
+    const repoRoot = newTempRoot();
+    const legacyValue = 'legacy-mcp-private-value';
+    writeServersConfig(repoRoot, [{
+      name: 'legacy-server',
+      command: 'node',
+      transport: 'stdio',
+      env: { API_TOKEN: legacyValue },
+    }]);
+    const child = createMockChildProcess();
+    mockSpawn.mockReturnValue(child as any);
+
+    const resultPromise = executeMCPCommand('legacy-server', 'tasks/list', {}, repoRoot);
+    child.stdout.emit('data', Buffer.from(JSON.stringify({ jsonrpc: '2.0', id: 1, result: { ok: true } }) + '\n'));
+    child.emit('close', 0, null);
+    await expect(resultPromise).resolves.toEqual({ ok: true });
+
+    expect(mockSpawn).toHaveBeenCalledWith('node', [], expect.objectContaining({
+      env: expect.objectContaining({ API_TOKEN: legacyValue }),
+    }));
+    const warning = String(warningSpy.mock.calls[0]?.[0] ?? '');
+    expect(warning).toContain('legacy literal environment values');
+    expect(warning).not.toContain(legacyValue);
+  });
+
+  it('redacts resolved environment values from stdio failure diagnostics', async () => {
+    const repoRoot = newTempRoot();
+    const secret = 'resolved-secret-echoed-by-child';
+    vi.stubEnv('AUGX_MCP_TEST_FAILURE_TOKEN', secret);
+    writeServersConfig(repoRoot, [{
+      name: 'failing-server',
+      command: 'node',
+      transport: 'stdio',
+      env: { API_TOKEN: '${AUGX_MCP_TEST_FAILURE_TOKEN}' },
+    }]);
+    const child = createMockChildProcess();
+    mockSpawn.mockReturnValue(child as any);
+
+    const resultPromise = executeMCPCommand('failing-server', 'tasks/list', {}, repoRoot);
+    child.stderr.emit('data', Buffer.from(`child failed with ${secret}\n`));
+    child.emit('close', 1, null);
+
+    let failureOutput = '';
+    try {
+      await resultPromise;
+    } catch (error) {
+      failureOutput = (error as Error).message;
+    }
+    expect(failureOutput).toContain('[REDACTED]');
+    expect(failureOutput).not.toContain(secret);
   });
 
   it('cancels a stdio request through the configured AbortSignal', async () => {

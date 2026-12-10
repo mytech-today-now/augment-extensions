@@ -246,11 +246,14 @@
         "bd-hs81",
         "bd-fr1m",
         "bd-vkik",
-        "bd-vhe3"
+        "bd-vhe3",
+        "bd-owd6"
       ],
       "relatedRules": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ],
       "affectedFiles": [
         ".augment/coordination.json",
@@ -486,7 +489,31 @@
         "openspec/changes/archive/2026-12-10-add-vue-coding-standards/tasks.md",
         "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/automatic-module-context/spec.md",
         "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/coding-standards/vue/spec.md",
-        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/terminal-manager/spec.md"
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/terminal-manager/spec.md",
+        "augment-extensions/coding-standards/nextjs/CHANGELOG.md",
+        "augment-extensions/coding-standards/nextjs/README.md",
+        "augment-extensions/coding-standards/nextjs/VERSION",
+        "augment-extensions/coding-standards/nextjs/examples/README.md",
+        "augment-extensions/coding-standards/nextjs/examples/bounded-filter.tsx",
+        "augment-extensions/coding-standards/nextjs/examples/error.tsx",
+        "augment-extensions/coding-standards/nextjs/examples/loading.tsx",
+        "augment-extensions/coding-standards/nextjs/examples/server-page.tsx",
+        "augment-extensions/coding-standards/nextjs/examples/validated-route.ts",
+        "augment-extensions/coding-standards/nextjs/metadata.json",
+        "augment-extensions/coding-standards/nextjs/module.json",
+        "augment-extensions/coding-standards/nextjs/rules/01-project-baselines-and-routers.md",
+        "augment-extensions/coding-standards/nextjs/rules/02-server-client-and-serialization.md",
+        "augment-extensions/coding-standards/nextjs/rules/03-rendering-data-and-caching.md",
+        "augment-extensions/coding-standards/nextjs/rules/04-routes-actions-and-errors.md",
+        "augment-extensions/coding-standards/nextjs/rules/05-security-and-trust-boundaries.md",
+        "augment-extensions/coding-standards/nextjs/rules/06-routing-metadata-and-states.md",
+        "augment-extensions/coding-standards/nextjs/rules/07-accessibility-and-forms.md",
+        "augment-extensions/coding-standards/nextjs/rules/08-assets-and-performance.md",
+        "augment-extensions/coding-standards/nextjs/rules/09-testing-and-maintenance.md",
+        "augment-extensions/coding-standards/nextjs/sources.md",
+        "cli/src/commands/__tests__/nextjs-module.integration.test.ts",
+        "openspec/specs/coding-standards/nextjs/spec.md",
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/terminal-manager/spec.md"
       ],
       "dependencies": []
     },
@@ -973,12 +1000,14 @@
         "bd-4jju",
         "bd-fr1m",
         "bd-vkik",
-        "bd-vhe3"
+        "bd-vhe3",
+        "bd-owd6"
       ],
       "relatedRules": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ],
       "affectedFiles": [
         "ai-prompts/compacted-context-2026-11-28.md",
@@ -1110,7 +1139,11 @@
         "openspec/changes/archive/2026-12-10-add-vue-coding-standards/tasks.md",
         "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/automatic-module-context/spec.md",
         "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/coding-standards/vue/spec.md",
-        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/terminal-manager/spec.md"
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/terminal-manager/spec.md",
+        "augment-extensions/coding-standards/nextjs/metadata.json",
+        "augment-extensions/coding-standards/nextjs/module.json",
+        "cli/src/commands/__tests__/nextjs-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/automatic-module-context/spec.md"
       ],
       "dependencies": []
     },
@@ -2645,6 +2678,63 @@
         ".gitattributes",
         ".augment/coordination.json",
         ".beads/issues.jsonl"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/nextjs": {
+      "path": "openspec/specs/coding-standards/nextjs/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-owd6"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "augment-extensions/coding-standards/nextjs/CHANGELOG.md",
+        "augment-extensions/coding-standards/nextjs/README.md",
+        "augment-extensions/coding-standards/nextjs/VERSION",
+        "augment-extensions/coding-standards/nextjs/examples/README.md",
+        "augment-extensions/coding-standards/nextjs/examples/bounded-filter.tsx",
+        "augment-extensions/coding-standards/nextjs/examples/error.tsx",
+        "augment-extensions/coding-standards/nextjs/examples/loading.tsx",
+        "augment-extensions/coding-standards/nextjs/examples/server-page.tsx",
+        "augment-extensions/coding-standards/nextjs/examples/validated-route.ts",
+        "augment-extensions/coding-standards/nextjs/metadata.json",
+        "augment-extensions/coding-standards/nextjs/module.json",
+        "augment-extensions/coding-standards/nextjs/rules/01-project-baselines-and-routers.md",
+        "augment-extensions/coding-standards/nextjs/rules/02-server-client-and-serialization.md",
+        "augment-extensions/coding-standards/nextjs/rules/03-rendering-data-and-caching.md",
+        "augment-extensions/coding-standards/nextjs/rules/04-routes-actions-and-errors.md",
+        "augment-extensions/coding-standards/nextjs/rules/05-security-and-trust-boundaries.md",
+        "augment-extensions/coding-standards/nextjs/rules/06-routing-metadata-and-states.md",
+        "augment-extensions/coding-standards/nextjs/rules/07-accessibility-and-forms.md",
+        "augment-extensions/coding-standards/nextjs/rules/08-assets-and-performance.md",
+        "augment-extensions/coding-standards/nextjs/rules/09-testing-and-maintenance.md",
+        "augment-extensions/coding-standards/nextjs/sources.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/nextjs-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/coding-standards/nextjs/spec.md",
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/tasks.md",
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/nextjs/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
     }
@@ -7221,6 +7311,65 @@
         "openspec/specs/coding-standards/vue/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-owd6": {
+      "title": "Add Next.js coding standards module and verify GUI/package lifecycle",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/nextjs",
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "augment-extensions/coding-standards/nextjs/CHANGELOG.md",
+        "augment-extensions/coding-standards/nextjs/README.md",
+        "augment-extensions/coding-standards/nextjs/VERSION",
+        "augment-extensions/coding-standards/nextjs/examples/README.md",
+        "augment-extensions/coding-standards/nextjs/examples/bounded-filter.tsx",
+        "augment-extensions/coding-standards/nextjs/examples/error.tsx",
+        "augment-extensions/coding-standards/nextjs/examples/loading.tsx",
+        "augment-extensions/coding-standards/nextjs/examples/server-page.tsx",
+        "augment-extensions/coding-standards/nextjs/examples/validated-route.ts",
+        "augment-extensions/coding-standards/nextjs/metadata.json",
+        "augment-extensions/coding-standards/nextjs/module.json",
+        "augment-extensions/coding-standards/nextjs/rules/01-project-baselines-and-routers.md",
+        "augment-extensions/coding-standards/nextjs/rules/02-server-client-and-serialization.md",
+        "augment-extensions/coding-standards/nextjs/rules/03-rendering-data-and-caching.md",
+        "augment-extensions/coding-standards/nextjs/rules/04-routes-actions-and-errors.md",
+        "augment-extensions/coding-standards/nextjs/rules/05-security-and-trust-boundaries.md",
+        "augment-extensions/coding-standards/nextjs/rules/06-routing-metadata-and-states.md",
+        "augment-extensions/coding-standards/nextjs/rules/07-accessibility-and-forms.md",
+        "augment-extensions/coding-standards/nextjs/rules/08-assets-and-performance.md",
+        "augment-extensions/coding-standards/nextjs/rules/09-testing-and-maintenance.md",
+        "augment-extensions/coding-standards/nextjs/sources.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/nextjs-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/coding-standards/nextjs/spec.md",
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/tasks.md",
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/nextjs/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -8956,7 +9105,8 @@
         "bd-w1u9",
         "bd-4jju",
         "bd-vkik",
-        "bd-vhe3"
+        "bd-vhe3",
+        "bd-owd6"
       ],
       "governedBy": [
         "terminal-manager",
@@ -9180,7 +9330,8 @@
         "bd-w1u9",
         "bd-4jju",
         "bd-vkik",
-        "bd-vhe3"
+        "bd-vhe3",
+        "bd-owd6"
       ],
       "governedBy": [
         "terminal-manager",
@@ -9192,7 +9343,8 @@
         "coding-standards/dart",
         "coding-standards/r",
         "coding-standards/lua",
-        "coding-standards/vue"
+        "coding-standards/vue",
+        "coding-standards/nextjs"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9295,7 +9447,8 @@
         "bd-w1u9",
         "bd-4jju",
         "bd-vkik",
-        "bd-vhe3"
+        "bd-vhe3",
+        "bd-owd6"
       ],
       "governedBy": [
         "terminal-manager",
@@ -9313,7 +9466,8 @@
         "coding-standards/dart",
         "coding-standards/r",
         "coding-standards/lua",
-        "coding-standards/vue"
+        "coding-standards/vue",
+        "coding-standards/nextjs"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10323,7 +10477,8 @@
         "bd-vkik",
         "bd-mn3y",
         "bd-nlaj",
-        "bd-vhe3"
+        "bd-vhe3",
+        "bd-owd6"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -10368,7 +10523,8 @@
         "coding-standards/dart",
         "coding-standards/r",
         "coding-standards/lua",
-        "coding-standards/vue"
+        "coding-standards/vue",
+        "coding-standards/nextjs"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -10950,7 +11106,8 @@
         "bd-vkik",
         "bd-mn3y",
         "bd-nlaj",
-        "bd-vhe3"
+        "bd-vhe3",
+        "bd-owd6"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10992,7 +11149,8 @@
         "coding-standards/dart",
         "coding-standards/r",
         "coding-standards/lua",
-        "coding-standards/vue"
+        "coding-standards/vue",
+        "coding-standards/nextjs"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -11839,7 +11997,8 @@
         "bd-4jju",
         "bd-vkik",
         "bd-nlaj",
-        "bd-vhe3"
+        "bd-vhe3",
+        "bd-owd6"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -11861,7 +12020,8 @@
         "coding-standards/dart",
         "coding-standards/r",
         "coding-standards/lua",
-        "coding-standards/vue"
+        "coding-standards/vue",
+        "coding-standards/nextjs"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11907,7 +12067,8 @@
         "bd-w1u9",
         "bd-4jju",
         "bd-vkik",
-        "bd-vhe3"
+        "bd-vhe3",
+        "bd-owd6"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -11929,7 +12090,8 @@
         "coding-standards/dart",
         "coding-standards/r",
         "coding-standards/lua",
-        "coding-standards/vue"
+        "coding-standards/vue",
+        "coding-standards/nextjs"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12426,7 +12588,8 @@
         "bd-w1u9",
         "bd-4jju",
         "bd-vkik",
-        "bd-vhe3"
+        "bd-vhe3",
+        "bd-owd6"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -12443,7 +12606,8 @@
         "coding-standards/dart",
         "coding-standards/r",
         "coding-standards/lua",
-        "coding-standards/vue"
+        "coding-standards/vue",
+        "coding-standards/nextjs"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12702,7 +12866,8 @@
         "bd-c9cp",
         "bd-4jju",
         "bd-vkik",
-        "bd-vhe3"
+        "bd-vhe3",
+        "bd-owd6"
       ],
       "governedBy": [
         "automatic-module-context",
@@ -13304,7 +13469,8 @@
         "bd-w1u9",
         "bd-4jju",
         "bd-vkik",
-        "bd-vhe3"
+        "bd-vhe3",
+        "bd-owd6"
       ],
       "governedBy": [
         "coding-standards/django-standards",
@@ -19993,7 +20159,8 @@
         "bd-w1u9",
         "bd-4jju",
         "bd-vkik",
-        "bd-vhe3"
+        "bd-vhe3",
+        "bd-owd6"
       ],
       "governedBy": [
         "coding-standards/ruby",
@@ -20002,7 +20169,8 @@
         "coding-standards/r",
         "automatic-module-context",
         "coding-standards/lua",
-        "coding-standards/vue"
+        "coding-standards/vue",
+        "coding-standards/nextjs"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -21878,6 +22046,474 @@
       ],
       "governedBy": [
         "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/CHANGELOG.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/README.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/VERSION": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/examples/README.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/examples/bounded-filter.tsx": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/examples/error.tsx": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/examples/loading.tsx": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/examples/server-page.tsx": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/examples/validated-route.ts": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/metadata.json": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/module.json": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/rules/01-project-baselines-and-routers.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/rules/02-server-client-and-serialization.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/rules/03-rendering-data-and-caching.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/rules/04-routes-actions-and-errors.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/rules/05-security-and-trust-boundaries.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/rules/06-routing-metadata-and-states.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/rules/07-accessibility-and-forms.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/rules/08-assets-and-performance.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/rules/09-testing-and-maintenance.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nextjs/sources.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/nextjs-module.integration.test.ts": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/design.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/proposal.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/automatic-module-context/spec.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/coding-standards/nextjs/spec.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/tasks.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/nextjs/spec.md": {
+      "createdBy": "bd-owd6",
+      "modifiedBy": [
+        "bd-owd6"
+      ],
+      "governedBy": [
+        "coding-standards/nextjs",
         "terminal-manager"
       ],
       "rulesApplied": [

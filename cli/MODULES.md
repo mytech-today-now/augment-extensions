@@ -413,6 +413,27 @@ augx link coding-standards/kotlin
 augx link coding-standards/lua
 ```
 
+### Next.js Coding Standards
+- **Module**: `coding-standards/nextjs`
+- **Version**: 1.0.0
+- **Character Count**: ~47,362
+- **Description**: Version-aware Next.js application guidance for routing, server rendering, request security, accessibility, performance, and testing.
+- **Contents**:
+  - 01 project baselines and routers
+  - 02 server client and serialization
+  - 03 rendering data and caching
+  - 04 routes actions and errors
+  - 05 security and trust boundaries
+  - 06 routing metadata and states
+  - 07 accessibility and forms
+  - 08 assets and performance
+  - 09 testing and maintenance
+
+**Usage**:
+```bash
+augx link coding-standards/nextjs
+```
+
 ### Perl Coding Standards
 - **Module**: `coding-standards/perl`
 - **Version**: 1.0.0
@@ -1260,10 +1281,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 72
-- **Coding Standards**: 39
+- **Total Modules**: 73
+- **Coding Standards**: 40
 - **Domain Rules**: 23
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,917,036
+- **Total Character Count**: ~4,964,398

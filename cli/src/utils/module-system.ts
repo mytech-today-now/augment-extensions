@@ -1343,7 +1343,7 @@ export function validateProjectAgnostic(modulePath: string): ValidationResult {
   ];
 
   const urlPatterns = [
-      /https?:\/\/(?!(?:github\.com|npmjs\.com|pypi\.org|crates\.io|pub\.dev|dart\.dev|api\.dart\.dev|docs\.djangoproject\.com|angular\.dev|vuejs\.org|www\.w3\.org|w3\.org|www\.ruby-lang\.org|docs\.ruby-lang\.org|ruby-lang\.org|guides\.rubygems\.org|rubygems\.org|bundler\.io|docs\.rubocop\.org|rubystyle\.guide|sorbet\.org|cran\.r-project\.org|style\.tidyverse\.org|kotlinlang\.org|developer\.android\.com|cheatsheetseries\.owasp\.org|www\.nasm\.us|nasm\.us|www\.intel\.com|intel\.com|www\.amd\.com|amd\.com|gitlab\.com|www\.lua\.org|luajit\.org|luau\.org)(?::\d+)?(?:[/?#]|$))[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,  // URLs (excluding common registries and official language documentation)
+      /https?:\/\/(?!(?:github\.com|npmjs\.com|pypi\.org|crates\.io|pub\.dev|dart\.dev|api\.dart\.dev|docs\.djangoproject\.com|angular\.dev|vuejs\.org|www\.w3\.org|w3\.org|www\.ruby-lang\.org|docs\.ruby-lang\.org|ruby-lang\.org|guides\.rubygems\.org|rubygems\.org|bundler\.io|docs\.rubocop\.org|rubystyle\.guide|sorbet\.org|cran\.r-project\.org|style\.tidyverse\.org|kotlinlang\.org|developer\.android\.com|cheatsheetseries\.owasp\.org|www\.nasm\.us|nasm\.us|www\.intel\.com|intel\.com|www\.amd\.com|amd\.com|gitlab\.com|www\.lua\.org|luajit\.org|luau\.org|nextjs\.org|react\.dev)(?::\d+)?(?:[/?#]|$))[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,  // URLs (excluding common registries and official language documentation)
   ];
 
   function scanFile(filePath: string) {

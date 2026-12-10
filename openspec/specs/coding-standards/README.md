@@ -56,6 +56,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Compatibility**: Targets standard Lua 5.4 and 5.5; examples use their common Lua 5.4-compatible subset. LuaJIT 2.1 is a separate optional track, and Luau is outside scope.
 - **Examples**: Dependency-free Lua examples for a validated catalog, command-line file counting, and cooperative coroutines, with exact local commands.
 
+### [Next.js Coding Standards](./nextjs/spec.md)
+- **Module**: `augment-extensions/coding-standards/nextjs/`
+- **Canonical ID**: `coding-standards/nextjs`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic Next.js guidance for router selection, Server and Client Components, rendering, caching, route handlers, Server Actions, security, accessibility, assets, performance, testing, and maintenance.
+- **Compatibility**: Consumer framework, React, TypeScript, Node.js, router, build, and test versions remain authoritative. The dated support snapshot and version-specific behavior are linked to official documentation.
+- **Examples**: Static App Router patterns for a server-rendered page, bounded client filter, validated route, and accessible loading and error states. Generic JavaScript and TypeScript suffixes do not select Next.js automatically.
+
 ### [Vue Coding Standards](./vue/spec.md)
 - **Module**: `augment-extensions/coding-standards/vue/`
 - **Canonical ID**: `coding-standards/vue`

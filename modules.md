@@ -200,6 +200,24 @@ augx show coding-standards/lua README.md
 
 See the [Lua module guide](augment-extensions/coding-standards/lua/README.md) for exact prerequisites and commands. Linking supplies static guidance and does not install or run a Lua runtime.
 
+### Next.js Coding Standards
+- **Module**: `coding-standards/nextjs`
+- **Version**: 1.0.0
+- **Character Count**: 47,362 characters
+- **Description**: Version-aware Next.js application guidance for routing, server rendering, request security, accessibility, performance, and testing.
+- **Contents**: Nine focused rules, synchronized manifests, official Next.js and React references checked on 2026-12-10, and static App Router examples. Consumer toolchains remain authoritative.
+
+**Usage**:
+
+```sh
+augx search Next.js
+augx show coding-standards/nextjs
+augx link coding-standards/nextjs
+augx gui
+```
+
+The examples are static guidance. Validate them with the consuming project's configured Next.js, React, TypeScript, and runtime versions.
+
 ### Playwright Testing Standards
 - **Module**: `coding-standards/playwright`
 - **Version**: 1.0.0
@@ -1305,11 +1323,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 72
-- **Coding Standards**: 39
+- **Total Modules**: 73
+- **Coding Standards**: 40
 - **Domain Rules**: 23
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~6,905,086
+- **Total Character Count**: ~6,952,448

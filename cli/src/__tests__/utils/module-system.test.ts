@@ -184,6 +184,32 @@ describe('validateProjectAgnostic', () => {
     );
   });
 
+  it('allows exact official Next.js and React documentation hosts but warns about unknown and lookalike hosts', () => {
+    withModuleFixture(
+      {
+        'docs/sources.md': [
+          'https://nextjs.org/support-policy',
+          'https://react.dev/reference/rsc/use-client',
+          'https://unrecognized.example/project/'
+        ].join('\n'),
+        'docs/nextjs-lookalike.md': 'https://nextjs.org.attacker.example/docs/\n',
+        'docs/react-lookalike.md': 'https://react.dev.attacker.example/reference/\n'
+      },
+      modulePath => {
+        const result = validateProjectAgnostic(modulePath);
+
+        expect(result.valid).toBe(true);
+        expect(result.errors).toEqual([]);
+        expect(result.warnings).toHaveLength(3);
+        expect(result.warnings).toEqual(expect.arrayContaining([
+          'Potential project-specific URL in sources.md: https://unrecognized.example',
+          'Potential project-specific URL in nextjs-lookalike.md: https://nextjs.org.attacker.example',
+          'Potential project-specific URL in react-lookalike.md: https://react.dev.attacker.example'
+        ]));
+      }
+    );
+  });
+
   it('allows exact official Dart documentation and package hosts but warns about lookalikes', () => {
     withModuleFixture(
       {

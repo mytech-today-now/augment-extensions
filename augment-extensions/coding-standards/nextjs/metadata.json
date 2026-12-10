@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "name": "nextjs-standards",
+  "displayName": "Next.js Coding Standards",
+  "description": "Version-aware Next.js application guidance for routing, server rendering, request security, accessibility, performance, and testing.",
+  "type": "coding-standards",
+  "framework": "nextjs",
+  "tags": [
+    "next.js",
+    "nextjs",
+    "next-js",
+    "nextjs-standards",
+    "next-js-standards",
+    "next.js-standards",
+    "nextjs-framework",
+    "next.js-framework",
+    "app-router",
+    "pages-router",
+    "nextjs-app-router",
+    "nextjs-pages-router",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "consumerBaselinePolicy": "No consumer version is imposed. The consuming project's configured Next.js, React, TypeScript, Node.js, router, build, and test versions remain authoritative.",
+    "exampleBaseline": "App Router conventions documented for Next.js 15.x and 16.x. Examples avoid version-sensitive request APIs, cache APIs, and Server Actions.",
+    "optionalEcosystemTools": "Authentication, data access, UI, styling, deployment, and test tools are project choices and are not module dependencies.",
+    "validation": "In a configured consumer project, run its lockfile-selected lint, type, test, and production build commands. Use a supported Next.js runtime for route and browser checks.",
+    "documentationChecked": "2026-12-10",
+    "officialSupportSnapshot": "At the check date, Next.js 16.x is Active LTS and 15.x is Maintenance LTS through 2027-01-31. Recheck the current official support policy before making a support decision."
+  },
+  "dependencies": [],
+  "characterCount": 47362,
+  "lastUpdated": "2026-12-10",
+  "files": {
+    "rules": [
+      "01-project-baselines-and-routers.md",
+      "02-server-client-and-serialization.md",
+      "03-rendering-data-and-caching.md",
+      "04-routes-actions-and-errors.md",
+      "05-security-and-trust-boundaries.md",
+      "06-routing-metadata-and-states.md",
+      "07-accessibility-and-forms.md",
+      "08-assets-and-performance.md",
+      "09-testing-and-maintenance.md"
+    ],
+    "examples": [
+      "README.md",
+      "bounded-filter.tsx",
+      "error.tsx",
+      "loading.tsx",
+      "server-page.tsx",
+      "validated-route.ts"
+    ],
+    "documentation": [
+      "CHANGELOG.md",
+      "README.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "metadata.json",
+      "module.json"
+    ]
+  }
+}

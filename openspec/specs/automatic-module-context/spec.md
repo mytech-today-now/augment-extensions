@@ -109,12 +109,12 @@ Setup SHALL preserve unrelated host settings, detect malformed configuration and
 
 ### Requirement: Requested coding standards are eligible for automatic context selection
 
-Prompt relevance SHALL consider linked C++, C#, Django, Fortran, Java, Jest, Lua, Playwright, R, Rust, Spring, Swift, and Vue modules using their canonical metadata and recognized source suffixes.
+Prompt relevance SHALL consider linked C++, C#, Django, Fortran, Java, Jest, Lua, Next.js, Playwright, R, Rust, Spring, Swift, and Vue modules using their canonical metadata and recognized source suffixes. Generic `.js`, `.jsx`, `.ts`, and `.tsx` suffixes SHALL NOT be treated as specific evidence for selecting Next.js guidance.
 
 #### Scenario: Prompt terms select a requested coding standard
 
 - **GIVEN** the relevant requested coding-standard module is linked in the nearest Augx project
-- **WHEN** a user prompt refers to C++, C#, Django, Fortran, Java, Jest, Lua, Playwright, R, Rust, Spring, Swift, or Vue work
+- **WHEN** a user prompt refers to C++, C#, Django, Fortran, Java, Jest, Lua, Next.js, Playwright, R, Rust, Spring, Swift, or Vue work
 - **THEN** the refresh selects the matching linked module's relevant rules for that prompt
 
 #### Scenario: Fortran and Swift file suffixes select their linked modules
@@ -148,12 +148,18 @@ Prompt relevance SHALL consider linked C++, C#, Django, Fortran, Java, Jest, Lua
 - **THEN** the refresh selects the linked Vue module and retains the existing JavaScript relevance for that suffix
 - **AND** `.js` and `.ts` prompts retain their existing module selection behavior
 
+#### Scenario: Explicit Next.js terms select Next.js guidance without generic suffix inference
+
+- **GIVEN** the Next.js, React, and TypeScript coding-standard modules are linked in the nearest Augx project
+- **WHEN** a prompt names Next.js while asking about its router or rendering behavior
+- **THEN** the refresh selects relevant Next.js rules based on the explicit framework terms
+- **AND** a prompt that identifies only a `.js`, `.jsx`, `.ts`, or `.tsx` file does not select Next.js solely from that suffix
+
 #### Scenario: Requested module selection returns after compaction
 
 - **GIVEN** a prompt selected one of the requested linked coding-standard modules before compaction
 - **WHEN** the host starts a continuation session after compaction
 - **THEN** the refresh reloads the saved module selection from current linked sources
-
 ### Requirement: Routine module updates report aggregate outcomes
 Routine bulk and targeted module updates SHALL return separate succeeded, unchanged, skipped, and failed records. A succeeded update SHALL represent a version change persisted to the project manifest. If any requested eligible module fails, the command SHALL preserve persisted successes, report partial completion, and exit with a nonzero status. Per-module failures SHALL use safe reason codes without exposing parser excerpts.
 

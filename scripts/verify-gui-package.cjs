@@ -18,6 +18,7 @@ const pythonId = 'coding-standards/python';
 const pythonMlAiId = 'coding-standards/python-ml-ai';
 const angularId = 'coding-standards/angular';
 const vueId = 'coding-standards/vue';
+const nextjsId = 'coding-standards/nextjs';
 const rubyId = 'coding-standards/ruby';
 const dartId = 'coding-standards/dart';
 const kotlinId = 'coding-standards/kotlin';
@@ -26,7 +27,7 @@ const rId = 'coding-standards/r';
 const luaId = 'coding-standards/lua';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, vueId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, vueId, nextjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -34,7 +35,7 @@ const requestedCodingStandards = [
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
   'coding-standards/js', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', rId, 'coding-standards/react',
-  rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, vueId, assemblyId
+  rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, vueId, nextjsId, assemblyId
 ];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
@@ -662,6 +663,7 @@ async function verify(consumer, packageRoot) {
       [pythonMlAiId, ['rules/03-data-preparation-and-splitting.md', 'examples/README.md', 'examples/tabular_pipeline.py', 'examples/llm_boundary.py']],
       [angularId, ['README.md', 'rules/04-state-signals-and-rxjs.md', 'examples/README.md', 'examples/search/catalog-api.service.ts', 'examples/search/catalog-search.component.html']],
       [vueId, ['README.md', 'rules/02-component-contracts.md', 'examples/README.md', 'examples/SelectableList.vue', 'examples/use-search.ts', 'examples/AccessibleSearchForm.vue']],
+      [nextjsId, ['README.md', 'rules/03-rendering-data-and-caching.md', 'rules/05-security-and-trust-boundaries.md', 'examples/README.md', 'examples/server-page.tsx', 'examples/bounded-filter.tsx', 'examples/validated-route.ts', 'examples/loading.tsx', 'examples/error.tsx']],
       [rubyId, ['README.md', 'rules/08-security-and-process-boundaries.md', 'examples/README.md', 'examples/catalog.rb', 'examples/safe_line_count.rb']]
     ]) {
       const module = modules.find(m => m.fullName === id);
@@ -788,6 +790,66 @@ async function verify(consumer, packageRoot) {
       assert(!command(['search', query]).stdout.includes(`Module: ${vueId}`), `Vue appeared in unrelated search ${query}`);
     }
   });
+  check('installed Next.js identity, compatibility, exact assets, aliases, and CLI validation survive packaging', () => {
+    const nextjsModules = discoverModules().filter(module => module.fullName === nextjsId);
+    assert.strictEqual(nextjsModules.length, 1, 'Packaged Next.js ID must be discovered exactly once');
+    const nextjs = nextjsModules[0];
+    const nextjsManifest = JSON.parse(fs.readFileSync(path.join(nextjs.path, 'module.json'), 'utf8'));
+    const nextjsMetadata = JSON.parse(fs.readFileSync(path.join(nextjs.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(nextjsManifest.name, 'nextjs-standards');
+    assert.strictEqual(nextjsManifest.displayName, 'Next.js Coding Standards');
+    assert.strictEqual(nextjsManifest.framework, 'nextjs');
+    assert.strictEqual(nextjsManifest.language, undefined);
+    assert.strictEqual(nextjsManifest.type, 'coding-standards');
+    assert.deepStrictEqual(nextjsManifest.dependencies, []);
+    assert.deepStrictEqual(nextjsManifest.compatibility, nextjsMetadata.compatibility);
+    assert.strictEqual(nextjsMetadata.name, nextjsManifest.name);
+    assert.strictEqual(nextjsMetadata.displayName, nextjsManifest.displayName);
+    assert.strictEqual(nextjsMetadata.description, nextjsManifest.description);
+    assert.strictEqual(nextjsMetadata.version, nextjsManifest.version);
+    assert.strictEqual(nextjsMetadata.type, nextjsManifest.type);
+    assert.strictEqual(nextjsMetadata.framework, 'nextjs');
+    assert.deepStrictEqual(nextjsMetadata.tags, nextjsManifest.tags);
+    assert.deepStrictEqual(nextjsMetadata.dependencies, nextjsManifest.dependencies);
+    assert.deepStrictEqual(nextjsManifest.files.slice().sort(), listModuleFiles(nextjs.path).sort());
+    assert.deepStrictEqual(nextjsMetadata.files.rules.map(file => 'rules/' + file).sort(),
+      nextjsManifest.files.filter(file => file.startsWith('rules/')).sort());
+    assert.deepStrictEqual(nextjsMetadata.files.examples.map(file => 'examples/' + file).sort(),
+      nextjsManifest.files.filter(file => file.startsWith('examples/')).sort());
+    assert.deepStrictEqual([
+      ...nextjsMetadata.files.rules.map(file => 'rules/' + file),
+      ...nextjsMetadata.files.examples.map(file => 'examples/' + file),
+      ...nextjsMetadata.files.documentation, ...nextjsMetadata.files.metadata
+    ].sort(), nextjsManifest.files.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(nextjs.path), nextjsManifest.augment.characterCount);
+    assert.strictEqual(nextjsMetadata.characterCount, nextjsManifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(nextjs.path, 'VERSION'), 'utf8').trim(), nextjsManifest.version);
+    for (const file of nextjsManifest.files) assert(fs.statSync(path.join(nextjs.path, file)).isFile(), `Unshipped Next.js file: ${file}`);
+    const assets = getGuiModuleAssets(nextjs);
+    const declaredAssets = nextjsManifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    for (const asset of ['README.md', 'rules/03-rendering-data-and-caching.md', 'rules/04-routes-actions-and-errors.md',
+      'rules/05-security-and-trust-boundaries.md', 'examples/README.md', 'examples/server-page.tsx',
+      'examples/bounded-filter.tsx', 'examples/validated-route.ts', 'examples/loading.tsx', 'examples/error.tsx']) {
+      assert(assets.includes(asset), `Missing packaged Next.js GUI asset ${asset}`);
+    }
+    assert(command(['validate', nextjsId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', nextjsId, 'README.md', '--format', 'text']).stdout.includes('# Next.js Coding Standards'));
+    assert(command(['show', nextjsId, 'rules/04-routes-actions-and-errors.md', '--format', 'text']).stdout.includes('request boundary'));
+    assert(command(['show', nextjsId, 'examples/validated-route.ts', '--format', 'text']).stdout.includes('export function GET'));
+    for (const query of ['Next.js', 'NEXT.JS', 'NextJS', 'nextjs', 'next-js', 'nextjs-standards', 'app-router', 'pages-router', nextjsId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${nextjsId}`), `Packaged Next.js search missed ${query}`);
+      assert.strictEqual(result.split(`Module: ${nextjsId}`).length - 1, 1, `Next.js search returned duplicates for ${query}`);
+      for (const unrelated of ['coding-standards/react', 'coding-standards/typescript', angularId]) {
+        assert(!result.includes(`Module: ${unrelated}`), `Next.js search ${query} matched ${unrelated} unexpectedly`);
+      }
+    }
+    for (const query of ['React', 'TypeScript', 'JavaScript', 'Angular']) {
+      assert(!command(['search', query]).stdout.includes(`Module: ${nextjsId}`), `Next.js appeared in unrelated search ${query}`);
+    }
+  });
   check('installed Ruby metadata, exact static assets, searches, and CLI validation survive packaging', () => {
     const rubyModules = discoverModules().filter(module => module.fullName === rubyId);
     assert.strictEqual(rubyModules.length, 1, 'Packaged Ruby ID must be discovered exactly once');
@@ -887,6 +949,41 @@ async function verify(consumer, packageRoot) {
     }
     assert.deepStrictEqual(read(), vueBeforeGui, 'Vue GUI flow did not restore the original project config');
     assert.deepStrictEqual(read().modules, vueBeforeGui.modules);
+    assert.strictEqual(read().settings.custom, true);
+    assert.strictEqual(fs.existsSync(path.join(consumer, 'node_modules')), false);
+  });
+  const packagedNextjs = discoverModules().find(module => module.fullName === nextjsId);
+  assert(packagedNextjs, 'Packaged Next.js module disappeared before GUI browsing');
+  const packagedNextjsAssets = getGuiModuleAssets(packagedNextjs);
+  const nextjsBeforeGui = read();
+  const nextjsGuiLogStart = logs.length;
+  await session([
+    { action: 'search' }, { searchTerm: 'Next.js' }, { linkNow: false }, { viewDetails: true },
+    { moduleId: nextjsId }, { asset: 'README.md' }, { asset: 'rules/05-security-and-trust-boundaries.md' },
+    { asset: 'examples/README.md' }, { asset: 'examples/validated-route.ts' }, { asset: 'back' },
+    { action: 'search' }, { searchTerm: 'nextjs' }, { linkNow: true },
+    { selectedModules: [nextjsId] }, { confirm: false },
+    { action: 'search' }, { searchTerm: 'Next.js' }, { linkNow: true },
+    { selectedModules: [nextjsId] }, { confirm: true },
+    { action: 'browse-modules' }, { moduleId: nextjsId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI searches, browses static Next.js assets, and cancels, links, and unlinks while preserving project state', () => {
+    const nextjsGuiOutput = logs.slice(nextjsGuiLogStart).join('\n');
+    assert(packagedNextjsAssets.includes('README.md'));
+    assert(packagedNextjsAssets.includes('examples/README.md'));
+    for (const asset of ['README.md', 'rules/05-security-and-trust-boundaries.md', 'examples/README.md', 'examples/validated-route.ts']) {
+      const content = fs.readFileSync(path.join(packagedNextjs.path, asset), 'utf8').trim();
+      assert(content.length > 0, `Empty packaged Next.js GUI asset ${asset}`);
+      assert(nextjsGuiOutput.includes(content.slice(0, Math.min(content.length, 100))), `GUI did not display Next.js asset ${asset}`);
+    }
+    for (const text of ['ID: ' + nextjsId, 'Manifest name: nextjs-standards', '# Next.js Coding Standards', 'export function GET']) {
+      assert(nextjsGuiOutput.includes(text), `Installed GUI did not show ${text}`);
+    }
+    assert.deepStrictEqual(read(), nextjsBeforeGui, 'Next.js GUI flow did not restore the original project config');
+    assert.deepStrictEqual(read().modules, nextjsBeforeGui.modules);
     assert.strictEqual(read().settings.custom, true);
     assert.strictEqual(fs.existsSync(path.join(consumer, 'node_modules')), false);
   });

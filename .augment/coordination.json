@@ -212,7 +212,8 @@
         "bd-4jju",
         "bd-g9w6",
         "bd-hs81",
-        "bd-fr1m"
+        "bd-fr1m",
+        "bd-vkik"
       ],
       "relatedRules": [
         "module-development.md",
@@ -442,7 +443,10 @@
         "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/tasks.md",
         "openspec/specs/coding-standards/kotlin/spec.md",
-        "cli/src/commands/__tests__/assembly-module.integration.test.ts"
+        "cli/src/commands/__tests__/assembly-module.integration.test.ts",
+        "cli/src/commands/__tests__/lua-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/README.md"
       ],
       "dependencies": []
     },
@@ -927,7 +931,8 @@
         "bd-km1j",
         "bd-c9cp",
         "bd-4jju",
-        "bd-fr1m"
+        "bd-fr1m",
+        "bd-vkik"
       ],
       "relatedRules": [
         "module-development.md",
@@ -1055,7 +1060,9 @@
         "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-09-add-r-coding-standards/tasks.md",
         "openspec/specs/coding-standards/r/spec.md",
-        "openspec/specs/terminal-manager/spec.md"
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/README.md"
       ],
       "dependencies": []
     },
@@ -2491,6 +2498,61 @@
         "tests/fixtures/cross-platform-e2e/goldens/windsurfrules"
       ],
       "dependencies": []
+    },
+    "coding-standards/lua": {
+      "path": "openspec/specs/coding-standards/lua/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-vkik"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/specs/coding-standards/README.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/automatic-module-context.test.ts",
+        "augment-extensions/coding-standards/lua/CHANGELOG.md",
+        "augment-extensions/coding-standards/lua/README.md",
+        "augment-extensions/coding-standards/lua/VERSION",
+        "augment-extensions/coding-standards/lua/examples/README.md",
+        "augment-extensions/coding-standards/lua/examples/catalog.lua",
+        "augment-extensions/coding-standards/lua/examples/cooperative_scheduler.lua",
+        "augment-extensions/coding-standards/lua/examples/safe_file_count.lua",
+        "augment-extensions/coding-standards/lua/examples/test_catalog.lua",
+        "augment-extensions/coding-standards/lua/metadata.json",
+        "augment-extensions/coding-standards/lua/module.json",
+        "augment-extensions/coding-standards/lua/rules/01-baselines-and-organization.md",
+        "augment-extensions/coding-standards/lua/rules/02-scope-functions-and-apis.md",
+        "augment-extensions/coding-standards/lua/rules/03-tables-collections-and-iteration.md",
+        "augment-extensions/coding-standards/lua/rules/04-modules-environments-and-metatables.md",
+        "augment-extensions/coding-standards/lua/rules/05-errors-and-resource-lifecycle.md",
+        "augment-extensions/coding-standards/lua/rules/06-coroutines-memory-and-performance.md",
+        "augment-extensions/coding-standards/lua/rules/07-security-and-untrusted-code.md",
+        "augment-extensions/coding-standards/lua/rules/08-testing-c-api-and-tooling.md",
+        "augment-extensions/coding-standards/lua/sources.md",
+        "cli/src/commands/__tests__/lua-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/specs/coding-standards/lua/spec.md",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/lua/spec.md"
+      ]
     }
   },
   "tasks": {
@@ -6896,6 +6958,66 @@
         "tests/fixtures/cross-platform-e2e/goldens/windsurfrules"
       ],
       "dependencies": []
+    },
+    "bd-vkik": {
+      "title": "Implement Lua coding standards module and GUI integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/lua",
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/specs/coding-standards/README.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/automatic-module-context.test.ts",
+        "augment-extensions/coding-standards/lua/CHANGELOG.md",
+        "augment-extensions/coding-standards/lua/README.md",
+        "augment-extensions/coding-standards/lua/VERSION",
+        "augment-extensions/coding-standards/lua/examples/README.md",
+        "augment-extensions/coding-standards/lua/examples/catalog.lua",
+        "augment-extensions/coding-standards/lua/examples/cooperative_scheduler.lua",
+        "augment-extensions/coding-standards/lua/examples/safe_file_count.lua",
+        "augment-extensions/coding-standards/lua/examples/test_catalog.lua",
+        "augment-extensions/coding-standards/lua/metadata.json",
+        "augment-extensions/coding-standards/lua/module.json",
+        "augment-extensions/coding-standards/lua/rules/01-baselines-and-organization.md",
+        "augment-extensions/coding-standards/lua/rules/02-scope-functions-and-apis.md",
+        "augment-extensions/coding-standards/lua/rules/03-tables-collections-and-iteration.md",
+        "augment-extensions/coding-standards/lua/rules/04-modules-environments-and-metatables.md",
+        "augment-extensions/coding-standards/lua/rules/05-errors-and-resource-lifecycle.md",
+        "augment-extensions/coding-standards/lua/rules/06-coroutines-memory-and-performance.md",
+        "augment-extensions/coding-standards/lua/rules/07-security-and-untrusted-code.md",
+        "augment-extensions/coding-standards/lua/rules/08-testing-c-api-and-tooling.md",
+        "augment-extensions/coding-standards/lua/sources.md",
+        "cli/src/commands/__tests__/lua-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/specs/coding-standards/lua/spec.md",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/lua/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/specs/automatic-module-context/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -8629,7 +8751,8 @@
         "bd-jm6y",
         "bd-8li9",
         "bd-w1u9",
-        "bd-4jju"
+        "bd-4jju",
+        "bd-vkik"
       ],
       "governedBy": [
         "terminal-manager",
@@ -8850,7 +8973,8 @@
         "bd-jm6y",
         "bd-8li9",
         "bd-w1u9",
-        "bd-4jju"
+        "bd-4jju",
+        "bd-vkik"
       ],
       "governedBy": [
         "terminal-manager",
@@ -8860,7 +8984,8 @@
         "coding-standards/angular",
         "coding-standards/ruby",
         "coding-standards/dart",
-        "coding-standards/r"
+        "coding-standards/r",
+        "coding-standards/lua"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -8961,7 +9086,8 @@
         "bd-jm6y",
         "bd-8li9",
         "bd-w1u9",
-        "bd-4jju"
+        "bd-4jju",
+        "bd-vkik"
       ],
       "governedBy": [
         "terminal-manager",
@@ -8977,7 +9103,8 @@
         "coding-standards/angular",
         "coding-standards/ruby",
         "coding-standards/dart",
-        "coding-standards/r"
+        "coding-standards/r",
+        "coding-standards/lua"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9983,7 +10110,8 @@
         "bd-zfky",
         "bd-8li9",
         "bd-w1u9",
-        "bd-4jju"
+        "bd-4jju",
+        "bd-vkik"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -10026,7 +10154,8 @@
         "coding-standards/angular",
         "coding-standards/ruby",
         "coding-standards/dart",
-        "coding-standards/r"
+        "coding-standards/r",
+        "coding-standards/lua"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -10604,7 +10733,8 @@
         "bd-8li9",
         "bd-w1u9",
         "bd-4jju",
-        "bd-36ge"
+        "bd-36ge",
+        "bd-vkik"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10644,7 +10774,8 @@
         "coding-standards/angular",
         "coding-standards/ruby",
         "coding-standards/dart",
-        "coding-standards/r"
+        "coding-standards/r",
+        "coding-standards/lua"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -11296,7 +11427,8 @@
         "bd-jm6y",
         "bd-8li9",
         "bd-w1u9",
-        "bd-4jju"
+        "bd-4jju",
+        "bd-vkik"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -11316,7 +11448,8 @@
         "coding-standards/angular",
         "coding-standards/ruby",
         "coding-standards/dart",
-        "coding-standards/r"
+        "coding-standards/r",
+        "coding-standards/lua"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11360,7 +11493,8 @@
         "bd-jm6y",
         "bd-8li9",
         "bd-w1u9",
-        "bd-4jju"
+        "bd-4jju",
+        "bd-vkik"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -11380,7 +11514,8 @@
         "coding-standards/angular",
         "coding-standards/ruby",
         "coding-standards/dart",
-        "coding-standards/r"
+        "coding-standards/r",
+        "coding-standards/lua"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11875,7 +12010,8 @@
         "bd-ff0v",
         "bd-jm6y",
         "bd-w1u9",
-        "bd-4jju"
+        "bd-4jju",
+        "bd-vkik"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -11890,7 +12026,8 @@
         "powershell-coding-standards",
         "coding-standards/angular",
         "coding-standards/dart",
-        "coding-standards/r"
+        "coding-standards/r",
+        "coding-standards/lua"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12109,12 +12246,14 @@
         "bd-7u43",
         "bd-1d5q",
         "bd-c9cp",
-        "bd-4jju"
+        "bd-4jju",
+        "bd-vkik"
       ],
       "governedBy": [
         "automatic-module-context",
         "coding-standards/rust",
-        "coding-standards/r"
+        "coding-standards/r",
+        "coding-standards/lua"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12143,7 +12282,8 @@
         "bd-tfd8",
         "bd-km1j",
         "bd-c9cp",
-        "bd-4jju"
+        "bd-4jju",
+        "bd-vkik"
       ],
       "governedBy": [
         "automatic-module-context",
@@ -12219,13 +12359,15 @@
         "bd-c9cp",
         "bd-k0z6",
         "bd-xump",
-        "bd-4jju"
+        "bd-4jju",
+        "bd-vkik"
       ],
       "governedBy": [
         "automatic-module-context",
         "coding-standards/rust",
         "coding-standards/aws",
-        "coding-standards/r"
+        "coding-standards/r",
+        "coding-standards/lua"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12738,7 +12880,8 @@
         "bd-jm6y",
         "bd-8li9",
         "bd-w1u9",
-        "bd-4jju"
+        "bd-4jju",
+        "bd-vkik"
       ],
       "governedBy": [
         "coding-standards/django-standards",
@@ -12751,7 +12894,8 @@
         "terminal-manager",
         "coding-standards/ruby",
         "coding-standards/dart",
-        "coding-standards/r"
+        "coding-standards/r",
+        "coding-standards/lua"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -19423,14 +19567,16 @@
       "modifiedBy": [
         "bd-8li9",
         "bd-w1u9",
-        "bd-4jju"
+        "bd-4jju",
+        "bd-vkik"
       ],
       "governedBy": [
         "coding-standards/ruby",
         "terminal-manager",
         "coding-standards/dart",
         "coding-standards/r",
-        "automatic-module-context"
+        "automatic-module-context",
+        "coding-standards/lua"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -20497,6 +20643,371 @@
       "governedBy": [
         "coding-standards/r",
         "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/CHANGELOG.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/README.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/VERSION": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/examples/README.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/examples/catalog.lua": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/examples/cooperative_scheduler.lua": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/examples/safe_file_count.lua": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/examples/test_catalog.lua": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/metadata.json": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/module.json": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/rules/01-baselines-and-organization.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/rules/02-scope-functions-and-apis.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/rules/03-tables-collections-and-iteration.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/rules/04-modules-environments-and-metatables.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/rules/05-errors-and-resource-lifecycle.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/rules/06-coroutines-memory-and-performance.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/rules/07-security-and-untrusted-code.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/rules/08-testing-c-api-and-tooling.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lua/sources.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/lua-module.integration.test.ts": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/lua/spec.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-add-lua-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua",
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-add-lua-coding-standards/README.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua",
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-add-lua-coding-standards/design.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua",
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-add-lua-coding-standards/proposal.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua",
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-add-lua-coding-standards/specs/automatic-module-context/spec.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua",
+        "automatic-module-context",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-add-lua-coding-standards/specs/coding-standards/lua/spec.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua",
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-add-lua-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua",
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-add-lua-coding-standards/tasks.md": {
+      "createdBy": "bd-vkik",
+      "governedBy": [
+        "coding-standards/lua",
+        "terminal-manager",
+        "automatic-module-context"
       ],
       "rulesApplied": [
         "module-development.md",

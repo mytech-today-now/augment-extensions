@@ -183,6 +183,23 @@ augx show coding-standards/kotlin README.md
 
 See the [Kotlin module guide](augment-extensions/coding-standards/kotlin/README.md) for prerequisites, example commands, and platform limits. Linking supplies static guidance and does not install a Kotlin toolchain.
 
+### Lua Coding Standards
+- **Module**: `coding-standards/lua`
+- **Version**: 1.0.0
+- **Character Count**: 42,892
+- **Description**: Project-agnostic standard Lua 5.4 and 5.5 guidance for scope, tables, modules, errors, coroutines, security, embedding, testing, and performance, with separate LuaJIT compatibility notes.
+- **Contents**: Eight focused rules, synchronized metadata, official versioned references, and dependency-free examples targeting the Lua 5.4-compatible subset shared with Lua 5.5.
+- **Compatibility**: LuaJIT 2.1 is a separate compatibility track; Luau is outside scope. Consumer runtime and build configuration remain authoritative.
+
+**Usage**:
+```sh
+augx search lua
+augx link coding-standards/lua
+augx show coding-standards/lua README.md
+```
+
+See the [Lua module guide](augment-extensions/coding-standards/lua/README.md) for exact prerequisites and commands. Linking supplies static guidance and does not install or run a Lua runtime.
+
 ### Playwright Testing Standards
 - **Module**: `coding-standards/playwright`
 - **Version**: 1.0.0

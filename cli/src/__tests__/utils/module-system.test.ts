@@ -103,6 +103,19 @@ describe('validateProjectAgnostic', () => {
     );
   });
 
+  it('scans Lua source files for project-specific paths', () => {
+    withModuleFixture(
+      { 'examples/Sample.lua': 'local project_root = "C:\\Users\\alice\\project"\n' },
+      modulePath => {
+        const result = validateProjectAgnostic(modulePath);
+
+        expect(result.valid).toBe(true);
+        expect(result.errors).toEqual([]);
+        expect(result.warnings).toEqual(['Potential hardcoded path in Sample.lua: C:\\']);
+      }
+    );
+  });
+
   it('keeps markdown files clean when they do not contain project-specific content', () => {
     withModuleFixture(
       {
@@ -197,6 +210,31 @@ describe('validateProjectAgnostic', () => {
           'Potential project-specific URL in lookalike.md: https://style.tidyverse.org.attacker.example',
           'Potential project-specific URL in lookalike.R: https://cran.r-project.org.attacker.example'
         ]));
+      }
+    );
+  });
+
+  it('allows exact official Lua documentation hosts and warns about lookalike hosts in Lua files', () => {
+    withModuleFixture(
+      {
+        'docs/sources.md': [
+          'https://www.lua.org/manual/5.4/manual.html',
+          'https://luajit.org/extensions.html',
+          'https://luau.org/compatibility/'
+        ].join('\n'),
+        'docs/lookalike.md': 'https://www.lua.org.attacker.example/manual/\n',
+        'examples/lookalike.lua': 'local endpoint = "https://luajit.org.attacker.example/api"\n'
+      },
+      modulePath => {
+        const result = validateProjectAgnostic(modulePath);
+
+        expect(result.valid).toBe(true);
+        expect(result.errors).toEqual([]);
+        expect(result.warnings).toEqual(expect.arrayContaining([
+          'Potential project-specific URL in lookalike.md: https://www.lua.org.attacker.example',
+          'Potential project-specific URL in lookalike.lua: https://luajit.org.attacker.example'
+        ]));
+        expect(result.warnings).toHaveLength(2);
       }
     );
   });

@@ -1,0 +1,60 @@
+{
+  "name": "lua-standards",
+  "version": "1.0.0",
+  "displayName": "Lua Coding Standards",
+  "description": "Project-agnostic standard Lua 5.4 and 5.5 guidance for scope, tables, modules, errors, coroutines, security, embedding, testing, and performance, with separate LuaJIT compatibility notes.",
+  "type": "coding-standards",
+  "language": "lua",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "lua",
+    "lua-language",
+    "lua-programming",
+    "lua-standards",
+    "lua-5.4",
+    "lua-5.5",
+    "lua-modules",
+    "lua-c-api",
+    "lua-embedding",
+    "luajit",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "standardLua": "Guidance targets standard Lua 5.4 and 5.5. Examples use their common 5.4-compatible subset.",
+    "latestStableChecked": "Lua 5.5.1 released 2026-08-03 and Lua 5.4.9 released 2026-08-25; checked 2026-12-09.",
+    "luaJit": "Separate compatibility target. LuaJIT 2.1 is Lua 5.1 API and ABI compatible and includes selected 5.2 and later features plus its own extensions.",
+    "luau": "Out of scope. Luau is a distinct Lua-derived language with documented compatibility differences.",
+    "projectPolicy": "The consuming project's declared runtime versions, build options, and supported platforms remain authoritative."
+  },
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "examples/README.md",
+    "examples/catalog.lua",
+    "examples/cooperative_scheduler.lua",
+    "examples/safe_file_count.lua",
+    "examples/test_catalog.lua",
+    "metadata.json",
+    "module.json",
+    "rules/01-baselines-and-organization.md",
+    "rules/02-scope-functions-and-apis.md",
+    "rules/03-tables-collections-and-iteration.md",
+    "rules/04-modules-environments-and-metatables.md",
+    "rules/05-errors-and-resource-lifecycle.md",
+    "rules/06-coroutines-memory-and-performance.md",
+    "rules/07-security-and-untrusted-code.md",
+    "rules/08-testing-c-api-and-tooling.md",
+    "sources.md"
+  ],
+  "dependencies": [],
+  "augment": {
+    "minVersion": "1.0.0",
+    "characterCount": 42892,
+    "priority": "high",
+    "category": "coding-standards",
+    "language": "lua",
+    "autoLoad": false
+  }
+}

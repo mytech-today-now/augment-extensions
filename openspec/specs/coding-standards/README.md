@@ -48,6 +48,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Compatibility**: The consuming project's compiler, language/API versions, target, dependencies, and platform support remain authoritative. Android, Kotlin/JVM, and Kotlin Multiplatform guidance is conditional.
 - **Examples**: Dependency-free common and JVM examples plus a `kotlinx.coroutines` example with explicit prerequisites and commands.
 
+### [Lua Coding Standards](./lua/spec.md)
+- **Module**: `augment-extensions/coding-standards/lua/`
+- **Canonical ID**: `coding-standards/lua`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic standard Lua guidance for source organization, lexical scope, tables, modules, errors, resources, coroutines, security, testing, C API boundaries, and measured performance.
+- **Compatibility**: Targets standard Lua 5.4 and 5.5; examples use their common Lua 5.4-compatible subset. LuaJIT 2.1 is a separate optional track, and Luau is outside scope.
+- **Examples**: Dependency-free Lua examples for a validated catalog, command-line file counting, and cooperative coroutines, with exact local commands.
+
 ### [AWS Coding Standards](./aws/spec.md)
 - **Module**: `augment-extensions/coding-standards/aws/`
 - **Version**: 1.0.0

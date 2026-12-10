@@ -59,14 +59,14 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 
 #### Scenario: Browse all discovered coding standards
 
-- **GIVEN** the installed Augx package contains valid manifests for the 36 canonical modules listed in the search scenario
+- **GIVEN** the installed Augx package contains valid manifests for the 37 canonical modules listed in the search scenario
 - **WHEN** a user opens `Browse Coding Standards & Tools`
 - **THEN** the category list contains each canonical module for browsing and linking
 
 #### Scenario: Search and link every requested coding standard
 
-- **GIVEN** the installed Augx package contains all 36 requested module manifests
-- The canonical IDs are `coding-standards/angular`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/swift`, and `coding-standards/typescript`.
+- **GIVEN** the installed Augx package contains all 37 requested module manifests
+- The canonical IDs are `coding-standards/angular`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/swift`, and `coding-standards/typescript`.
 - **WHEN** a user searches for each canonical module ID and selects it for linking
 - **THEN** each module is linked under its canonical ID exactly once and unrelated existing links remain intact
 
@@ -102,7 +102,7 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 - **GIVEN** the Dart and other language or framework manifests are available
 - **WHEN** a user searches for `Dart`, `dart-standards`, `dart-sdk`, or another Dart-specific tag
 - **THEN** the Dart module is returned exactly once under `coding-standards/dart`
-- **AND** unrelated language and framework modules are not merged into the Dart result
+- **AND** unrelated languages and framework modules are not merged into the Dart result
 
 #### Scenario: Search distinguishes R from unrelated standards
 
@@ -116,4 +116,11 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 - **GIVEN** the Kotlin, Java, and Spring manifests are available
 - **WHEN** a user searches for `Kotlin`, `kotlin-standards`, `kotlin-lang`, or `kotlin-language`
 - **THEN** the Kotlin module is returned exactly once under `coding-standards/kotlin`
-- **AND** Java and Spring remain separate choices
+- **AND** Java and Spring remain separate coding-standards choices
+
+#### Scenario: Lua search finds the standard Lua module
+
+- **GIVEN** the standard Lua module manifest is available
+- **WHEN** a user searches for `Lua`, `lua-standards`, `lua-language`, or `coding-standards/lua`
+- **THEN** the result is the single `coding-standards/lua` module with its actual metadata and tags
+- **AND** an unrelated language search does not return the Lua module

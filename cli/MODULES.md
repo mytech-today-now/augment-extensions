@@ -393,6 +393,26 @@ augx link coding-standards/js
 augx link coding-standards/kotlin
 ```
 
+### Lua Coding Standards
+- **Module**: `coding-standards/lua`
+- **Version**: 1.0.0
+- **Character Count**: ~42,892
+- **Description**: Project-agnostic standard Lua 5.4 and 5.5 guidance for scope, tables, modules, errors, coroutines, security, embedding, testing, and performance, with separate LuaJIT compatibility notes.
+- **Contents**:
+  - 01 baselines and organization
+  - 02 scope functions and apis
+  - 03 tables collections and iteration
+  - 04 modules environments and metatables
+  - 05 errors and resource lifecycle
+  - 06 coroutines memory and performance
+  - 07 security and untrusted code
+  - 08 testing c api and tooling
+
+**Usage**:
+```bash
+augx link coding-standards/lua
+```
+
 ### Perl Coding Standards
 - **Module**: `coding-standards/perl`
 - **Version**: 1.0.0
@@ -1220,10 +1240,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 70
-- **Coding Standards**: 37
+- **Total Modules**: 71
+- **Coding Standards**: 38
 - **Domain Rules**: 23
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,709,956
+- **Total Character Count**: ~4,752,848

@@ -22,12 +22,13 @@ const dartId = 'coding-standards/dart';
 const kotlinId = 'coding-standards/kotlin';
 const assemblyId = 'coding-standards/assembly';
 const rId = 'coding-standards/r';
+const luaId = 'coding-standards/lua';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
-  cordovaId, dartId, kotlinId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
+  cordovaId, dartId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
   'coding-standards/django', 'coding-standards/fortran', fsharpId, 'coding-standards/go', googleCloudId,
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
   'coding-standards/js', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
@@ -293,6 +294,58 @@ async function verify(consumer, packageRoot) {
     }
     assert(!new RegExp('Module: ' + rId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z0-9._-])')
       .test(command(['search', 'Rust']).stdout));
+  });
+  const luaModule = discoverModules().find(module => module.fullName === luaId);
+  check('installed Lua metadata, compatibility, exact inventory, static assets, searches, and validation survive packaging', () => {
+    assert(luaModule, 'Packaged Lua coding standards module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(luaModule.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(luaModule.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'lua-standards');
+    assert.strictEqual(manifest.displayName, 'Lua Coding Standards');
+    assert.strictEqual(manifest.language, 'lua');
+    assert.strictEqual(manifest.framework, undefined);
+    assert.strictEqual(manifest.type, 'coding-standards');
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.deepStrictEqual(manifest.compatibility, metadata.compatibility);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.strictEqual(metadata.language, 'lua');
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(metadata.dependencies, manifest.dependencies);
+    assert.deepStrictEqual(metadata.files.rules.map(file => 'rules/' + file).sort(),
+      manifest.files.filter(file => file.startsWith('rules/')).sort());
+    assert.deepStrictEqual(metadata.files.examples.map(file => 'examples/' + file).sort(),
+      manifest.files.filter(file => file.startsWith('examples/')).sort());
+    assert.deepStrictEqual([
+      ...metadata.files.rules.map(file => 'rules/' + file),
+      ...metadata.files.examples.map(file => 'examples/' + file),
+      ...metadata.files.documentation,
+      ...metadata.files.metadata
+    ].sort(), manifest.files.slice().sort());
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(luaModule.path).sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(luaModule.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(luaModule.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    for (const file of manifest.files) assert(fs.statSync(path.join(luaModule.path, file)).isFile(), 'Unshipped Lua file: ' + file);
+    const assets = getGuiModuleAssets(luaModule);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    assert(command(['validate', luaId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', luaId, 'README.md', '--format', 'text']).stdout.includes('# Lua Coding Standards'));
+    assert(command(['show', luaId, 'rules/07-security-and-untrusted-code.md', '--format', 'text']).stdout.includes('secure sandbox'));
+    assert(command(['show', luaId, 'examples/catalog.lua', '--format', 'text']).stdout.includes('function Catalog.new(records)'));
+    const listed = JSON.parse(command(['list', '--json']).stdout);
+    assert.strictEqual(listed.filter(module => module.name === luaId).length, 1);
+    for (const query of [luaId, 'lua-standards', 'Lua Coding Standards', 'LuaJIT', 'lua-programming', 'lua-c-api']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + luaId), 'Packaged Lua search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + luaId).length - 1, 1, 'Lua search returned duplicate modules for ' + query);
+    }
+    assert(!command(['search', 'Fortran']).stdout.includes('Module: ' + luaId));
   });
   const csharpModule = discoverModules().find(module => module.fullName === expected[6]);
   assert(csharpModule, 'Packaged C# standards module was not discovered');
@@ -759,6 +812,40 @@ async function verify(consumer, packageRoot) {
       assert(content.length > 0, 'Empty packaged Kotlin GUI asset: ' + asset);
       assert(guiOutput.includes(content.slice(0, Math.min(content.length, 100))), 'GUI did not display packaged Kotlin asset: ' + asset);
     }
+  });
+  const packagedLua = discoverModules().find(module => module.fullName === luaId);
+  assert(packagedLua, 'Packaged Lua module disappeared before GUI browsing');
+  const packagedLuaAssets = getGuiModuleAssets(packagedLua);
+  const luaBeforeGui = read();
+  const luaGuiLogStart = logs.length;
+  await session([
+    { action: 'search' }, { searchTerm: 'Lua Coding Standards' }, { linkNow: false },
+    { viewDetails: true }, { moduleId: luaId }, { asset: 'README.md' },
+    { asset: 'rules/01-baselines-and-organization.md' }, { asset: 'examples/README.md' },
+    { asset: 'examples/catalog.lua' }, { asset: 'back' },
+    { action: 'search' }, { searchTerm: 'lua-standards' }, { linkNow: true },
+    { selectedModules: [luaId] }, { confirm: true },
+    { action: 'browse-modules' }, { moduleId: luaId },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed Lua GUI inspects static assets and links and unlinks while preserving project state', () => {
+    const luaGuiOutput = logs.slice(luaGuiLogStart).join('\n');
+    assert(packagedLua, 'Packaged Lua module is unavailable to GUI browsing');
+    assert(packagedLuaAssets.includes('README.md'));
+    assert(packagedLuaAssets.includes('rules/01-baselines-and-organization.md'));
+    assert(packagedLuaAssets.includes('examples/README.md'));
+    assert(packagedLuaAssets.includes('examples/catalog.lua'));
+    for (const text of ['ID: ' + luaId, 'Manifest name: lua-standards', '# Lua Coding Standards',
+      '# Project Baselines and Organization', 'function Catalog.new(records)',
+      'Linked version: 1.0.0', 'Cancelled.']) {
+      assert(luaGuiOutput.includes(text), 'Missing installed Lua GUI content: ' + text);
+    }
+    assert.deepStrictEqual(read().modules, luaBeforeGui.modules);
+    assert.deepStrictEqual(read().settings, luaBeforeGui.settings);
+    assert(!fs.existsSync(path.join(consumer, '.augx-decision')));
+    assert(!fs.existsSync(path.join(consumer, 'node_modules')));
   });
   for (const id of expected) {
     const module = discoverModules().find(m => m.fullName === id);
@@ -1461,6 +1548,7 @@ async function verify(consumer, packageRoot) {
     [fsharpId, 'Review src/Application.fsproj compile order.'],
     ['coding-standards/java', 'Review src/Client.java API design.'],
     ['coding-standards/jest', 'Review Jest fake timers and mocks.'],
+    [luaId, 'Review scripts/sync.lua input handling and error boundaries.'],
     ['coding-standards/playwright', 'Review Playwright locators and browser assertions.'],
     [rId, 'Review analysis/report.R transformations and missing values.'],
     [sqlId, 'Review src/reports/monthly_query.sql parameter binding and query plan.'],

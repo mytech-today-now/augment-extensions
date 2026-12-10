@@ -138,6 +138,12 @@ describe('automatic linked module rule refresh', () => {
     expect(_contextRefreshInternals.promptTerms('src/lib.rs').has('rust')).toBe(true);
   });
 
+  it.each(['.lua', '.LUA'])('recognizes Lua source suffix %s without treating unrelated source suffixes as Lua', (extension) => {
+    expect(_contextRefreshInternals.promptTerms(`scripts/sync${extension}`).has('lua')).toBe(true);
+    expect(_contextRefreshInternals.promptTerms('scripts/sync.luau').has('lua')).toBe(false);
+    expect(_contextRefreshInternals.promptTerms('scripts/sync.lua.txt').has('lua')).toBe(false);
+  });
+
   it.each(['.asm', '.s', '.S'])('maps Assembly source suffix %s to generic Assembly only', (extension) => {
     const terms = _contextRefreshInternals.promptTerms(`src/engine${extension}`);
     expect(terms.has('assembly')).toBe(true);
@@ -250,6 +256,7 @@ describe('automatic linked module rule refresh', () => {
     ['coding-standards/fortran', 'Review src/kernel.f90 numerical arrays.'],
     ['coding-standards/java', 'Review src/Client.java API design.'],
     ['coding-standards/jest', 'Review Jest fake timers and mocks.'],
+    ['coding-standards/lua', 'Review scripts/sync.lua input handling and error boundaries.'],
     ['coding-standards/playwright', 'Review Playwright locators and browser assertions.'],
     ['coding-standards/r', 'Review analysis/report.R transformations and missing values.'],
     ['coding-standards/rust', 'Review src/lib.rs ownership and error handling.'],

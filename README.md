@@ -2,11 +2,11 @@
 
 **Reusable, versioned AI coding guidance for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot.**
 
-[![Version](https://img.shields.io/badge/version-3.9.0-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.10.0-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
-[Quickstart](#quickstart) · [Module catalog](./modules.md) · [CLI reference](#cli-reference) · [FAQ](./docs/FAQ.md) · [Latest release](./CHANGELOG.md#373---2026-12-04) · [Contributing](./CONTRIBUTING.md) · [Support](https://github.com/mytech-today-now/augment-extensions/issues)
+[Quickstart](#quickstart) · [Module catalog](./modules.md) · [CLI reference](#cli-reference) · [FAQ](./docs/FAQ.md) · [Release notes](./CHANGELOG.md#3100---2026-12-09) · [Contributing](./CONTRIBUTING.md) · [Support](https://github.com/mytech-today-now/augment-extensions/issues)
 
 Augment Extensions is for developers and teams who want to keep project guidance in one source across supported AI coding tools. It combines a library of versioned coding standards, domain rules, workflows, and examples with the `augx` CLI.
 
@@ -15,11 +15,11 @@ Use `augx` to find modules, link them into projects, mirror individual modules i
 Four module categories exist:
 
 - **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, TypeScript.
-- **domain-rules** - subject-matter guidance independent of language. Currently shipped: AI Development, API Design, Database, Design (color), MCP, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with its own vendor and domain palettes.
+- **domain-rules** - subject-matter guidance independent of language. Currently shipped: AI Development, API Design, Database, Design (color), MCP, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
 - **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.
 
-Current version: **3.9.0**. The commit history after the published v3.7.3 release adds 15 coding-standards modules and the AI Development domain module, plus CLI, MCP, release-validation, and security improvements. See [Changes Since v3.7.3](#changes-since-v373) for an overview and the [3.7.3 release notes](CHANGELOG.md#373---2026-12-04) for the published baseline.
+Workspace version: **3.10.0**. Since the npm-published **3.9.0** package (source commit `0c31cd2`), this version adds the Provider Hub web-page style catalog to the visual-design module and includes a prompt for expanding it. See [What's New in 3.10.0](#whats-new-in-3100) for details and [Changes Through npm v3.9.0](#changes-through-npm-v390) for the previous package overview.
 
 The main-branch workflow plans a release for each unreleased commit and publishes its GitHub Release only after the exact candidate passes validation. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).
 
@@ -30,7 +30,9 @@ The main-branch workflow plans a release for each unreleased commit and publishe
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
-- [Changes Since v3.7.3](#changes-since-v373)
+- [What's New in 3.10.0](#whats-new-in-3100)
+- [Changes Through npm v3.9.0](#changes-through-npm-v390)
+- [What's New in 3.9.0](#whats-new-in-390)
 - [What's New in 3.7.5](#whats-new-in-375)
 - [What's New in 3.7.4](#whats-new-in-374)
 - [What's New in 3.7.3](#whats-new-in-373)
@@ -202,9 +204,14 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
 
-## Changes Since v3.7.3
+## What's New in 3.10.0
 
-This section summarizes the main user-facing changes in commits after the v3.7.3 tag. The release workflow processes those commits in order and publishes each candidate only after its platform and Node.js checks pass.
+- **Provider Hub web-page style catalog** adds typed style entries to the `visual-design` module. Each entry records pinned stylesheet sources, custom-property tokens, typography, interaction states, mode overrides, and interpreted design guidance. The API can list all entries or look them up by stable ID using strict, case-insensitive matching.
+- **Catalog expansion prompt** adds [`ai-prompts/increase-styles.md`](ai-prompts/increase-styles.md) with repository-grounded instructions for adding source-backed styles and examples.
+
+## Changes Through npm v3.9.0
+
+This cumulative overview covers the main user-facing changes included in the npm v3.9.0 package, built from source commit `0c31cd2`. Those changes were added after the v3.7.3 tag; see [What's New in 3.10.0](#whats-new-in-3100) for changes after the npm v3.9.0 baseline.
 
 ### New coding standards and domain guidance
 
@@ -233,6 +240,14 @@ This section summarizes the main user-facing changes in commits after the v3.7.3
 - Expand PowerShell Pester guidance and C# examples for .NET 10 and .NET 11, and release TypeScript standards 2.1.0.
 - Add ordered GitHub release candidates with exact-candidate validation and verified package assets, while keeping npm publication separate.
 - Remediate audited npm dependency issues and make offline RAG guidance abstain when retrieved evidence does not support an answer.
+
+### What's New in 3.9.0
+
+- Add scoped Assembly coding standards for x86-64 NASM, Linux ELF64, and the System V AMD64 ABI, with generic source-context aliases and offline C interoperability examples.
+- Plan ordered GitHub release candidates for unreleased main commits, validate each exact candidate across the supported Node.js and operating system matrix, and publish its validated package archive, checksum, and provenance after all candidates pass.
+- Add reusable coding-standards implementation prompts for AWS, Azure, Cordova, and TypeScript.
+- Retire local release scripts that stage broad working-tree changes or push release tags manually; keep npm registry publication separate from GitHub Releases.
+- Refresh cross-platform export snapshots to match the current workspace version and keep Jest-only suites out of the Vitest inventory.
 
 ### What's New in 3.7.5
 
@@ -367,7 +382,7 @@ A module is a directory under `augment-extensions/` with a `module.json` manifes
 Four module categories exist:
 
 - **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, Go, Google Cloud, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, TypeScript.
-- **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), MCP, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with its own vendor and domain palettes.
+- **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), MCP, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
 - **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.
 
@@ -1313,7 +1328,7 @@ The [Playwright Testing Standards](augment-extensions/coding-standards/playwrigh
 
 ### domain-rules
 
-`ai-development`, `api-design`, `database`, `design`, `mcp`, `security`, `seo-sales-marketing`, `software-architecture`, `wordpress`, `wordpress-plugin`, plus the sibling `visual-design/` tree of vendor and domain palettes.
+`ai-development`, `api-design`, `database`, `design`, `mcp`, `security`, `seo-sales-marketing`, `software-architecture`, `wordpress`, `wordpress-plugin`, plus the sibling `visual-design/` tree of vendor and domain palettes with its Provider Hub web-page style catalog.
 
 ### workflows
 

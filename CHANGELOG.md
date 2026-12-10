@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.0] - 2026-12-09
+
+### Added
+
+- Add a typed Provider Hub web-page style catalog to the visual-design module, with pinned stylesheet sources, stable IDs, structured token, typography, interaction, mode-override, and design-guidance data, plus strict case-insensitive lookup helpers.
+- Add an implementation prompt for expanding the web-page style catalog with source-grounded entries and examples.
+
+## [3.9.0] - 2026-12-09
+
 ### Added
 
 - Add scoped Assembly coding standards for x86-64 NASM, Linux ELF64, and the System V AMD64 ABI, with generic source-context aliases and offline C interoperability examples.

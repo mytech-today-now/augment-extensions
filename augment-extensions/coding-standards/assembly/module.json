@@ -69,7 +69,7 @@
   "dependencies": [],
   "augment": {
     "minVersion": "1.0.0",
-    "characterCount": 42306,
+    "characterCount": 42151,
     "priority": "high",
     "category": "coding-standards"
   },

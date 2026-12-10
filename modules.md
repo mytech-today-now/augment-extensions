@@ -37,7 +37,7 @@ augx link coding-standards/angular
 ### Assembly Coding Standards
 - **Module**: `coding-standards/assembly`
 - **Version**: 1.0.0
-- **Character Count**: ~42,306
+- **Character Count**: ~42,151
 - **Description**: Project-agnostic low-level guidance scoped to x86-64 NASM, Linux ELF64, and the System V AMD64 ABI.
 - **Contents**: Seven focused rules, synchronized metadata, official references, and offline C interoperability examples with explicit pointer and length contracts.
 

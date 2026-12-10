@@ -40,7 +40,7 @@ augx link coding-standards/angular
 ### Assembly Coding Standards
 - **Module**: `coding-standards/assembly`
 - **Version**: 1.0.0
-- **Character Count**: ~42,306
+- **Character Count**: ~42,151
 - **Description**: Project-agnostic low-level guidance with scoped x86-64 NASM, Linux ELF64, and System V AMD64 ABI examples.
 - **Contents**:
   - 01 portable engineering principles
@@ -1246,4 +1246,4 @@ augx link workflows/wordpress-plugin
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,752,848
+- **Total Character Count**: ~4,752,693

@@ -7018,6 +7018,21 @@
         "openspec/specs/automatic-module-context/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-mn3y": {
+      "title": "Create implementation prompt for web-page style catalog expansion",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "ai-prompts/increase-styles.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -10111,7 +10126,8 @@
         "bd-8li9",
         "bd-w1u9",
         "bd-4jju",
-        "bd-vkik"
+        "bd-vkik",
+        "bd-mn3y"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -10734,7 +10750,8 @@
         "bd-w1u9",
         "bd-4jju",
         "bd-36ge",
-        "bd-vkik"
+        "bd-vkik",
+        "bd-mn3y"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -21014,6 +21031,17 @@
         "no-em-dash.md",
         "character-count-management.md",
         "coordination-system.md"
+      ]
+    },
+    "ai-prompts/increase-styles.md": {
+      "createdBy": "bd-mn3y",
+      "modifiedBy": [
+        "bd-mn3y"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
       ]
     }
   }

@@ -132,6 +132,43 @@ describe('automatic linked module rule refresh', () => {
     expect(_contextRefreshInternals.promptTerms('src/lib.rst').has('rust')).toBe(false);
   });
 
+  it('selects Vue for SFC files while preserving JavaScript and TypeScript suffix behavior', () => {
+    const root = temporaryRoot('vue-suffix');
+    const vue = makeModule(root, 'coding-standards/vue', '1.0.0', {
+      'rules/vue.md': '# Vue Components\nVUE_RULE_CONTENT',
+    }, ['vue']);
+    const javascript = makeModule(root, 'coding-standards/javascript', '1.0.0', {
+      'rules/javascript.md': '# JavaScript Basics\nJAVASCRIPT_RULE_CONTENT',
+    }, ['javascript']);
+    const typescript = makeModule(root, 'coding-standards/typescript', '1.0.0', {
+      'rules/typescript.md': '# TypeScript Basics\nTYPESCRIPT_RULE_CONTENT',
+    }, ['typescript']);
+    const modules = [vue.module, javascript.module, typescript.module];
+    manifest(root, modules.map((module) => ({ name: module.fullName, version: '1.0.0' })));
+    const options = optionsFor(root, modules);
+
+    const vueResult = refreshContextForHost('codex', hookInput(
+      root, 'vue-suffix', 'UserPromptSubmit', 'Review src/components/SearchPanel.vue',
+    ), options);
+    expect(vueResult.modules.map((module) => module.id).sort()).toEqual([
+      'coding-standards/javascript',
+      'coding-standards/vue',
+    ]);
+    expect(vueResult.additionalContext).toContain('VUE_RULE_CONTENT');
+    expect(vueResult.additionalContext).toContain('JAVASCRIPT_RULE_CONTENT');
+    expect(vueResult.additionalContext).not.toContain('TYPESCRIPT_RULE_CONTENT');
+
+    const javascriptResult = refreshContextForHost('codex', hookInput(
+      root, 'javascript-suffix', 'UserPromptSubmit', 'Review src/bootstrap.js',
+    ), options);
+    expect(javascriptResult.modules.map((module) => module.id)).toEqual(['coding-standards/javascript']);
+
+    const typescriptResult = refreshContextForHost('codex', hookInput(
+      root, 'typescript-suffix', 'UserPromptSubmit', 'Review src/bootstrap.ts',
+    ), options);
+    expect(typescriptResult.modules.map((module) => module.id)).toEqual(['coding-standards/typescript']);
+  });
+
   it.each(['.R', '.r'])('recognizes R source suffix %s without treating ordinary R text as a language signal', (extension) => {
     expect(_contextRefreshInternals.promptTerms(`analysis/report${extension}`).has('r-language')).toBe(true);
     expect(_contextRefreshInternals.promptTerms('Review the report.').has('r-language')).toBe(false);

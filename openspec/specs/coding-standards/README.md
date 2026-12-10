@@ -56,6 +56,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Compatibility**: Targets standard Lua 5.4 and 5.5; examples use their common Lua 5.4-compatible subset. LuaJIT 2.1 is a separate optional track, and Luau is outside scope.
 - **Examples**: Dependency-free Lua examples for a validated catalog, command-line file counting, and cooperative coroutines, with exact local commands.
 
+### [Vue Coding Standards](./vue/spec.md)
+- **Module**: `augment-extensions/coding-standards/vue/`
+- **Canonical ID**: `coding-standards/vue`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic Vue guidance for SFCs, component contracts, TypeScript integration, reactivity, async flows, accessibility, security, rendering, SSR, testing, and maintenance.
+- **Compatibility**: The consumer's declared Vue, TypeScript, SFC compiler, runtime, build, test, and platform baselines remain authoritative. Nuxt, Pinia, Vue Router, and other ecosystem tools are conditional.
+- **Examples**: Static Vue 3.3+ component contract, lifecycle-aware search composable, and accessible async form examples for inspection and validation in a configured consumer project.
+
 ### [AWS Coding Standards](./aws/spec.md)
 - **Module**: `augment-extensions/coding-standards/aws/`
 - **Version**: 1.0.0

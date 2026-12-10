@@ -17,6 +17,7 @@ const aiDevelopmentId = 'domain-rules/ai-development';
 const pythonId = 'coding-standards/python';
 const pythonMlAiId = 'coding-standards/python-ml-ai';
 const angularId = 'coding-standards/angular';
+const vueId = 'coding-standards/vue';
 const rubyId = 'coding-standards/ruby';
 const dartId = 'coding-standards/dart';
 const kotlinId = 'coding-standards/kotlin';
@@ -25,7 +26,7 @@ const rId = 'coding-standards/r';
 const luaId = 'coding-standards/lua';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, vueId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -33,7 +34,7 @@ const requestedCodingStandards = [
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
   'coding-standards/js', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', rId, 'coding-standards/react',
-  rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, assemblyId
+  rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, vueId, assemblyId
 ];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
@@ -660,6 +661,7 @@ async function verify(consumer, packageRoot) {
       [expected[6], ['rules/async-and-concurrency.md', 'examples/CSharpExamples.csproj', 'examples/NuGet.Config', 'examples/Program.cs', 'examples/Verification.cs']],
       [pythonMlAiId, ['rules/03-data-preparation-and-splitting.md', 'examples/README.md', 'examples/tabular_pipeline.py', 'examples/llm_boundary.py']],
       [angularId, ['README.md', 'rules/04-state-signals-and-rxjs.md', 'examples/README.md', 'examples/search/catalog-api.service.ts', 'examples/search/catalog-search.component.html']],
+      [vueId, ['README.md', 'rules/02-component-contracts.md', 'examples/README.md', 'examples/SelectableList.vue', 'examples/use-search.ts', 'examples/AccessibleSearchForm.vue']],
       [rubyId, ['README.md', 'rules/08-security-and-process-boundaries.md', 'examples/README.md', 'examples/catalog.rb', 'examples/safe_line_count.rb']]
     ]) {
       const module = modules.find(m => m.fullName === id);
@@ -729,6 +731,63 @@ async function verify(consumer, packageRoot) {
     assert(command(['show', angularId, 'rules/07-security-and-dom-boundaries.md', '--format', 'text']).stdout.includes('bypassSecurityTrustHtml'));
     assert(command(['show', angularId, 'examples/search/catalog-search.component.html', '--format', 'text']).stdout.includes('role="status"'));
   });
+  check('installed Vue identity, compatibility, exact assets, aliases, and CLI validation survive packaging', () => {
+    const vue = discoverModules().find(module => module.fullName === vueId);
+    assert(vue, 'Packaged Vue coding standards module was not discoverable');
+    const vueManifest = JSON.parse(fs.readFileSync(path.join(vue.path, 'module.json'), 'utf8'));
+    const vueMetadata = JSON.parse(fs.readFileSync(path.join(vue.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(vueManifest.name, 'vue-standards');
+    assert.strictEqual(vueManifest.displayName, 'Vue Coding Standards');
+    assert.strictEqual(vueManifest.framework, 'vue');
+    assert.strictEqual(vueManifest.language, undefined);
+    assert.strictEqual(vueManifest.type, 'coding-standards');
+    assert.deepStrictEqual(vueManifest.dependencies, []);
+    assert.deepStrictEqual(vueManifest.compatibility, vueMetadata.compatibility);
+    assert.strictEqual(vueMetadata.name, vueManifest.name);
+    assert.strictEqual(vueMetadata.displayName, vueManifest.displayName);
+    assert.strictEqual(vueMetadata.description, vueManifest.description);
+    assert.strictEqual(vueMetadata.version, vueManifest.version);
+    assert.strictEqual(vueMetadata.type, vueManifest.type);
+    assert.strictEqual(vueMetadata.framework, 'vue');
+    assert.deepStrictEqual(vueMetadata.tags, vueManifest.tags);
+    assert.deepStrictEqual(vueMetadata.dependencies, vueManifest.dependencies);
+    assert.deepStrictEqual(vueManifest.files.slice().sort(), listModuleFiles(vue.path).sort());
+    assert.deepStrictEqual(vueMetadata.files.rules.map(file => 'rules/' + file).sort(),
+      vueManifest.files.filter(file => file.startsWith('rules/')).sort());
+    assert.deepStrictEqual(vueMetadata.files.examples.map(file => 'examples/' + file).sort(),
+      vueManifest.files.filter(file => file.startsWith('examples/')).sort());
+    assert.deepStrictEqual([
+      ...vueMetadata.files.rules.map(file => 'rules/' + file),
+      ...vueMetadata.files.examples.map(file => 'examples/' + file),
+      ...vueMetadata.files.documentation, ...vueMetadata.files.metadata
+    ].sort(), vueManifest.files.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(vue.path), vueManifest.augment.characterCount);
+    assert.strictEqual(vueMetadata.characterCount, vueManifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(vue.path, 'VERSION'), 'utf8').trim(), vueManifest.version);
+    for (const file of vueManifest.files) assert(fs.statSync(path.join(vue.path, file)).isFile(), `Unshipped Vue file: ${file}`);
+    const assets = getGuiModuleAssets(vue);
+    const declaredAssets = vueManifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    for (const asset of ['README.md', 'rules/02-component-contracts.md', 'rules/06-security-boundaries.md',
+      'examples/README.md', 'examples/SelectableList.vue', 'examples/use-search.ts', 'examples/AccessibleSearchForm.vue']) {
+      assert(assets.includes(asset), `Missing packaged Vue GUI asset ${asset}`);
+    }
+    assert(command(['validate', vueId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', vueId, 'README.md', '--format', 'text']).stdout.includes('# Vue Coding Standards'));
+    assert(command(['show', vueId, 'rules/06-security-boundaries.md', '--format', 'text']).stdout.includes('v-html'));
+    assert(command(['show', vueId, 'examples/AccessibleSearchForm.vue', '--format', 'text']).stdout.includes('role="status"'));
+    for (const query of ['Vue', 'vue.js', 'vuejs', 'vue-standards', 'vue-framework', 'vue-3', 'vue 3', 'vue-sfc', 'vue sfc', 'vue-composition-api']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${vueId}`), `Packaged Vue search missed ${query}`);
+      assert.strictEqual(result.split(`Module: ${vueId}`).length - 1, 1, `Vue search returned duplicates for ${query}`);
+      assert(!result.includes('Module: coding-standards/typescript'), `Vue search ${query} matched TypeScript unexpectedly`);
+      assert(!result.includes('Module: coding-standards/react'), `Vue search ${query} matched React unexpectedly`);
+    }
+    for (const query of ['JavaScript', 'TypeScript', 'React', 'Angular']) {
+      assert(!command(['search', query]).stdout.includes(`Module: ${vueId}`), `Vue appeared in unrelated search ${query}`);
+    }
+  });
   check('installed Ruby metadata, exact static assets, searches, and CLI validation survive packaging', () => {
     const rubyModules = discoverModules().filter(module => module.fullName === rubyId);
     assert.strictEqual(rubyModules.length, 1, 'Packaged Ruby ID must be discovered exactly once');
@@ -793,6 +852,43 @@ async function verify(consumer, packageRoot) {
     assert.deepStrictEqual([...browsedCodingStandardIds].sort(), [...requestedCodingStandards].sort());
     assert(logs.join('\n').includes('Manifest name: perl-standards'));
     assert(logs.join('\n').includes('# Perl Coding Standard'));
+  });
+  const packagedVue = discoverModules().find(module => module.fullName === vueId);
+  assert(packagedVue, 'Packaged Vue module disappeared before GUI browsing');
+  const packagedVueAssets = getGuiModuleAssets(packagedVue);
+  const vueBeforeGui = read();
+  const vueGuiLogStart = logs.length;
+  await session([
+    { action: 'search' }, { searchTerm: 'vue-standards' }, { linkNow: false },
+    { viewDetails: true }, { moduleId: vueId },
+    { asset: 'README.md' }, { asset: 'rules/06-security-boundaries.md' },
+    { asset: 'examples/README.md' }, { asset: 'examples/AccessibleSearchForm.vue' }, { asset: 'back' },
+    { action: 'search' }, { searchTerm: 'vue-sfc' }, { linkNow: true },
+    { selectedModules: [vueId] }, { confirm: false },
+    { action: 'search' }, { searchTerm: 'Vue' }, { linkNow: true },
+    { selectedModules: [vueId] }, { confirm: true },
+    { action: 'browse-modules' }, { moduleId: vueId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI searches, browses static Vue assets, and cancels, links, and unlinks while preserving project state', () => {
+    const vueGuiOutput = logs.slice(vueGuiLogStart).join('\n');
+    assert(packagedVueAssets.includes('README.md'));
+    assert(packagedVueAssets.includes('examples/README.md'));
+    assert(packagedVueAssets.includes('examples/AccessibleSearchForm.vue'));
+    for (const asset of ['README.md', 'rules/06-security-boundaries.md', 'examples/README.md', 'examples/AccessibleSearchForm.vue']) {
+      const content = fs.readFileSync(path.join(packagedVue.path, asset), 'utf8').trim();
+      assert(content.length > 0, `Empty packaged Vue GUI asset ${asset}`);
+      assert(vueGuiOutput.includes(content.slice(0, Math.min(content.length, 100))), `GUI did not display Vue asset ${asset}`);
+    }
+    for (const text of ['ID: ' + vueId, 'Manifest name: vue-standards', '# Vue Coding Standards', 'role="status"']) {
+      assert(vueGuiOutput.includes(text), `Installed GUI did not show ${text}`);
+    }
+    assert.deepStrictEqual(read(), vueBeforeGui, 'Vue GUI flow did not restore the original project config');
+    assert.deepStrictEqual(read().modules, vueBeforeGui.modules);
+    assert.strictEqual(read().settings.custom, true);
+    assert.strictEqual(fs.existsSync(path.join(consumer, 'node_modules')), false);
   });
   const packagedKotlin = discoverModules().find(module => module.fullName === kotlinId);
   assert(packagedKotlin, 'Packaged Kotlin module disappeared before GUI browsing');
@@ -1574,11 +1670,14 @@ async function verify(consumer, packageRoot) {
   console.log(JSON.stringify({ node: process.version, consumer, checks }));
 }
 
-async function verifyTarball(tarball, additionalNode) {
+async function verifyTarball(tarball, additionalNode, offline = false) {
   tarball = path.resolve(tarball);
   const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'augx GUI package '));
   const npm = resolveNpmCli();
-  const install = cp.spawnSync(process.execPath, [npm, 'install', '--prefix', workspace, tarball, '--ignore-scripts', '--no-audit', '--no-fund', '--offline=false', '--registry=https://registry.npmjs.org'], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 180000 });
+  const installArgs = ['install', '--prefix', workspace, tarball, '--ignore-scripts', '--no-audit', '--no-fund'];
+  if (offline) installArgs.push('--offline');
+  else installArgs.push('--offline=false', '--registry=https://registry.npmjs.org');
+  const install = cp.spawnSync(process.execPath, [npm, ...installArgs], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 180000 });
   assert.strictEqual(install.status, 0, install.stderr);
   const packageRoot = path.join(workspace, 'node_modules/@mytechtoday/augment-extensions');
   const results = [];
@@ -1603,8 +1702,10 @@ async function verifyTarball(tarball, additionalNode) {
 }
 
 async function main() {
-  if (process.argv[2] === '--consumer') return verify(path.resolve(process.argv[3]), path.resolve(process.argv[4]));
-  if (process.argv[2]) return verifyTarball(process.argv[2], process.argv[3]);
+  const offline = process.argv.includes('--offline');
+  const args = process.argv.slice(2).filter(argument => argument !== '--offline');
+  if (args[0] === '--consumer') return verify(path.resolve(args[1]), path.resolve(args[2]));
+  if (args[0]) return verifyTarball(args[0], args[1], offline);
 
   const packWorkspace = fs.mkdtempSync(path.join(os.tmpdir(), 'augx GUI tarball '));
   try {
@@ -1615,7 +1716,7 @@ async function main() {
     assert.strictEqual(packed.status, 0, `${packed.stdout}\n${packed.stderr}`);
     const metadata = JSON.parse(packed.stdout)[0];
     assert(metadata && typeof metadata.filename === 'string', 'npm pack did not return a tarball filename');
-    return await verifyTarball(path.join(packWorkspace, metadata.filename), process.argv[3]);
+    return await verifyTarball(path.join(packWorkspace, metadata.filename), args[1], offline);
   } finally {
     fs.rmSync(packWorkspace, { recursive: true, force: true });
   }

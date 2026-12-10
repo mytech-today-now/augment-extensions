@@ -114,7 +114,7 @@ const EXTENSION_TERMS: Record<string, string[]> = {
   '.js': ['javascript'], '.jsx': ['javascript', 'react'], '.lua': ['lua'], '.md': ['markdown'],
   '.php': ['php'], '.py': ['python'], '.q': ['q'], '.scss': ['css'], '.sh': ['bash'],
   '.r': ['r-language', 'base-r', 'r-programming'], '.rs': ['rust'], '.sql': ['sql', 'database'], '.swift': ['swift'], '.ts': ['typescript'], '.tsx': ['typescript', 'react'],
-  '.vue': ['javascript'], '.yaml': ['yaml'], '.yml': ['yaml'],
+  '.vue': ['javascript', 'vue'], '.yaml': ['yaml'], '.yml': ['yaml'],
 };
 
 function digest(value: string): string {

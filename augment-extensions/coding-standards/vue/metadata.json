@@ -1,0 +1,61 @@
+{
+  "version": "1.0.0",
+  "name": "vue-standards",
+  "displayName": "Vue Coding Standards",
+  "description": "Project-agnostic Vue framework guidance for SFCs, state tracking, component contracts, accessibility, security, rendering, and testing.",
+  "type": "coding-standards",
+  "framework": "vue",
+  "tags": [
+    "vue",
+    "vue.js",
+    "vuejs",
+    "vue-standards",
+    "vue-framework",
+    "vue-3",
+    "vue 3",
+    "vue-sfc",
+    "vue sfc",
+    "vue-single-file-components",
+    "vue-composition-api",
+    "vue-options-api",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "consumerBaselinePolicy": "No consumer version is imposed. Follow the project's configured Vue, TypeScript, SFC compiler, runtime, build, and test versions.",
+    "exampleBaseline": "Vue 3.3 or later SFCs with TypeScript supported by the consuming project's selected Vue toolchain.",
+    "optionalEcosystemTools": "Nuxt, Pinia, Vue Router, form libraries, UI kits, and test/build tools are conditional and are not module dependencies.",
+    "validation": "In a configured consumer project, run vue-tsc --noEmit -p tsconfig.json followed by the project's build and tests.",
+    "documentationChecked": "2026-12-10"
+  },
+  "dependencies": [],
+  "characterCount": 40919,
+  "lastUpdated": "2026-12-10",
+  "files": {
+    "rules": [
+      "01-baselines-and-sfc-boundaries.md",
+      "02-component-contracts.md",
+      "03-reactivity-and-lifecycle.md",
+      "04-state-routing-and-async-flows.md",
+      "05-accessibility-and-interaction.md",
+      "06-security-boundaries.md",
+      "07-performance-ssr-and-hydration.md",
+      "08-testing-and-maintenance.md"
+    ],
+    "examples": [
+      "README.md",
+      "AccessibleSearchForm.vue",
+      "SelectableList.vue",
+      "use-search.ts"
+    ],
+    "documentation": [
+      "CHANGELOG.md",
+      "README.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "metadata.json",
+      "module.json"
+    ]
+  }
+}

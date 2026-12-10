@@ -1,0 +1,61 @@
+{
+  "name": "vue-standards",
+  "version": "1.0.0",
+  "displayName": "Vue Coding Standards",
+  "description": "Project-agnostic Vue framework guidance for SFCs, state tracking, component contracts, accessibility, security, rendering, and testing.",
+  "type": "coding-standards",
+  "framework": "vue",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "vue",
+    "vue.js",
+    "vuejs",
+    "vue-standards",
+    "vue-framework",
+    "vue-3",
+    "vue 3",
+    "vue-sfc",
+    "vue sfc",
+    "vue-single-file-components",
+    "vue-composition-api",
+    "vue-options-api",
+    "coding-standards"
+  ],
+  "dependencies": [],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "examples/AccessibleSearchForm.vue",
+    "examples/README.md",
+    "examples/SelectableList.vue",
+    "examples/use-search.ts",
+    "metadata.json",
+    "module.json",
+    "rules/01-baselines-and-sfc-boundaries.md",
+    "rules/02-component-contracts.md",
+    "rules/03-reactivity-and-lifecycle.md",
+    "rules/04-state-routing-and-async-flows.md",
+    "rules/05-accessibility-and-interaction.md",
+    "rules/06-security-boundaries.md",
+    "rules/07-performance-ssr-and-hydration.md",
+    "rules/08-testing-and-maintenance.md",
+    "sources.md"
+  ],
+  "compatibility": {
+    "consumerBaselinePolicy": "No consumer version is imposed. Follow the project's configured Vue, TypeScript, SFC compiler, runtime, build, and test versions.",
+    "exampleBaseline": "Vue 3.3 or later SFCs with TypeScript supported by the consuming project's selected Vue toolchain.",
+    "optionalEcosystemTools": "Nuxt, Pinia, Vue Router, form libraries, UI kits, and test/build tools are conditional and are not module dependencies.",
+    "validation": "In a configured consumer project, run vue-tsc --noEmit -p tsconfig.json followed by the project's build and tests.",
+    "documentationChecked": "2026-12-10"
+  },
+  "augment": {
+    "minVersion": "1.0.0",
+    "characterCount": 40919,
+    "priority": "high",
+    "category": "coding-standards",
+    "framework": "vue",
+    "autoLoad": false
+  }
+}

@@ -497,6 +497,21 @@ augx link coding-standards/react
 augx link coding-standards/typescript
 ```
 
+### Vue Coding Standards
+- **Module**: `coding-standards/vue`
+- **Version**: 1.0.0
+- **Character Count**: 40,919 characters
+- **Description**: Project-agnostic Vue framework guidance for SFCs, state tracking, component contracts, accessibility, security, rendering, and testing.
+- **Contents**: Eight focused rules, official Vue and W3C references, and static component, lifecycle-aware composable, and accessible form examples. Consumer versions and optional ecosystem tools remain project-specific.
+
+**Usage**:
+```sh
+augx search Vue
+augx show coding-standards/vue
+augx link coding-standards/vue
+augx gui
+```
+
 ### PHP Coding Standards
 - **Module**: `coding-standards/php`
 - **Version**: 1.0.0
@@ -1290,11 +1305,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 65
-- **Coding Standards**: 32
+- **Total Modules**: 72
+- **Coding Standards**: 39
 - **Domain Rules**: 23
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~6,572,811
+- **Total Character Count**: ~6,905,086

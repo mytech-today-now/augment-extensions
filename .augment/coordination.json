@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-09",
+  "lastUpdated": "2026-12-10",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -245,7 +245,8 @@
         "bd-g9w6",
         "bd-hs81",
         "bd-fr1m",
-        "bd-vkik"
+        "bd-vkik",
+        "bd-vhe3"
       ],
       "relatedRules": [
         "module-development.md",
@@ -478,7 +479,14 @@
         "cli/src/commands/__tests__/assembly-module.integration.test.ts",
         "cli/src/commands/__tests__/lua-module.integration.test.ts",
         "openspec/changes/archive/2026-12-09-add-lua-coding-standards/specs/terminal-manager/spec.md",
-        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/README.md"
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/coding-standards/vue/spec.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/terminal-manager/spec.md"
       ],
       "dependencies": []
     },
@@ -964,7 +972,8 @@
         "bd-c9cp",
         "bd-4jju",
         "bd-fr1m",
-        "bd-vkik"
+        "bd-vkik",
+        "bd-vhe3"
       ],
       "relatedRules": [
         "module-development.md",
@@ -1094,7 +1103,14 @@
         "openspec/specs/coding-standards/r/spec.md",
         "openspec/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-09-add-lua-coding-standards/specs/automatic-module-context/spec.md",
-        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/README.md"
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/coding-standards/vue/spec.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/terminal-manager/spec.md"
       ],
       "dependencies": []
     },
@@ -2585,6 +2601,52 @@
         "openspec/changes/archive/2026-12-09-add-lua-coding-standards/tasks.md",
         "openspec/specs/coding-standards/lua/spec.md"
       ]
+    },
+    "coding-standards/vue": {
+      "path": "openspec/specs/coding-standards/vue/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-vhe3"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/coding-standards/vue/CHANGELOG.md",
+        "augment-extensions/coding-standards/vue/README.md",
+        "augment-extensions/coding-standards/vue/VERSION",
+        "augment-extensions/coding-standards/vue/examples/AccessibleSearchForm.vue",
+        "augment-extensions/coding-standards/vue/examples/README.md",
+        "augment-extensions/coding-standards/vue/examples/SelectableList.vue",
+        "augment-extensions/coding-standards/vue/examples/use-search.ts",
+        "augment-extensions/coding-standards/vue/metadata.json",
+        "augment-extensions/coding-standards/vue/module.json",
+        "augment-extensions/coding-standards/vue/rules/01-baselines-and-sfc-boundaries.md",
+        "augment-extensions/coding-standards/vue/rules/02-component-contracts.md",
+        "augment-extensions/coding-standards/vue/rules/03-reactivity-and-lifecycle.md",
+        "augment-extensions/coding-standards/vue/rules/04-state-routing-and-async-flows.md",
+        "augment-extensions/coding-standards/vue/rules/05-accessibility-and-interaction.md",
+        "augment-extensions/coding-standards/vue/rules/06-security-boundaries.md",
+        "augment-extensions/coding-standards/vue/rules/07-performance-ssr-and-hydration.md",
+        "augment-extensions/coding-standards/vue/rules/08-testing-and-maintenance.md",
+        "augment-extensions/coding-standards/vue/sources.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/vue-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/vue/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        ".gitattributes",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -7101,6 +7163,64 @@
         "ai-prompts/increase-styles.md"
       ],
       "dependencies": []
+    },
+    "bd-vhe3": {
+      "title": "Add Vue coding standards module and verify Augx integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/vue",
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/coding-standards/vue/CHANGELOG.md",
+        "augment-extensions/coding-standards/vue/README.md",
+        "augment-extensions/coding-standards/vue/VERSION",
+        "augment-extensions/coding-standards/vue/examples/AccessibleSearchForm.vue",
+        "augment-extensions/coding-standards/vue/examples/README.md",
+        "augment-extensions/coding-standards/vue/examples/SelectableList.vue",
+        "augment-extensions/coding-standards/vue/examples/use-search.ts",
+        "augment-extensions/coding-standards/vue/metadata.json",
+        "augment-extensions/coding-standards/vue/module.json",
+        "augment-extensions/coding-standards/vue/rules/01-baselines-and-sfc-boundaries.md",
+        "augment-extensions/coding-standards/vue/rules/02-component-contracts.md",
+        "augment-extensions/coding-standards/vue/rules/03-reactivity-and-lifecycle.md",
+        "augment-extensions/coding-standards/vue/rules/04-state-routing-and-async-flows.md",
+        "augment-extensions/coding-standards/vue/rules/05-accessibility-and-interaction.md",
+        "augment-extensions/coding-standards/vue/rules/06-security-boundaries.md",
+        "augment-extensions/coding-standards/vue/rules/07-performance-ssr-and-hydration.md",
+        "augment-extensions/coding-standards/vue/rules/08-testing-and-maintenance.md",
+        "augment-extensions/coding-standards/vue/sources.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/automatic-module-context.test.ts",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/coding-standards/vue/spec.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/terminal-manager/spec.md",
+        "cli/src/commands/__tests__/vue-module.integration.test.ts",
+        "openspec/specs/coding-standards/vue/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -8835,7 +8955,8 @@
         "bd-8li9",
         "bd-w1u9",
         "bd-4jju",
-        "bd-vkik"
+        "bd-vkik",
+        "bd-vhe3"
       ],
       "governedBy": [
         "terminal-manager",
@@ -8844,7 +8965,8 @@
         "coding-standards/angular",
         "coding-standards/ruby",
         "coding-standards/dart",
-        "coding-standards/r"
+        "coding-standards/r",
+        "coding-standards/vue"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -9057,7 +9179,8 @@
         "bd-8li9",
         "bd-w1u9",
         "bd-4jju",
-        "bd-vkik"
+        "bd-vkik",
+        "bd-vhe3"
       ],
       "governedBy": [
         "terminal-manager",
@@ -9068,7 +9191,8 @@
         "coding-standards/ruby",
         "coding-standards/dart",
         "coding-standards/r",
-        "coding-standards/lua"
+        "coding-standards/lua",
+        "coding-standards/vue"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -9170,7 +9294,8 @@
         "bd-8li9",
         "bd-w1u9",
         "bd-4jju",
-        "bd-vkik"
+        "bd-vkik",
+        "bd-vhe3"
       ],
       "governedBy": [
         "terminal-manager",
@@ -9187,7 +9312,8 @@
         "coding-standards/ruby",
         "coding-standards/dart",
         "coding-standards/r",
-        "coding-standards/lua"
+        "coding-standards/lua",
+        "coding-standards/vue"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10196,7 +10322,8 @@
         "bd-4jju",
         "bd-vkik",
         "bd-mn3y",
-        "bd-nlaj"
+        "bd-nlaj",
+        "bd-vhe3"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -10240,7 +10367,8 @@
         "coding-standards/ruby",
         "coding-standards/dart",
         "coding-standards/r",
-        "coding-standards/lua"
+        "coding-standards/lua",
+        "coding-standards/vue"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -10821,7 +10949,8 @@
         "bd-36ge",
         "bd-vkik",
         "bd-mn3y",
-        "bd-nlaj"
+        "bd-nlaj",
+        "bd-vhe3"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10862,7 +10991,8 @@
         "coding-standards/ruby",
         "coding-standards/dart",
         "coding-standards/r",
-        "coding-standards/lua"
+        "coding-standards/lua",
+        "coding-standards/vue"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -11708,7 +11838,8 @@
         "bd-w1u9",
         "bd-4jju",
         "bd-vkik",
-        "bd-nlaj"
+        "bd-nlaj",
+        "bd-vhe3"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -11729,7 +11860,8 @@
         "coding-standards/ruby",
         "coding-standards/dart",
         "coding-standards/r",
-        "coding-standards/lua"
+        "coding-standards/lua",
+        "coding-standards/vue"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11774,7 +11906,8 @@
         "bd-8li9",
         "bd-w1u9",
         "bd-4jju",
-        "bd-vkik"
+        "bd-vkik",
+        "bd-vhe3"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -11795,7 +11928,8 @@
         "coding-standards/ruby",
         "coding-standards/dart",
         "coding-standards/r",
-        "coding-standards/lua"
+        "coding-standards/lua",
+        "coding-standards/vue"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12291,7 +12425,8 @@
         "bd-jm6y",
         "bd-w1u9",
         "bd-4jju",
-        "bd-vkik"
+        "bd-vkik",
+        "bd-vhe3"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -12307,7 +12442,8 @@
         "coding-standards/angular",
         "coding-standards/dart",
         "coding-standards/r",
-        "coding-standards/lua"
+        "coding-standards/lua",
+        "coding-standards/vue"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12527,13 +12663,15 @@
         "bd-1d5q",
         "bd-c9cp",
         "bd-4jju",
-        "bd-vkik"
+        "bd-vkik",
+        "bd-vhe3"
       ],
       "governedBy": [
         "automatic-module-context",
         "coding-standards/rust",
         "coding-standards/r",
-        "coding-standards/lua"
+        "coding-standards/lua",
+        "coding-standards/vue"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12563,14 +12701,16 @@
         "bd-km1j",
         "bd-c9cp",
         "bd-4jju",
-        "bd-vkik"
+        "bd-vkik",
+        "bd-vhe3"
       ],
       "governedBy": [
         "automatic-module-context",
         "module-update-aggregate-outcome",
         "coding-standards/rust",
         "coding-standards/r",
-        "terminal-manager"
+        "terminal-manager",
+        "coding-standards/vue"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12640,14 +12780,16 @@
         "bd-k0z6",
         "bd-xump",
         "bd-4jju",
-        "bd-vkik"
+        "bd-vkik",
+        "bd-vhe3"
       ],
       "governedBy": [
         "automatic-module-context",
         "coding-standards/rust",
         "coding-standards/aws",
         "coding-standards/r",
-        "coding-standards/lua"
+        "coding-standards/lua",
+        "coding-standards/vue"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -13161,7 +13303,8 @@
         "bd-8li9",
         "bd-w1u9",
         "bd-4jju",
-        "bd-vkik"
+        "bd-vkik",
+        "bd-vhe3"
       ],
       "governedBy": [
         "coding-standards/django-standards",
@@ -13175,7 +13318,8 @@
         "coding-standards/ruby",
         "coding-standards/dart",
         "coding-standards/r",
-        "coding-standards/lua"
+        "coding-standards/lua",
+        "coding-standards/vue"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -19848,7 +19992,8 @@
         "bd-8li9",
         "bd-w1u9",
         "bd-4jju",
-        "bd-vkik"
+        "bd-vkik",
+        "bd-vhe3"
       ],
       "governedBy": [
         "coding-standards/ruby",
@@ -19856,7 +20001,8 @@
         "coding-standards/dart",
         "coding-standards/r",
         "automatic-module-context",
-        "coding-standards/lua"
+        "coding-standards/lua",
+        "coding-standards/vue"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -21305,6 +21451,440 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/vue/CHANGELOG.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/vue/README.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/vue/VERSION": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/vue/examples/AccessibleSearchForm.vue": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/vue/examples/README.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/vue/examples/SelectableList.vue": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/vue/examples/use-search.ts": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/vue/metadata.json": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/vue/module.json": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/vue/rules/01-baselines-and-sfc-boundaries.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/vue/rules/02-component-contracts.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/vue/rules/03-reactivity-and-lifecycle.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/vue/rules/04-state-routing-and-async-flows.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/vue/rules/05-accessibility-and-interaction.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/vue/rules/06-security-boundaries.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/vue/rules/07-performance-ssr-and-hydration.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/vue/rules/08-testing-and-maintenance.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/vue/sources.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/vue-module.integration.test.ts": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/vue/spec.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-add-vue-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-add-vue-coding-standards/proposal.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-add-vue-coding-standards/design.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-add-vue-coding-standards/tasks.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/automatic-module-context/spec.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/coding-standards/vue/spec.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-vhe3",
+      "modifiedBy": [
+        "bd-vhe3"
+      ],
+      "governedBy": [
+        "coding-standards/vue",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     }
   }

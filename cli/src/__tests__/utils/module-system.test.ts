@@ -160,6 +160,30 @@ describe('validateProjectAgnostic', () => {
     );
   });
 
+  it('allows exact official Vue and W3C documentation hosts but still warns about unknown and lookalike URLs', () => {
+    withModuleFixture(
+      {
+        'docs/sources.md': [
+          'https://vuejs.org/guide/best-practices/security.html',
+          'https://www.w3.org/WAI/tutorials/forms/labels/',
+          'https://unrecognized.example/project/'
+        ].join('\n'),
+        'docs/lookalike.md': 'https://vuejs.org.attacker.example/project/\n',
+      },
+      modulePath => {
+        const result = validateProjectAgnostic(modulePath);
+
+        expect(result.valid).toBe(true);
+        expect(result.errors).toEqual([]);
+        expect(result.warnings).toHaveLength(2);
+        expect(result.warnings).toEqual(expect.arrayContaining([
+          'Potential project-specific URL in sources.md: https://unrecognized.example',
+          'Potential project-specific URL in lookalike.md: https://vuejs.org.attacker.example'
+        ]));
+      }
+    );
+  });
+
   it('allows exact official Dart documentation and package hosts but warns about lookalikes', () => {
     withModuleFixture(
       {

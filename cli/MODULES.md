@@ -705,6 +705,26 @@ augx link coding-standards/swift
 augx link coding-standards/typescript
 ```
 
+### Vue Coding Standards
+- **Module**: `coding-standards/vue`
+- **Version**: 1.0.0
+- **Character Count**: ~40,919
+- **Description**: Project-agnostic Vue framework guidance for SFCs, state tracking, component contracts, accessibility, security, rendering, and testing.
+- **Contents**:
+  - 01 baselines and sfc boundaries
+  - 02 component contracts
+  - 03 reactivity and lifecycle
+  - 04 state routing and async flows
+  - 05 accessibility and interaction
+  - 06 security boundaries
+  - 07 performance ssr and hydration
+  - 08 testing and maintenance
+
+**Usage**:
+```bash
+augx link coding-standards/vue
+```
+
 ## Domain Rules
 
 ### AI Development
@@ -1069,9 +1089,9 @@ augx link domain-rules/wordpress-plugin
 
 ### Visual Design System
 - **Module**: `visual-design`
-- **Version**: 1.0.0
-- **Character Count**: ~296,675
-- **Description**: Design guidance, platform patterns, vendor palettes, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation.
+- **Version**: 1.1.0
+- **Character Count**: ~420,099
+- **Description**: Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation.
 - **Contents**:
   - Accessibility and color
   - Design practice
@@ -1240,10 +1260,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 71
-- **Coding Standards**: 38
+- **Total Modules**: 72
+- **Coding Standards**: 39
 - **Domain Rules**: 23
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,752,693
+- **Total Character Count**: ~4,917,036

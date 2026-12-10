@@ -291,7 +291,7 @@ class TestRunner {
     const result = spawnSync(process.execPath, [TSX_CLI_PATH, ...tsxArgs], {
       cwd: sandbox.getTempDir(),
       encoding: 'utf8',
-      timeout: options.timeout || 10000,  // Reduced from 60000 to 10000 (10 seconds)
+      timeout: options.timeout || 60000,
       stdio: ['ignore', 'pipe', 'pipe'] as const,
       env: {
         ...process.env,

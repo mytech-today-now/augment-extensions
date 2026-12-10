@@ -316,8 +316,9 @@ describe('Kotlin coding standards integration', () => {
     const generated = generateModulesCatalog();
     const cliCatalog = fs.readFileSync(path.join(repository, 'cli', 'MODULES.md'), 'utf8').replace(/\r\n/g, '\n');
     const curatedCatalog = fs.readFileSync(path.join(repository, 'modules.md'), 'utf8');
-    const delta = fs.readFileSync(path.join(repository, 'openspec/changes/add-kotlin-coding-standards/specs/coding-standards/kotlin/spec.md'), 'utf8');
-    const terminalDelta = fs.readFileSync(path.join(repository, 'openspec/changes/add-kotlin-coding-standards/specs/terminal-manager/spec.md'), 'utf8');
+    const changePath = 'openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/specs';
+    const delta = fs.readFileSync(path.join(repository, changePath, 'coding-standards/kotlin/spec.md'), 'utf8');
+    const terminalDelta = fs.readFileSync(path.join(repository, changePath, 'terminal-manager/spec.md'), 'utf8');
     const tick = String.fromCharCode(96);
 
     expect(cliCatalog).toBe(generated);

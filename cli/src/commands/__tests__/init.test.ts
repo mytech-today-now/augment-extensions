@@ -100,6 +100,7 @@ describe('Init Command', () => {
 
   it('falls back cleanly when prompt support is unavailable', async () => {
     mockFs.existsSync.mockReturnValue(true);
+    mockFs.readFileSync.mockReturnValue('Augment Extensions\n.augment/extensions.json');
     mockGetInteractivePrompt.mockResolvedValueOnce(null);
 
     await initCommand({});

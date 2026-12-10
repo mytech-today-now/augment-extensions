@@ -77,6 +77,7 @@ describe('Visual Design guidance contract', () => {
   });
 
   it('keeps the module discoverable and version-loadable through existing CLI mechanisms', () => {
+    const moduleMetadata = JSON.parse(fs.readFileSync(path.join(moduleRoot, 'module.json'), 'utf8'));
     const discovered = findModule('visual-design');
     expect(discovered?.fullName).toBe('visual-design');
     expect(discovered?.rules).toEqual(expect.arrayContaining([
@@ -86,8 +87,10 @@ describe('Visual Design guidance contract', () => {
       'platform-guidance.md'
     ]));
 
-    const loaded = new ModuleLoader().load(moduleRoot, { version: '1.0.0', useCache: false });
-    expect(loaded?.version).toBe('1.0.0');
+    const version = fs.readFileSync(path.join(moduleRoot, 'VERSION'), 'utf8').trim();
+    expect(moduleMetadata.version).toBe(version);
+    const loaded = new ModuleLoader().load(moduleRoot, { version, useCache: false });
+    expect(loaded?.version).toBe(version);
     expect(loaded?.module.metadata.name).toBe('visual-design');
   });
 
@@ -97,6 +100,20 @@ describe('Visual Design guidance contract', () => {
 
   it('keeps declared core, vendor, and domain file references available', () => {
     const moduleMetadata = JSON.parse(fs.readFileSync(path.join(moduleRoot, 'module.json'), 'utf8'));
+    const sidecarMetadata = JSON.parse(fs.readFileSync(path.join(moduleRoot, 'metadata.json'), 'utf8'));
+    expect(moduleMetadata.contents.vendors['web-page-styles']).toEqual([
+      'google-modern.ts',
+      'microsoft-fluent.ts',
+      'amazon-cloudscape.ts'
+    ]);
+    expect(moduleMetadata.contents.domains['web-page-styles']).toEqual(['web-page-style-catalog.ts']);
+    expect(sidecarMetadata.version).toBe(moduleMetadata.version);
+    expect(sidecarMetadata.files.examples).toContain('web-page-styles.md');
+    expect(sidecarMetadata.files.domains['web-page-styles']).toEqual(moduleMetadata.contents.domains['web-page-styles']);
+    for (const relativePath of sidecarMetadata.files.domains['web-page-styles']) {
+      expect(fs.existsSync(path.join(moduleRoot, 'domains', 'web-page-styles', relativePath))).toBe(true);
+    }
+    expect(fs.existsSync(path.join(moduleRoot, 'examples', 'web-page-styles.md'))).toBe(true);
     for (const relativePath of moduleMetadata.contents.core) {
       expect(fs.existsSync(path.join(moduleRoot, relativePath))).toBe(true);
     }

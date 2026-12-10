@@ -43,6 +43,7 @@ visual-design/
 ├── scripts/                    # Guidance manifest validator
 ├── domains/
 │   ├── web-page-styles/
+│   │   ├── web-page-style-catalog.ts # 41 Provider Hub web-page style references
 │   │   ├── google-modern.ts    # Material 3 Expressive
 │   │   ├── microsoft-fluent.ts # Fluent 2
 │   │   └── amazon-cloudscape.ts# Cloudscape + amazon.com
@@ -66,9 +67,33 @@ visual-design/
     ├── README.md               # Examples overview
     ├── basic-usage.md          # Getting started
     ├── domain-workflows.md     # Domain-specific workflows
+    ├── web-page-styles.md      # Source-based web-page style catalog
     ├── vendor-comparison.md    # Vendor style comparison
     └── ai-prompt-generation.md # AI prompt examples
 ```
+
+## Web-Page Style Catalog
+
+The separate web-page style catalog provides 41 source IDs from the [Provider Hub CSS at revision d89081f](https://github.com/mytech-today-now/providers-with-style/blob/d89081fd67cb13532b57981b87fd587adcd5a9dc/public/provider-hub.css). Its token values and declared interaction or mode states are curated from that stylesheet. Layout and component cues are labeled design interpretation. The catalog does not add these entries to the Google, Microsoft, and Amazon vendor registry.
+
+```typescript
+import {
+  getAllWebPageStyles,
+  selectWebPageStyle,
+  WEB_PAGE_STYLE_SOURCE
+} from './domains/web-page-styles/web-page-style-catalog';
+
+const availableIds = getAllWebPageStyles().map(style => style.id);
+const selected = selectWebPageStyle('material-you');
+
+if (selected) {
+  console.log(selected.guidance.direction, selected.sourceTokens['--accent']);
+}
+
+console.log(WEB_PAGE_STYLE_SOURCE.revision, availableIds.length);
+```
+
+Lookup is case-insensitive and returns `undefined` for unknown or malformed IDs. It never falls back to a vendor style. See [the catalog example](examples/web-page-styles.md) for the API and evidence fields.
 
 ## Vendor Priority Order
 
@@ -102,6 +127,7 @@ augx show visual-design
 
 # View specific vendor style
 augx show visual-design domains/web-page-styles/google-modern.ts
+augx show visual-design domains/web-page-styles/web-page-style-catalog.ts
 ```
 
 ## Usage
@@ -259,6 +285,7 @@ The `__tests__/` directory contains comprehensive test coverage:
 
 - **style-selector.test.ts**: Tests for vendor priority chain and fallback logic
 - **vendor-styles.test.ts**: Integration tests for all vendor design systems
+- **web-page-styles.test.ts**: Checks all 41 source IDs, grounded guidance, invalid lookups, immutability, and vendor isolation
 - **guidance-contract.test.ts**: Checks metadata references, module discovery, skill coverage, and responsive sweep planning
 - **scripts/validate-guidance.cjs**: Validates metadata paths and local guidance links
 - **README.md**: Test documentation and usage instructions

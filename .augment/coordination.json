@@ -2,6 +2,38 @@
   "version": "1.0.0",
   "lastUpdated": "2026-12-09",
   "specs": {
+    "visual-design/style-catalog": {
+      "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-nlaj"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "augment-extensions/visual-design/types.ts",
+        "augment-extensions/visual-design/domains/web-page-styles/web-page-style-catalog.ts",
+        "augment-extensions/visual-design/examples/web-page-styles.md",
+        "augment-extensions/visual-design/__tests__/web-page-styles.test.ts",
+        "augment-extensions/visual-design/__tests__/guidance-contract.test.ts",
+        "augment-extensions/visual-design/README.md",
+        "augment-extensions/visual-design/module.json",
+        "augment-extensions/visual-design/metadata.json",
+        "modules.md",
+        "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
+        "openspec/changes/archive/2026-12-09-web-page-style-catalog/specs/visual-design/style-catalog/spec.md",
+        "openspec/changes/archive/2026-12-09-web-page-style-catalog/design.md",
+        "openspec/changes/archive/2026-12-09-web-page-style-catalog/tasks.md",
+        "openspec/changes/archive/2026-12-09-web-page-style-catalog/.openspec.yaml",
+        "openspec/specs/visual-design/style-catalog/spec.md"
+      ],
+      "dependencies": []
+    },
     "first-chat-jev-check": {
       "path": "openspec/changes/first-chat-jev-check/proposal.md",
       "status": "active",
@@ -2556,6 +2588,42 @@
     }
   },
   "tasks": {
+    "bd-nlaj": {
+      "title": "Implement Provider Hub web-page style catalog",
+      "status": "closed",
+      "relatedSpecs": [
+        "visual-design/style-catalog"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "augment-extensions/visual-design/types.ts",
+        "augment-extensions/visual-design/domains/web-page-styles/web-page-style-catalog.ts",
+        "augment-extensions/visual-design/examples/web-page-styles.md",
+        "augment-extensions/visual-design/README.md",
+        "augment-extensions/visual-design/examples/README.md",
+        "augment-extensions/visual-design/__tests__/README.md",
+        "augment-extensions/visual-design/__tests__/web-page-styles.test.ts",
+        "augment-extensions/visual-design/__tests__/guidance-contract.test.ts",
+        "augment-extensions/visual-design/CHANGELOG.md",
+        "augment-extensions/visual-design/VERSION",
+        "augment-extensions/visual-design/module.json",
+        "augment-extensions/visual-design/metadata.json",
+        "modules.md",
+        "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
+        "openspec/changes/archive/2026-12-09-web-page-style-catalog/design.md",
+        "openspec/changes/archive/2026-12-09-web-page-style-catalog/tasks.md",
+        "openspec/changes/archive/2026-12-09-web-page-style-catalog/specs/visual-design/style-catalog/spec.md",
+        "openspec/changes/archive/2026-12-09-web-page-style-catalog/.openspec.yaml",
+        "openspec/specs/visual-design/style-catalog/spec.md"
+      ],
+      "dependencies": []
+    },
     "bd-nxjn": {
       "title": "Investigate module-search performance threshold repeatability",
       "status": "open",
@@ -10127,7 +10195,8 @@
         "bd-w1u9",
         "bd-4jju",
         "bd-vkik",
-        "bd-mn3y"
+        "bd-mn3y",
+        "bd-nlaj"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -10751,7 +10820,8 @@
         "bd-4jju",
         "bd-36ge",
         "bd-vkik",
-        "bd-mn3y"
+        "bd-mn3y",
+        "bd-nlaj"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10885,7 +10955,8 @@
     "augment-extensions/visual-design/metadata.json": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-6dd52bd3"
+        "bd-6dd52bd3",
+        "bd-nlaj"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10900,7 +10971,8 @@
     "augment-extensions/visual-design/module.json": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-6dd52bd3"
+        "bd-6dd52bd3",
+        "bd-nlaj"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10909,6 +10981,196 @@
       "rulesApplied": [
         "module-development.md",
         "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/visual-design/types.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-nlaj"
+      ],
+      "governedBy": [
+        "visual-design/style-catalog"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/visual-design/domains/web-page-styles/web-page-style-catalog.ts": {
+      "createdBy": "bd-nlaj",
+      "modifiedBy": [],
+      "governedBy": [
+        "visual-design/style-catalog"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/visual-design/examples/web-page-styles.md": {
+      "createdBy": "bd-nlaj",
+      "modifiedBy": [],
+      "governedBy": [
+        "visual-design/style-catalog"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/visual-design/__tests__/web-page-styles.test.ts": {
+      "createdBy": "bd-nlaj",
+      "modifiedBy": [],
+      "governedBy": [
+        "visual-design/style-catalog"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md": {
+      "createdBy": "bd-nlaj",
+      "modifiedBy": [],
+      "governedBy": [
+        "visual-design/style-catalog"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-web-page-style-catalog/.openspec.yaml": {
+      "createdBy": "bd-nlaj",
+      "modifiedBy": [],
+      "governedBy": [
+        "visual-design/style-catalog"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-web-page-style-catalog/design.md": {
+      "createdBy": "bd-nlaj",
+      "modifiedBy": [],
+      "governedBy": [
+        "visual-design/style-catalog"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-web-page-style-catalog/tasks.md": {
+      "createdBy": "bd-nlaj",
+      "modifiedBy": [],
+      "governedBy": [
+        "visual-design/style-catalog"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-09-web-page-style-catalog/specs/visual-design/style-catalog/spec.md": {
+      "createdBy": "bd-nlaj",
+      "modifiedBy": [],
+      "governedBy": [
+        "visual-design/style-catalog"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/specs/visual-design/style-catalog/spec.md": {
+      "createdBy": "bd-nlaj",
+      "modifiedBy": [],
+      "governedBy": [
+        "visual-design/style-catalog"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/visual-design/README.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-nlaj"
+      ],
+      "governedBy": [
+        "visual-design/style-catalog"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/visual-design/examples/README.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-nlaj"
+      ],
+      "governedBy": [
+        "visual-design/style-catalog"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/visual-design/__tests__/README.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-nlaj"
+      ],
+      "governedBy": [
+        "visual-design/style-catalog"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/visual-design/__tests__/guidance-contract.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-nlaj"
+      ],
+      "governedBy": [
+        "visual-design/style-catalog"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/visual-design/CHANGELOG.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-nlaj"
+      ],
+      "governedBy": [
+        "visual-design/style-catalog"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/visual-design/VERSION": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-nlaj"
+      ],
+      "governedBy": [
+        "visual-design/style-catalog"
+      ],
+      "rulesApplied": [
+        "module-development.md",
         "no-em-dash.md"
       ]
     },
@@ -11445,7 +11707,8 @@
         "bd-8li9",
         "bd-w1u9",
         "bd-4jju",
-        "bd-vkik"
+        "bd-vkik",
+        "bd-nlaj"
       ],
       "governedBy": [
         "augment-extensions/spec",

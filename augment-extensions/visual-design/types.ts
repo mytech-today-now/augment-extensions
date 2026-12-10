@@ -339,6 +339,134 @@ export interface DomainStyle {
 }
 
 // ============================================================================
+// Source-Grounded Web-Page Styles
+// ============================================================================
+
+export type WebPageStyleTokenName =
+  | '--accent'
+  | '--accent-2'
+  | '--accent-3'
+  | '--accent-4'
+  | '--accent-5'
+  | '--accent-6'
+  | '--bg'
+  | '--bg-alt'
+  | '--blotter-ink'
+  | '--blotter-paper'
+  | '--blotter-stamp-mask'
+  | '--blotter-stamp-radius'
+  | '--border'
+  | '--btn-shadow'
+  | '--card'
+  | '--chip-bg'
+  | '--chip-text'
+  | '--danger'
+  | '--field-bg'
+  | '--font'
+  | '--header-bg'
+  | '--header-fg'
+  | '--header-hover'
+  | '--link'
+  | '--modal-bg'
+  | '--muted'
+  | '--neo-hi'
+  | '--neo-lo'
+  | '--on-accent'
+  | '--on-accent-3'
+  | '--overlay'
+  | '--phos'
+  | '--phos-bloom'
+  | '--phos-bright'
+  | '--phos-dim'
+  | '--radius'
+  | '--radius-sm'
+  | '--resizer'
+  | '--screen'
+  | '--scrollbar-border'
+  | '--scrollbar-button-bg'
+  | '--scrollbar-corner'
+  | '--scrollbar-radius'
+  | '--scrollbar-size'
+  | '--scrollbar-thumb-active-bg'
+  | '--scrollbar-thumb-bg'
+  | '--scrollbar-thumb-hover-bg'
+  | '--scrollbar-track-bg'
+  | '--shadow'
+  | '--sidebar-bg'
+  | '--success'
+  | '--swiss-red'
+  | '--table-even'
+  | '--table-header'
+  | '--table-hover'
+  | '--text'
+  | '--warning-bg'
+  | '--warning-border'
+  | '--win31-dk'
+  | '--win31-face'
+  | '--win31-hi'
+  | '--win31-inset'
+  | '--win31-light'
+  | '--win31-raised'
+  | '--win31-shadow'
+  | '--win31-title';
+
+export interface WebPageStyleSourceTokens extends Readonly<Partial<Record<WebPageStyleTokenName, string>>> {
+  readonly '--bg': string;
+  readonly '--bg-alt': string;
+  readonly '--card': string;
+  readonly '--text': string;
+  readonly '--muted': string;
+  readonly '--accent': string;
+  readonly '--accent-2': string;
+  readonly '--accent-3': string;
+  readonly '--border': string;
+  readonly '--header-bg': string;
+  readonly '--success': string;
+  readonly '--danger': string;
+  readonly '--shadow': string;
+  readonly '--radius': string;
+  readonly '--radius-sm': string;
+  readonly '--font': string;
+}
+
+export type WebPageStyleMode = 'light' | 'dark' | 'system' | 'large' | 'minimized';
+
+export interface WebPageStyleInteractionEvidence {
+  readonly hover: readonly string[];
+  readonly active: readonly string[];
+  readonly focus: readonly string[];
+  readonly motion: readonly string[];
+}
+
+export interface WebPageStyleGuidance {
+  readonly direction: string;
+  readonly layoutCues: readonly [string, ...string[]];
+  readonly surfaceCues: readonly [string, ...string[]];
+  readonly componentCues: readonly [string, ...string[]];
+}
+
+export interface WebPageStyleTypography {
+  readonly fontFamily: string;
+  readonly letterSpacing?: string;
+}
+
+export interface WebPageStyle {
+  /** Canonical ID copied from the referenced stylesheet. */
+  readonly id: string;
+  readonly name: string;
+  /** Curated CSS custom properties from the pinned source revision. */
+  readonly sourceTokens: WebPageStyleSourceTokens;
+  /** Source font stack and any explicit root-level letter spacing. */
+  readonly typography: WebPageStyleTypography;
+  /** Actionable design interpretation based on the source rules. */
+  readonly guidance: WebPageStyleGuidance;
+  /** Theme-scoped hover, active, focus, and transition declarations without app selectors. */
+  readonly interaction: WebPageStyleInteractionEvidence;
+  /** Explicit style-specific mode selectors. Shared mode guidance is exported by the catalog. */
+  readonly modeOverrides: readonly WebPageStyleMode[];
+}
+
+// ============================================================================
 // Style Selector
 // ============================================================================
 

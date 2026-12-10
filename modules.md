@@ -799,14 +799,15 @@ augx link coding-standards/js
 
 ### Visual Design System
 - **Module**: `visual-design`
-- **Version**: 1.0.0
-- **Character Count**: ~302,930
-- **Description**: Design guidance, platform patterns, vendor palettes, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation.
+- **Version**: 1.1.0
+- **Character Count**: ~420,099
+- **Description**: Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation.
 - **Contents**:
   - Indexed design rules, progressive guidelines, and task skills
   - Basic, intermediate, and advanced guidance for general design, color, typography, and layout
   - Responsive validation from 256 through 7680 CSS pixels with breakpoint neighbors and orientation cases
   - Existing vendor style selection and domain design references
+  - A separate typed catalog for all 41 Provider Hub CSS web-page style IDs
 
 **Usage**:
 ```bash
@@ -1296,4 +1297,4 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~6,455,642
+- **Total Character Count**: ~6,572,811

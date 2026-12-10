@@ -1,8 +1,8 @@
 {
   "name": "visual-design",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "displayName": "Visual Design System",
-  "description": "Design guidance, platform patterns, vendor palettes, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation.",
+  "description": "Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation.",
   "type": "domain-rules",
   "tags": [
     "visual-design",
@@ -23,7 +23,7 @@
   "augment": {
     "inject": "on-demand",
     "priority": "medium",
-    "characterCount": 296675,
+    "characterCount": 420099,
     "contexts": [
       "design",
       "ui",
@@ -38,7 +38,7 @@
       "desktop"
     ]
   },
-  "characterCount": 296675,
+  "characterCount": 420099,
   "contents": {
     "core": [
       "VERSION",
@@ -54,6 +54,9 @@
       ]
     },
     "domains": {
+      "web-page-styles": [
+        "web-page-style-catalog.ts"
+      ],
       "other": [
         "website.ts",
         "web-app.ts",

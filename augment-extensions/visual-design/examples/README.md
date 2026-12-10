@@ -47,6 +47,11 @@ For task workflows, start with the module-local design brief, design review, and
 - Linux/Windows platform design
 - Motion Picture design
 
+### 9. Web-Page Style Catalog (`web-page-styles.md`)
+- List the 41 source-backed web-page styles
+- Select an exact style ID and handle unknown IDs
+- Separate stylesheet declarations from design interpretation
+
 ## How to Use These Examples
 
 1. **Read the example**: Each example is self-contained with context and goals
@@ -79,6 +84,9 @@ augx show visual-design/google-modern
 
 # 4. View specific domain
 augx show visual-design/website
+
+# 5. Read the source-based web-page style catalog
+augx show visual-design/examples/web-page-styles.md
 ```
 
 ## Testing Your Designs
@@ -95,5 +103,6 @@ Refer to `__tests__/` directory for:
 - **Core Design Elements**: `../visual-design-core.ts`
 - **Style Selector**: `../style-selector.ts`
 - **Vendor Styles**: `../domains/web-page-styles/`
+- **Web-Page Style Catalog**: `../domains/web-page-styles/web-page-style-catalog.ts`
 - **Domain Styles**: `../domains/other/`
 

@@ -2,6 +2,14 @@
 
 All notable changes to the Visual Design module will be documented in this file.
 
+## [1.1.0] - 2026-12-09
+
+### Added
+- Added a separate typed web-page style catalog with complete coverage of the 41 IDs in Provider Hub CSS revision `d89081fd67cb13532b57981b87fd587adcd5a9dc`.
+- Added curated source tokens, interaction and mode evidence, and individually actionable design interpretations for every catalog entry.
+- Added case-insensitive lookup and explicit `undefined` results for unknown IDs without changing vendor selection or fallback behavior.
+- Added catalog usage documentation and regression coverage for inventory, token validity, immutability, and vendor isolation.
+
 ## [1.0.0] - 2026-02-05
 
 ### Added

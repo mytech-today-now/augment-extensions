@@ -20,6 +20,14 @@ Integration tests for all vendor design systems:
 - **Amazon Cloudscape**: Color palette, typography, layout, motion, elevation, components
 - **Cross-vendor consistency**: Ensures all vendors implement required properties
 
+### `web-page-styles.test.ts`
+Checks the independent Provider Hub web-page style catalog:
+- Exact, unique coverage for all 41 IDs at the pinned CSS revision
+- Required source tokens, state evidence, and distinct actionable guidance
+- Valid CSS colors and dimensional tokens where provided
+- Case-insensitive lookup and explicit `undefined` results for invalid IDs
+- Frozen catalog data and isolation from vendor selection and fallback
+
 ## Running Tests
 
 Run the tests from the repository root with the dependencies in `package-lock.json` installed:
@@ -32,6 +40,7 @@ npm test -- --runInBand augment-extensions/visual-design/__tests__
 ```bash
 npm test -- --runInBand augment-extensions/visual-design/__tests__/style-selector.test.ts
 npm test -- --runInBand augment-extensions/visual-design/__tests__/vendor-styles.test.ts
+npm test -- --runInBand augment-extensions/visual-design/__tests__/web-page-styles.test.ts
 npm test -- --runInBand augment-extensions/visual-design/__tests__/guidance-contract.test.ts
 ```
 
@@ -50,6 +59,8 @@ The test suite covers:
 - ✅ Fallback logic for invalid vendors
 - ✅ Case-insensitive vendor matching
 - ✅ All vendor style implementations
+- ✅ All source-backed web-page style entries and lookup boundaries
+- ✅ Vendor registry and fallback remain independent of web-page style IDs
 - ✅ Cross-vendor consistency checks
 - ✅ Required properties validation
 - Guidance paths, indexes, local Markdown links, metadata synchronization, and CLI module discovery
@@ -67,6 +78,7 @@ The focused suite covers behavior in:
 - `domains/web-page-styles/google-modern.ts`
 - `domains/web-page-styles/microsoft-fluent.ts`
 - `domains/web-page-styles/amazon-cloudscape.ts`
+- `domains/web-page-styles/web-page-style-catalog.ts`
 
 ## Adding New Tests
 

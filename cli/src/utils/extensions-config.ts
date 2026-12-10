@@ -24,6 +24,65 @@ export interface LoadedExtensionsConfig {
   error?: string;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function validateExtensionsConfig(value: unknown): { config?: ExtensionsConfig; error?: string } {
+  if (!isRecord(value)) {
+    return { error: 'expected object in .augment/extensions.json' };
+  }
+
+  if (value.version !== undefined && typeof value.version !== 'string') {
+    return { error: 'config version must be a string when present' };
+  }
+
+  if (value.settings !== undefined && !isRecord(value.settings)) {
+    return { error: 'config settings must be an object when present' };
+  }
+
+  if (!Array.isArray(value.modules)) {
+    return { error: 'expected modules array in .augment/extensions.json' };
+  }
+
+  for (const [index, module] of value.modules.entries()) {
+    const recordNumber = index + 1;
+    if (!isRecord(module)) {
+      return { error: `invalid module record ${recordNumber}: expected an object` };
+    }
+
+    if (typeof module.name !== 'string' || module.name.trim() === '') {
+      return { error: `invalid module record ${recordNumber}: name must be a nonempty string` };
+    }
+
+    if (typeof module.version !== 'string' || module.version.trim() === '') {
+      return { error: `invalid module record ${recordNumber}: version must be a nonempty string` };
+    }
+
+    if (module.type !== undefined && typeof module.type !== 'string') {
+      return { error: `invalid module record ${recordNumber}: type must be a string when present` };
+    }
+
+    if (module.description !== undefined && typeof module.description !== 'string') {
+      return { error: `invalid module record ${recordNumber}: description must be a string when present` };
+    }
+
+    if (
+      module.pinnedAt !== undefined &&
+      (typeof module.pinnedAt !== 'string' || module.pinnedAt.trim() === '')
+    ) {
+      return { error: `invalid module record ${recordNumber}: pinnedAt must be a nonempty string when present` };
+    }
+  }
+
+  return {
+    config: {
+      ...value,
+      modules: value.modules as LinkedModuleRecord[]
+    }
+  };
+}
+
 /**
  * Resolve the nearest linked-module manifest without crossing a Git repository boundary.
  */
@@ -63,24 +122,21 @@ export function loadExtensionsConfig(projectRoot: string = process.cwd()): Loade
   }
 
   try {
-    const parsed = JSON.parse(fs.readFileSync(configPath, 'utf-8')) as ExtensionsConfig;
-
-    if (!Array.isArray(parsed.modules)) {
+    const parsed: unknown = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
+    const validation = validateExtensionsConfig(parsed);
+    if (!validation.config) {
       return {
         exists: true,
         valid: false,
         config: { modules: [] },
-        error: 'expected modules array in .augment/extensions.json'
+        error: validation.error
       };
     }
 
     return {
       exists: true,
       valid: true,
-      config: {
-        ...parsed,
-        modules: parsed.modules
-      }
+      config: validation.config
     };
   } catch (error) {
     return {
@@ -91,6 +147,34 @@ export function loadExtensionsConfig(projectRoot: string = process.cwd()): Loade
         ? 'invalid JSON in .augment/extensions.json'
         : error instanceof Error ? error.message : String(error)
     };
+  }
+}
+
+function writePinnedConfigAtomically(configPath: string, config: ExtensionsConfig): void {
+  const configDir = path.dirname(configPath);
+  if (!fs.existsSync(configDir)) {
+    fs.mkdirSync(configDir, { recursive: true });
+  }
+
+  const temporaryDirectory = fs.mkdtempSync(path.join(configDir, '.extensions-pin-'));
+  const temporaryPath = path.join(temporaryDirectory, path.basename(configPath));
+
+  try {
+    fs.writeFileSync(temporaryPath, JSON.stringify(config, null, 2), 'utf-8');
+    fs.renameSync(temporaryPath, configPath);
+  } catch (error) {
+    try {
+      fs.rmSync(temporaryDirectory, { recursive: true, force: true });
+    } catch {
+      // Keep the original config intact if temporary-file cleanup also fails.
+    }
+    throw error;
+  }
+
+  try {
+    fs.rmSync(temporaryDirectory, { recursive: true, force: true });
+  } catch {
+    // The config is committed; a leftover empty temporary directory is harmless.
   }
 }
 
@@ -111,28 +195,12 @@ export function pinModuleVersion(
   projectRoot: string = process.cwd()
 ): void {
   const configPath = getExtensionsConfigPath(projectRoot);
-  const configDir = path.dirname(configPath);
-
-  if (!fs.existsSync(configDir)) {
-    fs.mkdirSync(configDir, { recursive: true });
+  const loaded = loadExtensionsConfig(projectRoot);
+  if (!loaded.valid) {
+    throw new Error(`Invalid extensions config: ${loaded.error || 'unknown error'}`);
   }
 
-  let config: ExtensionsConfig = { modules: [] };
-
-  if (fs.existsSync(configPath)) {
-    try {
-      const parsed = JSON.parse(fs.readFileSync(configPath, 'utf-8')) as ExtensionsConfig;
-      if (Array.isArray(parsed.modules)) {
-        config = parsed;
-      }
-    } catch {
-      config = { modules: [] };
-    }
-  }
-
-  if (!Array.isArray(config.modules)) {
-    config.modules = [];
-  }
+  const config = loaded.config;
 
   const existingIndex = config.modules.findIndex((module) => module.name === moduleName);
   const pinnedAt = new Date().toISOString();
@@ -152,5 +220,5 @@ export function pinModuleVersion(
     });
   }
 
-  fs.writeFileSync(configPath, JSON.stringify(config, null, 2), 'utf-8');
+  writePinnedConfigAtomically(configPath, config);
 }

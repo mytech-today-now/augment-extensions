@@ -247,7 +247,8 @@
         "bd-fr1m",
         "bd-vkik",
         "bd-vhe3",
-        "bd-owd6"
+        "bd-owd6",
+        "bd-dhqc"
       ],
       "relatedRules": [
         "module-development.md",
@@ -513,7 +514,9 @@
         "augment-extensions/coding-standards/nextjs/sources.md",
         "cli/src/commands/__tests__/nextjs-module.integration.test.ts",
         "openspec/specs/coding-standards/nextjs/spec.md",
-        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/terminal-manager/spec.md"
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/terminal-manager/spec.md",
+        "tests/unit/commands/module-management.test.ts",
+        "tests/unit/utils/extensions-config.test.ts"
       ],
       "dependencies": []
     },
@@ -7370,6 +7373,26 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-dhqc": {
+      "title": "Pinning malformed extensions config must fail closed",
+      "status": "closed",
+      "relatedSpecs": [
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/extensions-config.ts",
+        "tests/unit/commands/module-management.test.ts",
+        "tests/unit/utils/extensions-config.test.ts"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -8747,14 +8770,16 @@
     "cli/src/utils/extensions-config.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-m83j"
+        "bd-m83j",
+        "bd-dhqc"
       ],
       "governedBy": [
         "terminal-manager"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     },
     ".beads/config.yaml": {
@@ -10478,7 +10503,8 @@
         "bd-mn3y",
         "bd-nlaj",
         "bd-vhe3",
-        "bd-owd6"
+        "bd-owd6",
+        "bd-dhqc"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -11107,7 +11133,8 @@
         "bd-mn3y",
         "bd-nlaj",
         "bd-vhe3",
-        "bd-owd6"
+        "bd-owd6",
+        "bd-dhqc"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -14935,11 +14962,13 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-be3e",
-        "bd-tfd8"
+        "bd-tfd8",
+        "bd-dhqc"
       ],
       "governedBy": [
         "cli-upgrade",
-        "automatic-module-context"
+        "automatic-module-context",
+        "terminal-manager"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -22520,6 +22549,20 @@
         "module-development.md",
         "no-em-dash.md",
         "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "tests/unit/utils/extensions-config.test.ts": {
+      "createdBy": "bd-dhqc",
+      "modifiedBy": [
+        "bd-dhqc"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     }

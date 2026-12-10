@@ -513,6 +513,21 @@ describe('module management commands', () => {
       expect(readOutput()).toContain(`Pinning ${module.fullName} to version 1.2.3`);
       expect(readOutput()).toContain(`✓ Pinned ${module.fullName} to v1.2.3`);
     });
+
+    it('fails without reporting a saved pin when the config is malformed', async () => {
+      const project = await testEnv.createProject();
+      const module = await seedVersionedModule('pin-malformed-target', '2.0.0');
+      const originalBytes = '{"version":"1.0.0","modules":[broken';
+      await writeFile(project.configPath, originalBytes);
+      process.chdir(project.path);
+
+      await expect(pinCommand(module.fullName, '1.2.3')).rejects.toThrow('process.exit(1)');
+
+      expect(exitSpy).toHaveBeenCalledWith(1);
+      expect(await readFile(project.configPath, 'utf-8')).toBe(originalBytes);
+      expect(readOutput()).toContain('Error pinning module:');
+      expect(readOutput()).not.toContain(`✓ Pinned ${module.fullName}`);
+    });
   });
 
   describe('checkUpdatesCommand', () => {
@@ -578,6 +593,23 @@ describe('module management commands', () => {
           pinnedAt: expect.any(String)
         })
       );
+    });
+
+    it('fails without reporting a saved pin when --pin sees malformed config', async () => {
+      const project = await testEnv.createProject();
+      const module = await seedVersionedModule('use-malformed-target', '2.0.0');
+      const originalBytes = '{"version":"1.0.0","modules":[broken';
+      await writeFile(project.configPath, originalBytes);
+      process.chdir(project.path);
+
+      await expect(useCommand(module.fullName, { version: '2.0.0', pin: true }))
+        .rejects.toThrow('process.exit(1)');
+
+      expect(exitSpy).toHaveBeenCalledWith(1);
+      expect(await readFile(project.configPath, 'utf-8')).toBe(originalBytes);
+      expect(readOutput()).toContain('Error using module:');
+      expect(readOutput()).not.toContain('Successfully loaded');
+      expect(readOutput()).not.toContain('Version pinned to config');
     });
 
     it('keeps upgradeCommand dry-run behavior intact', async () => {

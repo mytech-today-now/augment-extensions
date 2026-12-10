@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en" data-report-style="basic" data-color-mode="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Kyle Rode, myTech.Today">
+<meta name="generator" content="myTech.Today prompt-refined report workflow">
+<meta name="report-repository" content="@mytechtoday/augment-extensions">
+<meta name="report-repository-url" content="https://github.com/mytech-today-now/augment-extensions">
+<meta name="report-repository-author" content="myTech.Today">
+<meta name="description" content="Evidence-based reliability and security pre-mortem for Augment Extensions.">
+<title>Augment Extensions pre-mortem - 2026-12-10-11-38-27</title>
+<link rel="stylesheet" href="https://mytech.today/tools/m/config/prompts/style.css">
+</head>
+<body>
+<header class="report-header">
+<div class="report-heading">
+<p class="eyebrow">Repository reliability review</p>
+<h1 class="report-title">Augment Extensions: pre-mortem and remediation brief</h1>
+<p class="report-deck">A source-grounded review of failure modes that could undermine task state, configuration safety, cross-platform guidance, and release expectations.</p>
+</div>
+<dl class="report-meta">
+<div><dt>Report author</dt><dd>Kyle Rode, myTech.Today</dd></div>
+<div><dt>Workflow</dt><dd>myTech.Today prompt-refined report workflow</dd></div>
+<div><dt>Reviewed repository</dt><dd>@mytechtoday/augment-extensions</dd></div>
+<div><dt>Repository URL</dt><dd><a href="https://github.com/mytech-today-now/augment-extensions">github.com/mytech-today-now/augment-extensions</a></dd></div>
+<div><dt>Branch and revision</dt><dd><code>main</code> at <code>7584d63aeb7db7d6941fe3f0bfdbc47d779ea660</code></dd></div>
+<div><dt>Project author</dt><dd>myTech.Today, from the <code>package.json</code> author field</dd></div>
+<div><dt>Repository owner account</dt><dd><code>mytech-today-now</code>, from the Git remote namespace; this is not treated as authorship evidence</dd></div>
+<div><dt>Most recent commit author</dt><dd>Kyle Rode, commit <code>7584d63</code>; commit authorship is not treated as project authorship</dd></div>
+<div><dt>Review timestamp</dt><dd>2026-12-10 11:38:27 -06:00 America/Chicago</dd></div>
+<div><dt>Workspace state</dt><dd>One uncommitted change to <code>README.md</code> was present and preserved. It was not used to score findings.</dd></div>
+</dl>
+<section class="report-attribution" aria-labelledby="reviewed-project-heading">
+<h2 id="reviewed-project-heading">Reviewed project attribution</h2>
+<p><strong>Project author:</strong> myTech.Today, supported by the author field in <code>package.json</code>. The Git remote namespace identifies the repository account as <code>mytech-today-now</code>. The latest commit author is reported separately and is not used to infer project authorship.</p>
+<p><strong>Report author:</strong> Kyle Rode, using myTech.Today's prompt-refined report workflow.</p>
+</section>
+<section class="company-profile" aria-labelledby="company-profile-heading">
+<h2 id="company-profile-heading">About myTech.Today</h2>
+<p>myTech.Today is a Midwestern technology company.</p>
+<div class="company-info-grid">
+<section class="company-info-card" aria-labelledby="company-services-heading">
+<h3 id="company-services-heading">Our Services</h3>
+<ul class="company-services"><li>IT Consulting and Support</li><li>Custom PowerShell Automation and Scripting</li><li>Infrastructure Optimization and System Administration</li><li>Cloud Integration (Azure, AWS, GCS, Microsoft 365)</li><li>Network Design and Management</li><li>Cybersecurity and Compliance Solutions</li><li>Database Management and Custom Development</li><li>System Setup, Upgrades, and Troubleshooting</li><li>Virus and Spyware Removal</li><li>Hardware Procurement, Installation, and Configuration</li></ul>
+<h3>Service Area</h3>
+<ul><li>Omaha, NE</li><li>Lincoln, NE</li></ul>
+</section>
+<section class="company-info-card" aria-labelledby="why-choose-heading">
+<h3 id="why-choose-heading">Why Choose myTech.Today?</h3>
+<ul><li>20+ years of IT consulting and software development experience</li><li>Personalized service to 190+ satisfied clients</li><li>5-star review rating with consistent 24-hour solution delivery</li><li>Payment-upon-success terms available</li><li>Expertise in Windows automation, PowerShell scripting, and system optimization</li></ul>
+<h3>Contact Information</h3>
+<ul>
+<li><a href="mailto:sales@mytech.today">sales@mytech.today</a></li>
+<li><a href="mailto:support@mytech.today">support@mytech.today</a></li>
+<li><a href="https://mytech.today">mytech.today</a></li>
+<li><a href="https://github.com/mytech-today-now">@mytech-today-now</a></li>
+<li><a href="https://linkedin.com/in/kylerode">linkedin.com/in/kylerode</a></li>
+</ul>
+</section>
+</div>
+</section>
+<fieldset class="report-preferences" data-report-preferences disabled>
+<legend>Report appearance</legend>
+<label for="report-style-control">Style</label>
+<select id="report-style-control" data-report-style-control disabled>
+<option value="basic" selected>Basic</option>
+<option value="minimal">Minimal</option>
+<option value="full">Full &amp; complete style</option>
+</select>
+<label for="color-mode-control">Color mode</label>
+<select id="color-mode-control" data-color-mode-control disabled>
+<option value="system" selected>System</option>
+<option value="light">Light</option>
+<option value="dark">Dark</option>
+</select>
+<p class="preferences-status" data-preferences-status role="status" aria-live="polite">JavaScript has not initialized appearance controls. A persistent message means the shared script did not complete initialization.</p>
+<p class="issue-progress-storage-status" data-issue-progress-status role="status" aria-live="polite">JavaScript has not initialized issue progress controls. A persistent message means the shared script did not complete initialization.</p>
+<noscript>JavaScript is disabled. This report uses Basic styling and the system color preference when the shared stylesheet is available. Copy and progress controls require JavaScript. Report text remains available below.</noscript>
+</fieldset>
+</header>
+<main class="report-main">
+<section class="report-summary" aria-labelledby="summary-heading">
+<h2 id="summary-heading">Executive summary</h2>
+<p>This review found 20 distinct, actionable risks across local initialization, secret handling, configuration persistence, module lifecycle operations, generated guidance, MCP transport, and cross-platform file watching. Fifteen findings are marked Core and five are Additional. Most have bounded triggers or require a specific command, platform, or failure condition.</p>
+<p><strong>Severity quota conflict:</strong> the request called for 15 findings classified as Priority P1 and Severity 1. The inspected evidence does not support that level of impact for 15 findings. No finding is classified P1 / Severity 1; three are P1 / Severity 2, seven are P2 / Severity 2, nine are P2 / Severity 3, and one is P3 / Severity 2. Scores are kept evidence-based rather than raised to satisfy the quota.</p>
+<p>Source findings are based on current local code and documentation. No CLI tests, builds, lint runs, or live Beads mutations were performed because the requested workspace output is one report file only. Each issue includes a safe proposed reproduction and acceptance checks for a future remediation task.</p>
+</section>
+<section class="scope-notes" aria-labelledby="scope-heading">
+<h2 id="scope-heading">Scope, architecture, assumptions, and limits</h2>
+<h3>Project selected</h3>
+<p>The active Git root is the Augment Extensions repository at the verified GitHub remote. The nested <code>cli</code> directory is its package source, not a separate application checkout. No linked Augx modules were found in this repository. The local branch was <code>main</code> at the revision shown above. The working tree contained an unrelated uncommitted <code>README.md</code> change; it was preserved.</p>
+<h3>Runtime and architecture</h3>
+<ul>
+<li>Node.js and TypeScript command-line application, compiled as CommonJS under <code>cli/src</code> to <code>cli/dist</code>; Commander registers the public commands in <code>cli/src/cli.ts</code>.</li>
+<li>Package manager is npm, with <code>package-lock.json</code>. React and Ink power terminal UI commands; this is not a conventional browser application.</li>
+<li>Command groups cover module discovery, linking, updating, versioning, validation, creation, lifecycle, GUI management, rule export, code analysis, MCP, and Beads/OpenSpec coordination.</li>
+<li>Core source is divided among <code>cli/src/commands</code>, <code>cli/src/core</code>, <code>cli/src/utils</code>, <code>cli/src/lib</code>, adapters, GUI state, analysis, and <code>augment-extensions/</code> module content.</li>
+<li>No HTTP route table, web server, API handler, browser page, or application middleware was found in the reviewed package. The MCP HTTP client is an outbound integration, not an application API.</li>
+</ul>
+<h3>Sensitive workflows and state</h3>
+<ul>
+<li>The CLI has no observed first-party user login, authorization, browser session, billing, legal acceptance, health endpoint, or administrator web workflow. Optional TypeSafe decisions use a user-owned API key through environment/configuration paths. MCP stdio launches local tools; Streamable HTTP connects to a user-selected endpoint.</li>
+<li>Project state includes <code>.augment/extensions.json</code>, <code>.augment/mcp/servers.json</code>, <code>.augment/coordination.json</code>, installed or source module trees, cross-tool mirror targets, and Beads native embedded Dolt under <code>.beads/</code>. <code>.beads/issues.jsonl</code> is documented as a generated compatibility export.</li>
+<li>Persistence is local filesystem and Git; the optional native Beads synchronization remote is managed by Beads. No queue, cloud database, migration service, or production application store was found.</li>
+<li>Errors are handled per command, generally with console output and process exit status. Process capture has timeout and output limits. Atomic save patterns exist for MCP and module updates, while other config paths still write in place.</li>
+<li>Operational diagnostics are mainly CLI console messages and status codes. No telemetry, central logs, metrics, tracing, or service health checks were found in the reviewed application.</li>
+</ul>
+<h3>Quality, interface, and release surface</h3>
+<ul>
+<li>Jest and Vitest are present. Vitest coverage thresholds are configured. <code>package.json</code> defines build, development watch, tests, lint, distribution verification, GUI package verification, and version synchronization scripts.</li>
+<li>The GitHub workflow validates Ubuntu and Windows with Node 22, 24, and 26. It performs lint/build/package-consumer checks, type checking, Jest, and Vitest coverage. This is current source configuration, not a claim that those jobs passed in this review.</li>
+<li>Accessibility and responsive browser layout are not applicable to the CLI's main interface; terminal usability is evaluated through text and keyboard flows. No general browser error boundary or loading skeleton exists in the reviewed package.</li>
+<li>GitHub Releases are automated after candidate validation. npm publication remains a separate manual operation. There is no application deployment target. Module upgrade rollback and mirror backups exist, but a repository-wide deployment rollback is not applicable.</li>
+<li>Local commands such as <code>npm run build</code>, <code>npm test</code>, <code>npm run test:vitest</code>, <code>npm run lint</code>, <code>npm exec -- tsc --noEmit --project cli/tsconfig.json</code>, and <code>npm run verify:dist</code> were inspected but not run.</li>
+</ul>
+<h3>Report asset checks</h3>
+<ul>
+<li>The required stylesheet endpoint returned HTTP 200 with <code>text/css</code> during generation. The exact required script endpoint returned HTTP 200 with <code>text/plain</code>. These GET checks do not prove that a browser executes the script.</li>
+<li>Browser rendering and shared-script initialization were not verified. The fetched stylesheet did not contain <code>.company-info-grid</code> or <code>.company-info-card</code> selectors at review time, so the required profile markup is present but its two-column visual layout is not verified.</li>
+<li>Basic text remains in the HTML if CSS or JavaScript is unavailable. Static progress and preference controls start disabled. The shared script is expected to enable and persist only those selections; report content is not saved.</li>
+<li>The external Node.js v16 documentation is linked only as technical evidence for the documented <code>fs.watch</code> platform limit.</li>
+</ul>
+<h3>Scoring method</h3>
+<p>Priority describes urgency to address in the product. Severity describes the direct impact if the scenario occurs. P1 / Severity 1 is reserved for a demonstrated critical impact; P2 and P3 indicate narrower or recoverable impact. “Testable assumption” marks a behavior that depends on an unverified platform or writer detail. The risk register does not claim that proposed reproductions were executed.</p>
+</section>
+<section class="risk-register" aria-labelledby="risk-register-heading">
+<h2 id="risk-register-heading">Prioritized risk register</h2>
+<p>There are 15 Core findings and five Additional findings. The P1 / Severity 1 quota conflict is disclosed above. All issue titles link to their detailed evidence, reproduction, acceptance criteria, and remediation prompt.</p>
+<div class="risk-table-wrap" role="region" aria-label="Risk register" tabindex="0">
+<table class="risk-table">
+<thead><tr><th scope="col">Issue</th><th scope="col">Group</th><th scope="col">Priority</th><th scope="col">Severity</th><th scope="col">Confidence</th><th scope="col">Risk</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#issue-01">issue-01: Beads initialization still creates legacy JSONL state</a></th><td>Core</td><td>P1</td><td>2</td><td>Verified source behavior</td><td>The explicit augx init beads path creates an empty issues.jsonl, legacy config.json, and scripts/completed.jsonl, then tells the user to use bd. The repository now declares native embedded Dolt authoritative and the JSONL file a generated compatibility export. A fresh project can therefore appear initialized while the native Beads store is absent or unusable.</td></tr>
+<tr><th scope="row"><a href="#issue-02">issue-02: MCP environment secrets are persisted in a project config</a></th><td>Core</td><td>P1</td><td>2</td><td>Verified source behavior</td><td>augx mcp add accepts raw string values through --env and writes the resulting stdio server record to .augment/mcp/servers.json. The repository deliberately re-includes .augment/mcp/ so documentation and configuration can be tracked. New files default to mode 0600, but an existing file mode is preserved. A user can therefore commit credentials or inherit permissive permissions without an explicit warning.</td></tr>
+<tr><th scope="row"><a href="#issue-03">issue-03: Pinning after malformed config replaces the module list</a></th><td>Core</td><td>P1</td><td>2</td><td>Verified source behavior</td><td>pinModuleVersion catches JSON parse failure by replacing the config object with { modules: [] }, then writes the requested pin over the existing file. A single augx use --pin or augx pin operation against malformed .augment/extensions.json can erase every recoverable linked-module record.</td></tr>
+<tr><th scope="row"><a href="#issue-04">issue-04: Coordination manifest updates can overwrite concurrent changes</a></th><td>Core</td><td>P2</td><td>2</td><td>Verified source behavior</td><td>Several commands read the shared coordination manifest, mutate a snapshot, and write the whole JSON file directly without a lock or atomic replacement. Concurrent Beads, OpenSpec, mirror, or file-tracking updates can lose one another; interruption during write can leave invalid JSON and remove task/spec traceability.</td></tr>
+<tr><th scope="row"><a href="#issue-05">issue-05: OpenSpec sync refreshes only status on existing specs</a></th><td>Core</td><td>P2</td><td>3</td><td>Verified source behavior</td><td>When an OpenSpec spec already exists in the coordination manifest, synchronization updates only its status. Moving the spec or editing relatedTasks, relatedRules, affectedFiles, or dependencies leaves stale values in a manifest that agents use to determine ownership and affected files.</td></tr>
+<tr><th scope="row"><a href="#issue-06">issue-06: Deleted OpenSpec records remain active in coordination</a></th><td>Core</td><td>P2</td><td>3</td><td>Verified source behavior</td><td>syncOpenSpecToCoordination builds a set of source IDs and exposes a removed counter, but it never removes entries absent from the source tree. Deleted or archived specs can remain indefinitely as active coordination records and mislead task discovery.</td></tr>
+<tr><th scope="row"><a href="#issue-07">issue-07: Invalid mirror options are rejected after linking is saved</a></th><td>Core</td><td>P2</td><td>3</td><td>Verified source behavior</td><td>The link command writes the extensions config before it validates --mirror against allowed targets. A usage error can therefore exit nonzero after the module has already become linked, violating the user's expectation that rejected input caused no state change.</td></tr>
+<tr><th scope="row"><a href="#issue-08">issue-08: Mirror materialization can leave a partial target set</a></th><td>Core</td><td>P2</td><td>2</td><td>Verified source behavior</td><td>mirrorModule writes target files sequentially and only returns the manifest entries after the loop. If a later target fails because of permissions, path conflict, or drift protection, earlier targets remain changed while the call fails and the coordination manifest may still describe the previous set.</td></tr>
+<tr><th scope="row"><a href="#issue-09">issue-09: Unlink removes the module record before mirror cleanup</a></th><td>Core</td><td>P2</td><td>2</td><td>Verified source behavior</td><td>Single-module unlink saves the shortened extensions config before cleaning tracked mirrors. If removal, stub cleanup, or coordination persistence fails, the module is no longer listed while stale mirror files or mirror records remain. Collection unlink can also stop partway through a multi-module cleanup.</td></tr>
+<tr><th scope="row"><a href="#issue-10">issue-10: Linked-module configuration writes can truncate on interruption</a></th><td>Core</td><td>P2</td><td>2</td><td>Verified source behavior</td><td>Normal link, unlink, pin, and configuration helper paths write extensions.json directly in place. A process interruption or disk-full error during serialization can leave partial JSON. The update command already uses an atomic replacement, so persistence behavior differs by operation.</td></tr>
+<tr><th scope="row"><a href="#issue-11">issue-11: Module updates do not refresh copy-mode mirrors</a></th><td>Core</td><td>P2</td><td>3</td><td>Verified source behavior</td><td>The update command can advance linked-module versions and persist the result without invoking the mirror runner. Symlinks can follow source changes, but Windows copy-fallback targets remain old instructions until someone relinks manually, which can leave Cursor, Windsurf, Copilot, or Claude consumers using stale guidance.</td></tr>
+<tr><th scope="row"><a href="#issue-12">issue-12: Command-help extraction accepts output from failed processes</a></th><td>Core</td><td>P2</td><td>3</td><td>Verified source behavior</td><td>The capture helper resolves with status and signal even when a child exits nonzero. tryExec ignores those fields and returns stdout or stderr as successful help. A broken tool can therefore generate an owned COMMAND_HELP.md containing diagnostic output instead of reporting extraction failure.</td></tr>
+<tr><th scope="row"><a href="#issue-13">issue-13: Skill creation interpolates user values into YAML without escaping</a></th><td>Core</td><td>P2</td><td>3</td><td>Verified source behavior</td><td>MCP skill creation writes name, description, package, and tags directly into YAML frontmatter and Markdown. Quotes, commas, colons, or newlines can create invalid YAML or alter metadata fields. The command can report success for a file that the skill loader later rejects or interprets differently.</td></tr>
+<tr><th scope="row"><a href="#issue-14">issue-14: Failed module scaffolding leaves a directory that blocks retry</a></th><td>Core</td><td>P2</td><td>3</td><td>Verified source behavior</td><td>createModuleScaffold creates the module tree and writes several files sequentially before validation. If a later write or validation fails, the partial directory remains. A retry immediately fails because createCommand treats any existing module path as a completed module.</td></tr>
+<tr><th scope="row"><a href="#issue-15">issue-15: OpenSpec init treats any existing directory as complete</a></th><td>Core</td><td>P2</td><td>3</td><td>Verified source behavior</td><td>augx init openspec returns early whenever an openspec path exists. An empty directory, a failed partial setup, or even a file with that name is reported as an initialized project, and the user receives no missing-file diagnosis or recovery route.</td></tr>
+<tr><th scope="row"><a href="#issue-16">issue-16: Remote MCP endpoints may use unencrypted HTTP</a></th><td>Additional</td><td>P2</td><td>2</td><td>Verified source behavior</td><td>The HTTP transport accepts an absolute http:// endpoint as well as HTTPS. For a non-local remote endpoint, JSON-RPC tool requests and their arguments travel without TLS. The README documents HTTP acceptance but does not warn that remote cleartext can expose sensitive prompts or tool data.</td></tr>
+<tr><th scope="row"><a href="#issue-17">issue-17: augx sync watch crashes on Linux with supported Node 16 to 18</a></th><td>Additional</td><td>P2</td><td>2</td><td>Verified source behavior</td><td>The package declares Node &gt;=16, but sync watch requests recursive fs.watch support for the OpenSpec directory. Node.js v16 documents recursive watching only on macOS and Windows; Linux support arrived in Node v19.1.0. On Linux with Node 16 to 18, the command can throw before it starts watching.</td></tr>
+<tr><th scope="row"><a href="#issue-18">issue-18: Beads watcher may stop following an atomically replaced export</a></th><td>Additional</td><td>P2</td><td>3</td><td>Testable assumption</td><td>The Beads watcher attaches directly to issues.jsonl and reacts only to change events. If the native exporter replaces that file by rename, some platforms keep watching the old inode or report rename rather than change; later task updates can then be missed. The native Beads export write strategy was not verified in this review.</td></tr>
+<tr><th scope="row"><a href="#issue-19">issue-19: augx pin accepts a version that later makes update fail</a></th><td>Additional</td><td>P2</td><td>2</td><td>Verified source behavior</td><td>The augx pin command passes the user string directly to pinModuleVersion without validating semantic version syntax. It can report success and persist an invalid version. The update command validates every linked version and then fails closed, preventing updates for the project until the record is repaired.</td></tr>
+<tr><th scope="row"><a href="#issue-20">issue-20: Every unreleased main commit can produce a public GitHub release</a></th><td>Additional</td><td>P3</td><td>2</td><td>Documented behavior</td><td>The main-branch release planner creates a candidate for every unreleased commit, and the publisher creates GitHub Releases and tags after validation. A report-only or documentation-only commit pushed to main can therefore create a versioned public release even though it changes no runtime package content. This is documented behavior but may surprise routine maintenance work.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<nav class="issue-toc" aria-label="Table of contents">
+<h2>Issue details</h2>
+<ol>
+<li><a class="issue-toc-link" href="#issue-01"><span class="issue-number">01</span><span class="issue-toc-title">Beads initialization still creates legacy JSONL state</span><span class="issue-kind">Core</span><span class="issue-toc-status" data-issue-progress-indicator="issue-01" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-02"><span class="issue-number">02</span><span class="issue-toc-title">MCP environment secrets are persisted in a project config</span><span class="issue-kind">Core</span><span class="issue-toc-status" data-issue-progress-indicator="issue-02" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-03"><span class="issue-number">03</span><span class="issue-toc-title">Pinning after malformed config replaces the module list</span><span class="issue-kind">Core</span><span class="issue-toc-status" data-issue-progress-indicator="issue-03" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-04"><span class="issue-number">04</span><span class="issue-toc-title">Coordination manifest updates can overwrite concurrent changes</span><span class="issue-kind">Core</span><span class="issue-toc-status" data-issue-progress-indicator="issue-04" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-05"><span class="issue-number">05</span><span class="issue-toc-title">OpenSpec sync refreshes only status on existing specs</span><span class="issue-kind">Core</span><span class="issue-toc-status" data-issue-progress-indicator="issue-05" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-06"><span class="issue-number">06</span><span class="issue-toc-title">Deleted OpenSpec records remain active in coordination</span><span class="issue-kind">Core</span><span class="issue-toc-status" data-issue-progress-indicator="issue-06" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-07"><span class="issue-number">07</span><span class="issue-toc-title">Invalid mirror options are rejected after linking is saved</span><span class="issue-kind">Core</span><span class="issue-toc-status" data-issue-progress-indicator="issue-07" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-08"><span class="issue-number">08</span><span class="issue-toc-title">Mirror materialization can leave a partial target set</span><span class="issue-kind">Core</span><span class="issue-toc-status" data-issue-progress-indicator="issue-08" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-09"><span class="issue-number">09</span><span class="issue-toc-title">Unlink removes the module record before mirror cleanup</span><span class="issue-kind">Core</span><span class="issue-toc-status" data-issue-progress-indicator="issue-09" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-10"><span class="issue-number">10</span><span class="issue-toc-title">Linked-module configuration writes can truncate on interruption</span><span class="issue-kind">Core</span><span class="issue-toc-status" data-issue-progress-indicator="issue-10" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-11"><span class="issue-number">11</span><span class="issue-toc-title">Module updates do not refresh copy-mode mirrors</span><span class="issue-kind">Core</span><span class="issue-toc-status" data-issue-progress-indicator="issue-11" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-12"><span class="issue-number">12</span><span class="issue-toc-title">Command-help extraction accepts output from failed processes</span><span class="issue-kind">Core</span><span class="issue-toc-status" data-issue-progress-indicator="issue-12" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-13"><span class="issue-number">13</span><span class="issue-toc-title">Skill creation interpolates user values into YAML without escaping</span><span class="issue-kind">Core</span><span class="issue-toc-status" data-issue-progress-indicator="issue-13" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-14"><span class="issue-number">14</span><span class="issue-toc-title">Failed module scaffolding leaves a directory that blocks retry</span><span class="issue-kind">Core</span><span class="issue-toc-status" data-issue-progress-indicator="issue-14" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-15"><span class="issue-number">15</span><span class="issue-toc-title">OpenSpec init treats any existing directory as complete</span><span class="issue-kind">Core</span><span class="issue-toc-status" data-issue-progress-indicator="issue-15" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-16"><span class="issue-number">16</span><span class="issue-toc-title">Remote MCP endpoints may use unencrypted HTTP</span><span class="issue-kind">Additional</span><span class="issue-toc-status" data-issue-progress-indicator="issue-16" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-17"><span class="issue-number">17</span><span class="issue-toc-title">augx sync watch crashes on Linux with supported Node 16 to 18</span><span class="issue-kind">Additional</span><span class="issue-toc-status" data-issue-progress-indicator="issue-17" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-18"><span class="issue-number">18</span><span class="issue-toc-title">Beads watcher may stop following an atomically replaced export</span><span class="issue-kind">Additional</span><span class="issue-toc-status" data-issue-progress-indicator="issue-18" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-19"><span class="issue-number">19</span><span class="issue-toc-title">augx pin accepts a version that later makes update fail</span><span class="issue-kind">Additional</span><span class="issue-toc-status" data-issue-progress-indicator="issue-19" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-20"><span class="issue-number">20</span><span class="issue-toc-title">Every unreleased main commit can produce a public GitHub release</span><span class="issue-kind">Additional</span><span class="issue-toc-status" data-issue-progress-indicator="issue-20" data-progress="incomplete">Incomplete</span></a></li>
+</ol>
+</nav>
+<section class="issue-list" aria-label="Detailed findings">
+<article class="issue" id="issue-01" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 01</p>
+<div><h2 class="issue-title">Beads initialization still creates legacy JSONL state</h2><span class="issue-kind">Core finding</span></div>
+</header>
+<p class="issue-summary">The explicit augx init beads path creates an empty issues.jsonl, legacy config.json, and scripts/completed.jsonl, then tells the user to use bd. The repository now declares native embedded Dolt authoritative and the JSONL file a generated compatibility export. A fresh project can therefore appear initialized while the native Beads store is absent or unusable.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p1">Priority P1</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="2">Severity 2</span></dd></div>
+<div><dt>Evidence status</dt><dd>Verified source behavior</dd></div>
+<div><dt>Scope</dt><dd>Core finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-01-evidence"><h3 id="issue-01-evidence">Evidence</h3><p>cli/src/commands/init.ts:129-177 creates the legacy files and prints Beads commands. The same helper is called automatically when plain augx init sees .beads/. README.md:1136-1138 and .beads/README.md:3-36 document native embedded Dolt, bd bootstrap, and generated issues.jsonl semantics. cli/src/commands/__tests__/init.test.ts:208-221 currently codifies the legacy output.</p></section>
+<section class="issue-test" aria-labelledby="issue-01-test"><h3 id="issue-01-test">Reproduction and verification</h3><p>In an isolated temporary project with no .beads directory, invoke the explicit Beads initializer through the existing test seam. Inspect every created path and then run a read-only native bd status command. Repeat with an existing native config.yaml and embeddeddolt store, and with an existing legacy-only fixture.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-01-acceptance"><h3 id="issue-01-acceptance">Acceptance criteria</h3><ul><li>A new initialization cannot label a legacy JSONL scaffold as native Beads readiness.</li><li>Existing native Beads data and generated exports remain byte-for-byte untouched unless native bd owns the change.</li><li>Legacy compatibility behavior is explicit, documented, and covered separately from native initialization.</li><li>The initializer gives a safe bd bootstrap instruction without running network or migration operations implicitly.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-01-prompt"><h3 id="issue-01-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Trace both explicit and automatic Beads initialization. Align the behavior with the current native Beads contract. Prefer a read-only capability check and actionable bd bootstrap guidance over creating authoritative-looking legacy files. Preserve old compatibility behavior only behind a clearly named, intentional path. Update focused tests and user help text. Verify no command writes issues.jsonl directly and no native database is initialized, migrated, or synchronized as a side effect.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-01-progress">Issue progress</label>
+<select id="issue-01-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-02" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 02</p>
+<div><h2 class="issue-title">MCP environment secrets are persisted in a project config</h2><span class="issue-kind">Core finding</span></div>
+</header>
+<p class="issue-summary">augx mcp add accepts raw string values through --env and writes the resulting stdio server record to .augment/mcp/servers.json. The repository deliberately re-includes .augment/mcp/ so documentation and configuration can be tracked. New files default to mode 0600, but an existing file mode is preserved. A user can therefore commit credentials or inherit permissive permissions without an explicit warning.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p1">Priority P1</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="2">Severity 2</span></dd></div>
+<div><dt>Evidence status</dt><dd>Verified source behavior</dd></div>
+<div><dt>Scope</dt><dd>Core finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-02-evidence"><h3 id="issue-02-evidence">Evidence</h3><p>cli/src/commands/mcp.ts:77-94 parses arbitrary string values and lines 267-278 persist them. cli/src/utils/mcp-integration.ts:854-910 serializes the complete server config and preserves existing mode. .gitignore:63-70 re-includes .augment/mcp/. README.md:765-767 says env values are not printed but does not state that they are stored as plaintext.</p></section>
+<section class="issue-test" aria-labelledby="issue-02-test"><h3 id="issue-02-test">Reproduction and verification</h3><p>Use a disposable project and fake token value. Add a stdio MCP server with --env, inspect the saved JSON, run git check-ignore on the config, and exercise server startup. Confirm diagnostic output does not reveal the value.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-02-acceptance"><h3 id="issue-02-acceptance">Acceptance criteria</h3><ul><li>Concrete secret values are not silently written to a trackable project file.</li><li>A documented environment-reference mechanism resolves values only at process launch and never logs them.</li><li>Existing stored values receive a safe migration or warning path without printing their contents.</li><li>Tests cover quoted values, absent variables, compatibility, and configuration permissions.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-02-prompt"><h3 id="issue-02-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Keep MCP configuration shareable without making secrets shareable. Inspect the existing MCP config schema, command help, stdio launch path, and documentation. Implement environment-variable references or another project-approved secret indirection, resolving them immediately before spawn. Do not log resolved values. If compatibility requires accepting literal values, require clear confirmation or an explicit insecure mode and explain persistence before writing. Add isolated tests that inspect bytes, git-ignore behavior, spawn env, and failure output. Preserve atomic save and existing user configuration.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-02-progress">Issue progress</label>
+<select id="issue-02-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-03" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 03</p>
+<div><h2 class="issue-title">Pinning after malformed config replaces the module list</h2><span class="issue-kind">Core finding</span></div>
+</header>
+<p class="issue-summary">pinModuleVersion catches JSON parse failure by replacing the config object with { modules: [] }, then writes the requested pin over the existing file. A single augx use --pin or augx pin operation against malformed .augment/extensions.json can erase every recoverable linked-module record.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p1">Priority P1</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="2">Severity 2</span></dd></div>
+<div><dt>Evidence status</dt><dd>Verified source behavior</dd></div>
+<div><dt>Scope</dt><dd>Core finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-03-evidence"><h3 id="issue-03-evidence">Evidence</h3><p>cli/src/utils/extensions-config.ts:108-155 initializes an empty config on parse failure and writes it at line 155. cli/src/commands/use.ts:46-48 calls it after resolving a module. cli/src/commands/module-management.ts:314-327 calls it from augx pin.</p></section>
+<section class="issue-test" aria-labelledby="issue-03-test"><h3 id="issue-03-test">Reproduction and verification</h3><p>In a temporary project, write malformed bytes and a separate valid config with unrelated module records. Invoke the pin helper through the command seam. Assert malformed bytes are unchanged after failure and valid records survive a successful pin.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-03-acceptance"><h3 id="issue-03-acceptance">Acceptance criteria</h3><ul><li>Unreadable or malformed existing JSON fails closed and is never replaced with an empty object.</li><li>A pin operation only writes after the complete current config passes validation.</li><li>The targeted pin is applied while unrelated records and custom keys remain unchanged.</li><li>Tests prove the original bytes survive parse, schema, and write failures.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-03-prompt"><h3 id="issue-03-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Make pin persistence fail closed. Reuse or add a shared validated extensions-config reader, validate the root object and modules array before mutation, and preserve unknown supported fields. Never recover from parse failure by writing an empty module list. Add regression coverage for malformed JSON, valid unrelated entries, malformed module records, and atomic-save failure. Verify both augx pin and augx use --pin report failure without claiming a pin was saved.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-03-progress">Issue progress</label>
+<select id="issue-03-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-04" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 04</p>
+<div><h2 class="issue-title">Coordination manifest updates can overwrite concurrent changes</h2><span class="issue-kind">Core finding</span></div>
+</header>
+<p class="issue-summary">Several commands read the shared coordination manifest, mutate a snapshot, and write the whole JSON file directly without a lock or atomic replacement. Concurrent Beads, OpenSpec, mirror, or file-tracking updates can lose one another; interruption during write can leave invalid JSON and remove task/spec traceability.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p2">Priority P2</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="2">Severity 2</span></dd></div>
+<div><dt>Evidence status</dt><dd>Verified source behavior</dd></div>
+<div><dt>Scope</dt><dd>Core finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-04-evidence"><h3 id="issue-04-evidence">Evidence</h3><p>cli/src/utils/openspec-sync.ts:100-112 reads then directly writes. cli/src/utils/file-tracking.ts:34-46 and cli/src/lib/mirror-coordination.ts:78-87 also write the same coordination file directly; mirror persistence rereads and rewrites at lines 136-144. The file is the active coordination source described in .augment/coordination.json and AGENTS.md.</p></section>
+<section class="issue-test" aria-labelledby="issue-04-test"><h3 id="issue-04-test">Reproduction and verification</h3><p>Use a temporary manifest and deterministic barriers to run two disjoint read-modify-write operations concurrently. Inject a write failure between serialization and replacement. Verify both independent updates survive and the prior valid file remains readable.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-04-acceptance"><h3 id="issue-04-acceptance">Acceptance criteria</h3><ul><li>Disjoint concurrent coordination changes are merged or serialized without lost updates.</li><li>A failed write leaves the previous manifest intact and parseable.</li><li>All existing coordination keys and unknown extension blocks are preserved.</li><li>Tests exercise OpenSpec, Beads, mirror, and file-tracking writers through a shared persistence primitive.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-04-prompt"><h3 id="issue-04-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Inspect every coordination manifest writer and all callers before changing persistence. Introduce one shared save path with atomic replacement and an appropriate concurrency strategy, such as a lock plus reread-and-merge. Avoid clobbering unrelated specs, tasks, export settings, or mirror records. Reuse patterns already present in the MCP and Beads atomic writers where suitable. Add isolated race and fault-injection tests, then run only the focused test suites and report whether cross-process locking is supported on Windows and POSIX.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-04-progress">Issue progress</label>
+<select id="issue-04-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-05" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 05</p>
+<div><h2 class="issue-title">OpenSpec sync refreshes only status on existing specs</h2><span class="issue-kind">Core finding</span></div>
+</header>
+<p class="issue-summary">When an OpenSpec spec already exists in the coordination manifest, synchronization updates only its status. Moving the spec or editing relatedTasks, relatedRules, affectedFiles, or dependencies leaves stale values in a manifest that agents use to determine ownership and affected files.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p2">Priority P2</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="3">Severity 3</span></dd></div>
+<div><dt>Evidence status</dt><dd>Verified source behavior</dd></div>
+<div><dt>Scope</dt><dd>Core finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-05-evidence"><h3 id="issue-05-evidence">Evidence</h3><p>cli/src/utils/openspec-sync.ts:143-168 creates all metadata fields for a new entry, but the existing-entry branch at 157-168 changes only status. The function already reads the current frontmatter fields at lines 133-141.</p></section>
+<section class="issue-test" aria-labelledby="issue-05-test"><h3 id="issue-05-test">Reproduction and verification</h3><p>Create a temporary spec and manifest with one path and metadata set. Change its path and each frontmatter field, run syncOpenSpecToCoordination, and compare the complete resulting record.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-05-acceptance"><h3 id="issue-05-acceptance">Acceptance criteria</h3><ul><li>Every supported OpenSpec field is refreshed from the current source on sync.</li><li>Fields not owned by OpenSpec remain intact.</li><li>A renamed spec updates its path without creating a duplicate stale record.</li><li>Tests cover no-op, changed status, changed metadata, and missing optional fields.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-05-prompt"><h3 id="issue-05-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Reconcile existing OpenSpec records from the current parsed source, not only their status. Confirm the schema and ownership rules before editing. Update path, status, relatedTasks, relatedRules, affectedFiles, and dependencies while preserving unrelated coordination properties. Define how absent optional fields map to defaults. Add focused tests for changed and omitted frontmatter values and ensure the sync result counts an update exactly once per changed record.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-05-progress">Issue progress</label>
+<select id="issue-05-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-06" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 06</p>
+<div><h2 class="issue-title">Deleted OpenSpec records remain active in coordination</h2><span class="issue-kind">Core finding</span></div>
+</header>
+<p class="issue-summary">syncOpenSpecToCoordination builds a set of source IDs and exposes a removed counter, but it never removes entries absent from the source tree. Deleted or archived specs can remain indefinitely as active coordination records and mislead task discovery.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p2">Priority P2</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="3">Severity 3</span></dd></div>
+<div><dt>Evidence status</dt><dd>Verified source behavior</dd></div>
+<div><dt>Scope</dt><dd>Core finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-06-evidence"><h3 id="issue-06-evidence">Evidence</h3><p>cli/src/utils/openspec-sync.ts:125-130 initializes openspecIds, lines 133-169 only add or update entries, and lines 171-176 return removed without changing it. The same file reports a successful sync to cli/src/commands/sync.ts:55-67.</p></section>
+<section class="issue-test" aria-labelledby="issue-06-test"><h3 id="issue-06-test">Reproduction and verification</h3><p>In a disposable OpenSpec project, sync a spec, remove its source file, run sync again, and inspect the returned counts and manifest. Repeat with an archived spec to establish the repository's intended archive policy.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-06-acceptance"><h3 id="issue-06-acceptance">Acceptance criteria</h3><ul><li>A complete successful source scan reconciles deleted spec records according to an explicit archive policy.</li><li>A missing or unreadable OpenSpec root is not treated as an empty authoritative snapshot.</li><li>Only entries demonstrably owned by the scanned OpenSpec root are eligible for removal.</li><li>Deletion, archive, incomplete-scan, and no-op cases have separate tests and accurate counts.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-06-prompt"><h3 id="issue-06-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Implement safe OpenSpec reconciliation for removed files. First verify whether archived specs should remain as archived coordination records and how source paths identify ownership. Never prune from a missing or incomplete scan. Remove or mark only records proven to originate from the scanned OpenSpec tree, preserve manually curated and archived data according to policy, and return truthful counts. Add isolated tests for deletion, archival, missing root, malformed frontmatter, and unrelated manifest entries.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-06-progress">Issue progress</label>
+<select id="issue-06-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-07" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 07</p>
+<div><h2 class="issue-title">Invalid mirror options are rejected after linking is saved</h2><span class="issue-kind">Core finding</span></div>
+</header>
+<p class="issue-summary">The link command writes the extensions config before it validates --mirror against allowed targets. A usage error can therefore exit nonzero after the module has already become linked, violating the user's expectation that rejected input caused no state change.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p2">Priority P2</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="3">Severity 3</span></dd></div>
+<div><dt>Evidence status</dt><dd>Verified source behavior</dd></div>
+<div><dt>Scope</dt><dd>Core finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-07-evidence"><h3 id="issue-07-evidence">Evidence</h3><p>cli/src/commands/link.ts:131-155 mutates and persists module records. Mirror configuration is read and validated only at lines 167-171.</p></section>
+<section class="issue-test" aria-labelledby="issue-07-test"><h3 id="issue-07-test">Reproduction and verification</h3><p>Run augx link for a valid fixture module with --mirror bogus in a temporary project. Capture the exit code and compare extensions.json before and after. Repeat for an already linked module with a version override.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-07-acceptance"><h3 id="issue-07-acceptance">Acceptance criteria</h3><ul><li>All option and mirror-manifest validation completes before extensions.json changes.</li><li>Invalid target, empty target, malformed export settings, or invalid project config produce no filesystem mutation.</li><li>Valid no-mirror behavior and current precedence rules are unchanged.</li><li>Command tests assert both error output and unchanged file bytes.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-07-prompt"><h3 id="issue-07-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Move all deterministic mirror-option and manifest validation before any linked-module mutation. Preserve existing target precedence and message contracts. Add command-level regression tests with a temporary project for an invalid target on both an unlinked and already linked module, asserting a nonzero result and byte-identical configuration. Do not implement a broader link transaction as part of this focused fix.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-07-progress">Issue progress</label>
+<select id="issue-07-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-08" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 08</p>
+<div><h2 class="issue-title">Mirror materialization can leave a partial target set</h2><span class="issue-kind">Core finding</span></div>
+</header>
+<p class="issue-summary">mirrorModule writes target files sequentially and only returns the manifest entries after the loop. If a later target fails because of permissions, path conflict, or drift protection, earlier targets remain changed while the call fails and the coordination manifest may still describe the previous set.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p2">Priority P2</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="2">Severity 2</span></dd></div>
+<div><dt>Evidence status</dt><dd>Verified source behavior</dd></div>
+<div><dt>Scope</dt><dd>Core finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-08-evidence"><h3 id="issue-08-evidence">Evidence</h3><p>cli/src/lib/mirror-runner.ts:303-365 iterates tools and writes each target before returning. cli/src/commands/link.ts:188-199 persists mirror entries only after mirrorModule returns. writeGeneratedFile can throw on unsafe targets or drift at lines 483-535.</p></section>
+<section class="issue-test" aria-labelledby="issue-08-test"><h3 id="issue-08-test">Reproduction and verification</h3><p>Use a temporary project with at least two mirror targets. Allow the first write, force the second target to fail through an injected filesystem adapter, then compare all targets and mirror entries with their pre-operation state.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-08-acceptance"><h3 id="issue-08-acceptance">Acceptance criteria</h3><ul><li>A failed multi-target mirror operation either restores every changed target and manifest record or reports and records a complete recoverable partial result.</li><li>Hand-edited targets and existing backup files are preserved.</li><li>Retries are idempotent and do not lose provenance hashes.</li><li>Fault injection at every target position is covered.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-08-prompt"><h3 id="issue-08-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Make multi-target mirroring transactional or explicitly recoverable. Inspect existing drift detection, backup logic, symlink/copy fallback, and Claude include-stub handling. Plan and validate destinations before writes; if a later write fails, restore previous targets and coordination metadata without overwriting user edits. If full rollback is not possible, persist an explicit partial state with exact recovery instructions. Add deterministic failure-injection tests for first, middle, and final targets on copy and generated-file paths.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-08-progress">Issue progress</label>
+<select id="issue-08-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-09" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 09</p>
+<div><h2 class="issue-title">Unlink removes the module record before mirror cleanup</h2><span class="issue-kind">Core finding</span></div>
+</header>
+<p class="issue-summary">Single-module unlink saves the shortened extensions config before cleaning tracked mirrors. If removal, stub cleanup, or coordination persistence fails, the module is no longer listed while stale mirror files or mirror records remain. Collection unlink can also stop partway through a multi-module cleanup.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p2">Priority P2</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="2">Severity 2</span></dd></div>
+<div><dt>Evidence status</dt><dd>Verified source behavior</dd></div>
+<div><dt>Scope</dt><dd>Core finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-09-evidence"><h3 id="issue-09-evidence">Evidence</h3><p>cli/src/commands/unlink.ts:121-125 writes extensions.json before cleanupModuleMirrors. cleanupModuleMirrors at lines 24-60 removes outputs and then persists mirror entries. Collection unlink at lines 145-167 processes modules incrementally before one final config write.</p></section>
+<section class="issue-test" aria-labelledby="issue-09-test"><h3 id="issue-09-test">Reproduction and verification</h3><p>In a disposable project, create a linked module with a managed mirror. Inject a failure during mirror removal and during coordination save. Check extensions.json, target files, and mirrors entries after each result. Include hand-edited targets.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-09-acceptance"><h3 id="issue-09-acceptance">Acceptance criteria</h3><ul><li>A reported unlink failure leaves a coherent linked state or a fully described recoverable partial state.</li><li>Tracked hand-edited files remain protected and are reported accurately.</li><li>Module config and mirror ownership records cannot silently disagree after failure.</li><li>Single and collection unlink have rollback or recovery tests for filesystem and manifest failures.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-09-prompt"><h3 id="issue-09-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Redesign the unlink sequence around a recoverable state transition. Inspect the contract for hand-edited copy/symlink targets, Claude stubs, and collection dependencies. Preflight all targets, retain user edits, and ensure the primary extensions record and mirror ownership record agree on both success and failure. Avoid deleting backups or user-owned files. Add injected failure tests for target removal, stub removal, manifest persistence, and each collection position.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-09-progress">Issue progress</label>
+<select id="issue-09-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-10" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 10</p>
+<div><h2 class="issue-title">Linked-module configuration writes can truncate on interruption</h2><span class="issue-kind">Core finding</span></div>
+</header>
+<p class="issue-summary">Normal link, unlink, pin, and configuration helper paths write extensions.json directly in place. A process interruption or disk-full error during serialization can leave partial JSON. The update command already uses an atomic replacement, so persistence behavior differs by operation.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p2">Priority P2</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="2">Severity 2</span></dd></div>
+<div><dt>Evidence status</dt><dd>Verified source behavior</dd></div>
+<div><dt>Scope</dt><dd>Core finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-10-evidence"><h3 id="issue-10-evidence">Evidence</h3><p>cli/src/commands/link.ts:78-90 writes directly. cli/src/commands/unlink.ts:121-123 and 154-167 do the same. cli/src/utils/extensions-config.ts:97-105 and 108-155 write directly. cli/src/commands/update.ts:110-131 provides an atomic-save pattern.</p></section>
+<section class="issue-test" aria-labelledby="issue-10-test"><h3 id="issue-10-test">Reproduction and verification</h3><p>Use a temporary project and a filesystem seam that writes a partial temporary payload before throwing. Exercise link, unlink, pin, and shared writer operations. Assert the previous extensions.json remains parseable and unchanged.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-10-acceptance"><h3 id="issue-10-acceptance">Acceptance criteria</h3><ul><li>Every mutation of extensions.json uses one atomic persistence helper.</li><li>Failed writes preserve the previous valid manifest and clean temporary files.</li><li>File permissions and unknown config keys follow an explicit preservation policy.</li><li>Regression tests cover each caller and Windows replacement behavior.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-10-prompt"><h3 id="issue-10-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Centralize extensions.json persistence with an atomic replacement helper that works on supported Windows and POSIX filesystems. Reuse safe code where practical, but do not conflate malformed-config recovery with normal writes. Preserve unrelated settings, retain the original on rename/write failure, and clean only temporary files created by the operation. Route link, unlink, pin, and update through the same helper and test failure injection for each.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-10-progress">Issue progress</label>
+<select id="issue-10-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-11" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 11</p>
+<div><h2 class="issue-title">Module updates do not refresh copy-mode mirrors</h2><span class="issue-kind">Core finding</span></div>
+</header>
+<p class="issue-summary">The update command can advance linked-module versions and persist the result without invoking the mirror runner. Symlinks can follow source changes, but Windows copy-fallback targets remain old instructions until someone relinks manually, which can leave Cursor, Windsurf, Copilot, or Claude consumers using stale guidance.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p2">Priority P2</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="3">Severity 3</span></dd></div>
+<div><dt>Evidence status</dt><dd>Verified source behavior</dd></div>
+<div><dt>Scope</dt><dd>Core finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-11-evidence"><h3 id="issue-11-evidence">Evidence</h3><p>cli/src/commands/update.ts:226-295 collects and writes version updates but contains no mirror refresh. Mirror copy mode is explicitly supported in cli/src/lib/mirror-runner.ts:144-185 and recorded in .augment/coordination.json. The cross-platform rules say copied targets are revalidated on re-link, but update does not re-link them.</p></section>
+<section class="issue-test" aria-labelledby="issue-11-test"><h3 id="issue-11-test">Reproduction and verification</h3><p>Create an isolated project with a recorded mode=copy mirror. Change the source module version and rule, run the module update path, and compare target digest and source digest. Repeat for a symlink and for a hand-edited copy.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-11-acceptance"><h3 id="issue-11-acceptance">Acceptance criteria</h3><ul><li>Successful module updates refresh managed copy mirrors or clearly report that a required relink remains.</li><li>Hand-edited targets are never silently overwritten.</li><li>Failed mirror refresh is represented in the update outcome and can be retried safely.</li><li>Tests cover copy, symlink, force, drift, and no-op outcomes.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-11-prompt"><h3 id="issue-11-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Connect successful module updates to managed mirror reconciliation. Confirm where updated module contents are sourced and which mirror entries are owned by Augx. Refresh only recorded copy-mode targets, preserve symlink behavior, and use existing drift and backup protections. If a user edit prevents refresh, report the exact target and safe relink action. Make mirror failure visible in the aggregate update exit code. Add tests proving stale copies refresh and hand-edited targets remain untouched.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-11-progress">Issue progress</label>
+<select id="issue-11-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-12" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 12</p>
+<div><h2 class="issue-title">Command-help extraction accepts output from failed processes</h2><span class="issue-kind">Core finding</span></div>
+</header>
+<p class="issue-summary">The capture helper resolves with status and signal even when a child exits nonzero. tryExec ignores those fields and returns stdout or stderr as successful help. A broken tool can therefore generate an owned COMMAND_HELP.md containing diagnostic output instead of reporting extraction failure.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p2">Priority P2</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="3">Severity 3</span></dd></div>
+<div><dt>Evidence status</dt><dd>Verified source behavior</dd></div>
+<div><dt>Scope</dt><dd>Core finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-12-evidence"><h3 id="issue-12-evidence">Evidence</h3><p>cli/src/utils/process.ts:237-255 resolves status and signal. cli/src/utils/extractCommandHelp.ts:121-133 destructures only stdout and stderr and returns either as help. The comment on tryExec says it returns null on failure.</p></section>
+<section class="issue-test" aria-labelledby="issue-12-test"><h3 id="issue-12-test">Reproduction and verification</h3><p>Use a fixture executable that prints a plausible help header and exits with status 7, plus one that prints only stderr and exits nonzero. Run extraction against a temporary output file and inspect both returned help and exit status.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-12-acceptance"><h3 id="issue-12-acceptance">Acceptance criteria</h3><ul><li>Nonzero status or signal is not accepted as valid help unless an explicit tool-specific policy says otherwise.</li><li>Failed probes leave an existing owned help file unchanged.</li><li>Successful zero-status help still supports bounded stdout/stderr capture and fallback executable resolution.</li><li>Tests cover status, signal, empty output, timeout, and successful help.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-12-prompt"><h3 id="issue-12-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Honor the full captureCommand result in tryExec. Define whether any supported tool intentionally emits usable help with a nonzero code; if so, allowlist that behavior explicitly rather than accepting all failures. Keep timeout and output-limit handling intact. Add executable fixtures for nonzero stdout, nonzero stderr, signal termination, and success. Assert failed extraction does not replace a previously valid generated help file.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-12-progress">Issue progress</label>
+<select id="issue-12-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-13" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 13</p>
+<div><h2 class="issue-title">Skill creation interpolates user values into YAML without escaping</h2><span class="issue-kind">Core finding</span></div>
+</header>
+<p class="issue-summary">MCP skill creation writes name, description, package, and tags directly into YAML frontmatter and Markdown. Quotes, commas, colons, or newlines can create invalid YAML or alter metadata fields. The command can report success for a file that the skill loader later rejects or interprets differently.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p2">Priority P2</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="3">Severity 3</span></dd></div>
+<div><dt>Evidence status</dt><dd>Verified source behavior</dd></div>
+<div><dt>Scope</dt><dd>Core finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-13-evidence"><h3 id="issue-13-evidence">Evidence</h3><p>cli/src/commands/skill.ts:604-646 interpolates name and tags directly into frontmatter. Lines 649-724 place name, description, and package into Markdown and shell examples. The file is written at lines 726-727 without parsing the generated result.</p></section>
+<section class="issue-test" aria-labelledby="issue-13-test"><h3 id="issue-13-test">Reproduction and verification</h3><p>Call skillCreateMcpCommand in a temporary working directory with quotes, commas, colons, and embedded newlines in each field. Parse the resulting frontmatter through the same loader used by augx skill show and validate the expected values.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-13-acceptance"><h3 id="issue-13-acceptance">Acceptance criteria</h3><ul><li>All user-provided scalar values serialize through a YAML library or a validated encoding path.</li><li>Generated skills parse to the exact requested values and cannot add unintended fields.</li><li>Invalid package commands and metadata fail before a file is created.</li><li>Tests cover hostile-looking but valid strings and invalid values without using real MCP credentials.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-13-prompt"><h3 id="issue-13-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Replace hand-built frontmatter interpolation with the repository's existing YAML serializer and validate all user-supplied fields before writing. Keep generated Markdown readable and make shell examples safe for the supported package syntax. Build the complete content in memory, parse it with the same skill parser, and only then write it. Add tests for multiline descriptions, quotes, commas in tags, YAML metacharacters, and package values; ensure invalid input leaves no partial file.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-13-progress">Issue progress</label>
+<select id="issue-13-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-14" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 14</p>
+<div><h2 class="issue-title">Failed module scaffolding leaves a directory that blocks retry</h2><span class="issue-kind">Core finding</span></div>
+</header>
+<p class="issue-summary">createModuleScaffold creates the module tree and writes several files sequentially before validation. If a later write or validation fails, the partial directory remains. A retry immediately fails because createCommand treats any existing module path as a completed module.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p2">Priority P2</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="3">Severity 3</span></dd></div>
+<div><dt>Evidence status</dt><dd>Verified source behavior</dd></div>
+<div><dt>Scope</dt><dd>Core finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-14-evidence"><h3 id="issue-14-evidence">Evidence</h3><p>cli/src/commands/module-management.ts:137-210 creates directories, writes files, recalculates metadata, and validates at the end. createCommand at lines 294-307 rejects an existing modulePath before attempting recovery.</p></section>
+<section class="issue-test" aria-labelledby="issue-14-test"><h3 id="issue-14-test">Reproduction and verification</h3><p>Use an isolated module root with filesystem fault injection at each write and at final validation. After each failure, invoke createCommand again and check whether a clean retry succeeds without deleting pre-existing content.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-14-acceptance"><h3 id="issue-14-acceptance">Acceptance criteria</h3><ul><li>Creation is staged in a temporary sibling directory and published only after validation, or created files are safely rolled back.</li><li>A failed attempt does not leave a path that blocks a clean retry.</li><li>Rollback never removes a directory that existed before the operation.</li><li>Tests cover write, character-count convergence, validation, and final rename failures.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-14-prompt"><h3 id="issue-14-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Make module scaffolding atomic and retryable. Preserve current name/type validation and generated content. Build under a unique temporary sibling, validate the finished scaffold there, then rename it into place only if the destination is still absent. On any failure, remove only the temporary directory created by this invocation. Add fault-injection tests across each write and final rename, and verify no pre-existing module or user file is removed.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-14-progress">Issue progress</label>
+<select id="issue-14-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-15" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 15</p>
+<div><h2 class="issue-title">OpenSpec init treats any existing directory as complete</h2><span class="issue-kind">Core finding</span></div>
+</header>
+<p class="issue-summary">augx init openspec returns early whenever an openspec path exists. An empty directory, a failed partial setup, or even a file with that name is reported as an initialized project, and the user receives no missing-file diagnosis or recovery route.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p2">Priority P2</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="3">Severity 3</span></dd></div>
+<div><dt>Evidence status</dt><dd>Verified source behavior</dd></div>
+<div><dt>Scope</dt><dd>Core finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-15-evidence"><h3 id="issue-15-evidence">Evidence</h3><p>cli/src/commands/init.ts:180-190 checks only fs.existsSync(openspecDir) before reporting that OpenSpec is present. The initializer is invoked only after this check.</p></section>
+<section class="issue-test" aria-labelledby="issue-15-test"><h3 id="issue-15-test">Reproduction and verification</h3><p>Use temporary projects with no OpenSpec path, an empty openspec directory, a partial setup, a valid setup, and a regular file named openspec. Run explicit initialization and compare created content and messages.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-15-acceptance"><h3 id="issue-15-acceptance">Acceptance criteria</h3><ul><li>Initialization distinguishes a complete supported setup from an empty or partial path.</li><li>Existing user files are never overwritten or removed.</li><li>Incomplete setups receive a specific, actionable repair path.</li><li>Tests cover the five filesystem states and repeat initialization.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-15-prompt"><h3 id="issue-15-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Replace the existence-only OpenSpec guard with a read-only validation of the repository's required setup markers. Preserve all existing files. For an incomplete directory, either safely fill only missing canonical files or stop with a precise repair plan; do not claim success. Handle a non-directory openspec path clearly. Add isolated tests for empty, partial, complete, absent, and conflicting paths.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-15-progress">Issue progress</label>
+<select id="issue-15-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-16" data-issue-kind="additional" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 16</p>
+<div><h2 class="issue-title">Remote MCP endpoints may use unencrypted HTTP</h2><span class="issue-kind">Additional finding</span></div>
+</header>
+<p class="issue-summary">The HTTP transport accepts an absolute http:// endpoint as well as HTTPS. For a non-local remote endpoint, JSON-RPC tool requests and their arguments travel without TLS. The README documents HTTP acceptance but does not warn that remote cleartext can expose sensitive prompts or tool data.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p2">Priority P2</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="2">Severity 2</span></dd></div>
+<div><dt>Evidence status</dt><dd>Verified source behavior</dd></div>
+<div><dt>Scope</dt><dd>Additional finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-16-evidence"><h3 id="issue-16-evidence">Evidence</h3><p>cli/src/utils/mcp-http.ts:116-135 accepts both http: and https:. README.md:755 and 767 documents HTTP registrations, URL rules, and TLS validation only for HTTPS. The transport sends JSON-RPC requests through the selected protocol.</p></section>
+<section class="issue-test" aria-labelledby="issue-16-test"><h3 id="issue-16-test">Reproduction and verification</h3><p>Use a loopback HTTP fixture to confirm local development remains supported. Add a non-loopback HTTP configuration to a validation fixture and verify it is rejected or requires an explicit insecure-transport choice before any request is sent.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-16-acceptance"><h3 id="issue-16-acceptance">Acceptance criteria</h3><ul><li>Remote cleartext HTTP is rejected by default or requires a separately named explicit opt-in with a visible warning.</li><li>Loopback HTTP remains available for local development where supported.</li><li>HTTPS certificate validation, redirect rejection, and query sanitization remain unchanged.</li><li>Tests prove no request body is sent before an insecure-transport decision.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-16-prompt"><h3 id="issue-16-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Harden remote MCP transport without breaking local development. Confirm the supported URL and loopback policy. Require HTTPS for non-loopback endpoints by default, or implement an explicit insecure opt-in that is visible in command output and documentation. Do not add authentication headers or credentials to URLs. Add parser and request tests proving rejected HTTP endpoints send no network traffic, loopback behavior remains intentional, and HTTPS TLS verification stays enabled.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-16-progress">Issue progress</label>
+<select id="issue-16-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-17" data-issue-kind="additional" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 17</p>
+<div><h2 class="issue-title">augx sync watch crashes on Linux with supported Node 16 to 18</h2><span class="issue-kind">Additional finding</span></div>
+</header>
+<p class="issue-summary">The package declares Node &gt;=16, but sync watch requests recursive fs.watch support for the OpenSpec directory. Node.js v16 documents recursive watching only on macOS and Windows; Linux support arrived in Node v19.1.0. On Linux with Node 16 to 18, the command can throw before it starts watching.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p2">Priority P2</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="2">Severity 2</span></dd></div>
+<div><dt>Evidence status</dt><dd>Verified source behavior</dd></div>
+<div><dt>Scope</dt><dd>Additional finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-17-evidence"><h3 id="issue-17-evidence">Evidence</h3><p>package.json declares engines.node &gt;=16.0.0. cli/src/utils/auto-sync.ts:103-117 calls fs.watch(openspecDir, { recursive: true }). cli/src/commands/sync.ts:102-130 exposes this through augx sync watch. Node.js documents the platform/version limitation in the linked v16 fs.watch reference.</p><ul class="evidence-links"><li><a href="https://nodejs.org/download/release/latest-v16.x/docs/api/fs.html#fswatchfilename-options-listener">Node.js v16 fs.watch documentation</a></li></ul></section>
+<section class="issue-test" aria-labelledby="issue-17-test"><h3 id="issue-17-test">Reproduction and verification</h3><p>Run the existing watch tests or an isolated CLI fixture on Linux with Node 16, 18, and a supported modern runtime. Start augx sync watch against a temporary OpenSpec directory and capture startup, event, and cleanup behavior.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-17-acceptance"><h3 id="issue-17-acceptance">Acceptance criteria</h3><ul><li>Every runtime allowed by the package engine can start the documented watch command on supported operating systems.</li><li>A non-recursive or polling fallback is used where recursive fs.watch is unavailable, or the package engine is deliberately raised and propagated everywhere.</li><li>Unsupported filesystem conditions produce an actionable error without an uncaught stack trace.</li><li>CI covers the selected lower runtime boundary on Linux and Windows.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-17-prompt"><h3 id="issue-17-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Resolve the mismatch between the declared Node engine and recursive filesystem watching. Re-read the current Node compatibility policy, docs, dependency engines, and release matrix. Prefer a cross-platform fallback for recursive OpenSpec watching if Node 16 remains supported; otherwise update every user-facing engine declaration and install check only with an explicit support decision. Add a Linux fixture on Node 16 or 18 plus Windows and modern Node coverage. Preserve the independent Beads watcher and graceful shutdown behavior.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-17-progress">Issue progress</label>
+<select id="issue-17-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-18" data-issue-kind="additional" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 18</p>
+<div><h2 class="issue-title">Beads watcher may stop following an atomically replaced export</h2><span class="issue-kind">Additional finding</span></div>
+</header>
+<p class="issue-summary">The Beads watcher attaches directly to issues.jsonl and reacts only to change events. If the native exporter replaces that file by rename, some platforms keep watching the old inode or report rename rather than change; later task updates can then be missed. The native Beads export write strategy was not verified in this review.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p2">Priority P2</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="3">Severity 3</span></dd></div>
+<div><dt>Evidence status</dt><dd>Testable assumption</dd></div>
+<div><dt>Scope</dt><dd>Additional finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-18-evidence"><h3 id="issue-18-evidence">Evidence</h3><p>cli/src/utils/auto-sync.ts:85-100 watches the file path and filters eventType to change. Node.js documents inode-based watch behavior and platform event differences in its fs.watch caveats. No native Beads writer behavior was exercised.</p></section>
+<section class="issue-test" aria-labelledby="issue-18-test"><h3 id="issue-18-test">Reproduction and verification</h3><p>In a disposable project, start augx sync watch, atomically replace .beads/issues.jsonl with a new file, then perform another update to the replacement. Check whether each snapshot synchronizes and whether the watcher remains live. Repeat on Windows and Linux.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-18-acceptance"><h3 id="issue-18-acceptance">Acceptance criteria</h3><ul><li>The watcher continues to follow the current path after rename or replacement.</li><li>Change, rename, missing filename, and watcher error events trigger a safe rescan or re-arm.</li><li>Duplicate events do not cause destructive empty-snapshot sync.</li><li>Tests distinguish source watcher behavior from actual native bd exporter behavior.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-18-prompt"><h3 id="issue-18-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Verify how supported Beads versions update issues.jsonl before changing behavior. If atomic replacement is possible, watch the parent directory and filter the target filename, re-arm after rename, or use a documented polling fallback. Continue to pass every snapshot through the existing strict validator and empty-snapshot guard. Add deterministic tests for in-place writes, atomic replacement, delete/recreate, missing filename, and watcher error; do not write directly to the real checkout's generated JSONL.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-18-progress">Issue progress</label>
+<select id="issue-18-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-19" data-issue-kind="additional" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 19</p>
+<div><h2 class="issue-title">augx pin accepts a version that later makes update fail</h2><span class="issue-kind">Additional finding</span></div>
+</header>
+<p class="issue-summary">The augx pin command passes the user string directly to pinModuleVersion without validating semantic version syntax. It can report success and persist an invalid version. The update command validates every linked version and then fails closed, preventing updates for the project until the record is repaired.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p2">Priority P2</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="2">Severity 2</span></dd></div>
+<div><dt>Evidence status</dt><dd>Verified source behavior</dd></div>
+<div><dt>Scope</dt><dd>Additional finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-19-evidence"><h3 id="issue-19-evidence">Evidence</h3><p>cli/src/commands/module-management.ts:314-327 calls persistPinnedModuleVersion with the raw argument. cli/src/utils/extensions-config.ts:108-155 writes it without validation. cli/src/commands/update.ts:85-90 rejects versions that semver.valid cannot parse.</p></section>
+<section class="issue-test" aria-labelledby="issue-19-test"><h3 id="issue-19-test">Reproduction and verification</h3><p>In a temporary project, run augx pin with a valid module and malformed version, then run augx update. Verify the current command's exit code, persisted config, and subsequent update outcome. Repeat with valid stable and prerelease versions.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-19-acceptance"><h3 id="issue-19-acceptance">Acceptance criteria</h3><ul><li>Invalid versions are rejected before any config write and the command exits nonzero.</li><li>Valid versions follow the repository's established semantic-version policy.</li><li>A failed pin leaves all existing module records byte-for-byte unchanged.</li><li>Both CLI and helper-level tests cover malformed, range, prerelease, and valid versions.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-19-prompt"><h3 id="issue-19-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Validate the version argument before calling pinModuleVersion. Use the project's semver policy rather than an ad hoc regular expression, and decide whether tags, ranges, or prereleases are supported. Reject unsupported values before changing configuration. Add a command test proving invalid input returns a failure and leaves the manifest untouched, plus tests for all supported version forms. Verify augx update remains usable after rejected input.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-19-progress">Issue progress</label>
+<select id="issue-19-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+<article class="issue" id="issue-20" data-issue-kind="additional" data-progress="incomplete">
+<header class="issue-header">
+<p class="issue-number">Issue 20</p>
+<div><h2 class="issue-title">Every unreleased main commit can produce a public GitHub release</h2><span class="issue-kind">Additional finding</span></div>
+</header>
+<p class="issue-summary">The main-branch release planner creates a candidate for every unreleased commit, and the publisher creates GitHub Releases and tags after validation. A report-only or documentation-only commit pushed to main can therefore create a versioned public release even though it changes no runtime package content. This is documented behavior but may surprise routine maintenance work.</p>
+<dl class="issue-fields">
+<div><dt>Priority</dt><dd><span class="priority-label" data-priority="p3">Priority P3</span></dd></div>
+<div><dt>Severity</dt><dd><span class="severity-label" data-severity="2">Severity 2</span></dd></div>
+<div><dt>Evidence status</dt><dd>Documented behavior</dd></div>
+<div><dt>Scope</dt><dd>Additional finding</dd></div>
+</dl>
+<section class="issue-evidence" aria-labelledby="issue-20-evidence"><h3 id="issue-20-evidence">Evidence</h3><p>docs/GITHUB_RELEASE_AUTOMATION.md:9 says the planner walks every unreleased main commit and creates one candidate per source commit. .github/workflows/release-validation.yml:96-125 plans main releases and lines 250 onward publish validated releases. The docs distinguish GitHub Release publication from manual npm publication.</p></section>
+<section class="issue-test" aria-labelledby="issue-20-test"><h3 id="issue-20-test">Reproduction and verification</h3><p>Use a disposable Git history and the existing release-automation planner tests with a documentation-only commit. Inspect planned candidates, package contents, generated version metadata, and publish gates without invoking a remote publish.</p><p class="validation-status"><strong>Execution status:</strong> NOT RUN. This is a proposed isolated verification plan, not an observed test result.</p></section>
+<section class="issue-acceptance" aria-labelledby="issue-20-acceptance"><h3 id="issue-20-acceptance">Acceptance criteria</h3><ul><li>The intended release policy explicitly states how docs-only, report-only, and maintenance commits are handled.</li><li>A planner test proves the selected policy for a report-only commit.</li><li>A release candidate cannot be published without exact candidate validation and provenance.</li><li>No npm publication or deployment is coupled to this workflow.</li></ul></section>
+<section class="issue-prompt" aria-labelledby="issue-20-prompt"><h3 id="issue-20-prompt">Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>You are working in the existing Augment Extensions repository. Re-read the applicable AGENTS.md files and inspect git status and diffs before editing. Confirm this finding against the current source because this report is a snapshot. Preserve unrelated and user-owned changes.
+
+Review the release policy before changing automation. Confirm whether every main commit should create a GitHub Release or whether docs/report-only commits should be excluded. Make the decision explicit in policy and tests; do not infer it from a commit title alone unless the existing convention requires it. Preserve exact-candidate validation, provenance, tag checks, permissions, and the separation from npm publication. Add a fixture for a report-only commit and describe the resulting plan without publishing a real release.
+
+Use a disposable project or isolated test fixture for any stateful behavior. Keep the implementation limited to this failure mode, add a regression test that fails before the fix, and use native bd for tracking only when the active task scope authorizes it. Never hand-edit the generated Beads JSONL export. Do not manually publish, deploy, or tag. Follow the repository's required commit and push workflow. Before any push, inspect the release automation; if it would cause an unapproved release side effect, stop and present the concrete change and release plan for maintainer review. Run the narrow relevant tests and checks, then report exact commands, results, remaining limits, and changed files.</code></pre></section>
+<div class="issue-actions">
+<label for="issue-20-progress">Issue progress</label>
+<select id="issue-20-progress" data-issue-progress-control disabled>
+<option value="incomplete" selected>Incomplete</option>
+<option value="in-progress">In progress</option>
+<option value="complete">Complete</option>
+</select>
+<span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span>
+</div>
+</article>
+</section>
+</main>
+<footer class="report-footer">
+<p>myTech.Today · Professional IT Services · Serving Omaha and Lincoln · <a href="https://mytech.today">mytech.today</a></p>
+<p>Generated 2026-12-10-11-38-27. Findings describe source-level risks at the reviewed revision and require revalidation before implementation.</p>
+</footer>
+<script defer="" src="https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/js/code.js"></script></body></html>

@@ -256,6 +256,86 @@ describe('MCP Commands', () => {
       }
     });
 
+    it('starts a real stdio child with the resolved value and redacts its echoed failure output', async () => {
+      const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-mcp-env-startup-'));
+      const serverScript = path.join(repoRoot, 'fake-mcp.js');
+      const markerPath = path.join(repoRoot, 'server-started.marker');
+      const tokenName = 'AUGX_TEST_MCP_STARTUP_TOKEN';
+      const markerName = 'AUGX_TEST_MCP_STARTUP_MARKER';
+      const token = 'fake-token-echoed-by-isolated-mcp-server';
+      const previousToken = process.env[tokenName];
+      const previousMarker = process.env[markerName];
+      const realMCPIntegration = jest.requireActual('../../utils/mcp-integration') as typeof mcpIntegration;
+      const script = [
+        "const fs = require('fs');",
+        "fs.writeFileSync(process.env.AUGX_TEST_MCP_STARTUP_MARKER, 'started');",
+        "let input = '';",
+        "process.stdin.setEncoding('utf8');",
+        "process.stdin.on('data', chunk => { input += chunk; });",
+        "process.stdin.on('end', () => {",
+        "  const message = process.env.API_TOKEN === process.env.AUGX_TEST_MCP_STARTUP_TOKEN",
+        "    ? `fake failure echoed ${process.env.API_TOKEN}`",
+        "    : 'environment reference did not resolve';",
+        "  process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: 1, error: { message } }) + '\\n');",
+        "});",
+      ].join('\n');
+      fs.writeFileSync(serverScript, script, 'utf-8');
+      process.env[tokenName] = token;
+      process.env[markerName] = markerPath;
+
+      try {
+        realMCPIntegration.addMCPServer({
+          name: 'startup-server',
+          command: process.execPath,
+          args: [serverScript],
+          transport: 'stdio',
+          env: { API_TOKEN: `\${${tokenName}}` },
+        }, repoRoot);
+
+        let failureOutput = '';
+        try {
+          await realMCPIntegration.executeMCPCommand('startup-server', 'probe', {}, repoRoot);
+        } catch (error) {
+          failureOutput = (error as Error).message;
+        }
+
+        expect(fs.existsSync(markerPath)).toBe(true);
+        expect(failureOutput).toContain('[REDACTED]');
+        expect(failureOutput).not.toContain(token);
+        expect(fs.readFileSync(path.join(repoRoot, '.augment', 'mcp', 'servers.json'), 'utf-8')).not.toContain(token);
+
+        fs.rmSync(markerPath, { force: true });
+        realMCPIntegration.addMCPServer({
+          name: 'missing-variable-server',
+          command: process.execPath,
+          args: [serverScript],
+          transport: 'stdio',
+          env: { API_TOKEN: '${AUGX_TEST_MCP_STARTUP_MISSING}' },
+        }, repoRoot);
+
+        let missingError = '';
+        try {
+          await realMCPIntegration.executeMCPCommand('missing-variable-server', 'probe', {}, repoRoot);
+        } catch (error) {
+          missingError = (error as Error).message;
+        }
+        expect(missingError).toContain('is not set');
+        expect(fs.existsSync(markerPath)).toBe(false);
+      } finally {
+        if (previousToken === undefined) {
+          delete process.env[tokenName];
+        } else {
+          process.env[tokenName] = previousToken;
+        }
+        if (previousMarker === undefined) {
+          delete process.env[markerName];
+        } else {
+          process.env[markerName] = previousMarker;
+        }
+        fs.rmSync(repoRoot, { recursive: true, force: true });
+      }
+    });
+
     it('rejects literal environment values unless plaintext storage is explicitly enabled', async () => {
       const value = 'private-test-token-should-not-print';
 

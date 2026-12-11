@@ -6,6 +6,8 @@ import * as beadsSync from '../beads-sync';
 import * as openSpecSync from '../openspec-sync';
 import { watchForChanges } from '../auto-sync';
 
+const actualBeadsSync = jest.requireActual<typeof import('../beads-sync')>('../beads-sync');
+
 jest.mock('fs', () => ({
   ...jest.requireActual('fs'),
   watch: jest.fn()
@@ -96,6 +98,7 @@ describe('auto-sync filesystem watchers', () => {
 
   afterEach(() => {
     cleanup?.();
+    jest.useRealTimers();
     jest.restoreAllMocks();
     mockedFsWatch.mockReset();
     consoleLogSpy.mockRestore();
@@ -110,6 +113,7 @@ describe('auto-sync filesystem watchers', () => {
   });
 
   it('falls back to per-directory watches and discovers new nested Markdown files', () => {
+    jest.useFakeTimers();
     fs.writeFileSync(beadsPath, '{}\n');
 
     cleanup = watchForChanges(beadsPath, openspecDir, manifestPath);
@@ -135,9 +139,11 @@ describe('auto-sync filesystem watchers', () => {
     newNestedWatcher!.callback('rename', 'added.md');
     expect(openSpecSync.syncOpenSpecToCoordination).toHaveBeenCalledTimes(3);
 
-    const beadsWatcher = watchRecords.find(record => record.path === beadsPath);
+    const beadsDirectory = path.dirname(path.resolve(beadsPath));
+    const beadsWatcher = watchRecords.find(record => record.path === beadsDirectory);
     expect(beadsWatcher).toBeDefined();
     beadsWatcher!.callback('change', null);
+    jest.advanceTimersByTime(50);
     expect(beadsSync.syncBeadsToCoordination).toHaveBeenCalledWith(beadsPath, manifestPath);
 
     cleanup();
@@ -147,13 +153,137 @@ describe('auto-sync filesystem watchers', () => {
     }
   });
 
+  it('resyncs after in-place writes and atomic replacement through the parent directory watch', () => {
+    jest.useFakeTimers();
+    fs.writeFileSync(beadsPath, 'initial snapshot\n');
+    cleanup = watchForChanges(beadsPath, openspecDir, manifestPath);
+
+    const beadsDirectory = path.dirname(path.resolve(beadsPath));
+    const beadsWatcher = watchRecords.find(record => record.path === beadsDirectory);
+    expect(beadsWatcher).toBeDefined();
+
+    fs.writeFileSync(beadsPath, 'in-place snapshot\n');
+    beadsWatcher!.callback('change', Buffer.from('issues.jsonl'));
+    jest.advanceTimersByTime(75);
+    expect(beadsSync.syncBeadsToCoordination).toHaveBeenCalledTimes(1);
+
+    const replacementPath = path.join(beadsDirectory, 'issues.jsonl.replacement');
+    fs.writeFileSync(replacementPath, 'complete replacement snapshot\n');
+    fs.renameSync(replacementPath, beadsPath);
+    beadsWatcher!.callback('rename', Buffer.from('issues.jsonl'));
+    beadsWatcher!.callback('change', 'issues.jsonl');
+    jest.advanceTimersByTime(75);
+
+    expect(beadsSync.syncBeadsToCoordination).toHaveBeenCalledTimes(2);
+    expect(watchRecords.filter(record => record.path === beadsDirectory)).toHaveLength(1);
+  });
+
+  it('continues watching across deletion and recreation of issues.jsonl', () => {
+    jest.useFakeTimers();
+    fs.writeFileSync(beadsPath, 'initial snapshot\n');
+    cleanup = watchForChanges(beadsPath, openspecDir, manifestPath);
+
+    const beadsDirectory = path.dirname(path.resolve(beadsPath));
+    const beadsWatcher = watchRecords.find(record => record.path === beadsDirectory);
+    expect(beadsWatcher).toBeDefined();
+
+    fs.unlinkSync(beadsPath);
+    beadsWatcher!.callback('rename', 'issues.jsonl');
+    jest.advanceTimersByTime(75);
+    expect(beadsSync.syncBeadsToCoordination).toHaveBeenCalledTimes(1);
+
+    fs.writeFileSync(beadsPath, 'recreated snapshot\n');
+    beadsWatcher!.callback('rename', 'issues.jsonl');
+    jest.advanceTimersByTime(75);
+    expect(beadsSync.syncBeadsToCoordination).toHaveBeenCalledTimes(2);
+    expect(watchRecords.filter(record => record.path === beadsDirectory)).toHaveLength(1);
+  });
+
+  it('rescans when the filesystem omits the changed filename', () => {
+    jest.useFakeTimers();
+    cleanup = watchForChanges(beadsPath, openspecDir, manifestPath);
+
+    const beadsDirectory = path.dirname(path.resolve(beadsPath));
+    const beadsWatcher = watchRecords.find(record => record.path === beadsDirectory);
+    expect(beadsWatcher).toBeDefined();
+    beadsWatcher!.callback('rename', null);
+    jest.advanceTimersByTime(75);
+
+    expect(beadsSync.syncBeadsToCoordination).toHaveBeenCalledTimes(1);
+  });
+
+  it('coalesces duplicate events and preserves the empty-snapshot guard', () => {
+    jest.useFakeTimers();
+    fs.writeFileSync(beadsPath, '');
+    fs.writeFileSync(manifestPath, `${JSON.stringify({
+      version: '1.0.0',
+      lastUpdated: '2026-11-29T12:00:00Z',
+      specs: {},
+      tasks: {
+        'bd-existing': {
+          title: 'Existing coordination task',
+          status: 'open',
+          relatedSpecs: [],
+          relatedRules: [],
+          outputFiles: [],
+          dependencies: []
+        }
+      },
+      rules: {},
+      files: {}
+    }, null, 2)}\n`);
+    const originalManifest = fs.readFileSync(manifestPath, 'utf-8');
+    const syncMock = beadsSync.syncBeadsToCoordination as jest.MockedFunction<typeof beadsSync.syncBeadsToCoordination>;
+    syncMock.mockImplementation((snapshotPath, coordinationPath) =>
+      actualBeadsSync.syncBeadsToCoordination(snapshotPath, coordinationPath));
+
+    cleanup = watchForChanges(beadsPath, openspecDir, manifestPath);
+
+    const beadsDirectory = path.dirname(path.resolve(beadsPath));
+    const beadsWatcher = watchRecords.find(record => record.path === beadsDirectory);
+    expect(beadsWatcher).toBeDefined();
+    beadsWatcher!.callback('change', 'issues.jsonl');
+    beadsWatcher!.callback('rename', Buffer.from('issues.jsonl'));
+    beadsWatcher!.callback('rename', null);
+    jest.advanceTimersByTime(75);
+
+    expect(syncMock).toHaveBeenCalledTimes(1);
+    expect(syncMock).toHaveBeenCalledWith(beadsPath, manifestPath);
+    expect(fs.readFileSync(manifestPath, 'utf-8')).toBe(originalManifest);
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Empty Beads export; coordination unchanged. Approval clears task entries.');
+  });
+
+  it('rescans and re-arms the directory watch after a Beads watcher error', () => {
+    jest.useFakeTimers();
+    cleanup = watchForChanges(beadsPath, openspecDir, manifestPath);
+
+    const beadsDirectory = path.dirname(path.resolve(beadsPath));
+    const beadsWatcher = watchRecords.find(record => record.path === beadsDirectory);
+    expect(beadsWatcher).toBeDefined();
+    beadsWatcher!.watcher.emit('error', Object.assign(new Error('inotify limit recovered'), { code: 'ENOSPC' }));
+    expect(beadsWatcher!.watcher.close).toHaveBeenCalledTimes(1);
+
+    jest.advanceTimersByTime(50);
+    expect(beadsSync.syncBeadsToCoordination).toHaveBeenCalledTimes(1);
+    jest.advanceTimersByTime(950);
+
+    const beadsDirectoryWatchers = watchRecords.filter(record => record.path === beadsDirectory);
+    const rearmedWatcher = beadsDirectoryWatchers[beadsDirectoryWatchers.length - 1];
+    expect(rearmedWatcher).toBeDefined();
+    expect(rearmedWatcher).not.toBe(beadsWatcher);
+    rearmedWatcher!.callback('rename', 'issues.jsonl');
+    jest.advanceTimersByTime(75);
+    expect(beadsSync.syncBeadsToCoordination).toHaveBeenCalledTimes(2);
+  });
+
   it('reports unsupported filesystems without leaking already opened watchers', () => {
     fs.writeFileSync(beadsPath, '{}\n');
     failedWatchPath = openspecDir;
 
     expect(() => watchForChanges(beadsPath, openspecDir, manifestPath)).toThrow(/Unable to watch OpenSpec directory.*Permission denied/i);
 
-    const beadsWatcher = watchRecords.find(record => record.path === beadsPath);
+    const beadsDirectory = path.dirname(path.resolve(beadsPath));
+    const beadsWatcher = watchRecords.find(record => record.path === beadsDirectory);
     expect(beadsWatcher).toBeDefined();
     expect(beadsWatcher!.watcher.close).toHaveBeenCalledTimes(1);
   });
@@ -163,7 +293,8 @@ describe('auto-sync filesystem watchers', () => {
     cleanup = watchForChanges(beadsPath, openspecDir, manifestPath);
 
     const openspecWatcher = watchRecords.find(record => record.path === openspecDir);
-    const beadsWatcher = watchRecords.find(record => record.path === beadsPath);
+    const beadsDirectory = path.dirname(path.resolve(beadsPath));
+    const beadsWatcher = watchRecords.find(record => record.path === beadsDirectory);
     expect(openspecWatcher).toBeDefined();
     expect(beadsWatcher).toBeDefined();
 

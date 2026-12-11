@@ -17,6 +17,9 @@ interface FileChange {
   isNew: boolean;
 }
 
+const BEADS_SYNC_DEBOUNCE_MS = 50;
+const BEADS_WATCH_RETRY_MS = 1000;
+
 /**
  * Batch file changes to avoid excessive writes
  */
@@ -186,6 +189,9 @@ export function watchForChanges(
   onSync?: (type: string, stats: any) => void
 ): () => void {
   const watchers: fs.FSWatcher[] = [];
+  let closed = false;
+  let beadsSyncTimer: NodeJS.Timeout | null = null;
+  let beadsRearmTimer: NodeJS.Timeout | null = null;
 
   const closeAllWatchers = (): void => {
     for (const watcher of [...watchers]) {
@@ -196,22 +202,87 @@ export function watchForChanges(
   let setupTarget = { label: 'Beads issues file', path: beadsPath };
 
   try {
-    // Watch Beads issues file
-    if (fs.existsSync(beadsPath)) {
-      const beadsWatcher = fs.watch(beadsPath, eventType => {
-        if (eventType === 'change') {
-          try {
-            const stats = syncBeadsToCoordination(beadsPath, manifestPath);
-            console.log(`Synced Beads: ${stats.added} added, ${stats.updated} updated, ${stats.removed} removed`);
-            if (onSync) {
-              onSync('beads', stats);
-            }
-          } catch (error) {
-            console.error(describeBeadsSyncError(error));
-          }
+    const beadsDirectory = path.dirname(path.resolve(beadsPath));
+    const beadsFilename = path.basename(beadsPath);
+
+    const syncBeadsSnapshot = (): void => {
+      try {
+        const stats = syncBeadsToCoordination(beadsPath, manifestPath);
+        console.log(`Synced Beads: ${stats.added} added, ${stats.updated} updated, ${stats.removed} removed`);
+        if (onSync) {
+          onSync('beads', stats);
+        }
+      } catch (error) {
+        console.error(describeBeadsSyncError(error));
+      }
+    };
+
+    const scheduleBeadsSync = (): void => {
+      if (closed) {
+        return;
+      }
+      if (beadsSyncTimer) {
+        clearTimeout(beadsSyncTimer);
+      }
+      beadsSyncTimer = setTimeout(() => {
+        beadsSyncTimer = null;
+        if (!closed) {
+          syncBeadsSnapshot();
+        }
+      }, BEADS_SYNC_DEBOUNCE_MS);
+    };
+
+    let beadsWatcher: fs.FSWatcher | null = null;
+    let armBeadsWatcher: () => void;
+
+    const scheduleBeadsWatcherRearm = (): void => {
+      if (closed || beadsRearmTimer) {
+        return;
+      }
+      beadsRearmTimer = setTimeout(() => {
+        beadsRearmTimer = null;
+        if (closed) {
+          return;
+        }
+        try {
+          armBeadsWatcher();
+        } catch (error) {
+          console.error(describeWatchError('Beads issues directory', beadsDirectory, error));
+          scheduleBeadsWatcherRearm();
+        }
+      }, BEADS_WATCH_RETRY_MS);
+    };
+
+    armBeadsWatcher = (): void => {
+      if (closed || beadsWatcher) {
+        return;
+      }
+
+      const watcher = fs.watch(beadsDirectory, (eventType, filename) => {
+        if (eventType !== 'change' && eventType !== 'rename') {
+          return;
+        }
+
+        const changedFilename = filename?.toString();
+        if (!changedFilename || changedFilename === beadsFilename) {
+          scheduleBeadsSync();
         }
       });
-      trackWatcher(beadsWatcher, watchers, 'Beads issues file', beadsPath);
+      beadsWatcher = watcher;
+      trackWatcher(watcher, watchers, 'Beads issues directory', beadsDirectory, () => {
+        if (beadsWatcher === watcher) {
+          beadsWatcher = null;
+        }
+        scheduleBeadsSync();
+        scheduleBeadsWatcherRearm();
+      });
+    };
+
+    // Watch the parent directory so atomic replacement and later recreation
+    // of the compatibility export remain observable.
+    setupTarget = { label: 'Beads issues directory', path: beadsDirectory };
+    if (fs.existsSync(beadsDirectory)) {
+      armBeadsWatcher();
     }
 
     setupTarget = { label: 'OpenSpec directory', path: openspecDir };
@@ -245,17 +316,33 @@ export function watchForChanges(
       }
     }
   } catch (error) {
+    closed = true;
+    if (beadsSyncTimer) {
+      clearTimeout(beadsSyncTimer);
+      beadsSyncTimer = null;
+    }
+    if (beadsRearmTimer) {
+      clearTimeout(beadsRearmTimer);
+      beadsRearmTimer = null;
+    }
     closeAllWatchers();
     throw new Error(describeWatchError(setupTarget.label, setupTarget.path, error));
   }
 
   // Return cleanup function
-  let closed = false;
   return () => {
     if (closed) {
       return;
     }
     closed = true;
+    if (beadsSyncTimer) {
+      clearTimeout(beadsSyncTimer);
+      beadsSyncTimer = null;
+    }
+    if (beadsRearmTimer) {
+      clearTimeout(beadsRearmTimer);
+      beadsRearmTimer = null;
+    }
     closeAllWatchers();
   };
 }

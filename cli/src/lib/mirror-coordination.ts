@@ -16,6 +16,7 @@ import type {
   MirrorEntry,
   MirrorsBlock,
 } from '../types/coordination-export';
+import { updateCoordinationManifestSync } from '../utils/coordination-manifest';
 
 /** Conventional location of the coordination manifest. */
 export const COORDINATION_FILE = path.join('.augment', 'coordination.json');
@@ -71,22 +72,6 @@ function sortKeysDeep<T>(value: T): T {
 }
 
 /**
- * Write the manifest back with 2-space indent, LF line endings, sorted
- * keys, and a trailing newline. Creates `.augment/` when missing so the
- * first `--mirror` invocation in a fresh project bootstraps cleanly.
- */
-export function writeMirrorManifest(
-  projectRoot: string,
-  manifest: MirrorManifest
-): void {
-  const fp = path.join(projectRoot, COORDINATION_FILE);
-  fs.mkdirSync(path.dirname(fp), { recursive: true });
-  const sorted = sortKeysDeep(manifest);
-  const payload = JSON.stringify(sorted, null, 2).replace(/\r\n?/g, '\n') + '\n';
-  fs.writeFileSync(fp, payload, { encoding: 'utf-8' });
-}
-
-/**
  * Replace the `mirrors[<moduleId>]` list with `entries`. Removes the key
  * when `entries` is empty, and removes the entire `mirrors` block when no
  * modules remain. Returns the updated manifest for the writer.
@@ -138,8 +123,13 @@ export function persistMirrorEntries(
   moduleId: string,
   entries: readonly MirrorEntry[]
 ): MirrorManifest {
-  const { manifest } = readMirrorManifest(projectRoot);
-  const next = setMirrorEntries(manifest, moduleId, entries);
-  writeMirrorManifest(projectRoot, next);
-  return next;
+  const filePath = path.join(projectRoot, COORDINATION_FILE);
+  return updateCoordinationManifestSync(filePath, current => {
+    const next = sortKeysDeep(setMirrorEntries(current as MirrorManifest, moduleId, entries));
+    for (const key of Object.keys(current)) {
+      delete current[key];
+    }
+    Object.assign(current, next);
+    return next;
+  }, { createIfMissing: true, initialManifest: {} });
 }

@@ -9,6 +9,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as yaml from 'js-yaml';
 import type { ExportBlock, MirrorsBlock } from '../types/coordination-export';
+import { updateCoordinationManifestSync } from './coordination-manifest';
 
 interface SpecFrontmatter {
   id?: string;
@@ -29,6 +30,11 @@ interface CoordinationManifest {
   export?: ExportBlock;
   mirrors?: MirrorsBlock;
   [unknownKey: string]: unknown;
+}
+
+export interface OpenSpecRecord {
+  path: string;
+  frontmatter: SpecFrontmatter;
 }
 
 /**
@@ -105,11 +111,46 @@ export function readCoordinationManifest(manifestPath: string = '.augment/coordi
   return JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
 }
 
-/**
- * Write coordination manifest
- */
-export function writeCoordinationManifest(manifest: CoordinationManifest, manifestPath: string = '.augment/coordination.json'): void {
-  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+export function collectOpenSpecRecords(openspecDir: string): OpenSpecRecord[] {
+  const records: OpenSpecRecord[] = [];
+  for (const specFile of findSpecFiles(openspecDir)) {
+    const frontmatter = extractFrontmatter(specFile);
+    if (frontmatter?.id) {
+      records.push({ path: specFile, frontmatter });
+    }
+  }
+  return records;
+}
+
+export function applyOpenSpecRecords(
+  manifest: Record<string, any>,
+  records: OpenSpecRecord[]
+): { added: number; updated: number; removed: number } {
+  let added = 0;
+  let updated = 0;
+
+  for (const { path: specPath, frontmatter } of records) {
+    const specId = frontmatter.id!;
+    const existingSpec = manifest.specs[specId];
+
+    if (!existingSpec) {
+      manifest.specs[specId] = {
+        path: specPath,
+        status: frontmatter.status || 'active',
+        relatedTasks: frontmatter.relatedTasks || [],
+        relatedRules: frontmatter.relatedRules || [],
+        affectedFiles: frontmatter.affectedFiles || [],
+        dependencies: frontmatter.dependencies || []
+      };
+      added++;
+    } else if (existingSpec.status !== (frontmatter.status || 'active')) {
+      existingSpec.status = frontmatter.status || 'active';
+      updated++;
+    }
+  }
+
+  manifest.lastUpdated = new Date().toISOString();
+  return { added, updated, removed: 0 };
 }
 
 /**
@@ -119,60 +160,7 @@ export function syncOpenSpecToCoordination(
   openspecDir: string = 'openspec',
   manifestPath: string = '.augment/coordination.json'
 ): { added: number; updated: number; removed: number } {
-  const specFiles = findSpecFiles(openspecDir);
-  const manifest = readCoordinationManifest(manifestPath);
-  
-  let added = 0;
-  let updated = 0;
-  let removed = 0;
-  
-  // Track which spec IDs exist in OpenSpec
-  const openspecIds = new Set<string>();
-  
-  // Update or add specs from OpenSpec
-  for (const specFile of specFiles) {
-    const frontmatter = extractFrontmatter(specFile);
-    
-    if (!frontmatter || !frontmatter.id) {
-      continue; // Skip files without frontmatter or ID
-    }
-    
-    const specId = frontmatter.id;
-    openspecIds.add(specId);
-    
-    const existingSpec = manifest.specs[specId];
-    
-    if (!existingSpec) {
-      // Add new spec
-      manifest.specs[specId] = {
-        path: specFile,
-        status: frontmatter.status || 'active',
-        relatedTasks: frontmatter.relatedTasks || [],
-        relatedRules: frontmatter.relatedRules || [],
-        affectedFiles: frontmatter.affectedFiles || [],
-        dependencies: frontmatter.dependencies || []
-      };
-      added++;
-    } else {
-      // Update existing spec
-      let hasChanges = false;
-      
-      if (existingSpec.status !== (frontmatter.status || 'active')) {
-        existingSpec.status = frontmatter.status || 'active';
-        hasChanges = true;
-      }
-      
-      if (hasChanges) {
-        updated++;
-      }
-    }
-  }
-  
-  // Update lastUpdated timestamp
-  manifest.lastUpdated = new Date().toISOString();
-  
-  writeCoordinationManifest(manifest, manifestPath);
-  
-  return { added, updated, removed };
+  const records = collectOpenSpecRecords(openspecDir);
+  return updateCoordinationManifestSync(manifestPath, manifest => applyOpenSpecRecords(manifest, records));
 }
 

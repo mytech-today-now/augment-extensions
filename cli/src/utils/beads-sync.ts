@@ -5,10 +5,13 @@
  * manifest only after the complete snapshot has passed validation.
  */
 
-import { randomBytes } from 'crypto';
 import * as fs from 'fs';
-import * as path from 'path';
 import type { ExportBlock, MirrorsBlock } from '../types/coordination-export';
+import {
+  CoordinationManifestLockTimeoutError,
+  CoordinationManifestPersistenceError as SharedPersistenceError,
+  updateCoordinationManifestSync
+} from './coordination-manifest';
 
 interface BeadsTask {
   id: string;
@@ -377,46 +380,10 @@ export function readCoordinationManifest(manifestPath: string = '.augment/coordi
   return manifest as CoordinationManifest;
 }
 
-/**
- * Atomically replace the coordination manifest.
- */
-export function writeCoordinationManifest(manifest: CoordinationManifest, manifestPath: string = '.augment/coordination.json'): void {
-  const targetPath = path.resolve(manifestPath);
-  const directory = path.dirname(targetPath);
-  const tempPath = path.join(
-    directory,
-    `.${path.basename(targetPath)}.${process.pid}.${randomBytes(8).toString('hex')}.tmp`
-  );
-  const serialized = `${JSON.stringify(manifest, null, 2)}\n`;
-
-  try {
-    fs.writeFileSync(tempPath, serialized, { encoding: 'utf-8', flag: 'wx' });
-    fs.renameSync(tempPath, targetPath);
-  } catch {
-    try {
-      fs.unlinkSync(tempPath);
-    } catch {
-      // The temporary file may not have been created or may already be gone.
-    }
-    throw new CoordinationPersistenceError();
-  }
-}
-
-/**
- * Sync Beads tasks to coordination manifest.
- */
-export function syncBeadsToCoordination(
-  beadsPath: string = '.beads/issues.jsonl',
-  manifestPath: string = '.augment/coordination.json',
-  options: BeadsSyncOptions = {}
+export function applyBeadsSnapshot(
+  manifest: Record<string, any>,
+  beadsTasks: BeadsTask[]
 ): { added: number; updated: number; removed: number } {
-  const beadsTasks = readBeadsTasks(beadsPath);
-  if (beadsTasks.length === 0 && !options.allowEmptySnapshot) {
-    throw new EmptySnapshotApprovalRequiredError();
-  }
-
-  const originalManifest = readCoordinationManifest(manifestPath);
-  const manifest = JSON.parse(JSON.stringify(originalManifest)) as CoordinationManifest;
   let added = 0;
   let updated = 0;
   let removed = 0;
@@ -474,7 +441,33 @@ export function syncBeadsToCoordination(
   }
 
   manifest.lastUpdated = new Date().toISOString();
-  writeCoordinationManifest(manifest, manifestPath);
-
   return { added, updated, removed };
+}
+
+/**
+ * Sync Beads tasks to coordination manifest.
+ */
+export function syncBeadsToCoordination(
+  beadsPath: string = '.beads/issues.jsonl',
+  manifestPath: string = '.augment/coordination.json',
+  options: BeadsSyncOptions = {}
+): { added: number; updated: number; removed: number } {
+  const beadsTasks = readBeadsTasks(beadsPath);
+  if (beadsTasks.length === 0 && !options.allowEmptySnapshot) {
+    throw new EmptySnapshotApprovalRequiredError();
+  }
+
+  try {
+    return updateCoordinationManifestSync(manifestPath, manifest => {
+      if (!isRecord(manifest.specs) || !isRecord(manifest.tasks)) {
+        throw new Error('Invalid coordination manifest structure');
+      }
+      return applyBeadsSnapshot(manifest, beadsTasks);
+    });
+  } catch (error) {
+    if (error instanceof SharedPersistenceError || error instanceof CoordinationManifestLockTimeoutError) {
+      throw new CoordinationPersistenceError();
+    }
+    throw error;
+  }
 }

@@ -7,6 +7,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import * as yaml from 'js-yaml';
+import { updateCoordinationManifestSync } from './coordination-manifest';
 
 export interface SkillMetadata {
   id: string;
@@ -515,27 +516,20 @@ export function registerSkillInCoordination(skill: Skill, taskId?: string): void
     return;
   }
 
-  const coordination = JSON.parse(fs.readFileSync(coordPath, 'utf-8'));
-
-  // Add skill to files section
-  if (!coordination.files) {
-    coordination.files = {};
-  }
-
   const relativePath = path.relative(process.cwd(), skill.filePath).replace(/\\/g, '/');
+  updateCoordinationManifestSync(coordPath, coordination => {
+    if (!coordination.files) {
+      coordination.files = {};
+    }
 
-  coordination.files[relativePath] = {
-    createdBy: taskId || 'skill-system',
-    modifiedBy: [],
-    governedBy: ['augment-extensions/spec'],
-    rulesApplied: ['module-development.md']
-  };
-
-  // Update lastUpdated
-  coordination.lastUpdated = new Date().toISOString();
-
-  // Write back to file
-  fs.writeFileSync(coordPath, JSON.stringify(coordination, null, 2));
+    coordination.files[relativePath] = {
+      createdBy: taskId || 'skill-system',
+      modifiedBy: [],
+      governedBy: ['augment-extensions/spec'],
+      rulesApplied: ['module-development.md']
+    };
+    coordination.lastUpdated = new Date().toISOString();
+  });
 }
 
 /**

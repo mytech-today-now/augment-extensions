@@ -929,7 +929,16 @@ The new prompt will be post-processed through the prompt template:""https://raw.
 
 
 
-
+solidjs
+nuxt
+express
+prisma
+supabase
+jenkins
+prometheus
+grafana
+elasticsearch
+spark
 
 
 

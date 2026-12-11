@@ -7,9 +7,10 @@ import { findModule } from '@cli/utils/module-system';
 import { resolveSingleModule } from '@cli/lib/module-resolver';
 import { mirrorModule } from '@cli/lib/mirror-runner';
 import {
-  persistMirrorEntries,
+  persistMirrorEntriesIfCurrent,
   readMirrorManifest,
   recordedEntriesByTarget,
+  restoreMirrorEntriesIfCurrent,
 } from '@cli/lib/mirror-coordination';
 
 vi.mock('fs', async () => {
@@ -49,9 +50,10 @@ vi.mock('@cli/lib/mirror-runner', () => ({
 }));
 
 vi.mock('@cli/lib/mirror-coordination', () => ({
-  persistMirrorEntries: vi.fn(),
+  persistMirrorEntriesIfCurrent: vi.fn(),
   readMirrorManifest: vi.fn(),
   recordedEntriesByTarget: vi.fn(),
+  restoreMirrorEntriesIfCurrent: vi.fn(),
 }));
 
 const fakeModule = {
@@ -94,7 +96,10 @@ describe('linkCommand version pinning', () => {
     vi.mocked(resolveSingleModule).mockReturnValue(fakeResolvedModule as any);
     vi.mocked(readMirrorManifest).mockReturnValue({ manifest: {}, existed: false } as any);
     vi.mocked(recordedEntriesByTarget).mockReturnValue(new Map());
-    vi.mocked(mirrorModule).mockReturnValue({
+    vi.mocked(persistMirrorEntriesIfCurrent).mockReturnValue({} as any);
+    vi.mocked(restoreMirrorEntriesIfCurrent).mockReturnValue('already-previous');
+    vi.mocked(mirrorModule).mockImplementation((_module, _tools, context) => {
+      const result = {
       entries: [
         {
           tool: 'cursor',
@@ -104,7 +109,10 @@ describe('linkCommand version pinning', () => {
         },
       ],
       claudeStubsAdded: false,
-    } as any);
+      } as any;
+      context.commit?.(result);
+      return result;
+    });
   });
 
   afterEach(async () => {
@@ -313,9 +321,10 @@ describe('linkCommand version pinning', () => {
     ]);
     expect(writeMock).toHaveBeenCalledTimes(1);
     expect(vi.mocked(mirrorModule)).toHaveBeenCalledTimes(1);
-    expect(vi.mocked(persistMirrorEntries)).toHaveBeenCalledWith(
+    expect(vi.mocked(persistMirrorEntriesIfCurrent)).toHaveBeenCalledWith(
       project.path,
       fakeModule.fullName,
+      [],
       expect.any(Array)
     );
     expect(

@@ -133,3 +133,59 @@ export function persistMirrorEntries(
     return next;
   }, { createIfMissing: true, initialManifest: {} });
 }
+
+/**
+ * Persist a mirror set only when the module's recorded entries still match
+ * the snapshot used to plan the operation. This prevents a concurrent link
+ * from replacing another process's provenance records.
+ */
+export function persistMirrorEntriesIfCurrent(
+  projectRoot: string,
+  moduleId: string,
+  expectedEntries: readonly MirrorEntry[],
+  entries: readonly MirrorEntry[]
+): MirrorManifest {
+  const filePath = path.join(projectRoot, COORDINATION_FILE);
+  return updateCoordinationManifestSync(filePath, current => {
+    const manifest = current as MirrorManifest;
+    const currentEntries = manifest.mirrors?.[moduleId] ?? [];
+    if (!mirrorEntriesEqual(currentEntries, expectedEntries)) {
+      throw new Error(
+        `Mirror metadata for ${moduleId} changed during materialization; retry the link operation.`
+      );
+    }
+    const next = sortKeysDeep(setMirrorEntries(manifest, moduleId, entries));
+    for (const key of Object.keys(current)) delete current[key];
+    Object.assign(current, next);
+    return next;
+  }, { createIfMissing: true, initialManifest: {} });
+}
+
+/**
+ * Restore previous mirror entries only if the current set is still the one
+ * written by a failed link operation. Returns `changed` when another writer
+ * has since taken ownership of the module's records.
+ */
+export function restoreMirrorEntriesIfCurrent(
+  projectRoot: string,
+  moduleId: string,
+  expectedCurrent: readonly MirrorEntry[],
+  previousEntries: readonly MirrorEntry[]
+): 'restored' | 'already-previous' | 'changed' {
+  const filePath = path.join(projectRoot, COORDINATION_FILE);
+  return updateCoordinationManifestSync(filePath, current => {
+    const manifest = current as MirrorManifest;
+    const currentEntries = manifest.mirrors?.[moduleId] ?? [];
+    if (mirrorEntriesEqual(currentEntries, previousEntries)) return 'already-previous';
+    if (!mirrorEntriesEqual(currentEntries, expectedCurrent)) return 'changed';
+
+    const next = sortKeysDeep(setMirrorEntries(manifest, moduleId, previousEntries));
+    for (const key of Object.keys(current)) delete current[key];
+    Object.assign(current, next);
+    return 'restored';
+  }, { createIfMissing: true, initialManifest: {} });
+}
+
+function mirrorEntriesEqual(a: readonly MirrorEntry[], b: readonly MirrorEntry[]): boolean {
+  return JSON.stringify(sortKeysDeep(a)) === JSON.stringify(sortKeysDeep(b));
+}

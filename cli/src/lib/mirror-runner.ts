@@ -16,7 +16,7 @@
  */
 
 import * as fs from 'fs';
-import { createHash } from 'crypto';
+import { createHash, randomBytes } from 'crypto';
 import * as path from 'path';
 import type { ResolvedModule } from '../adapters/types';
 import type {
@@ -285,6 +285,8 @@ export interface MirrorToolContext {
   recordedByTarget: Map<string, MirrorEntry>;
   /** Optional logger; defaults to a no-op. */
   log?: (message: string) => void;
+  /** Commit linked-module and coordination metadata inside the mirror transaction. */
+  commit?: (result: MirrorModuleResult) => void;
 }
 
 /** Returned by `mirrorModule` for caller persistence. */
@@ -296,9 +298,9 @@ export interface MirrorModuleResult {
 }
 
 /**
- * Materialize one module across every requested tool. Pure-ish: filesystem
- * I/O is bounded to the tools' destination paths; caller is responsible for
- * coordinating the project-wide `mirrors[]` persistence.
+ * Materialize one module across every requested tool. All targets, the
+ * Claude include stub, and the optional metadata commit share one rollback
+ * boundary.
  */
 export function mirrorModule(
   module: ResolvedModule,
@@ -306,30 +308,20 @@ export function mirrorModule(
   ctx: MirrorToolContext
 ): MirrorModuleResult {
   const log = ctx.log ?? (() => {});
-  const entries: MirrorEntry[] = [];
+  const planned: PlannedMirrorAction[] = [];
+  const desiredKeys = new Set<string>();
   let claudeStub = false;
 
+  // Plan and validate the full target set before creating directories or files.
   for (const tool of tools) {
     if (tool === 'claude-code') {
-      const desired = computeDesiredEntries(ctx.projectRoot, module, tool);
-      for (const item of desired) {
-        const recorded = ctx.recordedByTarget.get(item.entry.targetPath);
-        const result = materializeFile(item.sourceAbs, item.targetAbs, {
-          recordedMode: recorded?.mode,
-        });
-        const entry: MirrorEntry = { ...item.entry, mode: result.mode };
-        if (result.mode === 'copy') {
-          entry.sourceDigest = digestFile(item.sourceAbs);
-        }
-        entries.push(entry);
-        if (ctx.verbose) {
-          log(
-            `  ${tool} ${result.reused ? 'reused' : 'wrote'} ${result.mode} ` +
-              `${item.entry.targetPath}`
-          );
-        }
-      }
       claudeStub = true;
+      for (const item of computeDesiredEntries(ctx.projectRoot, module, tool)) {
+        const recorded = ctx.recordedByTarget.get(item.entry.targetPath);
+        const materialization = planMaterialization(ctx, item.sourceAbs, item.targetAbs, recorded);
+        desiredKeys.add(`${tool}\0${item.entry.targetPath}`);
+        planned.push({ kind: 'materialize', item, materialization });
+      }
       continue;
     }
 
@@ -340,74 +332,164 @@ export function mirrorModule(
       ignorePatterns: ctx.ignorePatterns,
       now: ctx.now,
     });
-    const writeResult = writeGeneratedFile(single.targetAbs, content, {
+    const generated = planGeneratedFile(single.targetAbs, content, {
       projectRoot: ctx.projectRoot,
       safeOverwrite: !ctx.force,
     });
-    entries.push({
-      ...single.entry,
-      mode: 'copy',
-      sourceDigest: digestGeneratedContent(content),
-    });
-    if (ctx.verbose) {
-      const suffix = writeResult.backupPath
-        ? ` (backup ${relativeForward(ctx.projectRoot, writeResult.backupPath)})`
-        : '';
-      log(
-        `  ${tool} ${writeResult.status === 'noop' ? 'reused' : 'wrote'} copy ` +
-          `${single.entry.targetPath}${suffix}`
-      );
-    }
+    desiredKeys.add(`${tool}\0${single.entry.targetPath}`);
+    planned.push({ kind: 'generated', item: single, content, generated });
   }
 
-  prunePreviouslyTracked(ctx, tools, entries);
-
-  entries.sort(compareMirrorEntries);
-  return { entries, claudeStubsAdded: claudeStub };
-}
-
-/**
- * Delete recorded targets that are no longer desired after this run.
- *
- * "No longer desired" means: a `targetPath` recorded in
- * `mirrors[<moduleId>]` for one of the tools being re-linked is not
- * produced by `computeDesiredEntries` this time around (e.g., a rule file
- * was renamed or removed). The destination is removed only when its
- * current contents are a known materialization (symlink to source or
- * unchanged copy); a hand-edited file is left in place and warned about.
- */
-function prunePreviouslyTracked(
-  ctx: MirrorToolContext,
-  tools: readonly MirrorTool[],
-  desiredEntries: readonly MirrorEntry[]
-): void {
-  const log = ctx.log ?? (() => {});
-  const desiredKeys = new Set(
-    desiredEntries.map((e) => `${e.tool}\0${e.targetPath}`)
-  );
+  const pruned: PlannedMirrorAction[] = [];
   for (const [targetPath, recorded] of ctx.recordedByTarget) {
-    if (!tools.includes(recorded.tool)) {
-      continue;
-    }
-    const key = `${recorded.tool}\0${targetPath}`;
-    if (desiredKeys.has(key)) {
-      continue;
-    }
-    const absTarget = path.join(ctx.projectRoot, ...targetPath.split('/'));
-    const absSource = path.join(ctx.projectRoot, ...recorded.sourcePath.split('/'));
-    const removed = removeTrackedTarget(
-      absSource,
-      absTarget,
-      recorded.mode,
-      recorded.sourceDigest
-    );
-    if (ctx.verbose) {
-      log(
-        `  ${recorded.tool} ${removed ? 'pruned' : 'kept (hand-edited)'} ${targetPath}`
-      );
+    if (!tools.includes(recorded.tool)) continue;
+    if (desiredKeys.has(`${recorded.tool}\0${targetPath}`)) continue;
+    const absTarget = path.resolve(ctx.projectRoot, ...targetPath.split('/'));
+    const absSource = path.resolve(ctx.projectRoot, ...recorded.sourcePath.split('/'));
+    assertContainedPath(ctx.projectRoot, absTarget, 'mirror target');
+    const state = planTrackedRemoval(absSource, absTarget, recorded);
+    if (state === 'remove') {
+      pruned.push({ kind: 'prune', targetAbs: absTarget, recorded, before: snapshotPath(absTarget) });
+    } else if (ctx.verbose && state === 'hand-edited') {
+      log(`  ${recorded.tool} kept (hand-edited) ${targetPath}`);
     }
   }
+
+  const stubPlan = claudeStub ? planClaudeIncludeStub(ctx.projectRoot, module.id) : undefined;
+  const actions = [...planned, ...pruned];
+  const snapshots = new Map<string, FileSnapshot>();
+  for (const action of actions) {
+    const abs = action.kind === 'prune' ? action.targetAbs : action.item.targetAbs;
+    const before = action.kind === 'prune'
+      ? action.before
+      : action.kind === 'materialize'
+        ? action.materialization.before
+        : action.generated.before;
+    snapshots.set(abs, before);
+  }
+  if (stubPlan) snapshots.set(stubPlan.targetAbs, stubPlan.before);
+
+  const expected = new Map<string, ExpectedPathState>();
+  const entries: MirrorEntry[] = [];
+  try {
+    for (const action of actions) {
+      if (action.kind === 'materialize') {
+        assertSafeParentDirectories(ctx.projectRoot, action.item.targetAbs);
+        assertSnapshotUnchanged(action.item.targetAbs, snapshots.get(action.item.targetAbs)!);
+        const result = applyMaterialization(action.item.sourceAbs, action.item.targetAbs, action.materialization);
+        const entry: MirrorEntry = { ...action.item.entry, mode: result.mode };
+        if (result.mode === 'copy') entry.sourceDigest = digestFile(action.item.sourceAbs);
+        entries.push(entry);
+        if (!result.reused) {
+          expected.set(action.item.targetAbs, {
+            kind: result.mode === 'symlink' ? 'symlink' : 'file',
+            sourceAbs: action.item.sourceAbs,
+            digest: result.mode === 'copy' ? digestFile(action.item.targetAbs) : undefined,
+          });
+        }
+        if (ctx.verbose) {
+          log(`  ${action.item.entry.tool} ${result.reused ? 'reused' : 'wrote'} ${result.mode} ${action.item.entry.targetPath}`);
+        }
+      } else if (action.kind === 'generated') {
+        assertSafeParentDirectories(ctx.projectRoot, action.item.targetAbs);
+        assertSnapshotUnchanged(action.item.targetAbs, snapshots.get(action.item.targetAbs)!);
+        const result = applyGeneratedFile(action.generated);
+        entries.push({
+          ...action.item.entry,
+          mode: 'copy',
+          sourceDigest: digestFile(action.item.targetAbs),
+        });
+        if (result.status === 'written') {
+          expected.set(action.item.targetAbs, { kind: 'file', digest: digestFile(action.item.targetAbs) });
+        }
+        if (ctx.verbose) {
+          const suffix = result.backupPath
+            ? ` (backup ${relativeForward(ctx.projectRoot, result.backupPath)})`
+            : '';
+          log(`  ${action.item.entry.tool} ${result.status === 'noop' ? 'reused' : 'wrote'} copy ${action.item.entry.targetPath}${suffix}`);
+        }
+      } else {
+        assertSafeParentDirectories(ctx.projectRoot, action.targetAbs);
+        assertSnapshotUnchanged(action.targetAbs, snapshots.get(action.targetAbs)!);
+        const removed = removeTrackedTarget(
+          path.resolve(ctx.projectRoot, ...action.recorded.sourcePath.split('/')),
+          action.targetAbs,
+          action.recorded.mode,
+          action.recorded.sourceDigest
+        );
+        if (removed) {
+          expected.set(action.targetAbs, { kind: 'missing' });
+        } else {
+          snapshots.set(action.targetAbs, snapshotPath(action.targetAbs));
+        }
+      }
+    }
+
+    if (stubPlan?.changed) {
+      assertSafeParentDirectories(ctx.projectRoot, stubPlan.targetAbs);
+      assertSnapshotUnchanged(stubPlan.targetAbs, snapshots.get(stubPlan.targetAbs)!);
+      applyClaudeIncludeStub(stubPlan);
+      expected.set(stubPlan.targetAbs, { kind: 'file', digest: digestBytes(stubPlan.after) });
+    }
+
+    entries.sort(compareMirrorEntries);
+    const result = { entries, claudeStubsAdded: claudeStub };
+    ctx.commit?.(result);
+    return result;
+  } catch (error) {
+    const rollbackFailures: Array<{ absPath: string; before: FileSnapshot; reason: string }> = [];
+    for (const [abs, snapshot] of [...snapshots.entries()].reverse()) {
+      try {
+        restorePathSnapshot(abs, snapshot, expected.get(abs));
+      } catch (rollbackError) {
+        rollbackFailures.push({
+          absPath: abs,
+          before: snapshot,
+          reason: rollbackError instanceof Error ? rollbackError.message : String(rollbackError),
+        });
+      }
+    }
+    pruneEmptyDirsBottomUp(ctx.projectRoot, new Set([...snapshots.keys()].map((p) => path.dirname(p))));
+    if (rollbackFailures.length > 0) {
+      const detail = error instanceof Error ? error.message : String(error);
+      let recoveryPath: string;
+      try {
+        recoveryPath = persistMirrorRecoveryRecord(
+          ctx.projectRoot,
+          module.id,
+          detail,
+          rollbackFailures,
+          expected
+        );
+      } catch (recoveryError) {
+        const recoveryDetail = recoveryError instanceof Error ? recoveryError.message : String(recoveryError);
+        throw new Error(
+          `${detail}. Mirror rollback was incomplete for ${rollbackFailures.map((failure) => relativeForward(ctx.projectRoot, failure.absPath)).join(', ')}; ` +
+            `unable to save a recovery record (${recoveryDetail}). Preserve those targets and restore their previous state from the source files or backups before retrying.`
+        );
+      }
+      throw new Error(
+        `${detail}. Mirror rollback was incomplete for ${rollbackFailures.map((failure) => relativeForward(ctx.projectRoot, failure.absPath)).join(', ')}; ` +
+          `a recovery record was saved at ${relativeForward(ctx.projectRoot, recoveryPath)}. Follow its recoveryInstructions before retrying.`
+      );
+    }
+    throw error;
+  }
 }
+
+type PlannedMirrorAction =
+  | {
+      kind: 'materialize';
+      item: ReturnType<typeof computeDesiredEntries>[number];
+      materialization: PlannedMaterialization;
+    }
+  | {
+      kind: 'generated';
+      item: ReturnType<typeof computeDesiredEntries>[number];
+      content: string;
+      generated: PlannedGeneratedFile;
+    }
+  | { kind: 'prune'; targetAbs: string; recorded: MirrorEntry; before: FileSnapshot };
 
 /**
  * Delete a materialized target if it still matches what `augx link` wrote
@@ -421,36 +503,318 @@ export function removeTrackedTarget(
   recordedMode: MirrorMode,
   sourceDigest?: string
 ): boolean {
-  const stat = lstatIfPresent(targetAbs);
-  if (!stat) {
+  const state = planTrackedRemoval(sourceAbs, targetAbs, {
+    mode: recordedMode,
+    sourceDigest,
+  });
+  if (state === 'absent' || state === 'remove') {
+    if (state === 'remove') fs.unlinkSync(targetAbs);
     return true;
   }
+  return false;
+}
+
+type PlannedMaterialization = {
+  reused: boolean;
+  mode: MirrorMode;
+  recordedMode?: MirrorMode;
+  before: FileSnapshot;
+};
+
+function planMaterialization(
+  ctx: MirrorToolContext,
+  sourceAbs: string,
+  targetAbs: string,
+  recorded?: MirrorEntry
+): PlannedMaterialization {
+  assertContainedPath(ctx.projectRoot, targetAbs, 'mirror target');
+  assertSafeParentDirectories(ctx.projectRoot, targetAbs);
+
+  const before = snapshotPath(targetAbs);
+  if (before.kind === 'missing') {
+    return { reused: false, mode: recorded?.mode ?? 'symlink', recordedMode: recorded?.mode, before };
+  }
+
+  if (!recorded) {
+    throw new Error(
+      `Refusing to overwrite untracked mirror target ${relativeForward(ctx.projectRoot, targetAbs)}.`
+    );
+  }
+
+  const currentMode = trackedTargetMode(sourceAbs, targetAbs);
+  if (currentMode !== undefined) {
+    return { reused: true, mode: currentMode, recordedMode: recorded.mode, before };
+  }
+
+  const recordedSource = path.resolve(ctx.projectRoot, ...recorded.sourcePath.split('/'));
+  const trackedState = planTrackedRemoval(
+    recordedSource,
+    targetAbs,
+    recorded
+  );
+  if (trackedState !== 'remove') {
+    throw new Error(
+      `Refusing to overwrite hand-edited mirror target ${relativeForward(ctx.projectRoot, targetAbs)}.`
+    );
+  }
+  return { reused: false, mode: recorded.mode, recordedMode: recorded.mode, before };
+}
+
+function trackedTargetMode(sourceAbs: string, targetAbs: string): MirrorMode | undefined {
+  const stat = lstatIfPresent(targetAbs);
+  if (!stat) return undefined;
   if (stat.isSymbolicLink()) {
     const linkDest = fs.readlinkSync(targetAbs);
     const resolved = path.isAbsolute(linkDest)
       ? linkDest
       : path.resolve(path.dirname(targetAbs), linkDest);
-    if (path.resolve(resolved) === path.resolve(sourceAbs)) {
-      fs.unlinkSync(targetAbs);
-      return true;
-    }
-    return false;
+    return path.resolve(resolved) === path.resolve(sourceAbs) ? 'symlink' : undefined;
   }
-  if (recordedMode === 'copy' && stat.isFile()) {
-    if (sourceDigest !== undefined) {
-      if (digestFile(targetAbs) === sourceDigest) {
-        fs.unlinkSync(targetAbs);
-        return true;
+  if (stat.isFile() && fs.existsSync(sourceAbs) && fs.statSync(sourceAbs).isFile() && filesEqual(sourceAbs, targetAbs)) {
+    return 'copy';
+  }
+  return undefined;
+}
+
+function applyMaterialization(
+  sourceAbs: string,
+  targetAbs: string,
+  plan: PlannedMaterialization
+): MaterializeResult {
+  if (plan.reused) return { mode: plan.mode, reused: true };
+  fs.mkdirSync(path.dirname(targetAbs), { recursive: true });
+  const stageAbs = stagingPath(targetAbs);
+  try {
+    if (plan.recordedMode === 'copy') {
+      fs.copyFileSync(sourceAbs, stageAbs);
+      plan.mode = 'copy';
+    } else {
+      try {
+        fs.symlinkSync(sourceAbs, stageAbs, 'file');
+        plan.mode = 'symlink';
+      } catch (err) {
+        const code = (err as NodeJS.ErrnoException).code ?? '';
+        if (!SYMLINK_FALLBACK_CODES.has(code)) throw err;
+        fs.copyFileSync(sourceAbs, stageAbs);
+        plan.mode = 'copy';
       }
-      return false;
     }
-    if (fs.existsSync(sourceAbs) && fs.statSync(sourceAbs).isFile() && filesEqual(sourceAbs, targetAbs)) {
-      fs.unlinkSync(targetAbs);
-      return true;
-    }
-    return false;
+    if (lstatIfPresent(targetAbs)) fs.unlinkSync(targetAbs);
+    fs.renameSync(stageAbs, targetAbs);
+    return { mode: plan.mode, reused: false };
+  } catch (error) {
+    removeIfPresent(stageAbs);
+    throw error;
   }
-  return false;
+}
+
+type RemovalPlan = 'absent' | 'remove' | 'hand-edited';
+
+function planTrackedRemoval(
+  sourceAbs: string,
+  targetAbs: string,
+  recorded: Pick<MirrorEntry, 'mode' | 'sourceDigest'>
+): RemovalPlan {
+  const stat = lstatIfPresent(targetAbs);
+  if (!stat) return 'absent';
+  if (stat.isSymbolicLink()) {
+    const linkDest = fs.readlinkSync(targetAbs);
+    const resolved = path.isAbsolute(linkDest)
+      ? linkDest
+      : path.resolve(path.dirname(targetAbs), linkDest);
+    return path.resolve(resolved) === path.resolve(sourceAbs) ? 'remove' : 'hand-edited';
+  }
+  if (recorded.mode === 'copy' && stat.isFile()) {
+    if (recorded.sourceDigest !== undefined) {
+      return digestFile(targetAbs) === recorded.sourceDigest ? 'remove' : 'hand-edited';
+    }
+    return fs.existsSync(sourceAbs) && fs.statSync(sourceAbs).isFile() && filesEqual(sourceAbs, targetAbs)
+      ? 'remove'
+      : 'hand-edited';
+  }
+  return 'hand-edited';
+}
+
+interface FileSnapshot {
+  kind: 'missing' | 'file' | 'symlink';
+  data?: Buffer;
+  linkDest?: string;
+  mode?: number;
+}
+
+interface ExpectedPathState {
+  kind: 'missing' | 'file' | 'symlink';
+  digest?: string;
+  sourceAbs?: string;
+  linkDest?: string;
+}
+
+function snapshotPath(absPath: string): FileSnapshot {
+  const stat = lstatIfPresent(absPath);
+  if (!stat) return { kind: 'missing' };
+  if (stat.isSymbolicLink()) {
+    return { kind: 'symlink', linkDest: fs.readlinkSync(absPath), mode: stat.mode & 0o777 };
+  }
+  if (stat.isFile()) {
+    return { kind: 'file', data: fs.readFileSync(absPath), mode: stat.mode & 0o777 };
+  }
+  throw new Error(`Refusing to modify non-file mirror target: ${absPath}`);
+}
+
+function snapshotsEqual(a: FileSnapshot, b: FileSnapshot): boolean {
+  if (a.kind !== b.kind) return false;
+  if (a.kind === 'missing') return true;
+  if (a.kind === 'symlink') return a.linkDest === b.linkDest;
+  return a.data?.equals(b.data ?? Buffer.alloc(0)) === true;
+}
+
+function expectedStateMatches(absPath: string, expected: ExpectedPathState): boolean {
+  const current = snapshotPath(absPath);
+  if (current.kind !== expected.kind) return false;
+  if (current.kind === 'missing') return true;
+  if (current.kind === 'symlink') {
+    if (expected.sourceAbs) {
+      const resolved = path.isAbsolute(current.linkDest!)
+        ? current.linkDest!
+        : path.resolve(path.dirname(absPath), current.linkDest!);
+      return path.resolve(resolved) === path.resolve(expected.sourceAbs);
+    }
+    return current.linkDest === expected.linkDest;
+  }
+  return expected.digest !== undefined && digestBytes(current.data!) === expected.digest;
+}
+
+function assertSnapshotUnchanged(absPath: string, snapshot: FileSnapshot): void {
+  if (!snapshotsEqual(snapshotPath(absPath), snapshot)) {
+    throw new Error(`Mirror target changed during materialization: ${absPath}`);
+  }
+}
+
+function restorePathSnapshot(
+  absPath: string,
+  before: FileSnapshot,
+  expected?: ExpectedPathState
+): void {
+  const current = snapshotPath(absPath);
+  if (snapshotsEqual(current, before)) return;
+  const safeToRestore = current.kind === 'missing' || (expected !== undefined && expectedStateMatches(absPath, expected));
+  if (!safeToRestore) {
+    throw new Error(`Preserving changed target during rollback: ${absPath}`);
+  }
+
+  if (before.kind === 'missing') {
+    if (current.kind !== 'missing') fs.unlinkSync(absPath);
+    return;
+  }
+
+  const stageAbs = stagingPath(absPath);
+  try {
+    if (before.kind === 'symlink') {
+      fs.symlinkSync(before.linkDest!, stageAbs, 'file');
+    } else {
+      fs.writeFileSync(stageAbs, before.data!, { mode: before.mode });
+    }
+    if (lstatIfPresent(absPath)) fs.unlinkSync(absPath);
+    fs.renameSync(stageAbs, absPath);
+  } catch (error) {
+    removeIfPresent(stageAbs);
+    throw error;
+  }
+}
+
+function persistMirrorRecoveryRecord(
+  projectRoot: string,
+  moduleId: string,
+  operationError: string,
+  failures: readonly { absPath: string; before: FileSnapshot; reason: string }[],
+  expected: ReadonlyMap<string, ExpectedPathState>
+): string {
+  const recoveryDir = path.join(projectRoot, '.augment', 'mirror-recovery');
+  assertContainedPath(projectRoot, recoveryDir, 'mirror recovery record');
+  assertSafeParentDirectories(projectRoot, path.join(recoveryDir, 'placeholder.json'));
+  fs.mkdirSync(recoveryDir, { recursive: true });
+  const safeModuleId = moduleId.replace(/[^a-zA-Z0-9._-]+/g, '-') || 'module';
+  const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const recordPath = path.join(
+    recoveryDir,
+    `${safeModuleId}-${timestamp}-${randomBytes(5).toString('hex')}.json`
+  );
+  const partialTargets = failures.map((failure) => {
+    let current: unknown;
+    try {
+      current = snapshotForRecovery(snapshotPath(failure.absPath));
+    } catch (error) {
+      current = { kind: 'unavailable', reason: error instanceof Error ? error.message : String(error) };
+    }
+    return {
+      targetPath: relativeForward(projectRoot, failure.absPath),
+      rollbackError: failure.reason,
+      previous: snapshotForRecovery(failure.before),
+      current,
+      expectedAfterWrite: expected.get(failure.absPath),
+    };
+  });
+  const recoveryInstructions = [
+    'Inspect each partialTargets entry and preserve any current content that contains user edits.',
+    'For previous.kind=file, restore the exact previous bytes by base64-decoding previous.contentBase64 to targetPath and apply previous.mode when present.',
+    'For previous.kind=symlink, recreate the symlink at targetPath using previous.linkDest as its destination.',
+    'For previous.kind=missing, remove the target only when current still matches this failed augx materialization.',
+    'Review existing generated backups before retrying augx link so no user backup is replaced.',
+  ];
+  const content = `${JSON.stringify({
+    schemaVersion: 1,
+    moduleId,
+    createdAt: new Date().toISOString(),
+    operationError,
+    recoveryInstructions,
+    partialTargets,
+  }, null, 2)}\n`;
+  const stagePath = stagingPath(recordPath);
+  try {
+    fs.writeFileSync(stagePath, content, { encoding: 'utf-8', flag: 'wx' });
+    fs.renameSync(stagePath, recordPath);
+  } catch (error) {
+    removeIfPresent(stagePath);
+    throw error;
+  }
+  return recordPath;
+}
+
+function snapshotForRecovery(snapshot: FileSnapshot): Record<string, unknown> {
+  if (snapshot.kind === 'file') {
+    return {
+      kind: snapshot.kind,
+      contentBase64: snapshot.data?.toString('base64'),
+      mode: snapshot.mode,
+    };
+  }
+  if (snapshot.kind === 'symlink') {
+    return { kind: snapshot.kind, linkDest: snapshot.linkDest, mode: snapshot.mode };
+  }
+  return { kind: snapshot.kind };
+}
+
+function stagingPath(targetAbs: string): string {
+  return path.join(
+    path.dirname(targetAbs),
+    `.${path.basename(targetAbs)}.augx-${process.pid}-${randomBytes(6).toString('hex')}.tmp`
+  );
+}
+
+function removeIfPresent(absPath: string): void {
+  if (lstatIfPresent(absPath)) fs.unlinkSync(absPath);
+}
+
+function assertSafeParentDirectories(projectRoot: string, targetAbs: string): void {
+  let current = path.dirname(path.resolve(targetAbs));
+  const root = path.resolve(projectRoot);
+  while (current !== root && current.startsWith(`${root}${path.sep}`)) {
+    const stat = lstatIfPresent(current);
+    if (stat && (!stat.isDirectory() || stat.isSymbolicLink())) {
+      throw new Error(`Refusing to write through a non-directory or symbolic-link parent: ${current}`);
+    }
+    current = path.dirname(current);
+  }
 }
 
 /** Deterministic ordering for `mirrors[<id>]` entries. */
@@ -475,99 +839,160 @@ interface GeneratedWriteResult {
   backupPath?: string;
 }
 
-/**
- * Write a single generated file with LF line endings. Existing managed
- * files are compared with the freshly rendered body first; drifted content
- * is refused unless `safeOverwrite` is disabled.
- */
-function writeGeneratedFile(
+interface PlannedGeneratedFile extends GeneratedWriteOptions {
+  targetAbs: string;
+  content: string;
+  before: FileSnapshot;
+  needsWrite: boolean;
+  backupPath?: string;
+}
+
+function planGeneratedFile(
   targetAbs: string,
   content: string,
   options: GeneratedWriteOptions
-): GeneratedWriteResult {
+): PlannedGeneratedFile {
   assertContainedPath(options.projectRoot, targetAbs, 'mirror target');
-  fs.mkdirSync(path.dirname(targetAbs), { recursive: true });
-
+  assertSafeParentDirectories(options.projectRoot, targetAbs);
   const lf = content.replace(/\r\n?/g, '\n');
-  const stat = lstatIfPresent(targetAbs);
-  if (!stat) {
-    fs.writeFileSync(targetAbs, lf, { encoding: 'utf-8' });
-    return { status: 'written' };
-  }
-
-  if (!stat.isFile()) {
-    if (stat.isSymbolicLink()) {
-      if (options.safeOverwrite) {
-        throw new Error(
-          `Refusing to overwrite ${relativeForward(options.projectRoot, targetAbs)}: ` +
-            'existing target is a symbolic link. Re-run with --force to overwrite.'
-        );
-      }
-      return overwriteGeneratedTarget(targetAbs, lf, options.projectRoot);
-    }
-    throw new Error(
-      `Refusing to overwrite ${relativeForward(options.projectRoot, targetAbs)}: ` +
-        'existing target is not a regular file.'
-    );
-  }
-
-  const existing = fs.readFileSync(targetAbs, 'utf-8').replace(/\r\n?/g, '\n');
   const newSourceHash = extractEmbeddedHash(lf);
   if (!newSourceHash) {
     throw new Error('Internal error: generated mirror content is missing a source-hash banner.');
   }
-  const drift = assessDrift(existing, lf, newSourceHash);
-  if (drift.status === 'equivalent') {
-    return { status: 'noop' };
-  }
-  if (drift.status === 'drift' && options.safeOverwrite) {
+  const before = snapshotPath(targetAbs);
+  if (before.kind === 'symlink' && options.safeOverwrite) {
     throw new Error(
-      `[drift] ${relativeForward(options.projectRoot, targetAbs)}: ` +
-        `${drift.reason ?? 'hand-edited file detected'}. Re-run with --force to overwrite.`
+      `Refusing to overwrite ${relativeForward(options.projectRoot, targetAbs)}: ` +
+        'existing target is a symbolic link. Re-run with --force to overwrite.'
     );
   }
-
-  if (!options.safeOverwrite) {
-    return overwriteGeneratedTarget(targetAbs, lf, options.projectRoot);
+  let needsWrite = before.kind !== 'missing';
+  let backupPath: string | undefined;
+  if (before.kind === 'file') {
+    const existing = before.data!.toString('utf-8').replace(/\r\n?/g, '\n');
+    const drift = assessDrift(existing, lf, newSourceHash);
+    if (drift.status === 'equivalent') {
+      needsWrite = false;
+    } else if (drift.status === 'drift' && options.safeOverwrite) {
+      throw new Error(
+        `[drift] ${relativeForward(options.projectRoot, targetAbs)}: ` +
+          `${drift.reason ?? 'hand-edited file detected'}. Re-run with --force to overwrite.`
+      );
+    }
   }
-
-  fs.writeFileSync(targetAbs, lf, { encoding: 'utf-8' });
-  return { status: 'written' };
+  if (before.kind === 'missing') needsWrite = true;
+  if (needsWrite && before.kind !== 'missing' && !options.safeOverwrite) {
+    backupPath = availableGeneratedBackupPath(options.projectRoot, targetAbs);
+    assertContainedPath(options.projectRoot, backupPath, 'mirror backup');
+    assertSafeParentDirectories(options.projectRoot, backupPath);
+  }
+  return { ...options, targetAbs, content: lf, before, needsWrite, backupPath };
 }
 
-/** Replace a target file after moving its previous contents into a backup. */
-function overwriteGeneratedTarget(
-  targetAbs: string,
-  lf: string,
-  projectRoot: string
-): GeneratedWriteResult {
-  const backupAbs = generatedBackupPath(projectRoot, targetAbs);
-  assertContainedPath(projectRoot, backupAbs, 'mirror backup');
-  fs.mkdirSync(path.dirname(backupAbs), { recursive: true });
-  if (lstatIfPresent(backupAbs)) {
-    fs.rmSync(backupAbs, { recursive: true, force: true });
+function availableGeneratedBackupPath(projectRoot: string, targetAbs: string): string {
+  const base = generatedBackupPath(projectRoot, targetAbs);
+  let index = 0;
+  let candidate = base;
+  while (lstatIfPresent(candidate)) {
+    index += 1;
+    candidate = `${base}.${index}`;
   }
-  if (lstatIfPresent(targetAbs)) {
-    fs.renameSync(targetAbs, backupAbs);
+  return candidate;
+}
+
+function applyGeneratedFile(plan: PlannedGeneratedFile): GeneratedWriteResult {
+  if (!plan.needsWrite) return { status: 'noop' };
+  assertSafeParentDirectories(plan.projectRoot, plan.targetAbs);
+  if (plan.backupPath) assertSafeParentDirectories(plan.projectRoot, plan.backupPath);
+  fs.mkdirSync(path.dirname(plan.targetAbs), { recursive: true });
+  if (plan.backupPath) {
+    fs.mkdirSync(path.dirname(plan.backupPath), { recursive: true });
+    copyPathForBackup(plan.targetAbs, plan.backupPath);
   }
 
+  const stageAbs = stagingPath(plan.targetAbs);
   try {
-    fs.writeFileSync(targetAbs, lf, { encoding: 'utf-8' });
-  } catch (err) {
+    fs.writeFileSync(stageAbs, plan.content, { encoding: 'utf-8' });
+    if (lstatIfPresent(plan.targetAbs)) fs.unlinkSync(plan.targetAbs);
+    fs.renameSync(stageAbs, plan.targetAbs);
+  } catch (error) {
+    removeIfPresent(stageAbs);
     try {
-      if (lstatIfPresent(targetAbs)) {
-        fs.unlinkSync(targetAbs);
-      }
-      if (lstatIfPresent(backupAbs)) {
-        fs.copyFileSync(backupAbs, targetAbs);
-      }
+      restorePathSnapshot(plan.targetAbs, plan.before);
     } catch {
-      // Best-effort rollback. The original error is still surfaced below.
+      // The enclosing multi-target transaction reports paths it could not restore.
     }
-    throw err;
+    throw error;
   }
+  return { status: 'written', backupPath: plan.backupPath };
+}
 
-  return { status: 'written', backupPath: backupAbs };
+function copyPathForBackup(sourceAbs: string, backupAbs: string): void {
+  const stat = lstatIfPresent(sourceAbs);
+  if (!stat) throw new Error(`Cannot back up missing mirror target: ${sourceAbs}`);
+  if (lstatIfPresent(backupAbs)) {
+    throw new Error(`Refusing to replace existing mirror backup: ${backupAbs}`);
+  }
+  const stageAbs = stagingPath(backupAbs);
+  try {
+    if (stat.isSymbolicLink()) {
+      const destination = fs.readlinkSync(sourceAbs);
+      const resolved = path.isAbsolute(destination)
+        ? destination
+        : path.resolve(path.dirname(sourceAbs), destination);
+      fs.symlinkSync(resolved, stageAbs, 'file');
+    } else if (stat.isFile()) {
+      fs.copyFileSync(sourceAbs, stageAbs, fs.constants.COPYFILE_EXCL);
+    } else {
+      throw new Error(`Cannot back up non-file mirror target: ${sourceAbs}`);
+    }
+    fs.renameSync(stageAbs, backupAbs);
+  } catch (error) {
+    removeIfPresent(stageAbs);
+    throw error;
+  }
+}
+
+interface ClaudeIncludeStubPlan {
+  targetAbs: string;
+  after: Buffer;
+  changed: boolean;
+  before: FileSnapshot;
+}
+
+function planClaudeIncludeStub(projectRoot: string, moduleId: string): ClaudeIncludeStubPlan {
+  const targetAbs = path.join(projectRoot, 'CLAUDE.md');
+  assertContainedPath(projectRoot, targetAbs, 'Claude include stub');
+  assertSafeParentDirectories(projectRoot, targetAbs);
+  const before = snapshotPath(targetAbs);
+  if (before.kind === 'symlink') {
+    throw new Error('Refusing to update CLAUDE.md because it is a symbolic link.');
+  }
+  const existing = before.kind === 'file'
+    ? before.data!.toString('utf-8').replace(/\r\n?/g, '\n')
+    : '';
+  const segment = moduleId.replace(/\//g, '-');
+  const stub = `<!-- augx-include: .claude/rules/${segment}/ -->`;
+  if (existing.includes(stub)) {
+    return { targetAbs, after: Buffer.from(existing, 'utf-8'), changed: false, before };
+  }
+  const next = existing.length === 0
+    ? `${stub}\n`
+    : `${existing.endsWith('\n') ? existing : `${existing}\n`}${stub}\n`;
+  return { targetAbs, after: Buffer.from(next, 'utf-8'), changed: true, before };
+}
+
+function applyClaudeIncludeStub(plan: ClaudeIncludeStubPlan): void {
+  fs.mkdirSync(path.dirname(plan.targetAbs), { recursive: true });
+  const stageAbs = stagingPath(plan.targetAbs);
+  try {
+    fs.writeFileSync(stageAbs, plan.after, { encoding: 'utf-8' });
+    if (lstatIfPresent(plan.targetAbs)) fs.unlinkSync(plan.targetAbs);
+    fs.renameSync(stageAbs, plan.targetAbs);
+  } catch (error) {
+    removeIfPresent(stageAbs);
+    throw error;
+  }
 }
 
 /**
@@ -581,6 +1006,11 @@ export function ensureClaudeIncludeStub(
   moduleId: string,
   mode: 'add' | 'remove'
 ): void {
+  if (mode === 'add') {
+    const plan = planClaudeIncludeStub(projectRoot, moduleId);
+    if (plan.changed) applyClaudeIncludeStub(plan);
+    return;
+  }
   const claudePath = path.join(projectRoot, 'CLAUDE.md');
   const segment = moduleId.replace(/\//g, '-');
   const stub = `<!-- augx-include: .claude/rules/${segment}/ -->`;
@@ -589,15 +1019,6 @@ export function ensureClaudeIncludeStub(
     existing = fs.readFileSync(claudePath, 'utf-8').replace(/\r\n?/g, '\n');
   }
   const hasStub = existing.includes(stub);
-  if (mode === 'add') {
-    if (hasStub) return;
-    const next =
-      existing.length === 0
-        ? stub + '\n'
-        : (existing.endsWith('\n') ? existing : existing + '\n') + stub + '\n';
-    fs.writeFileSync(claudePath, next, { encoding: 'utf-8' });
-    return;
-  }
   if (!hasStub) return;
   const stripped = existing
     .replace(new RegExp(stub.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\n?', 'g'), '')

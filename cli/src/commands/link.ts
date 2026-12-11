@@ -1,17 +1,18 @@
 import chalk from 'chalk';
+import { randomBytes } from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
 import { findModule } from '../utils/module-system';
 import { loadExtensionsConfig, resolveExtensionsProjectRoot } from '../utils/extensions-config';
 import { resolveSingleModule } from '../lib/module-resolver';
 import {
-  ensureClaudeIncludeStub,
   mirrorModule,
 } from '../lib/mirror-runner';
 import {
-  persistMirrorEntries,
+  persistMirrorEntriesIfCurrent,
   readMirrorManifest,
   recordedEntriesByTarget,
+  restoreMirrorEntriesIfCurrent,
 } from '../lib/mirror-coordination';
 import {
   DEFAULT_EXPORT_IGNORE,
@@ -125,12 +126,52 @@ function writeLinkedModulesConfig(
   moduleFullName: string,
   action: 'link' | 'update'
 ): void {
+  const tempPath = `${configPath}.augx-${process.pid}-${randomBytes(6).toString('hex')}.tmp`;
+  const backupPath = `${configPath}.augx-${process.pid}-${randomBytes(6).toString('hex')}.bak`;
+  let movedExisting = false;
   try {
-    fs.writeFileSync(configPath, JSON.stringify(config, null, 2));
+    const existing = fs.lstatSync(configPath);
+    if (existing.isSymbolicLink() || !existing.isFile()) {
+      throw new Error('linked-module config is not a regular file');
+    }
+    fs.writeFileSync(tempPath, JSON.stringify(config, null, 2), {
+      encoding: 'utf-8',
+      mode: existing.mode & 0o777,
+    });
+    fs.renameSync(configPath, backupPath);
+    movedExisting = true;
+    fs.renameSync(tempPath, configPath);
+    try {
+      fs.unlinkSync(backupPath);
+    } catch {
+      // The new config is committed; a temporary backup can be cleaned later.
+    }
   } catch (error) {
+    try {
+      if (fs.existsSync(tempPath)) fs.unlinkSync(tempPath);
+      if (movedExisting && !fs.existsSync(configPath) && fs.existsSync(backupPath)) {
+        fs.renameSync(backupPath, configPath);
+      }
+    } catch {
+      // The caller performs a second guarded restoration from its snapshot.
+    }
     const details = error instanceof Error ? error.message : String(error);
     throw new Error(`Unable to ${action} module ${moduleFullName}: ${details}`);
   }
+}
+
+function restoreLinkedModulesConfigIfExpected(
+  configPath: string,
+  expectedText: string,
+  previousText: string
+): boolean {
+  if (fs.existsSync(configPath)) {
+    const current = fs.readFileSync(configPath, 'utf-8');
+    if (current === previousText) return true;
+    if (current !== expectedText) return false;
+  }
+  fs.writeFileSync(configPath, previousText, 'utf-8');
+  return true;
 }
 
 export async function linkCommand(moduleName: string, options: LinkOptions): Promise<void> {
@@ -160,6 +201,7 @@ export async function linkModule(
     }
     const config = loadedConfig.config;
     const modules = config.modules;
+    const previousConfigText = fs.readFileSync(configPath, 'utf-8');
 
     const module = findModule(moduleName);
 
@@ -182,6 +224,9 @@ export async function linkModule(
     const recordedByTarget = mirrorChoice.length > 0
       ? recordedEntriesByTarget(manifest, module.fullName)
       : new Map();
+    const previousMirrorEntries = manifest.mirrors?.[module.fullName] ?? [];
+    let configAction: 'link' | 'update' | undefined;
+    let configSuccessMessage: string | undefined;
 
     if (existingIndex < 0) {
       modules.push({
@@ -190,8 +235,8 @@ export async function linkModule(
         type: module.metadata.type,
         description: module.metadata.description,
       });
-      writeLinkedModulesConfig(configPath, config, module.fullName, 'link');
-      console.log(chalk.green(`✓ Linked ${module.fullName} (v${requestedVersion})`));
+      configAction = 'link';
+      configSuccessMessage = `✓ Linked ${module.fullName} (v${requestedVersion})`;
     } else if (hasVersionOverride) {
       const existingModule = modules[existingIndex];
       if (!existingModule || typeof existingModule !== 'object' || Array.isArray(existingModule)) {
@@ -206,20 +251,21 @@ export async function linkModule(
         ...existingModule,
         version: requestedVersion,
       };
-      writeLinkedModulesConfig(configPath, config, module.fullName, 'update');
-
       if (currentVersion && currentVersion !== requestedVersion) {
-        console.log(
-          chalk.green(`✓ Updated ${module.fullName} (v${currentVersion} → v${requestedVersion})`)
-        );
+        configSuccessMessage = `✓ Updated ${module.fullName} (v${currentVersion} → v${requestedVersion})`;
       } else {
-        console.log(chalk.green(`✓ Updated ${module.fullName} (v${requestedVersion})`));
+        configSuccessMessage = `✓ Updated ${module.fullName} (v${requestedVersion})`;
       }
+      configAction = 'update';
     } else {
       console.log(chalk.yellow(`Module already linked: ${module.fullName}`));
     }
 
     if (mirrorChoice.length === 0) {
+      if (configAction) {
+        writeLinkedModulesConfig(configPath, config, module.fullName, configAction);
+        console.log(chalk.green(configSuccessMessage));
+      }
       console.log(chalk.gray(`\nUse "augx show ${module.fullName}" to view module details`));
       return;
     }
@@ -243,12 +289,95 @@ export async function linkModule(
       verbose: options.verbose,
       recordedByTarget,
       log: (msg) => console.log(chalk.gray(msg)),
+      commit: (mirrorResult) => {
+        const nextConfigText = JSON.stringify(config, null, 2);
+        let configWriteAttempted = false;
+        let manifestWriteAttempted = false;
+        try {
+          if (configAction) {
+            configWriteAttempted = true;
+            writeLinkedModulesConfig(configPath, config, module.fullName, configAction);
+          }
+          manifestWriteAttempted = true;
+          persistMirrorEntriesIfCurrent(
+            projectRoot,
+            module.fullName,
+            previousMirrorEntries,
+            mirrorResult.entries
+          );
+        } catch (error) {
+          const recovery: string[] = [];
+          let currentMirrorEntries: unknown;
+          if (manifestWriteAttempted) {
+            try {
+              const status = restoreMirrorEntriesIfCurrent(
+                projectRoot,
+                module.fullName,
+                mirrorResult.entries,
+                previousMirrorEntries
+              );
+              if (status === 'changed') {
+                recovery.push(`Concurrent mirror metadata for ${module.fullName} was preserved.`);
+              }
+            } catch (rollbackError) {
+              recovery.push(
+                `.augment/coordination.json mirrors[${module.fullName}] could not be restored: ` +
+                  (rollbackError instanceof Error ? rollbackError.message : String(rollbackError))
+              );
+            }
+            try {
+              currentMirrorEntries = readMirrorManifest(projectRoot).manifest.mirrors?.[module.fullName] ?? [];
+            } catch (readError) {
+              currentMirrorEntries = {
+                unavailable: readError instanceof Error ? readError.message : String(readError),
+              };
+            }
+          }
+          if (configWriteAttempted) {
+            try {
+              if (!restoreLinkedModulesConfigIfExpected(configPath, nextConfigText, previousConfigText)) {
+                recovery.push('A changed .augment/extensions.json was preserved.');
+              }
+            } catch (rollbackError) {
+              recovery.push(
+                `.augment/extensions.json could not be restored: ` +
+                  (rollbackError instanceof Error ? rollbackError.message : String(rollbackError))
+              );
+            }
+          }
+          if (recovery.length > 0) {
+            const details = error instanceof Error ? error.message : String(error);
+            let recoveryPath: string;
+            try {
+              recoveryPath = persistLinkRecoveryRecord(projectRoot, module.fullName, {
+                operationError: details,
+                recoveryNotes: recovery,
+                previousConfigBase64: Buffer.from(previousConfigText, 'utf-8').toString('base64'),
+                attemptedConfigBase64: Buffer.from(nextConfigText, 'utf-8').toString('base64'),
+                currentConfigBase64: fs.existsSync(configPath)
+                  ? fs.readFileSync(configPath).toString('base64')
+                  : undefined,
+                previousMirrorEntries,
+                attemptedMirrorEntries: mirrorResult.entries,
+                currentMirrorEntries,
+              });
+            } catch (journalError) {
+              const journalDetails = journalError instanceof Error ? journalError.message : String(journalError);
+              throw new Error(
+                `${details}. Metadata rollback needs review: ${recovery.join(' ')} Recovery record could not be saved: ${journalDetails}`
+              );
+            }
+            throw new Error(
+              `${details}. Metadata rollback needs review: ${recovery.join(' ')} ` +
+                `A recovery record was saved at ${path.relative(projectRoot, recoveryPath).split(path.sep).join('/')}. Follow its recoveryInstructions before retrying.`
+            );
+          }
+          throw error;
+        }
+      },
     });
 
-    persistMirrorEntries(projectRoot, module.fullName, result.entries);
-    if (result.claudeStubsAdded) {
-      ensureClaudeIncludeStub(projectRoot, module.fullName, 'add');
-    }
+    if (configAction) console.log(chalk.green(configSuccessMessage));
 
     console.log(
       chalk.green(
@@ -256,5 +385,59 @@ export async function linkModule(
       )
     );
     console.log(chalk.gray(`\nUse "augx show ${module.fullName}" to view module details`));
+}
+
+function persistLinkRecoveryRecord(
+  projectRoot: string,
+  moduleId: string,
+  data: Record<string, unknown>
+): string {
+  const augmentDir = path.join(projectRoot, '.augment');
+  const recoveryDir = path.join(augmentDir, 'mirror-recovery');
+  const augmentStat = fs.lstatSync(augmentDir);
+  if (!augmentStat.isDirectory() || augmentStat.isSymbolicLink()) {
+    throw new Error('Refusing to write mirror recovery data through a non-directory .augment path.');
+  }
+  if (fs.existsSync(recoveryDir)) {
+    const recoveryStat = fs.lstatSync(recoveryDir);
+    if (!recoveryStat.isDirectory() || recoveryStat.isSymbolicLink()) {
+      throw new Error('Refusing to write mirror recovery data through a non-directory recovery path.');
+    }
+  } else {
+    fs.mkdirSync(recoveryDir);
+  }
+
+  const safeModuleId = moduleId.replace(/[^a-zA-Z0-9._-]+/g, '-') || 'module';
+  const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const recordPath = path.join(
+    recoveryDir,
+    `${safeModuleId}-${timestamp}-${randomBytes(5).toString('hex')}.json`
+  );
+  const stagePath = `${recordPath}.tmp`;
+  const record = {
+    schemaVersion: 1,
+    moduleId,
+    createdAt: new Date().toISOString(),
+    ...data,
+    recoveryInstructions: [
+      'Inspect currentConfigBase64 and attemptedConfigBase64 before changing .augment/extensions.json.',
+      'Restore previousConfigBase64 to .augment/extensions.json only if its current content is still the attempted content.',
+      'Compare currentMirrorEntries with previousMirrorEntries and attemptedMirrorEntries before changing mirrors[<moduleId>].',
+      'When restoring mirrors[<moduleId>], preserve all unrelated coordination manifest keys and module entries.',
+      'Retry augx link only after the config, mirror targets, and recorded entries agree.',
+    ],
+  };
+  try {
+    fs.writeFileSync(stagePath, `${JSON.stringify(record, null, 2)}\n`, { encoding: 'utf-8', flag: 'wx' });
+    fs.renameSync(stagePath, recordPath);
+  } catch (error) {
+    try {
+      if (fs.existsSync(stagePath)) fs.unlinkSync(stagePath);
+    } catch {
+      // Preserve the recovery-write error.
+    }
+    throw error;
+  }
+  return recordPath;
 }
 

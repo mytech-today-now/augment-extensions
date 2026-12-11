@@ -852,7 +852,8 @@
         "bd-xplat3-2",
         "bd-xplat3-3",
         "bd-xplat3-4",
-        "bd-ih26"
+        "bd-ih26",
+        "bd-kwq6"
       ],
       "relatedRules": [
         "module-development.md",
@@ -863,7 +864,9 @@
         "cli/src/commands/unlink.ts",
         "cli/src/lib/mirror-runner.ts",
         "cli/src/lib/mirror-coordination.ts",
-        "cli/src/cli.ts"
+        "cli/src/cli.ts",
+        "tests/mirror-transaction.test.ts",
+        "tests/unit/modules/link-command.test.ts"
       ],
       "dependencies": [
         "cross-platform/export-command",
@@ -7533,6 +7536,28 @@
         "tests/unit/modules/link-command.test.ts"
       ],
       "dependencies": []
+    },
+    "bd-kwq6": {
+      "title": "Issue 08: Make multi-target mirror writes transactional",
+      "status": "closed",
+      "relatedSpecs": [
+        "cross-platform/mirror-hook"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "cli/src/commands/link.ts",
+        "cli/src/lib/mirror-runner.ts",
+        "cli/src/lib/mirror-coordination.ts",
+        "tests/mirror-transaction.test.ts",
+        "tests/unit/modules/link-command.test.ts",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -10648,7 +10673,8 @@
         "bd-vq3l",
         "bd-pr6o",
         "bd-58d4",
-        "bd-8h9e"
+        "bd-8h9e",
+        "bd-kwq6"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -10916,7 +10942,8 @@
         "bd-xplat3-1",
         "bd-xplat3-3",
         "bd-lluw",
-        "bd-ih26"
+        "bd-ih26",
+        "bd-kwq6"
       ],
       "governedBy": [
         "terminal-manager",
@@ -10975,7 +11002,8 @@
     "cli/src/lib/mirror-runner.ts": {
       "createdBy": "bd-xplat3-2",
       "modifiedBy": [
-        "bd-xplat3-3"
+        "bd-xplat3-3",
+        "bd-kwq6"
       ],
       "governedBy": [
         "cross-platform/mirror-hook"
@@ -10989,7 +11017,8 @@
       "createdBy": "bd-xplat3-2",
       "modifiedBy": [
         "bd-xplat3-3",
-        "bd-vq3l"
+        "bd-vq3l",
+        "bd-kwq6"
       ],
       "governedBy": [
         "cross-platform/mirror-hook",
@@ -11299,7 +11328,8 @@
         "bd-vq3l",
         "bd-pr6o",
         "bd-58d4",
-        "bd-8h9e"
+        "bd-8h9e",
+        "bd-kwq6"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -22936,12 +22966,25 @@
     "tests/unit/modules/link-command.test.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-ih26"
+        "bd-ih26",
+        "bd-kwq6"
       ],
       "governedBy": [],
       "rulesApplied": [
         "no-em-dash.md",
         "augment-extensions-workflow.md"
+      ]
+    },
+    "tests/mirror-transaction.test.ts": {
+      "createdBy": "bd-kwq6",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/mirror-hook"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     }
   }

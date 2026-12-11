@@ -496,7 +496,7 @@ mcpCommand
   .option('--transport <type>', 'Transport type: stdio (default) or http', 'stdio')
   .option('--env <json>', 'Environment variables as JSON; each value must be a full ${NAME} reference')
   .option('--allow-plaintext-env', 'Explicitly store literal environment values in project config as plaintext')
-  .option('--url <endpoint>', 'Absolute HTTP or HTTPS endpoint (required for HTTP transport)')
+  .option('--url <endpoint>', 'HTTPS endpoint, or loopback-only HTTP endpoint (required for HTTP transport)')
   .action(mcpAddCommand);
 
 mcpCommand

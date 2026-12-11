@@ -799,6 +799,14 @@ augx mcp generate-cli beads ./generated-cli   # generate a CLI from a server via
 
 HTTP registrations use the MCP Streamable HTTP transport. Augx sends the current `2026-07-28` per-request metadata and supports JSON and server-sent event responses. When a server returns an unrecognized HTTP 400 response, Augx can fall back to the earlier Streamable HTTP initialization and session flow. It does not use the deprecated HTTP+SSE transport.
 
+Remote MCP endpoints must use HTTPS. Augx rejects non-loopback HTTP URLs before sending a request because cleartext traffic can expose prompts, tool arguments, and results to network observers. For local development, HTTP is allowed only for `localhost`, IPv4 loopback addresses in `127.0.0.0/8`, and IPv6 `::1`:
+
+```bash
+augx mcp add local-beads --transport http --url http://127.0.0.1:3000/mcp
+```
+
+HTTPS certificate validation remains enabled. Configure remote servers with a certificate trusted by the Node.js runtime.
+
 For stdio, `--env` must be a JSON object whose values are full environment references such as `"${API_TOKEN}"`. Augx stores the reference in `.augment/mcp/servers.json` and resolves it from the parent process environment immediately before starting the server. Set the variable before launching Augx or the host that invokes it. A missing variable fails before the server starts, and resolved values are not included in Augx diagnostics. References apply to the entire value; Augx does not interpolate part of a string.
 
 Literal values are rejected by default. `--allow-plaintext-env` is an explicit insecure option for values that you intentionally want stored in the project file; Augx prints a warning before saving. Treat `.augment/mcp/servers.json` as shareable project configuration and do not put secrets in it. Existing literal values still work for compatibility, but listing or starting such a server warns without displaying values. Replace each old value with a reference, provide that variable in the parent process environment, and rotate any secret that has already been committed. Values in an existing file are not rewritten automatically because Augx cannot infer the intended variable name.

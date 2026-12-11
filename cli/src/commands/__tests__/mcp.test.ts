@@ -394,6 +394,7 @@ describe('MCP Commands', () => {
       for (const url of [
         undefined,
         'file:///tmp/mcp',
+        'http://mcp.example.test/mcp',
         'https://user:password@mcp.example.test/mcp',
         'https://mcp.example.test/mcp?access_token=private-value',
         'https://mcp.example.test/mcp?X-Api-Key=private-value',
@@ -405,6 +406,7 @@ describe('MCP Commands', () => {
         expect(processExitSpy).toHaveBeenCalledWith(1);
       }
       const diagnostic = consoleErrorSpy.mock.calls.map(([value]) => String(value)).join('\n');
+      expect(diagnostic).toContain('must be an absolute HTTPS URL');
       expect(diagnostic).not.toContain('private-value');
       expect(diagnostic).not.toContain('access_token');
     });

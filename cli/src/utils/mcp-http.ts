@@ -1,10 +1,11 @@
 import * as http from 'http';
 import * as https from 'https';
+import { isIP } from 'net';
 import { StringDecoder } from 'string_decoder';
 import { augxVersion } from './version';
 
 export const MCP_HTTP_ENDPOINT_INVALID_MESSAGE =
-  'MCP HTTP endpoint must be an absolute HTTP or HTTPS URL without credentials, credential query parameters, or a fragment.';
+  'MCP HTTP endpoint must be an absolute HTTPS URL, or an HTTP URL to localhost or a loopback IP, without credentials, credential query parameters, or a fragment.';
 export const MCP_HTTP_PROCESS_OPTIONS_MESSAGE =
   'HTTP transport does not accept a process command, --args, or --env.';
 
@@ -106,6 +107,23 @@ function hasCredentialQueryParameter(key: string): boolean {
     .some((word) => MCP_CREDENTIAL_QUERY_WORD_PATTERN.test(word));
 }
 
+function isLoopbackHostname(hostname: string): boolean {
+  if (hostname.toLowerCase() === 'localhost') {
+    return true;
+  }
+
+  const address = hostname.startsWith('[') && hostname.endsWith(']')
+    ? hostname.slice(1, -1)
+    : hostname;
+  const addressType = isIP(address);
+
+  if (addressType === 4) {
+    return Number(address.split('.', 1)[0]) === 127;
+  }
+
+  return addressType === 6 && address.toLowerCase() === '::1';
+}
+
 export function parseMCPHttpEndpoint(value: unknown): URL {
   if (typeof value !== 'string' || value.length === 0 || value !== value.trim() || value.includes('#')) {
     throw new Error(MCP_HTTP_ENDPOINT_INVALID_MESSAGE);
@@ -120,6 +138,7 @@ export function parseMCPHttpEndpoint(value: unknown): URL {
 
   if (
     (endpoint.protocol !== 'http:' && endpoint.protocol !== 'https:')
+    || (endpoint.protocol === 'http:' && !isLoopbackHostname(endpoint.hostname))
     || endpoint.hostname.length === 0
     || endpoint.username.length > 0
     || endpoint.password.length > 0

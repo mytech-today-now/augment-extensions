@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-11T20:02:38.411Z",
+  "lastUpdated": "2026-12-11T21:14:37.389Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -1235,7 +1235,8 @@
       "status": "active",
       "relatedTasks": [
         "bd-388n",
-        "bd-wivg"
+        "bd-wivg",
+        "bd-nrnb"
       ],
       "relatedRules": [
         "no-em-dash.md",
@@ -2208,7 +2209,9 @@
     "mcp-transport": {
       "path": "openspec/specs/mcp-transport/spec.md",
       "status": "active",
-      "relatedTasks": [],
+      "relatedTasks": [
+        "bd-nrnb"
+      ],
       "relatedRules": [
         "no-em-dash.md",
         "coordination-system.md"
@@ -2839,6 +2842,35 @@
         "cross-platform/mirror-hook",
         "cross-platform/coordination-export-block"
       ]
+    },
+    "require-secure-remote-mcp-http": {
+      "path": "openspec/changes/archive/2026-12-11-require-secure-remote-mcp-http/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-nrnb"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/__tests__/mcp.test.ts",
+        "cli/src/utils/mcp-http.ts",
+        "cli/src/utils/__tests__/mcp-http.test.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "openspec/changes/archive/2026-12-11-require-secure-remote-mcp-http/design.md",
+        "openspec/changes/archive/2026-12-11-require-secure-remote-mcp-http/proposal.md",
+        "openspec/changes/archive/2026-12-11-require-secure-remote-mcp-http/specs/mcp-config-integrity/spec.md",
+        "openspec/changes/archive/2026-12-11-require-secure-remote-mcp-http/specs/mcp-transport/spec.md",
+        "openspec/changes/archive/2026-12-11-require-secure-remote-mcp-http/tasks.md",
+        "openspec/specs/mcp-config-integrity/spec.md",
+        "openspec/specs/mcp-transport/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -7805,6 +7837,37 @@
         "cli/src/commands/__tests__/init-openspec.integration.test.ts",
         ".beads/issues.jsonl",
         ".augment/coordination.json"
+      ],
+      "dependencies": []
+    },
+    "bd-nrnb": {
+      "title": "Issue 16: Reject remote cleartext MCP HTTP",
+      "status": "closed",
+      "relatedSpecs": [
+        "require-secure-remote-mcp-http",
+        "mcp-transport",
+        "mcp-config-integrity"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/__tests__/mcp.test.ts",
+        "cli/src/utils/mcp-http.ts",
+        "cli/src/utils/__tests__/mcp-http.test.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "openspec/changes/archive/2026-12-11-require-secure-remote-mcp-http/design.md",
+        "openspec/changes/archive/2026-12-11-require-secure-remote-mcp-http/proposal.md",
+        "openspec/changes/archive/2026-12-11-require-secure-remote-mcp-http/specs/mcp-config-integrity/spec.md",
+        "openspec/changes/archive/2026-12-11-require-secure-remote-mcp-http/specs/mcp-transport/spec.md",
+        "openspec/changes/archive/2026-12-11-require-secure-remote-mcp-http/tasks.md",
+        "openspec/specs/mcp-config-integrity/spec.md",
+        "openspec/specs/mcp-transport/spec.md"
       ],
       "dependencies": []
     }

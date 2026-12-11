@@ -203,12 +203,24 @@ describe('MCP integration transport handling', () => {
       transport: 'http',
       url: 'https://example.invalid/mcp',
     }, repoRoot);
-
-    expect(loadMCPConfigs(repoRoot)).toEqual([{
-      name: 'remote-beads',
+    addMCPServer({
+      name: 'local-server',
       transport: 'http',
-      url: 'https://example.invalid/mcp',
-    }]);
+      url: 'http://127.0.0.1:3000/mcp',
+    }, repoRoot);
+
+    expect(loadMCPConfigs(repoRoot)).toEqual([
+      {
+        name: 'remote-beads',
+        transport: 'http',
+        url: 'https://example.invalid/mcp',
+      },
+      {
+        name: 'local-server',
+        transport: 'http',
+        url: 'http://127.0.0.1:3000/mcp',
+      },
+    ]);
     expect(mockSpawn).not.toHaveBeenCalled();
   });
 
@@ -229,9 +241,22 @@ describe('MCP integration transport handling', () => {
     expect(fs.readFileSync(configFile, 'utf-8')).toBe(originalBytes);
   });
 
+  it('rejects a previously saved remote cleartext endpoint while loading configuration', async () => {
+    const repoRoot = newTempRoot();
+    writeServersConfig(repoRoot, [{
+      name: 'remote',
+      transport: 'http',
+      url: 'http://mcp.example.invalid/mcp',
+    }]);
+
+    await expect(discoverMCPTools('remote', repoRoot)).rejects.toThrow(MCP_CONFIG_READ_FAILURE_MESSAGE);
+    expect(mockSpawn).not.toHaveBeenCalled();
+  });
+
   it.each([
     ['missing URL', { name: 'remote-beads', transport: 'http' }],
     ['credentials in URL', { name: 'remote-beads', transport: 'http', url: 'https://user:pass@example.invalid/mcp' }],
+    ['non-loopback cleartext HTTP endpoint', { name: 'remote-beads', transport: 'http', url: 'http://mcp.example.invalid/mcp' }],
     ['credential query value', { name: 'remote-beads', transport: 'http', url: 'https://example.invalid/mcp?access_token=private-value' }],
     ['API key query value', { name: 'remote-beads', transport: 'http', url: 'https://example.invalid/mcp?X-Api-Key=private-value' }],
     ['signed URL query value', { name: 'remote-beads', transport: 'http', url: 'https://example.invalid/mcp?X-Goog-Signature=private-value' }],

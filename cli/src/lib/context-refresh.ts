@@ -72,6 +72,7 @@ export interface ContextRefreshOptions {
   resolveModule?: (moduleId: string) => Module | null;
   discoverModules?: () => Module[];
   readRuleFile?: (absolutePath: string) => string;
+  writeSessionState?: (state: PersistedSessionSelection, sessionId: string, stateDirectory: string) => void;
   maxChars?: number;
   now?: () => Date;
 }
@@ -88,9 +89,14 @@ export interface ContextRefreshResult {
 const DEFAULT_STATE_DIRECTORY = path.join(os.homedir(), '.augx', 'context-refresh');
 const MAX_CODEX_CONTEXT_CHARS = 24000;
 const MAX_CLAUDE_CONTEXT_CHARS = 9000;
-const CONTINUATION_PHRASES = [
-  'continue', 'continue from there', 'keep going', 'go ahead', 'proceed', 'do that',
-  'implement it', 'make the change', 'finish it', 'carry on', 'also do that', 'yes please',
+const CONTINUATION_CUES = [
+  'continue', 'please continue', 'keep going', 'go ahead', 'proceed', 'do that', 'implement it',
+  'make the change', 'finish it', 'carry on', 'also', 'and', 'then', 'yes',
+  'ok', 'okay',
+];
+const TOPIC_CHANGE_CUES = [
+  'new topic', 'different task', 'switch to', 'switch topics', 'switch context',
+  'start a new task', 'separate question', 'unrelated question', 'moving on', 'instead',
 ];
 const STOP_WORDS = new Set([
   'about', 'after', 'again', 'also', 'and', 'any', 'are', 'around', 'because', 'before',
@@ -157,11 +163,10 @@ function promptTerms(prompt: string): Set<string> {
 function moduleTerms(module: Module): Set<string> {
   const metadata = module.metadata;
   const values = [
-    module.fullName,
+    module.fullName.split('/').pop(),
     metadata.name,
     metadata.displayName,
     metadata.description,
-    metadata.type,
     metadata.language,
     metadata.augment?.language,
     ...(metadata.tags ?? []),
@@ -302,10 +307,34 @@ function writeSessionState(
   }
 }
 
+function clearSessionState(
+  host: ContextRefreshHost,
+  projectRoot: string,
+  sessionId: string,
+  stateDirectory: string
+): boolean {
+  const filePath = stateFilePath(host, projectRoot, sessionId, stateDirectory).filePath;
+  try {
+    if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function normalizeTransitionText(prompt: string): string {
+  return prompt.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function isTopicChange(prompt: string): boolean {
+  const normalized = normalizeTransitionText(prompt);
+  return TOPIC_CHANGE_CUES.some((cue) => ` ${normalized} `.includes(` ${cue} `));
+}
+
 function isContinuation(prompt: string): boolean {
-  const normalized = prompt.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-  return CONTINUATION_PHRASES.some((phrase) => normalized.includes(phrase)) ||
-    (/^(yes|also|then|please|and|ok|okay)\b/.test(normalized) && normalized.split(' ').length <= 8);
+  if (isTopicChange(prompt)) return false;
+  const normalized = normalizeTransitionText(prompt);
+  return CONTINUATION_CUES.some((cue) => normalized === cue || normalized.startsWith(`${cue} `));
 }
 
 function loadLinkedModules(
@@ -458,6 +487,32 @@ function selectFromPrompt(
 
 function resolveSavedSelection(state: PersistedSessionSelection): SelectedModule[] {
   return state.modules.map((item) => ({ ...item, score: 1000 }));
+}
+
+function mergeSelections(previous: SelectedModule[], current: SelectedModule[]): SelectedModule[] {
+  const merged = new Map<string, SelectedModule>();
+  const add = (item: SelectedModule) => {
+    const existing = merged.get(item.id);
+    if (!existing) {
+      merged.set(item.id, {
+        ...item,
+        files: item.mode === 'all' ? [] : [...new Set(item.files)].sort(),
+      });
+      return;
+    }
+
+    existing.score = Math.max(existing.score, item.score);
+    if (existing.mode === 'all' || item.mode === 'all') {
+      existing.mode = 'all';
+      existing.files = [];
+      return;
+    }
+    existing.files = [...new Set([...existing.files, ...item.files])].sort();
+  };
+
+  previous.forEach(add);
+  current.forEach(add);
+  return [...merged.values()].sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
 }
 
 function collectRuleFiles(
@@ -621,6 +676,18 @@ function renderContext(
   return { status: rendered.status, context: rendered.context, included };
 }
 
+function selectionFromRules(rules: LoadedRule[]): PersistedModuleSelection[] {
+  const filesByModule = new Map<string, Set<string>>();
+  for (const rule of rules) {
+    const files = filesByModule.get(rule.moduleId) ?? new Set<string>();
+    files.add(rule.filePath);
+    filesByModule.set(rule.moduleId, files);
+  }
+  return [...filesByModule.entries()]
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([id, files]) => ({ id, mode: 'files', files: [...files].sort() }));
+}
+
 export function refreshContextForHost(
   host: ContextRefreshHost,
   input: ContextHookInput,
@@ -659,9 +726,16 @@ export function refreshContextForHost(
   if (isPromptEvent) {
     const prompt = typeof input.prompt === 'string' ? input.prompt : '';
     selection = selectFromPrompt(prompt, linked, diagnostics, discover, readRuleFile);
-    if (selection.length === 0 && !diagnostics.some((item) => item.code === 'MODULE_NOT_LINKED') &&
-        isContinuation(prompt) && previousState) {
-      selection = resolveSavedSelection(previousState);
+    const unresolvedSelection = diagnostics.some((item) => [
+      'INVALID_LINK_MANIFEST',
+      'INVALID_LINK_RECORD',
+      'MODULE_NOT_LINKED',
+      'RULE_FILE_NOT_FOUND',
+      'RULE_PATH_OUTSIDE_MODULE',
+      'AMBIGUOUS_RULE_PATH',
+    ].includes(item.code));
+    if (isContinuation(prompt) && previousState && !unresolvedSelection) {
+      selection = mergeSelections(resolveSavedSelection(previousState), selection);
     }
     if (selection.length === 0 && linked.length === 0 && !diagnostics.some((item) => item.code === 'INVALID_LINK_MANIFEST')) {
       diagnostics.push({ code: 'NO_LINKED_MODULES', message: 'This project has no linked Augx modules to refresh.' });
@@ -673,25 +747,28 @@ export function refreshContextForHost(
     else diagnostics.push({ code: 'NO_SAVED_SESSION_SELECTION', message: 'No prior linked module selection exists for this host session.' });
   }
 
-  if (isPromptEvent && sessionId) {
+  const rules = collectRuleFiles(selection, linked, diagnostics, readRuleFile);
+  const maxChars = options.maxChars ?? (host === 'codex' ? MAX_CODEX_CONTEXT_CHARS : MAX_CLAUDE_CONTEXT_CHARS);
+  let finalRender = renderContext(host, projectRoot, rules, diagnostics, maxChars);
+  if ((isPromptEvent || isSessionStart) && sessionId) {
     const state: PersistedSessionSelection = {
       schemaVersion: 1,
       host,
       projectRoot,
       sessionKey: stateFilePath(host, projectRoot, sessionId, stateDirectory).sessionKey,
       updatedAt: (options.now ?? (() => new Date()))().toISOString(),
-      modules: selection.map(({ id, mode, files }) => ({ id, mode, files: files.map((file) => file.replace(/\\/g, '/')) })),
+      modules: selectionFromRules(finalRender.included),
     };
     try {
-      writeSessionState(state, sessionId, stateDirectory);
+      (options.writeSessionState ?? writeSessionState)(state, sessionId, stateDirectory);
     } catch {
       diagnostics.push({ code: 'SESSION_STATE_WRITE_FAILED', message: 'Selected rule IDs could not be saved for compaction recovery.' });
+      if (!clearSessionState(host, projectRoot, sessionId, stateDirectory)) {
+        diagnostics.push({ code: 'SESSION_STATE_CLEAR_FAILED', message: 'The prior session selection could not be cleared after a save failure.' });
+      }
+      finalRender = renderContext(host, projectRoot, [], diagnostics, maxChars);
     }
   }
-
-  const rules = collectRuleFiles(selection, linked, diagnostics, readRuleFile);
-  const maxChars = options.maxChars ?? (host === 'codex' ? MAX_CODEX_CONTEXT_CHARS : MAX_CLAUDE_CONTEXT_CHARS);
-  const finalRender = renderContext(host, projectRoot, rules, diagnostics, maxChars);
   const modules = new Map<string, { id: string; version: string; files: Array<{ path: string; sha256: string }> }>();
   for (const rule of finalRender.included) {
     const entry = modules.get(rule.moduleId) ?? { id: rule.moduleId, version: rule.version, files: [] };

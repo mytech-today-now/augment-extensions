@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-11T01:26:09.165Z",
+  "lastUpdated": "2026-12-11T01:58:20.836Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -1004,7 +1004,9 @@
         "bd-fr1m",
         "bd-vkik",
         "bd-vhe3",
-        "bd-owd6"
+        "bd-owd6",
+        "bd-58d4",
+        "bd-7f51"
       ],
       "relatedRules": [
         "module-development.md",
@@ -7471,6 +7473,36 @@
         "cli/src/utils/__tests__/openspec-sync.test.ts"
       ],
       "dependencies": []
+    },
+    "bd-58d4": {
+      "title": "Refresh active linked modules across continuing prompts",
+      "status": "closed",
+      "relatedSpecs": [
+        "automatic-module-context"
+      ],
+      "relatedRules": [],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/lib/context-refresh.ts",
+        "tests/automatic-module-context.test.ts",
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-10-refresh-active-module-selection/proposal.md",
+        "openspec/changes/archive/2026-12-10-refresh-active-module-selection/design.md",
+        "openspec/changes/archive/2026-12-10-refresh-active-module-selection/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-10-refresh-active-module-selection/tasks.md"
+      ],
+      "dependencies": []
+    },
+    "bd-7f51": {
+      "title": "Verify automatic refresh in live Codex and Claude Code sessions",
+      "status": "open",
+      "relatedSpecs": [
+        "automatic-module-context"
+      ],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
     }
   },
   "rules": {
@@ -10584,25 +10616,33 @@
         "bd-owd6",
         "bd-dhqc",
         "bd-vq3l",
-        "bd-pr6o"
+        "bd-pr6o",
+        "bd-58d4"
       ],
       "governedBy": [
-        "harmonize-workflows",
-        "wordpress-plugin-module/core",
-        "powershell-coding-standards",
-        "augment-extensions/spec",
-        "testing/functional-tests",
-        "workflows/agent-engineering",
-        "workflows/decision-layer",
+        "visual-design/style-catalog",
+        "first-chat-jev-check",
+        "jev-init-onboarding",
+        "cli-version",
+        "wsl-install",
+        "wsl-augx-install",
         "terminal-manager",
+        "workflows/decision-layer",
+        "bash-coding-standards",
+        "wordpress-plugin-module/core",
+        "beads-prefix-standardization",
+        "harmonize-workflows",
+        "augment-config/standardized-structure",
+        "powershell-coding-standards",
+        "cross-platform/coordination-export-block",
+        "visual-design/guidance",
+        "workflows/agent-engineering",
         "portable-cli-process-execution",
         "automatic-module-context",
-        "wsl-augx-install",
-        "cli-version",
-        "jev-init-onboarding",
         "coding-standards/django-standards",
         "mcp-config-integrity",
-        "coordination-sync",
+        "fail-closed-beads-coordination-sync",
+        "coding-standard-gui-auto-context",
         "mcp-wrapper-safety",
         "terminal-manager-inventory-version",
         "archive-restoration",
@@ -10615,29 +10655,31 @@
         "skill-metadata-runtime-validation",
         "module-update-aggregate-outcome",
         "ci-release-validation-gate",
+        "ci-release-validation",
         "vitest-coverage-thresholds",
         "coding-standards/rust",
         "coding-standards/aws",
         "coding-standards/azure",
         "coding-standards/google-cloud",
         "coding-standards/cordova",
-        "ci-release-validation",
         "expose-all-coding-standards-in-gui",
         "restore-vitest-release-coverage",
+        "coding-standards/python-ml-ai",
+        "mcp-transport",
         "coding-standards/angular",
+        "coding-standards/fsharp",
         "coding-standards/ruby",
         "coding-standards/dart",
         "coding-standards/r",
+        "coding-standards/kotlin",
+        "coding-standards/assembly",
         "coding-standards/lua",
         "coding-standards/vue",
         "coding-standards/nextjs",
         "coordination-manifest-persistence"
       ],
       "rulesApplied": [
-        "no-em-dash.md",
-        "module-development.md",
         "character-count-management.md",
-        "augment-extensions-workflow.md",
         "coordination-system.md"
       ]
     },
@@ -11221,21 +11263,26 @@
         "bd-owd6",
         "bd-dhqc",
         "bd-vq3l",
-        "bd-pr6o"
+        "bd-pr6o",
+        "bd-58d4"
       ],
       "governedBy": [
-        "augment-extensions/spec",
-        "testing/functional-tests",
-        "workflows/agent-engineering",
-        "workflows/decision-layer",
+        "visual-design/style-catalog",
+        "first-chat-jev-check",
+        "jev-init-onboarding",
+        "cli-version",
+        "wsl-install",
+        "wsl-augx-install",
         "terminal-manager",
+        "workflows/decision-layer",
+        "beads-prefix-standardization",
+        "harmonize-workflows",
+        "workflows/agent-engineering",
         "portable-cli-process-execution",
         "automatic-module-context",
-        "wsl-augx-install",
-        "cli-version",
-        "jev-init-onboarding",
         "coding-standards/django-standards",
         "mcp-config-integrity",
+        "coding-standard-gui-auto-context",
         "mcp-wrapper-safety",
         "terminal-manager-inventory-version",
         "archive-restoration",
@@ -11248,30 +11295,28 @@
         "skill-metadata-runtime-validation",
         "module-update-aggregate-outcome",
         "ci-release-validation-gate",
+        "ci-release-validation",
         "vitest-coverage-thresholds",
         "coding-standards/rust",
         "coding-standards/aws",
         "coding-standards/azure",
         "coding-standards/google-cloud",
         "coding-standards/cordova",
-        "ci-release-validation",
         "expose-all-coding-standards-in-gui",
         "restore-vitest-release-coverage",
-        "powershell-coding-standards",
+        "coding-standards/python-ml-ai",
         "coding-standards/angular",
+        "coding-standards/fsharp",
         "coding-standards/ruby",
         "coding-standards/dart",
-        "coding-standards/r",
+        "coding-standards/kotlin",
+        "coding-standards/assembly",
         "coding-standards/lua",
         "coding-standards/vue",
         "coding-standards/nextjs",
         "coordination-manifest-persistence"
       ],
       "rulesApplied": [
-        "no-em-dash.md",
-        "module-development.md",
-        "character-count-management.md",
-        "augment-extensions-workflow.md",
         "coordination-system.md"
       ],
       "createdBy": "bd-gvb6"
@@ -12943,20 +12988,24 @@
         "bd-c9cp",
         "bd-4jju",
         "bd-vkik",
-        "bd-vhe3"
+        "bd-vhe3",
+        "bd-58d4"
       ],
       "governedBy": [
+        "terminal-manager",
+        "rename-modules-folder",
+        "augment-extensions/spec",
         "automatic-module-context",
+        "coding-standard-gui-auto-context",
         "coding-standards/rust",
+        "coding-standards/fsharp",
         "coding-standards/r",
-        "coding-standards/lua",
-        "coding-standards/vue"
+        "coding-standards/assembly",
+        "coding-standards/lua"
       ],
       "rulesApplied": [
-        "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "docs/reports/automatic-module-rule-refresh-2026-11-27.md": {
@@ -12982,20 +13031,23 @@
         "bd-4jju",
         "bd-vkik",
         "bd-vhe3",
-        "bd-owd6"
+        "bd-owd6",
+        "bd-58d4"
       ],
       "governedBy": [
+        "terminal-manager",
+        "harmonize-workflows",
         "automatic-module-context",
+        "coding-standard-gui-auto-context",
         "module-update-aggregate-outcome",
         "coding-standards/rust",
         "coding-standards/r",
-        "terminal-manager",
-        "coding-standards/vue"
+        "coding-standards/nextjs"
       ],
       "rulesApplied": [
-        "module-development.md",
+        "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "character-count-management.md",
+        "augment-extensions-workflow.md",
         "coordination-system.md"
       ]
     },
@@ -13061,21 +13113,22 @@
         "bd-xump",
         "bd-4jju",
         "bd-vkik",
-        "bd-vhe3"
+        "bd-vhe3",
+        "bd-58d4"
       ],
       "governedBy": [
+        "terminal-manager",
         "automatic-module-context",
+        "coding-standard-gui-auto-context",
         "coding-standards/rust",
         "coding-standards/aws",
         "coding-standards/r",
-        "coding-standards/lua",
-        "coding-standards/vue"
+        "coding-standards/assembly",
+        "coding-standards/lua"
       ],
       "rulesApplied": [
-        "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "scripts/check-wsl-augx.sh": {
@@ -22799,6 +22852,50 @@
       "rulesApplied": [
         "no-em-dash.md",
         "augment-extensions-workflow.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-refresh-active-module-selection/proposal.md": {
+      "createdBy": "bd-58d4",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-refresh-active-module-selection/design.md": {
+      "createdBy": "bd-58d4",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-refresh-active-module-selection/specs/automatic-module-context/spec.md": {
+      "createdBy": "bd-58d4",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-refresh-active-module-selection/tasks.md": {
+      "createdBy": "bd-58d4",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     }
   }

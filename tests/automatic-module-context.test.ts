@@ -1,3 +1,4 @@
+import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
@@ -55,6 +56,13 @@ interface ModuleFixture {
   sourceRoot: string;
 }
 
+interface SavedSessionState {
+  host: 'codex' | 'claude-code';
+  projectRoot: string;
+  sessionKey: string;
+  modules: Array<{ id: string; mode: 'all' | 'files'; files: string[] }>;
+}
+
 function makeModule(root: string, id: string, version: string, files: Record<string, string>, terms: string[] = []): ModuleFixture {
   const sourceRoot = path.join(root, 'modules', ...id.split('/'));
   fs.mkdirSync(sourceRoot, { recursive: true });
@@ -103,6 +111,35 @@ function optionsFor(
     now: () => new Date('2026-11-27T18:00:00.000Z'),
     ...extra,
   };
+}
+
+function readSavedSessionState(
+  stateDirectory: string,
+  sessionId?: string,
+  host: SavedSessionState['host'] = 'codex'
+): SavedSessionState {
+  const states = readSavedSessionStates(stateDirectory);
+  if (sessionId) {
+    const state = states.find((item) => item.host === host && item.sessionKey === crypto.createHash('sha256')
+      .update(`${host}\0${item.projectRoot}\0${sessionId}`, 'utf8').digest('hex'));
+    if (!state) throw new Error(`No saved state found for session ${sessionId}.`);
+    return state;
+  }
+  if (states.length !== 1) throw new Error(`Expected one saved session state file, found ${states.length}.`);
+  return states[0];
+}
+
+function readSavedSessionStates(stateDirectory: string): SavedSessionState[] {
+  const stateFiles: string[] = [];
+  const visit = (directory: string) => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const absolute = path.join(directory, entry.name);
+      if (entry.isDirectory()) visit(absolute);
+      else if (entry.name.endsWith('.json')) stateFiles.push(absolute);
+    }
+  };
+  if (fs.existsSync(stateDirectory)) visit(stateDirectory);
+  return stateFiles.map((filePath) => JSON.parse(fs.readFileSync(filePath, 'utf8')) as SavedSessionState);
 }
 
 function hookInput(root: string, sessionId: string, event: string, prompt?: string, source?: string): ContextHookInput {
@@ -286,6 +323,216 @@ describe('automatic linked module rule refresh', () => {
     expect(result.additionalContext).not.toContain('PYTHON_TYPE_RULE');
   });
 
+  it('retains and refreshes the prior selection for a clear continuation', () => {
+    const root = temporaryRoot('continuation-retain');
+    const fixture = makeModule(root, 'domain-rules/security', '1.0.0', {
+      'rules/login.md': '# Login Security\nOLD_LOGIN_SECURITY',
+    }, ['security', 'web']);
+    manifest(root, [{ name: fixture.module.fullName, version: '1.0.0' }]);
+    const options = optionsFor(root, [fixture.module]);
+
+    const initial = refreshContextForHost('codex', hookInput(
+      root,
+      'continuation-retain-session',
+      'UserPromptSubmit',
+      'Use domain-rules/security for the login endpoint.',
+    ), options);
+    expect(initial.additionalContext).toContain('OLD_LOGIN_SECURITY');
+
+    fs.writeFileSync(path.join(fixture.sourceRoot, 'rules/login.md'), '# Login Security\nCURRENT_LOGIN_SECURITY', 'utf8');
+    const continued = refreshContextForHost('codex', hookInput(
+      root,
+      'continuation-retain-session',
+      'UserPromptSubmit',
+      'Continue with the login endpoint.',
+    ), options);
+
+    expect(continued.modules.map((item) => item.id)).toEqual([fixture.module.fullName]);
+    expect(continued.additionalContext).toContain('CURRENT_LOGIN_SECURITY');
+    expect(continued.additionalContext).not.toContain('OLD_LOGIN_SECURITY');
+  });
+
+  it('adds new linked modules to a continuation without duplicating modules or rules', () => {
+    const root = temporaryRoot('continuation-add-module');
+    const typescript = makeModule(root, 'coding-standards/typescript', '1.0.0', {
+      'rules/types.md': '# Type Safety\nTYPESCRIPT_CONTINUATION_RULE',
+    }, ['typescript']);
+    const python = makeModule(root, 'coding-standards/python', '1.0.0', {
+      'rules/type-hints.md': '# Python Type Hints\nPYTHON_CONTINUATION_RULE',
+    }, ['python', 'type-hints']);
+    manifest(root, [
+      { name: typescript.module.fullName, version: '1.0.0' },
+      { name: python.module.fullName, version: '1.0.0' },
+    ]);
+    const options = optionsFor(root, [typescript.module, python.module]);
+    const sessionId = 'continuation-add-module-session';
+
+    const initial = refreshContextForHost('codex', hookInput(
+      root,
+      sessionId,
+      'UserPromptSubmit',
+      'Use coding-standards/typescript for the client update.',
+    ), options);
+    expect(initial.modules.map((item) => item.id)).toEqual([typescript.module.fullName]);
+
+    const followUp = 'Also apply coding-standards/python while checking type hints.';
+    const added = refreshContextForHost('codex', hookInput(root, sessionId, 'UserPromptSubmit', followUp), options);
+    expect(added.modules.map((item) => item.id)).toEqual([
+      python.module.fullName,
+      typescript.module.fullName,
+    ]);
+    expect(added.additionalContext.match(/TYPESCRIPT_CONTINUATION_RULE/g)).toHaveLength(1);
+    expect(added.additionalContext.match(/PYTHON_CONTINUATION_RULE/g)).toHaveLength(1);
+
+    const repeated = refreshContextForHost('codex', hookInput(root, sessionId, 'UserPromptSubmit', followUp), options);
+    expect(repeated.modules.map((item) => item.id)).toEqual([
+      python.module.fullName,
+      typescript.module.fullName,
+    ]);
+    expect(repeated.additionalContext.match(/TYPESCRIPT_CONTINUATION_RULE/g)).toHaveLength(1);
+    expect(repeated.additionalContext.match(/PYTHON_CONTINUATION_RULE/g)).toHaveLength(1);
+    expect(readSavedSessionState(options.stateDirectory).modules).toEqual([
+      { id: python.module.fullName, mode: 'files', files: ['rules/type-hints.md'] },
+      { id: typescript.module.fullName, mode: 'files', files: ['rules/types.md'] },
+    ]);
+  });
+
+  it('fails closed when refreshed selection cannot be saved', () => {
+    const root = temporaryRoot('state-write-failure');
+    const fixture = makeModule(root, 'domain-rules/security', '1.0.0', {
+      'rules/security.md': '# Security\nSECURITY_STATE_FAILURE_CONTENT',
+    }, ['security']);
+    manifest(root, [{ name: fixture.module.fullName, version: '1.0.0' }]);
+    const options = optionsFor(root, [fixture.module]);
+    const sessionId = 'state-write-failure-session';
+
+    const initial = refreshContextForHost('codex', hookInput(
+      root,
+      sessionId,
+      'UserPromptSubmit',
+      'Use domain-rules/security.',
+    ), options);
+    expect(initial.additionalContext).toContain('SECURITY_STATE_FAILURE_CONTENT');
+    expect(readSavedSessionState(options.stateDirectory, sessionId).modules).toHaveLength(1);
+
+    const refreshed = refreshContextForHost('codex', hookInput(
+      root,
+      sessionId,
+      'UserPromptSubmit',
+      'Continue with the security review.',
+    ), {
+      ...options,
+      writeSessionState: () => { throw new Error('simulated state write failure'); },
+    });
+
+    expect(refreshed.diagnostics.some((diagnostic) => diagnostic.code === 'SESSION_STATE_WRITE_FAILED')).toBe(true);
+    expect(refreshed.modules).toEqual([]);
+    expect(refreshed.additionalContext).not.toContain('SECURITY_STATE_FAILURE_CONTENT');
+    expect(readSavedSessionStates(options.stateDirectory)).toEqual([]);
+  });
+
+  it('does not restore prior rules for unlinked modules or unresolved rule paths', () => {
+    const root = temporaryRoot('continuation-fail-closed');
+    const example = makeModule(root, 'workflows/example', '1.0.0', {
+      'rules/current.md': '# Current Example\nPRIOR_EXAMPLE_CONTENT',
+      'rules/shared.md': '# Shared Example\nEXAMPLE_SHARED_CONTENT',
+    }, ['example']);
+    const other = makeModule(root, 'workflows/other', '1.0.0', {
+      'rules/shared.md': '# Shared Workflow\nOTHER_SHARED_CONTENT',
+    }, ['other']);
+    const unlinked = makeModule(root, 'coding-standards/python', '1.0.0', {
+      'rules/python.md': '# Python\nUNLINKED_PYTHON_CONTENT',
+    }, ['python']);
+    manifest(root, [
+      { name: example.module.fullName, version: '1.0.0' },
+      { name: other.module.fullName, version: '1.0.0' },
+    ]);
+    const options = optionsFor(root, [example.module, other.module, unlinked.module]);
+    const cases = [
+      {
+        sessionId: 'unlinked-continuation-session',
+        prompt: 'Continue with coding-standards/python.',
+        diagnostic: 'MODULE_NOT_LINKED',
+      },
+      {
+        sessionId: 'missing-path-continuation-session',
+        prompt: 'Continue and apply workflows/example rules/missing.md.',
+        diagnostic: 'RULE_FILE_NOT_FOUND',
+      },
+      {
+        sessionId: 'ambiguous-path-continuation-session',
+        prompt: 'Continue and apply rules/shared.md.',
+        diagnostic: 'AMBIGUOUS_RULE_PATH',
+      },
+    ];
+
+    for (const item of cases) {
+      const initial = refreshContextForHost('codex', hookInput(
+        root,
+        item.sessionId,
+        'UserPromptSubmit',
+        'Use workflows/example for this task.',
+      ), options);
+      expect(initial.additionalContext).toContain('PRIOR_EXAMPLE_CONTENT');
+
+      const failedRequest = refreshContextForHost('codex', hookInput(
+        root,
+        item.sessionId,
+        'UserPromptSubmit',
+        item.prompt,
+      ), options);
+      expect(failedRequest.diagnostics.some((diagnostic) => diagnostic.code === item.diagnostic)).toBe(true);
+      expect(failedRequest.modules).toEqual([]);
+      expect(failedRequest.additionalContext).not.toContain('PRIOR_EXAMPLE_CONTENT');
+    }
+
+    expect(readSavedSessionStates(options.stateDirectory).map((state) => state.modules)).toEqual([[], [], []]);
+  });
+
+  it('replaces prior selection on a topic change and clears it for an unrelated prompt', () => {
+    const root = temporaryRoot('selection-transition');
+    const security = makeModule(root, 'domain-rules/security', '1.0.0', {
+      'rules/security.md': '# Security\nSECURITY_ONLY_CONTENT',
+    }, ['security']);
+    const database = makeModule(root, 'workflows/database', '1.0.0', {
+      'rules/queries.md': '# Database Queries\nDATABASE_ONLY_CONTENT',
+    }, ['database']);
+    manifest(root, [
+      { name: security.module.fullName, version: '1.0.0' },
+      { name: database.module.fullName, version: '1.0.0' },
+    ]);
+    const options = optionsFor(root, [security.module, database.module]);
+
+    const initial = refreshContextForHost('claude-code', hookInput(
+      root,
+      'selection-transition-session',
+      'UserPromptSubmit',
+      'Use domain-rules/security for this review.',
+    ), options);
+    expect(initial.additionalContext).toContain('SECURITY_ONLY_CONTENT');
+
+    const changed = refreshContextForHost('claude-code', hookInput(
+      root,
+      'selection-transition-session',
+      'UserPromptSubmit',
+      'Switch to workflows/database and inspect query behavior.',
+    ), options);
+    expect(changed.modules.map((item) => item.id)).toEqual([database.module.fullName]);
+    expect(changed.additionalContext).toContain('DATABASE_ONLY_CONTENT');
+    expect(changed.additionalContext).not.toContain('SECURITY_ONLY_CONTENT');
+
+    const unrelated = refreshContextForHost('claude-code', hookInput(
+      root,
+      'selection-transition-session',
+      'UserPromptSubmit',
+      'Please tell me the capital of France?',
+    ), options);
+    expect(unrelated.modules).toEqual([]);
+    expect(unrelated.additionalContext).not.toContain('DATABASE_ONLY_CONTENT');
+    expect(unrelated.additionalContext).not.toContain('SECURITY_ONLY_CONTENT');
+    expect(readSavedSessionState(options.stateDirectory).modules).toEqual([]);
+  });
+
   it.each([
     ['coding-standards/cpp', 'Review src/engine.cpp resource ownership.'],
     ['coding-standards/csharp', 'Review src/Worker.cs async cancellation.'],
@@ -426,6 +673,9 @@ describe('automatic linked module rule refresh', () => {
     const compacted = refreshContextForHost('codex', hookInput(root, 'compact-session', 'SessionStart', undefined, 'compact'), options);
     expect(compacted.additionalContext).toContain('CURRENT_SECURITY_POLICY');
     expect(compacted.modules.map((item) => item.id)).toEqual([fixture.module.fullName]);
+    expect(readSavedSessionState(options.stateDirectory, 'compact-session').modules).toEqual([
+      { id: fixture.module.fullName, mode: 'files', files: ['rules/web-security.md'] },
+    ]);
   });
 
   it.each(['codex', 'claude-code'] as const)('restores exact rule paths after compaction with either separator for %s', (host) => {
@@ -493,27 +743,39 @@ describe('automatic linked module rule refresh', () => {
     const unavailable = refreshContextForHost('claude-code', hookInput(root, 'fresh-session', 'SessionStart', undefined, 'compact'), options);
     expect(unavailable.additionalContext).not.toContain('CURRENT_VERSION_CONTENT');
     expect(unavailable.diagnostics.some((item) => item.code === 'LINKED_VERSION_UNAVAILABLE')).toBe(true);
+    expect(readSavedSessionState(options.stateDirectory, 'fresh-session', 'claude-code').modules).toEqual([]);
   });
 
-  it('isolates saved selections across session IDs and project roots', () => {
+  it('isolates saved selections across hosts, sessions, and project roots', () => {
     const sharedState = path.join(temporaryRoot('isolation-state'), 'state');
     const projectA = temporaryRoot('project-a');
     const projectB = temporaryRoot('project-b');
     const alpha = makeModule(projectA, 'domain-rules/security', '1.0.0', { 'rules/a.md': '# Security\nALPHA_ONLY' }, ['security']);
+    const alphaDatabase = makeModule(projectA, 'workflows/database', '1.0.0', { 'rules/a.md': '# Database\nALPHA_DATABASE_ONLY' }, ['database']);
     const beta = makeModule(projectB, 'workflows/database', '1.0.0', { 'rules/b.md': '# Database\nBETA_ONLY' }, ['database']);
-    manifest(projectA, [{ name: alpha.module.fullName, version: '1.0.0' }]);
+    manifest(projectA, [
+      { name: alpha.module.fullName, version: '1.0.0' },
+      { name: alphaDatabase.module.fullName, version: '1.0.0' },
+    ]);
     manifest(projectB, [{ name: beta.module.fullName, version: '1.0.0' }]);
-    const optionsA = optionsFor(projectA, [alpha.module], { stateDirectory: sharedState });
+    const optionsA = optionsFor(projectA, [alpha.module, alphaDatabase.module], { stateDirectory: sharedState });
     const optionsB = optionsFor(projectB, [beta.module], { stateDirectory: sharedState });
     refreshContextForHost('codex', hookInput(projectA, 'same-session-id', 'UserPromptSubmit', 'Use domain-rules/security.'), optionsA);
+    refreshContextForHost('claude-code', hookInput(projectA, 'same-session-id', 'UserPromptSubmit', 'Use workflows/database.'), optionsA);
     refreshContextForHost('codex', hookInput(projectB, 'same-session-id', 'UserPromptSubmit', 'Use workflows/database.'), optionsB);
 
     const restoredA = refreshContextForHost('codex', hookInput(projectA, 'same-session-id', 'SessionStart', undefined, 'compact'), optionsA);
+    const restoredAClaude = refreshContextForHost('claude-code', hookInput(projectA, 'same-session-id', 'SessionStart', undefined, 'compact'), optionsA);
     const restoredB = refreshContextForHost('codex', hookInput(projectB, 'same-session-id', 'SessionStart', undefined, 'compact'), optionsB);
     expect(restoredA.additionalContext).toContain('ALPHA_ONLY');
+    expect(restoredA.additionalContext).not.toContain('ALPHA_DATABASE_ONLY');
     expect(restoredA.additionalContext).not.toContain('BETA_ONLY');
+    expect(restoredAClaude.additionalContext).toContain('ALPHA_DATABASE_ONLY');
+    expect(restoredAClaude.additionalContext).not.toContain('ALPHA_ONLY');
+    expect(restoredAClaude.additionalContext).not.toContain('BETA_ONLY');
     expect(restoredB.additionalContext).toContain('BETA_ONLY');
     expect(restoredB.additionalContext).not.toContain('ALPHA_ONLY');
+    expect(restoredB.additionalContext).not.toContain('ALPHA_DATABASE_ONLY');
   });
 
   it('reports missing, malformed, unlinked, unreadable, and oversized sources without stale content', () => {
@@ -528,6 +790,7 @@ describe('automatic linked module rule refresh', () => {
     const unreadable = refreshContextForHost('codex', hookInput(root, 'unreadable', 'UserPromptSubmit', 'Use workflows/example.'), readFailure);
     expect(unreadable.additionalContext).not.toContain('VALID_CURRENT_CONTENT');
     expect(unreadable.diagnostics.some((item) => item.code === 'RULE_FILE_UNREADABLE')).toBe(true);
+    expect(readSavedSessionState(readFailure.stateDirectory, 'unreadable').modules).toEqual([]);
 
     manifest(root, [{ name: fixture.module.fullName, version: '1.0.0' }, { name: 'workflows/missing', version: '1.0.0' }]);
     const missing = refreshContextForHost('codex', hookInput(root, 'missing', 'UserPromptSubmit', 'Use workflows/example.'), optionsFor(root, [fixture.module]));
@@ -541,10 +804,12 @@ describe('automatic linked module rule refresh', () => {
 
     manifest(root, [{ name: fixture.module.fullName, version: '1.0.0' }]);
     fs.writeFileSync(path.join(fixture.sourceRoot, 'rules/current.md'), `# Example\n${'OVERSIZED_RULE_'.repeat(500)}`, 'utf8');
-    const oversized = refreshContextForHost('claude-code', hookInput(root, 'oversized', 'UserPromptSubmit', 'Use workflows/example.'), optionsFor(root, [fixture.module], { maxChars: 1800 }));
+    const oversizedOptions = optionsFor(root, [fixture.module], { maxChars: 1800 });
+    const oversized = refreshContextForHost('claude-code', hookInput(root, 'oversized', 'UserPromptSubmit', 'Use workflows/example.'), oversizedOptions);
     expect(oversized.additionalContext).not.toContain('OVERSIZED_RULE_');
     expect(oversized.diagnostics.some((item) => item.code === 'CONTEXT_BUDGET_EXCEEDED')).toBe(true);
     expect(oversized.additionalContext.length).toBeLessThanOrEqual(1800);
+    expect(readSavedSessionState(oversizedOptions.stateDirectory, 'oversized', 'claude-code').modules).toEqual([]);
 
     manifest(root, []);
     const unlinked = refreshContextForHost('codex', hookInput(root, 'unlinked', 'UserPromptSubmit', 'Use workflows/example.'), optionsFor(root, [fixture.module]));

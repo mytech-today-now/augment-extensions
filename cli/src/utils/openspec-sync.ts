@@ -37,6 +37,38 @@ export interface OpenSpecRecord {
   frontmatter: SpecFrontmatter;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function parseFrontmatter(filePath: string, content: string): SpecFrontmatter | null {
+  const frontmatterRegex = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/;
+  const match = content.match(frontmatterRegex);
+
+  if (!match) {
+    if (/^---(?:\r?\n|[ \t])/.test(content)) {
+      throw new Error(`OpenSpec scan is incomplete: malformed frontmatter in ${filePath}`);
+    }
+    return null;
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = yaml.load(match[1]);
+  } catch {
+    throw new Error(`OpenSpec scan is incomplete: malformed frontmatter in ${filePath}`);
+  }
+
+  if (!isRecord(parsed)) {
+    throw new Error(`OpenSpec scan is incomplete: frontmatter must be a mapping in ${filePath}`);
+  }
+  if ('id' in parsed && (typeof parsed.id !== 'string' || parsed.id.trim() === '')) {
+    throw new Error(`OpenSpec scan is incomplete: invalid spec id in ${filePath}`);
+  }
+
+  return parsed as SpecFrontmatter;
+}
+
 /**
  * Extract YAML frontmatter from markdown file
  */
@@ -44,21 +76,8 @@ export function extractFrontmatter(filePath: string): SpecFrontmatter | null {
   if (!fs.existsSync(filePath)) {
     return null;
   }
-  
-  const content = fs.readFileSync(filePath, 'utf-8');
-  const frontmatterRegex = /^---\s*\n([\s\S]*?)\n---\s*\n/;
-  const match = content.match(frontmatterRegex);
-  
-  if (!match) {
-    return null;
-  }
-  
-  try {
-    return yaml.load(match[1]) as SpecFrontmatter;
-  } catch (error) {
-    console.error(`Failed to parse frontmatter in ${filePath}:`, error);
-    return null;
-  }
+
+  return parseFrontmatter(filePath, fs.readFileSync(filePath, 'utf-8'));
 }
 
 /**
@@ -66,12 +85,18 @@ export function extractFrontmatter(filePath: string): SpecFrontmatter | null {
  */
 export function findSpecFiles(baseDir: string = 'openspec'): string[] {
   const specFiles: string[] = [];
+
+  let rootStats: fs.Stats;
+  try {
+    rootStats = fs.statSync(baseDir);
+  } catch {
+    throw new Error(`OpenSpec source root is unavailable: ${baseDir}`);
+  }
+  if (!rootStats.isDirectory()) {
+    throw new Error(`OpenSpec source root is not a directory: ${baseDir}`);
+  }
   
   function walkDir(dir: string) {
-    if (!fs.existsSync(dir)) {
-      return;
-    }
-    
     const entries = fs.readdirSync(dir, { withFileTypes: true });
     
     for (const entry of entries) {
@@ -81,22 +106,28 @@ export function findSpecFiles(baseDir: string = 'openspec'): string[] {
         walkDir(fullPath);
       } else if (entry.isFile() && entry.name.endsWith('.md')) {
         specFiles.push(fullPath);
+      } else if (entry.isSymbolicLink()) {
+        throw new Error(`OpenSpec scan is incomplete: symbolic link in source tree ${fullPath}`);
       }
     }
   }
-  
-  // Check specs directory
-  const specsDir = path.join(baseDir, 'specs');
-  if (fs.existsSync(specsDir)) {
-    walkDir(specsDir);
+
+  let rootEntries: fs.Dirent[];
+  try {
+    rootEntries = fs.readdirSync(baseDir, { withFileTypes: true });
+  } catch {
+    throw new Error(`OpenSpec source root could not be read: ${baseDir}`);
   }
-  
-  // Check changes directory
-  const changesDir = path.join(baseDir, 'changes');
-  if (fs.existsSync(changesDir)) {
-    walkDir(changesDir);
+
+  for (const sourceDirectory of ['specs', 'changes', 'archive']) {
+    const sourceEntry = rootEntries.find(entry => entry.name === sourceDirectory);
+    if (!sourceEntry) continue;
+    if (!sourceEntry.isDirectory()) {
+      throw new Error(`OpenSpec scan is incomplete: source path is not a directory ${path.join(baseDir, sourceDirectory)}`);
+    }
+    walkDir(path.join(baseDir, sourceDirectory));
   }
-  
+
   return specFiles;
 }
 
@@ -114,7 +145,7 @@ export function readCoordinationManifest(manifestPath: string = '.augment/coordi
 export function collectOpenSpecRecords(openspecDir: string): OpenSpecRecord[] {
   const records: OpenSpecRecord[] = [];
   for (const specFile of findSpecFiles(openspecDir)) {
-    const frontmatter = extractFrontmatter(specFile);
+    const frontmatter = parseFrontmatter(specFile, fs.readFileSync(specFile, 'utf-8'));
     if (frontmatter?.id) {
       records.push({ path: specFile, frontmatter });
     }
@@ -124,17 +155,21 @@ export function collectOpenSpecRecords(openspecDir: string): OpenSpecRecord[] {
 
 export function applyOpenSpecRecords(
   manifest: Record<string, any>,
-  records: OpenSpecRecord[]
+  records: OpenSpecRecord[],
+  openspecDir: string = 'openspec'
 ): { added: number; updated: number; removed: number } {
   let added = 0;
   let updated = 0;
+  let removed = 0;
+  const openspecIds = new Set(records.map(record => record.frontmatter.id!));
 
   for (const { path: specPath, frontmatter } of records) {
     const specId = frontmatter.id!;
     const existingSpec = manifest.specs[specId];
+    const isArchivedPath = isArchivedOpenSpecPath(specPath, openspecDir);
     const currentSpec = {
       path: specPath,
-      status: frontmatter.status || 'active',
+      status: isArchivedPath ? 'archived' : frontmatter.status || 'active',
       relatedTasks: frontmatter.relatedTasks || [],
       relatedRules: frontmatter.relatedRules || [],
       affectedFiles: frontmatter.affectedFiles || [],
@@ -155,8 +190,103 @@ export function applyOpenSpecRecords(
     }
   }
 
+  // Keep archived history; only a missing source file in a scanned tree can be removed.
+  for (const [specId, existingSpec] of Object.entries(manifest.specs)) {
+    if (!isRecord(existingSpec)) continue;
+    if (openspecIds.has(specId)) continue;
+    if (isArchivedStatus(existingSpec.status)) continue;
+    if (isArchivedOpenSpecPath(existingSpec.path, openspecDir)) {
+      if (existingSpec.status !== 'archived') {
+        existingSpec.status = 'archived';
+        updated++;
+      }
+      continue;
+    }
+    if (!isScannedOpenSpecPath(existingSpec.path, openspecDir)) continue;
+    if (openSpecPathExists(existingSpec.path)) continue;
+    const archivedPath = findArchivedCounterpartPath(existingSpec.path, openspecDir);
+    if (archivedPath) {
+      existingSpec.path = archivedPath;
+      existingSpec.status = 'archived';
+      updated++;
+      continue;
+    }
+    delete manifest.specs[specId];
+    removed++;
+  }
+
   manifest.lastUpdated = new Date().toISOString();
-  return { added, updated, removed: 0 };
+  return { added, updated, removed };
+}
+
+function relativeOpenSpecPath(specPath: unknown, openspecDir: string): string | undefined {
+  if (typeof specPath !== 'string' || specPath.trim() === '') return undefined;
+
+  const relativePath = path.relative(path.resolve(openspecDir), path.resolve(specPath));
+  if (!relativePath || relativePath === '..' || relativePath.startsWith(`..${path.sep}`) || path.isAbsolute(relativePath)) {
+    return undefined;
+  }
+  return relativePath;
+}
+
+function isArchivedStatus(status: unknown): boolean {
+  return typeof status === 'string' && status.toLowerCase() === 'archived';
+}
+
+function isArchivedOpenSpecPath(specPath: unknown, openspecDir: string): boolean {
+  const relativePath = relativeOpenSpecPath(specPath, openspecDir);
+  if (!relativePath) return false;
+
+  const segments = relativePath.split(path.sep);
+  return segments[0] === 'archive'
+    || (segments[0] === 'changes' && segments[1] === 'archive');
+}
+
+function findArchivedCounterpartPath(specPath: unknown, openspecDir: string): string | undefined {
+  const relativePath = relativeOpenSpecPath(specPath, openspecDir);
+  if (!relativePath) return undefined;
+
+  const segments = relativePath.split(path.sep);
+  if (segments[0] !== 'changes' || segments[1] === 'archive' || segments.length < 2) return undefined;
+
+  const changePath = segments.slice(1);
+  const candidates = [
+    path.join(openspecDir, 'archive', ...changePath),
+    path.join(openspecDir, 'changes', 'archive', ...changePath)
+  ];
+  for (const candidate of candidates) {
+    try {
+      if (fs.statSync(candidate).isFile()) return candidate;
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (code !== 'ENOENT' && code !== 'ENOTDIR') {
+        throw new Error(`OpenSpec scan is incomplete: could not inspect archive path ${candidate}`);
+      }
+    }
+  }
+  return undefined;
+}
+
+function openSpecPathExists(specPath: unknown): boolean {
+  if (typeof specPath !== 'string' || specPath.trim() === '') return false;
+
+  try {
+    return fs.statSync(specPath).isFile();
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code === 'ENOENT' || code === 'ENOTDIR') return false;
+    throw new Error(`OpenSpec scan is incomplete: could not inspect source path ${specPath}`);
+  }
+}
+
+function isScannedOpenSpecPath(specPath: unknown, openspecDir: string): boolean {
+  const relativePath = relativeOpenSpecPath(specPath, openspecDir);
+  if (!relativePath) return false;
+
+  const segments = relativePath.split(path.sep);
+  return ['specs', 'changes', 'archive'].includes(segments[0])
+    && segments.length > 1
+    && segments[segments.length - 1].toLowerCase().endsWith('.md');
 }
 
 /**
@@ -167,6 +297,9 @@ export function syncOpenSpecToCoordination(
   manifestPath: string = '.augment/coordination.json'
 ): { added: number; updated: number; removed: number } {
   const records = collectOpenSpecRecords(openspecDir);
-  return updateCoordinationManifestSync(manifestPath, manifest => applyOpenSpecRecords(manifest, records));
+  return updateCoordinationManifestSync(
+    manifestPath,
+    manifest => applyOpenSpecRecords(manifest, records, openspecDir)
+  );
 }
 

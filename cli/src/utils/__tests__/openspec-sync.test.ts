@@ -52,6 +52,10 @@ function readManifest(manifestPath: string): Record<string, any> {
   return JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
 }
 
+function writeManifest(manifestPath: string, manifest: Record<string, any>): void {
+  fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf-8');
+}
+
 afterEach(() => {
   for (const root of fixtureRoots.splice(0)) {
     const absoluteRoot = path.resolve(root);
@@ -193,5 +197,99 @@ describe('OpenSpec coordination sync', () => {
       dependencies: [],
       manualMetadata: { owner: 'maintainer' }
     });
+  });
+
+  it('removes deleted active records while preserving archived and unrelated entries', () => {
+    const fixture = createFixture('specs/current.md', 'id: tracked-spec', { status: 'active' });
+    fs.rmSync(fixture.specPath);
+    const unindexedPath = path.join(fixture.openSpecDir, 'specs', 'notes.md');
+    fs.writeFileSync(unindexedPath, '# OpenSpec notes without an id\n', 'utf-8');
+
+    const manifest = readManifest(fixture.manifestPath);
+    manifest.specs['archived-spec'] = {
+      path: path.join(fixture.openSpecDir, 'specs', 'archived.md'),
+      status: 'archived'
+    };
+    manifest.specs['archived-by-path-spec'] = {
+      path: path.join(fixture.openSpecDir, 'changes', 'archive', 'finished', 'proposal.md'),
+      status: 'active',
+      manualMetadata: { owner: 'maintainer' }
+    };
+    manifest.specs['other-project-spec'] = {
+      path: path.join(fixture.root, 'another-project', 'openspec', 'specs', 'other.md'),
+      status: 'active'
+    };
+    manifest.specs['open-spec-document'] = {
+      path: path.join(fixture.openSpecDir, 'project-context.md'),
+      status: 'active'
+    };
+    manifest.specs['existing-unindexed-spec'] = { path: unindexedPath, status: 'active' };
+    manifest.specs['manual-spec'] = { status: 'active', manualMetadata: { owner: 'maintainer' } };
+    writeManifest(fixture.manifestPath, manifest);
+
+    const result = syncOpenSpecToCoordination(fixture.openSpecDir, fixture.manifestPath);
+    const updatedManifest = readManifest(fixture.manifestPath);
+
+    expect(result).toEqual({ added: 0, updated: 1, removed: 1 });
+    expect(updatedManifest.specs['tracked-spec']).toBeUndefined();
+    expect(updatedManifest.specs['archived-spec']).toEqual(manifest.specs['archived-spec']);
+    expect(updatedManifest.specs['archived-by-path-spec']).toEqual({
+      ...manifest.specs['archived-by-path-spec'],
+      status: 'archived'
+    });
+    expect(updatedManifest.specs['other-project-spec']).toEqual(manifest.specs['other-project-spec']);
+    expect(updatedManifest.specs['open-spec-document']).toEqual(manifest.specs['open-spec-document']);
+    expect(updatedManifest.specs['existing-unindexed-spec']).toEqual(manifest.specs['existing-unindexed-spec']);
+    expect(updatedManifest.specs['manual-spec']).toEqual(manifest.specs['manual-spec']);
+    expect(updatedManifest.extensionBlock).toEqual(manifest.extensionBlock);
+  });
+
+  it('marks a moved archived spec and retains its coordination record if the archive file is later removed', () => {
+    const fixture = createFixture('changes/completed/proposal.md', 'id: tracked-spec', { status: 'active' });
+    const archivedPath = path.join(fixture.openSpecDir, 'archive', 'completed', 'proposal.md');
+    fs.mkdirSync(path.dirname(archivedPath), { recursive: true });
+    fs.renameSync(fixture.specPath, archivedPath);
+    fs.writeFileSync(archivedPath, '# Archived proposal without an id\n', 'utf-8');
+
+    const archivedResult = syncOpenSpecToCoordination(fixture.openSpecDir, fixture.manifestPath);
+    const archivedManifest = readManifest(fixture.manifestPath);
+
+    expect(archivedResult).toEqual({ added: 0, updated: 1, removed: 0 });
+    expect(archivedManifest.specs['tracked-spec']).toEqual({
+      path: archivedPath,
+      status: 'archived'
+    });
+
+    fs.rmSync(archivedPath);
+    const removedArchiveResult = syncOpenSpecToCoordination(fixture.openSpecDir, fixture.manifestPath);
+    const finalManifest = readManifest(fixture.manifestPath);
+
+    expect(removedArchiveResult).toEqual({ added: 0, updated: 0, removed: 0 });
+    expect(finalManifest.specs['tracked-spec']).toEqual(archivedManifest.specs['tracked-spec']);
+  });
+
+  it('refuses to reconcile when the OpenSpec source root is missing', () => {
+    const fixture = createFixture('specs/current.md', 'id: tracked-spec', { status: 'active' });
+    const originalManifest = fs.readFileSync(fixture.manifestPath, 'utf-8');
+    fs.rmSync(fixture.openSpecDir, { recursive: true });
+
+    expect(() => syncOpenSpecToCoordination(fixture.openSpecDir, fixture.manifestPath))
+      .toThrow(/OpenSpec source root/);
+    expect(fs.readFileSync(fixture.manifestPath, 'utf-8')).toBe(originalManifest);
+
+    const notDirectoryPath = path.join(fixture.root, 'not-an-openspec-directory');
+    fs.writeFileSync(notDirectoryPath, 'not a directory', 'utf-8');
+    expect(() => syncOpenSpecToCoordination(notDirectoryPath, fixture.manifestPath))
+      .toThrow(/OpenSpec source root/);
+    expect(fs.readFileSync(fixture.manifestPath, 'utf-8')).toBe(originalManifest);
+  });
+
+  it('refuses to reconcile when source frontmatter is malformed', () => {
+    const fixture = createFixture('specs/current.md', 'id: [invalid', { status: 'active' });
+    const originalManifest = fs.readFileSync(fixture.manifestPath, 'utf-8');
+
+    expect(() => syncOpenSpecToCoordination(fixture.openSpecDir, fixture.manifestPath))
+      .toThrow(/OpenSpec scan is incomplete/);
+    expect(fs.readFileSync(fixture.manifestPath, 'utf-8')).toBe(originalManifest);
   });
 });

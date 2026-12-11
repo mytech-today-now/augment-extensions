@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-11T02:01:29.857Z",
+  "lastUpdated": "2026-12-11T02:27:03.146Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -851,7 +851,8 @@
         "bd-xplat3-1",
         "bd-xplat3-2",
         "bd-xplat3-3",
-        "bd-xplat3-4"
+        "bd-xplat3-4",
+        "bd-ih26"
       ],
       "relatedRules": [
         "module-development.md",
@@ -875,7 +876,8 @@
       "relatedTasks": [
         "bd-xplat1",
         "bd-xplat1-1",
-        "bd-xplat1-2"
+        "bd-xplat1-2",
+        "bd-ih26"
       ],
       "relatedRules": [
         "coordination-system.md",
@@ -7514,6 +7516,23 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-ih26": {
+      "title": "Issue 07: Validate link mirror settings before saving",
+      "status": "closed",
+      "relatedSpecs": [
+        "cross-platform/mirror-hook",
+        "cross-platform/coordination-export-block"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "cli/src/commands/link.ts",
+        "tests/unit/modules/link-command.test.ts"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -10896,15 +10915,18 @@
       "modifiedBy": [
         "bd-xplat3-1",
         "bd-xplat3-3",
-        "bd-lluw"
+        "bd-lluw",
+        "bd-ih26"
       ],
       "governedBy": [
-        "cross-platform/mirror-hook",
-        "terminal-manager"
+        "terminal-manager",
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "cross-platform/mirror-hook"
       ],
       "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
       ]
     },
     "cli/src/commands/unlink.ts": {
@@ -22909,6 +22931,17 @@
         "no-em-dash.md",
         "augment-extensions-workflow.md",
         "coordination-system.md"
+      ]
+    },
+    "tests/unit/modules/link-command.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-ih26"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
       ]
     }
   }

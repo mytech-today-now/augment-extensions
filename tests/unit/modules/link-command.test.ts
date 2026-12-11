@@ -136,6 +136,125 @@ describe('linkCommand version pinning', () => {
     ).toBe(true);
   });
 
+  it('rejects an invalid mirror target without linking a new module', async () => {
+    const project = await testEnv.createProject({ name: 'invalid-mirror-new-link-project' });
+    process.chdir(project.path);
+    const before = await readFile(project.configPath, 'utf-8');
+    const writeMock = vi.mocked(fs.writeFileSync);
+
+    await expect(linkCommand('visual-design', { mirror: 'bogus' })).rejects.toThrow('process.exit(1)');
+
+    expect(consoleErrorSpy.mock.calls.flat().map(String).join('\n')).toContain(
+      'Usage error: Unknown --mirror value: bogus.'
+    );
+    expect(await readFile(project.configPath, 'utf-8')).toBe(before);
+    expect(writeMock).not.toHaveBeenCalled();
+  });
+
+  it('rejects an invalid mirror target without updating an already linked module', async () => {
+    const project = await testEnv.createProject({ name: 'invalid-mirror-update-project' });
+    const initialConfig = JSON.stringify({
+      version: '1.0.0',
+      modules: [{
+        name: fakeModule.fullName,
+        version: '1.0.0',
+        type: fakeModule.metadata.type,
+        description: fakeModule.metadata.description,
+      }],
+    }, null, 2);
+    await writeFile(project.configPath, initialConfig);
+    process.chdir(project.path);
+    const writeMock = vi.mocked(fs.writeFileSync);
+
+    await expect(
+      linkCommand('visual-design', { version: '2.0.0', mirror: 'bogus' })
+    ).rejects.toThrow('process.exit(1)');
+
+    expect(consoleErrorSpy.mock.calls.flat().map(String).join('\n')).toContain(
+      'Usage error: Unknown --mirror value: bogus.'
+    );
+    expect(await readFile(project.configPath, 'utf-8')).toBe(initialConfig);
+    expect(writeMock).not.toHaveBeenCalled();
+  });
+
+  it('rejects an empty mirror target without changing the config bytes', async () => {
+    const project = await testEnv.createProject({ name: 'empty-mirror-project' });
+    process.chdir(project.path);
+    const before = await readFile(project.configPath, 'utf-8');
+
+    await expect(linkCommand('visual-design', { mirror: ' , ' })).rejects.toThrow('process.exit(1)');
+
+    expect(consoleErrorSpy.mock.calls.flat().map(String).join('\n')).toContain(
+      'Usage error: Empty --mirror value.'
+    );
+    expect(await readFile(project.configPath, 'utf-8')).toBe(before);
+  });
+
+  it('rejects malformed export settings before changing the config bytes', async () => {
+    const project = await testEnv.createProject({ name: 'malformed-export-settings-project' });
+    process.chdir(project.path);
+    const before = await readFile(project.configPath, 'utf-8');
+    vi.mocked(readMirrorManifest).mockReturnValue({
+      manifest: { export: { targets: 'cursor', mirror: true } },
+      existed: true,
+    } as any);
+
+    await expect(linkCommand('visual-design', {})).rejects.toThrow('process.exit(1)');
+
+    expect(consoleErrorSpy.mock.calls.flat().map(String).join('\n')).toContain(
+      'Invalid export settings: export.targets must be an array'
+    );
+    expect(await readFile(project.configPath, 'utf-8')).toBe(before);
+  });
+
+  it('rejects unknown export targets before changing the config bytes', async () => {
+    const project = await testEnv.createProject({ name: 'unknown-export-target-project' });
+    process.chdir(project.path);
+    const before = await readFile(project.configPath, 'utf-8');
+    vi.mocked(readMirrorManifest).mockReturnValue({
+      manifest: { export: { targets: ['bogus'], mirror: true } },
+      existed: true,
+    } as any);
+
+    await expect(linkCommand('visual-design', {})).rejects.toThrow('process.exit(1)');
+
+    expect(consoleErrorSpy.mock.calls.flat().map(String).join('\n')).toContain(
+      'Invalid export settings: unknown export target: bogus'
+    );
+    expect(await readFile(project.configPath, 'utf-8')).toBe(before);
+  });
+
+  it('keeps an explicit --mirror target ahead of valid export defaults', async () => {
+    const project = await testEnv.createProject({ name: 'mirror-target-precedence-project' });
+    process.chdir(project.path);
+    vi.mocked(readMirrorManifest).mockReturnValue({
+      manifest: { export: { targets: ['windsurf'], mirror: true } },
+      existed: true,
+    } as any);
+
+    await linkCommand('visual-design', { mirror: 'cursor' });
+
+    expect(vi.mocked(mirrorModule)).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(mirrorModule).mock.calls[0]?.[1]).toEqual(['cursor']);
+  });
+
+  it('rejects an invalid project config without changing its bytes', async () => {
+    const project = await testEnv.createProject({ name: 'invalid-project-config-project' });
+    const initialConfig = JSON.stringify({
+      version: '1.0.0',
+      modules: [{ name: fakeModule.fullName, version: 1 }],
+    }, null, 2);
+    await writeFile(project.configPath, initialConfig);
+    process.chdir(project.path);
+
+    await expect(linkCommand('visual-design', {})).rejects.toThrow('process.exit(1)');
+
+    expect(consoleErrorSpy.mock.calls.flat().map(String).join('\n')).toContain(
+      'Invalid extensions config: invalid module record 1: version must be a nonempty string'
+    );
+    expect(await readFile(project.configPath, 'utf-8')).toBe(initialConfig);
+  });
+
   it('keeps the existing record unchanged when relinked without --version', async () => {
     const project = await testEnv.createProject({ name: 'same-version-project' });
     const existingEntry = {

@@ -2,7 +2,7 @@ import chalk from 'chalk';
 import * as fs from 'fs';
 import * as path from 'path';
 import { findModule } from '../utils/module-system';
-import { resolveExtensionsProjectRoot } from '../utils/extensions-config';
+import { loadExtensionsConfig, resolveExtensionsProjectRoot } from '../utils/extensions-config';
 import { resolveSingleModule } from '../lib/module-resolver';
 import {
   ensureClaudeIncludeStub,
@@ -75,6 +75,50 @@ function resolveMirrorTools(
   return [];
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/** Validate known coordination-manifest settings before link writes any state. */
+function validatedExportBlock(manifest: unknown): ExportBlock | undefined {
+  if (!isRecord(manifest)) {
+    throw new Error('Invalid coordination manifest: expected an object in .augment/coordination.json');
+  }
+
+  const value = manifest.export;
+  if (value === undefined) {
+    return undefined;
+  }
+  if (!isRecord(value)) {
+    throw new Error('Invalid export settings: export must be an object in .augment/coordination.json');
+  }
+
+  if (value.targets !== undefined) {
+    if (!Array.isArray(value.targets)) {
+      throw new Error('Invalid export settings: export.targets must be an array');
+    }
+    for (const target of value.targets) {
+      if (!isMirrorTool(target)) {
+        throw new Error(
+          `Invalid export settings: unknown export target: ${String(target)}. Valid: ${MIRROR_TOOLS.join(', ')}`
+        );
+      }
+    }
+  }
+
+  if (
+    value.ignore !== undefined &&
+    (!Array.isArray(value.ignore) || value.ignore.some((pattern) => typeof pattern !== 'string'))
+  ) {
+    throw new Error('Invalid export settings: export.ignore must be an array of strings');
+  }
+  if (value.mirror !== undefined && typeof value.mirror !== 'boolean') {
+    throw new Error('Invalid export settings: export.mirror must be a boolean');
+  }
+
+  return value as ExportBlock;
+}
+
 function writeLinkedModulesConfig(
   configPath: string,
   config: any,
@@ -110,10 +154,11 @@ export async function linkModule(
       throw new Error('Augment Extensions not initialized. Run: augx init');
     }
 
-    const config = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
-    if (!Array.isArray(config.modules)) {
-      throw new Error('Invalid extensions config: expected modules array in .augment/extensions.json');
+    const loadedConfig = loadExtensionsConfig(projectRoot);
+    if (!loadedConfig.valid) {
+      throw new Error(`Invalid extensions config: ${loadedConfig.error || 'unknown error'}`);
     }
+    const config = loadedConfig.config;
     const modules = config.modules;
 
     const module = findModule(moduleName);
@@ -127,6 +172,16 @@ export async function linkModule(
     const existingIndex = modules.findIndex((m: any) =>
       m.name === module.fullName || m.name === moduleName
     );
+
+    const { manifest } = readMirrorManifest(projectRoot);
+    const exportBlock = validatedExportBlock(manifest);
+    const mirrorChoice = resolveMirrorTools(options.mirror, exportBlock);
+    if (!Array.isArray(mirrorChoice)) {
+      throw new Error(`Usage error: ${mirrorChoice.error}`);
+    }
+    const recordedByTarget = mirrorChoice.length > 0
+      ? recordedEntriesByTarget(manifest, module.fullName)
+      : new Map();
 
     if (existingIndex < 0) {
       modules.push({
@@ -164,12 +219,6 @@ export async function linkModule(
       console.log(chalk.yellow(`Module already linked: ${module.fullName}`));
     }
 
-    const { manifest } = readMirrorManifest(projectRoot);
-    const mirrorChoice = resolveMirrorTools(options.mirror, manifest.export as ExportBlock | undefined);
-    if (!Array.isArray(mirrorChoice)) {
-      throw new Error(`Usage error: ${mirrorChoice.error}`);
-    }
-
     if (mirrorChoice.length === 0) {
       console.log(chalk.gray(`\nUse "augx show ${module.fullName}" to view module details`));
       return;
@@ -192,7 +241,7 @@ export async function linkModule(
       now: () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
       force: options.force,
       verbose: options.verbose,
-      recordedByTarget: recordedEntriesByTarget(manifest, module.fullName),
+      recordedByTarget,
       log: (msg) => console.log(chalk.gray(msg)),
     });
 

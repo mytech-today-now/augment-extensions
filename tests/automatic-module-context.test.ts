@@ -6,12 +6,18 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   _contextRefreshInternals,
   formatHostHookOutput,
+  LIVE_CONTEXT_HOSTS,
   refreshContextForHost,
   type ContextHookInput,
+  type ContextRefreshHost,
 } from '../cli/src/lib/context-refresh';
 import {
+  ALL_CONTEXT_HOST_IDS,
   contextHostStatus,
   disableContextHost,
+  disableSupportedContextHosts,
+  resolveContextHost,
+  setupSupportedContextHosts,
   setupContextHost,
 } from '../cli/src/lib/context-hosts';
 import { discoverModules, type Module } from '../cli/src/utils/module-system';
@@ -57,7 +63,7 @@ interface ModuleFixture {
 }
 
 interface SavedSessionState {
-  host: 'codex' | 'claude-code';
+  host: ContextRefreshHost;
   projectRoot: string;
   sessionKey: string;
   modules: Array<{ id: string; mode: 'all' | 'files'; files: string[] }>;
@@ -801,6 +807,8 @@ describe('automatic linked module rule refresh', () => {
     const malformed = refreshContextForHost('codex', hookInput(root, 'malformed', 'UserPromptSubmit', 'Use workflows/example.'), optionsFor(root, [fixture.module]));
     expect(malformed.modules).toEqual([]);
     expect(malformed.diagnostics.some((item) => item.code === 'INVALID_LINK_MANIFEST')).toBe(true);
+    expect(malformed.additionalContext).not.toContain(root);
+    expect(malformed.additionalContext).not.toContain('{bad json');
 
     manifest(root, [{ name: fixture.module.fullName, version: '1.0.0' }]);
     fs.writeFileSync(path.join(fixture.sourceRoot, 'rules/current.md'), `# Example\n${'OVERSIZED_RULE_'.repeat(500)}`, 'utf8');
@@ -815,6 +823,131 @@ describe('automatic linked module rule refresh', () => {
     const unlinked = refreshContextForHost('codex', hookInput(root, 'unlinked', 'UserPromptSubmit', 'Use workflows/example.'), optionsFor(root, [fixture.module]));
     expect(unlinked.additionalContext).not.toContain('OVERSIZED_RULE_');
     expect(unlinked.diagnostics.some((item) => item.code === 'MODULE_NOT_LINKED')).toBe(true);
+  });
+
+  it.each([
+    ['github-copilot', 'userPromptTransformed', 'sessionStart'],
+    ['gemini-cli', 'BeforeAgent', 'SessionStart'],
+    ['muse-code', 'UserPromptSubmit', 'SessionStart'],
+  ] as const)('%s injects current rules on an ordinary turn and reloads them on its session recovery event', (host, promptEvent, startEvent) => {
+    const root = temporaryRoot(`live-${host}`);
+    const fixture = makeModule(root, 'domain-rules/security', '1.0.0', {
+      'rules/current.md': '# Security\nCURRENT_RULE_V1',
+    }, ['security', 'auth']);
+    const other = makeModule(root, 'workflows/database', '1.0.0', {
+      'rules/database.md': '# Database\nUNSELECTED_MODULE_CONTENT',
+    }, ['database']);
+    manifest(root, [
+      { name: fixture.module.fullName, version: '1.0.0' },
+      { name: other.module.fullName, version: '1.0.0' },
+    ]);
+    const options = optionsFor(root, [fixture.module, other.module], { maxChars: 9000 });
+    const promptInput: ContextHookInput = host === 'github-copilot'
+      ? { sessionId: 'adapter-session', cwd: root, prompt: 'Use domain-rules/security for the authentication change.', transformedPrompt: 'Please update the authentication endpoint.' }
+      : hookInput(root, 'adapter-session', promptEvent, 'Use domain-rules/security for the authentication change.');
+    const output = formatHostHookOutput(host, promptInput, options, promptEvent);
+    const serialized = JSON.stringify(output);
+    expect(serialized).toContain('CURRENT_RULE_V1');
+    expect(serialized).not.toContain('UNSELECTED_MODULE_CONTENT');
+    expect(serialized).not.toContain(root);
+    if (host === 'github-copilot') {
+      expect(output).toHaveProperty('modifiedTransformedPrompt');
+      expect(String(output.modifiedTransformedPrompt)).toContain('Please update the authentication endpoint.');
+    } else {
+      const hookOutput = output.hookSpecificOutput as Record<string, unknown>;
+      expect(hookOutput.hookEventName).toBe(promptEvent);
+      expect(hookOutput.additionalContext).toContain('CURRENT_RULE_V1');
+    }
+    expect(readSavedSessionState(options.stateDirectory, 'adapter-session', host).modules).toEqual([
+      { id: fixture.module.fullName, mode: 'files', files: ['rules/current.md'] },
+    ]);
+
+    fs.writeFileSync(path.join(fixture.sourceRoot, 'rules/current.md'), '# Security\nCURRENT_RULE_V2', 'utf8');
+    const startInput: ContextHookInput = host === 'github-copilot'
+      ? { sessionId: 'adapter-session', cwd: root }
+      : hookInput(root, 'adapter-session', startEvent, undefined, host === 'muse-code' ? 'compact' : 'resume');
+    const restored = formatHostHookOutput(host, startInput, options, startEvent);
+    expect(JSON.stringify(restored)).toContain('CURRENT_RULE_V2');
+    expect(JSON.stringify(restored)).not.toContain('CURRENT_RULE_V1');
+    expect(JSON.stringify(restored)).not.toContain('UNSELECTED_MODULE_CONTENT');
+
+    if (host === 'gemini-cli' || host === 'github-copilot') {
+      fs.writeFileSync(path.join(fixture.sourceRoot, 'rules/current.md'), '# Security\nCURRENT_RULE_V3', 'utf8');
+      const continuationInput: ContextHookInput = host === 'github-copilot'
+        ? { sessionId: 'adapter-session', cwd: root, prompt: 'Continue with the authentication endpoint.', transformedPrompt: 'Continue with the authentication endpoint.' }
+        : hookInput(root, 'adapter-session', 'BeforeAgent', 'Continue with the authentication endpoint.');
+      const continuation = formatHostHookOutput(host, continuationInput, options, promptEvent);
+      expect(JSON.stringify(continuation)).toContain('CURRENT_RULE_V3');
+      expect(JSON.stringify(continuation)).not.toContain('CURRENT_RULE_V2');
+      expect(JSON.stringify(continuation)).not.toContain('UNSELECTED_MODULE_CONTENT');
+    }
+  });
+
+  it.each(['github-copilot', 'gemini-cli', 'muse-code'] as const)('%s isolates saved selections by project and host session', (host) => {
+    const sharedState = path.join(temporaryRoot(`state-${host}`), 'state');
+    const projectA = temporaryRoot(`isolation-${host}-a`);
+    const projectB = temporaryRoot(`isolation-${host}-b`);
+    const security = makeModule(projectA, 'domain-rules/security', '1.0.0', {
+      'rules/security.md': '# Security\nPROJECT_A_SECURITY_ONLY',
+    }, ['security']);
+    const databaseA = makeModule(projectA, 'workflows/database', '1.0.0', {
+      'rules/database.md': '# Database\nPROJECT_A_DATABASE_ONLY',
+    }, ['database']);
+    const databaseB = makeModule(projectB, 'workflows/database', '1.0.0', {
+      'rules/database.md': '# Database\nPROJECT_B_DATABASE_ONLY',
+    }, ['database']);
+    manifest(projectA, [
+      { name: security.module.fullName, version: '1.0.0' },
+      { name: databaseA.module.fullName, version: '1.0.0' },
+    ]);
+    manifest(projectB, [{ name: databaseB.module.fullName, version: '1.0.0' }]);
+
+    const event = host === 'github-copilot' ? 'userPromptTransformed' : host === 'gemini-cli' ? 'BeforeAgent' : 'UserPromptSubmit';
+    const startEvent = host === 'github-copilot' ? 'sessionStart' : 'SessionStart';
+    const optionsA = optionsFor(projectA, [security.module, databaseA.module], { stateDirectory: sharedState });
+    const optionsB = optionsFor(projectB, [databaseB.module], { stateDirectory: sharedState });
+    const promptInput = (root: string, prompt: string): ContextHookInput => host === 'github-copilot'
+      ? { sessionId: 'reused-session-id', cwd: root, prompt, transformedPrompt: prompt }
+      : hookInput(root, 'reused-session-id', event, prompt);
+    const startInput = (root: string): ContextHookInput => host === 'github-copilot'
+      ? { sessionId: 'reused-session-id', cwd: root }
+      : hookInput(root, 'reused-session-id', startEvent, undefined, host === 'muse-code' ? 'compact' : 'resume');
+
+    formatHostHookOutput(host, promptInput(projectA, 'Use domain-rules/security.'), optionsA, event);
+    formatHostHookOutput(host, promptInput(projectB, 'Use workflows/database.'), optionsB, event);
+    const restoredA = formatHostHookOutput(host, startInput(projectA), optionsA, startEvent);
+    const restoredB = formatHostHookOutput(host, startInput(projectB), optionsB, startEvent);
+
+    expect(JSON.stringify(restoredA)).toContain('PROJECT_A_SECURITY_ONLY');
+    expect(JSON.stringify(restoredA)).not.toContain('PROJECT_A_DATABASE_ONLY');
+    expect(JSON.stringify(restoredA)).not.toContain('PROJECT_B_DATABASE_ONLY');
+    expect(JSON.stringify(restoredB)).toContain('PROJECT_B_DATABASE_ONLY');
+    expect(JSON.stringify(restoredB)).not.toContain('PROJECT_A_SECURITY_ONLY');
+    expect(JSON.stringify(restoredB)).not.toContain('PROJECT_A_DATABASE_ONLY');
+  });
+
+  it('keeps Muse Code hook output under its 16 KiB stdout limit with adversarial rule characters', () => {
+    const root = temporaryRoot('muse-output-limit');
+    const fixture = makeModule(root, 'domain-rules/security', '1.0.0', {
+      'rules/controls.md': `# Controls\n${'\u0001'.repeat(500)}`,
+    }, ['security']);
+    manifest(root, [{ name: fixture.module.fullName, version: '1.0.0' }]);
+    const output = formatHostHookOutput('muse-code', hookInput(root, 'muse-size', 'UserPromptSubmit', 'Use domain-rules/security.'), optionsFor(root, [fixture.module], { maxChars: 50000 }));
+    expect(Buffer.byteLength(JSON.stringify(output), 'utf8')).toBeLessThanOrEqual(16 * 1024);
+    expect(JSON.stringify(output)).not.toContain(root);
+  });
+
+  it('leaves an oversized Copilot transformed prompt unchanged instead of crossing its 10 MiB hook output limit', () => {
+    const root = temporaryRoot('copilot-output-limit');
+    const fixture = makeModule(root, 'domain-rules/security', '1.0.0', { 'rules/security.md': '# Security\nCURRENT_RULE' }, ['security']);
+    manifest(root, [{ name: fixture.module.fullName, version: '1.0.0' }]);
+    const output = formatHostHookOutput('github-copilot', {
+      sessionId: 'copilot-large-prompt',
+      cwd: root,
+      prompt: 'Use domain-rules/security.',
+      transformedPrompt: 'x'.repeat(10 * 1024 * 1024),
+    }, optionsFor(root, [fixture.module]));
+    expect(output).toEqual({});
   });
 });
 
@@ -864,11 +997,115 @@ describe('automatic context host setup', () => {
     expect(after).toEqual({ enabledPlugins: ['user-plugin'] });
   });
 
-  it('reports unsupported static-only hosts without claiming automatic injection', () => {
-    const root = temporaryRoot('unsupported');
-    const status = contextHostStatus(root, 'cursor');
-    expect(status.supported).toBe(false);
-    expect(status.message).toContain('static export or mirror only');
-    expect(() => setupContextHost(root, 'windsurf' as 'codex')).toThrow('supports only codex and claude-code');
+  it('sets up every live host idempotently and preserves unrelated Gemini and Muse settings', () => {
+    const root = temporaryRoot('all-hosts-setup');
+    const geminiPath = path.join(root, '.gemini/settings.json');
+    const musePath = path.join(root, '.muse/hooks.json');
+    fs.mkdirSync(path.dirname(geminiPath), { recursive: true });
+    fs.mkdirSync(path.dirname(musePath), { recursive: true });
+    fs.writeFileSync(geminiPath, JSON.stringify({ model: { name: 'keep-gemini-model' }, hooks: {
+      AfterAgent: [{ hooks: [{ type: 'command', command: 'echo keep-gemini-hook' }] }],
+    } }), 'utf8');
+    fs.writeFileSync(musePath, JSON.stringify({ hooks: {
+      PreToolUse: [{ matcher: 'Bash', hooks: [{ type: 'command', command: 'echo keep-muse-hook' }] }],
+    } }), 'utf8');
+
+    expect(LIVE_CONTEXT_HOSTS).toEqual(['codex', 'claude-code', 'github-copilot', 'gemini-cli', 'muse-code']);
+    const first = setupSupportedContextHosts(root, 'all');
+    expect(first.map((item) => item.host)).toEqual(LIVE_CONTEXT_HOSTS);
+    expect(first.every((item) => item.configured && item.registrationIntact)).toBe(true);
+    const copilotPath = path.join(root, '.github/hooks/augx-context-refresh.json');
+    const copilotBefore = fs.readFileSync(copilotPath, 'utf8');
+    const geminiBefore = fs.readFileSync(geminiPath, 'utf8');
+    const museBefore = fs.readFileSync(musePath, 'utf8');
+    setupSupportedContextHosts(root, 'all');
+    expect(fs.readFileSync(copilotPath, 'utf8')).toBe(copilotBefore);
+    expect(fs.readFileSync(geminiPath, 'utf8')).toBe(geminiBefore);
+    expect(fs.readFileSync(musePath, 'utf8')).toBe(museBefore);
+
+    const copilot = JSON.parse(copilotBefore);
+    expect(copilot.hooks.userPromptTransformed).toHaveLength(1);
+    expect(copilot.hooks.sessionStart).toHaveLength(1);
+    expect(copilot.hooks.userPromptTransformed[0].command).toContain('--event userPromptTransformed');
+    const gemini = JSON.parse(geminiBefore);
+    expect(gemini.model.name).toBe('keep-gemini-model');
+    expect(gemini.hooks.AfterAgent[0].hooks[0].command).toBe('echo keep-gemini-hook');
+    expect(gemini.hooks.BeforeAgent[0].hooks).toHaveLength(1);
+    const muse = JSON.parse(museBefore);
+    expect(muse.hooks.PreToolUse[0].hooks[0].command).toBe('echo keep-muse-hook');
+    expect(muse.hooks.UserPromptSubmit[0].hooks).toHaveLength(1);
+    const disabled = disableSupportedContextHosts(root, 'all');
+    expect(disabled).toHaveLength(5);
+    expect(disabled.every((item) => !item.configured)).toBe(true);
+    expect(fs.existsSync(copilotPath)).toBe(false);
+    expect(JSON.parse(fs.readFileSync(geminiPath, 'utf8'))).toEqual({
+      model: { name: 'keep-gemini-model' },
+      hooks: { AfterAgent: [{ hooks: [{ type: 'command', command: 'echo keep-gemini-hook' }] }] },
+    });
+    expect(JSON.parse(fs.readFileSync(musePath, 'utf8'))).toEqual({
+      hooks: { PreToolUse: [{ matcher: 'Bash', hooks: [{ type: 'command', command: 'echo keep-muse-hook' }] }] },
+    });
+  });
+
+  it('resolves aliases consistently and reports non-live and unknown products explicitly', () => {
+    const root = temporaryRoot('host-registry');
+    const copilot = setupSupportedContextHosts(root, 'copilot')[0];
+    expect(copilot.host).toBe('github-copilot');
+    expect(copilot.requestedHost).toBe('copilot');
+    expect(contextHostStatus(root, 'copilot').host).toBe('github-copilot');
+    expect(resolveContextHost('co-pilot')).toMatchObject({ kind: 'live', host: 'github-copilot' });
+    expect(resolveContextHost('gemini')).toMatchObject({ kind: 'live', host: 'gemini-cli' });
+    expect(resolveContextHost('muse')).toMatchObject({ kind: 'live', host: 'muse-code' });
+    expect(contextHostStatus(root, 'cursor')).toMatchObject({ host: 'grok-build', support: 'unsupported', supported: false, configured: false });
+    expect(contextHostStatus(root, 'grokbot')).toMatchObject({ host: 'grok-bot', support: 'unsupported', supported: false });
+    expect(contextHostStatus(root, 'grok-build').message).toContain('allows or blocks submission');
+    expect(contextHostStatus(root, 'openai').message).toContain('model/API provider');
+    expect(contextHostStatus(root, 'not-a-host')).toMatchObject({ host: 'not-a-host', support: 'unknown', supported: false });
+    expect(ALL_CONTEXT_HOST_IDS).toEqual(expect.arrayContaining(['augment-code', 'windsurf', 'grok', 'grok-bot', 'grok-build', 'gemini-web', 'muse-chat', 'openai-provider', 'anthropic-provider']));
+    expect(resolveContextHost('cursor')).toMatchObject({ kind: 'non-live', host: { canonicalId: 'grok-build' } });
+    expect(() => setupSupportedContextHosts(root, 'cursor')).toThrow('static rules');
+    expect(() => setupSupportedContextHosts(root, 'grok')).toThrow('not a local project hook host');
+    expect(() => setupSupportedContextHosts(root, 'not-a-host')).toThrow('Unknown context host');
+    expect(disableSupportedContextHosts(root, 'windsurf')[0].support).toBe('static-only');
+    expect(contextHostStatus(root, 'muse').requestedHost).toBe('muse');
+  });
+
+  it('preserves edited and unowned Copilot hook files on setup and disable', () => {
+    const editedRoot = temporaryRoot('copilot-edited');
+    setupContextHost(editedRoot, 'github-copilot');
+    const editedPath = path.join(editedRoot, '.github/hooks/augx-context-refresh.json');
+    const edited = JSON.parse(fs.readFileSync(editedPath, 'utf8'));
+    edited.hooks.sessionStart[0].timeoutSec = 15;
+    fs.writeFileSync(editedPath, JSON.stringify(edited, null, 2) + '\n', 'utf8');
+    expect(() => setupContextHost(editedRoot, 'github-copilot')).toThrow('was edited');
+    const disabled = disableContextHost(editedRoot, 'github-copilot');
+    expect(disabled.configured).toBe(true);
+    expect(disabled.message).toContain('Preserved the edited');
+    expect(fs.existsSync(editedPath)).toBe(true);
+
+    const unownedRoot = temporaryRoot('copilot-unowned');
+    const unownedPath = path.join(unownedRoot, '.github/hooks/augx-context-refresh.json');
+    fs.mkdirSync(path.dirname(unownedPath), { recursive: true });
+    fs.writeFileSync(unownedPath, JSON.stringify({ version: 1, hooks: { userPromptTransformed: [] } }), 'utf8');
+    const before = fs.readFileSync(unownedPath, 'utf8');
+    expect(() => setupContextHost(unownedRoot, 'github-copilot')).toThrow('unowned Copilot hook file');
+    expect(fs.readFileSync(unownedPath, 'utf8')).toBe(before);
+    expect(contextHostStatus(unownedRoot, 'github-copilot').configured).toBe(false);
+  });
+
+  it.each(['gemini-cli', 'muse-code'] as const)('preserves edited %s handlers during disable', (host) => {
+    const root = temporaryRoot(`edited-${host}`);
+    const settingsPath = path.join(root, host === 'gemini-cli' ? '.gemini/settings.json' : '.muse/hooks.json');
+    setupContextHost(root, host);
+    const settings = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
+    const promptEvent = host === 'gemini-cli' ? 'BeforeAgent' : 'UserPromptSubmit';
+    settings.hooks[promptEvent][0].hooks[0].description = 'User edited this Augx handler';
+    fs.writeFileSync(settingsPath, JSON.stringify(settings), 'utf8');
+
+    const disabled = disableContextHost(root, host);
+    expect(disabled.configured).toBe(true);
+    expect(disabled.message).toContain('Preserved 1 edited Augx hook handler');
+    const after = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
+    expect(after.hooks[promptEvent][0].hooks[0].description).toBe('User edited this Augx handler');
   });
 });

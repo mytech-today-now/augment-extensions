@@ -1019,7 +1019,8 @@
         "bd-vhe3",
         "bd-owd6",
         "bd-58d4",
-        "bd-7f51"
+        "bd-7f51",
+        "bd-7n3j"
       ],
       "relatedRules": [
         "module-development.md",
@@ -1161,7 +1162,13 @@
         "augment-extensions/coding-standards/nextjs/metadata.json",
         "augment-extensions/coding-standards/nextjs/module.json",
         "cli/src/commands/__tests__/nextjs-module.integration.test.ts",
-        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/automatic-module-context/spec.md"
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/automatic-module-context/spec.md",
+        "docs/reports/automatic-module-rule-refresh-2026-12-11.md",
+        "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/.openspec.yaml",
+        "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/design.md",
+        "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/proposal.md",
+        "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/tasks.md"
       ],
       "dependencies": []
     },
@@ -7682,6 +7689,37 @@
         "README.md"
       ],
       "dependencies": []
+    },
+    "bd-7n3j": {
+      "title": "Broaden automatic module refresh to documented AI chat hosts",
+      "status": "closed",
+      "relatedSpecs": [
+        "automatic-module-context"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/context.ts",
+        "cli/src/lib/context-hosts.ts",
+        "cli/src/lib/context-refresh.ts",
+        "docs/reports/automatic-module-rule-refresh-2026-12-11.md",
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/.openspec.yaml",
+        "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/design.md",
+        "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/proposal.md",
+        "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/tasks.md",
+        "tests/automatic-module-context.test.ts"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -10403,7 +10441,8 @@
         "bd-0wh3",
         "bd-km1j",
         "bd-wivg",
-        "bd-4kul"
+        "bd-4kul",
+        "bd-7n3j"
       ],
       "governedBy": [
         "workflows/decision-layer",
@@ -10421,7 +10460,8 @@
         "module-development.md",
         "no-em-dash.md",
         "coordination-system.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "character-count-management.md"
       ]
     },
     ".gitignore": {
@@ -10814,7 +10854,8 @@
         "bd-kwq6",
         "bd-teir",
         "bd-2k3t",
-        "bd-n5le"
+        "bd-n5le",
+        "bd-7n3j"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11485,7 +11526,8 @@
         "bd-kwq6",
         "bd-teir",
         "bd-2k3t",
-        "bd-n5le"
+        "bd-n5le",
+        "bd-7n3j"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11540,7 +11582,8 @@
       "rulesApplied": [
         "coordination-system.md",
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "character-count-management.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -11593,7 +11636,8 @@
         "bd-min2",
         "bd-w1u9",
         "bd-4jju",
-        "bd-n5le"
+        "bd-n5le",
+        "bd-7n3j"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -13162,14 +13206,17 @@
     "cli/src/commands/context.ts": {
       "createdBy": "bd-fa9h",
       "modifiedBy": [
-        "bd-fa9h"
+        "bd-fa9h",
+        "bd-7n3j"
       ],
       "governedBy": [
         "automatic-module-context"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/commands/show.ts": {
@@ -13193,14 +13240,17 @@
     "cli/src/lib/context-hosts.ts": {
       "createdBy": "bd-fa9h",
       "modifiedBy": [
-        "bd-fa9h"
+        "bd-fa9h",
+        "bd-7n3j"
       ],
       "governedBy": [
         "automatic-module-context"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/lib/context-refresh.ts": {
@@ -13213,7 +13263,8 @@
         "bd-4jju",
         "bd-vkik",
         "bd-vhe3",
-        "bd-58d4"
+        "bd-58d4",
+        "bd-7n3j"
       ],
       "governedBy": [
         "terminal-manager",
@@ -13229,7 +13280,10 @@
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "docs/reports/automatic-module-rule-refresh-2026-11-27.md": {
@@ -13256,7 +13310,8 @@
         "bd-vkik",
         "bd-vhe3",
         "bd-owd6",
-        "bd-58d4"
+        "bd-58d4",
+        "bd-7n3j"
       ],
       "governedBy": [
         "terminal-manager",
@@ -13272,7 +13327,9 @@
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "character-count-management.md"
       ]
     },
     "openspec/changes/archive/2026-11-27-automatic-module-rule-refresh/proposal.md": {
@@ -13338,7 +13395,8 @@
         "bd-4jju",
         "bd-vkik",
         "bd-vhe3",
-        "bd-58d4"
+        "bd-58d4",
+        "bd-7n3j"
       ],
       "governedBy": [
         "terminal-manager",
@@ -13352,7 +13410,10 @@
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "scripts/check-wsl-augx.sh": {
@@ -23273,6 +23334,84 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "docs/reports/automatic-module-rule-refresh-2026-12-11.md": {
+      "createdBy": "bd-7n3j",
+      "modifiedBy": [],
+      "governedBy": [
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/.openspec.yaml": {
+      "createdBy": "bd-7n3j",
+      "modifiedBy": [],
+      "governedBy": [
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/design.md": {
+      "createdBy": "bd-7n3j",
+      "modifiedBy": [],
+      "governedBy": [
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/proposal.md": {
+      "createdBy": "bd-7n3j",
+      "modifiedBy": [],
+      "governedBy": [
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/specs/automatic-module-context/spec.md": {
+      "createdBy": "bd-7n3j",
+      "modifiedBy": [],
+      "governedBy": [
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/tasks.md": {
+      "createdBy": "bd-7n3j",
+      "modifiedBy": [],
+      "governedBy": [
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
         "coordination-system.md"
       ]
     }

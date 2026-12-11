@@ -19,7 +19,7 @@ Four module categories exist:
 - **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.
 
-Augx automatically refreshes relevant linked module guidance on each prompt and after compaction in Codex and Claude Code.
+Augx automatically refreshes relevant linked module guidance in Codex, Claude Code, local Copilot sessions, Gemini CLI, and Muse Code.
 
 Workspace version: **3.10.1**. The latest npm package, [**3.10.0**](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.0), was published from source commit [7584d63](https://github.com/mytech-today-now/augment-extensions/commit/7584d63aeb7db7d6941fe3f0bfdbc47d779ea660). This README summarizes the changes since that baseline in [Changes Since npm v3.10.0](#changes-since-npm-v3100). See [What's New in 3.10.0](#whats-new-in-3100) and [Changes Through npm v3.9.0](#changes-through-npm-v390) for earlier release history.
 
@@ -218,7 +218,7 @@ The latest published npm package is [3.10.0](https://www.npmjs.com/package/@myte
 
 ### Automatic chat context refresh
 
-Codex and Claude Code integrations now select relevant linked rule files for each user prompt and restore saved module selections after compaction or resume. They reread current local rules without fetching module updates or storing prompt text, transcripts, or rule contents. See [Automatic Rule Refresh in Chat](#automatic-rule-refresh-in-chat).
+Automatic chat context refresh now supports Codex, Claude Code, local Copilot sessions, Gemini CLI, and Muse Code. Each adapter selects relevant linked rules and rereads current local files. Host-specific resume and compaction limits are listed in [Automatic Rule Refresh in Chat](#automatic-rule-refresh-in-chat).
 
 ### Safer CLI and MCP behavior
 
@@ -438,20 +438,26 @@ The [Decision Layer workflow](augment-extensions/workflows/decision-layer/README
 
 ### Automatic Rule Refresh in Chat
 
-Augx can refresh relevant linked rule files automatically in Codex and Claude Code chats. Run setup once in the project:
+See the [host capability and verification report](docs/reports/automatic-module-rule-refresh-2026-12-11.md) for official lifecycle sources, product mapping, classifications, and the automated-versus-live test boundary.
+
+Augx can refresh relevant linked rule files automatically in Codex, Claude Code, GitHub Copilot local sessions, Gemini CLI, and Muse Code. Run setup once in the project:
 
 ```bash
 augx context setup --host all
 augx context status
 ```
 
-This adds project lifecycle hooks to `.codex/hooks.json` and `.claude/settings.json`. Trust the Codex project configuration and review its hook, or approve the Claude Code project settings when prompted. Each user prompt is evaluated against linked module metadata, rule headings, referenced rule paths, and supported source paths. All sixteen coding standards described above are eligible for automatic selection when linked and relevant. Matching current rule files are reread and injected with their canonical module ID, version, source path, and SHA-256 hash. After compaction or resume, the saved module IDs are refreshed before the next model request. This context matcher is separate from the optional Jev / TypeSafe Decision Layer workflow.
+Setup installs `.codex/hooks.json`, `.claude/settings.json`, `.github/hooks/augx-context-refresh.json`, `.gemini/settings.json`, and `.muse/hooks.json`. Review each project hook before trusting it. Codex and Claude Code keep their existing project trust steps. Copilot requires a local VS Code, Copilot app, or Copilot CLI session, a trusted workspace, `chat.useHooks` enabled, no blocking enterprise policy, and `augx` available on `PATH`. This setup does not provision the CLI into cloud jobs. Gemini CLI may prompt you to review the project hook. Muse Code requires a trusted project folder.
 
-In this repository, these generated hook files stay local and are excluded from Git because their commands contain absolute executable and checkout paths. Run setup in each checkout and rerun it after moving the checkout or changing the Node.js installation. Keep shared host configuration in separately maintained files.
+Codex and Claude Code refresh on each user prompt and on their documented compact or resume events. Copilot refreshes the transformed prompt before it reaches the model and restores saved selection on session resume. Its hook does not provide a context-producing compaction event, so the next user turn is the refresh path after compaction. Gemini CLI refreshes at `BeforeAgent` and on session resume. It does not inject during compaction, so its next user turn is the recovery path. Muse Code refreshes at `UserPromptSubmit` and restores current rules after resume or compaction through `SessionStart`.
 
-Augx stores only a schema version, host, project root, hashed session key, update time, canonical module IDs, selection modes, and relative rule paths for each session under the local user state directory. It does not store prompt text, transcripts, or rule contents. The next refresh checks current links and versions again. It does not fetch remote module updates or change pinned versions. Diagnostics identify missing links, unavailable versions, unsafe paths, unreadable files, and files omitted to stay within the host context budget.
+Each prompt is evaluated against linked module metadata, rule headings, referenced rule paths, and supported source paths. Current complete selected rule files are reread and injected with canonical module IDs, versions, relative file paths, and SHA-256 hashes. Context budgets are 24,000 characters for Codex, 9,000 for Claude Code, Copilot, and Gemini CLI, and 1,800 for Muse Code to stay below its hook output cap. The context matcher is separate from the optional Jev / TypeSafe Decision Layer workflow.
 
-Cursor, Windsurf, and GitHub Copilot remain supported through static export or mirrors and do not have automatic rule refresh from this integration. Remove Augx-owned hooks with `augx context disable --host all`; edited hooks and unrelated settings are preserved.
+Codex and Claude Code hook files contain checkout-specific executable paths and remain gitignored; run setup in each checkout and repeat it after moving a checkout or changing Node.js. The Copilot, Gemini, and Muse configurations call the `augx` executable on `PATH`; review those project files before committing them for team use.
+
+Augx stores only a schema version, host, project root, hashed session key, update time, canonical module IDs, selection modes, and relative rule paths for each session under the local user state directory. It does not store prompt text, transcripts, or rule contents. Each refresh checks current links and versions without fetching remote modules or changing pinned versions. Diagnostics identify missing links, unavailable versions, unsafe paths, unreadable files, and budget omissions. Injected context contains relative file paths and does not expose local absolute source paths.
+
+Augment Code remains available through native rules. The Cursor desktop application was renamed Grok Build; the Augx `cursor` export and mirror targets remain available as static rules. Grok Build's `sessionStart` can add initial context, while its prompt hook only allows or blocks and `preCompact` is observational. Windsurf remains available through static export and mirrors. Its former hook documentation URL currently redirects to Devin Local documentation, so Augx does not claim a verified current Windsurf lifecycle contract. Grok Bot's enterprise inference hook uses an external endpoint for allow or deny verdicts. Gemini web chat and the Muse consumer app are distinct from Gemini CLI and Muse Code. These surfaces do not meet Augx's local per-turn rule refresh contract. OpenAI and Anthropic are provider names; their supported host adapters are Codex and Claude Code. Remove Augx-owned live hooks with `augx context disable --host all`; edited hooks and unrelated settings are preserved.
 
 ### Linked vs. mirrored vs. exported
 

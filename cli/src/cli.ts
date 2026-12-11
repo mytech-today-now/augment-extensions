@@ -87,26 +87,27 @@ const contextCommand = program
 
 contextCommand
   .command('setup')
-  .description('Install project lifecycle hooks for Codex and Claude Code')
-  .option('--host <host>', 'Host: codex, claude-code, or all', 'all')
+  .description('Install project lifecycle hooks for hosts with live context injection')
+  .option('--host <host>', 'Live host or alias: codex, claude (claude-code), copilot (github-copilot), gemini (gemini-cli), muse (muse-code), or all', 'all')
   .action(contextSetupCommand);
 
 contextCommand
   .command('disable')
   .description('Remove unchanged Augx context hooks and preserve other host settings')
-  .option('--host <host>', 'Host: codex, claude-code, or all', 'all')
+  .option('--host <host>', 'Live host or alias: codex, claude (claude-code), copilot (github-copilot), gemini (gemini-cli), muse (muse-code), or all', 'all')
   .action(contextDisableCommand);
 
 contextCommand
   .command('status')
-  .description('Inspect Augx context hook configuration for supported or static-only hosts')
-  .option('--host <host>', 'Host: codex, claude-code, or a static-only host', 'all')
+  .description('Inspect live, static-only, unsupported, and unknown context host states')
+  .option('--host <host>', 'Host ID or alias, including static-only and unsupported; all lists canonical classifications', 'all')
   .action(contextStatusCommand);
 
 contextCommand
   .command('refresh')
   .description('Internal lifecycle hook entrypoint that refreshes current linked rule content')
-  .requiredOption('--host <host>', 'Host: codex or claude-code')
+  .requiredOption('--host <host>', 'Canonical live host ID')
+  .option('--event <event>', 'Native lifecycle event name for hosts with camelCase hook input')
   .action(contextRefreshCommand);
 
 // Init command. The variadic argument supports the two-word OpenSpec alias.

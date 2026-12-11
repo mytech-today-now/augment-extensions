@@ -24,11 +24,13 @@ import type {
   MirrorMode,
   MirrorTool,
 } from '../types/coordination-export';
+import { isMirrorMode, isMirrorTool, MIRROR_TOOLS } from '../types/coordination-export';
 import { ADAPTERS } from '../adapters';
 import { aggregate, assessDrift, buildExportMeta } from './export-runner';
 import { hasBeadsMcpServer, loadBeadsMcpSnippet } from './mcp-detection';
 import { DEFAULT_EXPORT_IGNORE } from '../types/coordination-export';
 import { extractEmbeddedHash } from './source-hash';
+import { persistMirrorEntriesIfCurrent, readMirrorManifest } from './mirror-coordination';
 
 /** Errno codes that mark a permission/feature gap and trigger copy fallback. */
 const SYMLINK_FALLBACK_CODES: ReadonlySet<string> = new Set([
@@ -287,6 +289,8 @@ export interface MirrorToolContext {
   log?: (message: string) => void;
   /** Commit linked-module and coordination metadata inside the mirror transaction. */
   commit?: (result: MirrorModuleResult) => void;
+  /** Skip Claude Code's include stub when refreshing already-recorded targets. */
+  manageClaudeIncludeStub?: boolean;
 }
 
 /** Returned by `mirrorModule` for caller persistence. */
@@ -315,7 +319,7 @@ export function mirrorModule(
   // Plan and validate the full target set before creating directories or files.
   for (const tool of tools) {
     if (tool === 'claude-code') {
-      claudeStub = true;
+      claudeStub = ctx.manageClaudeIncludeStub !== false;
       for (const item of computeDesiredEntries(ctx.projectRoot, module, tool)) {
         const recorded = ctx.recordedByTarget.get(item.entry.targetPath);
         const materialization = planMaterialization(ctx, item.sourceAbs, item.targetAbs, recorded);
@@ -335,6 +339,7 @@ export function mirrorModule(
     const generated = planGeneratedFile(single.targetAbs, content, {
       projectRoot: ctx.projectRoot,
       safeOverwrite: !ctx.force,
+      expectedDigest: ctx.recordedByTarget.get(single.entry.targetPath)?.sourceDigest,
     });
     desiredKeys.add(`${tool}\0${single.entry.targetPath}`);
     planned.push({ kind: 'generated', item: single, content, generated });
@@ -475,6 +480,216 @@ export function mirrorModule(
     }
     throw error;
   }
+}
+
+export interface CopyMirrorRefreshRecord {
+  tool: MirrorTool;
+  targetPath: string;
+}
+
+export interface CopyMirrorRefreshFailure extends CopyMirrorRefreshRecord {
+  message: string;
+}
+
+export interface CopyMirrorRefreshResult {
+  refreshed: CopyMirrorRefreshRecord[];
+  unchanged: CopyMirrorRefreshRecord[];
+  failed: CopyMirrorRefreshFailure[];
+}
+
+export interface CopyMirrorRefreshOptions {
+  projectRoot: string;
+  augxVersion: string;
+  ignorePatterns?: readonly string[];
+  now?: () => string;
+}
+
+/**
+ * Refresh only recorded copy-mode targets for a resolved module.
+ * Symlinks are not inspected or rewritten. Each target and its new digest
+ * are committed in one mirror transaction so a retry remains safe.
+ */
+export function refreshCopyMirrors(
+  module: ResolvedModule,
+  options: CopyMirrorRefreshOptions
+): CopyMirrorRefreshResult {
+  const result: CopyMirrorRefreshResult = { refreshed: [], unchanged: [], failed: [] };
+  let initialEntries: unknown;
+  try {
+    initialEntries = readMirrorManifest(options.projectRoot).manifest.mirrors?.[module.id];
+  } catch (error) {
+    result.failed.push({
+      tool: 'claude-code',
+      targetPath: '.augment/coordination.json',
+      message: error instanceof Error ? error.message : String(error),
+    });
+    return result;
+  }
+
+  if (initialEntries === undefined) return result;
+  if (!Array.isArray(initialEntries)) {
+    result.failed.push({
+      tool: 'claude-code',
+      targetPath: '.augment/coordination.json',
+      message: `Invalid mirrors[${module.id}] record. Restore a valid mirror record, then retry the update.`,
+    });
+    return result;
+  }
+
+  const entries: MirrorEntry[] = [];
+  for (const rawEntry of initialEntries as unknown[]) {
+    if (
+      typeof rawEntry !== 'object' || rawEntry === null || Array.isArray(rawEntry) ||
+      !isMirrorTool((rawEntry as Record<string, unknown>).tool) ||
+      typeof (rawEntry as Record<string, unknown>).sourcePath !== 'string' ||
+      typeof (rawEntry as Record<string, unknown>).targetPath !== 'string' ||
+      !isMirrorMode((rawEntry as Record<string, unknown>).mode) ||
+      ((rawEntry as Record<string, unknown>).sourceDigest !== undefined &&
+        typeof (rawEntry as Record<string, unknown>).sourceDigest !== 'string')
+    ) {
+      result.failed.push({
+        tool: 'claude-code',
+        targetPath: '.augment/coordination.json',
+        message: `Invalid mirror entry for ${module.id}. Restore a valid mirror record, then retry the update.`,
+      });
+      return result;
+    }
+    entries.push(rawEntry as MirrorEntry);
+  }
+
+  const desiredByKey = new Map<string, ReturnType<typeof computeDesiredEntries>[number]>();
+  for (const tool of MIRROR_TOOLS) {
+    for (const item of computeDesiredEntries(options.projectRoot, module, tool)) {
+      desiredByKey.set(mirrorEntryKey(item.entry as MirrorEntry), item);
+    }
+  }
+
+  const copyEntries = entries.filter((entry) => entry.mode === 'copy');
+  const targetCounts = new Map<string, number>();
+  for (const entry of entries) {
+    const targetKey = mirrorTargetKey(entry);
+    targetCounts.set(targetKey, (targetCounts.get(targetKey) ?? 0) + 1);
+  }
+
+  for (const entry of copyEntries) {
+    const record = { tool: entry.tool, targetPath: entry.targetPath };
+    const targetKey = mirrorTargetKey(entry);
+    if ((targetCounts.get(targetKey) ?? 0) > 1) {
+      result.failed.push({ ...record, message: 'Duplicate mirror target record. Run augx link to reconcile mirror ownership.' });
+      continue;
+    }
+
+    const desired = desiredByKey.get(mirrorEntryKey(entry));
+    if (!desired) {
+      result.failed.push({
+        ...record,
+        message: `This target no longer matches a current module rule. Run "augx link ${module.id} --mirror ${entry.tool}" to reconcile it.`,
+      });
+      continue;
+    }
+
+    try {
+      const manifest = readMirrorManifest(options.projectRoot).manifest;
+      const currentEntries = manifest.mirrors?.[module.id] ?? [];
+      if (!Array.isArray(currentEntries)) throw new Error(`Invalid mirrors[${module.id}] record.`);
+      const currentEntry = currentEntries.find((candidate) =>
+        candidate.tool === entry.tool && candidate.targetPath === entry.targetPath
+      );
+      if (!currentEntry || !mirrorEntryEquals(currentEntry, entry)) {
+        throw new Error('Mirror ownership changed during update. Run the update again to retry safely.');
+      }
+
+      const targetAbs = path.resolve(options.projectRoot, ...entry.targetPath.split('/'));
+      assertContainedPath(options.projectRoot, targetAbs, 'mirror target');
+      assertSafeParentDirectories(options.projectRoot, targetAbs);
+      const targetStat = lstatIfPresent(targetAbs);
+      if (targetStat?.isSymbolicLink() || (targetStat && !targetStat.isFile())) {
+        throw new Error(`Refusing to replace non-copy mirror target ${entry.targetPath}. Restore the recorded copy, then retry.`);
+      }
+      const beforeDigest = targetStat ? digestFile(targetAbs) : undefined;
+      if (beforeDigest !== undefined && entry.sourceDigest !== undefined && beforeDigest !== entry.sourceDigest) {
+        throw new Error(`Refusing to overwrite hand-edited mirror target ${entry.targetPath}. ${copyMirrorRelinkAction(module.id, entry.tool)}`);
+      }
+      if (beforeDigest !== undefined && entry.tool !== 'claude-code' && entry.sourceDigest === undefined) {
+        throw new Error(`Cannot verify ownership of ${entry.targetPath} because its copy digest is missing. ${copyMirrorRelinkAction(module.id, entry.tool)}`);
+      }
+
+      let moduleForTarget = module;
+      if (entry.tool === 'claude-code') {
+        const rule = module.rulesFiles.find((file) =>
+          path.resolve(module.rootPath, ...file.relativePath.split('/')) === desired.sourceAbs
+        );
+        if (!rule) throw new Error(`Current module source is missing for ${entry.targetPath}. Run augx link to reconcile the mirror.`);
+        moduleForTarget = { ...module, rulesFiles: [rule] };
+      }
+
+      const augxEntrySet = currentEntries as MirrorEntry[];
+      const previousDigest = beforeDigest;
+      const updated = mirrorModule(moduleForTarget, [entry.tool], {
+        projectRoot: options.projectRoot,
+        augxVersion: options.augxVersion,
+        ignorePatterns: options.ignorePatterns ?? DEFAULT_EXPORT_IGNORE,
+        now: options.now ?? (() => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z')),
+        recordedByTarget: new Map([[entry.targetPath, entry]]),
+        manageClaudeIncludeStub: false,
+        commit: (mirrorResult) => {
+          const replacements = new Map(mirrorResult.entries.map((nextEntry) => [mirrorTargetKey(nextEntry), nextEntry]));
+          const nextEntries = augxEntrySet
+            .filter((oldEntry) => !replacements.has(mirrorTargetKey(oldEntry)))
+            .concat(mirrorResult.entries)
+            .sort(compareMirrorEntries);
+          persistMirrorEntriesIfCurrent(options.projectRoot, module.id, augxEntrySet, nextEntries);
+        },
+      });
+
+      const updatedEntry = updated.entries.find((candidate) => candidate.targetPath === entry.targetPath);
+      if (!updatedEntry) throw new Error(`Mirror runner did not reconcile ${entry.targetPath}.`);
+      const afterStat = lstatIfPresent(targetAbs);
+      const afterDigest = afterStat?.isFile() ? digestFile(targetAbs) : undefined;
+      if (beforeDigest !== afterDigest || previousDigest !== updatedEntry.sourceDigest) {
+        result.refreshed.push(record);
+      } else {
+        result.unchanged.push(record);
+      }
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      const action = /hand-edit|drift|ownership|digest|non-copy/i.test(detail)
+        ? copyMirrorRelinkAction(module.id, entry.tool)
+        : `Retry with "augx update --module ${module.id}" after resolving the file error.`;
+      const actionAlreadyIncluded = /augx (link|update) /.test(detail);
+      result.failed.push({
+        ...record,
+        message: detail.includes(entry.targetPath)
+          ? `${detail}${actionAlreadyIncluded ? '' : ` ${action}`}`
+          : `${detail} Target: ${entry.targetPath}.${actionAlreadyIncluded ? '' : ` ${action}`}`,
+      });
+    }
+  }
+
+  return result;
+}
+
+function mirrorEntryKey(entry: Pick<MirrorEntry, 'tool' | 'sourcePath' | 'targetPath'>): string {
+  return `${entry.tool}\0${entry.sourcePath}\0${entry.targetPath}`;
+}
+
+function mirrorTargetKey(entry: Pick<MirrorEntry, 'tool' | 'targetPath'>): string {
+  return `${entry.tool}\0${entry.targetPath}`;
+}
+
+function mirrorEntryEquals(left: MirrorEntry, right: MirrorEntry): boolean {
+  return left.tool === right.tool &&
+    left.sourcePath === right.sourcePath &&
+    left.targetPath === right.targetPath &&
+    left.mode === right.mode &&
+    left.sourceDigest === right.sourceDigest;
+}
+
+function copyMirrorRelinkAction(moduleId: string, tool: MirrorTool): string {
+  if (tool === 'claude-code') {
+    return `Review or restore the target, then run "augx link ${moduleId} --mirror ${tool}".`;
+  }
+  return `Review the target, then run "augx link ${moduleId} --mirror ${tool} --force" to back it up before replacement.`;
 }
 
 type PlannedMirrorAction =
@@ -832,6 +1047,8 @@ interface GeneratedWriteOptions {
    * target that would otherwise be overwritten.
    */
   safeOverwrite: boolean;
+  /** Digest of the last Augx-owned copy, when the mirror record has one. */
+  expectedDigest?: string;
 }
 
 interface GeneratedWriteResult {
@@ -860,6 +1077,15 @@ function planGeneratedFile(
     throw new Error('Internal error: generated mirror content is missing a source-hash banner.');
   }
   const before = snapshotPath(targetAbs);
+  if (before.kind !== 'missing' && options.expectedDigest !== undefined && options.safeOverwrite) {
+    const actualDigest = before.kind === 'file' ? digestBytes(before.data!) : undefined;
+    if (actualDigest !== options.expectedDigest) {
+      throw new Error(
+        `Refusing to overwrite hand-edited mirror target ${relativeForward(options.projectRoot, targetAbs)}. ` +
+          'Re-run with --force to preserve a backup before replacement.'
+      );
+    }
+  }
   if (before.kind === 'symlink' && options.safeOverwrite) {
     throw new Error(
       `Refusing to overwrite ${relativeForward(options.projectRoot, targetAbs)}: ` +

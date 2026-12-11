@@ -1,9 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createHash } from 'crypto';
 import * as fs from 'fs';
 import { mkdir, readFile, readdir, rm, writeFile } from 'fs/promises';
 import { spawnCommandSync } from '@cli/utils/process';
-import { join, resolve } from 'path';
+import { join, relative, resolve, sep } from 'path';
 import { updateCommand } from '@cli/commands/update';
+import { resolveSingleModule } from '@cli/lib/module-resolver';
+import { mirrorModule } from '@cli/lib/mirror-runner';
 import { TestEnvironment, type TestProject } from '../../helpers/test-env';
 
 const testState = vi.hoisted(() => ({
@@ -133,7 +136,8 @@ describe('updateCommand', () => {
   async function createModuleFixture(
     moduleSlug: string,
     latestVersion: string,
-    description: string
+    description: string,
+    ruleBody?: string
   ): Promise<string> {
     const modulePath = join(modulesRoot, moduleSlug);
     if (fs.existsSync(modulePath)) {
@@ -152,6 +156,11 @@ describe('updateCommand', () => {
         type: 'coding-standards'
       }, null, 2)
     );
+
+    if (ruleBody !== undefined) {
+      await mkdir(join(modulePath, 'rules'), { recursive: true });
+      await writeFile(join(modulePath, 'rules', 'current.md'), ruleBody);
+    }
 
     return modulePath;
   }
@@ -172,6 +181,35 @@ describe('updateCommand', () => {
     await writeFile(project.configPath, JSON.stringify(config, null, 2));
     process.chdir(project.path);
     return project;
+  }
+
+  async function writeCopyMirror(
+    project: TestProject,
+    moduleSlug: string,
+    modulePath: string,
+    targetBody: string
+  ): Promise<string> {
+    const moduleId = `coding-standards/${moduleSlug}`;
+    const targetPath = `.claude/rules/${moduleId.replace(/\//g, '-')}/rules/current.md`;
+    const targetAbs = join(project.path, ...targetPath.split('/'));
+    await mkdir(join(targetAbs, '..'), { recursive: true });
+    await writeFile(targetAbs, targetBody);
+
+    const coordinationPath = join(project.augmentDir, 'coordination.json');
+    await writeFile(coordinationPath, JSON.stringify({
+      version: '1.0.0',
+      mirrors: {
+        [moduleId]: [{
+          tool: 'claude-code',
+          sourcePath: relative(project.path, join(modulePath, 'rules', 'current.md')).split(sep).join('/'),
+          targetPath,
+          mode: 'copy',
+          sourceDigest: createHash('sha256').update(targetBody).digest('hex')
+        }]
+      }
+    }, null, 2));
+
+    return targetPath;
   }
 
   async function writeProjectModules(project: TestProject, modules: unknown[]): Promise<void> {
@@ -210,6 +248,167 @@ describe('updateCommand', () => {
     );
     expect(readOutput()).toContain('Updated: 1');
     expect(readOutput()).toContain('Up to date: 0');
+  });
+
+  it('refreshes a recorded copy mirror after updating its module', async () => {
+    const moduleSlug = `copy-refresh-${process.pid}-${Date.now()}`;
+    const latestRule = '# Current rule\nUpdated from the installed module.\n';
+    const modulePath = await createModuleFixture(moduleSlug, '2.0.0', 'Latest description', latestRule);
+    const project = await createProjectFixture(moduleSlug, '1.0.0', 'Current description');
+    const targetPath = await writeCopyMirror(project, moduleSlug, modulePath, '# Previous rule\nOld copy.\n');
+
+    const outcome = await updateCommand({});
+    expect(await readFile(join(project.path, ...targetPath.split('/')), 'utf-8')).toBe(latestRule);
+    expect(outcome).toMatchObject({
+      succeeded: [{ name: `coding-standards/${moduleSlug}`, previousVersion: '1.0.0', version: '2.0.0' }],
+      mirrorRefresh: { refreshed: [{ name: `coding-standards/${moduleSlug}`, targetPath }], failed: [] },
+      exitCode: 0
+    });
+    expect(process.exitCode).toBe(0);
+  });
+
+  it('preserves a hand-edited copy mirror and allows a safe retry after review', async () => {
+    const moduleSlug = `copy-drift-${process.pid}-${Date.now()}`;
+    const latestRule = '# Current rule\nUpdated from the installed module.\n';
+    const modulePath = await createModuleFixture(moduleSlug, '2.0.0', 'Latest description', latestRule);
+    const project = await createProjectFixture(moduleSlug, '1.0.0', 'Current description');
+    const originalCopy = '# Previous rule\nOld copy.\n';
+    const targetPath = await writeCopyMirror(project, moduleSlug, modulePath, originalCopy);
+    const targetAbs = join(project.path, ...targetPath.split('/'));
+    const editedCopy = `${originalCopy}\nLocal edit.\n`;
+    await writeFile(targetAbs, editedCopy);
+
+    const failedOutcome = await updateCommand({});
+
+    expect(await readFile(targetAbs, 'utf-8')).toBe(editedCopy);
+    expect(failedOutcome).toMatchObject({
+      succeeded: [{ name: `coding-standards/${moduleSlug}`, previousVersion: '1.0.0', version: '2.0.0' }],
+      mirrorRefresh: { failed: [{ name: `coding-standards/${moduleSlug}`, targetPath }] },
+      exitCode: 1
+    });
+    expect(process.exitCode).toBe(1);
+    expect(readOutput()).toContain(targetPath);
+    expect(readOutput()).toContain(`augx link coding-standards/${moduleSlug} --mirror claude-code`);
+
+    await writeFile(targetAbs, originalCopy);
+    consoleLogSpy.mockClear();
+    consoleErrorSpy.mockClear();
+    process.exitCode = undefined;
+
+    const retriedOutcome = await updateCommand({ module: moduleSlug });
+
+    expect(await readFile(targetAbs, 'utf-8')).toBe(latestRule);
+    expect(retriedOutcome).toMatchObject({
+      unchanged: [{ name: `coding-standards/${moduleSlug}`, version: '2.0.0' }],
+      mirrorRefresh: { refreshed: [{ name: `coding-standards/${moduleSlug}`, targetPath }], failed: [] },
+      exitCode: 0
+    });
+    expect(process.exitCode).toBe(0);
+
+    const finalCopy = await readFile(targetAbs, 'utf-8');
+    consoleLogSpy.mockClear();
+    consoleErrorSpy.mockClear();
+    const noOpOutcome = await updateCommand({ module: moduleSlug });
+
+    expect(await readFile(targetAbs, 'utf-8')).toBe(finalCopy);
+    expect(noOpOutcome).toMatchObject({
+      mirrorRefresh: { refreshed: [], unchanged: [{ name: `coding-standards/${moduleSlug}`, targetPath }], failed: [] },
+      exitCode: 0
+    });
+  });
+
+  it('refreshes generated copy mirrors and refuses edited files after source changes', async () => {
+    const moduleSlug = `generated-copy-${process.pid}-${Date.now()}`;
+    const moduleId = `coding-standards/${moduleSlug}`;
+    const oldRule = '# Previous generated rule\nOld content.\n';
+    const currentRule = '# Current generated rule\nUpdated content.\n';
+    const modulePath = await createModuleFixture(moduleSlug, '1.0.0', 'Current description', oldRule);
+    const project = await createProjectFixture(moduleSlug, '1.0.0', 'Current description');
+    const resolved = resolveSingleModule(moduleId, []);
+    expect(resolved).not.toBeNull();
+
+    const initial = mirrorModule(resolved!, ['cursor'], {
+      projectRoot: project.path,
+      augxVersion: '1.0.0-test',
+      ignorePatterns: [],
+      now: () => '2026-12-11T12:00:00Z',
+      recordedByTarget: new Map()
+    });
+    const targetPath = initial.entries[0].targetPath;
+    await writeFile(join(project.augmentDir, 'coordination.json'), JSON.stringify({
+      version: '1.0.0',
+      mirrors: { [moduleId]: initial.entries }
+    }, null, 2));
+
+    const moduleJsonPath = join(modulePath, 'module.json');
+    const moduleJson = JSON.parse(await readFile(moduleJsonPath, 'utf-8'));
+    await writeFile(moduleJsonPath, JSON.stringify({ ...moduleJson, version: '2.0.0' }, null, 2));
+    await writeFile(join(modulePath, 'rules', 'current.md'), currentRule);
+
+    const refreshedOutcome = await updateCommand({ module: moduleSlug });
+    const targetAbs = join(project.path, ...targetPath.split('/'));
+    const refreshedTarget = await readFile(targetAbs, 'utf-8');
+
+    expect(refreshedTarget).toContain(currentRule);
+    expect(refreshedTarget).not.toContain(oldRule);
+    expect(refreshedOutcome).toMatchObject({
+      mirrorRefresh: { refreshed: [{ name: moduleId, targetPath }], failed: [] },
+      exitCode: 0
+    });
+    const updatedManifest = JSON.parse(await readFile(join(project.augmentDir, 'coordination.json'), 'utf-8'));
+    expect(updatedManifest.mirrors[moduleId][0].sourceDigest)
+      .toBe(createHash('sha256').update(refreshedTarget).digest('hex'));
+
+    const editedTarget = `${refreshedTarget}\n<!-- local edit -->\n`;
+    await writeFile(targetAbs, editedTarget);
+    moduleJson.version = '3.0.0';
+    await writeFile(moduleJsonPath, JSON.stringify(moduleJson, null, 2));
+    await writeFile(join(modulePath, 'rules', 'current.md'), '# Third generated rule\nNew content.\n');
+    consoleLogSpy.mockClear();
+    consoleErrorSpy.mockClear();
+    process.exitCode = undefined;
+
+    const driftOutcome = await updateCommand({ module: moduleSlug });
+
+    expect(await readFile(targetAbs, 'utf-8')).toBe(editedTarget);
+    expect(driftOutcome).toMatchObject({
+      mirrorRefresh: { failed: [{ name: moduleId, targetPath }] },
+      exitCode: 1
+    });
+    expect(readOutput()).toContain(`augx link ${moduleId} --mirror cursor --force`);
+    expect(readOutput()).toContain('--force');
+  });
+
+  it('does not rewrite targets recorded as symlinks during module updates', async () => {
+    const moduleSlug = `symlink-preserved-${process.pid}-${Date.now()}`;
+    const moduleId = `coding-standards/${moduleSlug}`;
+    const modulePath = await createModuleFixture(moduleSlug, '2.0.0', 'Latest description', '# New rule\n');
+    const project = await createProjectFixture(moduleSlug, '1.0.0', 'Current description');
+    const targetPath = `.claude/rules/coding-standards-${moduleSlug}/rules/current.md`;
+    const targetAbs = join(project.path, ...targetPath.split('/'));
+    const targetBody = '# Existing symlink destination content\n';
+    await mkdir(join(targetAbs, '..'), { recursive: true });
+    await writeFile(targetAbs, targetBody);
+    await writeFile(join(project.augmentDir, 'coordination.json'), JSON.stringify({
+      version: '1.0.0',
+      mirrors: {
+        [moduleId]: [{
+          tool: 'claude-code',
+          sourcePath: relative(project.path, join(modulePath, 'rules', 'current.md')).split(sep).join('/'),
+          targetPath,
+          mode: 'symlink'
+        }]
+      }
+    }, null, 2));
+
+    const outcome = await updateCommand({});
+
+    expect(await readFile(targetAbs, 'utf-8')).toBe(targetBody);
+    expect(outcome).toMatchObject({
+      succeeded: [{ name: moduleId, previousVersion: '1.0.0', version: '2.0.0' }],
+      mirrorRefresh: { refreshed: [], unchanged: [], failed: [] },
+      exitCode: 0
+    });
   });
 
   it('orders prerelease versions below their release version', async () => {
@@ -618,7 +817,9 @@ describe('updateCommand', () => {
     const outcome = await updateCommand({});
 
     expect(outcome).toEqual({
-      succeeded: [], unchanged: [], skipped: [], failed: [], persistence: 'not-needed', exitCode: 0
+      succeeded: [], unchanged: [], skipped: [], failed: [],
+      mirrorRefresh: { refreshed: [], unchanged: [], failed: [] },
+      persistence: 'not-needed', exitCode: 0
     });
     expect(process.exitCode).toBe(0);
     expect(readOutput()).toContain('No modules linked.');

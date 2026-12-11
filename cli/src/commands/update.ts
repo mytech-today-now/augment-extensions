@@ -5,6 +5,9 @@ import * as semver from 'semver';
 import { compareSemanticVersions, findModule } from '../utils/module-system';
 import { resolveExtensionsProjectRoot, writeExtensionsConfigAtomically } from '../utils/extensions-config';
 import { spawnCommandSync } from '../utils/process';
+import { resolveSingleModule } from '../lib/module-resolver';
+import { refreshCopyMirrors } from '../lib/mirror-runner';
+import { DEFAULT_EXPORT_IGNORE } from '../types/coordination-export';
 
 interface UpdateOptions {
   module?: string;
@@ -45,18 +48,35 @@ export interface UpdateFailureRecord {
   reasonCode: ModuleUpdateFailureReason;
 }
 
+export interface MirrorRefreshRecord {
+  name: string;
+  targetPath: string;
+}
+
+export interface MirrorRefreshFailureRecord extends MirrorRefreshRecord {
+  reasonCode: 'mirror-refresh-failed';
+  message: string;
+}
+
+export interface MirrorRefreshAggregateOutcome {
+  refreshed: MirrorRefreshRecord[];
+  unchanged: MirrorRefreshRecord[];
+  failed: MirrorRefreshFailureRecord[];
+}
+
 export interface UpdateAggregateOutcome {
   succeeded: Array<UpdateOutcomeRecord & { previousVersion: string }>;
   unchanged: UpdateOutcomeRecord[];
   skipped: Array<UpdateOutcomeRecord & { reasonCode: 'pinned' }>;
   failed: UpdateFailureRecord[];
+  mirrorRefresh: MirrorRefreshAggregateOutcome;
   persistence: 'not-needed' | 'committed' | 'failed';
   exitCode: 0 | 1;
 }
 
 type ModuleUpdateResult =
   | { status: 'updated'; module: LinkedModule; previousVersion: string; latestVersion: string }
-  | { status: 'up-to-date'; module: LinkedModule; message: string }
+  | { status: 'up-to-date'; module: LinkedModule; sourceVersion: string; message: string }
   | { status: 'skipped-pinned'; module: LinkedModule }
   | { status: 'error'; module: LinkedModule; reasonCode: ModuleUpdateFailureReason };
 
@@ -199,6 +219,7 @@ export async function updateCommand(options: UpdateOptions): Promise<UpdateAggre
 
     const outcome = createUpdateOutcome();
     const updates: Extract<ModuleUpdateResult, { status: 'updated' }>[] = [];
+    const refreshCandidates: LinkedModule[] = [];
 
     for (const linkedModule of modulesToUpdate) {
       const result = await updateModule(linkedModule);
@@ -209,6 +230,7 @@ export async function updateCommand(options: UpdateOptions): Promise<UpdateAggre
           break;
         case 'up-to-date':
           outcome.unchanged.push({ name: result.module.name, version: result.module.version });
+          if (result.sourceVersion === result.module.version) refreshCandidates.push(result.module);
           console.log(result.message);
           break;
         case 'skipped-pinned':
@@ -265,6 +287,62 @@ export async function updateCommand(options: UpdateOptions): Promise<UpdateAggre
           console.log(chalk.green(
             `✓ ${update.module.name}: Updated ${update.previousVersion} → ${update.latestVersion}`
           ));
+          refreshCandidates.push(update.module);
+        }
+      }
+    }
+
+    if (refreshCandidates.length > 0) {
+      let augxVersion: string | undefined;
+      try {
+        const packageJsonPath = path.join(__dirname, '../../../package.json');
+        const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf-8'));
+        if (typeof packageJson.version === 'string') augxVersion = packageJson.version;
+      } catch {
+        // Report a mirror failure below while keeping module update results intact.
+      }
+
+      for (const linkedModule of refreshCandidates) {
+        try {
+          const resolved = resolveSingleModule(linkedModule.name, DEFAULT_EXPORT_IGNORE);
+          if (!resolved || !augxVersion) {
+            outcome.mirrorRefresh.failed.push({
+              name: linkedModule.name,
+              targetPath: '.augment/coordination.json',
+              reasonCode: 'mirror-refresh-failed',
+              message: !resolved
+                ? `Unable to resolve current module rules for ${linkedModule.name}. Repair the module source, then run "augx link ${linkedModule.name}".`
+                : 'Unable to read the Augx version required to render copy mirrors. Retry the module update.',
+            });
+            continue;
+          }
+
+          const mirrorResult = refreshCopyMirrors(resolved, {
+            projectRoot,
+            augxVersion,
+            ignorePatterns: DEFAULT_EXPORT_IGNORE,
+          });
+          outcome.mirrorRefresh.refreshed.push(...mirrorResult.refreshed.map((record) => ({
+            name: linkedModule.name,
+            targetPath: record.targetPath,
+          })));
+          outcome.mirrorRefresh.unchanged.push(...mirrorResult.unchanged.map((record) => ({
+            name: linkedModule.name,
+            targetPath: record.targetPath,
+          })));
+          outcome.mirrorRefresh.failed.push(...mirrorResult.failed.map((failure) => ({
+            name: linkedModule.name,
+            targetPath: failure.targetPath,
+            reasonCode: 'mirror-refresh-failed' as const,
+            message: failure.message,
+          })));
+        } catch (error) {
+          outcome.mirrorRefresh.failed.push({
+            name: linkedModule.name,
+            targetPath: '.augment/coordination.json',
+            reasonCode: 'mirror-refresh-failed',
+            message: error instanceof Error ? error.message : 'Unable to resolve or refresh recorded copy mirrors.',
+          });
         }
       }
     }
@@ -285,6 +363,7 @@ function createUpdateOutcome(): UpdateAggregateOutcome {
     unchanged: [],
     skipped: [],
     failed: [],
+    mirrorRefresh: { refreshed: [], unchanged: [], failed: [] },
     persistence: 'not-needed',
     exitCode: 0
   };
@@ -298,11 +377,13 @@ function reportUpdateOutcome(
     outcome.failed.push(failure);
   }
 
-  outcome.exitCode = outcome.failed.length > 0 ? 1 : 0;
+  outcome.exitCode = outcome.failed.length > 0 || outcome.mirrorRefresh.failed.length > 0 ? 1 : 0;
   process.exitCode = outcome.exitCode;
   if (outcome.exitCode !== 0) {
     if (outcome.persistence === 'failed') {
       console.log(chalk.bold.red('\n✗ Update failed; no module updates were saved.\n'));
+    } else if (outcome.mirrorRefresh.failed.length > 0) {
+      console.log(chalk.bold.yellow('\nCopy mirror refresh failed. Any committed module version changes remain saved.\n'));
     } else if (outcome.succeeded.length > 0) {
       console.log(chalk.bold.yellow('\nUpdate partially completed; some modules were not changed.\n'));
     } else {
@@ -315,9 +396,19 @@ function reportUpdateOutcome(
   console.log(chalk.gray(`Updated: ${outcome.succeeded.length}`));
   console.log(chalk.gray(`Up to date: ${outcome.unchanged.length}`));
   console.log(chalk.gray(`Skipped pinned: ${outcome.skipped.length}`));
-  console.log(chalk.gray(`Failed: ${outcome.failed.length}`));
+  console.log(chalk.gray(`Mirrors refreshed: ${outcome.mirrorRefresh.refreshed.length}`));
+  console.log(chalk.gray(`Mirrors unchanged: ${outcome.mirrorRefresh.unchanged.length}`));
+  console.log(chalk.gray(`Mirror refresh failed: ${outcome.mirrorRefresh.failed.length}`));
+  console.log(chalk.gray(`Failed: ${outcome.failed.length + outcome.mirrorRefresh.failed.length}`));
 
-  if (outcome.failed.length > 0) {
+  for (const mirrorFailure of outcome.mirrorRefresh.failed) {
+    console.error(chalk.red(`✗ ${mirrorFailure.name}: mirror-refresh-failed: ${mirrorFailure.targetPath}`));
+    console.error(chalk.gray(mirrorFailure.message));
+  }
+
+  if (outcome.mirrorRefresh.failed.length > 0) {
+    console.log(chalk.gray('Retry mirror refresh with "augx update --module <module-name>" after resolving any target conflicts.'));
+  } else if (outcome.failed.length > 0) {
     console.log(chalk.gray('Retry with "augx update --module <module-name>" from this project directory.'));
   }
   console.log();
@@ -447,6 +538,7 @@ async function updateModule(linkedModule: LinkedModule): Promise<ModuleUpdateRes
       return {
         status: 'up-to-date',
         module: linkedModule,
+        sourceVersion: latestVersion,
         message: chalk.gray(`○ ${linkedModule.name}: Already up to date (v${currentVersion})`)
       };
     }
@@ -468,6 +560,7 @@ async function updateModule(linkedModule: LinkedModule): Promise<ModuleUpdateRes
     return {
       status: 'up-to-date',
       module: linkedModule,
+      sourceVersion: latestVersion,
       message: chalk.yellow(
         `⚠ ${linkedModule.name}: Current version (${currentVersion}) is newer than available (${latestVersion})`
       )

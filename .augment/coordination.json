@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-11T05:31:29.000Z",
+  "lastUpdated": "2026-12-11T14:32:44.619Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -856,7 +856,8 @@
         "bd-xplat3-4",
         "bd-ih26",
         "bd-kwq6",
-        "bd-teir"
+        "bd-teir",
+        "bd-cdas"
       ],
       "relatedRules": [
         "module-development.md",
@@ -874,7 +875,14 @@
         "cli/src/commands/__tests__/unlink-self-remove.integration.test.ts",
         "openspec/specs/cross-platform/mirror-hook.md",
         "openspec/specs/cross-platform/coordination-export-block.md",
-        "openspec/specs/cross-platform/mirror-unlink/spec.md"
+        "openspec/specs/cross-platform/mirror-unlink/spec.md",
+        ".beads/issues.jsonl",
+        "cli/src/commands/update.ts",
+        "tests/unit/commands/update.test.ts",
+        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/proposal.md",
+        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/design.md",
+        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/tasks.md"
       ],
       "dependencies": [
         "cross-platform/export-command",
@@ -1020,7 +1028,8 @@
         "bd-owd6",
         "bd-58d4",
         "bd-7f51",
-        "bd-7n3j"
+        "bd-7n3j",
+        "bd-cdas"
       ],
       "relatedRules": [
         "module-development.md",
@@ -1168,7 +1177,12 @@
         "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/design.md",
         "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/proposal.md",
         "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/specs/automatic-module-context/spec.md",
-        "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/tasks.md"
+        "openspec/changes/archive/2026-12-11-broaden-context-refresh-hosts/tasks.md",
+        "cli/src/lib/mirror-runner.ts",
+        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/proposal.md",
+        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/design.md",
+        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/tasks.md"
       ],
       "dependencies": []
     },
@@ -7720,6 +7734,33 @@
         "tests/automatic-module-context.test.ts"
       ],
       "dependencies": []
+    },
+    "bd-cdas": {
+      "title": "Issue 11: Refresh copy-mode mirrors on module update",
+      "status": "closed",
+      "relatedSpecs": [
+        "automatic-module-context",
+        "cross-platform/mirror-hook"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/update.ts",
+        "cli/src/lib/mirror-runner.ts",
+        "tests/unit/commands/update.test.ts",
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/.openspec.yaml",
+        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/proposal.md",
+        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/design.md",
+        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/tasks.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -7863,17 +7904,18 @@
       "modifiedBy": [
         "bd-1d5q",
         "bd-tfd8",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-cdas"
       ],
       "governedBy": [
         "terminal-manager",
+        "cross-platform/mirror-hook",
         "automatic-module-context",
         "module-update-aggregate-outcome"
       ],
       "rulesApplied": [
-        "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "tests/csharp-module.test.ts": {
@@ -10855,7 +10897,8 @@
         "bd-teir",
         "bd-2k3t",
         "bd-n5le",
-        "bd-7n3j"
+        "bd-7n3j",
+        "bd-cdas"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -10914,14 +10957,11 @@
         "coding-standards/lua",
         "coding-standards/vue",
         "coding-standards/nextjs",
-        "coordination-manifest-persistence",
-        "cross-platform/mirror-unlink"
+        "coordination-manifest-persistence"
       ],
       "rulesApplied": [
         "character-count-management.md",
-        "coordination-system.md",
-        "module-development.md",
-        "no-em-dash.md"
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -11191,16 +11231,19 @@
       "modifiedBy": [
         "bd-xplat3-3",
         "bd-kwq6",
-        "bd-teir"
+        "bd-teir",
+        "bd-cdas"
       ],
       "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
         "cross-platform/mirror-hook",
+        "automatic-module-context",
         "cross-platform/mirror-unlink"
       ],
       "rulesApplied": [
-        "module-development.md",
         "no-em-dash.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "cli/src/lib/mirror-coordination.ts": {
@@ -11527,7 +11570,8 @@
         "bd-teir",
         "bd-2k3t",
         "bd-n5le",
-        "bd-7n3j"
+        "bd-7n3j",
+        "bd-cdas"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11540,6 +11584,7 @@
         "workflows/decision-layer",
         "beads-prefix-standardization",
         "harmonize-workflows",
+        "cross-platform/mirror-hook",
         "workflows/agent-engineering",
         "portable-cli-process-execution",
         "automatic-module-context",
@@ -11580,10 +11625,7 @@
         "coordination-manifest-persistence"
       ],
       "rulesApplied": [
-        "coordination-system.md",
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md"
+        "coordination-system.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -13071,16 +13113,20 @@
       "modifiedBy": [
         "bd-9sta",
         "bd-tfd8",
-        "bd-km1j"
+        "bd-km1j",
+        "bd-cdas"
       ],
       "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "cross-platform/mirror-hook",
         "portable-cli-process-execution",
         "automatic-module-context",
         "module-update-aggregate-outcome"
       ],
       "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
       ]
     },
     "cli/src/core/compatibility-checker.ts": {
@@ -13311,7 +13357,8 @@
         "bd-vhe3",
         "bd-owd6",
         "bd-58d4",
-        "bd-7n3j"
+        "bd-7n3j",
+        "bd-cdas"
       ],
       "governedBy": [
         "terminal-manager",
@@ -23412,6 +23459,76 @@
         "module-development.md",
         "no-em-dash.md",
         "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/proposal.md": {
+      "createdBy": "bd-cdas",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/mirror-hook",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/specs/automatic-module-context/spec.md": {
+      "createdBy": "bd-cdas",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/mirror-hook",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/design.md": {
+      "createdBy": "bd-cdas",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/mirror-hook",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/tasks.md": {
+      "createdBy": "bd-cdas",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/mirror-hook",
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/.openspec.yaml": {
+      "createdBy": "bd-cdas",
+      "modifiedBy": [],
+      "governedBy": [
+        "automatic-module-context",
+        "cross-platform/mirror-hook"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
         "coordination-system.md"
       ]
     }

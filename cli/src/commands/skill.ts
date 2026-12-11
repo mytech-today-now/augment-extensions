@@ -7,6 +7,9 @@
 import chalk from 'chalk';
 import * as fs from 'fs';
 import * as path from 'path';
+import { isDeepStrictEqual } from 'util';
+import * as semver from 'semver';
+import * as yaml from 'js-yaml';
 import { spawnCommand } from '../utils/process';
 import {
   discoverSkills,
@@ -20,6 +23,7 @@ import {
   getSkillContentForInjection,
   clearSkillCache,
   getSkillCacheStats,
+  parseSkillContent,
   SkillFileError,
   Skill
 } from '../utils/skill-system';
@@ -47,6 +51,61 @@ function renderSkillExecArg(arg: string): string {
   }
 
   return JSON.stringify(arg);
+}
+
+function hasDisallowedControlCharacters(value: string): boolean {
+  for (const character of value) {
+    const code = character.codePointAt(0) ?? 0;
+    if ((code <= 0x1f && character !== '\n' && character !== '\r' && character !== '\t')
+      || (code >= 0x7f && code <= 0x9f)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function isSupportedMcpPackageSpec(value: unknown): value is string {
+  if (typeof value !== 'string' || value.length === 0 || value !== value.trim()
+    || value.includes('\n') || value.includes('\r') || value.includes('\t')
+    || hasDisallowedControlCharacters(value)) {
+    return false;
+  }
+
+  try {
+    const packageUrl = new URL(value);
+    if (packageUrl.protocol === 'http:' || packageUrl.protocol === 'https:') {
+      return packageUrl.hostname.length > 0
+        && packageUrl.username.length === 0
+        && packageUrl.password.length === 0
+        && packageUrl.search.length === 0
+        && packageUrl.hash.length === 0;
+    }
+  } catch {
+    // Continue with the supported registry package syntax below.
+  }
+
+  const match = value.match(/^(@[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*|[a-z0-9][a-z0-9._-]*)(?:@(.+))?$/);
+  if (!match || match[1].length > 214) {
+    return false;
+  }
+
+  const requestedVersion = match[2];
+  if (requestedVersion === undefined) {
+    return true;
+  }
+
+  return semver.validRange(requestedVersion) !== null
+    || /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(requestedVersion);
+}
+
+function quoteBashArgument(value: string): string {
+  return `'${value.replace(/'/g, `'\\''`)}'`;
+}
+
+function escapeMarkdownHeading(value: string): string {
+  return value
+    .replace(/\r\n|\r|\n/g, ' ')
+    .replace(/([\\`*_{}\[\]<>#!])/g, '\\$1');
 }
 
 function renderSkillExecCommand(cliCommand: string, args: string[]): string {
@@ -601,7 +660,8 @@ export async function skillCreateMcpCommand(options: {
   tags?: string[];
 }): Promise<void> {
   try {
-    const { name, description, category, tokenBudget = 2000, tags = [] } = options;
+    const { name, description, category, tokenBudget = 2000 } = options;
+    const tags = options.tags ?? [];
 
     // Validate category
     const validCategories = ['retrieval', 'transformation', 'analysis', 'generation', 'integration', 'utility'];
@@ -609,6 +669,22 @@ export async function skillCreateMcpCommand(options: {
       console.error(chalk.red(`Invalid category: ${category}`));
       console.log(chalk.yellow(`Valid categories: ${validCategories.join(', ')}`));
       process.exit(1);
+      return;
+    }
+
+    if (typeof name !== 'string' || name.trim().length === 0 || hasDisallowedControlCharacters(name)) {
+      throw new Error('Invalid skill name: expected non-empty text without control characters');
+    }
+    if (typeof description !== 'string' || description.trim().length === 0
+      || hasDisallowedControlCharacters(description)) {
+      throw new Error('Invalid skill description: expected non-empty text without control characters');
+    }
+    if (!Array.isArray(tags) || tags.some(tag => typeof tag !== 'string'
+      || tag.length === 0 || tag !== tag.trim() || hasDisallowedControlCharacters(tag))) {
+      throw new Error('Invalid skill tags: expected non-empty strings without surrounding whitespace or control characters');
+    }
+    if (options.package !== undefined && !isSupportedMcpPackageSpec(options.package)) {
+      throw new Error('Invalid MCP package: expected an npm package spec or HTTP(S) URL without credentials or query strings');
     }
 
     // Generate skill ID from name
@@ -622,31 +698,25 @@ export async function skillCreateMcpCommand(options: {
     if (fs.existsSync(skillPath)) {
       console.error(chalk.red(`Skill already exists: ${skillPath}`));
       process.exit(1);
+      return;
     }
 
-    // Ensure skills directory exists
-    if (!fs.existsSync(skillsDir)) {
-      fs.mkdirSync(skillsDir, { recursive: true });
-    }
-
-    // Generate skill content
     const mcpTags = ['mcp', ...tags];
     const cliCommand = `augx-${skillId}`;
-
-    const skillContent = `---
-id: ${skillId}
-name: ${name}
-version: 1.0.0
-category: ${category}
-tokenBudget: ${tokenBudget}
-priority: medium
-tags: [${mcpTags.join(', ')}]
-dependencies: []
-cliCommand: ${cliCommand}
-${options.package ? `mcpServer: ${options.package}` : ''}
----
-
-# ${name}
+    const metadata = {
+      id: skillId,
+      name,
+      version: '1.0.0',
+      category,
+      tokenBudget,
+      priority: 'medium',
+      tags: mcpTags,
+      dependencies: [],
+      cliCommand,
+      ...(options.package === undefined ? {} : { mcpServer: options.package })
+    };
+    const body = `
+# ${escapeMarkdownHeading(name)}
 
 ## Purpose
 
@@ -656,7 +726,7 @@ ${description}
 
 \`\`\`bash
 # Install MCP server
-${options.package ? `npm install -g ${options.package}` : '# Add installation command here'}
+${options.package === undefined ? '# Add installation command here' : `npm install -g ${quoteBashArgument(options.package)}`}
 \`\`\`
 
 ## Configuration
@@ -722,6 +792,19 @@ ${cliCommand} --option1 value --option2 value
 
 **Solution**: Description of solution
 `;
+
+    const skillContent = `---\n${yaml.dump(metadata, { noRefs: true, lineWidth: -1 })}---\n${body}`;
+
+    // Use the same parser as skill discovery and display before touching the filesystem.
+    const parsedSkill = parseSkillContent(skillContent, skillPath);
+    if (!isDeepStrictEqual(parsedSkill.metadata, metadata) || parsedSkill.content !== body) {
+      throw new Error('Generated skill content did not preserve the requested metadata and body');
+    }
+
+    // Ensure skills directory exists only after all input and generated content is validated.
+    if (!fs.existsSync(skillsDir)) {
+      fs.mkdirSync(skillsDir, { recursive: true });
+    }
 
     // Write skill file
     fs.writeFileSync(skillPath, skillContent, 'utf-8');

@@ -467,7 +467,7 @@ skillCommand
   .requiredOption('--name <name>', 'MCP server name')
   .requiredOption('--description <description>', 'Brief description')
   .requiredOption('--category <category>', 'Skill category (retrieval, transformation, analysis, generation, integration, utility)')
-  .option('--package <package>', 'npm package or URL')
+  .option('--package <package>', 'npm package spec or HTTP(S) URL without credentials or query strings')
   .option('--token-budget <number>', 'Token budget estimate', parseInt, 2000)
   .option('--tags <tags>', 'Comma-separated tags', (val) => val.split(',').map(t => t.trim()))
   .action(skillCreateMcpCommand);

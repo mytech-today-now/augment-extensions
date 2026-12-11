@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-11T05:12:54.000Z",
+  "lastUpdated": "2026-12-11T05:17:58.000Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -137,7 +137,8 @@
         "bd-b6fb",
         "bd-cawe",
         "bd-min2",
-        "bd-xv4l"
+        "bd-xv4l",
+        "bd-2k3t"
       ],
       "relatedRules": [
         "module-development.md",
@@ -7628,6 +7629,25 @@
         "openspec/changes/archive/2026-12-10-unlink-mirror-recovery/specs/cross-platform/mirror-unlink/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-2k3t": {
+      "title": "Bump workspace version to 3.10.1",
+      "status": "closed",
+      "relatedSpecs": [
+        "cli-version"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "VERSION",
+        "package.json",
+        "package-lock.json"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -9299,7 +9319,8 @@
         "bd-ji2l",
         "bd-5zpr",
         "bd-km1j",
-        "bd-min2"
+        "bd-min2",
+        "bd-2k3t"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -10747,7 +10768,8 @@
         "bd-58d4",
         "bd-8h9e",
         "bd-kwq6",
-        "bd-teir"
+        "bd-teir",
+        "bd-2k3t"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11164,7 +11186,8 @@
         "bd-km1j",
         "bd-4kul",
         "bd-min2",
-        "bd-zfky"
+        "bd-zfky",
+        "bd-2k3t"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -11203,7 +11226,8 @@
         "bd-5zpr",
         "bd-km1j",
         "bd-min2",
-        "bd-zfky"
+        "bd-zfky",
+        "bd-2k3t"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -11414,7 +11438,8 @@
         "bd-58d4",
         "bd-8h9e",
         "bd-kwq6",
-        "bd-teir"
+        "bd-teir",
+        "bd-2k3t"
       ],
       "governedBy": [
         "visual-design/style-catalog",

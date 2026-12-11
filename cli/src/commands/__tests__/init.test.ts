@@ -259,16 +259,6 @@ describe('Init Command', () => {
     expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('OpenSpec project guidance is in openspec/'));
   });
 
-  it('preserves existing OpenSpec files on repeat initialization', async () => {
-    mockFs.existsSync.mockImplementation(filePath => path.normalize(String(filePath)) === path.join(process.cwd(), 'openspec'));
-
-    await initCommand({}, ['openspec']);
-
-    expect(mockInitializeOpenSpecProject).not.toHaveBeenCalled();
-    expect(mockFs.writeFileSync).not.toHaveBeenCalled();
-    expect(mockExtractCommandHelp).not.toHaveBeenCalled();
-  });
-
   it('reports a missing OpenSpec prerequisite without running core initialization', async () => {
     mockFs.existsSync.mockReturnValue(false);
     mockInitializeOpenSpecProject.mockRejectedValueOnce(

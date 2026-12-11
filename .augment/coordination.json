@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-11T15:36:05.157Z",
+  "lastUpdated": "2026-12-11T20:02:38.411Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -7791,6 +7791,22 @@
         "cli/src/commands/__tests__/module-management-create.test.ts"
       ],
       "dependencies": []
+    },
+    "bd-mhwm": {
+      "title": "Issue 15: Validate existing OpenSpec initialization",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "cli/src/commands/init.ts",
+        "cli/src/commands/__tests__/init.test.ts",
+        "cli/src/commands/__tests__/init-openspec.integration.test.ts",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -8800,7 +8816,8 @@
       "createdBy": "bd-b9h2",
       "modifiedBy": [
         "bd-b9h2",
-        "bd-in7s"
+        "bd-in7s",
+        "bd-mhwm"
       ],
       "governedBy": [
         "jev-init-onboarding",
@@ -8816,7 +8833,8 @@
       "modifiedBy": [
         "bd-b9h2",
         "bd-x55u",
-        "bd-in7s"
+        "bd-in7s",
+        "bd-mhwm"
       ],
       "governedBy": [
         "jev-init-onboarding",
@@ -10930,7 +10948,8 @@
         "bd-7n3j",
         "bd-cdas",
         "bd-uf52",
-        "bd-fvt5"
+        "bd-fvt5",
+        "bd-mhwm"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11604,7 +11623,8 @@
         "bd-n5le",
         "bd-7n3j",
         "bd-cdas",
-        "bd-fvt5"
+        "bd-fvt5",
+        "bd-mhwm"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -23602,6 +23622,12 @@
         "no-em-dash.md",
         "ascii-only-code.md"
       ]
+    },
+    "cli/src/commands/__tests__/init-openspec.integration.test.ts": {
+      "createdBy": "bd-mhwm",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": []
     }
   }
 }

@@ -180,6 +180,53 @@ async function initIntegration(integration: InitIntegration, targetDir: string):
 
   const openspecDir = path.join(targetDir, 'openspec');
   if (fs.existsSync(openspecDir)) {
+    if (!fs.statSync(openspecDir).isDirectory()) {
+      throw new Error(
+        'The openspec path exists but is not a directory. Preserve or rename it, then rerun `augx init openspec`.'
+      );
+    }
+
+    const requiredMarkers: Array<{ path: string; kind: 'file' | 'directory' }> = [
+      { path: 'config.yaml', kind: 'file' },
+      { path: 'specs', kind: 'directory' },
+      { path: 'changes', kind: 'directory' }
+    ];
+    const missingMarkers: string[] = [];
+    const conflictingMarkers: string[] = [];
+
+    for (const marker of requiredMarkers) {
+      const markerPath = path.join(openspecDir, marker.path);
+      const displayPath = `openspec/${marker.path}${marker.kind === 'directory' ? '/' : ''}`;
+      if (!fs.existsSync(markerPath)) {
+        missingMarkers.push(displayPath);
+        continue;
+      }
+
+      const markerStats = fs.statSync(markerPath);
+      if (marker.kind === 'file' ? !markerStats.isFile() : !markerStats.isDirectory()) {
+        conflictingMarkers.push(`${displayPath} must be a ${marker.kind}`);
+      }
+    }
+
+    const configPath = path.join(openspecDir, 'config.yaml');
+    if (fs.existsSync(configPath) && fs.statSync(configPath).isFile()) {
+      const configContents = fs.readFileSync(configPath, 'utf8');
+      const schemaMatch = configContents.match(/^\s*schema\s*:\s*(?:'([^']*)'|"([^"]*)"|([^\s#]+))/m);
+      const schemaValue = schemaMatch?.[1] ?? schemaMatch?.[2] ?? schemaMatch?.[3] ?? '';
+      if (schemaValue.trim().length === 0) {
+        conflictingMarkers.push('openspec/config.yaml must declare a schema');
+      }
+    }
+
+    if (missingMarkers.length > 0 || conflictingMarkers.length > 0) {
+      const problems = [...missingMarkers, ...conflictingMarkers].join(', ');
+      throw new Error(
+        `OpenSpec setup at openspec/ is incomplete: ${problems}. Existing content was preserved. ` +
+        'Back up or rename openspec/, then rerun `augx init openspec` to create the standard structure; ' +
+        'merge any files you need from the backup.'
+      );
+    }
+
     console.log(chalk.gray('OpenSpec is already present. Existing OpenSpec files were preserved.'));
     console.log(chalk.gray('OpenSpec project guidance is in openspec/. Run `openspec --help` for available commands.'));
     return;

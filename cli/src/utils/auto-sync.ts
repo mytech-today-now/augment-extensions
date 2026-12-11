@@ -71,6 +71,111 @@ class FileChangeBatcher {
   }
 }
 
+function isRecursiveWatchUnavailable(error: unknown): boolean {
+  return typeof error === 'object'
+    && error !== null
+    && 'code' in error
+    && (error as NodeJS.ErrnoException).code === 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM';
+}
+
+function describeWatchError(label: string, watchedPath: string, error: unknown): string {
+  const detail = error instanceof Error ? error.message : String(error);
+  return `Unable to watch ${label} "${watchedPath}" for augx sync watch: ${detail}. Check that the path exists and is accessible and that its filesystem supports change notifications, then rerun augx sync watch.`;
+}
+
+function listDirectories(rootPath: string): string[] {
+  const directories: string[] = [];
+  const pending = [rootPath];
+
+  while (pending.length > 0) {
+    const currentPath = pending.pop()!;
+    directories.push(currentPath);
+
+    for (const entry of fs.readdirSync(currentPath, { withFileTypes: true })) {
+      if (entry.isDirectory()) {
+        pending.push(path.join(currentPath, entry.name));
+      }
+    }
+  }
+
+  return directories;
+}
+
+function removeAndCloseWatcher(watcher: fs.FSWatcher, watchers: fs.FSWatcher[]): void {
+  const index = watchers.indexOf(watcher);
+  if (index >= 0) {
+    watchers.splice(index, 1);
+  }
+  watcher.close();
+}
+
+function trackWatcher(
+  watcher: fs.FSWatcher,
+  watchers: fs.FSWatcher[],
+  label: string,
+  watchedPath: string,
+  onError?: () => void
+): void {
+  watchers.push(watcher);
+  watcher.on('error', error => {
+    removeAndCloseWatcher(watcher, watchers);
+    onError?.();
+    console.error(describeWatchError(label, watchedPath, error));
+  });
+}
+
+function watchOpenSpecDirectoryTree(
+  openspecDir: string,
+  watchers: fs.FSWatcher[],
+  onMarkdownChange: () => void
+): void {
+  const directoryWatchers = new Map<string, fs.FSWatcher>();
+
+  const refreshWatchers = (): boolean => {
+    const directories = new Set(listDirectories(openspecDir));
+    let directoriesChanged = false;
+
+    for (const [directory, watcher] of directoryWatchers) {
+      if (!directories.has(directory)) {
+        directoriesChanged = true;
+        directoryWatchers.delete(directory);
+        removeAndCloseWatcher(watcher, watchers);
+      }
+    }
+
+    for (const directory of directories) {
+      if (directoryWatchers.has(directory)) {
+        continue;
+      }
+      directoriesChanged = true;
+
+      const watcher = fs.watch(directory, (eventType, filename) => {
+        let directoryTreeChanged = false;
+        if (eventType === 'rename' || !filename) {
+          try {
+            directoryTreeChanged = refreshWatchers();
+          } catch (error) {
+            console.error(describeWatchError('OpenSpec directory', directory, error));
+          }
+        }
+
+        if ((filename && filename.toString().endsWith('.md')) || directoryTreeChanged) {
+          onMarkdownChange();
+        }
+      });
+
+      directoryWatchers.set(directory, watcher);
+      trackWatcher(watcher, watchers, 'OpenSpec directory', directory, () => {
+        directoryWatchers.delete(directory);
+      });
+    }
+
+    return directoriesChanged;
+  };
+
+  refreshWatchers();
+}
+
 /**
  * Watch for changes to Beads and OpenSpec files
  */
@@ -81,29 +186,39 @@ export function watchForChanges(
   onSync?: (type: string, stats: any) => void
 ): () => void {
   const watchers: fs.FSWatcher[] = [];
-  
-  // Watch Beads issues file
-  if (fs.existsSync(beadsPath)) {
-    const beadsWatcher = fs.watch(beadsPath, (eventType) => {
-      if (eventType === 'change') {
-        try {
-          const stats = syncBeadsToCoordination(beadsPath, manifestPath);
-          console.log(`Synced Beads: ${stats.added} added, ${stats.updated} updated, ${stats.removed} removed`);
-          if (onSync) {
-            onSync('beads', stats);
+
+  const closeAllWatchers = (): void => {
+    for (const watcher of [...watchers]) {
+      removeAndCloseWatcher(watcher, watchers);
+    }
+  };
+
+  let setupTarget = { label: 'Beads issues file', path: beadsPath };
+
+  try {
+    // Watch Beads issues file
+    if (fs.existsSync(beadsPath)) {
+      const beadsWatcher = fs.watch(beadsPath, eventType => {
+        if (eventType === 'change') {
+          try {
+            const stats = syncBeadsToCoordination(beadsPath, manifestPath);
+            console.log(`Synced Beads: ${stats.added} added, ${stats.updated} updated, ${stats.removed} removed`);
+            if (onSync) {
+              onSync('beads', stats);
+            }
+          } catch (error) {
+            console.error(describeBeadsSyncError(error));
           }
-        } catch (error) {
-          console.error(describeBeadsSyncError(error));
         }
-      }
-    });
-    watchers.push(beadsWatcher);
-  }
-  
-  // Watch OpenSpec directory
-  if (fs.existsSync(openspecDir)) {
-    const openspecWatcher = fs.watch(openspecDir, { recursive: true }, (eventType, filename) => {
-      if (filename && filename.endsWith('.md')) {
+      });
+      trackWatcher(beadsWatcher, watchers, 'Beads issues file', beadsPath);
+    }
+
+    setupTarget = { label: 'OpenSpec directory', path: openspecDir };
+
+    // Prefer native recursive watching, falling back to one watcher per directory.
+    if (fs.existsSync(openspecDir)) {
+      const syncOpenSpec = (): void => {
         try {
           const stats = syncOpenSpecToCoordination(openspecDir, manifestPath);
           console.log(`Synced OpenSpec: ${stats.added} added, ${stats.updated} updated, ${stats.removed} removed`);
@@ -113,16 +228,35 @@ export function watchForChanges(
         } catch (error) {
           console.error('Failed to sync OpenSpec:', error);
         }
+      };
+
+      try {
+        const openspecWatcher = fs.watch(openspecDir, { recursive: true }, (eventType, filename) => {
+          if (filename && filename.toString().endsWith('.md')) {
+            syncOpenSpec();
+          }
+        });
+        trackWatcher(openspecWatcher, watchers, 'OpenSpec directory', openspecDir);
+      } catch (error) {
+        if (!isRecursiveWatchUnavailable(error)) {
+          throw error;
+        }
+        watchOpenSpecDirectoryTree(openspecDir, watchers, syncOpenSpec);
       }
-    });
-    watchers.push(openspecWatcher);
-  }
-  
-  // Return cleanup function
-  return () => {
-    for (const watcher of watchers) {
-      watcher.close();
     }
+  } catch (error) {
+    closeAllWatchers();
+    throw new Error(describeWatchError(setupTarget.label, setupTarget.path, error));
+  }
+
+  // Return cleanup function
+  let closed = false;
+  return () => {
+    if (closed) {
+      return;
+    }
+    closed = true;
+    closeAllWatchers();
   };
 }
 

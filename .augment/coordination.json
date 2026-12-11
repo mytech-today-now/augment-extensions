@@ -1767,7 +1767,8 @@
         "bd-htsp",
         "bd-2875",
         "bd-67na",
-        "bd-min2"
+        "bd-min2",
+        "bd-xbeh"
       ],
       "relatedRules": [
         "no-em-dash.md",
@@ -7868,6 +7869,24 @@
         "openspec/changes/archive/2026-12-11-require-secure-remote-mcp-http/tasks.md",
         "openspec/specs/mcp-config-integrity/spec.md",
         "openspec/specs/mcp-transport/spec.md"
+      ],
+      "dependencies": []
+    },
+    "bd-xbeh": {
+      "title": "Issue 17: Support augx sync watch on Node 16 Linux",
+      "status": "closed",
+      "relatedSpecs": [
+        "ci-release-validation"
+      ],
+      "relatedRules": [],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/auto-sync.ts",
+        "cli/src/utils/__tests__/auto-sync.test.ts",
+        "scripts/test-sync-watch-runtime.cjs",
+        ".github/workflows/release-validation.yml",
+        "docs/GITHUB_RELEASE_AUTOMATION.md"
       ],
       "dependencies": []
     }

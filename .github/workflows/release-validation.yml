@@ -17,6 +17,39 @@ concurrency:
   queue: max
 
 jobs:
+  sync-watch-runtime:
+    name: Sync watch (Node 16, ${{ matrix.os }})
+    if: ${{ github.event_name != 'schedule' }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js for locked install and build
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.x'
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Build the CLI
+        run: npm run build
+
+      - name: Set up the declared lower runtime boundary
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '16.x'
+
+      - name: Exercise augx sync watch in a disposable project
+        run: node scripts/test-sync-watch-runtime.cjs
+
   validate:
     name: Checks (${{ matrix.os }}, Node ${{ matrix.node-version }})
     if: ${{ github.event_name != 'schedule' }}
@@ -70,27 +103,27 @@ jobs:
   required:
     name: Release validation required
     if: ${{ always() }}
-    needs: [validate]
+    needs: [validate, sync-watch-runtime]
     runs-on: ubuntu-latest
     steps:
       - name: Report matrix failure
-        if: ${{ always() && (needs.validate.result == 'failure' || needs.validate.result == 'cancelled') }}
+        if: ${{ always() && (needs.validate.result == 'failure' || needs.validate.result == 'cancelled' || needs['sync-watch-runtime'].result == 'failure' || needs['sync-watch-runtime'].result == 'cancelled') }}
         run: |
           echo "Release validation matrix did not pass; inspect each matrix job."
           exit 1
 
       - name: Report incomplete matrix
-        if: ${{ always() && needs.validate.result == 'skipped' && github.event_name != 'schedule' }}
+        if: ${{ always() && github.event_name != 'schedule' && (needs.validate.result == 'skipped' || needs['sync-watch-runtime'].result == 'skipped') }}
         run: |
           echo "Release validation incomplete; required check did not run."
           exit 1
 
       - name: Confirm matrix success
-        if: ${{ always() && needs.validate.result == 'success' }}
+        if: ${{ always() && needs.validate.result == 'success' && needs['sync-watch-runtime'].result == 'success' }}
         run: echo "All release validation matrix jobs passed."
 
       - name: Confirm scheduled release scan
-        if: ${{ always() && needs.validate.result == 'skipped' && github.event_name == 'schedule' }}
+        if: ${{ always() && needs.validate.result == 'skipped' && needs['sync-watch-runtime'].result == 'skipped' && github.event_name == 'schedule' }}
         run: echo "Scheduled run scans unreleased main history and validates release candidates."
 
   prepare-release:

@@ -6,6 +6,8 @@ The release flow is implemented by `.github/workflows/release-validation.yml` an
 
 Pull requests and branch pushes run the existing validation matrix with read-only repository contents permission. It installs from `package-lock.json` and runs `npm run verify:dist`, the CLI TypeScript check, Jest, and the Vitest coverage gate on Node.js 22, 24, and 26 on Ubuntu and Windows.
 
+A separate required compatibility job installs and builds with Node.js 24, then runs `augx sync watch` with Node.js 16 in a disposable project on Ubuntu and Windows. The fixture checks watcher startup, syncing a nested OpenSpec Markdown file, and process shutdown. This keeps the declared Node.js 16 runtime boundary covered without running the newer development toolchain on Node.js 16.
+
 After the stable **Release validation required** check passes for a main event, the planner reads the latest published stable GitHub Release and walks every unreleased commit on `origin/main`. It creates one candidate per source commit in history order. A candidate starts from that exact source commit, synchronizes root `VERSION`, `package.json`, and both root lockfile version fields, adds a source-linked changelog entry, and refreshes the README version badge, latest-release link, and current-version summary.
 
 All candidates run the same six-entry platform and Node.js matrix. Each matrix lane tests every candidate by its exact commit SHA. The Ubuntu Node.js 22 lane creates each npm tarball only after its checks pass and records the source commit, candidate commit, workflow run ID, and SHA-256 in provenance files.

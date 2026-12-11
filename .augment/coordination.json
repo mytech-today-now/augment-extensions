@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-11T15:11:18.657Z",
+  "lastUpdated": "2026-12-11T15:36:05.157Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -7774,6 +7774,23 @@
         ".augment/coordination.json"
       ],
       "dependencies": []
+    },
+    "bd-fvt5": {
+      "title": "[Issue 14] Make module scaffolding atomic and retryable",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "ascii-only-code.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/module-management.ts",
+        "cli/src/commands/__tests__/module-management-create.test.ts"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -10912,7 +10929,8 @@
         "bd-n5le",
         "bd-7n3j",
         "bd-cdas",
-        "bd-uf52"
+        "bd-uf52",
+        "bd-fvt5"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11585,7 +11603,8 @@
         "bd-2k3t",
         "bd-n5le",
         "bd-7n3j",
-        "bd-cdas"
+        "bd-cdas",
+        "bd-fvt5"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -23560,6 +23579,28 @@
         "module-development.md",
         "no-em-dash.md",
         "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/module-management.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-fvt5"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "ascii-only-code.md"
+      ]
+    },
+    "cli/src/commands/__tests__/module-management-create.test.ts": {
+      "createdBy": "bd-fvt5",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "ascii-only-code.md"
       ]
     }
   }

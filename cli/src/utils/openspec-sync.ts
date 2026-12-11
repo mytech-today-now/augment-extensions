@@ -132,20 +132,26 @@ export function applyOpenSpecRecords(
   for (const { path: specPath, frontmatter } of records) {
     const specId = frontmatter.id!;
     const existingSpec = manifest.specs[specId];
+    const currentSpec = {
+      path: specPath,
+      status: frontmatter.status || 'active',
+      relatedTasks: frontmatter.relatedTasks || [],
+      relatedRules: frontmatter.relatedRules || [],
+      affectedFiles: frontmatter.affectedFiles || [],
+      dependencies: frontmatter.dependencies || []
+    };
 
     if (!existingSpec) {
-      manifest.specs[specId] = {
-        path: specPath,
-        status: frontmatter.status || 'active',
-        relatedTasks: frontmatter.relatedTasks || [],
-        relatedRules: frontmatter.relatedRules || [],
-        affectedFiles: frontmatter.affectedFiles || [],
-        dependencies: frontmatter.dependencies || []
-      };
+      manifest.specs[specId] = currentSpec;
       added++;
-    } else if (existingSpec.status !== (frontmatter.status || 'active')) {
-      existingSpec.status = frontmatter.status || 'active';
-      updated++;
+    } else {
+      const changed = Object.entries(currentSpec)
+        .some(([field, value]) => JSON.stringify(existingSpec[field]) !== JSON.stringify(value));
+
+      if (changed) {
+        Object.assign(existingSpec, currentSpec);
+        updated++;
+      }
     }
   }
 

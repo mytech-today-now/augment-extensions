@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-11T00:08:29.607Z",
+  "lastUpdated": "2026-12-11T01:26:09.165Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -2745,7 +2745,8 @@
       "path": "openspec/specs/coordination-manifest-persistence/spec.md",
       "status": "active",
       "relatedTasks": [
-        "bd-vq3l"
+        "bd-vq3l",
+        "bd-pr6o"
       ],
       "relatedRules": [
         "coordination-system.md"
@@ -7453,6 +7454,23 @@
         "openspec/specs/coordination-manifest-persistence/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-pr6o": {
+      "title": "Issue 05: Refresh complete OpenSpec coordination metadata",
+      "status": "closed",
+      "relatedSpecs": [
+        "coordination-manifest-persistence"
+      ],
+      "relatedRules": [
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".beads/issues.jsonl",
+        ".augment/coordination.json",
+        "cli/src/utils/openspec-sync.ts",
+        "cli/src/utils/__tests__/openspec-sync.test.ts"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -10565,7 +10583,8 @@
         "bd-vhe3",
         "bd-owd6",
         "bd-dhqc",
-        "bd-vq3l"
+        "bd-vq3l",
+        "bd-pr6o"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -11201,7 +11220,8 @@
         "bd-vhe3",
         "bd-owd6",
         "bd-dhqc",
-        "bd-vq3l"
+        "bd-vq3l",
+        "bd-pr6o"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -22643,7 +22663,8 @@
     "cli/src/utils/openspec-sync.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-vq3l"
+        "bd-vq3l",
+        "bd-pr6o"
       ],
       "governedBy": [
         "rename-modules-folder",
@@ -22766,6 +22787,18 @@
         "no-em-dash.md",
         "augment-extensions-workflow.md",
         "coordination-system.md"
+      ]
+    },
+    "cli/src/utils/__tests__/openspec-sync.test.ts": {
+      "createdBy": "bd-pr6o",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
       ]
     }
   }

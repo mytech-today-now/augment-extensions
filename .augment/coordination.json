@@ -3085,6 +3085,22 @@
       ],
       "dependencies": []
     },
+    "bd-3jih": {
+      "title": "Draft automatic rule refresh provider expansion prompt",
+      "status": "closed",
+      "relatedSpecs": [
+        "automatic-module-context"
+      ],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "ai-prompts/automatic-rule-refresh-in-chat.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
+    },
     "bd-2zfk": {
       "title": "Publish Augx 3.6.0 with first-chat Jev verification",
       "status": "in_progress",
@@ -8449,6 +8465,16 @@
     },
     "ai-prompts/compacted-context-2026-11-28.md": {
       "createdBy": "bd-axqz",
+      "modifiedBy": [],
+      "governedBy": [
+        "automatic-module-context"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "ai-prompts/automatic-rule-refresh-in-chat.md": {
+      "createdBy": "bd-3jih",
       "modifiedBy": [],
       "governedBy": [
         "automatic-module-context"

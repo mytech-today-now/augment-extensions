@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-11T01:58:20.836Z",
+  "lastUpdated": "2026-12-11T02:01:29.857Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -7503,6 +7503,17 @@
       "relatedRules": [],
       "outputFiles": [],
       "dependencies": []
+    },
+    "bd-8h9e": {
+      "title": "Triage unrelated Vitest failures from full suite",
+      "status": "open",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -10617,7 +10628,8 @@
         "bd-dhqc",
         "bd-vq3l",
         "bd-pr6o",
-        "bd-58d4"
+        "bd-58d4",
+        "bd-8h9e"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11264,7 +11276,8 @@
         "bd-dhqc",
         "bd-vq3l",
         "bd-pr6o",
-        "bd-58d4"
+        "bd-58d4",
+        "bd-8h9e"
       ],
       "governedBy": [
         "visual-design/style-catalog",

@@ -162,6 +162,45 @@ export function persistMirrorEntriesIfCurrent(
 }
 
 /**
+ * Replace several modules' mirror entries in one compare-and-save operation.
+ * This lets collection unlink update ownership as one manifest transaction.
+ */
+export function persistMirrorEntriesBatchIfCurrent(
+  projectRoot: string,
+  expectedByModule: ReadonlyMap<string, readonly MirrorEntry[]>,
+  entriesByModule: ReadonlyMap<string, readonly MirrorEntry[]>
+): MirrorManifest {
+  if (
+    expectedByModule.size !== entriesByModule.size ||
+    [...expectedByModule.keys()].some((moduleId) => !entriesByModule.has(moduleId))
+  ) {
+    throw new Error('Expected and replacement mirror sets must name the same modules.');
+  }
+
+  const filePath = path.join(projectRoot, COORDINATION_FILE);
+  return updateCoordinationManifestSync(filePath, current => {
+    const manifest = current as MirrorManifest;
+    for (const [moduleId, expectedEntries] of expectedByModule) {
+      const currentEntries = manifest.mirrors?.[moduleId] ?? [];
+      if (!mirrorEntriesEqual(currentEntries, expectedEntries)) {
+        throw new Error(
+          `Mirror metadata for ${moduleId} changed during unlink; retry the operation.`
+        );
+      }
+    }
+
+    let next: MirrorManifest = manifest;
+    for (const [moduleId, entries] of entriesByModule) {
+      next = setMirrorEntries(next, moduleId, entries);
+    }
+    next = sortKeysDeep(next);
+    for (const key of Object.keys(current)) delete current[key];
+    Object.assign(current, next);
+    return next;
+  }, { createIfMissing: true, initialManifest: {} });
+}
+
+/**
  * Restore previous mirror entries only if the current set is still the one
  * written by a failed link operation. Returns `changed` when another writer
  * has since taken ownership of the module's records.

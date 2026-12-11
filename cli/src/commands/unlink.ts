@@ -2,62 +2,114 @@ import chalk from 'chalk';
 import * as fs from 'fs';
 import {
   getExtensionsConfigPath,
-  resolveExtensionsProjectRoot
+  resolveExtensionsProjectRoot,
+  writeExtensionsConfigAtomically,
 } from '../utils/extensions-config';
 import { findModule, discoverCollections } from '../utils/module-system';
-import { unlinkModuleMirrors } from '../lib/mirror-runner';
+import { unlinkModulesMirrors } from '../lib/mirror-runner';
 import {
-  persistMirrorEntries,
+  persistMirrorEntriesBatchIfCurrent,
   readMirrorManifest,
 } from '../lib/mirror-coordination';
+import type { MirrorEntry } from '../types/coordination-export';
 
 interface UnlinkOptions {
   force?: boolean;
 }
 
-/**
- * Remove every mirror artifact recorded for `moduleId` and clear the
- * `mirrors[<moduleId>]` block from the coordination manifest. Emits a
- * per-target line in verbose mode and a single warning for any file that
- * was kept because it had been hand-edited.
- */
-function cleanupModuleMirrors(projectRoot: string, moduleId: string): void {
+function mirrorEntriesEqual(left: readonly MirrorEntry[], right: readonly MirrorEntry[]): boolean {
+  return JSON.stringify(left) === JSON.stringify(right);
+}
+
+function logMirrorCleanup(
+  moduleIds: readonly string[],
+  results: ReadonlyMap<string, { outcomes: { status: string }[]; claudeStubRemoved: boolean }>
+): void {
+  for (const moduleId of moduleIds) {
+    const result = results.get(moduleId);
+    if (!result) continue;
+    const removed = result.outcomes.filter((outcome) => outcome.status === 'removed').length;
+    if (removed > 0) console.log(chalk.gray(`  Pruned ${removed} mirror target(s) for ${moduleId}`));
+    if (result.claudeStubRemoved) console.log(chalk.gray(`  Removed CLAUDE.md include stub for ${moduleId}`));
+  }
+}
+
+function recoveryLinkCommands(
+  moduleIds: readonly string[],
+  entriesByModule: ReadonlyMap<string, readonly MirrorEntry[]>
+): string {
+  return moduleIds.map((moduleId) => {
+    const tools = [...new Set((entriesByModule.get(moduleId) ?? []).map((entry) => entry.tool))];
+    return tools.length > 0 ? `augx link ${moduleId} --mirror ${tools.join(',')}` : undefined;
+  }).filter((command): command is string => Boolean(command)).join('; ');
+}
+
+/** Commit mirror ownership and linked-module configuration after cleanup succeeds. */
+function unlinkLinkedModules(
+  projectRoot: string,
+  nextConfig: any,
+  moduleIds: readonly string[]
+): void {
   const { manifest } = readMirrorManifest(projectRoot);
-  const entries = manifest.mirrors?.[moduleId] ?? [];
-  if (entries.length === 0) {
-    return;
-  }
-  const sourceByTarget = new Map(entries.map((entry) => [entry.targetPath, entry.sourcePath]));
-  const result = unlinkModuleMirrors(projectRoot, moduleId, entries);
-  const kept = result.outcomes.filter((o) => o.status === 'kept-hand-edited');
-  const removed = result.outcomes.filter((o) => o.status === 'removed').length;
-  if (removed > 0) {
-    console.log(chalk.gray(`  Pruned ${removed} mirror target(s)`));
-  }
-  if (result.claudeStubRemoved) {
-    console.log(chalk.gray('  Removed CLAUDE.md include stub'));
-  }
-  if (kept.length > 0) {
-    console.log(
-      chalk.yellow(
-        `  Kept ${kept.length} hand-edited file(s) - delete manually if no longer wanted:`
-      )
-    );
-    for (const k of kept) {
-      const sourcePath = sourceByTarget.get(k.targetPath);
-      console.log(
-        chalk.yellow(
-          `    - ${k.targetPath}${sourcePath ? ` (recreate from ${sourcePath})` : ''}`
-        )
+  const previousEntries = new Map<string, readonly MirrorEntry[]>();
+  const nextEntries = new Map<string, readonly MirrorEntry[]>();
+  for (const moduleId of moduleIds) previousEntries.set(moduleId, manifest.mirrors?.[moduleId] ?? []);
+
+  const mirrorPlans = moduleIds.map((moduleId) => ({
+    moduleId,
+    entries: previousEntries.get(moduleId)!,
+  }));
+
+  const results = unlinkModulesMirrors(projectRoot, mirrorPlans, (cleanupResults) => {
+    for (const moduleId of moduleIds) {
+      const removedTargets = new Set(
+        (cleanupResults.get(moduleId)?.outcomes ?? [])
+          .filter((outcome) => outcome.status === 'removed' || outcome.status === 'absent')
+          .map((outcome) => outcome.targetPath)
+      );
+      nextEntries.set(
+        moduleId,
+        (previousEntries.get(moduleId) ?? []).filter((entry) => !removedTargets.has(entry.targetPath))
       );
     }
-    console.log(
-      chalk.yellow(
-        '  Rollback: restore the tracked mirror entry in .augment/coordination.json or recreate the target from its recorded source path.'
-      )
+
+    const mirrorStateChanged = moduleIds.some((moduleId) =>
+      !mirrorEntriesEqual(previousEntries.get(moduleId) ?? [], nextEntries.get(moduleId) ?? [])
     );
-  }
-  persistMirrorEntries(projectRoot, moduleId, []);
+    if (mirrorStateChanged) {
+      try {
+        persistMirrorEntriesBatchIfCurrent(projectRoot, previousEntries, nextEntries);
+      } catch (error) {
+        const detail = error instanceof Error ? error.message : String(error);
+        throw new Error(
+          `Could not commit mirror ownership for unlink. Linked-module configuration was not changed. ${detail}`
+        );
+      }
+    }
+
+    try {
+      writeExtensionsConfigAtomically(projectRoot, nextConfig);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      if (mirrorStateChanged) {
+        try {
+          persistMirrorEntriesBatchIfCurrent(projectRoot, nextEntries, previousEntries);
+        } catch (rollbackError) {
+          const rollbackDetail = rollbackError instanceof Error ? rollbackError.message : String(rollbackError);
+          const recovery = recoveryLinkCommands(moduleIds, previousEntries);
+          throw new Error(
+            `Could not save .augment/extensions.json: ${detail}. The original linked-module configuration remains in place, ` +
+              `but mirror ownership rollback failed: ${rollbackDetail}. Reconcile the linked modules with ${recovery || 'the augx link command'} before retrying unlink.`
+          );
+        }
+      }
+      throw new Error(
+        `Could not save .augment/extensions.json: ${detail}. The original linked-module configuration and mirror ownership were restored.`
+      );
+    }
+  });
+
+  logMirrorCleanup(moduleIds, results);
 }
 
 export async function unlinkCommand(moduleName: string, options: UnlinkOptions = {}): Promise<void> {
@@ -90,7 +142,7 @@ export async function unlinkModule(
     const collection = collections.find(c => c.fullName === moduleName || c.metadata.name === moduleName);
 
     if (collection) {
-      await unlinkCollection(collection, config, configPath, options, projectRoot);
+      await unlinkCollection(collection, config, options, projectRoot);
       return;
     }
 
@@ -118,11 +170,9 @@ export async function unlinkModule(
       throw new Error(`Cannot unlink ${resolvedModuleName}: dependent modules are still linked`);
     }
 
-    // Remove from config
-    config.modules.splice(moduleIndex, 1);
-    fs.writeFileSync(configPath, JSON.stringify(config, null, 2));
-
-    cleanupModuleMirrors(projectRoot, resolvedModuleName);
+    const nextModules = [...config.modules];
+    nextModules.splice(moduleIndex, 1);
+    unlinkLinkedModules(projectRoot, { ...config, modules: nextModules }, [resolvedModuleName]);
 
     console.log(chalk.green(`✓ Successfully unlinked: ${resolvedModuleName}`));
 
@@ -138,7 +188,6 @@ export async function unlinkModule(
 async function unlinkCollection(
   collection: any,
   config: any,
-  configPath: string,
   options: UnlinkOptions,
   projectRoot: string
 ): Promise<void> {
@@ -149,23 +198,31 @@ async function unlinkCollection(
     console.log(chalk.gray(`  - ${module.id}`));
   }
 
-  // Unlink all modules in the collection
-  let unlinkedCount = 0;
+  // Pre-compute the complete linked-module change before touching mirrors.
+  const nextModules = [...config.modules];
+  const unlinkedModuleIds: string[] = [];
   for (const module of collection.metadata.modules) {
-    const moduleIndex = config.modules.findIndex((m: any) => m.name === module.id);
+    const moduleIndex = nextModules.findIndex((m: any) => m.name === module.id);
     
     if (moduleIndex >= 0) {
-      config.modules.splice(moduleIndex, 1);
-      unlinkedCount++;
-      cleanupModuleMirrors(projectRoot, module.id);
-      console.log(chalk.green(`  ✓ Unlinked: ${module.id}`));
+      nextModules.splice(moduleIndex, 1);
+      unlinkedModuleIds.push(module.id);
     } else {
       console.log(chalk.gray(`  - Skipped (not linked): ${module.id}`));
     }
   }
 
-  fs.writeFileSync(configPath, JSON.stringify(config, null, 2));
+  if (unlinkedModuleIds.length > 0) {
+    unlinkLinkedModules(
+      projectRoot,
+      { ...config, modules: nextModules },
+      unlinkedModuleIds
+    );
+    for (const moduleId of unlinkedModuleIds) {
+      console.log(chalk.green(`  ✓ Unlinked: ${moduleId}`));
+    }
+  }
 
-  console.log(chalk.green(`\n✓ Successfully unlinked collection (${unlinkedCount} modules removed)`));
+  console.log(chalk.green(`\n✓ Successfully unlinked collection (${unlinkedModuleIds.length} modules removed)`));
 }
 

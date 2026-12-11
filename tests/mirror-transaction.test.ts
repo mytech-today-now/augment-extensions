@@ -7,6 +7,8 @@ import type { ResolvedModule } from '@cli/adapters/types';
 import type { MirrorEntry, MirrorTool } from '@cli/types/coordination-export';
 import { mirrorModule } from '@cli/lib/mirror-runner';
 import { linkModule } from '@cli/commands/link';
+import { unlinkModule } from '@cli/commands/unlink';
+import { persistMirrorEntriesBatchIfCurrent } from '@cli/lib/mirror-coordination';
 
 vi.mock('fs', async () => {
   const actual = await vi.importActual<typeof import('fs')>('fs');
@@ -14,6 +16,8 @@ vi.mock('fs', async () => {
     ...actual,
     default: actual,
     copyFileSync: vi.fn(actual.copyFileSync),
+    lstatSync: vi.fn(actual.lstatSync),
+    readlinkSync: vi.fn(actual.readlinkSync),
     renameSync: vi.fn(actual.renameSync),
     symlinkSync: vi.fn(actual.symlinkSync),
     unlinkSync: vi.fn(actual.unlinkSync),
@@ -87,9 +91,76 @@ function injectedIoError(): NodeJS.ErrnoException {
   return error;
 }
 
+interface UnlinkFixture {
+  configPath: string;
+  manifestPath: string;
+  originalConfig: string;
+  originalManifest: string;
+  moduleIds: string[];
+  entries: Record<string, MirrorEntry[]>;
+  targets: string[];
+  targetContents: string[];
+}
+
+function createUnlinkFixture(moduleIds: string[], tool: MirrorTool = 'cursor'): UnlinkFixture {
+  const augmentDir = path.join(tmp, '.augment');
+  fs.mkdirSync(augmentDir, { recursive: true });
+  const configPath = path.join(augmentDir, 'extensions.json');
+  const manifestPath = path.join(augmentDir, 'coordination.json');
+  const targets: string[] = [];
+  const targetContents: string[] = [];
+  const entries: Record<string, MirrorEntry[]> = {};
+
+  moduleIds.forEach((moduleId, index) => {
+    const segment = moduleId.replace(/\//g, '-');
+    const sourcePath = `fixtures/sources/${segment}.md`;
+    const targetPath = tool === 'claude-code'
+      ? `.claude/rules/${segment}/rules/${segment}.md`
+      : `.cursor/rules/augx-${segment}.mdc`;
+    const sourceAbs = path.join(tmp, ...sourcePath.split('/'));
+    const targetAbs = path.join(tmp, ...targetPath.split('/'));
+    const content = `# ${moduleId} mirror ${index}\n`;
+    fs.mkdirSync(path.dirname(sourceAbs), { recursive: true });
+    fs.mkdirSync(path.dirname(targetAbs), { recursive: true });
+    fs.writeFileSync(sourceAbs, content, 'utf-8');
+    fs.writeFileSync(targetAbs, content, 'utf-8');
+    targets.push(targetAbs);
+    targetContents.push(content);
+    entries[moduleId] = [{
+      tool,
+      sourcePath,
+      targetPath,
+      mode: 'copy',
+      sourceDigest: createHash('sha256').update(content).digest('hex'),
+    }];
+  });
+
+  const config = {
+    version: '1.0.0',
+    settings: { keep: true },
+    modules: moduleIds.map((name) => ({ name, version: '1.0.0' })),
+  };
+  const manifest = { sentinel: 'preserve', mirrors: entries };
+  const originalConfig = `${JSON.stringify(config, null, 2)}\n`;
+  const originalManifest = `${JSON.stringify(manifest, null, 2)}\n`;
+  fs.writeFileSync(configPath, originalConfig, 'utf-8');
+  fs.writeFileSync(manifestPath, originalManifest, 'utf-8');
+
+  if (tool === 'claude-code') {
+    const stubs = moduleIds.map((moduleId) =>
+      `<!-- augx-include: .claude/rules/${moduleId.replace(/\//g, '-')}/ -->`
+    );
+    fs.writeFileSync(path.join(tmp, 'CLAUDE.md'), `# Project rules\n\n${stubs.join('\n')}\n`, 'utf-8');
+  }
+
+  return { configPath, manifestPath, originalConfig, originalManifest, moduleIds, entries, targets, targetContents };
+}
+
 beforeEach(async () => {
   realFs = await vi.importActual<typeof import('fs')>('fs');
   vi.mocked(fs.copyFileSync).mockImplementation(realFs.copyFileSync);
+  vi.mocked(fs.lstatSync).mockImplementation(realFs.lstatSync);
+  vi.mocked(fs.readlinkSync).mockImplementation(realFs.readlinkSync);
   vi.mocked(fs.renameSync).mockImplementation(realFs.renameSync);
   vi.mocked(fs.symlinkSync).mockImplementation(realFs.symlinkSync);
   vi.mocked(fs.unlinkSync).mockImplementation(realFs.unlinkSync);
@@ -352,5 +423,240 @@ describe('mirrorModule multi-target rollback', () => {
     const moduleSegment = LINK_MODULE_ID.replace(/\//g, '-');
     const claudeRoot = path.join(tmp, '.claude', 'rules', moduleSegment);
     expect(fs.existsSync(claudeRoot)).toBe(false);
+  });
+
+  describe('unlink recovery', () => {
+    it('removes a single module and its managed mirror on success', async () => {
+      const fixture = createUnlinkFixture([LINK_MODULE_ID]);
+
+      await unlinkModule(LINK_MODULE_ID, {}, tmp);
+
+      expect(JSON.parse(fs.readFileSync(fixture.configPath, 'utf-8')).modules).toEqual([]);
+      expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8'))).toEqual({ sentinel: 'preserve' });
+      expect(fs.existsSync(fixture.targets[0])).toBe(false);
+    });
+
+    it('removes all collection mirrors and stubs in one successful operation', async () => {
+      const moduleIds = ['coding-standards/html', 'coding-standards/css', 'coding-standards/js'];
+      const fixture = createUnlinkFixture(moduleIds, 'claude-code');
+      const claudePath = path.join(tmp, 'CLAUDE.md');
+
+      await unlinkModule('collections/html-css-js', {}, tmp);
+
+      expect(JSON.parse(fs.readFileSync(fixture.configPath, 'utf-8')).modules).toEqual([]);
+      expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8'))).toEqual({ sentinel: 'preserve' });
+      fixture.targets.forEach((target) => expect(fs.existsSync(target)).toBe(false));
+      expect(fs.readFileSync(claudePath, 'utf-8')).toBe('# Project rules\n\n');
+    });
+
+    it('keeps a single module linked and restores a target when removal fails after deleting it', async () => {
+      const fixture = createUnlinkFixture([LINK_MODULE_ID]);
+      const [target] = fixture.targets;
+      let injected = false;
+      vi.mocked(fs.unlinkSync).mockImplementation((filePath) => {
+        if (!injected && path.resolve(String(filePath)) === path.resolve(target)) {
+          injected = true;
+          realFs.unlinkSync(filePath);
+          throw injectedIoError();
+        }
+        return realFs.unlinkSync(filePath);
+      });
+
+      await expect(unlinkModule(LINK_MODULE_ID, {}, tmp)).rejects.toThrow(/injected/);
+
+      expect(fs.readFileSync(fixture.configPath, 'utf-8')).toBe(fixture.originalConfig);
+      expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8')).mirrors[LINK_MODULE_ID])
+        .toEqual(fixture.entries[LINK_MODULE_ID]);
+      expect(fs.readFileSync(target, 'utf-8')).toBe(fixture.targetContents[0]);
+    });
+
+    it('restores mirror files and the Claude stub when stub replacement fails', async () => {
+      const fixture = createUnlinkFixture([LINK_MODULE_ID], 'claude-code');
+      const claudePath = path.join(tmp, 'CLAUDE.md');
+      const originalClaude = fs.readFileSync(claudePath, 'utf-8');
+      let injected = false;
+      vi.mocked(fs.renameSync).mockImplementation((oldPath, newPath) => {
+        if (!injected && path.resolve(String(newPath)) === path.resolve(claudePath)) {
+          injected = true;
+          throw injectedIoError();
+        }
+        return realFs.renameSync(oldPath, newPath);
+      });
+
+      await expect(unlinkModule(LINK_MODULE_ID, {}, tmp)).rejects.toThrow(/injected/);
+
+      expect(fs.readFileSync(fixture.configPath, 'utf-8')).toBe(fixture.originalConfig);
+      expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8')).mirrors[LINK_MODULE_ID])
+        .toEqual(fixture.entries[LINK_MODULE_ID]);
+      expect(fs.readFileSync(fixture.targets[0], 'utf-8')).toBe(fixture.targetContents[0]);
+      expect(fs.readFileSync(claudePath, 'utf-8')).toBe(originalClaude);
+    });
+
+    it('restores removed targets when coordination-manifest persistence fails', async () => {
+      const fixture = createUnlinkFixture([LINK_MODULE_ID]);
+      vi.mocked(fs.renameSync).mockImplementation((oldPath, newPath) => {
+        if (
+          path.basename(String(oldPath)).startsWith('.coordination.json.') &&
+          path.resolve(String(newPath)) === path.resolve(fixture.manifestPath)
+        ) throw injectedIoError();
+        return realFs.renameSync(oldPath, newPath);
+      });
+
+      await expect(unlinkModule(LINK_MODULE_ID, {}, tmp)).rejects.toThrow(/injected|persist/i);
+
+      expect(fs.readFileSync(fixture.configPath, 'utf-8')).toBe(fixture.originalConfig);
+      expect(fs.readFileSync(fixture.manifestPath, 'utf-8')).toBe(fixture.originalManifest);
+      expect(fs.readFileSync(fixture.targets[0], 'utf-8')).toBe(fixture.targetContents[0]);
+    });
+
+    it('restores mirror ownership and targets when extension-config persistence fails', async () => {
+      const fixture = createUnlinkFixture([LINK_MODULE_ID]);
+      vi.mocked(fs.renameSync).mockImplementation((oldPath, newPath) => {
+        if (path.resolve(String(newPath)) === path.resolve(fixture.configPath)) throw injectedIoError();
+        return realFs.renameSync(oldPath, newPath);
+      });
+
+      await expect(unlinkModule(LINK_MODULE_ID, {}, tmp)).rejects.toThrow(/injected/);
+
+      expect(fs.readFileSync(fixture.configPath, 'utf-8')).toBe(fixture.originalConfig);
+      expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8')))
+        .toEqual(JSON.parse(fixture.originalManifest));
+      expect(fs.readFileSync(fixture.targets[0], 'utf-8')).toBe(fixture.targetContents[0]);
+    });
+
+    it('preserves config, mirror ownership, and targets when the atomic config temp write fails', async () => {
+      const fixture = createUnlinkFixture([LINK_MODULE_ID]);
+      let injected = false;
+      vi.mocked(fs.writeFileSync).mockImplementation(((filePath, ...args) => {
+        const candidate = String(filePath);
+        if (
+          !injected &&
+          path.basename(candidate) === 'extensions.json' &&
+          path.dirname(candidate).includes('.extensions-pin-')
+        ) {
+          injected = true;
+          throw injectedIoError();
+        }
+        return realFs.writeFileSync(filePath as never, ...args as never[]);
+      }) as typeof fs.writeFileSync);
+
+      await expect(unlinkModule(LINK_MODULE_ID, {}, tmp)).rejects.toThrow(/injected/);
+
+      expect(fs.readFileSync(fixture.configPath, 'utf-8')).toBe(fixture.originalConfig);
+      expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8')))
+        .toEqual(JSON.parse(fixture.originalManifest));
+      expect(fs.readFileSync(fixture.targets[0], 'utf-8')).toBe(fixture.targetContents[0]);
+    });
+
+    it('keeps the module and ownership linked when a target has hand edits', async () => {
+      const fixture = createUnlinkFixture([LINK_MODULE_ID]);
+      const editedContent = '# user-owned edit\n';
+      fs.writeFileSync(fixture.targets[0], editedContent, 'utf-8');
+
+      await expect(unlinkModule(LINK_MODULE_ID, {}, tmp)).rejects.toThrow(
+        fixture.entries[LINK_MODULE_ID][0].targetPath
+      );
+
+      expect(fs.readFileSync(fixture.configPath, 'utf-8')).toBe(fixture.originalConfig);
+      expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8')).mirrors[LINK_MODULE_ID])
+        .toEqual(fixture.entries[LINK_MODULE_ID]);
+      expect(fs.readFileSync(fixture.targets[0], 'utf-8')).toBe(editedContent);
+    });
+
+    it('keeps a redirected symlink and its module ownership linked', async () => {
+      const fixture = createUnlinkFixture([LINK_MODULE_ID]);
+      const entry = fixture.entries[LINK_MODULE_ID][0];
+      const alternateSource = path.join(tmp, 'fixtures', 'sources', 'alternate.md');
+      fixture.entries[LINK_MODULE_ID] = [{
+        tool: entry.tool,
+        sourcePath: entry.sourcePath,
+        targetPath: entry.targetPath,
+        mode: 'symlink',
+      }];
+      const manifest = JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8'));
+      manifest.mirrors[LINK_MODULE_ID] = fixture.entries[LINK_MODULE_ID];
+      fixture.originalManifest = `${JSON.stringify(manifest, null, 2)}\n`;
+      fs.writeFileSync(fixture.manifestPath, fixture.originalManifest, 'utf-8');
+
+      const target = path.resolve(fixture.targets[0]);
+      vi.mocked(fs.lstatSync).mockImplementation(((filePath) => {
+        if (path.resolve(String(filePath)) === target) {
+          return { isSymbolicLink: () => true } as unknown as fs.Stats;
+        }
+        return realFs.lstatSync(filePath);
+      }) as typeof fs.lstatSync);
+      vi.mocked(fs.readlinkSync).mockImplementation(((filePath) => {
+        if (path.resolve(String(filePath)) === target) return alternateSource;
+        return realFs.readlinkSync(filePath);
+      }) as typeof fs.readlinkSync);
+
+      await expect(unlinkModule(LINK_MODULE_ID, {}, tmp)).rejects.toThrow(entry.targetPath);
+
+      expect(JSON.parse(fs.readFileSync(fixture.configPath, 'utf-8')).modules.map((m: { name: string }) => m.name))
+        .toEqual([LINK_MODULE_ID]);
+      expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8')).mirrors[LINK_MODULE_ID])
+        .toEqual(fixture.entries[LINK_MODULE_ID]);
+      expect(fs.readFileSync(fixture.targets[0], 'utf-8')).toBe(fixture.targetContents[0]);
+    });
+
+    it('aborts a collection before mutation when a later member has hand edits', async () => {
+      const moduleIds = ['coding-standards/html', 'coding-standards/css', 'coding-standards/js'];
+      const fixture = createUnlinkFixture(moduleIds);
+      const editedContent = '# user-owned collection edit\n';
+      fs.writeFileSync(fixture.targets[1], editedContent, 'utf-8');
+
+      await expect(unlinkModule('collections/html-css-js', {}, tmp)).rejects.toThrow(
+        fixture.entries[moduleIds[1]][0].targetPath
+      );
+
+      expect(JSON.parse(fs.readFileSync(fixture.configPath, 'utf-8')).modules.map((m: { name: string }) => m.name))
+        .toEqual(moduleIds);
+      expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8')).mirrors).toEqual(fixture.entries);
+      expect(fs.readFileSync(fixture.targets[0], 'utf-8')).toBe(fixture.targetContents[0]);
+      expect(fs.readFileSync(fixture.targets[1], 'utf-8')).toBe(editedContent);
+      expect(fs.readFileSync(fixture.targets[2], 'utf-8')).toBe(fixture.targetContents[2]);
+    });
+
+    it('refuses to overwrite mirror ownership changed after planning', () => {
+      const fixture = createUnlinkFixture([LINK_MODULE_ID]);
+      const expected = new Map([[LINK_MODULE_ID, fixture.entries[LINK_MODULE_ID]]]);
+      const replacements = new Map([[LINK_MODULE_ID, [] as MirrorEntry[]]]);
+      const concurrentManifest = JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8'));
+      concurrentManifest.mirrors[LINK_MODULE_ID][0].targetPath = '.cursor/rules/newer-owner.mdc';
+      fs.writeFileSync(fixture.manifestPath, JSON.stringify(concurrentManifest), 'utf-8');
+      const beforeAttempt = fs.readFileSync(fixture.manifestPath, 'utf-8');
+
+      expect(() => persistMirrorEntriesBatchIfCurrent(tmp, expected, replacements))
+        .toThrow(/changed during unlink/);
+      expect(fs.readFileSync(fixture.manifestPath, 'utf-8')).toBe(beforeAttempt);
+    });
+
+    it.each([1, 2, 3])(
+      'restores all collection members when target removal fails at position %i',
+      async (failAt) => {
+        const moduleIds = ['coding-standards/html', 'coding-standards/css', 'coding-standards/js'];
+        const fixture = createUnlinkFixture(moduleIds);
+        const failedTarget = fixture.targets[failAt - 1];
+        let injected = false;
+        vi.mocked(fs.unlinkSync).mockImplementation((filePath) => {
+          if (!injected && path.resolve(String(filePath)) === path.resolve(failedTarget)) {
+            injected = true;
+            realFs.unlinkSync(filePath);
+            throw injectedIoError();
+          }
+          return realFs.unlinkSync(filePath);
+        });
+
+        await expect(unlinkModule('collections/html-css-js', {}, tmp)).rejects.toThrow(/injected/);
+
+        expect(JSON.parse(fs.readFileSync(fixture.configPath, 'utf-8')).modules.map((m: { name: string }) => m.name))
+          .toEqual(moduleIds);
+        expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8')).mirrors)
+          .toEqual(fixture.entries);
+        fixture.targets.forEach((target, index) => {
+          expect(fs.readFileSync(target, 'utf-8')).toBe(fixture.targetContents[index]);
+        });
+      }
+    );
   });
 });

@@ -982,6 +982,44 @@ function planClaudeIncludeStub(projectRoot: string, moduleId: string): ClaudeInc
   return { targetAbs, after: Buffer.from(next, 'utf-8'), changed: true, before };
 }
 
+interface ClaudeIncludeStubsRemovalPlan extends ClaudeIncludeStubPlan {
+  removedModuleIds: string[];
+}
+
+function planClaudeIncludeStubsRemoval(
+  projectRoot: string,
+  moduleIds: readonly string[]
+): ClaudeIncludeStubsRemovalPlan {
+  const targetAbs = path.join(projectRoot, 'CLAUDE.md');
+  assertContainedPath(projectRoot, targetAbs, 'Claude include stub');
+  assertSafeParentDirectories(projectRoot, targetAbs);
+  const before = snapshotPath(targetAbs);
+  if (before.kind === 'symlink') {
+    throw new Error('Refusing to update CLAUDE.md because it is a symbolic link.');
+  }
+
+  const raw = before.kind === 'file' ? before.data!.toString('utf-8') : '';
+  let after = raw.replace(/\r\n?/g, '\n');
+  const removedModuleIds: string[] = [];
+  for (const moduleId of moduleIds) {
+    const segment = moduleId.replace(/\//g, '-');
+    const stub = `<!-- augx-include: .claude/rules/${segment}/ -->`;
+    if (!after.includes(stub)) continue;
+    removedModuleIds.push(moduleId);
+    const escapedStub = stub.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    after = after.replace(new RegExp(`${escapedStub}\\n?`, 'g'), '');
+  }
+  if (removedModuleIds.length > 0) after = after.replace(/\n{3,}/g, '\n\n');
+
+  return {
+    targetAbs,
+    before,
+    after: Buffer.from(after, 'utf-8'),
+    changed: removedModuleIds.length > 0,
+    removedModuleIds,
+  };
+}
+
 function applyClaudeIncludeStub(plan: ClaudeIncludeStubPlan): void {
   fs.mkdirSync(path.dirname(plan.targetAbs), { recursive: true });
   const stageAbs = stagingPath(plan.targetAbs);
@@ -996,10 +1034,9 @@ function applyClaudeIncludeStub(plan: ClaudeIncludeStubPlan): void {
 }
 
 /**
- * Maintain the CLAUDE.md include stub for a mirrored module. Idempotent:
- * the stub is added on first call and left alone on subsequent calls.
- * `mode === 'remove'` strips an existing stub (used by `augx unlink` once
- * Phase 3-4 lands).
+ * Maintain a CLAUDE.md include stub for a mirrored module. Unlink uses the
+ * multi-module transaction below so stub removal shares its rollback
+ * boundary with target and manifest changes.
  */
 export function ensureClaudeIncludeStub(
   projectRoot: string,
@@ -1039,59 +1076,206 @@ export interface UnlinkModuleResult {
   claudeStubRemoved: boolean;
 }
 
+export interface UnlinkModulePlan {
+  moduleId: string;
+  entries: readonly MirrorEntry[];
+}
+
+interface PlannedUnlinkTarget {
+  moduleId: string;
+  entry: MirrorEntry;
+  absSource: string;
+  absTarget: string;
+  state: RemovalPlan;
+  before?: FileSnapshot;
+}
+
 /**
- * Clean up every materialized target recorded for `moduleId`. Symlinks
- * pointing at the recorded source and unchanged copies are deleted; files
- * whose content has drifted are left in place and reported as
- * `kept-hand-edited`. Removes empty parent directories (per-tool roots
- * such as `.claude/rules/<module>/`). The CLAUDE.md include stub is
- * stripped when at least one claude-code entry was recorded.
+ * Preflight and remove mirrors for one or more modules as one filesystem
+ * transaction. `commit` persists ownership and linked-module metadata only
+ * after all tracked targets and Claude stubs have been cleaned up.
  */
+export function unlinkModulesMirrors(
+  projectRoot: string,
+  modules: readonly UnlinkModulePlan[],
+  commit: (results: ReadonlyMap<string, UnlinkModuleResult>) => void = () => undefined
+): Map<string, UnlinkModuleResult> {
+  const moduleIds = modules.map((module) => module.moduleId);
+  const results = new Map<string, UnlinkModuleResult>();
+  const plannedTargets: PlannedUnlinkTarget[] = [];
+  const targetOwners = new Map<string, string>();
+  const claudeModuleIds: string[] = [];
+  const snapshots = new Map<string, FileSnapshot>();
+  const expected = new Map<string, ExpectedPathState>();
+  const dirsToPrune = new Set<string>();
+
+  if (new Set(moduleIds).size !== moduleIds.length) {
+    throw new Error('Cannot unlink the same module more than once in one operation.');
+  }
+  for (const moduleId of moduleIds) {
+    results.set(moduleId, { outcomes: [], claudeStubRemoved: false });
+  }
+
+  let stubPlan: ClaudeIncludeStubsRemovalPlan | undefined;
+  try {
+    for (const { moduleId, entries } of modules) {
+      for (const entry of entries) {
+        if (entry.tool === 'claude-code' && !claudeModuleIds.includes(moduleId)) {
+          claudeModuleIds.push(moduleId);
+        }
+
+        const absTarget = path.resolve(projectRoot, ...entry.targetPath.split('/'));
+        const absSource = path.resolve(projectRoot, ...entry.sourcePath.split('/'));
+        assertContainedPath(projectRoot, absTarget, 'mirror target');
+        assertContainedPath(projectRoot, absSource, 'mirror source');
+        assertSafeParentDirectories(projectRoot, absTarget);
+
+        const previousOwner = targetOwners.get(absTarget);
+        if (previousOwner) {
+          throw new Error(
+            `Mirror target ${entry.targetPath} is tracked by both ${previousOwner} and ${moduleId}.`
+          );
+        }
+        targetOwners.set(absTarget, moduleId);
+
+        const state = planTrackedRemoval(absSource, absTarget, entry);
+        const before = state === 'remove' ? snapshotPath(absTarget) : undefined;
+        plannedTargets.push({ moduleId, entry, absSource, absTarget, state, before });
+      }
+    }
+
+    if (claudeModuleIds.length > 0) {
+      stubPlan = planClaudeIncludeStubsRemoval(projectRoot, claudeModuleIds);
+      if (stubPlan.changed) snapshots.set(stubPlan.targetAbs, stubPlan.before);
+    }
+    for (const plan of plannedTargets) {
+      if (plan.state === 'remove' && plan.before) snapshots.set(plan.absTarget, plan.before);
+      if (plan.state === 'absent') snapshots.set(plan.absTarget, { kind: 'missing' });
+    }
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    throw new Error(
+      `Could not preflight unlink for ${moduleIds.join(', ')}; no targets or manifests were changed. ${detail}`
+    );
+  }
+
+  const handEdited = plannedTargets.filter((plan) => plan.state === 'hand-edited');
+  if (handEdited.length > 0) {
+    const details = handEdited.map((plan) => `${plan.moduleId}: ${plan.entry.targetPath}`).join(', ');
+    throw new Error(
+      `Cannot unlink ${moduleIds.join(', ')} because tracked mirror targets have hand edits: ${details}. ` +
+        'No targets or manifests were changed. Restore these targets from their recorded sources or remove the edits, then retry.'
+    );
+  }
+
+  for (const plan of plannedTargets) {
+    if (plan.state === 'absent') {
+      results.get(plan.moduleId)!.outcomes.push({
+        tool: plan.entry.tool,
+        targetPath: plan.entry.targetPath,
+        status: 'absent',
+      });
+      dirsToPrune.add(path.dirname(plan.absTarget));
+    }
+  }
+
+  let commitStarted = false;
+  try {
+    for (const plan of plannedTargets) {
+      if (plan.state !== 'remove') continue;
+      assertSafeParentDirectories(projectRoot, plan.absTarget);
+      assertSnapshotUnchanged(plan.absTarget, plan.before!);
+      const removed = removeTrackedTarget(
+        plan.absSource,
+        plan.absTarget,
+        plan.entry.mode,
+        plan.entry.sourceDigest
+      );
+      if (!removed) {
+        throw new Error(`Mirror target changed during unlink: ${plan.entry.targetPath}`);
+      }
+      expected.set(plan.absTarget, { kind: 'missing' });
+      dirsToPrune.add(path.dirname(plan.absTarget));
+      results.get(plan.moduleId)!.outcomes.push({
+        tool: plan.entry.tool,
+        targetPath: plan.entry.targetPath,
+        status: 'removed',
+      });
+    }
+
+    if (stubPlan?.changed) {
+      assertSafeParentDirectories(projectRoot, stubPlan.targetAbs);
+      assertSnapshotUnchanged(stubPlan.targetAbs, stubPlan.before);
+      applyClaudeIncludeStub(stubPlan);
+      expected.set(stubPlan.targetAbs, { kind: 'file', digest: digestBytes(stubPlan.after) });
+      for (const moduleId of stubPlan.removedModuleIds) {
+        results.get(moduleId)!.claudeStubRemoved = true;
+      }
+    }
+
+    for (const plan of plannedTargets) {
+      if (plan.state === 'absent') assertSnapshotUnchanged(plan.absTarget, { kind: 'missing' });
+    }
+
+    commitStarted = true;
+    commit(results);
+    pruneEmptyDirsBottomUp(projectRoot, dirsToPrune);
+    return results;
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    const rollbackFailures: Array<{ absPath: string; before: FileSnapshot; reason: string }> = [];
+    for (const [absPath, before] of [...snapshots.entries()].reverse()) {
+      try {
+        restorePathSnapshot(absPath, before, expected.get(absPath));
+      } catch (rollbackError) {
+        rollbackFailures.push({
+          absPath,
+          before,
+          reason: rollbackError instanceof Error ? rollbackError.message : String(rollbackError),
+        });
+      }
+    }
+
+    if (rollbackFailures.length > 0) {
+      const affected = rollbackFailures
+        .map((failure) => relativeForward(projectRoot, failure.absPath))
+        .join(', ');
+      let recoveryPath: string;
+      try {
+        recoveryPath = persistMirrorRecoveryRecord(
+          projectRoot,
+          moduleIds.join(','),
+          detail,
+          rollbackFailures,
+          expected
+        );
+      } catch (recoveryError) {
+        const recoveryDetail = recoveryError instanceof Error ? recoveryError.message : String(recoveryError);
+        throw new Error(
+          `Unlink failed for ${moduleIds.join(', ')}: ${detail}. Filesystem rollback was incomplete for ${affected}; ` +
+            `a recovery record could not be saved (${recoveryDetail}). Preserve those targets and restore them from their recorded sources before retrying.`
+        );
+      }
+      throw new Error(
+        `Unlink failed for ${moduleIds.join(', ')}: ${detail}. Filesystem rollback was incomplete for ${affected}; ` +
+          `a recovery record was saved at ${relativeForward(projectRoot, recoveryPath)}. Follow its recovery instructions before retrying.`
+      );
+    }
+
+    if (commitStarted) throw error;
+    throw new Error(
+      `Mirror cleanup failed for ${moduleIds.join(', ')}: ${detail}. Linked-module config and mirror ownership were not changed; earlier target changes were restored.`
+    );
+  }
+}
+
+/** Clean up one module's tracked mirror targets with filesystem rollback. */
 export function unlinkModuleMirrors(
   projectRoot: string,
   moduleId: string,
   entries: readonly MirrorEntry[]
 ): UnlinkModuleResult {
-  const outcomes: UnlinkTargetOutcome[] = [];
-  const toolsTouched = new Set<MirrorTool>();
-  const dirsToPrune = new Set<string>();
-
-  for (const entry of entries) {
-    toolsTouched.add(entry.tool);
-    const absTarget = path.join(projectRoot, ...entry.targetPath.split('/'));
-    const absSource = path.join(projectRoot, ...entry.sourcePath.split('/'));
-    if (!lstatIfPresent(absTarget)) {
-      outcomes.push({ tool: entry.tool, targetPath: entry.targetPath, status: 'absent' });
-      dirsToPrune.add(path.dirname(absTarget));
-      continue;
-    }
-    const removed = removeTrackedTarget(
-      absSource,
-      absTarget,
-      entry.mode,
-      entry.sourceDigest
-    );
-    outcomes.push({
-      tool: entry.tool,
-      targetPath: entry.targetPath,
-      status: removed ? 'removed' : 'kept-hand-edited',
-    });
-    if (removed) {
-      dirsToPrune.add(path.dirname(absTarget));
-    }
-  }
-
-  pruneEmptyDirsBottomUp(projectRoot, dirsToPrune);
-
-  let claudeStubRemoved = false;
-  if (toolsTouched.has('claude-code')) {
-    const stubBefore = readClaudeStubPresence(projectRoot, moduleId);
-    ensureClaudeIncludeStub(projectRoot, moduleId, 'remove');
-    const stubAfter = readClaudeStubPresence(projectRoot, moduleId);
-    claudeStubRemoved = stubBefore && !stubAfter;
-  }
-
-  return { outcomes, claudeStubRemoved };
+  return unlinkModulesMirrors(projectRoot, [{ moduleId, entries }]).get(moduleId)!;
 }
 
 /**
@@ -1125,19 +1309,4 @@ function pruneEmptyDirsBottomUp(projectRoot: string, dirs: Set<string>): void {
       current = path.dirname(current);
     }
   }
-}
-
-/**
- * Return `true` when CLAUDE.md currently contains an augx-include stub for
- * the given module id. Used to detect whether the stub was actually
- * removed (vs. absent already) during unlink.
- */
-function readClaudeStubPresence(projectRoot: string, moduleId: string): boolean {
-  const claudePath = path.join(projectRoot, 'CLAUDE.md');
-  if (!fs.existsSync(claudePath)) {
-    return false;
-  }
-  const existing = fs.readFileSync(claudePath, 'utf-8').replace(/\r\n?/g, '\n');
-  const segment = moduleId.replace(/\//g, '-');
-  return existing.includes(`<!-- augx-include: .claude/rules/${segment}/ -->`);
 }

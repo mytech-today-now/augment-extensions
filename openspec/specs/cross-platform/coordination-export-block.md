@@ -65,7 +65,7 @@ Absence of the entire `export` block preserves current behavior exactly.
 | `targetPath` | `string` | Forward-slash path relative to project root, inside one of the per-tool conventional locations. |
 | `mode` | `enum` | `"symlink"` or `"copy"`. Recorded by the mirror hook based on what actually succeeded. |
 
-The `mirrors` block is written and maintained by the CLI; it should not be hand-edited. `augx unlink` removes a module's entire entry when cleanup completes.
+The `mirrors` block is written and maintained by the CLI; it should not be hand-edited. `augx unlink` removes a module's entire entry when every target is removed or already absent.
 
 ## Reader Behavior
 
@@ -87,10 +87,13 @@ Existing `.augment/coordination.json` files require no migration. The new keys a
 
 When `augx unlink <module>` is invoked, the CLI:
 
-1. Iterates `mirrors[<module>]`.
-2. Removes each tracked target file per the rules in `mirror-hook.md`.
-3. Deletes `mirrors[<module>]`.
-4. If `mirrors` becomes empty, deletes the `mirrors` key entirely to keep the file clean.
+1. Preflights every target recorded in `mirrors[<module>]` and any Claude include stub before mutation.
+2. Fails without changing linked-module config, targets, or ownership if a target has hand edits.
+3. Removes managed targets and updates ownership only after cleanup succeeds; commits `.augment/extensions.json` last.
+4. Rolls back earlier target and ownership changes on filesystem or persistence failure when possible, and reports any incomplete recovery with exact paths.
+5. Treats collection unlink as one operation across all linked members.
+
+When every target is removed or already absent, the CLI removes `mirrors[<module>]`. If no module entries remain, it removes the `mirrors` key. A hand-edited target prevents unlink, so its linked-module record and ownership entry remain together until the target is restored or removed.
 
 ## Interaction with `augx export`
 

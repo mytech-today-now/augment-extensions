@@ -57,6 +57,9 @@ describe('Unlink and Self-Remove Integration Tests', () => {
     mockPrompt.mockReset();
     mockGetInteractivePrompt.mockReset();
     mockGetInteractivePrompt.mockResolvedValue(interactivePrompt);
+    mockFs.mkdtempSync.mockReturnValue(path.join(process.cwd(), '.augment', '.unlink-test-temp'));
+    mockFs.renameSync.mockImplementation(() => undefined);
+    mockFs.rmSync.mockImplementation(() => undefined);
   });
 
   afterEach(() => {

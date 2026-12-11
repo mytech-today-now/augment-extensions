@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-11T02:27:03.146Z",
+  "lastUpdated": "2026-12-11T05:12:54.000Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -853,7 +853,8 @@
         "bd-xplat3-3",
         "bd-xplat3-4",
         "bd-ih26",
-        "bd-kwq6"
+        "bd-kwq6",
+        "bd-teir"
       ],
       "relatedRules": [
         "module-development.md",
@@ -866,7 +867,12 @@
         "cli/src/lib/mirror-coordination.ts",
         "cli/src/cli.ts",
         "tests/mirror-transaction.test.ts",
-        "tests/unit/modules/link-command.test.ts"
+        "tests/unit/modules/link-command.test.ts",
+        "cli/src/utils/extensions-config.ts",
+        "cli/src/commands/__tests__/unlink-self-remove.integration.test.ts",
+        "openspec/specs/cross-platform/mirror-hook.md",
+        "openspec/specs/cross-platform/coordination-export-block.md",
+        "openspec/specs/cross-platform/mirror-unlink/spec.md"
       ],
       "dependencies": [
         "cross-platform/export-command",
@@ -2778,6 +2784,38 @@
         "openspec/specs/coordination-manifest-persistence/spec.md"
       ],
       "dependencies": []
+    },
+    "cross-platform/mirror-unlink": {
+      "path": "openspec/specs/cross-platform/mirror-unlink/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-teir"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "cli/src/commands/unlink.ts",
+        "cli/src/lib/mirror-runner.ts",
+        "cli/src/lib/mirror-coordination.ts",
+        "cli/src/utils/extensions-config.ts",
+        "cli/src/commands/__tests__/unlink-self-remove.integration.test.ts",
+        "tests/mirror-transaction.test.ts",
+        "openspec/specs/cross-platform/mirror-hook.md",
+        "openspec/specs/cross-platform/coordination-export-block.md",
+        "openspec/specs/cross-platform/mirror-unlink/spec.md",
+        "openspec/changes/archive/2026-12-10-unlink-mirror-recovery/.openspec.yaml",
+        "openspec/changes/archive/2026-12-10-unlink-mirror-recovery/proposal.md",
+        "openspec/changes/archive/2026-12-10-unlink-mirror-recovery/design.md",
+        "openspec/changes/archive/2026-12-10-unlink-mirror-recovery/tasks.md",
+        "openspec/changes/archive/2026-12-10-unlink-mirror-recovery/specs/cross-platform/mirror-unlink/spec.md"
+      ],
+      "dependencies": [
+        "cross-platform/mirror-hook",
+        "cross-platform/coordination-export-block"
+      ]
     }
   },
   "tasks": {
@@ -7558,6 +7596,38 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-teir": {
+      "title": "Issue 09: make unlink mirror cleanup recoverable",
+      "status": "closed",
+      "relatedSpecs": [
+        "cross-platform/mirror-hook",
+        "cross-platform/mirror-unlink"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/unlink.ts",
+        "cli/src/lib/mirror-runner.ts",
+        "cli/src/lib/mirror-coordination.ts",
+        "cli/src/utils/extensions-config.ts",
+        "cli/src/commands/__tests__/unlink-self-remove.integration.test.ts",
+        "tests/mirror-transaction.test.ts",
+        "openspec/specs/cross-platform/mirror-hook.md",
+        "openspec/specs/cross-platform/coordination-export-block.md",
+        "openspec/specs/cross-platform/mirror-unlink/spec.md",
+        "openspec/changes/archive/2026-12-10-unlink-mirror-recovery/.openspec.yaml",
+        "openspec/changes/archive/2026-12-10-unlink-mirror-recovery/proposal.md",
+        "openspec/changes/archive/2026-12-10-unlink-mirror-recovery/design.md",
+        "openspec/changes/archive/2026-12-10-unlink-mirror-recovery/tasks.md",
+        "openspec/changes/archive/2026-12-10-unlink-mirror-recovery/specs/cross-platform/mirror-unlink/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -8936,10 +9006,12 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-m83j",
-        "bd-dhqc"
+        "bd-dhqc",
+        "bd-teir"
       ],
       "governedBy": [
-        "terminal-manager"
+        "terminal-manager",
+        "cross-platform/mirror-unlink"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -10674,7 +10746,8 @@
         "bd-pr6o",
         "bd-58d4",
         "bd-8h9e",
-        "bd-kwq6"
+        "bd-kwq6",
+        "bd-teir"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -10733,11 +10806,14 @@
         "coding-standards/lua",
         "coding-standards/vue",
         "coding-standards/nextjs",
-        "coordination-manifest-persistence"
+        "coordination-manifest-persistence",
+        "cross-platform/mirror-unlink"
       ],
       "rulesApplied": [
         "character-count-management.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -10960,15 +11036,18 @@
       "createdBy": "bd-modgui.13",
       "modifiedBy": [
         "bd-xplat3-4",
-        "bd-lluw"
+        "bd-lluw",
+        "bd-teir"
       ],
       "governedBy": [
         "cross-platform/mirror-hook",
-        "terminal-manager"
+        "terminal-manager",
+        "cross-platform/mirror-unlink"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/lib/source-hash.ts": {
@@ -11003,14 +11082,17 @@
       "createdBy": "bd-xplat3-2",
       "modifiedBy": [
         "bd-xplat3-3",
-        "bd-kwq6"
+        "bd-kwq6",
+        "bd-teir"
       ],
       "governedBy": [
-        "cross-platform/mirror-hook"
+        "cross-platform/mirror-hook",
+        "cross-platform/mirror-unlink"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/lib/mirror-coordination.ts": {
@@ -11018,12 +11100,14 @@
       "modifiedBy": [
         "bd-xplat3-3",
         "bd-vq3l",
-        "bd-kwq6"
+        "bd-kwq6",
+        "bd-teir"
       ],
       "governedBy": [
         "cross-platform/mirror-hook",
         "cross-platform/coordination-export-block",
-        "coordination-manifest-persistence"
+        "coordination-manifest-persistence",
+        "cross-platform/mirror-unlink"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11329,7 +11413,8 @@
         "bd-pr6o",
         "bd-58d4",
         "bd-8h9e",
-        "bd-kwq6"
+        "bd-kwq6",
+        "bd-teir"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11382,7 +11467,9 @@
         "coordination-manifest-persistence"
       ],
       "rulesApplied": [
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -22977,13 +23064,143 @@
     },
     "tests/mirror-transaction.test.ts": {
       "createdBy": "bd-kwq6",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-teir"
+      ],
       "governedBy": [
-        "cross-platform/mirror-hook"
+        "cross-platform/mirror-hook",
+        "cross-platform/mirror-unlink"
       ],
       "rulesApplied": [
         "no-em-dash.md",
         "augment-extensions-workflow.md",
+        "coordination-system.md",
+        "module-development.md"
+      ]
+    },
+    "cli/src/commands/__tests__/unlink-self-remove.integration.test.ts": {
+      "createdBy": "bd-teir",
+      "modifiedBy": [
+        "bd-teir"
+      ],
+      "governedBy": [
+        "cross-platform/mirror-unlink"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/cross-platform/mirror-hook.md": {
+      "createdBy": "bd-teir",
+      "modifiedBy": [
+        "bd-teir"
+      ],
+      "governedBy": [
+        "cross-platform/mirror-unlink"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/cross-platform/coordination-export-block.md": {
+      "createdBy": "bd-teir",
+      "modifiedBy": [
+        "bd-teir"
+      ],
+      "governedBy": [
+        "cross-platform/mirror-unlink"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/cross-platform/mirror-unlink/spec.md": {
+      "createdBy": "bd-teir",
+      "modifiedBy": [
+        "bd-teir"
+      ],
+      "governedBy": [
+        "cross-platform/mirror-unlink"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-unlink-mirror-recovery/.openspec.yaml": {
+      "createdBy": "bd-teir",
+      "modifiedBy": [
+        "bd-teir"
+      ],
+      "governedBy": [
+        "cross-platform/mirror-unlink"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-unlink-mirror-recovery/proposal.md": {
+      "createdBy": "bd-teir",
+      "modifiedBy": [
+        "bd-teir"
+      ],
+      "governedBy": [
+        "cross-platform/mirror-unlink"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-unlink-mirror-recovery/design.md": {
+      "createdBy": "bd-teir",
+      "modifiedBy": [
+        "bd-teir"
+      ],
+      "governedBy": [
+        "cross-platform/mirror-unlink"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-unlink-mirror-recovery/tasks.md": {
+      "createdBy": "bd-teir",
+      "modifiedBy": [
+        "bd-teir"
+      ],
+      "governedBy": [
+        "cross-platform/mirror-unlink"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-10-unlink-mirror-recovery/specs/cross-platform/mirror-unlink/spec.md": {
+      "createdBy": "bd-teir",
+      "modifiedBy": [
+        "bd-teir"
+      ],
+      "governedBy": [
+        "cross-platform/mirror-unlink"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     }

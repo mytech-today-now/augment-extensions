@@ -150,17 +150,24 @@ export function loadExtensionsConfig(projectRoot: string = process.cwd()): Loade
   }
 }
 
-function writePinnedConfigAtomically(configPath: string, config: ExtensionsConfig): void {
+function writeConfigAtomically(configPath: string, config: ExtensionsConfig): void {
   const configDir = path.dirname(configPath);
   if (!fs.existsSync(configDir)) {
     fs.mkdirSync(configDir, { recursive: true });
+  }
+
+  let mode = 0o666;
+  try {
+    mode = fs.statSync(configPath).mode & 0o777;
+  } catch {
+    // Use the normal umask-derived mode for a new config file.
   }
 
   const temporaryDirectory = fs.mkdtempSync(path.join(configDir, '.extensions-pin-'));
   const temporaryPath = path.join(temporaryDirectory, path.basename(configPath));
 
   try {
-    fs.writeFileSync(temporaryPath, JSON.stringify(config, null, 2), 'utf-8');
+    fs.writeFileSync(temporaryPath, JSON.stringify(config, null, 2), { encoding: 'utf-8', mode });
     fs.renameSync(temporaryPath, configPath);
   } catch (error) {
     try {
@@ -176,6 +183,11 @@ function writePinnedConfigAtomically(configPath: string, config: ExtensionsConfi
   } catch {
     // The config is committed; a leftover empty temporary directory is harmless.
   }
+}
+
+/** Atomically replace `.augment/extensions.json`, preserving the old file on failure. */
+export function writeExtensionsConfigAtomically(projectRoot: string, config: ExtensionsConfig): void {
+  writeConfigAtomically(getExtensionsConfigPath(projectRoot), config);
 }
 
 export function writeExtensionsConfig(projectRoot: string, config: ExtensionsConfig): void {
@@ -220,5 +232,5 @@ export function pinModuleVersion(
     });
   }
 
-  writePinnedConfigAtomically(configPath, config);
+  writeConfigAtomically(configPath, config);
 }

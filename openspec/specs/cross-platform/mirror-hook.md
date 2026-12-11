@@ -75,14 +75,14 @@ This guarantees that re-running `augx link` after the module's rule files have b
 
 ## Unlink Cleanup
 
-`augx unlink <module>` reads `.augment/coordination.json.mirrors[<moduleId>]` and, for each tracked entry:
+`augx unlink <module>` reads `.augment/coordination.json.mirrors[<moduleId>]` and preflights every tracked target and Claude include stub before changing files.
 
-1. If the target file is a symlink pointing to the recorded source, delete it.
-2. If the target file is a copy whose content matches the recorded source hash, delete it.
-3. If the target file has been hand-edited (content hash differs from the recorded one), leave it in place and emit a warning. Do NOT silently destroy user edits.
-4. Remove the entire `mirrors[<moduleId>]` entry from the coordination manifest once all reachable targets are processed.
+1. If any target is hand-edited, including a copy whose content differs from its recorded digest or a symlink that no longer points to its recorded source, preserve it and fail without changing targets, linked-module configuration, or ownership records. Report each conflicting path.
+2. If preflight succeeds, remove symlinks that point to their recorded source and copies that match their recorded digest. Missing targets are already clean.
+3. Update mirror ownership and `.augment/extensions.json` as one recoverable operation. Remove ownership entries only after target cleanup succeeds. If a cleanup or save fails, restore earlier target changes and leave linked-module configuration and ownership unchanged when possible.
+4. If rollback itself fails, preserve changed content, save a recovery record under `.augment/mirror-recovery/` when possible, and report the affected paths and recovery instructions.
 
-For `claude-code`, `augx unlink` also removes the `<!-- augx-include: .claude/rules/<module>/ -->` stub from `CLAUDE.md` if present.
+For `claude-code`, `augx unlink` removes the `<!-- augx-include: .claude/rules/<module>/ -->` stub from `CLAUDE.md` inside the same rollback boundary. Collection unlink preflights and commits every linked member as one operation; a failure at any member leaves the collection linked when rollback succeeds.
 
 ## Cross-Platform Behavior
 

@@ -102,21 +102,39 @@ export async function executeHelp(
   // Strategy 1: `command --help`
   const executable = commandParts[0];
   const commandArgs = commandParts.slice(1);
-  const result = await tryExec(executable, [...commandArgs, helpFlag], timeout, maxOutputBytes);
+  let failedProbe: CommandCaptureError | undefined;
+  const tryProbe = async (args: string[]): Promise<string | null> => {
+    try {
+      return await tryExec(executable, args, timeout, maxOutputBytes);
+    } catch (error: unknown) {
+      if (
+        error instanceof CommandCaptureError &&
+        (error.stage === 'exit' || error.stage === 'empty-output')
+      ) {
+        failedProbe = error;
+        return null;
+      }
+      throw error;
+    }
+  };
+
+  const result = await tryProbe([...commandArgs, helpFlag]);
   if (result !== null) return result;
 
   // Strategy 2: For Cobra-style CLIs, try `<root> help <subcommand...>`
   // e.g., "bd blocked --help" → "bd help blocked"
   if (commandArgs.length > 0) {
-    const fallback = await tryExec(executable, ['help', ...commandArgs], timeout, maxOutputBytes);
+    const fallback = await tryProbe(['help', ...commandArgs]);
     if (fallback !== null) return fallback;
   }
 
+  if (failedProbe) throw failedProbe;
   throw new CommandCaptureError('spawn', executable);
 }
 
 /**
- * Try executing a command and return its output, or null on failure.
+ * Try executing a command and return its output, or null when it cannot be launched.
+ * Nonzero, signaled, empty, timed out, and over-limit probes remain failures.
  */
 async function tryExec(
   command: string,
@@ -125,8 +143,19 @@ async function tryExec(
   maxOutputBytes: number
 ): Promise<string | null> {
   try {
-    const { stdout, stderr } = await captureCommand(command, args, { timeout, maxOutputBytes });
-    return stdout || stderr || '';
+    const { stdout, stderr, status, signal } = await captureCommand(command, args, { timeout, maxOutputBytes });
+
+    // None of the supported help tools has a declared nonzero-exit exception.
+    if (status !== 0 || signal !== null) {
+      throw new CommandCaptureError('exit', command, undefined, { status, signal });
+    }
+
+    const output = stdout || stderr || '';
+    if (!output.trim()) {
+      throw new CommandCaptureError('empty-output', command);
+    }
+
+    return output;
   } catch (error) {
     if (error instanceof CommandCaptureError && error.stage === 'spawn') return null;
     throw error;

@@ -26,23 +26,40 @@ export const DEFAULT_CAPTURE_MAX_OUTPUT_BYTES = 256 * 1024;
 
 const CAPTURE_KILL_GRACE_MS = 100;
 
-export type CommandCaptureFailureStage = 'spawn' | 'timeout' | 'output-limit';
+export type CommandCaptureFailureStage =
+  | 'spawn'
+  | 'timeout'
+  | 'output-limit'
+  | 'exit'
+  | 'empty-output';
 
 export class CommandCaptureError extends Error {
   readonly stage: CommandCaptureFailureStage;
   readonly executable: string;
   readonly capturedOutputBytes?: number;
+  readonly status?: number | null;
+  readonly signal?: NodeJS.Signals | null;
 
   constructor(
     stage: CommandCaptureFailureStage,
     executable: string,
-    capturedOutputBytes?: number
+    capturedOutputBytes?: number,
+    exit?: Pick<CapturedCommandResult, 'status' | 'signal'>
   ) {
+    const exitDetail = exit?.signal
+      ? ` after signal ${exit.signal}`
+      : exit?.status !== null && exit?.status !== undefined
+        ? ` with status ${exit.status}`
+        : '';
     const message = stage === 'output-limit'
       ? 'Command help exceeded the output limit; existing help was retained.'
       : stage === 'timeout'
         ? 'Command help timed out; existing help was retained.'
-        : `Command spawn failed for executable "${executable}".`;
+        : stage === 'exit'
+          ? `Command help probe did not exit successfully${exitDetail}; existing help was retained.`
+          : stage === 'empty-output'
+            ? 'Command help probe returned no output; existing help was retained.'
+            : `Command spawn failed for executable "${executable}".`;
 
     super(message);
     this.name = 'CommandCaptureError';
@@ -50,6 +67,10 @@ export class CommandCaptureError extends Error {
     this.executable = executable;
     if (capturedOutputBytes !== undefined) {
       this.capturedOutputBytes = capturedOutputBytes;
+    }
+    if (exit !== undefined) {
+      this.status = exit.status;
+      this.signal = exit.signal;
     }
   }
 }

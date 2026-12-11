@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-11T14:32:44.619Z",
+  "lastUpdated": "2026-12-11T15:11:18.657Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -7761,6 +7761,19 @@
         "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/tasks.md"
       ],
       "dependencies": []
+    },
+    "bd-uf52": {
+      "title": "Reject unsuccessful command-help probes (Issue 12)",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [
+        "cli/src/utils/process.ts",
+        "cli/src/utils/extractCommandHelp.ts",
+        "cli/src/utils/__tests__/extractCommandHelp.test.ts",
+        ".augment/coordination.json"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -10898,7 +10911,8 @@
         "bd-2k3t",
         "bd-n5le",
         "bd-7n3j",
-        "bd-cdas"
+        "bd-cdas",
+        "bd-uf52"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11980,7 +11994,8 @@
       "modifiedBy": [
         "bd-6dd52bd3",
         "bd-9sta",
-        "bd-in7s"
+        "bd-in7s",
+        "bd-uf52"
       ],
       "governedBy": [
         "testing/functional-tests",
@@ -13163,7 +13178,8 @@
       "createdBy": "bd-9sta",
       "modifiedBy": [
         "bd-9sta",
-        "bd-in7s"
+        "bd-in7s",
+        "bd-uf52"
       ],
       "governedBy": [
         "portable-cli-process-execution",
@@ -23529,6 +23545,20 @@
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/utils/__tests__/extractCommandHelp.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-uf52"
+      ],
+      "governedBy": [
+        "bounded-command-help-capture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     }

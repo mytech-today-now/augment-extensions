@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-11T05:17:58.000Z",
+  "lastUpdated": "2026-12-11T05:31:29.000Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -138,7 +138,8 @@
         "bd-cawe",
         "bd-min2",
         "bd-xv4l",
-        "bd-2k3t"
+        "bd-2k3t",
+        "bd-n5le"
       ],
       "relatedRules": [
         "module-development.md",
@@ -7648,6 +7649,23 @@
         "package-lock.json"
       ],
       "dependencies": []
+    },
+    "bd-n5le": {
+      "title": "Document changes since npm v3.10.0 in README",
+      "status": "closed",
+      "relatedSpecs": [
+        "cli-version"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -10769,7 +10787,8 @@
         "bd-8h9e",
         "bd-kwq6",
         "bd-teir",
-        "bd-2k3t"
+        "bd-2k3t",
+        "bd-n5le"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11439,7 +11458,8 @@
         "bd-8h9e",
         "bd-kwq6",
         "bd-teir",
-        "bd-2k3t"
+        "bd-2k3t",
+        "bd-n5le"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11546,7 +11566,8 @@
         "bd-htsp",
         "bd-min2",
         "bd-w1u9",
-        "bd-4jju"
+        "bd-4jju",
+        "bd-n5le"
       ],
       "governedBy": [
         "augment-extensions/spec",

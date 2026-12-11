@@ -2,7 +2,7 @@
 
 **Reusable, versioned AI coding guidance for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot.**
 
-[![Version](https://img.shields.io/badge/version-3.10.0-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.10.1-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
@@ -14,12 +14,14 @@ Use `augx` to find modules, link them into projects, mirror individual modules i
 
 Four module categories exist:
 
-- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, TypeScript.
+- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, TypeScript, Vue.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: AI Development, API Design, Database, Design (color), MCP, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
 - **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.
 
-Workspace version: **3.10.0**. Since the npm-published **3.9.0** package (source commit `0c31cd2`), this version adds the Provider Hub web-page style catalog to the visual-design module and includes a prompt for expanding it. See [What's New in 3.10.0](#whats-new-in-3100) for details and [Changes Through npm v3.9.0](#changes-through-npm-v390) for the previous package overview.
+Augx automatically refreshes relevant linked module guidance on each prompt and after compaction in Codex and Claude Code.
+
+Workspace version: **3.10.1**. The latest npm package, [**3.10.0**](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.0), was published from source commit [7584d63](https://github.com/mytech-today-now/augment-extensions/commit/7584d63aeb7db7d6941fe3f0bfdbc47d779ea660). This README summarizes the changes since that baseline in [Changes Since npm v3.10.0](#changes-since-npm-v3100). See [What's New in 3.10.0](#whats-new-in-3100) and [Changes Through npm v3.9.0](#changes-through-npm-v390) for earlier release history.
 
 The main-branch workflow plans a release for each unreleased commit and publishes its GitHub Release only after the exact candidate passes validation. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).
 
@@ -30,6 +32,7 @@ The main-branch workflow plans a release for each unreleased commit and publishe
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
+- [Changes Since npm v3.10.0](#changes-since-npm-v3100)
 - [What's New in 3.10.0](#whats-new-in-3100)
 - [Changes Through npm v3.9.0](#changes-through-npm-v390)
 - [What's New in 3.9.0](#whats-new-in-390)
@@ -204,6 +207,33 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
 
+## Changes Since npm v3.10.0
+
+The latest published npm package is [3.10.0](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.0), built from source commit [7584d63](https://github.com/mytech-today-now/augment-extensions/commit/7584d63aeb7db7d6941fe3f0bfdbc47d779ea660). The current workspace version is `3.10.1`; the following summarizes the changes in this checkout after that published baseline.
+
+### New coding standards
+
+- [**Vue Coding Standards**](augment-extensions/coding-standards/vue/README.md) add project-agnostic guidance for Vue single-file components, reactivity, lifecycle, state, accessibility, security, rendering, and hydration.
+- [**Next.js Coding Standards**](augment-extensions/coding-standards/nextjs/README.md) cover App Router and Pages Router boundaries, server and client components, rendering, data and caching, route handling, security, accessibility, and performance.
+
+### Automatic chat context refresh
+
+Codex and Claude Code integrations now select relevant linked rule files for each user prompt and restore saved module selections after compaction or resume. They reread current local rules without fetching module updates or storing prompt text, transcripts, or rule contents. See [Automatic Rule Refresh in Chat](#automatic-rule-refresh-in-chat).
+
+### Safer CLI and MCP behavior
+
+- **MCP environment secrets:** stdio `--env` values can use full `${NAME}` references, which Augx resolves from the parent process environment immediately before launch. Literal values require the explicit `--allow-plaintext-env` option. Diagnostics redact resolved values, and saved MCP configuration uses owner-only permissions on POSIX systems.
+- **Pinned module configuration:** pin operations validate the existing `.augment/extensions.json` and fail without replacing malformed or invalid configuration. Pin updates use an atomic file replacement.
+- **Mirrors:** `augx link --mirror` validates options before changing targets and treats multiple targets as one recoverable operation. Unlink preflights targets and Claude Code include stubs, preserves hand-edited targets, and rolls back single-module or collection cleanup when filesystem, mirror-manifest, or linked-config persistence fails. Incomplete rollbacks report recovery steps.
+
+### Coordination reliability
+
+Coordination manifest updates are serialized and saved atomically while preserving unrelated data. Beads task updates use the same shared manifest writer. OpenSpec sync refreshes all derived fields and marks archived specs or removes stale records when their source files disappear.
+
+### Repository report
+
+The repository also gained a dated [reliability and security pre-mortem report](ai-prompts/pre-mortem-2026-12-10-11-38-27.html). It is a repository review artifact, separate from the installed CLI and modules.
+
 ## What's New in 3.10.0
 
 - **Provider Hub web-page style catalog** adds typed style entries to the `visual-design` module. Each entry records pinned stylesheet sources, custom-property tokens, typography, interaction states, mode overrides, and interpreted design guidance. The API can list all entries or look them up by stable ID using strict, case-insensitive matching.
@@ -211,7 +241,7 @@ Link only the modules you need. Run `augx gui` to browse modules, inspect their 
 
 ## Changes Through npm v3.9.0
 
-This cumulative overview covers the main user-facing changes included in the npm v3.9.0 package, built from source commit `0c31cd2`. Those changes were added after the v3.7.3 tag; see [What's New in 3.10.0](#whats-new-in-3100) for changes after the npm v3.9.0 baseline.
+This cumulative overview covers the main user-facing changes included in the npm v3.9.0 package, built from source commit `0c31cd2`. Those changes were added after the v3.7.3 tag. [What's New in 3.10.0](#whats-new-in-3100) covers the next release delta; [Changes Since npm v3.10.0](#changes-since-npm-v3100) covers subsequent workspace changes.
 
 ### New coding standards and domain guidance
 
@@ -381,7 +411,7 @@ A module is a directory under `augment-extensions/` with a `module.json` manifes
 
 Four module categories exist:
 
-- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, Go, Google Cloud, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, TypeScript.
+- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, TypeScript, Vue.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), MCP, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
 - **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.
@@ -402,7 +432,7 @@ The [Google Cloud Coding Standards](augment-extensions/coding-standards/google-c
 
 The [Apache Cordova Coding Standards](augment-extensions/coding-standards/cordova/README.md) module provides project-agnostic guidance for Cordova CLI workflows, platform compatibility, bridge and lifecycle behavior, plugins and permissions, WebView content security, testing and diagnostics, and signing. Cordova is a cross-platform framework, not a source language; pair it with the standards for the app's JavaScript or TypeScript code. Search Apache Cordova, Cordova, cordova-android, cordova-ios, or cordova-browser in `augx gui`, or link `coding-standards/cordova`. Static examples need no Cordova CLI, SDK, credentials, or device.
 
-The [Django](augment-extensions/coding-standards/django/README.md), [Fortran](augment-extensions/coding-standards/fortran/README.md), [Java](augment-extensions/coding-standards/java/README.md), [Jest](augment-extensions/coding-standards/jest/README.md), [Playwright](augment-extensions/coding-standards/playwright/README.md), [Spring](augment-extensions/coding-standards/spring/README.md), and [Swift](augment-extensions/coding-standards/swift/README.md) standards are also independently discoverable. All fourteen (`aws`, `azure`, `cordova`, `google-cloud`, `cpp`, `csharp`, `django`, `fortran`, `java`, `jest`, `playwright`, `rust`, `spring`, and `swift`) can be searched, inspected, selected, and linked independently in `augx gui`; you can also link any of them with `augx link coding-standards/<name>`.
+The [Django](augment-extensions/coding-standards/django/README.md), [Fortran](augment-extensions/coding-standards/fortran/README.md), [Java](augment-extensions/coding-standards/java/README.md), [Jest](augment-extensions/coding-standards/jest/README.md), [Next.js](augment-extensions/coding-standards/nextjs/README.md), [Playwright](augment-extensions/coding-standards/playwright/README.md), [Spring](augment-extensions/coding-standards/spring/README.md), [Swift](augment-extensions/coding-standards/swift/README.md), and [Vue](augment-extensions/coding-standards/vue/README.md) standards are also independently discoverable. All sixteen (`aws`, `azure`, `cordova`, `cpp`, `csharp`, `django`, `fortran`, `google-cloud`, `java`, `jest`, `nextjs`, `playwright`, `rust`, `spring`, `swift`, and `vue`) can be searched, inspected, selected, and linked independently in `augx gui`; you can also link any of them with `augx link coding-standards/<name>`.
 
 The [Decision Layer workflow](augment-extensions/workflows/decision-layer/README.md) adds an optional TypeSafe integration with project-local software setup, eleven typed decision capabilities, bounded local workers, independent artifact verification, recovery, and labeled evaluation. Link it with `augx link workflows/decision-layer` and explicitly run setup. To enable selective native chat judgments once, use `augx decision setup --host codex --automatic --requests 6` (or `--host claude-code`) after reviewing the dry-run and public-data consent. Restart and trust/approve the project in the host. Saved runtime policy controls requests; ordinary discovery and static exports do not activate it. See the module guide for exact host support, fixtures, verification gaps, limits and removal.
 
@@ -415,7 +445,7 @@ augx context setup --host all
 augx context status
 ```
 
-This adds project lifecycle hooks to `.codex/hooks.json` and `.claude/settings.json`. Trust the Codex project configuration and review its hook, or approve the Claude Code project settings when prompted. Each user prompt is evaluated against linked module metadata, rule headings, referenced rule paths, and supported source paths. All fourteen coding standards described above are eligible for automatic selection when linked and relevant. Matching current rule files are reread and injected with their canonical module ID, version, source path, and SHA-256 hash. After compaction or resume, the saved module IDs are refreshed before the next model request. This context matcher is separate from the optional Jev / TypeSafe Decision Layer workflow.
+This adds project lifecycle hooks to `.codex/hooks.json` and `.claude/settings.json`. Trust the Codex project configuration and review its hook, or approve the Claude Code project settings when prompted. Each user prompt is evaluated against linked module metadata, rule headings, referenced rule paths, and supported source paths. All sixteen coding standards described above are eligible for automatic selection when linked and relevant. Matching current rule files are reread and injected with their canonical module ID, version, source path, and SHA-256 hash. After compaction or resume, the saved module IDs are refreshed before the next model request. This context matcher is separate from the optional Jev / TypeSafe Decision Layer workflow.
 
 In this repository, these generated hook files stay local and are excluded from Git because their commands contain absolute executable and checkout paths. Run setup in each checkout and rerun it after moving the checkout or changing the Node.js installation. Keep shared host configuration in separately maintained files.
 
@@ -1327,7 +1357,7 @@ The curated root index is `modules.md`. The generated CLI catalog is `cli/MODULE
 
 ### coding-standards
 
-`aws`, `azure`, `bash`, `c`, `cordova`, `cpp`, `csharp`, `css`, `django`, `fortran`, `go`, `google-cloud`, `html`, `html-css-js`, `java`, `jest`, `js`, `perl`, `php`, `playwright`, `powershell`, `python`, `python-ml-ai`, `q`, `react`, `rust`, `spring`, `sql`, `swift`, `typescript`.
+`aws`, `azure`, `bash`, `c`, `cordova`, `cpp`, `csharp`, `css`, `django`, `fortran`, `go`, `google-cloud`, `html`, `html-css-js`, `java`, `jest`, `js`, `nextjs`, `perl`, `php`, `playwright`, `powershell`, `python`, `python-ml-ai`, `q`, `react`, `rust`, `spring`, `sql`, `swift`, `typescript`, `vue`.
 
 The [Playwright Testing Standards](augment-extensions/coding-standards/playwright/README.md) module covers TypeScript and JavaScript browser/API tests, selectors, fixtures, authentication, browser projects, CI and debugging, with runnable local examples. Link `coding-standards/playwright` or find it in `augx gui` by searching `playwright`, `e2e`, or `web-first-assertions`.
 

@@ -3,12 +3,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TestEnvironment } from '../../helpers/test-env';
 import {
   loadExtensionsConfig,
-  pinModuleVersion
+  pinModuleVersion,
+  writeExtensionsConfig
 } from '@cli/utils/extensions-config';
 
 const fsFailureState = vi.hoisted(() => ({
   failReadPath: null as string | null,
   failTemporaryWrite: false,
+  failConfigWritePath: null as string | null,
   failRename: false
 }));
 
@@ -24,7 +26,21 @@ vi.mock('fs', async () => {
       return actual.readFileSync(filePath, ...args);
     }) as typeof actual.readFileSync,
     writeFileSync: ((filePath: any, ...args: any[]) => {
-      if (fsFailureState.failTemporaryWrite && String(filePath).includes('.extensions-pin-')) {
+      const resolvedPath = String(filePath).replace(/\\/g, '/');
+      const pathParts = resolvedPath.split('/');
+      const parentDirectoryName = pathParts[pathParts.length - 2] ?? '';
+      const isExtensionsConfigTemporary =
+        pathParts[pathParts.length - 1] === 'extensions.json' && parentDirectoryName.startsWith('.extensions-');
+      const targetPath = isExtensionsConfigTemporary
+        ? `${pathParts.slice(0, -2).join('/')}/extensions.json`
+        : resolvedPath;
+      const configuredTarget = fsFailureState.failConfigWritePath?.replace(/\\/g, '/');
+      if (
+        (fsFailureState.failTemporaryWrite && isExtensionsConfigTemporary) ||
+        (fsFailureState.failConfigWritePath !== null &&
+          configuredTarget === targetPath)
+      ) {
+        actual.writeFileSync(filePath, '{"partial":', 'utf-8');
         throw new Error('simulated temporary write failure');
       }
       return actual.writeFileSync(filePath, ...args);
@@ -42,6 +58,7 @@ describe('extensions config pin persistence', () => {
   beforeEach(async () => {
     fsFailureState.failReadPath = null;
     fsFailureState.failTemporaryWrite = false;
+    fsFailureState.failConfigWritePath = null;
     fsFailureState.failRename = false;
     testEnv = new TestEnvironment();
     await testEnv.setup();
@@ -50,6 +67,7 @@ describe('extensions config pin persistence', () => {
   afterEach(async () => {
     fsFailureState.failReadPath = null;
     fsFailureState.failTemporaryWrite = false;
+    fsFailureState.failConfigWritePath = null;
     fsFailureState.failRename = false;
     await testEnv.cleanup();
   });
@@ -137,7 +155,7 @@ describe('extensions config pin persistence', () => {
       .toThrow('simulated atomic save failure');
     fsFailureState.failRename = false;
     expect(fs.readFileSync(project.configPath, 'utf8')).toBe(originalBytes);
-    expect(fs.readdirSync(project.augmentDir).filter((name) => name.startsWith('.extensions-pin-'))).toEqual([]);
+    expect(fs.readdirSync(project.augmentDir).filter((name) => name.startsWith('.extensions-config-'))).toEqual([]);
   });
 
   it('preserves original bytes when writing the temporary config fails', async () => {
@@ -150,7 +168,59 @@ describe('extensions config pin persistence', () => {
       .toThrow('simulated temporary write failure');
     fsFailureState.failTemporaryWrite = false;
     expect(fs.readFileSync(project.configPath, 'utf8')).toBe(originalBytes);
-    expect(fs.readdirSync(project.augmentDir).filter((name) => name.startsWith('.extensions-pin-'))).toEqual([]);
+    expect(fs.readdirSync(project.augmentDir).filter((name) => name.startsWith('.extensions-config-'))).toEqual([]);
+  });
+
+  it('preserves the previous manifest when the shared writer partially writes before failing', async () => {
+    const project = await testEnv.createProject();
+    const originalBytes = '{"version":"1.0.0","modules":[],"customRoot":{"keep":true}}';
+    await fs.promises.writeFile(project.configPath, originalBytes);
+    fsFailureState.failConfigWritePath = project.configPath;
+
+    expect(() => writeExtensionsConfig(project.path, {
+      version: '2.0.0',
+      modules: [],
+      customRoot: { keep: false }
+    })).toThrow('simulated temporary write failure');
+
+    fsFailureState.failConfigWritePath = null;
+    expect(fs.readFileSync(project.configPath, 'utf8')).toBe(originalBytes);
+    expect(fs.readdirSync(project.augmentDir).filter((name) => name.startsWith('.extensions-config-'))).toEqual([]);
+  });
+
+  it('atomically replaces an existing manifest on Windows and POSIX while preserving custom keys and mode', async () => {
+    const project = await testEnv.createProject();
+    const customConfig = {
+      version: '1.0.0',
+      customRoot: { keep: true },
+      modules: [{ name: 'coding-standards/typescript', version: '5.0.0', customModule: 'keep' }]
+    };
+    await fs.promises.writeFile(project.configPath, '{"modules":[]}');
+    if (process.platform !== 'win32') fs.chmodSync(project.configPath, 0o640);
+
+    writeExtensionsConfig(project.path, customConfig);
+
+    expect(JSON.parse(fs.readFileSync(project.configPath, 'utf8'))).toEqual(customConfig);
+    if (process.platform !== 'win32') {
+      expect(fs.statSync(project.configPath).mode & 0o777).toBe(0o640);
+    }
+  });
+
+  it('keeps a read-only manifest intact when Windows rejects atomic replacement', async () => {
+    if (process.platform !== 'win32') return;
+
+    const project = await testEnv.createProject();
+    const originalBytes = '{"version":"1.0.0","modules":[]}';
+    await fs.promises.writeFile(project.configPath, originalBytes);
+    fs.chmodSync(project.configPath, 0o444);
+
+    expect(() => writeExtensionsConfig(project.path, { version: '2.0.0', modules: [] }))
+      .toThrow(/EPERM|permission|operation not permitted/i);
+
+    expect(fs.readFileSync(project.configPath, 'utf8')).toBe(originalBytes);
+    expect(fs.statSync(project.configPath).mode & 0o777).toBe(0o444);
+    expect(fs.readdirSync(project.augmentDir).filter((name) => name.startsWith('.extensions-config-'))).toEqual([]);
+    fs.chmodSync(project.configPath, 0o666);
   });
 
   it('returns invalid when a root value is not an object', async () => {

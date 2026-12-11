@@ -3,7 +3,12 @@ import { randomBytes } from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
 import { findModule } from '../utils/module-system';
-import { loadExtensionsConfig, resolveExtensionsProjectRoot } from '../utils/extensions-config';
+import {
+  loadExtensionsConfig,
+  resolveExtensionsProjectRoot,
+  writeExtensionsConfigAtomically,
+  writeExtensionsConfigContentsAtomically
+} from '../utils/extensions-config';
 import { resolveSingleModule } from '../lib/module-resolver';
 import {
   mirrorModule,
@@ -121,40 +126,14 @@ function validatedExportBlock(manifest: unknown): ExportBlock | undefined {
 }
 
 function writeLinkedModulesConfig(
-  configPath: string,
+  projectRoot: string,
   config: any,
   moduleFullName: string,
   action: 'link' | 'update'
 ): void {
-  const tempPath = `${configPath}.augx-${process.pid}-${randomBytes(6).toString('hex')}.tmp`;
-  const backupPath = `${configPath}.augx-${process.pid}-${randomBytes(6).toString('hex')}.bak`;
-  let movedExisting = false;
   try {
-    const existing = fs.lstatSync(configPath);
-    if (existing.isSymbolicLink() || !existing.isFile()) {
-      throw new Error('linked-module config is not a regular file');
-    }
-    fs.writeFileSync(tempPath, JSON.stringify(config, null, 2), {
-      encoding: 'utf-8',
-      mode: existing.mode & 0o777,
-    });
-    fs.renameSync(configPath, backupPath);
-    movedExisting = true;
-    fs.renameSync(tempPath, configPath);
-    try {
-      fs.unlinkSync(backupPath);
-    } catch {
-      // The new config is committed; a temporary backup can be cleaned later.
-    }
+    writeExtensionsConfigAtomically(projectRoot, config);
   } catch (error) {
-    try {
-      if (fs.existsSync(tempPath)) fs.unlinkSync(tempPath);
-      if (movedExisting && !fs.existsSync(configPath) && fs.existsSync(backupPath)) {
-        fs.renameSync(backupPath, configPath);
-      }
-    } catch {
-      // The caller performs a second guarded restoration from its snapshot.
-    }
     const details = error instanceof Error ? error.message : String(error);
     throw new Error(`Unable to ${action} module ${moduleFullName}: ${details}`);
   }
@@ -170,7 +149,7 @@ function restoreLinkedModulesConfigIfExpected(
     if (current === previousText) return true;
     if (current !== expectedText) return false;
   }
-  fs.writeFileSync(configPath, previousText, 'utf-8');
+  writeExtensionsConfigContentsAtomically(configPath, previousText);
   return true;
 }
 
@@ -263,7 +242,7 @@ export async function linkModule(
 
     if (mirrorChoice.length === 0) {
       if (configAction) {
-        writeLinkedModulesConfig(configPath, config, module.fullName, configAction);
+        writeLinkedModulesConfig(projectRoot, config, module.fullName, configAction);
         console.log(chalk.green(configSuccessMessage));
       }
       console.log(chalk.gray(`\nUse "augx show ${module.fullName}" to view module details`));
@@ -296,7 +275,7 @@ export async function linkModule(
         try {
           if (configAction) {
             configWriteAttempted = true;
-            writeLinkedModulesConfig(configPath, config, module.fullName, configAction);
+            writeLinkedModulesConfig(projectRoot, config, module.fullName, configAction);
           }
           manifestWriteAttempted = true;
           persistMirrorEntriesIfCurrent(

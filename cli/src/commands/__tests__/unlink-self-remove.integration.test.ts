@@ -57,7 +57,12 @@ describe('Unlink and Self-Remove Integration Tests', () => {
     mockPrompt.mockReset();
     mockGetInteractivePrompt.mockReset();
     mockGetInteractivePrompt.mockResolvedValue(interactivePrompt);
-    mockFs.mkdtempSync.mockReturnValue(path.join(process.cwd(), '.augment', '.unlink-test-temp'));
+    mockFs.lstatSync.mockReturnValue({
+      mode: 0o666,
+      isSymbolicLink: () => false,
+      isFile: () => true
+    } as any);
+    mockFs.mkdtempSync.mockImplementation(prefix => `${prefix}test`);
     mockFs.renameSync.mockImplementation(() => undefined);
     mockFs.rmSync.mockImplementation(() => undefined);
   });
@@ -316,7 +321,12 @@ describe('Unlink and Self-Remove Integration Tests', () => {
       await selfRemoveCommand({ force: true });
 
       expect(mockFs.writeFileSync).toHaveBeenCalled();
-      const configWrite = mockFs.writeFileSync.mock.calls.find(call => call[0] === augmentConfigPath);
+      const configWrite = mockFs.writeFileSync.mock.calls.find(call => {
+        const filePath = path.normalize(String(call[0]));
+        return path.basename(filePath) === 'extensions.json' &&
+          path.basename(path.dirname(filePath)).startsWith('.extensions-config-') &&
+          path.dirname(path.dirname(filePath)) === path.dirname(augmentConfigPath);
+      });
       expect(configWrite).toBeDefined();
       const writtenConfig = JSON.parse(configWrite![1] as string);
       expect(writtenConfig.modules).toHaveLength(0);

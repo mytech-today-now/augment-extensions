@@ -3,7 +3,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import {
   getExtensionsConfigPath,
-  resolveExtensionsProjectRoot
+  resolveExtensionsProjectRoot,
+  writeExtensionsConfigAtomically
 } from '../utils/extensions-config';
 import { getInteractivePrompt, type InteractivePrompt } from '../utils/interactive-prompt';
 
@@ -165,7 +166,7 @@ export async function selfRemoveCommand(options: SelfRemoveOptions = {}): Promis
     const originalModules = Array.isArray(config.modules) ? [...config.modules] : [];
     config.modules = [];
 
-    fs.writeFileSync(extensionsConfigPath, JSON.stringify(config, null, 2));
+    writeExtensionsConfigAtomically(projectRoot, config);
     console.log(
       chalk.green(
         `✓ Removed ${originalModules.length} linked module record(s) from ${AUGMENT_EXTENSIONS_CONFIG_RELATIVE_PATH}`

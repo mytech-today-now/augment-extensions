@@ -372,6 +372,39 @@ describe('mirrorModule multi-target rollback', () => {
     for (const target of targets) expect(fs.existsSync(target)).toBe(false);
   });
 
+  it('preserves linked config when link persistence partially writes then fails', async () => {
+    const augmentDir = path.join(tmp, '.augment');
+    fs.mkdirSync(augmentDir, { recursive: true });
+    const configPath = path.join(augmentDir, 'extensions.json');
+    const originalConfig = '{\n  "version": "1.0.0",\n  "modules": []\n}\n';
+    fs.writeFileSync(configPath, originalConfig, 'utf-8');
+    const coordinationPath = path.join(augmentDir, 'coordination.json');
+    const originalCoordination = '{\n  "sentinel": "preserve"\n}\n';
+    fs.writeFileSync(coordinationPath, originalCoordination, 'utf-8');
+    let injected = false;
+    vi.mocked(fs.writeFileSync).mockImplementation(((filePath, ...args) => {
+      const candidate = String(filePath);
+      if (
+        !injected &&
+        path.basename(candidate) === 'extensions.json' &&
+        path.basename(path.dirname(candidate)).startsWith('.extensions-config-')
+      ) {
+        injected = true;
+        realFs.writeFileSync(filePath as never, '{"partial":', 'utf-8');
+        throw injectedIoError();
+      }
+      return realFs.writeFileSync(filePath as never, ...args as never[]);
+    }) as typeof fs.writeFileSync);
+
+    await expect(linkModule(LINK_MODULE_ID, { mirror: 'windsurf' }, tmp)).rejects.toThrow(/injected/);
+
+    expect(injected).toBe(true);
+    expect(fs.readFileSync(configPath, 'utf-8')).toBe(originalConfig);
+    expect(fs.readFileSync(coordinationPath, 'utf-8')).toBe(originalCoordination);
+    expect(fs.readdirSync(augmentDir).filter((name) => name.startsWith('.extensions-config-'))).toEqual([]);
+    expect(fs.existsSync(generatedTargetFor(LINK_MODULE_ID, 'windsurf'))).toBe(false);
+  });
+
   it('persists the generated target hash as mirror provenance on success', async () => {
     const augmentDir = path.join(tmp, '.augment');
     fs.mkdirSync(augmentDir, { recursive: true });
@@ -532,9 +565,10 @@ describe('mirrorModule multi-target rollback', () => {
         if (
           !injected &&
           path.basename(candidate) === 'extensions.json' &&
-          path.dirname(candidate).includes('.extensions-pin-')
+          path.basename(path.dirname(candidate)).startsWith('.extensions-config-')
         ) {
           injected = true;
+          realFs.writeFileSync(filePath as never, '{"partial":', 'utf-8');
           throw injectedIoError();
         }
         return realFs.writeFileSync(filePath as never, ...args as never[]);

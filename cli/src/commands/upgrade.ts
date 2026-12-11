@@ -6,6 +6,7 @@ import {
   getExtensionsConfigPath,
   loadExtensionsConfig,
   writeExtensionsConfig,
+  writeExtensionsConfigContentsAtomically,
   type ExtensionsConfig,
   type LinkedModuleRecord
 } from '../utils/extensions-config';
@@ -159,7 +160,7 @@ function restoreOriginalManifest(
   }
 
   try {
-    fs.writeFileSync(configPath, originalContent, 'utf-8');
+    writeExtensionsConfigContentsAtomically(configPath, originalContent);
   } catch {
     return false;
   }

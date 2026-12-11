@@ -14,6 +14,7 @@ import { getInteractivePrompt, type InteractivePrompt } from '../utils/interacti
 import { runJevInitOnboarding } from '../utils/init-jev';
 import { initializeOpenSpecProject } from '../utils/init-integrations';
 import { CommandCaptureError } from '../utils/process';
+import { writeExtensionsConfigContentsAtomically } from '../utils/extensions-config';
 
 interface InitOptions {
   fromSubmodule?: boolean;
@@ -260,7 +261,7 @@ export async function initCommand(options: InitOptions, integrationArgs = option
     };
 
     if (!hasExistingConfig || overwriteExistingConfig) {
-      fs.writeFileSync(extensionsConfig, JSON.stringify(config, null, 2));
+      writeExtensionsConfigContentsAtomically(extensionsConfig, JSON.stringify(config, null, 2));
       console.log(chalk.green(hasExistingConfig ? '✓ Recreated extensions.json' : '✓ Created extensions.json'));
     }
 

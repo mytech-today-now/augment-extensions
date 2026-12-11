@@ -71,6 +71,12 @@ describe('Init Command', () => {
     mockGetInteractivePrompt.mockResolvedValue(interactivePrompt);
     mockInitializeOpenSpecProject.mockReset();
     mockInitializeOpenSpecProject.mockResolvedValue(undefined);
+    mockFs.mkdtempSync.mockImplementation(prefix => `${prefix}test`);
+    mockFs.lstatSync.mockReturnValue({
+      mode: 0o666,
+      isSymbolicLink: () => false,
+      isFile: () => true
+    } as any);
     process.exitCode = 0;
   });
 
@@ -118,7 +124,12 @@ describe('Init Command', () => {
 
     await initCommand({ yes: true });
 
-    expect(mockFs.writeFileSync).toHaveBeenCalledWith(path.join(process.cwd(), '.augment', 'extensions.json'), expect.any(String));
+    expect(mockFs.writeFileSync.mock.calls.some(([filePath]) => {
+      const normalized = path.normalize(String(filePath));
+      return path.basename(normalized) === 'extensions.json' &&
+        path.basename(path.dirname(normalized)).startsWith('.extensions-config-') &&
+        path.dirname(path.dirname(normalized)) === path.join(process.cwd(), '.augment');
+    })).toBe(true);
     expect(mockGetInteractivePrompt).not.toHaveBeenCalled();
     expect(mockRunJevInitOnboarding).toHaveBeenCalledWith(null, process.cwd());
     expect(mockPrompt).not.toHaveBeenCalled();
@@ -165,7 +176,12 @@ describe('Init Command', () => {
 
     await initCommand({ optionalRules: false });
 
-    expect(mockFs.writeFileSync).toHaveBeenCalledWith(path.join(process.cwd(), '.augment', 'extensions.json'), expect.any(String));
+    expect(mockFs.writeFileSync.mock.calls.some(([filePath]) => {
+      const normalized = path.normalize(String(filePath));
+      return path.basename(normalized) === 'extensions.json' &&
+        path.basename(path.dirname(normalized)).startsWith('.extensions-config-') &&
+        path.dirname(path.dirname(normalized)) === path.join(process.cwd(), '.augment');
+    })).toBe(true);
     expect(mockRunJevInitOnboarding).toHaveBeenCalledWith(null, process.cwd());
   });
 

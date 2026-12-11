@@ -4,7 +4,12 @@ import semver from 'semver';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync, renameSync, rmSync, realpathSync, lstatSync } from 'fs';
 import { createHash } from 'crypto';
 import { discoverModules, compareSemanticVersions, findModule } from './module-system';
-import { loadExtensionsConfig, type ExtensionsConfig, type LinkedModuleRecord } from './extensions-config';
+import {
+  loadExtensionsConfig,
+  writeExtensionsConfigContentsAtomically,
+  type ExtensionsConfig,
+  type LinkedModuleRecord
+} from './extensions-config';
 import {
   type LifecycleArchive,
   type LifecycleArtifact,
@@ -1161,7 +1166,11 @@ export function restoreLifecycleBackup(
 
     const targetPath = path.join(projectRoot, file.path);
     mkdirSync(path.dirname(targetPath), { recursive: true });
-    copyFileSync(backupFilePath, targetPath);
+    if (file.path === AUGMENT_CONFIG_PATH) {
+      writeExtensionsConfigContentsAtomically(targetPath, readFileSync(backupFilePath, 'utf-8'));
+    } else {
+      copyFileSync(backupFilePath, targetPath);
+    }
   }
 
   return backup;
@@ -1183,7 +1192,7 @@ export function restoreExtensionsConfigFromArtifact(projectRoot: string): Lifecy
   };
 
   mkdirSync(path.dirname(configPath), { recursive: true });
-  writeJsonAtomic(configPath, config);
+  writeExtensionsConfigContentsAtomically(configPath, `${JSON.stringify(config, null, 2)}\n`);
   return refreshLifecycleArtifact(projectRoot, {
     status: 'installation-completed',
     operation: {

@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as semver from 'semver';
 import { compareSemanticVersions, findModule } from '../utils/module-system';
-import { resolveExtensionsProjectRoot } from '../utils/extensions-config';
+import { resolveExtensionsProjectRoot, writeExtensionsConfigAtomically } from '../utils/extensions-config';
 import { spawnCommandSync } from '../utils/process';
 
 interface UpdateOptions {
@@ -105,29 +105,6 @@ function getValidatedModules(config: Record<string, unknown>): LinkedModule[] {
   }
 
   return modules as LinkedModule[];
-}
-
-function writeConfigAtomically(configPath: string, contents: string): void {
-  const temporaryDirectory = fs.mkdtempSync(path.join(path.dirname(configPath), '.extensions-update-'));
-  const temporaryPath = path.join(temporaryDirectory, path.basename(configPath));
-
-  try {
-    fs.writeFileSync(temporaryPath, contents, 'utf-8');
-    fs.renameSync(temporaryPath, configPath);
-  } catch (error) {
-    try {
-      fs.rmSync(temporaryDirectory, { recursive: true, force: true });
-    } catch {
-      // Keep the original manifest intact even if temporary-file cleanup also fails.
-    }
-    throw error;
-  }
-
-  try {
-    fs.rmSync(temporaryDirectory, { recursive: true, force: true });
-  } catch {
-    // The manifest is already committed; a leftover empty temporary directory is harmless.
-  }
 }
 
 export async function updateCommand(options: UpdateOptions): Promise<UpdateAggregateOutcome | undefined> {
@@ -263,7 +240,7 @@ export async function updateCommand(options: UpdateOptions): Promise<UpdateAggre
       };
 
       try {
-        writeConfigAtomically(configPath, JSON.stringify(candidateConfig, null, 2));
+        writeExtensionsConfigAtomically(projectRoot, candidateConfig);
         outcome.persistence = 'committed';
       } catch {
         outcome.persistence = 'failed';

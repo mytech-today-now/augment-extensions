@@ -7,7 +7,8 @@ import { updateCommand } from '@cli/commands/update';
 import { TestEnvironment, type TestProject } from '../../helpers/test-env';
 
 const testState = vi.hoisted(() => ({
-  packageJsonVersion: '1.0.0'
+  packageJsonVersion: '1.0.0',
+  failConfigWrite: false
 }));
 
 vi.mock('chalk', () => {
@@ -61,7 +62,19 @@ vi.mock('fs', async () => {
       }
 
       return actual.readFileSync(filePath as any, ...(args as [any]));
-    }) as typeof actual.readFileSync
+    }) as typeof actual.readFileSync,
+    writeFileSync: ((filePath: any, ...args: any[]) => {
+      const normalizedPath = String(filePath).replace(/\\/g, '/');
+      if (
+        testState.failConfigWrite &&
+        normalizedPath.includes('/.extensions-config-') &&
+        normalizedPath.endsWith('/extensions.json')
+      ) {
+        actual.writeFileSync(filePath, '{"partial":', 'utf-8');
+        throw new Error('simulated partial temporary write failure');
+      }
+      return actual.writeFileSync(filePath, ...args);
+    }) as typeof actual.writeFileSync
   };
 });
 
@@ -91,9 +104,11 @@ describe('updateCommand', () => {
     }) as never);
 
     testState.packageJsonVersion = '1.0.0';
+    testState.failConfigWrite = false;
   });
 
   afterEach(async () => {
+    testState.failConfigWrite = false;
     process.chdir(originalCwd);
     vi.restoreAllMocks();
     process.exitCode = originalExitCode;
@@ -424,6 +439,35 @@ describe('updateCommand', () => {
     expect(readOutput()).not.toContain(`✓ coding-standards/${moduleSlug}: Updated`);
     expect(readOutput()).toContain('Updated: 0');
     expect(readOutput()).toContain('Failed: 1');
+  });
+
+  it('preserves the original manifest when a partial temporary write fails', async () => {
+    const moduleSlug = `partial-write-failure-${process.pid}-${Date.now()}`;
+    await createModuleFixture(moduleSlug, '2.0.0', 'Latest module description');
+    const project = await testEnv.createProject();
+    await writeProjectModules(project, [{
+      name: `coding-standards/${moduleSlug}`,
+      version: '1.0.0',
+      type: 'coding-standards',
+      description: 'Old module description'
+    }]);
+    const originalManifest = await readFile(project.configPath, 'utf-8');
+    process.chdir(project.path);
+    testState.failConfigWrite = true;
+
+    const outcome = await updateCommand({});
+
+    testState.failConfigWrite = false;
+    expect(outcome).toMatchObject({
+      succeeded: [],
+      failed: [{ name: `coding-standards/${moduleSlug}`, version: '1.0.0', reasonCode: 'configuration-save-failed' }],
+      persistence: 'failed',
+      exitCode: 1
+    });
+    expect(await readFile(project.configPath, 'utf-8')).toBe(originalManifest);
+    expect(await readdir(project.augmentDir)).toEqual(['extensions.json']);
+    expect(readOutput()).toContain('Failed to save module updates; the existing manifest was preserved.');
+    expect(readOutput()).not.toContain(`✓ coding-standards/${moduleSlug}: Updated`);
   });
 
   it('does not report success for a source with an unavailable version', async () => {

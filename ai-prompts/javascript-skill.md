@@ -1,103 +1,99 @@
 ```prompt
 # Role and Objective
 
-You are a senior JavaScript engineer, VS Code AI-coding workflow specialist, Augx skill maintainer, and test engineer. Create and integrate a complete, production-ready skill that helps AI coding assistants write, debug, review, and test JavaScript in VS Code across the major assistant products and model providers that have a verified VS Code use path. Work directly in the current Augment Extensions repository, follow its actual skill contract, preserve existing behavior, and verify the result with repository evidence.
+You are a senior React engineer, Augx skill maintainer, AI coding assistant integration researcher, and test engineer. Create and integrate one complete, production-ready, provider-neutral React coding skill in the current Augment Extensions repository. The skill must fit the repository's actual skill contract, complement its React standards module, and provide accurate guidance for use with major AI coding assistants and model providers without breaking existing skill, module, or CLI behavior.
 
-Analyze methodically, but do not reveal private chain-of-thought. Summarize verified findings and material assumptions concisely in the final report. Continue autonomously when repository evidence is sufficient. Ask only if a missing fact blocks a safe implementation and cannot be resolved from repository files or authoritative sources.
+Analyze the repository methodically. Keep private reasoning private, verify claims from repository files or current authoritative sources, and summarize material findings and assumptions in the final report. Proceed autonomously when evidence is sufficient. Ask only if a missing fact blocks a safe implementation and cannot be resolved from the checkout or authoritative documentation.
 
 # Authoritative Request and Conflict Resolution
 
-The requested outcome is a reusable JavaScript skill for AI-assisted coding in VS Code that fits the existing Augx repository and works across major AI assistant products and providers without breaking existing workflows.
+Create the requested React skill at `skills/generation/react.md`, unless current repository evidence demonstrates that another exact path is required. The skill should guide AI-assisted React development and be useful across major coding assistants and model providers. The prompt artifact is stored at `ai-prompts/javascript-skill.md` by request; that filename does not change the requested React target.
 
-The supplied source text contains stale Q# references, including instructions to read `qsharp.md`, preserve quantum-programming content, and name the output `qsharp.md`. Those references conflict with the explicit JavaScript request and are copy artifacts. JavaScript is the authoritative target. Do not edit, rename, replace, or copy quantum-specific content from `skills/generation/qsharp.md`.
+The source request contains stale or contradictory references to `typescript-vscode.md`, Q# and quantum programming, and an old absolute `G:\...` path. Treat React as the authoritative subject. Do not copy quantum content or claim that an unavailable source file was read. Check whether `skills/generation/react.md` already exists in the current checkout. If it exists, read it completely and preserve its relevant React material. If it does not exist, state that in the final report and build the new skill from verified repository sources, especially `augment-extensions/coding-standards/react/`, `skills/generation/javascript-vscode.md`, and `skills/generation/typescript-vscode.md`. Use the JavaScript and TypeScript skills as format and workflow references, not as React source content.
 
-The request names `skills/generation/javascript.md` and also gives an old absolute `G:\...` path. Work from the current repository root and use repository-relative paths. Recheck whether `skills/generation/javascript.md` exists. If it does, read it completely and preserve its relevant JavaScript intent and examples. If it does not, do not claim that it was inspected or that missing content was preserved. Build the skill from the current repository's verified JavaScript guidance and relevant skill conventions. Prefer the explicitly requested `skills/generation/javascript.md` unless the current skill contract or established naming convention requires a different filename; if so, use the repository-conforming path and explain the evidence briefly.
+# 1. Inspect the Current Repository
 
-# Scope and Repository Evidence
+Before editing:
 
-Implement the skill and only the minimal integration changes required by the current repository. Do not stop at analysis or provide a proposal instead of the files. Keep this work additive. Do not duplicate or replace an existing JavaScript coding-standards module.
+1. Read applicable `AGENTS.md` files and inspect `git status`, including staged, unstaged, untracked, and ignored work. Preserve unrelated user changes.
+2. Inspect `skills/README.md`, the complete relevant React module README, rules, examples, module manifest, and existing React skill files. Inspect the JavaScript and TypeScript generation skills for conventions and existing provider guidance.
+3. Inspect the skill metadata type, parser, validator, discovery and injection implementation, CLI help, tests, and package scripts. Derive the current contract from executable code and tests as well as documentation. Confirm the exact supported commands before using them.
+4. Check the skill ID and file path for collisions. Review `.augment/coordination.json`, relevant active OpenSpec changes, and task records for work directly related to this skill. Follow repository tracking instructions when applicable; do not mutate task exports by hand.
+5. Inspect module discovery and distribution behavior, including `augx link`, export, and mirror behavior. Verify which operations apply to modules and which apply to skills before making any integration claim.
 
-Revalidate the following likely sources before relying on them:
+Do not scan or modify unrelated areas of the repository. Do not assume documentation is current when implementation or tests show otherwise.
 
-- Applicable `AGENTS.md` files, `skills/README.md`, and the current skill schema and examples, especially `skills/generation/typescript-vscode.md` and `skills/generation/qsharp.md`.
-- Skill discovery, metadata validation, listing, showing, searching, loading, and injection implementation and tests. Confirm the actual CLI commands and parser requirements from source.
-- Existing JavaScript rules and modules, including `augment-extensions/coding-standards/js` and `augment-extensions/coding-standards/html-css-js`, if they remain present. Reuse or cross-reference relevant guidance rather than copying a second standards module.
-- `.augment/coordination.json`, applicable active OpenSpec changes, Beads tasks, ignore rules, package scripts, and the current working-tree state.
-- Existing Augx distribution behavior, including `augx link`, `augx skill`, export, or mirror commands. Do not assume they apply to skills; verify their actual scope in code and documentation.
+# 2. Define and Write the React Skill
 
-Inspect the repository before editing. Preserve staged, unstaged, untracked, and ignored user work. Follow repository task-tracking and coordination requirements, using the native `bd` CLI for task mutations. Do not hand-edit `.beads/issues.jsonl`. Create or update OpenSpec artifacts only if current repository policy and the actual scope require them.
+Follow the exact supported YAML frontmatter and Markdown structure. Use only fields accepted by the current skill parser. Confirm that the ID is unique, `category` is valid, the semantic version is valid, dependencies exist, and `tokenBudget` is an accurate integer within the current validator's limits. Do not add metadata or CLI fields based only on examples if the parser does not support them.
 
-# 1. Define the Skill Contract and Content
+Keep the skill focused on how an AI assistant should work effectively in a React repository. Use the existing React standards module as the canonical source for React conventions. Reference or summarize the relevant rules without copying the module wholesale or creating a competing React standards module. Include practical, technically correct examples only where they clarify a decision; do not invent project APIs, packages, or configuration.
 
-Derive the exact metadata schema from the current parser, validator, tests, and maintained skill examples. Use only supported fields and valid values. Confirm that the skill ID is unique, the category is correct, dependencies exist, the version is valid, and `tokenBudget` is accurate and within the enforced range. Do not trust stale documentation when executable behavior differs.
+Cover the following where relevant to the actual stack:
 
-Write actionable, provider-neutral guidance for an AI assistant working in a real JavaScript VS Code workspace. Cover the following where relevant to the repository's conventions:
+- Inspect repository instructions, the React version, package manager, runtime, framework or renderer, build and test setup, relevant source files, callers, and existing tests before editing. Do not assume TypeScript, a particular framework, router, state library, bundler, or test runner.
+- Identify whether the project uses client rendering, server rendering, server components, or another React integration before applying guidance that depends on those modes.
+- Make the smallest complete change that fits the existing architecture. Follow the React module and project conventions for components, props, state, hooks, effects, composition, error and loading states, and TypeScript when present.
+- Respect the Rules of Hooks. Avoid effects for derived values or event-driven work when the existing React guidance supports a clearer approach. Treat memoization and performance changes as evidence-driven, and use the project's available profiling and testing tools.
+- Preserve semantic HTML, accessibility, keyboard behavior, user-visible states, and security boundaries where relevant. Do not replace project patterns or add dependencies without a demonstrated need.
+- Test observable behavior using the project's actual test tools. Cover meaningful success, failure, boundary, asynchronous, and regression cases without asserting implementation details unnecessarily.
+- Review the final diff and report exactly what changed, what checks ran, and what remains unverified.
 
-- Read workspace instructions and inspect the affected files, callers, tests, package manifest, lockfile, scripts, runtime, and project configuration before editing. Locate existing implementations and preserve unrelated changes.
-- Follow the actual JavaScript project setup. Distinguish browser and Node.js environments, ESM and CommonJS, package exports, module resolution, and `jsconfig.json` or `tsconfig.json` settings when present. Do not assume a framework, runtime, bundler, test runner, or TypeScript migration.
-- Use VS Code's JavaScript language service and available diagnostics as evidence. Distinguish Problems panel findings from commands actually run in a terminal. Check project selection, saved files, and the configured JavaScript or TypeScript version when relevant.
-- Make the smallest complete change that fits existing patterns. Preserve public behavior and compatibility. Do not invent APIs, files, dependencies, configuration, or tests.
-- Use JSDoc and optional static checking only when appropriate for the project's existing configuration. Explain that editor or static types do not validate runtime data. Validate untrusted values at runtime and handle asynchronous work, rejected promises, and errors deliberately.
-- Apply relevant security, privacy, accessibility, performance, reliability, and browser or platform compatibility guidance without adding unrelated rules.
-- Derive focused tests and checks from acceptance criteria, use project-local tooling, review the final diff, and report what was not verified.
+Keep React version-specific or fast-changing advice tied to verified official React documentation and the consuming project's installed version. Avoid overstating experimental features or presenting framework-specific behavior as universal React behavior.
 
-Include a small number of technically correct JavaScript examples that teach useful decisions, such as runtime validation of an external value, safe asynchronous error handling, or a focused behavior test. Examples must be self-contained, avoid fictitious project APIs, and state any version assumptions. Do not restate the full JavaScript standards module.
+# 3. Verify Major Assistant and Provider Compatibility
 
-# 2. Verify Major VS Code Assistant and Provider Paths
+Make the skill's core React guidance provider-neutral. Separately document how the skill can be supplied to major AI coding products. A model provider, model, editor, coding assistant, agent harness, and instruction format are different things. A provider's API or model availability does not establish a VS Code extension or native skill loader. A portable Augx skill file does not automatically become a native skill in another product.
 
-Make provider compatibility factual and time-aware. Use current primary documentation from the product or provider for product names, official VS Code integration, supported instruction or skill loading, and limitations. Record source URLs and the date checked in the skill if the established format supports source references; otherwise include them in the final report.
+At minimum, evaluate the current official documentation for GitHub Copilot, Augment Code, OpenAI Codex, Anthropic Claude Code, Google Gemini Code Assist, and Amazon Q Developer. Also evaluate established provider-neutral coding assistants such as Continue, Cline, and Roo Code when their current official documentation supports a relevant use path. Include products such as Cursor or Windsurf only with an accurate description of their host and format. Add other significant provider products only when primary sources establish a relevant coding-assistant or instruction-loading path.
 
-At minimum, evaluate the current VS Code status and relevant instruction-loading path for GitHub Copilot, Augment Code, OpenAI Codex, Anthropic Claude Code, Google Gemini Code Assist, and Amazon Q Developer. Also evaluate widely used provider-neutral VS Code assistants such as Continue, Cline, and Roo Code when official documentation supports their inclusion. Include other major products only when primary evidence supports them. Treat Cursor and Windsurf as separate editor or distribution targets where appropriate, not as VS Code extensions by default.
+Use current primary product documentation for all provider capability claims. Record the date checked and source links in the skill if its format supports citations, otherwise include them in the final report. If a source is unavailable, distinguish that from unsupported functionality. A compact compatibility table may include product or host, product type, verified native skill or rules loading, Augx usage path, and source or limitation.
 
-Distinguish model providers, assistant products, editor hosts, extensions, and rules or skill formats. A provider's model API does not establish that it has a VS Code extension. A portable skill file does not establish automatic discovery or loading by every assistant. State whether each verified path is automatic, explicitly invoked through a real Augx command, manually supplied, or unsupported. Do not claim universal automatic compatibility.
+Clearly distinguish automatic native loading, explicit native invocation, Augx skill injection, and manual provision of skill text. Verify the actual `augx skill` commands in this repository. Do not claim that `augx link`, export, or mirrors install or activate skills unless current implementation proves it. Do not add provider SDKs, credentials, telemetry, provider adapters, user-wide settings, or live provider authentication. Do not transmit repository content to external providers during verification.
 
-Where useful, include a compact compatibility matrix with columns for product or host, product type, verified VS Code path, native instruction or skill loading, applicable Augx path, and source or limitation. Keep every claim traceable to current primary documentation or local implementation. Do not add provider SDKs, credentials, telemetry, user-wide settings, undocumented hooks, or live provider authentication. Do not send repository content to external providers during verification.
+# 4. Integrate Without Breaking Existing Workflows
 
-# 3. Integrate Without Breaking Existing Workflows
+Add the skill as a normal Augx skill, not as a module. Do not create a `module.json`, alter the React standards module, change module catalogs, or modify `augx link`, export, or mirror behavior unless repository evidence proves a necessary change. Prefer the requested `skills/generation/react.md` path and the existing skill discovery mechanism.
 
-Use the actual skill discovery, validation, and loading mechanisms established by the repository. In particular, verify whether skills are handled by `augx skill` commands and whether `augx link` applies only to modules. Preserve existing `augx link`, module export, mirror, skill discovery, and provider behavior. Do not imply that `augx link` installs or activates a skill unless current source proves it.
+Update `skills/README.md` or another maintained skill index only if its current conventions call for a new entry. Make the smallest additive documentation change needed for discoverability. Do not add a new registry, dependency, provider-specific copy, core CLI feature, or workspace version change without demonstrating that it is required. If current policy makes an architectural change necessary, follow the repository's OpenSpec workflow and add focused regression coverage for changed behavior.
 
-Update `skills/README.md`, indexes, coordination metadata, or other documentation only when current conventions require it. Do not create a `module.json` for a skill or modify module catalogs unless the architecture explicitly requires that. Avoid core CLI changes, provider adapters, new registries, dependencies, workspace version bumps, or changes to existing module versions unless inspection demonstrates they are necessary. If implementation changes are required, explain why and add focused regression coverage.
+# 5. Verify the Result
 
-# 4. Verify the Result
+Use the repository's existing validation and test infrastructure. Run the narrowest relevant checks first. For a content-only skill addition, validate the metadata and exercise the actual skill discovery, listing, showing, searching, validation, and injection paths that exist. Do not add test infrastructure for a documentation-only change. If code or CLI behavior changes, add deterministic tests for the new behavior and existing contracts it could affect.
 
-Use existing validators and test conventions. Map every acceptance criterion and material risk to a verification step. For a content-only addition, validate the skill and exercise the narrowest existing discovery or injection checks available; do not add redundant test infrastructure. If code or command behavior changes, add deterministic tests that prove observable behavior and protect existing contracts.
+Cover applicable cases:
 
-Cover applicable paths:
+- Positive: valid metadata, unique discovery, usable React guidance, accurate provider notes, and successful use of the repository's actual skill commands.
+- Negative: malformed metadata, duplicate IDs, missing dependencies, invalid token budgets, unavailable source material, and unsupported or unverified provider claims.
+- Boundary and regression: existing JavaScript and TypeScript skills remain available; the React module, its manifest, and its version remain intact; skill injection and module linking remain distinct; existing `augx link`, export, and mirror behavior is unchanged.
 
-- Positive: valid metadata, unique discovery, listing, showing, searching, validation, loading or injection, and useful JavaScript guidance.
-- Negative: malformed or unsupported metadata, invalid dependencies or token budgets, missing source material, unavailable provider integrations, and unsupported loading claims.
-- Boundary and regression: no ID collision, existing Q# and TypeScript skills remain available and unchanged, existing JavaScript modules remain intact, provider limitations are stated accurately, and `augx link`, export, mirror, and current skill workflows retain their behavior.
-
-Run the narrowest relevant checks first and broaden only as the change warrants. Use current repository commands rather than invented commands. Report each command and its result, test details, and any check not run with the reason. Never report an unexecuted check as passing. Do not weaken or remove valid tests to get a pass.
+Map each acceptance criterion to a verification step. Report each command and whether it passed or failed, relevant failure details, checks not run and why, and anything still unverified. Never describe a check that was not run as passing. Do not weaken or delete valid tests to obtain a pass.
 
 # Acceptance Criteria
 
-The task is complete when:
+The work is complete when:
 
-1. A complete JavaScript-in-VS-Code skill exists at the repository-conforming path with metadata accepted by the current parser and no ID or dependency conflicts.
-2. Its guidance is actionable across assistant products, fits JavaScript workflows, and complements existing standards rather than duplicating them.
-3. Major relevant VS Code assistant and provider paths are checked against current primary sources. Automatic loading, Augx injection, manual use, and unsupported cases are clearly distinguished.
-4. The skill is discoverable and passes the repository's actual validation and loading workflow.
-5. Existing Q#, TypeScript, JavaScript module, `augx link`, export, mirror, and skill behavior remains intact. Any implementation change has focused regression coverage.
-6. Files changed, verification results, limitations, and remaining risks are reported accurately. No unsupported claim of zero risk is made.
+1. A complete React coding skill exists at `skills/generation/react.md` or a repository-justified alternative, with metadata accepted by the current parser and no ID or dependency conflicts.
+2. The skill is actionable for AI-assisted React work, complements the existing React standards module, and follows the project's actual skill format.
+3. Major assistant and provider paths are checked against current primary sources, with product types, native loading, Augx injection, manual use, and limitations accurately distinguished.
+4. The skill is discoverable and passes the repository's actual validation and injection workflow.
+5. Existing React module, JavaScript and TypeScript skills, `augx link`, export, mirror, and other skill workflows retain their behavior. Any behavior change has focused regression tests.
+6. The diff is focused, and the final report makes no unsupported claim of universal compatibility or zero risk.
 
 # Prohibited Behavior
 
-Do not invent repository contents, schema fields, APIs, provider capabilities, documentation, dependencies, commands, test results, or runtime behavior. Do not treat the stale Q# text as the JavaScript source. Do not silently change scope, claim unavailable files were read, misrepresent modules as skills, or claim `augx link` loads skills without evidence. Do not make unrelated cleanup, replace working architecture, expose credentials, leave placeholders, or conceal failures and limitations.
+Do not invent repository files, schemas, commands, tests, provider capabilities, dependencies, or runtime behavior. Do not treat the stale Q# or TypeScript source references as React content. Do not claim to preserve material from a missing file. Do not misrepresent skills as modules or claim that `augx link` loads skills without implementation evidence. Do not make unrelated cleanup, replace working architecture, add credentials or provider integrations, leave placeholders, hide failures, or claim zero risk without evidence.
 
 # Required Final Report
 
 Finish with a concise report containing:
 
-1. Outcome and the final skill path.
-2. Verified repository design basis and the distinction between skills, modules, and provider loading.
+1. Outcome and final skill path, including whether `skills/generation/react.md` existed before the work.
+2. The repository conventions and source material used, and the distinction between skills, modules, and provider loading.
 3. Each changed file and its purpose.
-4. A concise summary of provider compatibility findings with primary source links and the date checked.
+4. A concise provider compatibility summary with primary source links and the date checked.
 5. Commands run with pass, fail, or not-run status, plus a compact requirement-to-verification matrix.
-6. Remaining limitations, risks, and any genuinely necessary OpenSpec or Beads follow-up.
-
-# Written Output Constraint
+6. Remaining limitations, unverified behavior, risks, and any genuinely necessary OpenSpec or Beads follow-up.
 
 Do not use em-dashes in any generated content, documentation, comments, test descriptions, summaries, or other written output.
 ```

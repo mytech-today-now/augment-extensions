@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-12T03:37:23.659Z",
+  "lastUpdated": "2026-12-12T07:31:00.899Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -2900,6 +2900,32 @@
         "openspec/specs/coding-standards/nodejs/spec.md",
         "openspec/specs/terminal-manager/spec.md",
         "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "beads-init-readiness": {
+      "path": "openspec/changes/archive/2026-12-12-beads-init-native-dolt-readiness/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-wsjw"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "AGENTS.md",
+        "README.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/init.ts",
+        "cli/src/commands/__tests__/init.test.ts",
+        "openspec/changes/archive/2026-12-12-beads-init-native-dolt-readiness/proposal.md",
+        "openspec/changes/archive/2026-12-12-beads-init-native-dolt-readiness/specs/beads-init-readiness/spec.md",
+        "openspec/changes/archive/2026-12-12-beads-init-native-dolt-readiness/design.md",
+        "openspec/changes/archive/2026-12-12-beads-init-native-dolt-readiness/tasks.md",
+        "openspec/specs/beads-init-readiness/spec.md"
       ],
       "dependencies": []
     }
@@ -8017,6 +8043,32 @@
         "skills/generation/typescript-vscode.md"
       ],
       "dependencies": []
+    },
+    "bd-wsjw": {
+      "title": "Make Beads init report native Dolt readiness",
+      "status": "closed",
+      "relatedSpecs": [
+        "beads-init-readiness"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "AGENTS.md",
+        "README.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/init.ts",
+        "cli/src/commands/__tests__/init.test.ts",
+        "openspec/changes/archive/2026-12-12-beads-init-native-dolt-readiness/proposal.md",
+        "openspec/changes/archive/2026-12-12-beads-init-native-dolt-readiness/specs/beads-init-readiness/spec.md",
+        "openspec/changes/archive/2026-12-12-beads-init-native-dolt-readiness/design.md",
+        "openspec/changes/archive/2026-12-12-beads-init-native-dolt-readiness/tasks.md",
+        "openspec/specs/beads-init-readiness/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -8112,7 +8164,8 @@
           "bd-gvb6",
           "bd-2875",
           "bd-4jju",
-          "bd-36ge"
+          "bd-36ge",
+          "bd-wsjw"
         ]
       },
       "priority": "high"
@@ -8148,7 +8201,8 @@
         ],
         "tasks": [
           "bd-2875",
-          "bd-4jju"
+          "bd-4jju",
+          "bd-wsjw"
         ]
       },
       "priority": "high"
@@ -9027,15 +9081,18 @@
       "modifiedBy": [
         "bd-b9h2",
         "bd-in7s",
-        "bd-mhwm"
+        "bd-mhwm",
+        "bd-wsjw"
       ],
       "governedBy": [
         "jev-init-onboarding",
-        "bounded-command-help-capture"
+        "bounded-command-help-capture",
+        "beads-init-readiness"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/commands/__tests__/init.test.ts": {
@@ -9044,15 +9101,18 @@
         "bd-b9h2",
         "bd-x55u",
         "bd-in7s",
-        "bd-mhwm"
+        "bd-mhwm",
+        "bd-wsjw"
       ],
       "governedBy": [
         "jev-init-onboarding",
-        "bounded-command-help-capture"
+        "bounded-command-help-capture",
+        "beads-init-readiness"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     },
     "scripts/version-sync.cjs": {
@@ -10756,7 +10816,8 @@
         "bd-km1j",
         "bd-wivg",
         "bd-4kul",
-        "bd-7n3j"
+        "bd-7n3j",
+        "bd-wsjw"
       ],
       "governedBy": [
         "workflows/decision-layer",
@@ -10768,7 +10829,8 @@
         "code-analysis",
         "skill-frontmatter-discovery",
         "module-update-aggregate-outcome",
-        "mcp-config-integrity"
+        "mcp-config-integrity",
+        "beads-init-readiness"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11174,7 +11236,8 @@
         "bd-uf52",
         "bd-fvt5",
         "bd-mhwm",
-        "bd-lvjw"
+        "bd-lvjw",
+        "bd-wsjw"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11235,11 +11298,13 @@
         "coding-standards/nextjs",
         "coordination-manifest-persistence",
         "require-secure-remote-mcp-http",
-        "add-nodejs-coding-standards"
+        "add-nodejs-coding-standards",
+        "beads-init-readiness"
       ],
       "rulesApplied": [
         "character-count-management.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "no-em-dash.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -11852,7 +11917,8 @@
         "bd-cdas",
         "bd-fvt5",
         "bd-mhwm",
-        "bd-lvjw"
+        "bd-lvjw",
+        "bd-wsjw"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11905,10 +11971,12 @@
         "coding-standards/nextjs",
         "coordination-manifest-persistence",
         "require-secure-remote-mcp-http",
-        "add-nodejs-coding-standards"
+        "add-nodejs-coding-standards",
+        "beads-init-readiness"
       ],
       "rulesApplied": [
-        "coordination-system.md"
+        "coordination-system.md",
+        "no-em-dash.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -11963,7 +12031,8 @@
         "bd-4jju",
         "bd-n5le",
         "bd-7n3j",
-        "bd-lvjw"
+        "bd-lvjw",
+        "bd-wsjw"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -11991,12 +12060,14 @@
         "coding-standards/r",
         "coding-standards/assembly",
         "require-secure-remote-mcp-http",
-        "add-nodejs-coding-standards"
+        "add-nodejs-coding-standards",
+        "beads-init-readiness"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/visual-design/metadata.json": {
@@ -12422,10 +12493,12 @@
         "bd-03ab60a1",
         "bd-18f800ab",
         "bd-ilua",
-        "bd-1ybt"
+        "bd-1ybt",
+        "bd-wsjw"
       ],
       "governedBy": [
-        "cli-version"
+        "cli-version",
+        "beads-init-readiness"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -24279,6 +24352,61 @@
       "modifiedBy": [],
       "governedBy": [],
       "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-beads-init-native-dolt-readiness/proposal.md": {
+      "createdBy": "bd-wsjw",
+      "modifiedBy": [],
+      "governedBy": [
+        "beads-init-readiness"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-beads-init-native-dolt-readiness/specs/beads-init-readiness/spec.md": {
+      "createdBy": "bd-wsjw",
+      "modifiedBy": [],
+      "governedBy": [
+        "beads-init-readiness"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-beads-init-native-dolt-readiness/design.md": {
+      "createdBy": "bd-wsjw",
+      "modifiedBy": [],
+      "governedBy": [
+        "beads-init-readiness"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-beads-init-native-dolt-readiness/tasks.md": {
+      "createdBy": "bd-wsjw",
+      "modifiedBy": [],
+      "governedBy": [
+        "beads-init-readiness"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/specs/beads-init-readiness/spec.md": {
+      "createdBy": "bd-wsjw",
+      "modifiedBy": [],
+      "governedBy": [
+        "beads-init-readiness"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
         "no-em-dash.md"
       ]
     }

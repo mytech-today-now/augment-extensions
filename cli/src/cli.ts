@@ -113,7 +113,7 @@ contextCommand
 // Init command. The variadic argument supports the two-word OpenSpec alias.
 const initCmd = program
   .command('init [integration...]')
-  .description('Initialize Augment Extensions, or only Beads or OpenSpec (openspec, open spec; names are case-insensitive)')
+  .description('Initialize Augment Extensions, check Beads readiness, or initialize OpenSpec (openspec, open spec; names are case-insensitive)')
   .option('--from-submodule', 'Initialize from existing submodule')
   .option('-y, --yes', 'Accept optional-rule defaults; does not enable Jev or provider access (non-interactive)')
   .option('--no-optional-rules', 'Skip optional-rule prompts; Jev onboarding remains separate')

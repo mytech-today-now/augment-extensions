@@ -50,7 +50,7 @@ Each module contains:
 - `augx show linked` - Show all linked modules
 - `augx show all` - Show all available modules
 - `augx search <term>` - Search for modules
-- `augx init beads` - Initialize only Beads project files
+- `augx init beads` - Check native Beads embedded-Dolt readiness without changing Beads files
 - `augx init openspec` - Initialize only OpenSpec; `OpenSpec`, `OPENSPEC`, `open spec`, and `Open Spec` are accepted
 - `augx update` - Update all linked modules
 - `augx version` - Show CLI version (`augx --version`, `augx -V`, and `augx --v` also work)

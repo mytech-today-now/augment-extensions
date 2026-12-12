@@ -13,7 +13,7 @@ import { detectTools, extractCommandHelp } from '../utils/extractCommandHelp';
 import { getInteractivePrompt, type InteractivePrompt } from '../utils/interactive-prompt';
 import { runJevInitOnboarding } from '../utils/init-jev';
 import { initializeOpenSpecProject } from '../utils/init-integrations';
-import { CommandCaptureError } from '../utils/process';
+import { captureCommand, CommandCaptureError } from '../utils/process';
 import { writeExtensionsConfigContentsAtomically } from '../utils/extensions-config';
 
 interface InitOptions {
@@ -127,54 +127,132 @@ async function maybeInstallOptionalRules(
   }
 }
 
-function initializeBeadsFiles(targetDir: string): void {
-  const beadsDir = path.join(targetDir, '.beads');
-  const beadsIssuesPath = path.join(beadsDir, 'issues.jsonl');
-  const beadsConfigPath = path.join(beadsDir, 'config.json');
-  const scriptsDir = path.join(targetDir, 'scripts');
-  const completedPath = path.join(scriptsDir, 'completed.jsonl');
+type BeadsReadiness =
+  | { state: 'ready'; issueCount?: number }
+  | { state: 'cli-unavailable' }
+  | { state: 'not-ready' }
+  | { state: 'unverified' };
 
-  if (!fs.existsSync(beadsDir)) {
-    fs.mkdirSync(beadsDir, { recursive: true });
-    console.log(chalk.green('✓ Created .beads directory'));
+const BEADS_READINESS_TIMEOUT_MS = 10_000;
+const BEADS_READINESS_MAX_OUTPUT_BYTES = 16 * 1024;
+
+function parseJsonObject(value: string): Record<string, unknown> | null {
+  try {
+    const parsed: unknown = JSON.parse(value);
+    return typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)
+      ? parsed as Record<string, unknown>
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function samePath(first: string, second: string): boolean {
+  const resolvedFirst = path.resolve(first);
+  const resolvedSecond = path.resolve(second);
+  return process.platform === 'win32'
+    ? resolvedFirst.toLowerCase() === resolvedSecond.toLowerCase()
+    : resolvedFirst === resolvedSecond;
+}
+
+function isMissingBeadsCommand(stderr: string): boolean {
+  return /\bbd(?:\.exe)?\b/i.test(stderr) &&
+    /not recognized|command not found|no such file|cannot find|enoent/i.test(stderr);
+}
+
+async function getBeadsReadiness(targetDir: string): Promise<BeadsReadiness> {
+  const capture = async (args: string[]) => captureCommand('bd', args, {
+    cwd: targetDir,
+    timeout: BEADS_READINESS_TIMEOUT_MS,
+    maxOutputBytes: BEADS_READINESS_MAX_OUTPUT_BYTES
+  });
+  const args = ['--readonly', '-C', targetDir];
+
+  let contextResult;
+  try {
+    contextResult = await capture([...args, 'context', '--json']);
+  } catch (error) {
+    return error instanceof CommandCaptureError && error.stage === 'spawn'
+      ? { state: 'cli-unavailable' }
+      : { state: 'unverified' };
   }
 
-  if (!fs.existsSync(beadsIssuesPath)) {
-    fs.writeFileSync(beadsIssuesPath, '', 'utf-8');
-    console.log(chalk.green('✓ Created .beads/issues.jsonl'));
+  if (contextResult.status !== 0) {
+    return isMissingBeadsCommand(contextResult.stderr)
+      ? { state: 'cli-unavailable' }
+      : { state: 'not-ready' };
+  }
+  const context = parseJsonObject(contextResult.stdout);
+  if (!context) return { state: 'unverified' };
+  if (context.backend !== 'dolt' || context.dolt_mode !== 'embedded' ||
+      typeof context.beads_dir !== 'string' || context.beads_dir.trim().length === 0) {
+    return { state: 'not-ready' };
   }
 
-  if (!fs.existsSync(beadsConfigPath)) {
-    const beadsConfig = {
-      version: '1.0.0',
-      project: path.basename(targetDir),
-      created: new Date().toISOString()
-    };
-    fs.writeFileSync(beadsConfigPath, JSON.stringify(beadsConfig, null, 2), 'utf-8');
-    console.log(chalk.green('✓ Created .beads/config.json'));
+  let infoResult;
+  try {
+    infoResult = await capture([...args, 'info', '--json']);
+  } catch {
+    return { state: 'unverified' };
   }
 
-  if (!fs.existsSync(scriptsDir)) {
-    fs.mkdirSync(scriptsDir, { recursive: true });
-    console.log(chalk.green('✓ Created scripts directory'));
+  if (infoResult.status !== 0) {
+    return isMissingBeadsCommand(infoResult.stderr)
+      ? { state: 'cli-unavailable' }
+      : { state: 'unverified' };
+  }
+  const info = parseJsonObject(infoResult.stdout);
+  if (!info || typeof info.database_path !== 'string') return { state: 'unverified' };
+
+  const expectedDatabasePath = path.resolve(targetDir, context.beads_dir, 'embeddeddolt');
+  if (!samePath(path.resolve(targetDir, info.database_path), expectedDatabasePath)) {
+    return { state: 'not-ready' };
   }
 
-  if (!fs.existsSync(completedPath)) {
-    fs.writeFileSync(completedPath, '', 'utf-8');
-    console.log(chalk.green('✓ Created scripts/completed.jsonl'));
+  const issueCount = info.issue_count;
+  return {
+    state: 'ready',
+    ...(typeof issueCount === 'number' && Number.isSafeInteger(issueCount) && issueCount >= 0
+      ? { issueCount }
+      : {})
+  };
+}
+
+async function reportBeadsReadiness(targetDir: string, explicit: boolean): Promise<void> {
+  const readiness = await getBeadsReadiness(targetDir);
+  const storePath = '.beads/embeddeddolt';
+
+  if (readiness.state === 'ready') {
+    const issueCount = readiness.issueCount === undefined ? '' : ` (${readiness.issueCount} issues)`;
+    console.log(chalk.green(`✓ Native Beads embedded Dolt store is ready${issueCount}.`));
+    console.log(chalk.gray('Augx did not modify Beads files.'));
+    if (explicit) {
+      console.log(chalk.gray('Next steps:'));
+      console.log(chalk.cyan('  • Create tasks: bd create "Task title" -p 1'));
+      console.log(chalk.cyan('  • List tasks: bd list'));
+      console.log(chalk.cyan('  • Close tasks: bd close <task-id>\n'));
+    }
+    return;
   }
+
+  if (readiness.state === 'cli-unavailable') {
+    console.log(chalk.yellow('Beads readiness could not be checked because the `bd` CLI is unavailable.'));
+    console.log(chalk.gray(`Augx did not create or modify Beads files. Check ${storePath}/, install the Beads CLI, initialize a new project with \`bd init\` or recover a clone with \`bd bootstrap\`, then rerun \`augx init beads\`.`));
+  } else if (readiness.state === 'not-ready') {
+    console.log(chalk.yellow(`Beads is not ready: no readable native embedded Dolt store was confirmed at ${storePath}.`));
+    console.log(chalk.gray('Augx did not create or modify Beads files. Use `bd init` for a new project or the Beads recovery workflow for a clone, then rerun `augx init beads`.'));
+  } else {
+    console.log(chalk.yellow(`Beads readiness could not be verified for ${storePath}.`));
+    console.log(chalk.gray('Augx did not create or modify Beads files. Review the Beads configuration and store, run `bd doctor`, then retry.'));
+  }
+
+  if (explicit) process.exitCode = 1;
 }
 
 async function initIntegration(integration: InitIntegration, targetDir: string): Promise<void> {
   if (integration === 'beads') {
-    console.log(chalk.bold.blue('\n📋 Initializing Beads integration\n'));
-    initializeBeadsFiles(targetDir);
-    console.log(chalk.green('✓ Beads initialization complete. Existing files were preserved.'));
-    console.log(chalk.gray('Next steps:'));
-    console.log(chalk.cyan('  • Create tasks: bd create "Task title" -p 1'));
-    console.log(chalk.cyan('  • List tasks: bd list'));
-    console.log(chalk.cyan('  • Close tasks: bd close <task-id>'));
-    console.log(chalk.cyan('  • View completed: augx show completed\n'));
+    console.log(chalk.bold.blue('\n📋 Checking Beads integration readiness\n'));
+    await reportBeadsReadiness(targetDir, true);
     return;
   }
 
@@ -408,11 +486,11 @@ Check \`.augment/extensions.json\` for currently linked modules.
     const beadsDir = path.join(process.cwd(), '.beads');
     const beadsIssuesPath = path.join(beadsDir, 'issues.jsonl');
 
-    const shouldInitBeads = fs.existsSync(beadsDir) || fs.existsSync(beadsIssuesPath);
+    const shouldCheckBeads = fs.existsSync(beadsDir) || fs.existsSync(beadsIssuesPath);
 
-    if (shouldInitBeads) {
-      console.log(chalk.blue('\n📋 Initializing Beads integration...\n'));
-      initializeBeadsFiles(process.cwd());
+    if (shouldCheckBeads) {
+      console.log(chalk.blue('\n📋 Checking detected Beads integration readiness...\n'));
+      await reportBeadsReadiness(process.cwd(), false);
     }
 
     // Optional Jev gates run after base initialization and cannot block it.

@@ -6,7 +6,7 @@ import { extractCommandHelp } from '../../utils/extractCommandHelp';
 import { getInteractivePrompt, type InteractivePrompt } from '../../utils/interactive-prompt';
 import { runJevInitOnboarding } from '../../utils/init-jev';
 import { initializeOpenSpecProject } from '../../utils/init-integrations';
-import { CommandCaptureError } from '../../utils/process';
+import { captureCommand, CommandCaptureError } from '../../utils/process';
 
 jest.mock('fs');
 jest.mock('../../utils/interactive-prompt');
@@ -23,6 +23,10 @@ jest.mock('../../utils/extractCommandHelp', () => {
 });
 jest.mock('../../utils/init-jev', () => ({ runJevInitOnboarding: jest.fn().mockResolvedValue(undefined) }));
 jest.mock('../../utils/init-integrations', () => ({ initializeOpenSpecProject: jest.fn().mockResolvedValue(undefined) }));
+jest.mock('../../utils/process', () => {
+  const actual = jest.requireActual('../../utils/process');
+  return { ...actual, captureCommand: jest.fn() };
+});
 jest.mock('chalk', () => ({
   default: {
     blue: (str: string) => str,
@@ -53,6 +57,7 @@ const mockExtractCommandHelp = extractCommandHelp as jest.MockedFunction<typeof 
 const mockGetInteractivePrompt = getInteractivePrompt as jest.MockedFunction<typeof getInteractivePrompt>;
 const mockRunJevInitOnboarding = runJevInitOnboarding as jest.MockedFunction<typeof runJevInitOnboarding>;
 const mockInitializeOpenSpecProject = initializeOpenSpecProject as jest.MockedFunction<typeof initializeOpenSpecProject>;
+const mockCaptureCommand = captureCommand as jest.MockedFunction<typeof captureCommand>;
 const mockPrompt = jest.fn();
 const interactivePrompt: InteractivePrompt = {
   prompt: mockPrompt as InteractivePrompt['prompt']
@@ -71,6 +76,14 @@ describe('Init Command', () => {
     mockGetInteractivePrompt.mockResolvedValue(interactivePrompt);
     mockInitializeOpenSpecProject.mockReset();
     mockInitializeOpenSpecProject.mockResolvedValue(undefined);
+    mockCaptureCommand.mockReset();
+    mockCaptureCommand.mockImplementation(async (_command, args) => {
+      const beadsDir = path.join(process.cwd(), '.beads');
+      const result = args?.includes('context')
+        ? { backend: 'dolt', dolt_mode: 'embedded', beads_dir: beadsDir }
+        : { database_path: path.join(beadsDir, 'embeddeddolt'), issue_count: 7 };
+      return { stdout: JSON.stringify(result), stderr: '', status: 0, signal: null };
+    });
     mockFs.mkdtempSync.mockImplementation(prefix => `${prefix}test`);
     mockFs.lstatSync.mockReturnValue({
       mode: 0o666,
@@ -215,27 +228,125 @@ describe('Init Command', () => {
     expect(tools.includes('Beads')).toBe(directories.includes('.beads'));
     expect(tools.includes('OpenSpec')).toBe(directories.includes('openspec'));
     expect(mockFs.writeFileSync.mock.calls.some(([filePath]) => String(filePath).includes(`${path.sep}.beads${path.sep}`)))
-      .toBe(directories.includes('.beads'));
+      .toBe(false);
   });
 
-  it('explicit Beads mode creates only missing Beads files and skips core initialization', async () => {
+  it('keeps plain Augx success separate from an unready detected Beads integration', async () => {
+    const augmentDir = path.join(process.cwd(), '.augment');
+    const beadsDir = path.join(process.cwd(), '.beads');
+    mockFs.existsSync.mockImplementation(filePath => {
+      const normalizedPath = path.normalize(String(filePath));
+      return normalizedPath === augmentDir || normalizedPath === beadsDir;
+    });
+    mockCaptureCommand.mockResolvedValueOnce({
+      stdout: JSON.stringify({ backend: 'sqlite', beads_dir: beadsDir }),
+      stderr: '',
+      status: 0,
+      signal: null
+    });
+
+    await initCommand({ yes: true, optionalRules: false });
+
+    expect(process.exitCode).toBe(0);
+    expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('Beads is not ready'));
+    expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('Augment Extensions initialized successfully'));
+    expect(mockFs.writeFileSync.mock.calls.some(([filePath]) => String(filePath).includes(`${path.sep}.beads${path.sep}`)))
+      .toBe(false);
+  });
+
+  it('explicit Beads mode reports a missing CLI without creating Beads files', async () => {
     mockFs.existsSync.mockReturnValue(false);
+    mockCaptureCommand.mockRejectedValueOnce(new CommandCaptureError('spawn', 'bd'));
 
     await initCommand({}, ['Beads']);
 
-    const writtenPaths = mockFs.writeFileSync.mock.calls.map(([filePath]) => path.normalize(String(filePath)));
-    expect(writtenPaths).toEqual(expect.arrayContaining([
-      path.join(process.cwd(), '.beads', 'issues.jsonl'),
-      path.join(process.cwd(), '.beads', 'config.json'),
-      path.join(process.cwd(), 'scripts', 'completed.jsonl')
-    ]));
-    expect(writtenPaths.some(filePath => filePath.includes(`${path.sep}.augment${path.sep}`))).toBe(false);
+    expect(process.exitCode).toBe(1);
+    expect(mockFs.writeFileSync).not.toHaveBeenCalled();
+    expect(mockFs.mkdirSync).not.toHaveBeenCalled();
+    expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('`bd` CLI is unavailable'));
+    expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('did not create or modify Beads files'));
+    expect(mockCaptureCommand).toHaveBeenCalledWith(
+      'bd',
+      ['--readonly', '-C', process.cwd(), 'context', '--json'],
+      expect.objectContaining({ cwd: process.cwd() })
+    );
+    expect(mockExtractCommandHelp).not.toHaveBeenCalled();
+    expect(mockRunJevInitOnboarding).not.toHaveBeenCalled();
+  });
+
+  it('detects a missing CLI from Windows command-wrapper output without exposing it', async () => {
+    const wrapperError = "'bd' is not recognized as an internal or external command.";
+    mockCaptureCommand.mockResolvedValueOnce({
+      stdout: '',
+      stderr: wrapperError,
+      status: 1,
+      signal: null
+    });
+
+    await initCommand({}, ['beads']);
+
+    expect(process.exitCode).toBe(1);
+    expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('`bd` CLI is unavailable'));
+    expect(consoleLogSpy.mock.calls.flat().join('\n')).not.toContain(wrapperError);
+    expect(mockFs.writeFileSync).not.toHaveBeenCalled();
+  });
+
+  it('explicit Beads mode confirms a readable native store without changing it', async () => {
+    mockFs.existsSync.mockReturnValue(true);
+
+    await initCommand({}, ['beads']);
+
+    expect(process.exitCode).toBe(0);
+    expect(mockCaptureCommand).toHaveBeenCalledTimes(2);
+    expect(mockCaptureCommand.mock.calls.every(([, args]) => args?.includes('--readonly'))).toBe(true);
+    expect(mockCaptureCommand).toHaveBeenNthCalledWith(
+      1,
+      'bd',
+      ['--readonly', '-C', process.cwd(), 'context', '--json'],
+      expect.objectContaining({ timeout: 10_000, maxOutputBytes: 16 * 1024 })
+    );
+    expect(mockCaptureCommand).toHaveBeenNthCalledWith(
+      2,
+      'bd',
+      ['--readonly', '-C', process.cwd(), 'info', '--json'],
+      expect.objectContaining({ timeout: 10_000, maxOutputBytes: 16 * 1024 })
+    );
+    expect(mockFs.writeFileSync).not.toHaveBeenCalled();
+    expect(mockFs.mkdirSync).not.toHaveBeenCalled();
+    expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('Native Beads embedded Dolt store is ready (7 issues)'));
+    expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('Augx did not modify Beads files.'));
     expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('bd create'));
     expect(mockExtractCommandHelp).not.toHaveBeenCalled();
     expect(mockRunJevInitOnboarding).not.toHaveBeenCalled();
   });
 
-  it('preserves existing Beads and completed files on repeat initialization', async () => {
+  it('explicit Beads mode rejects a non-native backend without probing task data', async () => {
+    mockCaptureCommand.mockResolvedValueOnce({
+      stdout: JSON.stringify({ backend: 'sqlite', beads_dir: path.join(process.cwd(), '.beads') }),
+      stderr: '',
+      status: 0,
+      signal: null
+    });
+
+    await initCommand({}, ['beads']);
+
+    expect(process.exitCode).toBe(1);
+    expect(mockCaptureCommand).toHaveBeenCalledTimes(1);
+    expect(mockFs.writeFileSync).not.toHaveBeenCalled();
+    expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('no readable native embedded Dolt store'));
+  });
+
+  it('keeps Beads probe exceptions out of diagnostics', async () => {
+    mockCaptureCommand.mockRejectedValueOnce(new Error('private command output'));
+
+    await initCommand({}, ['beads']);
+
+    expect(process.exitCode).toBe(1);
+    expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('readiness could not be verified'));
+    expect(consoleLogSpy.mock.calls.flat().join('\n')).not.toContain('private command output');
+  });
+
+  it('preserves existing Beads and completed files on a repeated readiness check', async () => {
     mockFs.existsSync.mockReturnValue(true);
 
     await initCommand({}, ['beads']);
@@ -256,6 +367,7 @@ describe('Init Command', () => {
     expect(mockFs.mkdirSync).not.toHaveBeenCalled();
     expect(mockExtractCommandHelp).not.toHaveBeenCalled();
     expect(mockRunJevInitOnboarding).not.toHaveBeenCalled();
+    expect(mockCaptureCommand).not.toHaveBeenCalled();
     expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('OpenSpec project guidance is in openspec/'));
   });
 

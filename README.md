@@ -522,14 +522,14 @@ Every command below is implemented by the `augx` binary shipped from `cli/`. Fla
 
 #### `augx init`
 
-Initialize Augment Extensions in the current project. Creates `.augment/extensions.json`, installs the `.augment/rules/character-count-management.md` and `.augment/rules/no-em-dash.md` rules, and generates `.augment/COMMAND_HELP.md` for Augx plus the integrations detected from repository files. Beads is detected from `.beads/` and OpenSpec from `openspec/`; globally installed commands alone do not enable either integration. Interactive init also offers optional Jev setup after base initialization.
+Initialize Augment Extensions in the current project. Creates `.augment/extensions.json`, installs the `.augment/rules/character-count-management.md` and `.augment/rules/no-em-dash.md` rules, and generates `.augment/COMMAND_HELP.md` for Augx plus the integrations detected from repository files. Beads is detected from `.beads/` and OpenSpec from `openspec/`; globally installed commands alone do not enable either integration. When local Beads files are detected, plain init also reports native embedded-Dolt readiness without changing Beads files. Interactive init also offers optional Jev setup after base initialization.
 
 ```bash
 augx init                          # interactive
 augx init -y                       # accept optional-rule defaults, skip Jev without consent
 augx init --no-optional-rules      # skip optional-rule prompts; Jev remains separate
 augx init --from-submodule         # initialize when augment-extensions/ is a git submodule
-augx init beads                    # initialize only Beads project files
+augx init beads                    # check native Beads embedded-Dolt readiness
 augx init Beads                    # same Beads mode, case-insensitive
 augx init openspec                 # initialize only OpenSpec
 augx init OpenSpec                 # same OpenSpec mode, case-insensitive
@@ -538,7 +538,7 @@ augx init Open Spec                # two-word alias, case-insensitive
 augx init OPENSPEC                 # OpenSpec mode, case-insensitive
 ```
 
-The explicit Beads mode creates only missing Beads files, `scripts/completed.jsonl`, and prints Beads next steps. The OpenSpec mode runs the installed `openspec init --tools none --scope project --no-animation` command only when `openspec/` is absent, then shows where to find its project guidance. Augx does not install either tool. These explicit modes do not rerun core Augx setup or the other integration.
+The explicit Beads mode runs a bounded, read-only check of the native embedded-Dolt store. It reports success only when the Beads CLI can open that store, exits with a failure status when readiness cannot be confirmed, and never creates or overwrites Beads files or compatibility exports. Initialize a new Beads project with `bd init` or follow the Beads recovery workflow for an existing clone, then rerun the check. The OpenSpec mode runs the installed `openspec init --tools none --scope project --no-animation` command only when `openspec/` is absent, then shows where to find its project guidance. Augx does not install either tool. These explicit modes do not rerun core Augx setup or the other integration.
 
 #### `augx self-remove`
 

@@ -21,7 +21,8 @@ skills/
 │   └── security-audit.md
 ├── generation/                  # Generation skills
 │   ├── code-generation.md
-│   └── documentation-generation.md
+│   ├── documentation-generation.md
+│   └── typescript-vscode.md     # AI-assisted TypeScript workflow in VS Code
 ├── integration/                 # Integration skills
 │   ├── api-integration.md
 │   └── database-integration.md
@@ -51,6 +52,8 @@ Skills that analyze code for quality, security, or performance.
 Skills that generate new code, documentation, or tests.
 
 **Examples**: code-generation, documentation-generation, test-generation
+
+**TypeScript in VS Code**: [typescript-vscode](generation/typescript-vscode.md) provides a provider-aware workflow for implementing, debugging, reviewing, and testing TypeScript in VS Code. Load it explicitly with `augx skill inject typescript-vscode`; this does not install a provider-native skill.
 
 ### Integration
 Skills that integrate with external systems or APIs.

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-12T03:22:16.000Z",
+  "lastUpdated": "2026-12-12T03:37:23.659Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -8003,6 +8003,20 @@
         "ai-prompts/typescript-skill.md"
       ],
       "dependencies": []
+    },
+    "bd-ch87": {
+      "title": "Add provider-aware TypeScript VS Code skill",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        "skills/README.md",
+        "skills/generation/typescript-vscode.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -15330,10 +15344,13 @@
     "skills/README.md": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-0wh3"
+        "bd-0wh3",
+        "bd-ch87"
       ],
       "governedBy": [],
-      "rulesApplied": []
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
     },
     "skills/analysis/code-analysis.md": {
       "createdBy": null,
@@ -24251,6 +24268,14 @@
     },
     "ai-prompts/typescript-skill.md": {
       "createdBy": "bd-vt8z",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "skills/generation/typescript-vscode.md": {
+      "createdBy": "bd-ch87",
       "modifiedBy": [],
       "governedBy": [],
       "rulesApplied": [

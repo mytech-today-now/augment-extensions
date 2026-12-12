@@ -8222,6 +8222,19 @@
         "openspec/changes/serialize-mcp-server-config-mutations/.openspec.yaml"
       ],
       "dependencies": []
+    },
+    "bd-ff4g": {
+      "title": "Create JavaScript VS Code AI coding skill prompt",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        "ai-prompts/javascript-skill.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -24853,6 +24866,14 @@
       "rulesApplied": [
         "no-em-dash.md",
         "coordination-system.md"
+      ]
+    },
+    "ai-prompts/javascript-skill.md": {
+      "createdBy": "bd-ff4g",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md"
       ]
     }
   }

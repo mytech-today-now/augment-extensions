@@ -5,10 +5,9 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { findModule } from '../utils/module-system';
 import {
-  loadExtensionsConfig,
   resolveExtensionsProjectRoot,
-  writeExtensionsConfigAtomically,
-  writeExtensionsConfigContentsAtomically
+  withExtensionsConfigTransactionAsync,
+  type ExtensionsConfigTransaction
 } from '../utils/extensions-config';
 import { resolveSingleModule } from '../lib/module-resolver';
 import {
@@ -127,13 +126,13 @@ function validatedExportBlock(manifest: unknown): ExportBlock | undefined {
 }
 
 function writeLinkedModulesConfig(
-  projectRoot: string,
+  transaction: ExtensionsConfigTransaction,
   config: any,
   moduleFullName: string,
   action: 'link' | 'update'
 ): void {
   try {
-    writeExtensionsConfigAtomically(projectRoot, config);
+    transaction.commit(config);
   } catch (error) {
     const details = error instanceof Error ? error.message : String(error);
     throw new Error(`Unable to ${action} module ${moduleFullName}: ${details}`);
@@ -141,17 +140,11 @@ function writeLinkedModulesConfig(
 }
 
 function restoreLinkedModulesConfigIfExpected(
-  configPath: string,
+  transaction: ExtensionsConfigTransaction,
   expectedText: string,
   previousText: string
 ): boolean {
-  if (fs.existsSync(configPath)) {
-    const current = fs.readFileSync(configPath, 'utf-8');
-    if (current === previousText) return true;
-    if (current !== expectedText) return false;
-  }
-  writeExtensionsConfigContentsAtomically(configPath, previousText);
-  return true;
+  return transaction.restoreIfCurrent(expectedText, previousText);
 }
 
 export async function linkCommand(moduleName: string, options: LinkOptions): Promise<void> {
@@ -167,21 +160,35 @@ export async function linkCommand(moduleName: string, options: LinkOptions): Pro
 export async function linkModule(
   moduleName: string, options: LinkOptions = {}, projectRoot = resolveExtensionsProjectRoot()
 ): Promise<void> {
+  await withExtensionsConfigTransactionAsync(projectRoot, async (transaction) => {
+    await linkModuleInTransaction(moduleName, options, projectRoot, transaction);
+  });
+}
+
+async function linkModuleInTransaction(
+  moduleName: string,
+  options: LinkOptions,
+  projectRoot: string,
+  transaction: ExtensionsConfigTransaction
+): Promise<void> {
     console.log(chalk.blue(`Linking module: ${moduleName}`));
 
-    const configPath = path.join(projectRoot, '.augment', 'extensions.json');
+    const configPath = transaction.configPath;
 
-    if (!fs.existsSync(configPath)) {
+    if (!transaction.loaded.exists) {
       throw new Error('Augment Extensions not initialized. Run: augx init');
     }
 
-    const loadedConfig = loadExtensionsConfig(projectRoot);
+    const loadedConfig = transaction.loaded;
     if (!loadedConfig.valid) {
       throw new Error(`Invalid extensions config: ${loadedConfig.error || 'unknown error'}`);
     }
     const config = loadedConfig.config;
     const modules = config.modules;
-    const previousConfigText = fs.readFileSync(configPath, 'utf-8');
+    const previousConfigText = transaction.initialContents;
+    if (previousConfigText === undefined) {
+      throw new Error(`Unable to safely read ${configPath}. Check the file and retry.`);
+    }
 
     const module = findModule(moduleName);
 
@@ -283,7 +290,7 @@ export async function linkModule(
 
     if (mirrorChoice.length === 0) {
       if (configAction) {
-        writeLinkedModulesConfig(projectRoot, config, module.fullName, configAction);
+        writeLinkedModulesConfig(transaction, config, module.fullName, configAction);
         console.log(chalk.green(configSuccessMessage));
       }
       console.log(chalk.gray(`\nUse "augx show ${module.fullName}" to view module details`));
@@ -315,7 +322,7 @@ export async function linkModule(
         try {
           if (configAction) {
             configWriteAttempted = true;
-            writeLinkedModulesConfig(projectRoot, config, module.fullName, configAction);
+            writeLinkedModulesConfig(transaction, config, module.fullName, configAction);
           }
           manifestWriteAttempted = true;
           persistMirrorEntriesIfCurrent(
@@ -354,7 +361,7 @@ export async function linkModule(
           }
           if (configWriteAttempted) {
             try {
-              if (!restoreLinkedModulesConfigIfExpected(configPath, nextConfigText, previousConfigText)) {
+              if (!restoreLinkedModulesConfigIfExpected(transaction, nextConfigText, previousConfigText)) {
                 recovery.push('A changed .augment/extensions.json was preserved.');
               }
             } catch (rollbackError) {

@@ -59,9 +59,16 @@ const mockRunJevInitOnboarding = runJevInitOnboarding as jest.MockedFunction<typ
 const mockInitializeOpenSpecProject = initializeOpenSpecProject as jest.MockedFunction<typeof initializeOpenSpecProject>;
 const mockCaptureCommand = captureCommand as jest.MockedFunction<typeof captureCommand>;
 const mockPrompt = jest.fn();
+let extensionsConfigLockContents = '';
 const interactivePrompt: InteractivePrompt = {
   prompt: mockPrompt as InteractivePrompt['prompt']
 };
+
+function mockConfigRead(contents: string): void {
+  mockFs.readFileSync.mockImplementation((filePath: any) =>
+    String(filePath).endsWith('extensions.json.lock') ? extensionsConfigLockContents : contents
+  );
+}
 
 describe('Init Command', () => {
   let consoleLogSpy: jest.SpyInstance;
@@ -85,6 +92,15 @@ describe('Init Command', () => {
       return { stdout: JSON.stringify(result), stderr: '', status: 0, signal: null };
     });
     mockFs.mkdtempSync.mockImplementation(prefix => `${prefix}test`);
+    extensionsConfigLockContents = '';
+    mockFs.openSync.mockReturnValue(41);
+    mockFs.writeSync.mockImplementation((_fd: any, data: any) => {
+      extensionsConfigLockContents = String(data);
+      return Buffer.byteLength(extensionsConfigLockContents);
+    });
+    mockFs.fsyncSync.mockImplementation(() => undefined);
+    mockFs.closeSync.mockImplementation(() => undefined);
+    mockFs.unlinkSync.mockImplementation(() => undefined);
     mockFs.lstatSync.mockReturnValue({
       mode: 0o666,
       isSymbolicLink: () => false,
@@ -119,7 +135,7 @@ describe('Init Command', () => {
 
   it('falls back cleanly when prompt support is unavailable', async () => {
     mockFs.existsSync.mockReturnValue(true);
-    mockFs.readFileSync.mockReturnValue('Augment Extensions\n.augment/extensions.json');
+    mockConfigRead('Augment Extensions\n.augment/extensions.json');
     mockGetInteractivePrompt.mockResolvedValueOnce(null);
 
     await initCommand({});

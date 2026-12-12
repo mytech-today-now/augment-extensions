@@ -3,6 +3,7 @@ import { join } from 'path';
 import { readFile, writeFile, mkdir, rm } from 'fs/promises';
 import { existsSync } from 'fs';
 import { TestEnvironment } from '../../helpers/test-env';
+import { unlinkModule } from '@cli/commands/unlink';
 
 /**
  * Module Unlinking Tests
@@ -27,6 +28,32 @@ describe('Module Unlinking Tests', () => {
   });
 
   describe('Single Module Unlinking', () => {
+    it('removes only the selected module and preserves unknown config fields', async () => {
+      const project = await testEnv.createProject();
+      const selected = 'coding-standards/config-race-selected';
+      const retained = {
+        name: 'coding-standards/config-race-retained',
+        version: '1.2.3',
+        customModule: { retained: true }
+      };
+      await writeFile(project.configPath, JSON.stringify({
+        version: '1.0.0',
+        customRoot: { retained: true },
+        settings: { customSetting: 'keep' },
+        modules: [
+          { name: selected, version: '1.0.0', customModule: { remove: true } },
+          retained
+        ]
+      }, null, 2));
+
+      await unlinkModule(selected, {}, project.path);
+
+      const saved = JSON.parse(await readFile(project.configPath, 'utf-8'));
+      expect(saved.customRoot).toEqual({ retained: true });
+      expect(saved.settings).toEqual({ customSetting: 'keep' });
+      expect(saved.modules).toEqual([retained]);
+    });
+
     it('should unlink a single module from project', async () => {
       const project = await testEnv.createProject();
       const module = await testEnv.createModule({ name: 'test-module' });

@@ -13,6 +13,10 @@ interface CommandResult {
 const REPOSITORY_ROOT = resolve(__dirname, '../../..');
 const SOURCE_CLI = join(REPOSITORY_ROOT, 'cli', 'src', 'cli.ts');
 const TSX_CLI = require.resolve('tsx/cli');
+const LATEST_VISUAL_DESIGN_VERSION = (JSON.parse(readFileSync(
+  join(REPOSITORY_ROOT, 'augment-extensions', 'visual-design', 'module.json'),
+  'utf8'
+)) as { version: string }).version;
 const temporaryProjects: string[] = [];
 
 function createProject(modules: Array<Record<string, unknown>>): string {
@@ -84,7 +88,7 @@ describe('augx upgrade consumer integration', () => {
     expect(JSON.parse(blocked.stdout)).toMatchObject({
       error: 'Compatibility checks failed',
       currentVersion: '0.9.0',
-      latestVersion: '1.0.0',
+      latestVersion: LATEST_VISUAL_DESIGN_VERSION,
       compatibility: expect.objectContaining({
         errors: expect.arrayContaining([
           'Unable to determine current Augment version; compatibility cannot be verified'
@@ -102,7 +106,7 @@ describe('augx upgrade consumer integration', () => {
       persisted: true,
       module: 'visual-design',
       previousVersion: '0.9.0',
-      newVersion: '1.0.0',
+      newVersion: LATEST_VISUAL_DESIGN_VERSION,
       configUpdated: true
     });
     expect(json.compatibility.errors).toContain(
@@ -112,7 +116,7 @@ describe('augx upgrade consumer integration', () => {
     const persisted = JSON.parse(readFileSync(configPath, 'utf8'));
     expect(persisted.modules[0]).toMatchObject({
       name: 'visual-design',
-      version: '1.0.0',
+      version: LATEST_VISUAL_DESIGN_VERSION,
       pinnedAt: 'keep-pin',
       custom: 'target'
     });
@@ -132,8 +136,8 @@ describe('augx upgrade consumer integration', () => {
     expect(JSON.parse(repeated.stdout)).toMatchObject({
       success: true,
       noOp: true,
-      currentVersion: '1.0.0',
-      latestVersion: '1.0.0',
+      currentVersion: LATEST_VISUAL_DESIGN_VERSION,
+      latestVersion: LATEST_VISUAL_DESIGN_VERSION,
       configUpdated: false
     });
     expect(readFileSync(configPath, 'utf8')).toBe(appliedManifest);
@@ -153,7 +157,7 @@ describe('augx upgrade consumer integration', () => {
       dryRun: true,
       persisted: false,
       currentVersion: '0.9.0',
-      latestVersion: '1.0.0'
+      latestVersion: LATEST_VISUAL_DESIGN_VERSION
     });
     expect(snapshotProject(project)).toEqual(before);
   });
@@ -168,7 +172,7 @@ describe('augx upgrade consumer integration', () => {
     expect(result.stdout).toContain('Config updated and verified');
     expect(result.stderr).toBe('');
     expect(JSON.parse(readFileSync(join(project, '.augment', 'extensions.json'), 'utf8')).modules[0].version)
-      .toBe('1.0.0');
+      .toBe(LATEST_VISUAL_DESIGN_VERSION);
   });
 
   it.each([80, 120] as const)('shows link-first guidance for an unlinked module at %i columns', (columns) => {

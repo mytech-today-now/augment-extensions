@@ -599,7 +599,7 @@ describe('updateCommand', () => {
     expect(exitSpy).not.toHaveBeenCalled();
     expect(await readFile(project.configPath, 'utf-8')).toBe(originalManifest);
     expect(renameSpy).not.toHaveBeenCalled();
-    expect(readOutput()).toContain('Invalid module record');
+    expect(readOutput()).toContain('invalid module record');
     expect(readOutput()).not.toContain(`✓ coding-standards/${moduleSlug}: Updated`);
     expect(readOutput()).toContain('Updated: 0');
   });

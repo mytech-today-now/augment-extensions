@@ -40,9 +40,16 @@ const mockModuleSystem = moduleSystem as jest.Mocked<typeof moduleSystem> & {
 };
 const mockGetInteractivePrompt = getInteractivePrompt as jest.MockedFunction<typeof getInteractivePrompt>;
 const mockPrompt = jest.fn();
+let extensionsConfigLockContents = '';
 const interactivePrompt: InteractivePrompt = {
   prompt: mockPrompt as InteractivePrompt['prompt']
 };
+
+function mockConfigRead(contents: string): void {
+  mockFs.readFileSync.mockImplementation((filePath: any) =>
+    String(filePath).endsWith('extensions.json.lock') ? extensionsConfigLockContents : contents
+  );
+}
 
 describe('Unlink and Self-Remove Integration Tests', () => {
   let consoleLogSpy: jest.SpyInstance;
@@ -65,6 +72,15 @@ describe('Unlink and Self-Remove Integration Tests', () => {
     mockFs.mkdtempSync.mockImplementation(prefix => `${prefix}test`);
     mockFs.renameSync.mockImplementation(() => undefined);
     mockFs.rmSync.mockImplementation(() => undefined);
+    extensionsConfigLockContents = '';
+    mockFs.openSync.mockReturnValue(41);
+    mockFs.writeSync.mockImplementation((_fd: any, data: any) => {
+      extensionsConfigLockContents = String(data);
+      return Buffer.byteLength(extensionsConfigLockContents);
+    });
+    mockFs.fsyncSync.mockImplementation(() => undefined);
+    mockFs.closeSync.mockImplementation(() => undefined);
+    mockFs.unlinkSync.mockImplementation(() => undefined);
   });
 
   afterEach(() => {
@@ -83,7 +99,7 @@ describe('Unlink and Self-Remove Integration Tests', () => {
       };
 
       mockFs.existsSync.mockReturnValue(true);
-      mockFs.readFileSync.mockReturnValue(JSON.stringify(config));
+      mockConfigRead(JSON.stringify(config));
       mockFs.writeFileSync.mockImplementation(() => {});
       mockModuleSystem.discoverCollections.mockReturnValue([]);
 
@@ -103,7 +119,7 @@ describe('Unlink and Self-Remove Integration Tests', () => {
       };
 
       mockFs.existsSync.mockReturnValue(true);
-      mockFs.readFileSync.mockReturnValue(JSON.stringify(config));
+      mockConfigRead(JSON.stringify(config));
       mockModuleSystem.discoverCollections.mockReturnValue([]);
 
       await unlinkCommand('coding-standards/nonexistent');
@@ -120,7 +136,7 @@ describe('Unlink and Self-Remove Integration Tests', () => {
       };
 
       mockFs.existsSync.mockReturnValue(true);
-      mockFs.readFileSync.mockReturnValue(JSON.stringify(config));
+      mockConfigRead(JSON.stringify(config));
       mockModuleSystem.discoverCollections.mockReturnValue([]);
 
       await unlinkCommand('coding-standards/html');
@@ -138,7 +154,7 @@ describe('Unlink and Self-Remove Integration Tests', () => {
       };
 
       mockFs.existsSync.mockReturnValue(true);
-      mockFs.readFileSync.mockReturnValue(JSON.stringify(config));
+      mockConfigRead(JSON.stringify(config));
       mockFs.writeFileSync.mockImplementation(() => {});
       mockModuleSystem.discoverCollections.mockReturnValue([]);
 
@@ -175,7 +191,7 @@ describe('Unlink and Self-Remove Integration Tests', () => {
       };
 
       mockFs.existsSync.mockReturnValue(true);
-      mockFs.readFileSync.mockReturnValue(JSON.stringify(config));
+      mockConfigRead(JSON.stringify(config));
       mockFs.writeFileSync.mockImplementation(() => {});
       mockModuleSystem.discoverCollections.mockReturnValue([collection]);
 
@@ -203,6 +219,9 @@ describe('Unlink and Self-Remove Integration Tests', () => {
         filePath === augmentConfigPath || filePath === vscodeExtensionsJsonPath
       );
       mockFs.readFileSync.mockImplementation((filePath: any) => {
+        if (String(filePath).endsWith('extensions.json.lock')) {
+          return extensionsConfigLockContents;
+        }
         if (filePath === augmentConfigPath) {
           return JSON.stringify(config);
         }
@@ -231,7 +250,7 @@ describe('Unlink and Self-Remove Integration Tests', () => {
       };
 
       mockFs.existsSync.mockReturnValue(true);
-      mockFs.readFileSync.mockReturnValue(JSON.stringify(config));
+      mockConfigRead(JSON.stringify(config));
 
       await selfRemoveCommand({ dryRun: true });
 
@@ -249,7 +268,7 @@ describe('Unlink and Self-Remove Integration Tests', () => {
       };
 
       mockFs.existsSync.mockReturnValue(true);
-      mockFs.readFileSync.mockReturnValue(JSON.stringify(config));
+      mockConfigRead(JSON.stringify(config));
       mockPrompt.mockResolvedValueOnce({ confirm: false });
 
       await selfRemoveCommand({});
@@ -275,7 +294,7 @@ describe('Unlink and Self-Remove Integration Tests', () => {
       };
 
       mockFs.existsSync.mockReturnValue(true);
-      mockFs.readFileSync.mockReturnValue(JSON.stringify(config));
+      mockConfigRead(JSON.stringify(config));
       mockGetInteractivePrompt.mockResolvedValueOnce(null);
 
       await selfRemoveCommand({});
@@ -304,6 +323,9 @@ describe('Unlink and Self-Remove Integration Tests', () => {
         filePath === augmentConfigPath || filePath === vscodeExtensionsJsonPath
       );
       mockFs.readFileSync.mockImplementation((filePath: any) => {
+        if (String(filePath).endsWith('extensions.json.lock')) {
+          return extensionsConfigLockContents;
+        }
         if (filePath === augmentConfigPath) {
           return JSON.stringify(config);
         }
@@ -345,7 +367,7 @@ describe('Unlink and Self-Remove Integration Tests', () => {
       };
 
       mockFs.existsSync.mockReturnValue(true);
-      mockFs.readFileSync.mockReturnValue(JSON.stringify(config));
+      mockConfigRead(JSON.stringify(config));
       mockFs.writeFileSync.mockImplementation(() => {});
 
       await selfRemoveCommand({ force: true });
@@ -376,7 +398,7 @@ describe('Unlink and Self-Remove Integration Tests', () => {
       };
 
       mockFs.existsSync.mockReturnValue(true);
-      mockFs.readFileSync.mockReturnValue(JSON.stringify(config));
+      mockConfigRead(JSON.stringify(config));
       mockModuleSystem.discoverCollections.mockReturnValue([]);
 
       await unlinkCommand('coding-standards/html');

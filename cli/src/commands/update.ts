@@ -3,7 +3,11 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as semver from 'semver';
 import { compareSemanticVersions, findModule } from '../utils/module-system';
-import { resolveExtensionsProjectRoot, writeExtensionsConfigAtomically } from '../utils/extensions-config';
+import {
+  ExtensionsConfigTransactionError,
+  resolveExtensionsProjectRoot,
+  withExtensionsConfigTransactionAsync
+} from '../utils/extensions-config';
 import { spawnCommandSync } from '../utils/process';
 import { resolveSingleModule } from '../lib/module-resolver';
 import { refreshCopyMirrors } from '../lib/mirror-runner';
@@ -138,13 +142,14 @@ export async function updateCommand(options: UpdateOptions): Promise<UpdateAggre
     }
 
     // Update modules
+    const projectRoot = resolveExtensionsProjectRoot();
+    return await withExtensionsConfigTransactionAsync(projectRoot, async (transaction) => {
     console.log(chalk.blue('\n🔄 Updating modules...\n'));
 
     // Load extensions config
-    const projectRoot = resolveExtensionsProjectRoot();
-    const configPath = path.join(projectRoot, '.augment', 'extensions.json');
+    const configPath = transaction.configPath;
 
-    if (!fs.existsSync(configPath)) {
+    if (!transaction.loaded.exists) {
       console.error(chalk.red('Augment Extensions not initialized. Run: augx init'));
       return reportUpdateOutcome(createUpdateOutcome(), {
         name: options.module || '(project)',
@@ -152,37 +157,15 @@ export async function updateCommand(options: UpdateOptions): Promise<UpdateAggre
       });
     }
 
-    let manifestContents: string;
-    try {
-      manifestContents = fs.readFileSync(configPath, 'utf-8');
-    } catch {
-      console.error(chalk.red('Unable to read the extensions manifest.'));
-      return reportUpdateOutcome(createUpdateOutcome(), {
-        name: options.module || '(project)',
-        reasonCode: 'manifest-unreadable'
-      });
-    }
-
-    let parsedConfig: unknown;
-    try {
-      parsedConfig = JSON.parse(manifestContents);
-    } catch {
-      console.error(chalk.red('The extensions manifest is invalid JSON.'));
+    if (!transaction.loaded.valid) {
+      console.error(chalk.red(`The extensions manifest is invalid: ${transaction.loaded.error || 'unknown error'}`));
       return reportUpdateOutcome(createUpdateOutcome(), {
         name: options.module || '(project)',
         reasonCode: 'manifest-invalid'
       });
     }
 
-    if (!isRecord(parsedConfig)) {
-      console.error(chalk.red('Invalid extensions manifest: expected a JSON object.'));
-      return reportUpdateOutcome(createUpdateOutcome(), {
-        name: options.module || '(project)',
-        reasonCode: 'manifest-invalid'
-      });
-    }
-
-    const config = parsedConfig;
+    const config = transaction.loaded.config;
     let linkedModules: LinkedModule[];
     try {
       linkedModules = getValidatedModules(config);
@@ -262,11 +245,14 @@ export async function updateCommand(options: UpdateOptions): Promise<UpdateAggre
       };
 
       try {
-        writeExtensionsConfigAtomically(projectRoot, candidateConfig);
+        transaction.commit(candidateConfig);
         outcome.persistence = 'committed';
-      } catch {
+      } catch (error) {
         outcome.persistence = 'failed';
-        console.error(chalk.red('✗ Failed to save module updates; the existing manifest was preserved.'));
+        const detail = error instanceof ExtensionsConfigTransactionError
+          ? error.message
+          : `Could not safely save ${configPath}; the previous configuration was preserved.`;
+        console.error(chalk.red(`✗ Failed to save module updates; the existing manifest was preserved. ${detail}`));
         for (const update of updates) {
           outcome.failed.push({
             name: update.module.name,
@@ -348,8 +334,11 @@ export async function updateCommand(options: UpdateOptions): Promise<UpdateAggre
     }
 
     return reportUpdateOutcome(outcome);
-  } catch {
-    console.error(chalk.red('Error updating: update-command-failed'));
+    });
+  } catch (error) {
+    console.error(chalk.red(error instanceof ExtensionsConfigTransactionError
+      ? error.message
+      : 'Error updating: update-command-failed'));
     return reportUpdateOutcome(createUpdateOutcome(), {
       name: options.module || '(project)',
       reasonCode: 'update-command-failed'

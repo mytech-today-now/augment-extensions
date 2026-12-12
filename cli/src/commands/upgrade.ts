@@ -1,12 +1,11 @@
 import chalk from 'chalk';
-import * as fs from 'fs';
 import { ModuleLoader } from '../core/module-loader';
 import { CompatibilityChecker } from '../core/compatibility-checker';
 import {
+  ExtensionsConfigTransactionError,
   getExtensionsConfigPath,
   loadExtensionsConfig,
-  writeExtensionsConfig,
-  writeExtensionsConfigContentsAtomically,
+  withExtensionsConfigTransactionAsync,
   type ExtensionsConfig,
   type LinkedModuleRecord
 } from '../utils/extensions-config';
@@ -113,66 +112,6 @@ function emitFailure(
   }
 
   process.exit(1);
-}
-
-function isOriginalSelectionPersisted(
-  configPath: string,
-  originalContent: string,
-  projectRoot: string,
-  modules: Module[],
-  canonicalModuleName: string,
-  currentVersion: string
-): boolean {
-  try {
-    if (fs.readFileSync(configPath, 'utf-8') !== originalContent) {
-      return false;
-    }
-
-    const restored = loadExtensionsConfig(projectRoot);
-    if (!restored.exists || !restored.valid) {
-      return false;
-    }
-
-    const record = findLinkedRecord(restored.config, modules, canonicalModuleName);
-    return record.ok && record.record.version === currentVersion;
-  } catch {
-    return false;
-  }
-}
-
-function restoreOriginalManifest(
-  configPath: string,
-  originalContent: string,
-  projectRoot: string,
-  modules: Module[],
-  canonicalModuleName: string,
-  currentVersion: string
-): boolean {
-  if (isOriginalSelectionPersisted(
-    configPath,
-    originalContent,
-    projectRoot,
-    modules,
-    canonicalModuleName,
-    currentVersion
-  )) {
-    return true;
-  }
-
-  try {
-    writeExtensionsConfigContentsAtomically(configPath, originalContent);
-  } catch {
-    return false;
-  }
-
-  return isOriginalSelectionPersisted(
-    configPath,
-    originalContent,
-    projectRoot,
-    modules,
-    canonicalModuleName,
-    currentVersion
-  );
 }
 
 export async function upgradeCommand(moduleName: string, options: UpgradeCommandOptions = {}): Promise<void> {
@@ -345,78 +284,51 @@ export async function upgradeCommand(moduleName: string, options: UpgradeCommand
       return;
     }
 
-    let originalContent: string;
-    let originalConfig: ExtensionsConfig;
     try {
-      originalContent = fs.readFileSync(configPath, 'utf-8');
-      originalConfig = JSON.parse(originalContent) as ExtensionsConfig;
-      if (!Array.isArray(originalConfig.modules)) {
-        throw new Error('expected modules array in .augment/extensions.json');
-      }
+      await withExtensionsConfigTransactionAsync(projectRoot, async (transaction) => {
+        if (!transaction.loaded.exists || !transaction.loaded.valid) {
+          throw new ExtensionsConfigTransactionError(`The project configuration at ${configPath} is no longer valid. Repair it and retry the upgrade.`);
+        }
+        const currentConfig = transaction.loaded.config;
+        const currentLookup = findLinkedRecord(currentConfig, modules, module.fullName);
+        if (!currentLookup.ok || currentLookup.record.version !== currentVersion) {
+          throw new ExtensionsConfigTransactionError(`The linked record in ${configPath} changed during upgrade. Review the current version and retry.`);
+        }
+        const previousContents = transaction.initialContents;
+        if (previousContents === undefined) {
+          throw new ExtensionsConfigTransactionError(`Could not safely read ${configPath}. Review the manifest and retry the upgrade.`);
+        }
+
+        currentConfig.modules[currentLookup.index] = {
+          ...currentConfig.modules[currentLookup.index],
+          version: latestVersion,
+          upgradedAt: new Date().toISOString()
+        };
+        const attemptedContents = JSON.stringify(currentConfig, null, 2);
+        transaction.commit(currentConfig);
+
+        const persistedConfig = loadExtensionsConfig(projectRoot);
+        const persistedRecord = persistedConfig.valid
+          ? findLinkedRecord(persistedConfig.config, modules, module.fullName)
+          : { ok: false as const, error: 'manifest readback was invalid' };
+        if (!persistedConfig.exists || !persistedConfig.valid || !persistedRecord.ok || persistedRecord.record.version !== latestVersion) {
+          const restored = transaction.restoreIfCurrent(attemptedContents, previousContents);
+          throw new ExtensionsConfigTransactionError(restored
+            ? `Could not verify the upgrade in ${configPath}; the previous configuration was restored. Review the file and retry.`
+            : `Could not verify the upgrade in ${configPath}; current configuration was preserved. Inspect it before retrying.`);
+        }
+      });
     } catch (error) {
-      emitFailure(`Unable to back up the project module manifest: ${String(error)}`, json, {
+      const detail = error instanceof ExtensionsConfigTransactionError
+        ? error.message
+        : `Could not safely update ${configPath}. Review the current configuration and retry.`;
+      emitFailure('Upgrade not applied; review the project configuration before retrying.', json, {
         module: module.fullName,
         currentVersion,
-        targetVersion: latestVersion
+        targetVersion: latestVersion,
+        manifestPath: configPath,
+        writeError: detail
       });
-      return;
-    }
-
-    const backupLookup = findLinkedRecord(originalConfig, modules, module.fullName);
-    if (!backupLookup.ok || backupLookup.record.version !== currentVersion) {
-      emitFailure('Project module manifest changed before the upgrade could be applied.', json, {
-        module: module.fullName,
-        currentVersion,
-        targetVersion: latestVersion
-      });
-      return;
-    }
-
-    const updatedConfig = JSON.parse(JSON.stringify(originalConfig)) as ExtensionsConfig;
-    updatedConfig.modules[backupLookup.index] = {
-      ...updatedConfig.modules[backupLookup.index],
-      version: latestVersion,
-      upgradedAt: new Date().toISOString()
-    };
-
-    try {
-      writeExtensionsConfig(projectRoot, updatedConfig);
-
-      const persistedConfig = loadExtensionsConfig(projectRoot);
-      if (!persistedConfig.exists || !persistedConfig.valid) {
-        throw new Error(persistedConfig.error || 'manifest could not be read after writing');
-      }
-
-      const persistedRecord = findLinkedRecord(persistedConfig.config, modules, module.fullName);
-      if (!persistedRecord.ok || persistedRecord.record.version !== latestVersion) {
-        throw new Error('manifest readback did not confirm the requested target version');
-      }
-    } catch (error) {
-      const restored = restoreOriginalManifest(
-        configPath,
-        originalContent,
-        projectRoot,
-        modules,
-        module.fullName,
-        currentVersion
-      );
-
-      if (restored) {
-        emitFailure('Upgrade not applied; the linked version is unchanged.', json, {
-          module: module.fullName,
-          currentVersion,
-          targetVersion: latestVersion,
-          writeError: String(error)
-        });
-      } else {
-        emitFailure('Upgrade failed and rollback could not be verified.', json, {
-          module: module.fullName,
-          currentVersion,
-          targetVersion: latestVersion,
-          manifestPath: configPath,
-          writeError: String(error)
-        });
-      }
       return;
     }
 
@@ -449,10 +361,13 @@ export async function upgradeCommand(moduleName: string, options: UpgradeCommand
       throw error;
     }
 
+    const detail = error instanceof ExtensionsConfigTransactionError
+      ? error.message
+      : 'The module could not be upgraded safely. Review the project configuration and retry.';
     if (json) {
-      console.log(JSON.stringify({ error: String(error) }, null, 2));
+      console.log(JSON.stringify({ error: detail }, null, 2));
     } else {
-      console.error(chalk.red('Error upgrading module:'), error);
+      console.error(chalk.red('Error upgrading module:'), detail);
     }
     process.exit(1);
   }

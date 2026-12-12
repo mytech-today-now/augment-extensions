@@ -4,6 +4,7 @@ import { TestEnvironment } from '../../helpers/test-env';
 import {
   loadExtensionsConfig,
   pinModuleVersion,
+  withExtensionsConfigTransaction,
   writeExtensionsConfig
 } from '@cli/utils/extensions-config';
 
@@ -184,6 +185,41 @@ describe('extensions config pin persistence', () => {
     expect(saved.modules[1]).toEqual(initialConfig.modules[1]);
   });
 
+  it('loads the current snapshot under the shared transaction and validates candidates before commit', async () => {
+    const project = await testEnv.createProject();
+    const originalBytes = '{"version":"1.0.0","modules":[],"customRoot":{"keep":true}}';
+    await fs.promises.writeFile(project.configPath, originalBytes);
+
+    expect(() => withExtensionsConfigTransaction(project.path, (transaction) => {
+      expect(transaction.initialContents).toBe(originalBytes);
+      expect(transaction.loaded.valid).toBe(true);
+      expect(() => transaction.commit({ modules: [{ name: 'invalid', version: '' }] }))
+        .toThrow(/Refusing to save/);
+    })).not.toThrow();
+
+    expect(fs.readFileSync(project.configPath, 'utf8')).toBe(originalBytes);
+    expect(fs.existsSync(`${project.configPath}.lock`)).toBe(false);
+  });
+
+  it('fails closed on a held lock and reports safe recovery paths without running the mutation', async () => {
+    const project = await testEnv.createProject();
+    const originalBytes = '{"version":"1.0.0","modules":[]}';
+    const lockPath = `${project.configPath}.lock`;
+    await fs.promises.writeFile(project.configPath, originalBytes);
+    await fs.promises.writeFile(lockPath, JSON.stringify({
+      pid: 42,
+      token: 'held-by-test',
+      startedAt: new Date().toISOString()
+    }));
+    const mutation = vi.fn();
+
+    expect(() => withExtensionsConfigTransaction(project.path, mutation, { lockTimeoutMs: 20 }))
+      .toThrow(new RegExp(`${project.configPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}.*42.*${lockPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}.*remove that exact lock file`));
+    expect(mutation).not.toHaveBeenCalled();
+    expect(fs.readFileSync(project.configPath, 'utf8')).toBe(originalBytes);
+    expect(JSON.parse(fs.readFileSync(project.configPath, 'utf8'))).toEqual({ version: '1.0.0', modules: [] });
+  });
+
   it('preserves original bytes when the atomic save fails', async () => {
     const project = await testEnv.createProject();
     const originalBytes = '{"version":"1.0.0","modules":[{"name":"coding-standards/react","version":"19.0.0"}]}';
@@ -191,7 +227,7 @@ describe('extensions config pin persistence', () => {
     fsFailureState.failRename = true;
 
     expect(() => pinModuleVersion('coding-standards/typescript', '2.2.0', project.path))
-      .toThrow('simulated atomic save failure');
+      .toThrow(/Could not save .*previous configuration was preserved/);
     fsFailureState.failRename = false;
     expect(fs.readFileSync(project.configPath, 'utf8')).toBe(originalBytes);
     expect(fs.readdirSync(project.augmentDir).filter((name) => name.startsWith('.extensions-config-'))).toEqual([]);
@@ -204,7 +240,7 @@ describe('extensions config pin persistence', () => {
     fsFailureState.failTemporaryWrite = true;
 
     expect(() => pinModuleVersion('coding-standards/typescript', '2.2.0', project.path))
-      .toThrow('simulated temporary write failure');
+      .toThrow(/Could not save .*previous configuration was preserved/);
     fsFailureState.failTemporaryWrite = false;
     expect(fs.readFileSync(project.configPath, 'utf8')).toBe(originalBytes);
     expect(fs.readdirSync(project.augmentDir).filter((name) => name.startsWith('.extensions-config-'))).toEqual([]);

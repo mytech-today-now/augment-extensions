@@ -175,6 +175,29 @@ describe('linkCommand version pinning', () => {
     ).toBe(true);
   });
 
+  it('preserves unrelated config and module fields when linking', async () => {
+    const project = await testEnv.createProject({ name: 'preserve-config-fields-project' });
+    await writeFile(project.configPath, JSON.stringify({
+      version: '1.0.0',
+      customRoot: { retained: true },
+      settings: { customSetting: 'keep' },
+      modules: [{ name: 'coding-standards/existing', version: '1.2.3', customModule: 'keep' }]
+    }, null, 2));
+    process.chdir(project.path);
+
+    await linkCommand('visual-design', {});
+
+    const saved = JSON.parse(await readFile(project.configPath, 'utf-8'));
+    expect(saved.customRoot).toEqual({ retained: true });
+    expect(saved.settings).toEqual({ customSetting: 'keep' });
+    expect(saved.modules[0]).toEqual({
+      name: 'coding-standards/existing',
+      version: '1.2.3',
+      customModule: 'keep'
+    });
+    expect(saved.modules.some((entry: any) => entry.name === fakeModule.fullName)).toBe(true);
+  });
+
   it('rejects an invalid mirror target without linking a new module', async () => {
     const project = await testEnv.createProject({ name: 'invalid-mirror-new-link-project' });
     process.chdir(project.path);
@@ -464,12 +487,11 @@ describe('linkCommand version pinning', () => {
     const config = JSON.parse(await readFile(project.configPath, 'utf-8'));
     expect(config.modules).toEqual([existingEntry]);
     expect(vi.mocked(mirrorModule)).not.toHaveBeenCalled();
-    expect(
-      consoleErrorSpy.mock.calls.some((call) =>
-        call.some((part) =>
-          String(part).includes('Unable to update module visual-design: disk full')
-        )
-      )
-    ).toBe(true);
+    const diagnostics = consoleErrorSpy.mock.calls.flat().map(String).join('\n');
+    expect(diagnostics).toContain('Unable to update module visual-design: Could not save');
+    expect(diagnostics).toContain(project.configPath);
+    expect(diagnostics).toContain('previous configuration was preserved');
+    expect(diagnostics).not.toContain('disk full');
+    expect(diagnostics).not.toMatch(/\n\s+at /);
   });
 });

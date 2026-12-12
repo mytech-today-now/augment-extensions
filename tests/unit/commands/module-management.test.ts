@@ -433,20 +433,32 @@ describe('module management commands', () => {
       process.chdir(project.path);
       const before = readFileSync(project.configPath, 'utf-8');
       const loadSpy = mockLatestModuleVersion(module, '2.0.0');
-      const writeSpy = vi.spyOn(extensionsConfig, 'writeExtensionsConfig').mockImplementation(() => {
-        throw new Error('EACCES denied');
-      });
+      const runTransaction = extensionsConfig.withExtensionsConfigTransactionAsync;
+      const transactionSpy = vi.spyOn(extensionsConfig, 'withExtensionsConfigTransactionAsync')
+        .mockImplementationOnce(async (projectRoot, operation) => runTransaction(
+          projectRoot,
+          transaction => operation({
+            ...transaction,
+            commit: () => {
+              throw new extensionsConfig.ExtensionsConfigTransactionError(
+                `Could not save ${project.configPath}; the previous configuration was preserved.`
+              );
+            }
+          })
+        ));
 
       await expect(upgradeCommand(module.fullName, { json: true, force: true })).rejects.toThrow('process.exit(1)');
 
       expect(lastJsonOutput()).toMatchObject({
-        error: 'Upgrade not applied; the linked version is unchanged.',
+        error: 'Upgrade not applied; review the project configuration before retrying.',
         currentVersion: '1.0.0',
         targetVersion: '2.0.0',
-        writeError: expect.stringContaining('EACCES denied')
+        manifestPath: project.configPath,
+        writeError: expect.stringContaining('previous configuration was preserved')
       });
+      expect(JSON.stringify(lastJsonOutput())).not.toContain('stack');
       expect(readFileSync(project.configPath, 'utf-8')).toBe(before);
-      writeSpy.mockRestore();
+      transactionSpy.mockRestore();
       loadSpy.mockRestore();
     });
 
@@ -459,18 +471,21 @@ describe('module management commands', () => {
       process.chdir(project.path);
       const before = readFileSync(project.configPath, 'utf-8');
       const loadSpy = mockLatestModuleVersion(module, '2.0.0');
-      const writeNormally = extensionsConfig.writeExtensionsConfig;
-      const writeSpy = vi.spyOn(extensionsConfig, 'writeExtensionsConfig').mockImplementationOnce((root, updated) => {
-        writeNormally(root, updated);
-        throw new Error('simulated failure after write');
-      });
+      const loadConfigNormally = extensionsConfig.loadExtensionsConfig;
+      const loadConfigSpy = vi.spyOn(extensionsConfig, 'loadExtensionsConfig')
+        .mockImplementationOnce(projectRoot => loadConfigNormally(projectRoot))
+        .mockImplementationOnce(() => ({
+          exists: true,
+          valid: true,
+          config: { modules: [] }
+        }));
 
       await expect(upgradeCommand(module.fullName, { json: true })).rejects.toThrow('process.exit(1)');
 
-      expect(lastJsonOutput().error).toBe('Upgrade not applied; the linked version is unchanged.');
+      expect(lastJsonOutput().error).toBe('Upgrade not applied; review the project configuration before retrying.');
       expect(readFileSync(project.configPath, 'utf-8')).toBe(before);
       expect(JSON.parse(readFileSync(project.configPath, 'utf-8')).modules[0].version).toBe('1.0.0');
-      writeSpy.mockRestore();
+      loadConfigSpy.mockRestore();
       loadSpy.mockRestore();
     });
   });

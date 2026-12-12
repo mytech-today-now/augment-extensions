@@ -4,7 +4,7 @@ import * as path from 'path';
 import {
   getExtensionsConfigPath,
   resolveExtensionsProjectRoot,
-  writeExtensionsConfigAtomically
+  withExtensionsConfigTransactionAsync
 } from '../utils/extensions-config';
 import { getInteractivePrompt, type InteractivePrompt } from '../utils/interactive-prompt';
 
@@ -110,7 +110,8 @@ export async function selfRemoveCommand(options: SelfRemoveOptions = {}): Promis
       return;
     }
 
-    const config = JSON.parse(fs.readFileSync(extensionsConfigPath, 'utf-8'));
+    const initialConfigContents = fs.readFileSync(extensionsConfigPath, 'utf-8');
+    const config = JSON.parse(initialConfigContents);
     const linkedModules = Array.isArray(config.modules) ? config.modules : [];
     const vscodeCleanupState = getVscodeCleanupState(vscodeExtensionsJsonPath);
 
@@ -163,10 +164,18 @@ export async function selfRemoveCommand(options: SelfRemoveOptions = {}): Promis
 
     console.log(chalk.blue('\nUpdating project-owned Augment Extensions state...\n'));
 
-    const originalModules = Array.isArray(config.modules) ? [...config.modules] : [];
-    config.modules = [];
-
-    writeExtensionsConfigAtomically(projectRoot, config);
+    const originalModules = await withExtensionsConfigTransactionAsync(projectRoot, async (transaction) => {
+      if (transaction.initialContents !== initialConfigContents) {
+        throw new Error(`Refusing to clear ${transaction.configPath} because it changed after confirmation. Review the current links and retry.`);
+      }
+      if (!transaction.loaded.valid) {
+        throw new Error(`Invalid extensions config at ${transaction.configPath}: ${transaction.loaded.error || 'unknown error'}. Repair it before cleanup.`);
+      }
+      const currentConfig = transaction.loaded.config;
+      const modulesBeforeCleanup = [...currentConfig.modules];
+      transaction.commit({ ...currentConfig, modules: [] });
+      return modulesBeforeCleanup;
+    });
     console.log(
       chalk.green(
         `✓ Removed ${originalModules.length} linked module record(s) from ${AUGMENT_EXTENSIONS_CONFIG_RELATIVE_PATH}`

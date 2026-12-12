@@ -4,7 +4,7 @@ import * as path from 'path';
 import { getInteractivePrompt, type InteractivePrompt } from '../utils/interactive-prompt';
 import {
   resolveExtensionsProjectRoot,
-  writeExtensionsConfig
+  withExtensionsConfigTransaction
 } from '../utils/extensions-config';
 import { installCharacterCountRule, installEmDashRule } from '../utils/install-rules';
 import { extractCommandHelp } from '../utils/extractCommandHelp';
@@ -161,13 +161,18 @@ async function applyRepairFix(
       }
 
       if (!fs.existsSync(configPath)) {
-        writeExtensionsConfig(root, {
-          version: '0.1.0',
-          modules: [],
-          settings: {
-            autoUpdate: false,
-            checkUpdatesOnInit: true,
-          },
+        withExtensionsConfigTransaction(root, (transaction) => {
+          if (transaction.loaded.exists) {
+            throw new Error(`Refusing to recreate ${transaction.configPath} because it appeared during repair. Review it and retry.`);
+          }
+          transaction.commit({
+            version: '0.1.0',
+            modules: [],
+            settings: {
+              autoUpdate: false,
+              checkUpdatesOnInit: true,
+            },
+          });
         });
         return undefined;
       }

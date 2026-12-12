@@ -1,9 +1,8 @@
 import chalk from 'chalk';
-import * as fs from 'fs';
 import {
-  getExtensionsConfigPath,
   resolveExtensionsProjectRoot,
-  writeExtensionsConfigAtomically,
+  withExtensionsConfigTransactionAsync,
+  type ExtensionsConfigTransaction,
 } from '../utils/extensions-config';
 import { findModule, discoverCollections } from '../utils/module-system';
 import { unlinkModulesMirrors } from '../lib/mirror-runner';
@@ -46,6 +45,7 @@ function recoveryLinkCommands(
 
 /** Commit mirror ownership and linked-module configuration after cleanup succeeds. */
 function unlinkLinkedModules(
+  transaction: ExtensionsConfigTransaction,
   projectRoot: string,
   nextConfig: any,
   moduleIds: readonly string[]
@@ -88,7 +88,7 @@ function unlinkLinkedModules(
     }
 
     try {
-      writeExtensionsConfigAtomically(projectRoot, nextConfig);
+      transaction.commit(nextConfig);
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error);
       if (mirrorStateChanged) {
@@ -125,24 +125,25 @@ export async function unlinkCommand(moduleName: string, options: UnlinkOptions =
 export async function unlinkModule(
   moduleName: string, options: UnlinkOptions = {}, projectRoot = resolveExtensionsProjectRoot()
 ): Promise<void> {
+  await withExtensionsConfigTransactionAsync(projectRoot, async (transaction) => {
     console.log(chalk.blue(`Unlinking module: ${moduleName}`));
 
     // Load extensions config
-    const configPath = getExtensionsConfigPath(projectRoot);
-    
-    if (!fs.existsSync(configPath)) {
+    if (!transaction.loaded.exists) {
       throw new Error('Augment Extensions not initialized. Run: augx init');
     }
 
-    const config = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
-    if (!Array.isArray(config.modules)) throw new Error('Invalid extensions config: expected modules array');
+    if (!transaction.loaded.valid) {
+      throw new Error(`Invalid extensions config: ${transaction.loaded.error || 'unknown error'}`);
+    }
+    const config = transaction.loaded.config;
 
     // Check if it's a collection
     const collections = discoverCollections();
     const collection = collections.find(c => c.fullName === moduleName || c.metadata.name === moduleName);
 
     if (collection) {
-      await unlinkCollection(collection, config, options, projectRoot);
+      await unlinkCollection(collection, config, options, projectRoot, transaction);
       return;
     }
 
@@ -172,7 +173,7 @@ export async function unlinkModule(
 
     const nextModules = [...config.modules];
     nextModules.splice(moduleIndex, 1);
-    unlinkLinkedModules(projectRoot, { ...config, modules: nextModules }, [resolvedModuleName]);
+    unlinkLinkedModules(transaction, projectRoot, { ...config, modules: nextModules }, [resolvedModuleName]);
 
     console.log(chalk.green(`✓ Successfully unlinked: ${resolvedModuleName}`));
 
@@ -182,14 +183,15 @@ export async function unlinkModule(
         console.log(chalk.yellow(`  - ${m.name}`));
       });
     }
-
+  });
 }
 
 async function unlinkCollection(
   collection: any,
   config: any,
   options: UnlinkOptions,
-  projectRoot: string
+  projectRoot: string,
+  transaction: ExtensionsConfigTransaction
 ): Promise<void> {
   console.log(chalk.blue(`\nUnlinking collection: ${collection.metadata.displayName}\n`));
   console.log(chalk.gray(`This will unlink ${collection.metadata.modules.length} module(s):\n`));
@@ -214,6 +216,7 @@ async function unlinkCollection(
 
   if (unlinkedModuleIds.length > 0) {
     unlinkLinkedModules(
+      transaction,
       projectRoot,
       { ...config, modules: nextModules },
       unlinkedModuleIds

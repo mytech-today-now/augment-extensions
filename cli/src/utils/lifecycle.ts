@@ -6,7 +6,7 @@ import { createHash } from 'crypto';
 import { discoverModules, compareSemanticVersions, findModule } from './module-system';
 import {
   loadExtensionsConfig,
-  writeExtensionsConfigContentsAtomically,
+  withExtensionsConfigTransaction,
   type ExtensionsConfig,
   type LinkedModuleRecord
 } from './extensions-config';
@@ -1154,54 +1154,59 @@ export function restoreLifecycleBackup(
   projectRoot: string,
   backup: LifecycleBackup
 ): LifecycleBackup {
-  for (const file of backup.files) {
-    const backupFilePath = path.join(backup.path, file.path);
-    if (!existsSync(backupFilePath)) {
-      throw new Error(`Backup file missing: ${backupFilePath}`);
+  return withExtensionsConfigTransaction(projectRoot, (transaction) => {
+    for (const file of backup.files) {
+      const backupFilePath = path.join(backup.path, file.path);
+      if (!existsSync(backupFilePath)) {
+        throw new Error(`Backup file missing: ${backupFilePath}`);
+      }
+
+      if (checksumFile(backupFilePath) !== file.checksum) {
+        throw new Error(`Backup checksum mismatch: ${backupFilePath}`);
+      }
+
+      const targetPath = path.join(projectRoot, file.path);
+      mkdirSync(path.dirname(targetPath), { recursive: true });
+      if (file.path === AUGMENT_CONFIG_PATH) {
+        transaction.replaceContents(readFileSync(backupFilePath, 'utf-8'));
+      } else {
+        copyFileSync(backupFilePath, targetPath);
+      }
     }
 
-    if (checksumFile(backupFilePath) !== file.checksum) {
-      throw new Error(`Backup checksum mismatch: ${backupFilePath}`);
-    }
-
-    const targetPath = path.join(projectRoot, file.path);
-    mkdirSync(path.dirname(targetPath), { recursive: true });
-    if (file.path === AUGMENT_CONFIG_PATH) {
-      writeExtensionsConfigContentsAtomically(targetPath, readFileSync(backupFilePath, 'utf-8'));
-    } else {
-      copyFileSync(backupFilePath, targetPath);
-    }
-  }
-
-  return backup;
+    return backup;
+  });
 }
 
 export function restoreExtensionsConfigFromArtifact(projectRoot: string): LifecycleArtifact | null {
-  const inspection = inspectLifecycleArtifact(projectRoot);
-  if (!inspection.valid || !inspection.artifact) {
-    return null;
-  }
+  return withExtensionsConfigTransaction(projectRoot, (transaction) => {
+    const inspection = inspectLifecycleArtifact(projectRoot);
+    if (!inspection.valid || !inspection.artifact) {
+      return null;
+    }
+    if (transaction.loaded.exists && transaction.loaded.valid) {
+      return null;
+    }
 
-  ensureLifecycleDirectories(projectRoot);
-  const configPath = path.join(projectRoot, AUGMENT_CONFIG_PATH);
-  const config: ExtensionsConfig = {
-    ...stableClone(inspection.artifact.extensionsConfig),
-    modules: Array.isArray(inspection.artifact.extensionsConfig.modules)
-      ? inspection.artifact.extensionsConfig.modules.map((entry) => normalizeLinkedModuleRecord(entry))
-      : [],
-  };
+    ensureLifecycleDirectories(projectRoot);
+    const config: ExtensionsConfig = {
+      ...stableClone(inspection.artifact.extensionsConfig),
+      modules: Array.isArray(inspection.artifact.extensionsConfig.modules)
+        ? inspection.artifact.extensionsConfig.modules.map((entry) => normalizeLinkedModuleRecord(entry))
+        : [],
+    };
 
-  mkdirSync(path.dirname(configPath), { recursive: true });
-  writeExtensionsConfigContentsAtomically(configPath, `${JSON.stringify(config, null, 2)}\n`);
-  return refreshLifecycleArtifact(projectRoot, {
-    status: 'installation-completed',
-    operation: {
-      name: 'repair',
-      status: 'succeeded',
-      startedAt: nowIso(),
-      finishedAt: nowIso(),
-    },
-    notes: ['Restored .augment/extensions.json from the retained lifecycle artifact.'],
+    transaction.commit(config);
+    return refreshLifecycleArtifact(projectRoot, {
+      status: 'installation-completed',
+      operation: {
+        name: 'repair',
+        status: 'succeeded',
+        startedAt: nowIso(),
+        finishedAt: nowIso(),
+      },
+      notes: ['Restored .augment/extensions.json from the retained lifecycle artifact.'],
+    });
   });
 }
 

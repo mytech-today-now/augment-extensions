@@ -14,7 +14,7 @@ import { getInteractivePrompt, type InteractivePrompt } from '../utils/interacti
 import { runJevInitOnboarding } from '../utils/init-jev';
 import { initializeOpenSpecProject } from '../utils/init-integrations';
 import { captureCommand, CommandCaptureError } from '../utils/process';
-import { writeExtensionsConfigContentsAtomically } from '../utils/extensions-config';
+import { withExtensionsConfigTransaction } from '../utils/extensions-config';
 
 interface InitOptions {
   fromSubmodule?: boolean;
@@ -343,6 +343,9 @@ export async function initCommand(options: InitOptions, integrationArgs = option
     const augmentDir = path.join(process.cwd(), '.augment');
     const extensionsConfig = path.join(augmentDir, 'extensions.json');
     const hasExistingConfig = fs.existsSync(extensionsConfig);
+    const originalConfigContents = hasExistingConfig
+      ? fs.readFileSync(extensionsConfig, 'utf-8')
+      : undefined;
     const promptApi = options.yes ? null : await getInteractivePrompt();
 
     let overwriteExistingConfig = false;
@@ -386,8 +389,21 @@ export async function initCommand(options: InitOptions, integrationArgs = option
     };
 
     if (!hasExistingConfig || overwriteExistingConfig) {
-      writeExtensionsConfigContentsAtomically(extensionsConfig, JSON.stringify(config, null, 2));
-      console.log(chalk.green(hasExistingConfig ? '✓ Recreated extensions.json' : '✓ Created extensions.json'));
+      const written = withExtensionsConfigTransaction(process.cwd(), (transaction) => {
+        if (hasExistingConfig && transaction.initialContents !== originalConfigContents) {
+          throw new Error(`Refusing to overwrite ${extensionsConfig} because it changed after confirmation. Review the current configuration and retry.`);
+        }
+        if (!hasExistingConfig && transaction.loaded.exists) {
+          return false;
+        }
+        transaction.commit(config);
+        return true;
+      });
+      if (written) {
+        console.log(chalk.green(hasExistingConfig ? '✓ Recreated extensions.json' : '✓ Created extensions.json'));
+      } else {
+        console.log(chalk.gray('An extensions.json was created while initialization was running; it was retained.'));
+      }
     }
 
     // Update or create AGENTS.md

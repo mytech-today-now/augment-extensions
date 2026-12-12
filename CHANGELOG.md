@@ -8,6 +8,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.3] - 2026-12-12
+
+### Added
+
+- Add the Node.js coding-standards module with examples and CLI/GUI catalog integration.
+- Add repository-only TypeScript and JavaScript VS Code workflow skills with their implementation prompts, plus a provider-neutral React coding skill.
+- Add a dated repository-only pre-mortem report.
+
+### Changed
+
+- Make `augx init beads` report native embedded-Dolt readiness without changing Beads files.
+
+### Fixed
+
+- Check local module content against the requested version before `augx link` writes linked configuration.
+- Serialize linked-extension and MCP configuration mutations to prevent lost updates from concurrent commands.
+
+## [3.10.2] - 2026-12-12
+
 ### Added
 
 - Add automatic linked-rule refresh adapters for local GitHub Copilot sessions, Gemini CLI, and Muse Code alongside Codex and Claude Code, with host-specific setup and session recovery.

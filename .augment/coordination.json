@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-12T20:04:21.050Z",
+  "lastUpdated": "2026-12-12T20:22:38.142Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -139,7 +139,8 @@
         "bd-min2",
         "bd-xv4l",
         "bd-2k3t",
-        "bd-n5le"
+        "bd-n5le",
+        "bd-wk70"
       ],
       "relatedRules": [
         "module-development.md",
@@ -1797,7 +1798,8 @@
         "bd-2875",
         "bd-67na",
         "bd-min2",
-        "bd-xbeh"
+        "bd-xbeh",
+        "bd-wk70"
       ],
       "relatedRules": [
         "no-em-dash.md",
@@ -8235,6 +8237,28 @@
         "ai-prompts/javascript-skill.md"
       ],
       "dependencies": []
+    },
+    "bd-wk70": {
+      "title": "Prepare Augment Extensions 3.10.3 npm release notes",
+      "status": "closed",
+      "relatedSpecs": [
+        "ci-release-validation",
+        "cli-version"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "VERSION",
+        "README.md",
+        "CHANGELOG.md",
+        "package.json",
+        "package-lock.json",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -9937,7 +9961,8 @@
         "bd-5zpr",
         "bd-km1j",
         "bd-min2",
-        "bd-2k3t"
+        "bd-2k3t",
+        "bd-wk70"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -9966,7 +9991,8 @@
         "bd-jc7t",
         "bd-5zpr",
         "bd-km1j",
-        "bd-min2"
+        "bd-min2",
+        "bd-wk70"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -11417,7 +11443,8 @@
         "bd-wsjw",
         "bd-wemn",
         "bd-26au",
-        "bd-6q4i"
+        "bd-6q4i",
+        "bd-wk70"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11849,7 +11876,8 @@
         "bd-4kul",
         "bd-min2",
         "bd-zfky",
-        "bd-2k3t"
+        "bd-2k3t",
+        "bd-wk70"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -11889,7 +11917,8 @@
         "bd-km1j",
         "bd-min2",
         "bd-zfky",
-        "bd-2k3t"
+        "bd-2k3t",
+        "bd-wk70"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -12111,7 +12140,8 @@
         "bd-wsjw",
         "bd-wemn",
         "bd-26au",
-        "bd-6q4i"
+        "bd-6q4i",
+        "bd-wk70"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12226,7 +12256,8 @@
         "bd-n5le",
         "bd-7n3j",
         "bd-lvjw",
-        "bd-wsjw"
+        "bd-wsjw",
+        "bd-wk70"
       ],
       "governedBy": [
         "first-chat-jev-check",

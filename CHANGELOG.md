@@ -8,6 +8,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add automatic linked-rule refresh adapters for local GitHub Copilot sessions, Gemini CLI, and Muse Code alongside Codex and Claude Code, with host-specific setup and session recovery.
+
+### Changed
+
+- Centralize linked-module configuration persistence, refresh copy-based mirrors during module updates, and make module and skill scaffolding retryable.
+- Clarify that every unreleased main commit, including documentation-only and report-only commits, receives an exact-validated GitHub release candidate with provenance. npm publication and deployment remain separate.
+- Exercise the Node.js 16 `augx sync watch` runtime in disposable Windows and Linux release-validation checks.
+
+### Fixed
+
+- Require HTTPS for remote MCP endpoints while allowing loopback HTTP for local development.
+- Handle atomic replacement of Beads JSONL exports, reject invalid pinned versions and unsuccessful command-help probes, validate existing OpenSpec setup before initialization, and serialize generated MCP metadata.
+
 ## [3.10.0] - 2026-12-09
 
 ### Added

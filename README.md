@@ -2,11 +2,11 @@
 
 **Reusable, versioned AI coding guidance for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot.**
 
-[![Version](https://img.shields.io/badge/version-3.10.1-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.10.2-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
-[Quickstart](#quickstart) · [Module catalog](./modules.md) · [CLI reference](#cli-reference) · [FAQ](./docs/FAQ.md) · [Release notes](./CHANGELOG.md#3100---2026-12-09) · [Contributing](./CONTRIBUTING.md) · [Support](https://github.com/mytech-today-now/augment-extensions/issues)
+[Quickstart](#quickstart) · [Module catalog](./modules.md) · [CLI reference](#cli-reference) · [FAQ](./docs/FAQ.md) · [Release notes](./CHANGELOG.md#unreleased) · [Contributing](./CONTRIBUTING.md) · [Support](https://github.com/mytech-today-now/augment-extensions/issues)
 
 Augment Extensions is for developers and teams who want to keep project guidance in one source across supported AI coding tools. It combines a library of versioned coding standards, domain rules, workflows, and examples with the `augx` CLI.
 
@@ -21,9 +21,9 @@ Four module categories exist:
 
 Augx automatically refreshes relevant linked module guidance in Codex, Claude Code, local Copilot sessions, Gemini CLI, and Muse Code.
 
-Workspace version: **3.10.1**. The latest npm package, [**3.10.0**](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.0), was published from source commit [7584d63](https://github.com/mytech-today-now/augment-extensions/commit/7584d63aeb7db7d6941fe3f0bfdbc47d779ea660). This README summarizes the changes since that baseline in [Changes Since npm v3.10.0](#changes-since-npm-v3100). See [What's New in 3.10.0](#whats-new-in-3100) and [Changes Through npm v3.9.0](#changes-through-npm-v390) for earlier release history.
+Workspace version: **3.10.2**. The latest npm package, [**3.10.1**](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.1), was published from source commit [e974a01](https://github.com/mytech-today-now/augment-extensions/commit/e974a0194fb8a92963e14802fd33e14cf068cb7a). This README summarizes later changes in [Changes Since npm v3.10.1](#changes-since-npm-v3101). Version 3.10.2 is the current workspace version and has not been published to npm. See [Changes Through npm v3.10.1](#changes-through-npm-v3101), [What's New in 3.10.0](#whats-new-in-3100), and [Changes Through npm v3.9.0](#changes-through-npm-v390) for earlier release history.
 
-The main-branch workflow plans a release for each unreleased commit and publishes its GitHub Release only after the exact candidate passes validation. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).
+The main-branch workflow plans a release candidate for every unreleased commit, including documentation-only and report-only commits, and publishes its GitHub Release only after the exact candidate passes validation. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).
 
 ## Table of Contents
 
@@ -32,7 +32,8 @@ The main-branch workflow plans a release for each unreleased commit and publishe
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
-- [Changes Since npm v3.10.0](#changes-since-npm-v3100)
+- [Changes Since npm v3.10.1](#changes-since-npm-v3101)
+- [Changes Through npm v3.10.1](#changes-through-npm-v3101)
 - [What's New in 3.10.0](#whats-new-in-3100)
 - [Changes Through npm v3.9.0](#changes-through-npm-v390)
 - [What's New in 3.9.0](#whats-new-in-390)
@@ -207,9 +208,36 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
 
-## Changes Since npm v3.10.0
+## Changes Since npm v3.10.1
 
-The latest published npm package is [3.10.0](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.0), built from source commit [7584d63](https://github.com/mytech-today-now/augment-extensions/commit/7584d63aeb7db7d6941fe3f0bfdbc47d779ea660). The current workspace version is `3.10.1`; the following summarizes the changes in this checkout after that published baseline.
+The latest published npm package is [3.10.1](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.1), built from source commit [e974a01](https://github.com/mytech-today-now/augment-extensions/commit/e974a0194fb8a92963e14802fd33e14cf068cb7a). The workspace is `3.10.2`. The following summarizes the subsequent changes in this checkout. Repository-only prompts and reports are identified separately because they are not part of the npm package.
+
+### Automatic module-rule refresh
+
+- Add live refresh adapters for local GitHub Copilot sessions, Gemini CLI, and Muse Code alongside Codex and Claude Code. Adapters reread current linked rules and follow each host's documented prompt, resume, and compaction lifecycle. The detailed [host capability report](docs/reports/automatic-module-rule-refresh-2026-12-11.md) records unsupported surfaces and manual host checks that were not run.
+
+### CLI and configuration reliability
+
+- Centralize linked-module configuration persistence and refresh copy-based mirrors when `augx update` changes a module, while preserving hand-edited targets.
+- Make module and skill scaffolding retryable, validate existing OpenSpec setup before initialization, serialize generated MCP metadata, and treat unsuccessful command-help probes as failures.
+- Reject invalid pinned versions before saving or updating linked modules.
+
+### MCP transport and file watching
+
+- Require HTTPS for remote MCP endpoints, allow HTTP only for loopback development, and keep certificate validation enabled.
+- Support `augx sync watch` on Node.js 16 Linux and handle atomic replacement of Beads JSONL exports. Release validation includes a disposable Node.js 16 watcher check on Windows and Linux.
+
+### Release policy
+
+- Every unreleased main commit, including documentation-only and report-only commits, receives a candidate. Publication still requires exact-candidate validation and matching provenance. npm publication and deployment remain separate operations.
+
+### Repository-only prompts and report
+
+- Add a cross-provider context-refresh implementation prompt and update the module-loading prompt. These prompts and the host capability report are repository documentation, not files shipped in the npm package.
+
+## Changes Through npm v3.10.1
+
+This section preserves the previous summary of work after npm v3.10.0, published from source commit `7584d63`, through npm v3.10.1, published from source commit `e974a01`. Repository-only material is identified separately; [Changes Since npm v3.10.1](#changes-since-npm-v3101) covers the current workspace delta.
 
 ### New coding standards
 
@@ -218,7 +246,7 @@ The latest published npm package is [3.10.0](https://www.npmjs.com/package/@myte
 
 ### Automatic chat context refresh
 
-Automatic chat context refresh now supports Codex, Claude Code, local Copilot sessions, Gemini CLI, and Muse Code. Each adapter selects relevant linked rules and rereads current local files. Host-specific resume and compaction limits are listed in [Automatic Rule Refresh in Chat](#automatic-rule-refresh-in-chat).
+Automatic chat context refresh supports Codex, Claude Code, local Copilot sessions, Gemini CLI, and Muse Code. Each adapter selects relevant linked rules and rereads current local files. Host-specific resume and compaction limits are listed in [Automatic Rule Refresh in Chat](#automatic-rule-refresh-in-chat).
 
 ### Safer CLI and MCP behavior
 
@@ -241,7 +269,7 @@ The repository also gained a dated [reliability and security pre-mortem report](
 
 ## Changes Through npm v3.9.0
 
-This cumulative overview covers the main user-facing changes included in the npm v3.9.0 package, built from source commit `0c31cd2`. Those changes were added after the v3.7.3 tag. [What's New in 3.10.0](#whats-new-in-3100) covers the next release delta; [Changes Since npm v3.10.0](#changes-since-npm-v3100) covers subsequent workspace changes.
+This cumulative overview covers the main user-facing changes included in the npm v3.9.0 package, built from source commit `0c31cd2`. Those changes were added after the v3.7.3 tag. [What's New in 3.10.0](#whats-new-in-3100) and [Changes Through npm v3.10.1](#changes-through-npm-v3101) cover the later published releases; [Changes Since npm v3.10.1](#changes-since-npm-v3101) covers subsequent workspace changes.
 
 ### New coding standards and domain guidance
 

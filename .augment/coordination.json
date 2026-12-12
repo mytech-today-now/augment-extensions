@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-12T18:55:43.171Z",
+  "lastUpdated": "2026-12-12T20:04:21.050Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -15619,11 +15619,14 @@
       "modifiedBy": [
         "bd-0wh3",
         "bd-ch87",
-        "bd-zbzf"
+        "bd-zbzf",
+        "bd-tbin"
       ],
       "governedBy": [],
       "rulesApplied": [
-        "no-em-dash.md"
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
       ]
     },
     "skills/analysis/code-analysis.md": {
@@ -24883,6 +24886,16 @@
       "governedBy": [],
       "rulesApplied": [
         "no-em-dash.md"
+      ]
+    },
+    "skills/generation/react.md": {
+      "createdBy": "bd-tbin",
+      "modifiedBy": [],
+      "governedBy": [
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "module-development.md"
       ]
     }
   }

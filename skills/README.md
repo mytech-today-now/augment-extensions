@@ -22,6 +22,7 @@ skills/
 ├── generation/                  # Generation skills
 │   ├── code-generation.md
 │   ├── documentation-generation.md
+│   ├── react.md                     # AI-assisted React development workflow
 │   ├── typescript-vscode.md     # AI-assisted TypeScript workflow in VS Code
 │   └── javascript-vscode.md     # AI-assisted JavaScript workflow in VS Code
 ├── integration/                 # Integration skills
@@ -57,6 +58,8 @@ Skills that generate new code, documentation, or tests.
 **JavaScript in VS Code**: [javascript-vscode](generation/javascript-vscode.md) provides an evidence-based workflow for implementing, debugging, reviewing, and testing JavaScript in VS Code. It distinguishes Augx CLI injection from provider-native skill and rule loading.
 
 **TypeScript in VS Code**: [typescript-vscode](generation/typescript-vscode.md) provides a provider-aware workflow for implementing, debugging, reviewing, and testing TypeScript in VS Code. Load it explicitly with `augx skill inject typescript-vscode`; this does not install a provider-native skill.
+
+**React development**: [react](generation/react.md) provides a provider-neutral workflow for implementing, debugging, reviewing, and testing React while following the consuming repository's actual React version, rendering mode, and project standards.
 
 ### Integration
 Skills that integrate with external systems or APIs.

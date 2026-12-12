@@ -1,5 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
+import semver from 'semver';
 
 export interface LinkedModuleRecord {
   name: string;
@@ -215,6 +216,10 @@ export function pinModuleVersion(
   version: string,
   projectRoot: string = process.cwd()
 ): void {
+  if (semver.valid(version) === null) {
+    throw new Error(`Invalid pinned version "${version}". Expected an exact semantic version.`);
+  }
+
   const loaded = loadExtensionsConfig(projectRoot);
   if (!loaded.valid) {
     throw new Error(`Invalid extensions config: ${loaded.error || 'unknown error'}`);

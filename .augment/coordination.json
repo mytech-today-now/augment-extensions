@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-11T21:14:37.389Z",
+  "lastUpdated": "2026-12-12T00:52:58.957Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -1029,7 +1029,8 @@
         "bd-58d4",
         "bd-7f51",
         "bd-7n3j",
-        "bd-cdas"
+        "bd-cdas",
+        "bd-qkm6"
       ],
       "relatedRules": [
         "module-development.md",
@@ -1182,7 +1183,10 @@
         "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/proposal.md",
         "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/specs/automatic-module-context/spec.md",
         "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/design.md",
-        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/tasks.md"
+        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/tasks.md",
+        "cli/src/commands/module-management.ts",
+        "cli/src/utils/extensions-config.ts",
+        "tests/unit/utils/extensions-config.test.ts"
       ],
       "dependencies": []
     },
@@ -7887,6 +7891,29 @@
         "scripts/test-sync-watch-runtime.cjs",
         ".github/workflows/release-validation.yml",
         "docs/GITHUB_RELEASE_AUTOMATION.md"
+      ],
+      "dependencies": []
+    },
+    "bd-qkm6": {
+      "title": "Issue 19: Validate augx pin semantic versions",
+      "status": "closed",
+      "relatedSpecs": [
+        "automatic-module-context"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/module-management.ts",
+        "cli/src/utils/extensions-config.ts",
+        "tests/unit/commands/module-management.test.ts",
+        "tests/unit/commands/update.test.ts",
+        "tests/unit/utils/extensions-config.test.ts",
+        "openspec/specs/automatic-module-context/spec.md"
       ],
       "dependencies": []
     }

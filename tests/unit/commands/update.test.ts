@@ -5,6 +5,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from 'fs/promises';
 import { spawnCommandSync } from '@cli/utils/process';
 import { join, relative, resolve, sep } from 'path';
 import { updateCommand } from '@cli/commands/update';
+import { pinCommand } from '@cli/commands/module-management';
 import { resolveSingleModule } from '@cli/lib/module-resolver';
 import { mirrorModule } from '@cli/lib/mirror-runner';
 import { TestEnvironment, type TestProject } from '../../helpers/test-env';
@@ -689,6 +690,32 @@ describe('updateCommand', () => {
     expect(readOutput()).toContain('Failed: 1');
     expect(readOutput()).not.toContain('Update complete!');
     expect(readOutput()).not.toContain('Updated: 1');
+  });
+
+  it('keeps update usable after rejecting a range during pinning', async () => {
+    const moduleSlug = `pin-rejection-update-${process.pid}-${Date.now()}`;
+    await createModuleFixture(moduleSlug, '2.0.0', 'Latest module description');
+    const project = await createProjectFixture(moduleSlug, '1.0.0', 'Old module description');
+    const originalManifest = await readFile(project.configPath, 'utf-8');
+
+    await expect(pinCommand(`coding-standards/${moduleSlug}`, '^2.0.0'))
+      .rejects.toThrow('process.exit(1)');
+    expect(await readFile(project.configPath, 'utf-8')).toBe(originalManifest);
+
+    const outcome = await updateCommand({});
+
+    expect(await readFile(project.configPath, 'utf-8')).toContain('"version": "2.0.0"');
+    expect(outcome).toMatchObject({
+      succeeded: [{
+        name: `coding-standards/${moduleSlug}`,
+        previousVersion: '1.0.0',
+        version: '2.0.0'
+      }],
+      failed: [],
+      persistence: 'committed',
+      exitCode: 0
+    });
+    expect(process.exitCode).toBe(0);
   });
 
   it('reports all module failures with safe reason codes and leaves the manifest unchanged', async () => {

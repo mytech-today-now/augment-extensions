@@ -514,6 +514,51 @@ describe('module management commands', () => {
       expect(readOutput()).toContain(`✓ Pinned ${module.fullName} to v1.2.3`);
     });
 
+    it.each([
+      ['malformed', 'not-a-semver'],
+      ['range', '^1.2.3'],
+      ['dist-tag', 'latest']
+    ])('rejects a %s version without changing any manifest bytes', async (_kind, version) => {
+      const project = await testEnv.createProject();
+      const module = await seedVersionedModule(`pin-invalid-${_kind}`, '2.0.0');
+      const initialConfig = {
+        version: '1.0.0',
+        customRoot: { keep: true },
+        modules: [{
+          name: 'coding-standards/existing',
+          version: '1.2.3',
+          pinnedAt: 'existing-pin',
+          customModule: { keep: true }
+        }]
+      };
+      const originalBytes = JSON.stringify(initialConfig, null, 2);
+      await writeFile(project.configPath, originalBytes);
+      process.chdir(project.path);
+
+      await expect(pinCommand(module.fullName, version)).rejects.toThrow('process.exit(1)');
+
+      expect(exitSpy).toHaveBeenCalledWith(1);
+      expect(await readFile(project.configPath, 'utf-8')).toBe(originalBytes);
+      expect(readOutput()).toContain('Error pinning module:');
+      expect(readOutput()).not.toContain(`✓ Pinned ${module.fullName}`);
+    });
+
+    it('accepts an exact prerelease semantic version', async () => {
+      const project = await testEnv.createProject();
+      const module = await seedVersionedModule('pin-prerelease-target', '2.0.0');
+      process.chdir(project.path);
+
+      await pinCommand(module.fullName, '1.2.3-beta.1');
+
+      const config = JSON.parse(await readFile(project.configPath, 'utf-8'));
+      expect(config.modules[0]).toEqual(expect.objectContaining({
+        name: module.fullName,
+        version: '1.2.3-beta.1',
+        pinnedAt: expect.any(String)
+      }));
+      expect(readOutput()).toContain(`✓ Pinned ${module.fullName} to v1.2.3-beta.1`);
+    });
+
     it('fails without reporting a saved pin when the config is malformed', async () => {
       const project = await testEnv.createProject();
       const module = await seedVersionedModule('pin-malformed-target', '2.0.0');

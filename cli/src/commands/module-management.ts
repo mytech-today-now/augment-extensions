@@ -1,6 +1,7 @@
 import chalk from 'chalk';
 import * as fs from 'fs';
 import * as path from 'path';
+import semver from 'semver';
 import { ModuleLoader } from '../core/module-loader';
 import {
   calculateModuleCharacterCount,
@@ -359,6 +360,10 @@ export async function createCommand(name: string, options: CreateOptions = {}): 
 
 export async function pinCommand(moduleName: string, version: string): Promise<void> {
   try {
+    if (semver.valid(version) === null) {
+      throw new Error(`Invalid pinned version "${version}". Expected an exact semantic version.`);
+    }
+
     console.log(chalk.cyan(`Pinning ${moduleName} to version ${version}`));
 
     const module = findModule(moduleName);

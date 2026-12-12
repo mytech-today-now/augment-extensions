@@ -82,6 +82,14 @@ Routine bulk and targeted module updates SHALL preserve records with an explicit
 - **WHEN** the user runs `augx pin <module> <version>` or loads an available version with `augx use <module> --version <version> --pin`
 - **THEN** Augx records the selected version and refreshes its pin marker
 
+### Requirement: Pin version inputs use the established semantic-version policy
+Explicit `augx pin` inputs SHALL satisfy the repository's `semver.valid` policy. Exact stable and prerelease semantic versions are supported; ranges and dist-tags are rejected before config persistence.
+
+#### Scenario: Reject invalid pin versions before persistence
+- **GIVEN** a project has existing linked-module records
+- **WHEN** a user runs `augx pin <module> <version>` with a malformed version, range, or dist-tag
+- **THEN** Augx exits with a failure before changing the config and preserves all existing manifest bytes
+
 ### Requirement: Routine update persistence is failure-safe
 Routine module updates SHALL validate all manifest records before writing, avoid rewriting a manifest when no module changes, and report an update only after the updated manifest has been persisted successfully.
 

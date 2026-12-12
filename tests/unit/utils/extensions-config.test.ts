@@ -100,6 +100,45 @@ describe('extensions config pin persistence', () => {
     expect(fs.readFileSync(project.configPath, 'utf8')).toBe(originalBytes);
   });
 
+  it.each([
+    ['malformed', 'not-a-semver'],
+    ['range', '^2.2.0'],
+    ['dist-tag', 'latest']
+  ])('rejects a %s pin version without touching the manifest', async (_kind, version) => {
+    const project = await testEnv.createProject();
+    const originalBytes = JSON.stringify({
+      version: '1.0.0',
+      modules: [{
+        name: 'coding-standards/react',
+        version: '19.0.0',
+        pinnedAt: 'keep-this-pin',
+        custom: { retained: true }
+      }]
+    }, null, 2);
+    await fs.promises.writeFile(project.configPath, originalBytes);
+
+    expect(() => pinModuleVersion('coding-standards/typescript', version, project.path))
+      .toThrow(/semantic version/i);
+    expect(fs.readFileSync(project.configPath, 'utf8')).toBe(originalBytes);
+    expect(fs.readdirSync(project.augmentDir).filter((name) => name.startsWith('.extensions-config-'))).toEqual([]);
+  });
+
+  it.each([
+    ['stable', '2.2.0'],
+    ['prerelease', '2.2.0-beta.1']
+  ])('persists an exact %s semantic version', async (_kind, version) => {
+    const project = await testEnv.createProject();
+
+    pinModuleVersion('coding-standards/typescript', version, project.path);
+
+    const saved = JSON.parse(fs.readFileSync(project.configPath, 'utf8'));
+    expect(saved.modules[0]).toEqual(expect.objectContaining({
+      name: 'coding-standards/typescript',
+      version,
+      pinnedAt: expect.any(String)
+    }));
+  });
+
   it('reports unreadable existing config without replacing its bytes', async () => {
     const project = await testEnv.createProject();
     const originalBytes = '{"version":"1.0.0","modules":[]}';

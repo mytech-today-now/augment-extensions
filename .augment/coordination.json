@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-12T03:01:07.018Z",
+  "lastUpdated": "2026-12-12T03:22:16.000Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -7988,6 +7988,19 @@
         "openspec/changes/archive/2026-12-11-add-nodejs-coding-standards/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-11-add-nodejs-coding-standards/tasks.md",
         "openspec/specs/coding-standards/nodejs/spec.md"
+      ],
+      "dependencies": []
+    },
+    "bd-vt8z": {
+      "title": "Create TypeScript VS Code AI coding skill prompt",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        "ai-prompts/typescript-skill.md"
       ],
       "dependencies": []
     }
@@ -24234,6 +24247,14 @@
         "no-em-dash.md",
         "augment-extensions-workflow.md",
         "coordination-system.md"
+      ]
+    },
+    "ai-prompts/typescript-skill.md": {
+      "createdBy": "bd-vt8z",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md"
       ]
     }
   }

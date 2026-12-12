@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-12T18:01:02.067Z",
+  "lastUpdated": "2026-12-12T18:55:43.171Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -1259,7 +1259,8 @@
       "relatedTasks": [
         "bd-388n",
         "bd-wivg",
-        "bd-nrnb"
+        "bd-nrnb",
+        "bd-6q4i"
       ],
       "relatedRules": [
         "no-em-dash.md",
@@ -1295,7 +1296,12 @@
         "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/tasks.md",
         "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/specs/mcp-transport/spec.md",
         "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/specs/mcp-config-integrity/spec.md",
-        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/specs/mcp-wrapper-safety/spec.md"
+        "openspec/changes/archive/2026-12-07-mcp-streamable-http-transport/specs/mcp-wrapper-safety/spec.md",
+        "openspec/changes/serialize-mcp-server-config-mutations/proposal.md",
+        "openspec/changes/serialize-mcp-server-config-mutations/specs/mcp-config-integrity/spec.md",
+        "openspec/changes/serialize-mcp-server-config-mutations/design.md",
+        "openspec/changes/serialize-mcp-server-config-mutations/tasks.md",
+        "openspec/changes/serialize-mcp-server-config-mutations/.openspec.yaml"
       ],
       "dependencies": []
     },
@@ -8191,6 +8197,31 @@
         "tests/unit/utils/extensions-config.test.ts"
       ],
       "dependencies": []
+    },
+    "bd-6q4i": {
+      "title": "Concurrent MCP add/remove can overwrite newer server config",
+      "status": "closed",
+      "relatedSpecs": [
+        "mcp-config-integrity"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "cli/src/utils/mcp-integration.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "cli/src/commands/mcp.ts",
+        "cli/src/commands/__tests__/mcp.test.ts",
+        "openspec/changes/serialize-mcp-server-config-mutations/proposal.md",
+        "openspec/changes/serialize-mcp-server-config-mutations/specs/mcp-config-integrity/spec.md",
+        "openspec/changes/serialize-mcp-server-config-mutations/design.md",
+        "openspec/changes/serialize-mcp-server-config-mutations/tasks.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/serialize-mcp-server-config-mutations/.openspec.yaml"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -8389,7 +8420,8 @@
         "bd-1d5q",
         "bd-388n",
         "bd-ew6j",
-        "bd-wivg"
+        "bd-wivg",
+        "bd-6q4i"
       ],
       "governedBy": [
         "terminal-manager",
@@ -11371,7 +11403,8 @@
         "bd-lvjw",
         "bd-wsjw",
         "bd-wemn",
-        "bd-26au"
+        "bd-26au",
+        "bd-6q4i"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12064,7 +12097,8 @@
         "bd-lvjw",
         "bd-wsjw",
         "bd-wemn",
-        "bd-26au"
+        "bd-26au",
+        "bd-6q4i"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13671,7 +13705,8 @@
       "modifiedBy": [
         "bd-9sta",
         "bd-388n",
-        "bd-ew6j"
+        "bd-ew6j",
+        "bd-6q4i"
       ],
       "governedBy": [
         "portable-cli-process-execution",
@@ -15310,7 +15345,8 @@
       "modifiedBy": [
         "bd-388n",
         "bd-ew6j",
-        "bd-wivg"
+        "bd-wivg",
+        "bd-6q4i"
       ],
       "governedBy": [
         "mcp-config-integrity",
@@ -15638,7 +15674,8 @@
     "cli/src/commands/mcp.ts": {
       "createdBy": "bd-ew6j",
       "modifiedBy": [
-        "bd-wivg"
+        "bd-wivg",
+        "bd-6q4i"
       ],
       "governedBy": [
         "mcp-wrapper-safety",
@@ -24754,6 +24791,69 @@
         "extensions-config-persistence"
       ],
       "rulesApplied": []
+    },
+    "openspec/changes/serialize-mcp-server-config-mutations/proposal.md": {
+      "createdBy": "bd-6q4i",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/serialize-mcp-server-config-mutations/specs/mcp-config-integrity/spec.md": {
+      "createdBy": "bd-6q4i",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/serialize-mcp-server-config-mutations/design.md": {
+      "createdBy": "bd-6q4i",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/serialize-mcp-server-config-mutations/tasks.md": {
+      "createdBy": "bd-6q4i",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/serialize-mcp-server-config-mutations/.openspec.yaml": {
+      "createdBy": "bd-6q4i",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
     }
   }
 }

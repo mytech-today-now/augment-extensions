@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
-import { execFileSync, spawnSync } from 'child_process';
+import { execFileSync, spawn, spawnSync, type ChildProcess } from 'child_process';
 import { EventEmitter } from 'events';
 import { spawnCommand } from '../process';
 import { vi } from 'vitest';
@@ -61,6 +61,99 @@ type MockChildProcess = EventEmitter & {
   kill: ReturnType<typeof vi.fn>;
 };
 
+const activeMutationWorkers: ChildProcess[] = [];
+
+function waitForMutationWorkerExit(child: ChildProcess): Promise<{ code: number | null; stderr: string }> {
+  return new Promise(resolve => {
+    let stderr = '';
+    child.stderr?.setEncoding('utf-8');
+    child.stderr?.on('data', chunk => { stderr += String(chunk); });
+    if (child.exitCode !== null || child.signalCode !== null) {
+      resolve({ code: child.exitCode, stderr });
+      return;
+    }
+    child.once('exit', code => resolve({ code, stderr }));
+  });
+}
+
+async function waitForFixtureFile(
+  filePath: string,
+  timeoutMs = 15_000,
+  worker?: ChildProcess
+): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (fs.existsSync(filePath)) return;
+    if (worker && (worker.exitCode !== null || worker.signalCode !== null)) {
+      const result = await waitForMutationWorkerExit(worker);
+      const observedSignals = fs.existsSync(path.dirname(filePath))
+        ? fs.readdirSync(path.dirname(filePath)).map(name => {
+          const signalPath = path.join(path.dirname(filePath), name);
+          return `${name}=${fs.readFileSync(signalPath, 'utf-8')}`;
+        }).join('; ')
+        : 'signal directory missing';
+      throw new Error(`MCP mutation worker exited before signaling (${result.code}): ${result.stderr} Signals: ${observedSignals}`);
+    }
+    await new Promise(resolve => setTimeout(resolve, 10));
+  }
+  throw new Error(`Timed out waiting for MCP test signal: ${path.basename(filePath)}`);
+}
+
+async function waitForAnyFixtureFile(filePaths: string[], timeoutMs = 15_000): Promise<string> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const found = filePaths.find(filePath => fs.existsSync(filePath));
+    if (found) return found;
+    await new Promise(resolve => setTimeout(resolve, 10));
+  }
+  throw new Error(`Timed out waiting for MCP test signals: ${filePaths.map(filePath => path.basename(filePath)).join(', ')}`);
+}
+
+const mcpMutationWorker = String.raw`
+  const fs = require('fs');
+  const path = require('node:path');
+  const [configFile, fixtureRoot, repoRoot, role, operation, serverName] = process.argv.slice(1);
+  const signals = path.join(fixtureRoot, 'signals');
+  const releaseFile = path.join(signals, 'release-holder');
+  const originalOpenSync = fs.openSync;
+  const originalWriteFileSync = fs.writeFileSync;
+  const originalRenameSync = fs.renameSync;
+  originalWriteFileSync.call(fs, path.join(signals, role + '-started'), JSON.stringify({ configFile, fixtureRoot, repoRoot, role, operation, serverName }));
+
+  fs.openSync = function (filePath, ...args) {
+    try {
+      return originalOpenSync.call(fs, filePath, ...args);
+    } catch (error) {
+      if (error.code === 'EEXIST') {
+        originalWriteFileSync.call(fs, path.join(signals, role + '-open-eexist'), String(filePath));
+      }
+      if (String(filePath) === configFile + '.lock' && error.code === 'EEXIST') {
+        originalWriteFileSync.call(fs, path.join(signals, role + '-lock-contended'), 'yes');
+      }
+      throw error;
+    }
+  };
+
+  fs.renameSync = function (temporaryFile, destinationFile, ...args) {
+    if (String(destinationFile) === configFile) {
+      originalWriteFileSync.call(fs, path.join(signals, role + '-at-rename'), 'yes');
+      if (role === 'holder') {
+        const wait = new Int32Array(new SharedArrayBuffer(4));
+        while (!fs.existsSync(releaseFile)) Atomics.wait(wait, 0, 0, 10);
+      }
+    }
+    return originalRenameSync.call(fs, temporaryFile, destinationFile, ...args);
+  };
+
+  const integration = require(path.join(repoRoot, 'cli', 'src', 'utils', 'mcp-integration.ts'));
+  if (operation === 'add') {
+    integration.addMCPServer({ name: serverName, command: 'node', transport: 'stdio' }, fixtureRoot);
+  } else {
+    integration.removeMCPServer(serverName, fixtureRoot);
+  }
+  originalWriteFileSync.call(fs, path.join(signals, role + '-done'), 'yes');
+`;
+
 function createTempRoot(): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'augx-mcp-'));
 }
@@ -112,7 +205,12 @@ describe('MCP integration transport handling', () => {
     warningSpy = vi.spyOn(process, 'emitWarning').mockImplementation(() => {});
   });
 
-  afterEach(() => {
+  afterEach(async () => {
+    const workers = activeMutationWorkers.splice(0);
+    const stillRunning = workers.filter(child => child.exitCode === null && child.signalCode === null);
+    stillRunning.forEach(child => child.kill());
+    await Promise.all(stillRunning.map(waitForMutationWorkerExit));
+
     while (tempRoots.length > 0) {
       fs.rmSync(tempRoots.pop() as string, { recursive: true, force: true });
     }
@@ -127,6 +225,61 @@ describe('MCP integration transport handling', () => {
     const repoRoot = createTempRoot();
     tempRoots.push(repoRoot);
     return repoRoot;
+  }
+
+  async function runContendedMCPMutations(
+    repoRoot: string,
+    configFile: string,
+    first: { operation: 'add' | 'remove'; name: string },
+    second: { operation: 'add' | 'remove'; name: string }
+  ): Promise<{ firstExit: { code: number | null; stderr: string }; secondExit: { code: number | null; stderr: string } }> {
+    const signals = path.join(repoRoot, 'signals');
+    fs.mkdirSync(signals);
+    const tsNodeRegister = require.resolve('ts-node/register/transpile-only');
+    const startWorker = (
+      role: string,
+      mutation: { operation: 'add' | 'remove'; name: string }
+    ): ChildProcess => {
+      const child = spawn(process.execPath, [
+        '-r', tsNodeRegister,
+        '-e', mcpMutationWorker,
+        configFile,
+        repoRoot,
+        process.cwd(),
+        role,
+        mutation.operation,
+        mutation.name,
+      ], { cwd: process.cwd(), stdio: ['ignore', 'ignore', 'pipe'] });
+      activeMutationWorkers.push(child);
+      return child;
+    };
+
+    const firstWorker = startWorker('holder', first);
+    let secondWorker: ChildProcess | undefined;
+    try {
+      await waitForFixtureFile(path.join(signals, 'holder-at-rename'), 15_000, firstWorker);
+      secondWorker = startWorker('contender', second);
+      const contenderSignal = await waitForAnyFixtureFile([
+        path.join(signals, 'contender-lock-contended'),
+        path.join(signals, 'contender-open-eexist'),
+        path.join(signals, 'contender-at-rename'),
+      ]);
+      if (path.basename(contenderSignal) === 'contender-at-rename') {
+        await waitForFixtureFile(path.join(signals, 'contender-done'));
+      } else if (path.basename(contenderSignal) === 'contender-open-eexist') {
+        expect(fs.readFileSync(contenderSignal, 'utf-8')).toBe(`${configFile}.lock`);
+      } else {
+        expect(fs.existsSync(path.join(signals, 'contender-at-rename'))).toBe(false);
+      }
+    } finally {
+      fs.writeFileSync(path.join(signals, 'release-holder'), 'yes');
+    }
+
+    const [firstExit, secondExit] = await Promise.all([
+      waitForMutationWorkerExit(firstWorker),
+      secondWorker ? waitForMutationWorkerExit(secondWorker) : Promise.resolve({ code: null, stderr: '' }),
+    ]);
+    return { firstExit, secondExit };
   }
 
   it('saves stdio server configs unchanged', () => {
@@ -328,7 +481,8 @@ describe('MCP integration transport handling', () => {
         }
 
         expect(thrown).toBeInstanceOf(Error);
-        expect((thrown as Error).message).toBe(MCP_CONFIG_READ_FAILURE_MESSAGE);
+        expect((thrown as Error).message).toContain(MCP_CONFIG_READ_FAILURE_MESSAGE);
+        expect((thrown as Error).message).toContain(configFile);
         expect((thrown as Error).message).not.toContain(secretValue);
         expect(writeMock).not.toHaveBeenCalled();
         restoreFsMocks();
@@ -366,7 +520,8 @@ describe('MCP integration transport handling', () => {
         }
 
         expect(thrown).toBeInstanceOf(Error);
-        expect((thrown as Error).message).toBe(MCP_CONFIG_READ_FAILURE_MESSAGE);
+        expect((thrown as Error).message).toContain(MCP_CONFIG_READ_FAILURE_MESSAGE);
+        expect((thrown as Error).message).toContain(configFile);
         expect((thrown as Error).message).not.toContain(secretValue);
         expect(writeMock).not.toHaveBeenCalled();
         restoreFsMocks();
@@ -417,13 +572,18 @@ describe('MCP integration transport handling', () => {
         settings: { enableCache: true },
         servers: [],
       });
+      const renameMock = vi.mocked(fs.renameSync);
+      renameMock.mockClear();
 
       addMCPServer({ name: 'first', command: 'node', transport: 'stdio' }, repoRoot);
       const saved = JSON.parse(fs.readFileSync(configFile, 'utf-8'));
+      const [temporaryFile, destinationFile] = renameMock.mock.calls[0] as unknown as [string, string];
 
       expect(saved.version).toBe('1.0');
       expect(saved.settings).toEqual({ enableCache: true });
       expect(saved.servers).toEqual([{ name: 'first', command: 'node', transport: 'stdio' }]);
+      expect(path.dirname(temporaryFile)).toBe(path.dirname(configFile));
+      expect(destinationFile).toBe(configFile);
     });
 
     it('preserves remaining servers and top-level fields when removing a server', () => {
@@ -445,6 +605,101 @@ describe('MCP integration transport handling', () => {
       expect(saved.customSettings).toEqual({ preserve: true });
       expect(saved.servers.map((server: { name: string }) => server.name)).toEqual(['first', 'last']);
     });
+
+    it('fails closed with safe path guidance when the configuration lock times out', () => {
+      const repoRoot = newTempRoot();
+      const configFile = seedTwoServerDocument(repoRoot);
+      const lockPath = `${configFile}.lock`;
+      const originalBytes = fs.readFileSync(configFile, 'utf-8');
+      if (process.platform !== 'win32') fs.chmodSync(configFile, 0o640);
+      const originalMode = fs.statSync(configFile).mode & 0o777;
+      const lockOwner = JSON.stringify({ pid: process.pid, token: 'fixture-lock-token' });
+      fs.writeFileSync(lockPath, lockOwner, { mode: 0o600 });
+      let fakeTime = 0;
+      const nowSpy = vi.spyOn(Date, 'now').mockImplementation(() => {
+        fakeTime += 20_000;
+        return fakeTime;
+      });
+
+      let thrown: unknown;
+      try {
+        addMCPServer({ name: 'new', command: 'node', transport: 'stdio' }, repoRoot);
+      } catch (error) {
+        thrown = error;
+      } finally {
+        nowSpy.mockRestore();
+      }
+
+      expect(thrown).toBeInstanceOf(Error);
+      expect((thrown as Error).message).toContain(configFile);
+      expect((thrown as Error).message).toContain(lockPath);
+      expect((thrown as Error).message).toContain('remove it only if stale, then retry');
+      expect((thrown as Error).message).not.toContain(secretValue);
+      expect(fs.readFileSync(configFile, 'utf-8')).toBe(originalBytes);
+      expect(fs.statSync(configFile).mode & 0o777).toBe(originalMode);
+      expect(fs.readFileSync(lockPath, 'utf-8')).toBe(lockOwner);
+    });
+
+    it('serializes concurrent adds and preserves unknown fields and environment references', async () => {
+      const repoRoot = newTempRoot();
+      const configFile = writeMCPConfigDocument(repoRoot, {
+        version: '1.0',
+        customSettings: { keep: true },
+        servers: [
+          { name: 'existing', command: 'node', transport: 'stdio', env: { API_TOKEN: '${API_TOKEN}' } },
+        ],
+      });
+
+      const exits = await runContendedMCPMutations(
+        repoRoot,
+        configFile,
+        { operation: 'add', name: 'first-add' },
+        { operation: 'add', name: 'second-add' }
+      );
+      expect(exits.firstExit).toEqual({ code: 0, stderr: '' });
+      expect(exits.secondExit).toEqual({ code: 0, stderr: '' });
+
+      const saved = JSON.parse(fs.readFileSync(configFile, 'utf-8'));
+      expect(saved.customSettings).toEqual({ keep: true });
+      expect(saved.servers.map((server: { name: string }) => server.name)).toEqual([
+        'existing',
+        'first-add',
+        'second-add',
+      ]);
+      expect(saved.servers[0].env).toEqual({ API_TOKEN: '${API_TOKEN}' });
+      expect(fs.existsSync(`${configFile}.lock`)).toBe(false);
+      if (process.platform !== 'win32') {
+        expect(fs.statSync(configFile).mode & 0o777).toBe(0o600);
+      }
+    }, 20_000);
+
+    it('keeps a concurrent removal effective while adding an unrelated server', async () => {
+      const repoRoot = newTempRoot();
+      const configFile = writeMCPConfigDocument(repoRoot, {
+        metadata: { preserve: 'yes' },
+        servers: [
+          { name: 'remove-me', command: 'node', transport: 'stdio' },
+          { name: 'keep-me', command: 'python', transport: 'stdio' },
+        ],
+      });
+
+      const exits = await runContendedMCPMutations(
+        repoRoot,
+        configFile,
+        { operation: 'remove', name: 'remove-me' },
+        { operation: 'add', name: 'new-server' }
+      );
+      expect(exits.firstExit).toEqual({ code: 0, stderr: '' });
+      expect(exits.secondExit).toEqual({ code: 0, stderr: '' });
+
+      const saved = JSON.parse(fs.readFileSync(configFile, 'utf-8'));
+      expect(saved.metadata).toEqual({ preserve: 'yes' });
+      expect(saved.servers.map((server: { name: string }) => server.name)).toEqual([
+        'keep-me',
+        'new-server',
+      ]);
+      expect(fs.existsSync(`${configFile}.lock`)).toBe(false);
+    }, 20_000);
 
     it.each([
       ['non-object document', 'null'],
@@ -473,6 +728,8 @@ describe('MCP integration transport handling', () => {
       const configFile = seedTwoServerDocument(repoRoot);
       const configDir = path.dirname(configFile);
       const originalBytes = fs.readFileSync(configFile, 'utf-8');
+      if (process.platform !== 'win32') fs.chmodSync(configFile, 0o640);
+      const originalMode = fs.statSync(configFile).mode & 0o777;
       const writeFileSync = originalFs.writeFileSync!;
       const writeError = Object.assign(new Error(secretValue), { code: 'EIO' });
       const writeMock = vi.mocked(fs.writeFileSync);
@@ -493,9 +750,11 @@ describe('MCP integration transport handling', () => {
       }
 
       expect((thrown as Error).message).toContain('temporary file write');
+      expect((thrown as Error).message).toContain(configFile);
       expect((thrown as Error).message).not.toContain(secretValue);
       restoreFsMocks();
       expect(fs.readFileSync(configFile, 'utf-8')).toBe(originalBytes);
+      expect(fs.statSync(configFile).mode & 0o777).toBe(originalMode);
       expect(fs.readdirSync(configDir)).toEqual(['servers.json']);
     });
 
@@ -504,6 +763,8 @@ describe('MCP integration transport handling', () => {
       const configFile = seedTwoServerDocument(repoRoot);
       const configDir = path.dirname(configFile);
       const originalBytes = fs.readFileSync(configFile, 'utf-8');
+      if (process.platform !== 'win32') fs.chmodSync(configFile, 0o640);
+      const originalMode = fs.statSync(configFile).mode & 0o777;
       const renameError = Object.assign(new Error(secretValue), { code: 'EACCES' });
       const renameMock = vi.mocked(fs.renameSync);
       renameMock.mockImplementation(() => {
@@ -518,9 +779,11 @@ describe('MCP integration transport handling', () => {
       }
 
       expect((thrown as Error).message).toContain('atomic rename');
+      expect((thrown as Error).message).toContain(configFile);
       expect((thrown as Error).message).not.toContain(secretValue);
       restoreFsMocks();
       expect(fs.readFileSync(configFile, 'utf-8')).toBe(originalBytes);
+      expect(fs.statSync(configFile).mode & 0o777).toBe(originalMode);
       expect(fs.readdirSync(configDir)).toEqual(['servers.json']);
     });
   });

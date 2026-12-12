@@ -61,6 +61,24 @@ function hasErrorCode(error: unknown, code: string): boolean {
   );
 }
 
+function isMCPConfigLockFailure(error: unknown, message: string): boolean {
+  const errorName = error instanceof Error ? error.name : '';
+  return errorName === 'MCPConfigLockError'
+    || message.startsWith('Timed out waiting for the MCP configuration lock')
+    || message.startsWith('Could not create the MCP configuration lock')
+    || message.startsWith('Could not prepare the MCP configuration lock')
+    || (message.startsWith('MCP configuration at ') && message.includes('was saved, but'));
+}
+
+function isCommittedMCPConfigLockFailure(error: unknown): boolean {
+  return typeof error === 'object'
+    && error !== null
+    && 'name' in error
+    && (error as Error).name === 'MCPConfigLockError'
+    && 'committed' in error
+    && (error as { committed?: unknown }).committed === true;
+}
+
 function parseMCPAddArguments(value: string | undefined): string[] | undefined {
   if (value === undefined) {
     return undefined;
@@ -110,8 +128,17 @@ function parseMCPAddEnvironment(
 function safeMCPAddFailure(error: unknown): string {
   const message = formatError(error);
 
-  if (message === MCP_CONFIG_READ_FAILURE_MESSAGE
-    || message === UNSUPPORTED_MCP_TRANSPORT_MESSAGE) {
+  if (message.startsWith(MCP_CONFIG_READ_FAILURE_MESSAGE)) {
+    return `${message} ${MCP_ADD_NOT_SAVED_MESSAGE}`;
+  }
+  if (message.startsWith('MCP configuration could not be saved during ')) {
+    return `${message} ${MCP_ADD_NOT_SAVED_MESSAGE}`;
+  }
+  if (isMCPConfigLockFailure(error, message)) {
+    return isCommittedMCPConfigLockFailure(error) ? message : `${message} ${MCP_ADD_NOT_SAVED_MESSAGE}`;
+  }
+
+  if (message === UNSUPPORTED_MCP_TRANSPORT_MESSAGE) {
     return message;
   }
 
@@ -129,6 +156,23 @@ function safeMCPAddFailure(error: unknown): string {
   }
 
   return MCP_ADD_NOT_SAVED_MESSAGE;
+}
+
+function safeMCPRemoveFailure(error: unknown): string {
+  const message = formatError(error);
+
+  if (
+    message.startsWith(MCP_CONFIG_READ_FAILURE_MESSAGE)
+    || message.startsWith('MCP configuration could not be saved during ')
+  ) {
+    return `${message} MCP server was not removed; the existing configuration was retained.`;
+  }
+  if (isMCPConfigLockFailure(error, message)) {
+    return isCommittedMCPConfigLockFailure(error)
+      ? message
+      : `${message} MCP server was not removed; the existing configuration was retained.`;
+  }
+  return 'MCP server could not be removed safely; the existing configuration was retained.';
 }
 
 function safeMCPWrapperError(error: unknown): string {
@@ -338,7 +382,7 @@ export async function mcpRemoveCommand(name: string): Promise<void> {
 
     console.log(chalk.green(`✓ Removed MCP server: ${name}`));
   } catch (error) {
-    console.error(chalk.red(`Error removing MCP server: ${formatError(error)}`));
+    console.error(chalk.red(`Error removing MCP server: ${safeMCPRemoveFailure(error)}`));
     process.exit(1);
   }
 }

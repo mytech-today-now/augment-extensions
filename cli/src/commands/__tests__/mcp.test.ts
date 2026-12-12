@@ -542,6 +542,37 @@ describe('MCP Commands', () => {
       }
     });
 
+    it.each(['add', 'remove'] as const)('shows safe lock recovery details for MCP %s failures', async operation => {
+      const actualIntegration = jest.requireActual('../../utils/mcp-integration') as typeof mcpIntegration;
+      const configFile = path.join(os.tmpdir(), 'augx-mcp-lock-fixture', '.augment', 'mcp', 'servers.json');
+      const lockPath = `${configFile}.lock`;
+      const failure = new actualIntegration.MCPConfigLockError(
+        `Timed out waiting for the MCP configuration lock for ${configFile} at ${lockPath}. Confirm the owner process has stopped, inspect this exact lock file, remove it, then retry.`
+      );
+
+      if (operation === 'add') {
+        (mcpIntegration.addMCPServer as jest.Mock).mockImplementation(() => {
+          throw failure;
+        });
+        await mcpCommands.mcpAddCommand('new-server', 'node server.js', {
+          env: JSON.stringify({ TOKEN: '${PRIVATE_TOKEN}' }),
+        });
+      } else {
+        (mcpIntegration.removeMCPServer as jest.Mock).mockImplementation(() => {
+          throw failure;
+        });
+        await mcpCommands.mcpRemoveCommand('existing-server');
+      }
+
+      const diagnostics = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
+      expect(diagnostics).toContain(configFile);
+      expect(diagnostics).toContain(lockPath);
+      expect(diagnostics).toContain('remove it, then retry');
+      expect(diagnostics).not.toContain('MCPConfigLockError');
+      expect(diagnostics).not.toContain('PRIVATE_TOKEN');
+      expect(processExitSpy).toHaveBeenCalledWith(1);
+    });
+
     it('should handle add errors', async () => {
       (mcpIntegration.addMCPServer as jest.Mock).mockImplementation(() => {
         throw new Error('Failed to add server');

@@ -134,6 +134,9 @@ export interface MCPProcessOptions {
 const DEFAULT_MCP_PROCESS_TIMEOUT_MS = 10_000;
 const DEFAULT_MCP_OUTPUT_LIMIT_CHARS = 64 * 1024;
 const DEFAULT_MCP_KILL_GRACE_MS = 1_000;
+const MCP_CONFIG_LOCK_TIMEOUT_MS = 10_000;
+const MCP_CONFIG_LOCK_RETRY_MS = 20;
+const MCP_CONFIG_LOCK_WAIT = new Int32Array(new SharedArrayBuffer(4));
 const MCP_JSONRPC_VERSION = '2.0';
 const MCP_JSONRPC_REQUEST_ID = 1;
 export const MCP_CONFIG_READ_FAILURE_MESSAGE =
@@ -153,16 +156,32 @@ interface MCPConfigDocument {
 }
 
 export class MCPConfigReadError extends Error {
-  constructor() {
-    super(MCP_CONFIG_READ_FAILURE_MESSAGE);
+  constructor(configFile?: string) {
+    super(configFile
+      ? `${MCP_CONFIG_READ_FAILURE_MESSAGE} Check that ${configFile} is readable, valid JSON, and contains a servers array, then retry.`
+      : MCP_CONFIG_READ_FAILURE_MESSAGE);
     this.name = 'MCPConfigReadError';
   }
 }
 
 export class MCPConfigWriteError extends Error {
-  constructor(stage: string) {
-    super(`MCP configuration could not be saved during ${stage}; no changes were saved.`);
+  constructor(stage: string, configFile?: string) {
+    const location = configFile ? ` at ${configFile}` : '';
+    const recovery = configFile
+      ? ` Check the file and directory permissions and available storage at ${configFile}, then retry.`
+      : '';
+    super(`MCP configuration could not be saved during ${stage}${location}; no changes were saved.${recovery}`);
     this.name = 'MCPConfigWriteError';
+  }
+}
+
+export class MCPConfigLockError extends Error {
+  readonly committed: boolean;
+
+  constructor(message: string, committed = false) {
+    super(message);
+    this.name = 'MCPConfigLockError';
+    this.committed = committed;
   }
 }
 
@@ -902,18 +921,18 @@ function readMCPConfigDocument(repoRoot?: string): MCPConfigDocument {
       }
     }
 
-    throw new MCPConfigReadError();
+    throw new MCPConfigReadError(configFile);
   }
 
   let parsed: unknown;
   try {
     parsed = JSON.parse(content);
   } catch {
-    throw new MCPConfigReadError();
+    throw new MCPConfigReadError(configFile);
   }
 
   if (!isMCPConfigDocument(parsed)) {
-    throw new MCPConfigReadError();
+    throw new MCPConfigReadError(configFile);
   }
 
   return parsed;
@@ -932,27 +951,27 @@ export function saveMCPConfigs(
   const document = existingDocument ?? readMCPConfigDocument(repoRoot);
   const nextDocument = { ...document, servers: configs };
   if (!isMCPConfigDocument(nextDocument)) {
-    throw new MCPConfigWriteError('configuration validation');
+    throw new MCPConfigWriteError('configuration validation', configFile);
   }
 
   let serialized: string;
   try {
     serialized = JSON.stringify(nextDocument, null, 2);
   } catch {
-    throw new MCPConfigWriteError('configuration serialization');
+    throw new MCPConfigWriteError('configuration serialization', configFile);
   }
 
   try {
     fs.mkdirSync(configDir, { recursive: true });
   } catch {
-    throw new MCPConfigWriteError('configuration directory creation');
+    throw new MCPConfigWriteError('configuration directory creation', configFile);
   }
 
   try {
     fs.statSync(configFile);
   } catch (error) {
     if (!hasErrorCode(error, 'ENOENT')) {
-      throw new MCPConfigWriteError('destination metadata read');
+      throw new MCPConfigWriteError('destination metadata read', configFile);
     }
   }
 
@@ -982,7 +1001,140 @@ export function saveMCPConfigs(
     } catch {
       // Best-effort cleanup; the original configuration has not been replaced.
     }
-    throw new MCPConfigWriteError(failureStage);
+    throw new MCPConfigWriteError(failureStage, configFile);
+  }
+}
+
+interface MCPConfigLockOwner {
+  pid: number;
+  token: string;
+  startedAt: string;
+}
+
+function readMCPConfigLockOwner(lockPath: string): MCPConfigLockOwner | undefined {
+  try {
+    const owner: unknown = JSON.parse(fs.readFileSync(lockPath, 'utf-8'));
+    if (
+      isRecord(owner)
+      && typeof owner.pid === 'number'
+      && typeof owner.token === 'string'
+    ) {
+      return owner as unknown as MCPConfigLockOwner;
+    }
+  } catch {
+    // The owner record can be read while another process is creating it.
+  }
+  return undefined;
+}
+
+function mcpConfigLockRecoveryMessage(configFile: string, lockPath: string, ownerPid?: number): string {
+  const owner = ownerPid ? ` The recorded owner process is ${ownerPid}.` : '';
+  return `Timed out waiting for the MCP configuration lock for ${configFile} at ${lockPath}.${owner} Confirm no process is using the lock, inspect this exact file, remove it only if stale, then retry.`;
+}
+
+function tryCreateMCPConfigLock(
+  configFile: string,
+  lockPath: string,
+  owner: MCPConfigLockOwner
+): (() => void) | undefined {
+  let descriptor: number | undefined;
+  try {
+    descriptor = fs.openSync(lockPath, 'wx', 0o600);
+    fs.writeSync(descriptor, `${JSON.stringify(owner)}\n`, undefined, 'utf-8');
+    fs.fsyncSync(descriptor);
+    fs.closeSync(descriptor);
+    descriptor = undefined;
+
+    return () => {
+      const currentOwner = readMCPConfigLockOwner(lockPath);
+      if (currentOwner?.token !== owner.token) {
+        throw new MCPConfigLockError(
+          `MCP configuration at ${configFile} was saved, but lock ownership changed at ${lockPath}. Inspect that exact lock file before retrying.`,
+          true
+        );
+      }
+
+      try {
+        fs.unlinkSync(lockPath);
+      } catch (error) {
+        if (!hasErrorCode(error, 'ENOENT')) {
+          throw new MCPConfigLockError(
+            `MCP configuration at ${configFile} was saved, but its lock at ${lockPath} could not be removed. Confirm no command is using that exact file before removing it.`,
+            true
+          );
+        }
+      }
+    };
+  } catch (error) {
+    if (descriptor !== undefined) {
+      try {
+        fs.closeSync(descriptor);
+      } catch {
+        // Preserve the sanitized lock error below.
+      }
+      if (readMCPConfigLockOwner(lockPath)?.token === owner.token) {
+        try {
+          fs.unlinkSync(lockPath);
+        } catch {
+          // Keep the config untouched and report the exact recovery path below.
+        }
+      }
+    }
+
+    if (hasErrorCode(error, 'EEXIST')) return undefined;
+    throw new MCPConfigLockError(
+      `Could not create the MCP configuration lock for ${configFile} at ${lockPath}. Check the project directory permissions. If this exact lock file remains, confirm no process is using it before removing it and retrying.`
+    );
+  }
+}
+
+function acquireMCPConfigLock(configFile: string): () => void {
+  const lockPath = `${configFile}.lock`;
+  try {
+    fs.mkdirSync(path.dirname(configFile), { recursive: true });
+  } catch {
+    throw new MCPConfigLockError(
+      `Could not prepare the MCP configuration lock for ${configFile} at ${lockPath}. Check the project directory permissions and retry.`
+    );
+  }
+
+  const owner: MCPConfigLockOwner = {
+    pid: process.pid,
+    token: crypto.randomBytes(16).toString('hex'),
+    startedAt: new Date().toISOString(),
+  };
+  const deadline = Date.now() + MCP_CONFIG_LOCK_TIMEOUT_MS;
+  const maxAttempts = Math.ceil(MCP_CONFIG_LOCK_TIMEOUT_MS / MCP_CONFIG_LOCK_RETRY_MS) + 1;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    const release = tryCreateMCPConfigLock(configFile, lockPath, owner);
+    if (release) return release;
+    if (Date.now() >= deadline) break;
+    Atomics.wait(MCP_CONFIG_LOCK_WAIT, 0, 0, MCP_CONFIG_LOCK_RETRY_MS);
+  }
+
+  throw new MCPConfigLockError(mcpConfigLockRecoveryMessage(
+    configFile,
+    lockPath,
+    readMCPConfigLockOwner(lockPath)?.pid
+  ));
+}
+
+function mutateMCPConfig<T>(
+  repoRoot: string | undefined,
+  mutate: (document: MCPConfigDocument) => { changed: boolean; result: T }
+): T {
+  const configFile = path.resolve(getMCPConfigDir(repoRoot), 'servers.json');
+  const release = acquireMCPConfigLock(configFile);
+  try {
+    const document = readMCPConfigDocument(repoRoot);
+    const mutation = mutate(document);
+    if (mutation.changed) {
+      saveMCPConfigs(document.servers, repoRoot, document);
+    }
+    return mutation.result;
+  } finally {
+    release();
   }
 }
 
@@ -991,35 +1143,29 @@ export function saveMCPConfigs(
  */
 export function addMCPServer(config: MCPServerConfig, repoRoot?: string): void {
   assertMCPServerConfig(config);
-
-  const document = readMCPConfigDocument(repoRoot);
-  const configs = document.servers;
-  
-  // Check if server already exists
-  const existing = configs.findIndex(c => c.name === config.name);
-  if (existing >= 0) {
-    configs[existing] = config;
-  } else {
-    configs.push(config);
-  }
-
-  saveMCPConfigs(configs, repoRoot, document);
+  mutateMCPConfig(repoRoot, document => {
+    const existing = document.servers.findIndex(server => server.name === config.name);
+    if (existing >= 0) {
+      document.servers[existing] = config;
+    } else {
+      document.servers.push(config);
+    }
+    return { changed: true, result: undefined };
+  });
 }
 
 /**
  * Remove MCP server configuration
  */
 export function removeMCPServer(name: string, repoRoot?: string): boolean {
-  const document = readMCPConfigDocument(repoRoot);
-  const configs = document.servers;
-  const filtered = configs.filter(c => c.name !== name);
-  
-  if (filtered.length === configs.length) {
-    return false; // Server not found
-  }
-
-  saveMCPConfigs(filtered, repoRoot, document);
-  return true;
+  return mutateMCPConfig(repoRoot, document => {
+    const filtered = document.servers.filter(server => server.name !== name);
+    if (filtered.length === document.servers.length) {
+      return { changed: false, result: false };
+    }
+    document.servers = filtered;
+    return { changed: true, result: true };
+  });
 }
 
 /**

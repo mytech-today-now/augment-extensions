@@ -64,6 +64,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Compatibility**: Consumer framework, React, TypeScript, Node.js, router, build, and test versions remain authoritative. The dated support snapshot and version-specific behavior are linked to official documentation.
 - **Examples**: Static App Router patterns for a server-rendered page, bounded client filter, validated route, and accessible loading and error states. Generic JavaScript and TypeScript suffixes do not select Next.js automatically.
 
+### [Node.js Coding Standards](./nodejs/spec.md)
+- **Module**: `augment-extensions/coding-standards/nodejs/`
+- **Canonical ID**: `coding-standards/nodejs`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic Node.js runtime and server-side guidance for package interfaces, asynchronous work, process lifecycle, configuration, I/O, security, testing, diagnostics, and performance.
+- **Compatibility**: The consumer's declared Node.js, package manager, platform, CI, deployment, and native dependency baselines remain authoritative. The official release snapshot is dated and linked to primary Node.js documentation.
+- **Examples**: Static CommonJS and ESM entry points, validated non-secret configuration, and bounded fixed-argument child-process invocation. No external dependency or live service is required.
+
 ### [Vue Coding Standards](./vue/spec.md)
 - **Module**: `augment-extensions/coding-standards/vue/`
 - **Canonical ID**: `coding-standards/vue`

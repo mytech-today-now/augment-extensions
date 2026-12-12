@@ -218,6 +218,28 @@ augx gui
 
 The examples are static guidance. Validate them with the consuming project's configured Next.js, React, TypeScript, and runtime versions.
 
+### Node.js Coding Standards
+- **Module**: `coding-standards/nodejs`
+- **Version**: 1.0.0
+- **Character Count**: 38,144 characters
+- **Description**: Project-agnostic Node.js runtime and server-side guidance for packages, asynchronous work, process lifecycle, I/O, security, testing, and operations.
+- **Contents**:
+  - Runtime compatibility, package formats, exports, and dependency management
+  - Asynchronous work, event-loop behavior, errors, configuration, and shutdown
+  - Filesystem, streams, child processes, safe input handling, testing, diagnostics, and measured performance
+  - Official Node.js sources and dependency-free static examples
+
+**Usage**:
+
+```sh
+augx search Node.js
+augx show coding-standards/nodejs
+augx link coding-standards/nodejs
+augx gui
+```
+
+The examples are static guidance and use only built-in Node.js modules.
+
 ### Playwright Testing Standards
 - **Module**: `coding-standards/playwright`
 - **Version**: 1.0.0

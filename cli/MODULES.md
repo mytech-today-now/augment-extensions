@@ -434,6 +434,24 @@ augx link coding-standards/lua
 augx link coding-standards/nextjs
 ```
 
+### Node.js Coding Standards
+- **Module**: `coding-standards/nodejs`
+- **Version**: 1.0.0
+- **Character Count**: ~38,144
+- **Description**: Project-agnostic Node.js runtime and server-side guidance for packages, asynchronous work, process lifecycle, I/O, security, testing, and operations.
+- **Contents**:
+  - 01 runtime baselines
+  - 02 modules and package interfaces
+  - 03 asynchronous work and lifecycle
+  - 04 errors configuration and shutdown
+  - 05 filesystem streams and process boundaries
+  - 06 testing diagnostics and performance
+
+**Usage**:
+```bash
+augx link coding-standards/nodejs
+```
+
 ### Perl Coding Standards
 - **Module**: `coding-standards/perl`
 - **Version**: 1.0.0
@@ -1281,10 +1299,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 73
-- **Coding Standards**: 40
+- **Total Modules**: 74
+- **Coding Standards**: 41
 - **Domain Rules**: 23
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~4,964,398
+- **Total Character Count**: ~5,002,542

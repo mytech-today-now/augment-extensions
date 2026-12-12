@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "name": "nodejs-standards",
+  "displayName": "Node.js Coding Standards",
+  "description": "Project-agnostic Node.js runtime and server-side guidance for packages, asynchronous work, process lifecycle, I/O, security, testing, and operations.",
+  "type": "coding-standards",
+  "runtime": "nodejs",
+  "tags": [
+    "nodejs",
+    "node.js",
+    "node-js",
+    "nodejs-standards",
+    "node-runtime",
+    "nodejs-runtime",
+    "server-side-javascript",
+    "server-side-js",
+    "commonjs",
+    "ecmascript-modules",
+    "esm",
+    "npm",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "consumerBaselinePolicy": "This module does not impose a Node.js minimum or maximum. Follow the consuming project's engines, package manager, CI, deployment, platform, and native dependency constraints.",
+    "repositoryBaselineEvidence": "The Augment Extensions CLI root package declares Node.js >=16.0.0 for that package only. This is not a consumer recommendation or a guarantee about API support in another project.",
+    "documentationChecked": "2026-12-11"
+  },
+  "dependencies": [],
+  "characterCount": 38144,
+  "lastUpdated": "2026-12-11",
+  "files": {
+    "rules": [
+      "01-runtime-baselines.md",
+      "02-modules-and-package-interfaces.md",
+      "03-asynchronous-work-and-lifecycle.md",
+      "04-errors-configuration-and-shutdown.md",
+      "05-filesystem-streams-and-process-boundaries.md",
+      "06-testing-diagnostics-and-performance.md"
+    ],
+    "examples": [
+      "README.md",
+      "config.cjs",
+      "modules/index.cjs",
+      "modules/index.mjs",
+      "modules/package.json",
+      "safe-child-process.cjs"
+    ],
+    "documentation": [
+      "CHANGELOG.md",
+      "README.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "metadata.json",
+      "module.json"
+    ]
+  }
+}

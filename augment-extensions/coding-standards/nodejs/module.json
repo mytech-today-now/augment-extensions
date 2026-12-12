@@ -1,0 +1,59 @@
+{
+  "name": "nodejs-standards",
+  "version": "1.0.0",
+  "displayName": "Node.js Coding Standards",
+  "description": "Project-agnostic Node.js runtime and server-side guidance for packages, asynchronous work, process lifecycle, I/O, security, testing, and operations.",
+  "type": "coding-standards",
+  "runtime": "nodejs",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "nodejs",
+    "node.js",
+    "node-js",
+    "nodejs-standards",
+    "node-runtime",
+    "nodejs-runtime",
+    "server-side-javascript",
+    "server-side-js",
+    "commonjs",
+    "ecmascript-modules",
+    "esm",
+    "npm",
+    "coding-standards"
+  ],
+  "dependencies": [],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "examples/README.md",
+    "examples/config.cjs",
+    "examples/modules/index.cjs",
+    "examples/modules/index.mjs",
+    "examples/modules/package.json",
+    "examples/safe-child-process.cjs",
+    "metadata.json",
+    "module.json",
+    "rules/01-runtime-baselines.md",
+    "rules/02-modules-and-package-interfaces.md",
+    "rules/03-asynchronous-work-and-lifecycle.md",
+    "rules/04-errors-configuration-and-shutdown.md",
+    "rules/05-filesystem-streams-and-process-boundaries.md",
+    "rules/06-testing-diagnostics-and-performance.md",
+    "sources.md"
+  ],
+  "compatibility": {
+    "consumerBaselinePolicy": "This module does not impose a Node.js minimum or maximum. Follow the consuming project's engines, package manager, CI, deployment, platform, and native dependency constraints.",
+    "repositoryBaselineEvidence": "The Augment Extensions CLI root package declares Node.js >=16.0.0 for that package only. This is not a consumer recommendation or a guarantee about API support in another project.",
+    "documentationChecked": "2026-12-11"
+  },
+  "augment": {
+    "minVersion": "1.0.0",
+    "characterCount": 38144,
+    "priority": "high",
+    "category": "coding-standards",
+    "runtime": "nodejs",
+    "autoLoad": false
+  }
+}

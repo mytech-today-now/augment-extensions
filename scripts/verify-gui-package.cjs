@@ -18,6 +18,7 @@ const pythonId = 'coding-standards/python';
 const pythonMlAiId = 'coding-standards/python-ml-ai';
 const angularId = 'coding-standards/angular';
 const vueId = 'coding-standards/vue';
+const nodejsId = 'coding-standards/nodejs';
 const nextjsId = 'coding-standards/nextjs';
 const rubyId = 'coding-standards/ruby';
 const dartId = 'coding-standards/dart';
@@ -27,13 +28,13 @@ const rId = 'coding-standards/r';
 const luaId = 'coding-standards/lua';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, vueId, nextjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
   'coding-standards/django', 'coding-standards/fortran', fsharpId, 'coding-standards/go', googleCloudId,
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
-  'coding-standards/js', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
+  'coding-standards/js', 'coding-standards/nodejs', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', rId, 'coding-standards/react',
   rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, vueId, nextjsId, assemblyId
 ];
@@ -94,6 +95,12 @@ function resolveNpmCli() {
 async function verify(consumer, packageRoot) {
   process.chdir(consumer);
   const cli = path.join(packageRoot, 'cli/dist/cli.js');
+  const dependenciesDirectory = path.join(consumer, 'node_modules');
+  let dependenciesBefore = listModuleFiles(dependenciesDirectory).sort();
+  const assertDependenciesUnchanged = () => assert.deepStrictEqual(
+    listModuleFiles(dependenciesDirectory).sort(), dependenciesBefore,
+    'Augx unexpectedly changed the installed consumer package files'
+  );
   const command = (args, success = true) => {
     const result = cp.spawnSync(process.execPath, [cli, ...args], { cwd: consumer, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000 });
     if (success) assert.strictEqual(result.status, 0, `${args.join(' ')}: ${result.stderr}`);
@@ -790,6 +797,74 @@ async function verify(consumer, packageRoot) {
       assert(!command(['search', query]).stdout.includes(`Module: ${vueId}`), `Vue appeared in unrelated search ${query}`);
     }
   });
+  check('installed Node.js identity, runtime policy, exact assets, aliases, and CLI validation survive packaging', () => {
+    const matches = discoverModules().filter(module => module.fullName === nodejsId);
+    assert.strictEqual(matches.length, 1, 'Packaged Node.js module must be discovered exactly once');
+    const nodejs = matches[0];
+    const nodeManifest = JSON.parse(fs.readFileSync(path.join(nodejs.path, 'module.json'), 'utf8'));
+    const nodeMetadata = JSON.parse(fs.readFileSync(path.join(nodejs.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(nodeManifest.name, 'nodejs-standards');
+    assert.strictEqual(nodeManifest.displayName, 'Node.js Coding Standards');
+    assert.strictEqual(nodeManifest.runtime, 'nodejs');
+    assert.strictEqual(nodeManifest.type, 'coding-standards');
+    assert.deepStrictEqual(nodeManifest.dependencies, []);
+    assert.deepStrictEqual(nodeManifest.compatibility, nodeMetadata.compatibility);
+    assert.strictEqual(nodeMetadata.name, nodeManifest.name);
+    assert.strictEqual(nodeMetadata.displayName, nodeManifest.displayName);
+    assert.strictEqual(nodeMetadata.description, nodeManifest.description);
+    assert.strictEqual(nodeMetadata.version, nodeManifest.version);
+    assert.strictEqual(nodeMetadata.type, nodeManifest.type);
+    assert.strictEqual(nodeMetadata.runtime, 'nodejs');
+    assert.deepStrictEqual(nodeMetadata.tags, nodeManifest.tags);
+    assert.deepStrictEqual(nodeMetadata.dependencies, nodeManifest.dependencies);
+    assert.deepStrictEqual(nodeManifest.files.slice().sort(), listModuleFiles(nodejs.path).sort());
+    assert.deepStrictEqual(nodeMetadata.files.rules.map(file => 'rules/' + file).sort(),
+      nodeManifest.files.filter(file => file.startsWith('rules/')).sort());
+    assert.deepStrictEqual(nodeMetadata.files.examples.map(file => 'examples/' + file).sort(),
+      nodeManifest.files.filter(file => file.startsWith('examples/')).sort());
+    assert.deepStrictEqual([
+      ...nodeMetadata.files.rules.map(file => 'rules/' + file),
+      ...nodeMetadata.files.examples.map(file => 'examples/' + file),
+      ...nodeMetadata.files.documentation, ...nodeMetadata.files.metadata
+    ].sort(), nodeManifest.files.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(nodejs.path), nodeManifest.augment.characterCount);
+    assert.strictEqual(nodeMetadata.characterCount, nodeManifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(nodejs.path, 'VERSION'), 'utf8').trim(), nodeManifest.version);
+    for (const file of nodeManifest.files) assert(fs.statSync(path.join(nodejs.path, file)).isFile(), `Unshipped Node.js file: ${file}`);
+    const assets = getGuiModuleAssets(nodejs);
+    const declaredAssets = nodeManifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    for (const asset of ['README.md', 'rules/02-modules-and-package-interfaces.md',
+      'rules/05-filesystem-streams-and-process-boundaries.md', 'examples/README.md',
+      'examples/modules/package.json', 'examples/safe-child-process.cjs']) {
+      assert(assets.includes(asset), `Missing packaged Node.js GUI asset ${asset}`);
+    }
+    assert(command(['validate', nodejsId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', nodejsId, 'README.md', '--format', 'text']).stdout.includes('# Node.js Coding Standards'));
+    assert(command(['show', nodejsId, 'rules/05-filesystem-streams-and-process-boundaries.md', '--format', 'text']).stdout.includes('shell interpretation'));
+    assert(command(['show', nodejsId, 'examples/safe-child-process.cjs', '--format', 'text']).stdout.includes('shell: false'));
+    for (const query of ['', 'nodej', 'nodejs', 'node-js', 'nodejs-standards', 'node-runtime', 'nodejs-runtime', 'server-side-js']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${nodejsId}`), `Packaged Node.js search missed ${query}`);
+      assert.strictEqual(result.split(`Module: ${nodejsId}`).length - 1, 1, `Node.js search returned duplicates for ${query}`);
+      for (const unrelated of ['coding-standards/js', 'coding-standards/typescript', 'coding-standards/jest']) {
+        if (query === '') {
+          assert(result.includes(`Module: ${unrelated}`), `Empty search should retain full-catalog behavior for ${unrelated}`);
+        } else {
+          assert(!result.includes(`Module: ${unrelated}`), `Node.js search ${query} matched ${unrelated} unexpectedly`);
+        }
+      }
+    }
+    for (const query of ['Node.js', 'CommonJS', 'ecmascript-modules']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${nodejsId}`), `Packaged Node.js search missed ${query}`);
+      assert.strictEqual(result.split(`Module: ${nodejsId}`).length - 1, 1, `Node.js search returned duplicates for ${query}`);
+    }
+    for (const query of ['TypeScript', 'Jest', 'Next.js']) {
+      assert(!command(['search', query]).stdout.includes(`Module: ${nodejsId}`), `Node.js appeared in unrelated search ${query}`);
+    }
+  });
   check('installed Next.js identity, compatibility, exact assets, aliases, and CLI validation survive packaging', () => {
     const nextjsModules = discoverModules().filter(module => module.fullName === nextjsId);
     assert.strictEqual(nextjsModules.length, 1, 'Packaged Next.js ID must be discovered exactly once');
@@ -915,6 +990,45 @@ async function verify(consumer, packageRoot) {
     assert(logs.join('\n').includes('Manifest name: perl-standards'));
     assert(logs.join('\n').includes('# Perl Coding Standard'));
   });
+  const packagedNodejs = discoverModules().find(module => module.fullName === nodejsId);
+  assert(packagedNodejs, 'Packaged Node.js module disappeared before GUI browsing');
+  const packagedNodejsAssets = getGuiModuleAssets(packagedNodejs);
+  const nodejsBeforeGui = read();
+  const nodejsGuiLogStart = logs.length;
+  await session([
+    { action: 'search' }, { searchTerm: 'Node.js' }, { linkNow: false }, { viewDetails: true },
+    { moduleId: nodejsId }, { asset: 'README.md' },
+    { asset: 'rules/05-filesystem-streams-and-process-boundaries.md' },
+    { asset: 'examples/README.md' }, { asset: 'examples/safe-child-process.cjs' }, { asset: 'back' },
+    { action: 'search' }, { searchTerm: 'nodejs-standards' }, { linkNow: true },
+    { selectedModules: [nodejsId] }, { confirm: false },
+    { action: 'search' }, { searchTerm: 'nodejs' }, { linkNow: true },
+    { selectedModules: [nodejsId] }, { confirm: true },
+    { action: 'browse-modules' }, { moduleId: nodejsId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI searches, previews static Node.js assets, and cancels, links, and unlinks without changing unrelated project state', () => {
+    const nodejsGuiOutput = logs.slice(nodejsGuiLogStart).join('\n');
+    assert(packagedNodejsAssets.includes('README.md'));
+    assert(packagedNodejsAssets.includes('examples/README.md'));
+    assert(packagedNodejsAssets.includes('examples/safe-child-process.cjs'));
+    for (const asset of ['README.md', 'rules/05-filesystem-streams-and-process-boundaries.md',
+      'examples/README.md', 'examples/safe-child-process.cjs']) {
+      const content = fs.readFileSync(path.join(packagedNodejs.path, asset), 'utf8').trim();
+      assert(content.length > 0, `Empty packaged Node.js GUI asset ${asset}`);
+      assert(nodejsGuiOutput.includes(content.slice(0, Math.min(content.length, 100))), `GUI did not display Node.js asset ${asset}`);
+    }
+    for (const text of ['ID: ' + nodejsId, 'Manifest name: nodejs-standards',
+      '# Node.js Coding Standards', 'shell: false']) {
+      assert(nodejsGuiOutput.includes(text), `Installed GUI did not show ${text}`);
+    }
+    assert.deepStrictEqual(read(), nodejsBeforeGui, 'Node.js GUI flow did not restore the original project config');
+    assert.deepStrictEqual(read().modules, nodejsBeforeGui.modules);
+    assert.strictEqual(read().settings.custom, true);
+    assertDependenciesUnchanged();
+  });
   const packagedVue = discoverModules().find(module => module.fullName === vueId);
   assert(packagedVue, 'Packaged Vue module disappeared before GUI browsing');
   const packagedVueAssets = getGuiModuleAssets(packagedVue);
@@ -950,7 +1064,7 @@ async function verify(consumer, packageRoot) {
     assert.deepStrictEqual(read(), vueBeforeGui, 'Vue GUI flow did not restore the original project config');
     assert.deepStrictEqual(read().modules, vueBeforeGui.modules);
     assert.strictEqual(read().settings.custom, true);
-    assert.strictEqual(fs.existsSync(path.join(consumer, 'node_modules')), false);
+    assertDependenciesUnchanged();
   });
   const packagedNextjs = discoverModules().find(module => module.fullName === nextjsId);
   assert(packagedNextjs, 'Packaged Next.js module disappeared before GUI browsing');
@@ -985,7 +1099,7 @@ async function verify(consumer, packageRoot) {
     assert.deepStrictEqual(read(), nextjsBeforeGui, 'Next.js GUI flow did not restore the original project config');
     assert.deepStrictEqual(read().modules, nextjsBeforeGui.modules);
     assert.strictEqual(read().settings.custom, true);
-    assert.strictEqual(fs.existsSync(path.join(consumer, 'node_modules')), false);
+    assertDependenciesUnchanged();
   });
   const packagedKotlin = discoverModules().find(module => module.fullName === kotlinId);
   assert(packagedKotlin, 'Packaged Kotlin module disappeared before GUI browsing');
@@ -1038,7 +1152,7 @@ async function verify(consumer, packageRoot) {
     assert.deepStrictEqual(read().modules, luaBeforeGui.modules);
     assert.deepStrictEqual(read().settings, luaBeforeGui.settings);
     assert(!fs.existsSync(path.join(consumer, '.augx-decision')));
-    assert(!fs.existsSync(path.join(consumer, 'node_modules')));
+    assertDependenciesUnchanged();
   });
   for (const id of expected) {
     const module = discoverModules().find(m => m.fullName === id);
@@ -1211,7 +1325,7 @@ async function verify(consumer, packageRoot) {
       assert(logs.join('\n').includes(text));
     }
     assert(!fs.existsSync(path.join(consumer, '.augx-decision')));
-    assert(!fs.existsSync(path.join(consumer, 'node_modules')));
+    assertDependenciesUnchanged();
   });
   command(['link', rustId]);
   command(['link', rustId]);
@@ -1246,7 +1360,7 @@ async function verify(consumer, packageRoot) {
     assert(logs.join('\n').includes('scheduleReminder'));
     assert(logs.join('\n').includes('rejects invalid quantity'));
     assert(!fs.existsSync(path.join(consumer, '.augx-decision')));
-    assert(!fs.existsSync(path.join(consumer, 'node_modules')));
+    assertDependenciesUnchanged();
   });
   command(['link', jestId]);
   command(['link', jestId]);
@@ -1277,7 +1391,7 @@ async function verify(consumer, packageRoot) {
     assert.deepStrictEqual(read().modules, initial);
     assert(read().settings.custom);
     assert(!fs.existsSync(path.join(consumer, '.augx-decision')));
-    assert(!fs.existsSync(path.join(consumer, 'node_modules')));
+    assertDependenciesUnchanged();
   });
   const playwrightId = 'coding-standards/playwright';
   for (const query of ['PLAYWRIGHT', 'playwright-standards', 'e2e', 'web-first-assertions']) {
@@ -1316,7 +1430,7 @@ async function verify(consumer, packageRoot) {
     for (const text of ['# Locators and assertions', 'filters the catalog', 'reads the real local catalog API contract']) {
       assert(logs.join('\n').includes(text));
     }
-    assert(!fs.existsSync(path.join(consumer, 'node_modules')));
+    assertDependenciesUnchanged();
     assert(!fs.existsSync(path.join(consumer, '.augx-decision')));
   });
   command(['link', playwrightId]);
@@ -1387,7 +1501,7 @@ async function verify(consumer, packageRoot) {
       assert(logs.join('\n').includes(text), `Missing installed F# GUI text: ${text}`);
     }
     assert(!fs.existsSync(path.join(consumer, '.dotnet')));
-    assert(!fs.existsSync(path.join(consumer, 'node_modules')));
+    assertDependenciesUnchanged();
     assert(!fs.existsSync(path.join(consumer, '.augx-decision')));
   });
   command(['link', fsharpId]);
@@ -1415,9 +1529,15 @@ async function verify(consumer, packageRoot) {
   fs.writeFileSync(path.join(fixture, 'module.json'), JSON.stringify({ name: 'future-standards', version: '1.0.0', displayName: 'Java Coding Standards', description: 'Future fixture', type: 'coding-standards', tags: ['future-sentinel'] }));
   fs.writeFileSync(path.join(fixture, 'README.md'), '# Future fixture\n');
   fs.writeFileSync(path.join(fixture, 'rules/fixture.md'), '# Static future rule\n');
+  // This verifier intentionally mutates the disposable installed package here.
+  // Re-baseline afterward so later GUI checks still detect Augx dependency writes.
+  dependenciesBefore = listModuleFiles(dependenciesDirectory).sort();
   check('new valid manifest discovered without registry edits', () => assert(JSON.parse(command(['list', '--json']).stdout).some(m => m.name === 'coding-standards/future-fixture')));
   await session([{ action: 'search' }, { searchTerm: 'future-sentinel' }, { linkNow: true }, { selectedModules: ['coding-standards/future-fixture'] }, { confirm: true }, { action: 'exit' }]);
-  check('future module and duplicate display name use canonical identity for selection', () => assert(read().modules.some(m => m.name === 'coding-standards/future-fixture')));
+  check('future module and duplicate display name use canonical identity for selection', () => {
+    assert(read().modules.some(m => m.name === 'coding-standards/future-fixture'));
+    assertDependenciesUnchanged();
+  });
   const originalConfig = fs.readFileSync(config, 'utf8');
   await session([{ action: 'link-modules' }, { selectedModules: [] }, { confirm: false }, { action: 'exit' }]);
   check('cancellation leaves configuration byte-identical', () => assert.strictEqual(fs.readFileSync(config, 'utf8'), originalConfig));
@@ -1642,7 +1762,7 @@ async function verify(consumer, packageRoot) {
       assert(logs.join('\n').includes(text), `Missing installed AWS GUI text: ${text}`);
     }
     assert(!fs.existsSync(path.join(consumer, '.aws')));
-    assert(!fs.existsSync(path.join(consumer, 'node_modules')));
+    assertDependenciesUnchanged();
   });
   if (read().modules.some(record => record.name === azureId)) command(['unlink', azureId]);
   const unrelatedLinksBeforeAzureGui = read().modules;
@@ -1669,7 +1789,7 @@ async function verify(consumer, packageRoot) {
       assert(logs.join('\n').includes(text), `Missing installed Azure GUI text: ${text}`);
     }
     assert(!fs.existsSync(path.join(consumer, '.azure')));
-    assert(!fs.existsSync(path.join(consumer, 'node_modules')));
+    assertDependenciesUnchanged();
   });
   command(['link', azureId]);
   check('installed Azure CLI linking is independent and preserves unrelated records', () => {
@@ -1739,7 +1859,7 @@ async function verify(consumer, packageRoot) {
     [fsharpId, 'Review src/Program.fsi public signatures.'],
     [fsharpId, 'Review scripts/maintenance.fsx input handling.'],
     [fsharpId, 'Review src/Application.fsproj compile order.'],
-    ['coding-standards/java', 'Review src/Client.java API design.'],
+    ['coding-standards/java', 'Review the JVM in src/Client.java.'],
     ['coding-standards/jest', 'Review Jest fake timers and mocks.'],
     [luaId, 'Review scripts/sync.lua input handling and error boundaries.'],
     ['coding-standards/playwright', 'Review Playwright locators and browser assertions.'],
@@ -1771,15 +1891,15 @@ async function verifyTarball(tarball, additionalNode, offline = false) {
   tarball = path.resolve(tarball);
   const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'augx GUI package '));
   const npm = resolveNpmCli();
-  const installArgs = ['install', '--prefix', workspace, tarball, '--ignore-scripts', '--no-audit', '--no-fund'];
-  if (offline) installArgs.push('--offline');
-  else installArgs.push('--offline=false', '--registry=https://registry.npmjs.org');
-  const install = cp.spawnSync(process.execPath, [npm, ...installArgs], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 180000 });
-  assert.strictEqual(install.status, 0, install.stderr);
-  const packageRoot = path.join(workspace, 'node_modules/@mytechtoday/augment-extensions');
   const results = [];
   for (const executable of [process.execPath, additionalNode && path.resolve(additionalNode)].filter(Boolean)) {
     const consumer = path.join(workspace, `project unicodé ${results.length}`); fs.mkdirSync(consumer);
+    const installArgs = ['install', '--prefix', consumer, tarball, '--ignore-scripts', '--no-audit', '--no-fund'];
+    if (offline) installArgs.push('--offline');
+    else installArgs.push('--offline=false', '--registry=https://registry.npmjs.org');
+    const install = cp.spawnSync(process.execPath, [npm, ...installArgs], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 180000 });
+    assert.strictEqual(install.status, 0, install.stderr);
+    const packageRoot = path.join(consumer, 'node_modules/@mytechtoday/augment-extensions');
     const result = cp.spawnSync(executable, [__filename, '--consumer', consumer, packageRoot], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 600000, maxBuffer: 10485760 });
     if (result.status !== 0) {
       const failure = [

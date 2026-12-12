@@ -15618,7 +15618,8 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-0wh3",
-        "bd-ch87"
+        "bd-ch87",
+        "bd-zbzf"
       ],
       "governedBy": [],
       "rulesApplied": [
@@ -24870,6 +24871,14 @@
     },
     "ai-prompts/javascript-skill.md": {
       "createdBy": "bd-ff4g",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "skills/generation/javascript-vscode.md": {
+      "createdBy": "bd-zbzf",
       "modifiedBy": [],
       "governedBy": [],
       "rulesApplied": [

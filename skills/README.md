@@ -22,7 +22,8 @@ skills/
 ├── generation/                  # Generation skills
 │   ├── code-generation.md
 │   ├── documentation-generation.md
-│   └── typescript-vscode.md     # AI-assisted TypeScript workflow in VS Code
+│   ├── typescript-vscode.md     # AI-assisted TypeScript workflow in VS Code
+│   └── javascript-vscode.md     # AI-assisted JavaScript workflow in VS Code
 ├── integration/                 # Integration skills
 │   ├── api-integration.md
 │   └── database-integration.md
@@ -52,6 +53,8 @@ Skills that analyze code for quality, security, or performance.
 Skills that generate new code, documentation, or tests.
 
 **Examples**: code-generation, documentation-generation, test-generation
+
+**JavaScript in VS Code**: [javascript-vscode](generation/javascript-vscode.md) provides an evidence-based workflow for implementing, debugging, reviewing, and testing JavaScript in VS Code. It distinguishes Augx CLI injection from provider-native skill and rule loading.
 
 **TypeScript in VS Code**: [typescript-vscode](generation/typescript-vscode.md) provides a provider-aware workflow for implementing, debugging, reviewing, and testing TypeScript in VS Code. Load it explicitly with `augx skill inject typescript-vscode`; this does not install a provider-native skill.
 
@@ -104,7 +107,7 @@ Additional notes (optional)
 
 1. Choose appropriate category
 2. Create skill file: `skills/<category>/<skill-id>.md`
-3. Follow skill.md schema (see `openspec/changes/skill-based-refactor/specs/skill-md-schema.md`)
+3. Follow the metadata contract enforced by `cli/src/utils/skill-system.ts`
 4. Keep within token budget (500-10k tokens)
 5. Test with `augx skill validate <skill-id>`
 

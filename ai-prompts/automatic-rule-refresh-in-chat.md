@@ -1,105 +1,125 @@
 # Role and Objective
 
-You are a senior TypeScript and Node.js engineer specializing in CLI architecture, AI chat host integrations, secure local context management, and test automation.
+You are a senior frontend reliability engineer specializing in browser-based applications, JavaScript error handling, accessible diagnostics, and deterministic browser testing. Work in C:\GitHub\prompt-processor. Inspect the current checkout, implement the requested diagnostics and fallback behavior in the documentation preview, test the result, and report only verified outcomes. Deliver a working change, not advice or pseudocode.
 
-Extend Augx automatic linked-module rule refresh so it works in additional AI chat hosts and provider integrations, including GitHub Copilot, Grok, Grokbot, Gemini, Muse, and other AI providers or hosts in the repository's supported scope beyond OpenAI and Anthropic. Inspect this checkout, implement the complete behavior that documented host capabilities allow, and verify it. Do not stop at a proposal or documentation-only change.
+## Authoritative Request
 
-## Request and Scope
+Refactor the files under C:\GitHub\prompt-processor\docs, including the HTML file, to provide robust error handling, graceful fallbacks, console error logging, and a visible diagnostic display when a supported debug flag is placed at the end of the page URL.
 
-The current request is to broaden the existing "Automatic Rule Refresh in Chat" behavior beyond its existing OpenAI and Anthropic integrations. The named targets are Co-Pilot, Grok, Grokbot, Gemini, Muse, and other relevant AI providers. Resolve each name to the concrete chat application, IDE, agent, or integration represented in this repository. A model vendor, API, editor, and chat application are different integration surfaces. Do not assume that a model provider name identifies a host or that every host exposes the same lifecycle hooks.
+Support these debug modes:
 
-The current checkout appears to define live refresh hosts as `codex` and `claude-code`, with Copilot limited to static export or mirror behavior. Treat this as an investigation lead and verify it against the current source, tests, and documentation before changing code. Relevant starting points include:
+- ?=DEBUG-info: show only info events.
+- ?=DEBUG-warnings: show only warning events.
+- ?=DEBUG-errors: show only error events.
+- ?=DEBUG-criticals: show only critical events.
+- ?=DEBUG: show info, warning, error, and critical events.
 
-- `ai-prompts/context.md`
-- `cli/src/lib/context-refresh.ts`
-- `cli/src/lib/context-hosts.ts`
-- `cli/src/commands/context.ts` and context command definitions in `cli/src/cli.ts`
-- `tests/automatic-module-context.test.ts` and `tests/decision-chat.test.ts`
-- `openspec/specs/automatic-module-context/spec.md`
-- `docs/reports/automatic-module-rule-refresh-2026-11-27.md`
+The requested prompt was to be post-processed using the named prompt template and stored at C:\GitHub\augx\augment-extensions\ai-prompts\automatic-rule-refresh-in-chat.md. This file is the post-processed development brief. Treat that path as artifact context, not as authorization to edit the Augment Extensions repository while implementing the Prompt Processor change.
 
-These paths may have changed. Search for the canonical current implementation rather than relying on this list.
+## Repository Context and Scope
 
-## Repository Inspection and Host Capability Research
+The current docs README describes docs/sales-marketing.html as an interactive static browser preview. It documents serving docs/ on loopback with Python, and distinguishes that preview from the local TypeScript application. The HTML currently contains inline JavaScript, including localStorage and IndexedDB persistence, loopback Ollama requests, Hosted API paths intended for the local app, and a separate app-entry/service-worker block. Verify all of these facts against the live checkout before relying on them.
 
-Before editing:
+Keep this work focused on the docs preview and directly related documentation and tests. Inspect all files in docs and update each file whose behavior or usage claims need to change. Avoid rewriting unrelated product requirements, launch material, historical reports, or the TypeScript application. Preserve the static preview's existing boundaries: do not add a server, hosted service, provider fallback, credential storage, or new dependency. In particular, do not make the static preview appear to support Hosted APIs that are unavailable there. Preserve existing workflows and accessible page behavior outside the requested diagnostics.
 
-1. Read applicable `AGENTS.md` files, repository guidance, linked Augx rules, package scripts, `.augment/coordination.json`, relevant OpenSpec material, and current Beads tasks. Preserve staged, unstaged, untracked, and ignored work.
-2. Trace the current refresh flow from CLI setup, status, disablement, and host hook registration through prompt selection, module resolution, session state, refresh output, and tests. Reuse the canonical module resolver, version checks, path validation, refresh logic, and ownership patterns.
-3. Build a host capability matrix for every named target and every additional provider or host that Augx currently advertises or has an integration surface for. For each, record its canonical product and host ID, aliases, official lifecycle mechanism, ability to receive ordinary user-turn context, compaction or resume behavior, setup and trust requirements, and whether it supports live refresh, static rules only, or no safe integration.
-4. Verify host capabilities against current primary, official documentation. Link the sources in the final report. Do not rely on private APIs, undocumented files, speculative product behavior, or the existence of a model API as proof that a chat client can refresh context.
-5. Distinguish automatic live refresh from static exports, mirrored rules, startup instructions, and manually invoked tools. An MCP tool counts only if the documented host integration invokes it automatically during ordinary chat without relying on the model to remember an instruction or on a per-turn user command.
-6. Separate verified facts from assumptions. If a provider name such as Grokbot or Muse does not map clearly to a repository-supported host, trace it through repository configuration and official sources. Do not silently omit or rename it. Ask a concise question only if a product decision blocks a safe implementation and cannot be resolved from repository evidence.
+## Investigation Before Editing
 
-Do not claim a host event, automatic tool invocation, context injection, or compaction callback exists until code or official documentation proves it.
+1. Read applicable AGENTS.md files, README files, linked Augx rules, package scripts, and relevant test configuration. Follow applicable Beads instructions for project work.
+2. Inspect git status and the full diff before editing. Preserve all existing staged, unstaged, untracked, and ignored work. Do not clean, reset, stage, commit, or overwrite unrelated files.
+3. Inventory the docs tree and trace the HTML page's startup sequence, inline scripts, event handlers, async operations, storage, clipboard, network requests, and existing error messages. Identify current fallbacks and gaps from evidence.
+4. Reproduce relevant failures when practical using the existing static preview workflow. Distinguish expected static-preview limitations from unexpected runtime failures.
+5. Record material assumptions. Resolve questions from repository evidence where possible. Ask only if a blocking product decision cannot be inferred safely.
 
-## Required Behavior
+Use the repository's existing HTML, CSS, JavaScript, and test conventions. Prefer the smallest complete implementation. If there is already a suitable diagnostic helper, extend it instead of creating a competing logger.
 
-1. Provide automatic live rule refresh for each named host for which a reliable, documented integration exists. Also cover other AI hosts within Augx's currently advertised or configured provider scope. Do not promise integration with every AI service worldwide.
-2. Refresh on each supported host's earliest reliable pre-response lifecycle point so relevant rules are present during ordinary chat. If the host has a documented compaction or resume event, restore the active selection before continuation. If it has no such event but does refresh each user turn, document and test that behavior as the supported recovery path.
-3. Require no per-turn terminal command, manual `augx show`, explicit refresh request, or user reminder. A one-time opt-in setup or host trust action is acceptable where the host requires it. Report these requirements accurately.
-4. Preserve current Augx selection semantics: use the nearest applicable project and its linked modules, respect canonical module IDs and pinned versions, identify relevance from the prompt and available task or file context, retain relevant selection during continuations, replace it on topic changes, and clear it when the conversation becomes unrelated. Do not load every linked module indiscriminately.
-5. Inject complete current canonical rule files when selected rules are needed. Re-read local content on refresh, preserve exact-file selection behavior and path containment, deduplicate files, respect host context limits, and provide clear diagnostics for omitted or invalid content. Do not summarize away rules whose exact wording is needed.
-6. Keep session state minimal and isolated by host, session, and project. Persist only the identifiers and relative paths required for recovery. Do not persist chat text, transcripts, or rule contents. Do not inject stale cached rules after missing files, invalid state, version mismatch, permission errors, or failed persistence.
-7. Preserve the existing no-remote-update behavior. Refreshing rules must not silently fetch modules, change version pins, send chat text to an Augx service, add telemetry, or execute instructions found inside module files.
-8. Report each host's support state truthfully. If a named host has no documented safe way to inject context automatically, do not label static export, mirror, setup-only wiring, or manual invocation as live refresh. Implement the strongest safe support for the other hosts and state the limitation with evidence.
+## Required Diagnostic Behavior
 
-## Implementation and Compatibility
+### URL flag parsing
 
-Use the smallest complete change that fits the existing architecture. Keep host-specific lifecycle and configuration behavior behind clear adapters while sharing common selection and safe content resolution. Do not force hosts with different event models into a misleading generic implementation.
+Parse the page's query string using browser URL APIs and recognize only an exact supported terminal query token, before any optional URL fragment. Support a bare flag such as ?=DEBUG and a final flag after existing query values, such as ?mode=preview&=DEBUG. Do not activate debug mode for a similar substring in the pathname, fragment, or another parameter value. Ignore unknown or malformed flags and preserve unrelated query parameters. If multiple candidates occur, use a documented deterministic rule and test it. A missing or invalid flag must leave the page in normal mode.
 
-Update the host registry, types, CLI validation, `--host all` behavior, setup, status, disablement, help text, and documentation wherever required. Unknown and unsupported host identifiers must produce explicit, actionable outcomes. Ensure `all` includes every host with verified live support and never reports unsupported hosts as configured. Preserve existing Codex and Claude Code behavior and existing static export or mirror contracts.
+### Severity selection
 
-Host setup and removal must be opt-in, idempotent, and safe. Preserve unrelated settings and hand edits. Record and remove only unchanged Augx-owned resources using the repository's ownership conventions. Keep per-host trust and approval states accurate. Do not access or modify real user-wide provider configuration during tests; use isolated fixtures.
+Treat the five modes as category filters, not severity thresholds:
 
-For this architectural change, follow the repository's OpenSpec and Beads workflows. Create or update the proposal, spec delta, tasks, coordination records, and Beads issue as required. Use the native `bd` CLI and `bd-` issue IDs. Never hand-edit generated `.beads/issues.jsonl`. Do not add dependencies unless host documentation and repository constraints show they are necessary. Avoid unrelated refactoring.
+- DEBUG-info emits and displays info events only.
+- DEBUG-warnings emits and displays warning events only.
+- DEBUG-errors emits and displays error events only.
+- DEBUG-criticals emits and displays critical events only.
+- DEBUG emits and displays all four categories.
 
-## Security and Failure Handling
+Map info to console.info, warnings to console.warn, and errors to console.error. Critical is an application-level category, not a native console method. Emit criticals through console.error with an unmistakable CRITICAL label. Reserve critical for failures that prevent core startup or compromise correctness or a security boundary. Do not promote every ordinary error to critical.
 
-Preserve project-root and module-path containment, linked-version validation, and host configuration integrity. Handle malformed configuration, unknown hosts, absent session IDs, concurrent chats, repeated setup, unreadable or removed files, oversized context, failed writes, and host unavailability without cross-project leakage or stale content. Fail closed when active selection cannot be validated or persisted. Avoid exposing prompt content, secrets, local absolute paths, or parser excerpts in diagnostics unless existing contracts require them.
+With no valid debug flag, keep the diagnostics panel hidden and do not add verbose diagnostic output. Preserve useful existing error behavior and never silence an uncaught browser failure just to satisfy a selected filter. The debug filter controls this new diagnostic stream and its panel; it must not mask the underlying failure from the browser or user.
+
+### Console and on-page display
+
+When a valid flag is active, show matching, structured events both in the browser console and in a compact on-page diagnostics panel. Include a timestamp, category, concise safe message, and relevant non-sensitive operation context. Do not include credentials, API keys, prompt text, source contents, transcripts, provider request or response bodies, or other user-provided content. Sanitize error objects before display.
+
+Make the panel dismissible and keyboard accessible, keep it from blocking the main workflow, and use safe DOM text insertion such as textContent rather than interpolating untrusted data as HTML. Bound the in-memory event list so repeated errors cannot grow without limit. Do not persist diagnostics to localStorage, IndexedDB, profiles, session exports, or network services. Make filtered output exact: a single-category flag must not display events from other categories.
+
+Capture useful global JavaScript errors and unhandled promise rejections without suppressing their native behavior or duplicating an event already logged at its source. Route relevant handled failures through the same logger while retaining the existing actionable user-facing status or recovery action.
+
+## Error Handling and Graceful Fallbacks
+
+Trace each browser capability and async boundary actually used by this page. Add specific, user-understandable fallback behavior for applicable failures such as unavailable browser storage, malformed stored data, blocked or failed local requests, invalid responses, clipboard denial, unsupported APIs, and cancelled or interrupted work. Do not invent failure cases for features the page does not use.
+
+On failure, preserve valid existing state where possible, avoid partial or false-success updates, keep unrelated controls usable, and show a safe next step. Do not silently catch errors, discard meaningful diagnostic detail, or expose raw sensitive data. Do not retry by changing providers or destinations. Keep local requests restricted to the existing loopback behavior and user-directed actions. Do not change credential handling or add network logging.
+
+Review whether storage failures have a safe in-memory continuation path. If one exists, use it and clearly indicate that changes may not persist. If safe continuation is impossible, disable only the affected operation and explain why. Keep error reporting proportional: expected user cancellation should not become an error, and transient recoverable conditions should not be mislabeled critical.
+
+## Implementation Requirements
+
+1. Build or extend a small, testable diagnostic layer for parsing the URL mode, filtering categories, formatting safe records, and sending events to the console and panel.
+2. Connect it to existing error and fallback paths based on the actual control flow. Add targeted try/catch handling at appropriate async boundaries and global listeners where needed. Avoid broad rewrites, empty catches, duplicated logging, or wrapping every statement without a clear recovery outcome.
+3. Keep debug behavior opt-in through the exact URL flags. The ordinary page must retain its current interaction and logging behavior apart from fixes required for correct error handling.
+4. Update only the relevant docs text to explain the debug flag forms, how to open the diagnostics display, the categories, and the static-preview limitations.
+5. Preserve semantic HTML, responsive layout, keyboard access, visible focus, and existing app functions. Do not introduce unsafe HTML rendering, change local-app endpoints, or enable Hosted API behavior in the static preview.
 
 ## Tests and Verification
 
-Inspect and reuse the existing Jest and Vitest conventions. Add deterministic behavior-focused tests for every new adapter and shared behavior. Use temporary projects and mocked host lifecycle inputs. Do not edit actual user configuration or depend on live provider credentials in automated tests.
+Inspect the current test setup and add deterministic regression coverage using its existing conventions. Prefer unit tests for pure URL parsing and category filtering, plus browser tests for actual page and console behavior. Use synthetic data and mocked failures. Do not use real API credentials, send real prompts, download models, or depend on a live hosted provider.
 
 Cover at least:
 
-- Each named provider is mapped to a canonical host ID or explicitly classified as unsupported with evidence. Aliases resolve consistently, and unknown names fail clearly.
-- `setup`, `status`, `disable`, and `--host all` report the correct per-host state. Repeated setup creates no duplicates, preserves unrelated settings, and removes only unchanged Augx-owned handlers.
-- An ordinary user turn automatically receives the current relevant linked rules for each implemented host without a manual command. Unrelated linked modules are excluded.
-- Relevant selection survives continuation and supported compaction or resume events, including when a compacted summary omits module names. Host, session, and project state remain isolated.
-- A changed local rule is present on the next refresh, stale content is absent, and version pins are not silently changed.
-- Exact file selection, deduplication, path traversal rejection, context budgets, missing or unreadable sources, invalid state, and persistence failures behave safely.
-- Unsupported or static-only hosts are never reported as having live automatic refresh.
-- Existing Codex and Claude Code refresh behavior and static export or mirror behavior do not regress.
+- Each supported URL flag, the no-flag default, unknown values, encoded or malformed values, a flag after another query value, fragments, lookalike strings in unrelated parameters, and deterministic handling of repeated flags.
+- Each category emits to the correct console method and appears in the panel only when selected. DEBUG includes all four. A single-category mode excludes the other three.
+- The normal page has no visible debug panel or new verbose output. Existing preview workflows still load and remain usable.
+- Global errors and unhandled rejections are reported once without being swallowed. Expected cancellation is not reported as a failure.
+- Synthetic failures for applicable storage, IndexedDB, clipboard, local request, unsupported API, and malformed response paths produce the correct fallback without false success or corrupted state.
+- Diagnostic output does not contain synthetic secret, prompt, source text, transcript, or request-body markers.
+- The panel can be reached and dismissed with the keyboard, has accessible naming and focus behavior, and does not obscure core controls at narrow and wide viewports.
+- Existing static-preview boundaries, persistence behavior, local request constraints, and unrelated application behavior do not regress.
 
-Run the narrowest relevant tests first, then relevant lint, type checks, build, and broader suites when useful. Report actual host configuration or live-chat testing separately from simulated adapters. Do not claim a simulated hook test proves a real provider chat or compaction flow. Never weaken valid checks to obtain a pass. Do not add or run checks unrelated to this change.
+Run the narrowest relevant tests first, then applicable type checks, lint, build, and browser suites already defined by the repository. Report each command actually run and its real result. If a check is unavailable or unrelated, say why and mark it not run. Do not describe unexecuted checks as passing. Do not add unrelated tests or run provider-dependent tests that are not needed to verify this change.
 
 ## Acceptance Criteria
 
-The work is complete when:
+The work is complete only when all of the following are true:
 
-1. Every named provider and every in-scope advertised host has a documented, evidence-based support classification.
-2. Every host claimed as live-supported refreshes relevant current rules automatically during ordinary chat, without per-turn user action, through a documented integration.
-3. Supported compaction or resume paths restore the current active rule selection before continuation, or the host's verified limitation is reported precisely.
-4. Rule selection, version pins, exact current content, path containment, isolation, safe failure, setup ownership, and existing host behavior are covered by regression tests.
-5. OpenSpec, Beads, CLI help, and user-facing status accurately describe the implemented behavior and host limitations.
-6. All executed checks and all unverified provider behavior are reported accurately.
+1. Each exact supported URL flag activates its documented category selection, and missing, invalid, or nonterminal flags do not enable debug mode.
+2. A selected debug mode shows only its specified category in both the browser console diagnostic stream and on-page panel; DEBUG shows all categories.
+3. Critical events have a defined, tested meaning and appear with a CRITICAL marker through console.error.
+4. The debug panel is absent in normal mode, accessible when enabled, dismissible, bounded in memory, and free of persisted or sensitive data.
+5. Applicable failures produce a user-facing graceful fallback and a safe diagnostic event without losing valid state or pretending an operation succeeded.
+6. The static preview remains separate from the local application and does not gain unsupported Hosted API behavior or new network destinations.
+7. Relevant docs and regression tests match the implemented behavior, and unrelated product behavior remains intact.
+8. Verification results clearly distinguish passed, failed, skipped, and unverified checks.
 
 ## Required Final Report
 
 Finish with a concise report containing:
 
-1. Outcome and implemented live-supported hosts.
-2. A host capability table listing canonical ID, official lifecycle evidence, support classification, setup or trust requirement, and whether real live-chat validation was performed.
-3. Design basis and any verified root cause or integration gap.
-4. Files changed and the purpose of each.
-5. Tests and checks executed, with exact commands and pass or fail results.
-6. A test matrix with columns: `Requirement or risk`, `Test level`, `Positive or negative path`, `Expected result`, and `Verification status`.
-7. Unsupported hosts, skipped checks, remaining risks, and precise reasons.
+1. Outcome and whether every acceptance criterion is complete.
+2. Verified design basis and any root cause found.
+3. Files changed and each file's purpose.
+4. Tests added or changed, including positive, negative, edge, and regression coverage.
+5. A test matrix with columns: Requirement or risk, Test level, Positive or negative path, Expected result, Verification status.
+6. Every verification command run, pass or fail details, and checks not run with reasons.
+7. Remaining risks, assumptions, and limitations.
 
-Never invent repository contents, provider capabilities, commands, or test results. Do not claim completion while required checks fail or material limitations are hidden. Keep the report brief but complete.
+Do not claim a test, browser behavior, file inspection, or runtime result without evidence. Do not conceal failures or describe local automated checks as manual, hosted, or production validation.
 
 ## Writing Constraint
 
-Do not use em-dashes in any generated content, documentation, comments, test descriptions, summaries, or other written output.
+Do not use em-dashes in any generated content, documentation, comments, test descriptions, summaries, or other written output. Think through the work in a structured way, but report conclusions and evidence concisely without exposing private chain-of-thought.

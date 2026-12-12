@@ -112,28 +112,9 @@ generate a 'new prompt' that refactors augx repo so that the module for Vue exis
 
 The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\vue.md""
 
-
-
-
-
-
-
-
-
-
-
-
 generate a 'new prompt' that refactors augx repo so that the module for nextjs exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
 
 The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\nextjs.md""
-
-
-
-
-
-
-
-
 
 
 
@@ -940,5 +921,105 @@ grafana
 elasticsearch
 spark
 
+
+
+tensorflow
+github-actions
+rabbitmq
+neo4j
+gleam
+nim
+crystal
+webassembly
+blazor
+ionic
+
+
+https://grok.com/c/f17b9ba1-05cf-438f-a1f0-459d62552822?rid=b3c63aeb-a0a3-42a3-9a52-5f9f6f31b0b8
+
+
+
+alpinejs
+lit
+helm
+argocd
+vault
+nix
+podman
+firebase
+capacitor
+airflow
+
+
+
+
+
+scikit-learn
+langchain
+ollama
+temporal
+nats
+flink
+wordpress
+storybook
+cypress
+vitest
+
+
+
+
+
+
+clickhouse
+duckdb
+celery
+sidekiq
+bullmq
+quasar
+maui
+elm
+consul
+packer
+
+
+
+
+
+
+
+
+
+cassandra
+cockroachdb
+timescaledb
+influxdb
+keras
+huggingface
+jax
+mlflow
+wandb
+ray
+hono
+fastify
+preact
+qwik
+stencil
+chef
+puppet
+nomad
+vagrant
+apollo
+hasura
+postgrest
+mocha
+jasmine
+ava
+saltstack
+zeromq
+pulsar
+vlang
+odin
+
+    
 
 

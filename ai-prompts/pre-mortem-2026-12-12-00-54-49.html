@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en" data-report-style="basic" data-color-mode="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Augment Extensions pre-mortem report, 2026-12-12-00-54-49</title>
+<meta name="author" content="Kyle Rode, myTech.Today">
+<meta name="generator" content="myTech.Today prompt-refined report workflow">
+<meta name="report-repository" content="@mytechtoday/augment-extensions">
+<meta name="report-repository-url" content="https://github.com/mytech-today-now/augment-extensions">
+<meta name="report-repository-author" content="myTech.Today, package.json author.name; individual author not identified from available repository evidence">
+<meta name="report-generated" content="2026-12-12-00-54-49">
+<link rel="stylesheet" href="https://mytech.today/tools/m/config/prompts/style.css">
+</head>
+<body>
+<header class="report-header">
+<p class="report-kicker">Repository pre-mortem and reliability review</p>
+<h1 class="report-title">Augment Extensions: failure modes and implementation prompts</h1>
+<p class="report-subtitle">Generated 2026-12-12-00-54-49. Source reviewed at f6fa43c44e0d9e56031b5a63bea0eb41571bf8df on branch fix/mcp-env-secret-references.</p>
+<section class="report-attribution"><h2>Reviewed repository</h2>
+<p><a href="https://github.com/mytech-today-now/augment-extensions">@mytechtoday/augment-extensions</a></p>
+<dl class="report-meta"><dt>Repository owner</dt><dd>mytech-today-now, verified from local Git remote.</dd><dt>Branch and source revision</dt><dd>fix/mcp-env-secret-references, f6fa43c44e0d9e56031b5a63bea0eb41571bf8df.</dd><dt>Project author or maintainer</dt><dd>myTech.Today, from package.json author.name. Individual author not identified from available repository evidence.</dd><dt>Attribution evidence</dt><dd>package.json author metadata and local Git remote. Latest commit author is a recent committer, not independent authorship proof.</dd><dt>Report author</dt><dd>Kyle Rode, using the myTech.Today prompt-refined report workflow.</dd><dt>Report timestamp</dt><dd>2026-12-12-00-54-49, local machine time.</dd></dl></section>
+<section class="company-profile" aria-labelledby="company-profile-title"><h2 id="company-profile-title">myTech.Today company profile</h2><p>myTech.Today is a Midwestern technology company.</p>
+<div class="company-info-grid"><section class="company-info-card" aria-labelledby="company-services-title"><h3 id="company-services-title">Our Services</h3><ul class="company-services">
+<li>IT Consulting and Support</li><li>Custom PowerShell Automation and Scripting</li><li>Infrastructure Optimization and System Administration</li><li>Cloud Integration (Azure, AWS, GCS, Microsoft 365)</li><li>Network Design and Management</li><li>Cybersecurity and Compliance Solutions</li><li>Database Management and Custom Development</li><li>System Setup, Upgrades, and Troubleshooting</li><li>Virus and Spyware Removal</li><li>Hardware Procurement, Installation, and Configuration</li></ul><h3>Service Area</h3><ul><li>Omaha, NE</li><li>Lincoln, NE</li></ul></section>
+<section class="company-info-card" aria-labelledby="company-why-title"><h3 id="company-why-title">Why Choose myTech.Today?</h3><ul>
+<li>20+ years of IT consulting and software development experience</li><li>Personalized service to 190+ satisfied clients</li><li>5-star review rating with consistent 24-hour solution delivery</li><li>Payment-upon-success terms available</li><li>Expertise in Windows automation, PowerShell scripting, and system optimization</li></ul>
+<h3>Contact Information</h3><ul><li><a href="mailto:sales@mytech.today">sales@mytech.today</a></li><li><a href="mailto:support@mytech.today">support@mytech.today</a></li><li><a href="https://mytech.today">mytech.today</a></li><li><a href="https://github.com/mytech-today-now">@mytech-today-now</a></li><li><a href="https://linkedin.com/in/kylerode">linkedin.com/in/kylerode</a></li></ul></section></div></section>
+<fieldset class="report-preferences" data-report-preferences disabled><legend>Report appearance</legend>
+<label for="report-style">Style</label><select id="report-style" data-report-style-control><option value="basic" selected>Basic</option><option value="minimal">Minimal</option><option value="full">Full &amp; complete style</option></select>
+<label for="color-mode">Color mode</label><select id="color-mode" data-color-mode-control><option value="system" selected>System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+<p class="preferences-status" data-preferences-status role="status" aria-live="polite">JavaScript has not initialized appearance controls. A persistent message means the shared script did not complete initialization.</p>
+<p class="issue-progress-storage-status" data-issue-progress-status role="status" aria-live="polite">JavaScript has not initialized issue progress controls. A persistent message means the shared script did not complete initialization.</p>
+<noscript>JavaScript is disabled or unavailable. This report uses Basic styling and follows the system color preference. Copy and progress controls require JavaScript; report text remains available and can be selected and copied manually.</noscript></fieldset>
+</header>
+<main class="report-main">
+<section class="report-summary"><h2>Executive summary</h2><p>This review identifies exactly 20 risks in the TypeScript Augx CLI, project configuration, lifecycle utilities, and cross-platform module workflow. Fifteen findings are Core and five are Additional. Evidence includes source behavior, one reproducible failing Vitest assertion, and explicitly labeled testable assumptions.</p>
+<p><strong>Severity quota limitation:</strong> The request asked for 15 Core findings rated both Priority P1 and Severity 1. The inspected evidence does not support any Critical rating. Zero findings are classified P1 / Severity 1, and the requested count is unmet. Priority and severity are independent and were not raised to meet a quota.</p><p>The highest-risk areas are MCP child-process environment exposure, Beads setup mismatch, link version provenance, concurrent config loss, OpenSpec migration path handling, and symlink boundaries for config and lifecycle archives.</p></section>
+<section class="review-method"><h2>Review scope and method</h2><p>The reviewed project is the repository owning this Git worktree: @mytechtoday/augment-extensions, a Node.js and TypeScript CLI package with extension modules and workflow documentation. It is not a deployed web application. No browser routes, app authentication, billing, or hosted backend were assumed.</p>
+<p>Inspection covered working tree, package scripts, Beads and OpenSpec configuration, CLI handlers, MCP process and filesystem boundaries, coordination persistence, export and mirrors, lifecycle archives, sync watchers, focused tests, Git identity, and the latest complete pre-mortem reference. Git status was clean at source baseline.</p>
+<p>Checks run: npm run lint passed; npm exec -- tsc --noEmit --project cli/tsconfig.json passed; Jest init suite passed 24 tests; Jest auto-sync suite passed 8 tests; Vitest MCP integration suite passed 56 tests. The focused coordination-manifest Vitest test failed reproducibly: expected OpenSpec removed=0, received removed=1. A grouped Vitest run also attempted a Jest-only watcher test and failed with jest is not defined; that is a runner mismatch, not evidence the watcher behavior failed. No full build, full test suite, provider runtime, or production install was run.</p></section>
+<section class="input-resolution"><h2>Issue-list resolution</h2><p>The supplied request did not enumerate issue descriptions. The 15 Core findings were selected from current repository evidence, with five distinct Additional risks. This is an input-resolution assumption, not a supplied backlog. Inferred effects are labeled Testable assumption and include confirmation procedures.</p></section>
+<nav class="issue-toc" aria-label="Table of contents"><h2>Issue index</h2><ol><li><a class="issue-toc-link" href="#issue-01">Issue 01: MCP stdio inherits ambient process secrets <span class="issue-toc-status" data-issue-progress-indicator="issue-01" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-02">Issue 02: Beads init creates legacy JSONL rather than native Dolt readiness <span class="issue-toc-status" data-issue-progress-indicator="issue-02" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-03">Issue 03: link --version can label current rules with a different version <span class="issue-toc-status" data-issue-progress-indicator="issue-03" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-04">Issue 04: Atomic extension config writes can lose parallel updates <span class="issue-toc-status" data-issue-progress-indicator="issue-04" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-05">Issue 05: Concurrent MCP add/remove can overwrite newer server config <span class="issue-toc-status" data-issue-progress-indicator="issue-05" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-06">Issue 06: Migration applies OpenSpec cleanup against the wrong root <span class="issue-toc-status" data-issue-progress-indicator="issue-06" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-07">Issue 07: A crashed writer leaves a coordination lock that blocks updates <span class="issue-toc-status" data-issue-progress-indicator="issue-07" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-08">Issue 08: MCP config writes can follow a symlink outside the project <span class="issue-toc-status" data-issue-progress-indicator="issue-08" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-09">Issue 09: Lifecycle archives can traverse an ai-prompts root symlink <span class="issue-toc-status" data-issue-progress-indicator="issue-09" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-10">Issue 10: Invalid export targets can be silently filtered <span class="issue-toc-status" data-issue-progress-indicator="issue-10" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-11">Issue 11: Target-all export can write earlier files before a later refusal <span class="issue-toc-status" data-issue-progress-indicator="issue-11" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-12">Issue 12: Direct export writes can truncate generated guidance <span class="issue-toc-status" data-issue-progress-indicator="issue-12" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-13">Issue 13: Mirror rollback does not run after abrupt process termination <span class="issue-toc-status" data-issue-progress-indicator="issue-13" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-14">Issue 14: MCP cancellation may leave spawned descendants alive <span class="issue-toc-status" data-issue-progress-indicator="issue-14" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-15">Issue 15: Lifecycle ZIP creation retains every input and output buffer <span class="issue-toc-status" data-issue-progress-indicator="issue-15" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-16">Issue 16: OpenSpec fallback watch count scales with every directory <span class="issue-toc-status" data-issue-progress-indicator="issue-16" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-17">Issue 17: Package declares itself as an older dependency <span class="issue-toc-status" data-issue-progress-indicator="issue-17" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-18">Issue 18: Explicit plaintext MCP mode can persist literal secrets in shared config <span class="issue-toc-status" data-issue-progress-indicator="issue-18" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-19">Issue 19: Node 16 support has only a narrow CI runtime smoke <span class="issue-toc-status" data-issue-progress-indicator="issue-19" data-progress="incomplete">Incomplete</span></a></li>
+<li><a class="issue-toc-link" href="#issue-20">Issue 20: Malformed export.ignore may become character-based glob patterns <span class="issue-toc-status" data-issue-progress-indicator="issue-20" data-progress="incomplete">Incomplete</span></a></li></ol></nav>
+<section class="risk-register"><h2>Prioritized risk register</h2><div class="risk-table-wrap" role="region" aria-label="Risk register" tabindex="0"><table class="risk-table"><thead><tr><th scope="col">Issue</th><th scope="col">Kind</th><th scope="col">Finding</th><th scope="col">Priority</th><th scope="col">Severity</th><th scope="col">Likelihood</th><th scope="col">Impacted area</th></tr></thead><tbody><tr><th scope="row"><a href="#issue-01">Issue 01</a></th><td>Core</td><td>MCP stdio inherits ambient process secrets</td><td>P1</td><td>2</td><td>Possible</td><td>Security, secret handling, diagnostics</td></tr>
+<tr><th scope="row"><a href="#issue-02">Issue 02</a></th><td>Core</td><td>Beads init creates legacy JSONL rather than native Dolt readiness</td><td>P1</td><td>2</td><td>Likely</td><td>Setup correctness, tracking, user trust</td></tr>
+<tr><th scope="row"><a href="#issue-03">Issue 03</a></th><td>Core</td><td>link --version can label current rules with a different version</td><td>P1</td><td>2</td><td>Possible</td><td>Version integrity, mirrored rules, reproducibility</td></tr>
+<tr><th scope="row"><a href="#issue-04">Issue 04</a></th><td>Core</td><td>Atomic extension config writes can lose parallel updates</td><td>P2</td><td>2</td><td>Possible</td><td>Data integrity, parallel CLI use</td></tr>
+<tr><th scope="row"><a href="#issue-05">Issue 05</a></th><td>Core</td><td>Concurrent MCP add/remove can overwrite newer server config</td><td>P2</td><td>2</td><td>Possible</td><td>Config integrity, secrets, MCP availability</td></tr>
+<tr><th scope="row"><a href="#issue-06">Issue 06</a></th><td>Core</td><td>Migration applies OpenSpec cleanup against the wrong root</td><td>P2</td><td>2</td><td>Possible</td><td>Migration integrity, OpenSpec metadata</td></tr>
+<tr><th scope="row"><a href="#issue-07">Issue 07</a></th><td>Core</td><td>A crashed writer leaves a coordination lock that blocks updates</td><td>P2</td><td>2</td><td>Possible</td><td>Reliability, recovery, coordination updates</td></tr>
+<tr><th scope="row"><a href="#issue-08">Issue 08</a></th><td>Core</td><td>MCP config writes can follow a symlink outside the project</td><td>P1</td><td>2</td><td>Possible</td><td>Filesystem boundary, config privacy</td></tr>
+<tr><th scope="row"><a href="#issue-09">Issue 09</a></th><td>Core</td><td>Lifecycle archives can traverse an ai-prompts root symlink</td><td>P1</td><td>2</td><td>Possible</td><td>Privacy, archive boundary, lifecycle operations</td></tr>
+<tr><th scope="row"><a href="#issue-10">Issue 10</a></th><td>Core</td><td>Invalid export targets can be silently filtered</td><td>P2</td><td>3</td><td>Likely</td><td>Config correctness, cross-tool rules</td></tr>
+<tr><th scope="row"><a href="#issue-11">Issue 11</a></th><td>Core</td><td>Target-all export can write earlier files before a later refusal</td><td>P2</td><td>2</td><td>Possible</td><td>Cross-tool consistency, partial success</td></tr>
+<tr><th scope="row"><a href="#issue-12">Issue 12</a></th><td>Core</td><td>Direct export writes can truncate generated guidance</td><td>P2</td><td>2</td><td>Possible</td><td>Data integrity, generated rules</td></tr>
+<tr><th scope="row"><a href="#issue-13">Issue 13</a></th><td>Core</td><td>Mirror rollback does not run after abrupt process termination</td><td>P2</td><td>3</td><td>Possible</td><td>Filesystem recovery, mirrors</td></tr>
+<tr><th scope="row"><a href="#issue-14">Issue 14</a></th><td>Core</td><td>MCP cancellation may leave spawned descendants alive</td><td>P2</td><td>3</td><td>Possible</td><td>Process lifecycle, resource cleanup</td></tr>
+<tr><th scope="row"><a href="#issue-15">Issue 15</a></th><td>Core</td><td>Lifecycle ZIP creation retains every input and output buffer</td><td>P2</td><td>3</td><td>Possible</td><td>Performance, memory, lifecycle reliability</td></tr>
+<tr><th scope="row"><a href="#issue-16">Issue 16</a></th><td>Additional</td><td>OpenSpec fallback watch count scales with every directory</td><td>P2</td><td>3</td><td>Possible</td><td>Scalability, file watching</td></tr>
+<tr><th scope="row"><a href="#issue-17">Issue 17</a></th><td>Additional</td><td>Package declares itself as an older dependency</td><td>P3</td><td>3</td><td>Likely</td><td>Package graph, install cost, release clarity</td></tr>
+<tr><th scope="row"><a href="#issue-18">Issue 18</a></th><td>Additional</td><td>Explicit plaintext MCP mode can persist literal secrets in shared config</td><td>P3</td><td>3</td><td>Possible</td><td>Secret management, repository privacy</td></tr>
+<tr><th scope="row"><a href="#issue-19">Issue 19</a></th><td>Additional</td><td>Node 16 support has only a narrow CI runtime smoke</td><td>P3</td><td>3</td><td>Possible</td><td>Runtime compatibility, release confidence</td></tr>
+<tr><th scope="row"><a href="#issue-20">Issue 20</a></th><td>Additional</td><td>Malformed export.ignore may become character-based glob patterns</td><td>P3</td><td>3</td><td>Possible</td><td>Config validation, generated content</td></tr></tbody></table></div><p>Priority describes remediation order. Severity describes impact. Severity 1 is reserved for substantiated critical outcomes; none met that threshold here.</p></section>
+<section class="issue-list" aria-label="Findings"><article class="issue" id="issue-01" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 01</p><p class="issue-kind">Core</p><h2 class="issue-title">MCP stdio inherits ambient process secrets</h2>
+<p class="priority-label" data-priority="p1">Priority P1</p><p class="severity-label" data-severity="2">Severity 2 (High)</p>
+<div class="issue-actions"><label for="issue-01-progress">Progress</label><select id="issue-01-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P1</dd><dt>Severity</dt><dd>2</dd><dt>Likelihood</dt><dd>Possible</dd><dt>Impacted area</dt><dd>Security, secret handling, diagnostics</dd><dt>Confidence</dt><dd>High</dd></dl>
+<section><h3>Title</h3><p>MCP stdio inherits ambient process secrets</p></section><section><h3>Kind</h3><p>Core</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p1">P1</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="2">Severity 2 (High)</p></section><section><h3>Likelihood</h3><p>Possible</p></section><section><h3>Impacted area</h3><p>Security, secret handling, diagnostics</p></section>
+<section><h3>Failure mode</h3><p>Configured stdio commands receive the full parent process environment. Error redaction covers only values explicitly configured for that server. Testable assumption: a compromised or untrusted server can read unrelated CI or developer secrets and echo them into captured stderr.</p></section><section><h3>Evidence or rationale</h3><p>cli/src/utils/mcp-integration.ts:483-508 merges process.env into the spawned environment; lines 491-502 redact only configuredEnvironment.sensitiveValues.</p></section><section><h3>Why this matters</h3><p>Process configuration is a trust boundary. Ambient credentials expand the server&#39;s access, and captured errors can disclose values the configured-only redactor does not know.</p></section><section><h3>Recommended mitigation</h3><p>Pass a reviewed minimal environment allowlist plus resolved server values. Preserve needed PATH/platform values, redact all values intentionally passed, and never log environment maps or raw exceptions.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-01: MCP stdio inherits ambient process secrets.
+
+Inspect first: cli/src/utils/mcp-integration.ts:483-508 merges process.env into the spawned environment; lines 491-502 redact only configuredEnvironment.sensitiveValues. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: Configured stdio commands receive the full parent process environment. Error redaction covers only values explicitly configured for that server. Testable assumption: a compromised or untrusted server can read unrelated CI or developer secrets and echo them into captured stderr.
+
+Implement: Inspect MCP process helpers and tests. Narrow the spawn environment. Keep command discovery, variable-reference resolution, output limits, cancellation, and useful non-sensitive errors. Do not add a new secret service.
+
+Preserve: Pass a reviewed minimal environment allowlist plus resolved server values. Preserve needed PATH/platform values, redact all values intentionally passed, and never log environment maps or raw exceptions.
+
+Regression tests: Use a fixture with unrelated parent and configured sentinels. Assert only allowed keys reach the child. Print both sentinels to stderr then fail; assert neither appears in diagnostics while server, tool, and exit context remain. Cover Windows and POSIX PATH.
+
+Additional baseline tests: Run MCP stdio, reference, output-bound, cancellation, and JSON-RPC tests. Verify ordinary configured commands still resolve.
+
+Acceptance criteria: Unrelated parent secrets are absent from child environment and diagnostics; existing MCP behavior remains covered.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-01, and MCP stdio inherits ambient process secrets; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Use a fixture with unrelated parent and configured sentinels. Assert only allowed keys reach the child. Print both sentinels to stderr then fail; assert neither appears in diagnostics while server, tool, and exit context remain. Cover Windows and POSIX PATH.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run MCP stdio, reference, output-bound, cancellation, and JSON-RPC tests. Verify ordinary configured commands still resolve.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>Unrelated parent secrets are absent from child environment and diagnostics; existing MCP behavior remains covered.</li></ul></section>
+<section><h3>Confidence</h3><p>High. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-02" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 02</p><p class="issue-kind">Core</p><h2 class="issue-title">Beads init creates legacy JSONL rather than native Dolt readiness</h2>
+<p class="priority-label" data-priority="p1">Priority P1</p><p class="severity-label" data-severity="2">Severity 2 (High)</p>
+<div class="issue-actions"><label for="issue-02-progress">Progress</label><select id="issue-02-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P1</dd><dt>Severity</dt><dd>2</dd><dt>Likelihood</dt><dd>Likely</dd><dt>Impacted area</dt><dd>Setup correctness, tracking, user trust</dd><dt>Confidence</dt><dd>High</dd></dl>
+<section><h3>Title</h3><p>Beads init creates legacy JSONL rather than native Dolt readiness</p></section><section><h3>Kind</h3><p>Core</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p1">P1</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="2">Severity 2 (High)</p></section><section><h3>Likelihood</h3><p>Likely</p></section><section><h3>Impacted area</h3><p>Setup correctness, tracking, user trust</p></section>
+<section><h3>Failure mode</h3><p>augx init beads creates empty issues.jsonl, config.json, and scripts/completed.jsonl, then reports completion and recommends bd commands. Repository guidance says embedded Dolt is authoritative and JSONL is a generated compatibility export. Testable assumption: a fresh project can appear ready before native store bootstrap.</p></section><section><h3>Evidence or rationale</h3><p>cli/src/commands/init.ts:130-177; .beads/config.yaml:1-11; root AGENTS.md native Beads setup instructions.</p></section><section><h3>Why this matters</h3><p>A setup success message that describes a different storage model can send users into ineffective commands or leave misleading export files.</p></section><section><h3>Recommended mitigation</h3><p>Align with native Dolt readiness. Use a non-destructive readiness check and truthful next steps; never create or overwrite compatibility exports. If setup-only is intended, state exactly what it did.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-02: Beads init creates legacy JSONL rather than native Dolt readiness.
+
+Inspect first: cli/src/commands/init.ts:130-177; .beads/config.yaml:1-11; root AGENTS.md native Beads setup instructions. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: augx init beads creates empty issues.jsonl, config.json, and scripts/completed.jsonl, then reports completion and recommends bd commands. Repository guidance says embedded Dolt is authoritative and JSONL is a generated compatibility export. Testable assumption: a fresh project can appear ready before native store bootstrap.
+
+Implement: Inspect init.ts, init tests, .beads/README.md and config, and AGENTS.md. Make output match actual store readiness. Keep general and OpenSpec init distinct; use disposable fixtures, never bootstrap a real store as a side effect.
+
+Preserve: Align with native Dolt readiness. Use a non-destructive readiness check and truthful next steps; never create or overwrite compatibility exports. If setup-only is intended, state exactly what it did.
+
+Regression tests: Test fresh target without bd and target with disposable native store. Assert success matches actual readiness, compatibility export is not hand-created, and preexisting Dolt identity and issue data survive.
+
+Additional baseline tests: Run cli/src/commands/__tests__/init.test.ts with Jest; verify plain init and init openspec behavior.
+
+Acceptance criteria: Fresh and initialized fixtures have truthful distinct outcomes; no export is overwritten.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-02, and Beads init creates legacy JSONL rather than native Dolt readiness; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Test fresh target without bd and target with disposable native store. Assert success matches actual readiness, compatibility export is not hand-created, and preexisting Dolt identity and issue data survive.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run cli/src/commands/__tests__/init.test.ts with Jest; verify plain init and init openspec behavior.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>Fresh and initialized fixtures have truthful distinct outcomes; no export is overwritten.</li></ul></section>
+<section><h3>Confidence</h3><p>High. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-03" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 03</p><p class="issue-kind">Core</p><h2 class="issue-title">link --version can label current rules with a different version</h2>
+<p class="priority-label" data-priority="p1">Priority P1</p><p class="severity-label" data-severity="2">Severity 2 (High)</p>
+<div class="issue-actions"><label for="issue-03-progress">Progress</label><select id="issue-03-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P1</dd><dt>Severity</dt><dd>2</dd><dt>Likelihood</dt><dd>Possible</dd><dt>Impacted area</dt><dd>Version integrity, mirrored rules, reproducibility</dd><dt>Confidence</dt><dd>High</dd></dl>
+<section><h3>Title</h3><p>link --version can label current rules with a different version</p></section><section><h3>Kind</h3><p>Core</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p1">P1</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="2">Severity 2 (High)</p></section><section><h3>Likelihood</h3><p>Possible</p></section><section><h3>Impacted area</h3><p>Version integrity, mirrored rules, reproducibility</p></section>
+<section><h3>Failure mode</h3><p>linkModule finds the local module, then stores options.version as requestedVersion. Mirror generation resolves content from the local module tree. Testable assumption: consumers treat the recorded version as the content provenance.</p></section><section><h3>Evidence or rationale</h3><p>cli/src/commands/link.ts:185-218 records requestedVersion; lines 252-266 resolve locally bundled rules. No version-specific source selection is visible.</p></section><section><h3>Why this matters</h3><p>Manifests and success output can identify content that was never loaded, undermining reproducibility and update decisions.</p></section><section><h3>Recommended mitigation</h3><p>Resolve and verify requested content before writing, or reject unsupported overrides. Validate SemVer and distinguish requested, resolved, and materialized versions.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-03: link --version can label current rules with a different version.
+
+Inspect first: cli/src/commands/link.ts:185-218 records requestedVersion; lines 252-266 resolve locally bundled rules. No version-specific source selection is visible. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: linkModule finds the local module, then stores options.version as requestedVersion. Mirror generation resolves content from the local module tree. Testable assumption: consumers treat the recorded version as the content provenance.
+
+Implement: Inspect option parsing, findModule, linked config, and mirror tests. Implement an honest exact-source contract or fail before writes. Preserve normal links and user edits. Do not add unsupported registry fetch behavior.
+
+Preserve: Resolve and verify requested content before writing, or reject unsupported overrides. Validate SemVer and distinguish requested, resolved, and materialized versions.
+
+Regression tests: Request a different version from bundled; assert exact matching content/digest or refusal without config/target changes. Test malformed and supported versions.
+
+Additional baseline tests: Run link, pin, update, mirror, and default-version tests; compare materialized digest with source.
+
+Acceptance criteria: No successful record names an unmaterialized version; invalid override fails before mutation.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-03, and link --version can label current rules with a different version; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Request a different version from bundled; assert exact matching content/digest or refusal without config/target changes. Test malformed and supported versions.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run link, pin, update, mirror, and default-version tests; compare materialized digest with source.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>No successful record names an unmaterialized version; invalid override fails before mutation.</li></ul></section>
+<section><h3>Confidence</h3><p>High. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-04" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 04</p><p class="issue-kind">Core</p><h2 class="issue-title">Atomic extension config writes can lose parallel updates</h2>
+<p class="priority-label" data-priority="p2">Priority P2</p><p class="severity-label" data-severity="2">Severity 2 (High)</p>
+<div class="issue-actions"><label for="issue-04-progress">Progress</label><select id="issue-04-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P2</dd><dt>Severity</dt><dd>2</dd><dt>Likelihood</dt><dd>Possible</dd><dt>Impacted area</dt><dd>Data integrity, parallel CLI use</dd><dt>Confidence</dt><dd>High</dd></dl>
+<section><h3>Title</h3><p>Atomic extension config writes can lose parallel updates</p></section><section><h3>Kind</h3><p>Core</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p2">P2</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="2">Severity 2 (High)</p></section><section><h3>Likelihood</h3><p>Possible</p></section><section><h3>Impacted area</h3><p>Data integrity, parallel CLI use</p></section>
+<section><h3>Failure mode</h3><p>Atomic replacement protects against torn JSON but does not serialize callers that read the same snapshot and later overwrite it. Parallel link, unlink, or update can erase another process&#39;s change.</p></section><section><h3>Evidence or rationale</h3><p>cli/src/utils/extensions-config.ts:202-212 writes atomically without a lock. link.ts reads before writing at lines 177-183 and 243-246; unlink/update also mutate the file.</p></section><section><h3>Why this matters</h3><p>Parallel agents can leave extensions.json inconsistent with links, mirrors, and coordination state.</p></section><section><h3>Recommended mitigation</h3><p>Serialize the complete read-modify-write: re-read under one lock, apply a narrow mutation, validate, then atomically replace.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-04: Atomic extension config writes can lose parallel updates.
+
+Inspect first: cli/src/utils/extensions-config.ts:202-212 writes atomically without a lock. link.ts reads before writing at lines 177-183 and 243-246; unlink/update also mutate the file. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: Atomic replacement protects against torn JSON but does not serialize callers that read the same snapshot and later overwrite it. Parallel link, unlink, or update can erase another process&#39;s change.
+
+Implement: Inspect all extensions.json writers and current lock helpers. Add one shared transaction boundary. Preserve atomic replacement, drift checks, hand-edit protection, and narrow scope.
+
+Preserve: Serialize the complete read-modify-write: re-read under one lock, apply a narrow mutation, validate, then atomically replace.
+
+Regression tests: Run two child processes linking distinct modules from the same initial fixture and assert both persist. Overlap link with unlink/update and assert valid serial state. Inject write/rename failures and retain original JSON.
+
+Additional baseline tests: Run config, link, unlink, update, pin, and coordination suites.
+
+Acceptance criteria: Concurrent changes are not lost; failed writes preserve prior valid data.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-04, and Atomic extension config writes can lose parallel updates; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Run two child processes linking distinct modules from the same initial fixture and assert both persist. Overlap link with unlink/update and assert valid serial state. Inject write/rename failures and retain original JSON.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run config, link, unlink, update, pin, and coordination suites.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>Concurrent changes are not lost; failed writes preserve prior valid data.</li></ul></section>
+<section><h3>Confidence</h3><p>High. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-05" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 05</p><p class="issue-kind">Core</p><h2 class="issue-title">Concurrent MCP add/remove can overwrite newer server config</h2>
+<p class="priority-label" data-priority="p2">Priority P2</p><p class="severity-label" data-severity="2">Severity 2 (High)</p>
+<div class="issue-actions"><label for="issue-05-progress">Progress</label><select id="issue-05-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P2</dd><dt>Severity</dt><dd>2</dd><dt>Likelihood</dt><dd>Possible</dd><dt>Impacted area</dt><dd>Config integrity, secrets, MCP availability</dd><dt>Confidence</dt><dd>High</dd></dl>
+<section><h3>Title</h3><p>Concurrent MCP add/remove can overwrite newer server config</p></section><section><h3>Kind</h3><p>Core</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p2">P2</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="2">Severity 2 (High)</p></section><section><h3>Likelihood</h3><p>Possible</p></section><section><h3>Impacted area</h3><p>Config integrity, secrets, MCP availability</p></section>
+<section><h3>Failure mode</h3><p>addMCPServer and removeMCPServer read a list, modify a snapshot, and atomically save without a lock or revision comparison. A stale add can restore a removed server; independent adds can erase each other.</p></section><section><h3>Evidence or rationale</h3><p>cli/src/utils/mcp-integration.ts:992-1006 and 1012-1022 are read-modify-write paths. saveMCPConfigs at 925-987 atomically renames but does not serialize writers.</p></section><section><h3>Why this matters</h3><p>MCP configuration holds executable commands and may contain legacy literals. A lost removal can undo security cleanup.</p></section><section><h3>Recommended mitigation</h3><p>Protect read, validate, mutate, and save with a per-config lock or compare-and-swap retry. Preserve mode 0600 and same-directory replacement.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-05: Concurrent MCP add/remove can overwrite newer server config.
+
+Inspect first: cli/src/utils/mcp-integration.ts:992-1006 and 1012-1022 are read-modify-write paths. saveMCPConfigs at 925-987 atomically renames but does not serialize writers. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: addMCPServer and removeMCPServer read a list, modify a snapshot, and atomically save without a lock or revision comparison. A stale add can restore a removed server; independent adds can erase each other.
+
+Implement: Implement concurrency in the shared MCP mutation path. Retain unknown top-level keys, environment references, URL validation, permissions, and secret-safe errors. Never log serialized config.
+
+Preserve: Protect read, validate, mutate, and save with a per-config lock or compare-and-swap retry. Preserve mode 0600 and same-directory replacement.
+
+Regression tests: Simultaneous distinct adds must both persist. Race a remove against unrelated add and assert removal stays effective. Inject temp/rename failure and assert original JSON survives.
+
+Additional baseline tests: Run MCP config, permission, add/remove, and migration tests.
+
+Acceptance criteria: Every successful update uses latest config; failures preserve original data and permissions.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-05, and Concurrent MCP add/remove can overwrite newer server config; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Simultaneous distinct adds must both persist. Race a remove against unrelated add and assert removal stays effective. Inject temp/rename failure and assert original JSON survives.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run MCP config, permission, add/remove, and migration tests.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>Every successful update uses latest config; failures preserve original data and permissions.</li></ul></section>
+<section><h3>Confidence</h3><p>High. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-06" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 06</p><p class="issue-kind">Core</p><h2 class="issue-title">Migration applies OpenSpec cleanup against the wrong root</h2>
+<p class="priority-label" data-priority="p2">Priority P2</p><p class="severity-label" data-severity="2">Severity 2 (High)</p>
+<div class="issue-actions"><label for="issue-06-progress">Progress</label><select id="issue-06-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P2</dd><dt>Severity</dt><dd>2</dd><dt>Likelihood</dt><dd>Possible</dd><dt>Impacted area</dt><dd>Migration integrity, OpenSpec metadata</dd><dt>Confidence</dt><dd>High</dd></dl>
+<section><h3>Title</h3><p>Migration applies OpenSpec cleanup against the wrong root</p></section><section><h3>Kind</h3><p>Core</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p2">P2</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="2">Severity 2 (High)</p></section><section><h3>Likelihood</h3><p>Possible</p></section><section><h3>Impacted area</h3><p>Migration integrity, OpenSpec metadata</p></section>
+<section><h3>Failure mode</h3><p>migrateExistingData collects records from openspecDir but invokes applyOpenSpecRecords without that root. The callee defaults to relative openspec; non-default callers can be evaluated against another tree and entries removed.</p></section><section><h3>Evidence or rationale</h3><p>cli/src/utils/migrate.ts:145-155; openspec-sync.ts:156-219. coordination-manifest-persistence.test.ts:322-367 fails at line 359, expected removed=0 but received 1.</p></section><section><h3>Why this matters</h3><p>Migration may delete metadata when its matching file exists in the supplied project tree. The failing assertion establishes a path contract mismatch; normal CLI defaults align.</p></section><section><h3>Recommended mitigation</h3><p>Pass the supplied root through collection, existence checks, archive lookup, and deletion. Remove metadata only after confirming absence inside the complete scanned root.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-06: Migration applies OpenSpec cleanup against the wrong root.
+
+Inspect first: cli/src/utils/migrate.ts:145-155; openspec-sync.ts:156-219. coordination-manifest-persistence.test.ts:322-367 fails at line 359, expected removed=0 but received 1. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: migrateExistingData collects records from openspecDir but invokes applyOpenSpecRecords without that root. The callee defaults to relative openspec; non-default callers can be evaluated against another tree and entries removed.
+
+Implement: Fix migrate.ts and openspec-sync.ts root propagation and relative path resolution. Preserve validation, backup bytes, Beads transaction, and fail-closed handling.
+
+Preserve: Pass the supplied root through collection, existence checks, archive lookup, and deletion. Remove metadata only after confirming absence inside the complete scanned root.
+
+Regression tests: Repeat the focused Vitest case with absolute temp root and existing plus new specs; assert expected preservation and stats. An unreadable tree must fail before manifest replacement.
+
+Additional baseline tests: Run persistence and Beads migration suites; assert backup, rollback, and transaction count.
+
+Acceptance criteria: Focused test passes; all path checks use supplied root; failed migration preserves the prior manifest.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-06, and Migration applies OpenSpec cleanup against the wrong root; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Repeat the focused Vitest case with absolute temp root and existing plus new specs; assert expected preservation and stats. An unreadable tree must fail before manifest replacement.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run persistence and Beads migration suites; assert backup, rollback, and transaction count.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>Focused test passes; all path checks use supplied root; failed migration preserves the prior manifest.</li></ul></section>
+<section><h3>Confidence</h3><p>High. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-07" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 07</p><p class="issue-kind">Core</p><h2 class="issue-title">A crashed writer leaves a coordination lock that blocks updates</h2>
+<p class="priority-label" data-priority="p2">Priority P2</p><p class="severity-label" data-severity="2">Severity 2 (High)</p>
+<div class="issue-actions"><label for="issue-07-progress">Progress</label><select id="issue-07-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P2</dd><dt>Severity</dt><dd>2</dd><dt>Likelihood</dt><dd>Possible</dd><dt>Impacted area</dt><dd>Reliability, recovery, coordination updates</dd><dt>Confidence</dt><dd>High</dd></dl>
+<section><h3>Title</h3><p>A crashed writer leaves a coordination lock that blocks updates</p></section><section><h3>Kind</h3><p>Core</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p2">P2</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="2">Severity 2 (High)</p></section><section><h3>Likelihood</h3><p>Possible</p></section><section><h3>Impacted area</h3><p>Reliability, recovery, coordination updates</p></section>
+<section><h3>Failure mode</h3><p>Lock release occurs in finally. Process termination bypasses finally. Future writers wait to a bounded timeout but do not reclaim a lock whose recorded owner is dead.</p></section><section><h3>Evidence or rationale</h3><p>cli/src/utils/coordination-manifest.ts:55-103 acquires and times out; lines 180-196 release in finally.</p></section><section><h3>Why this matters</h3><p>A killed process can block later link, mirror, sync, and lifecycle metadata writes. Blind age-based deletion risks concurrent writers.</p></section><section><h3>Recommended mitigation</h3><p>Add guarded stale-owner recovery based on validated owner token and liveness where supported. If ownership is ambiguous, fail closed with explicit recovery steps.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-07: A crashed writer leaves a coordination lock that blocks updates.
+
+Inspect first: cli/src/utils/coordination-manifest.ts:55-103 acquires and times out; lines 180-196 release in finally. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: Lock release occurs in finally. Process termination bypasses finally. Future writers wait to a bounded timeout but do not reclaim a lock whose recorded owner is dead.
+
+Implement: Extend existing lock protocol safely. Inspect PID reuse and platform behavior. Do not delete locks by age alone. Keep exclusive acquisition, bounded wait, atomic manifest replacement.
+
+Preserve: Add guarded stale-owner recovery based on validated owner token and liveness where supported. If ownership is ambiguous, fail closed with explicit recovery steps.
+
+Regression tests: Terminate a child after lock creation and assert recovery or actionable diagnosis. Race two writers during reclamation; only one may enter. Retain live-owner timeout and token mismatch tests.
+
+Additional baseline tests: Run coordination persistence and race suites, including rename failure.
+
+Acceptance criteria: Dead locks have a safe recovery path; live locks are not reclaimed; manifest stays valid.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-07, and A crashed writer leaves a coordination lock that blocks updates; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Terminate a child after lock creation and assert recovery or actionable diagnosis. Race two writers during reclamation; only one may enter. Retain live-owner timeout and token mismatch tests.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run coordination persistence and race suites, including rename failure.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>Dead locks have a safe recovery path; live locks are not reclaimed; manifest stays valid.</li></ul></section>
+<section><h3>Confidence</h3><p>High. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-08" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 08</p><p class="issue-kind">Core</p><h2 class="issue-title">MCP config writes can follow a symlink outside the project</h2>
+<p class="priority-label" data-priority="p1">Priority P1</p><p class="severity-label" data-severity="2">Severity 2 (High)</p>
+<div class="issue-actions"><label for="issue-08-progress">Progress</label><select id="issue-08-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P1</dd><dt>Severity</dt><dd>2</dd><dt>Likelihood</dt><dd>Possible</dd><dt>Impacted area</dt><dd>Filesystem boundary, config privacy</dd><dt>Confidence</dt><dd>Medium</dd></dl>
+<section><h3>Title</h3><p>MCP config writes can follow a symlink outside the project</p></section><section><h3>Kind</h3><p>Core</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p1">P1</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="2">Severity 2 (High)</p></section><section><h3>Likelihood</h3><p>Possible</p></section><section><h3>Impacted area</h3><p>Filesystem boundary, config privacy</p></section>
+<section><h3>Failure mode</h3><p>The MCP directory is joined under projectRoot and recursively created. Parent components are not checked for symlinks or junctions; stat checks only the final file. Testable assumption: .augment or .augment/mcp redirection can write outside the selected project.</p></section><section><h3>Evidence or rationale</h3><p>cli/src/utils/mcp-integration.ts:801-803 and 925-985.</p></section><section><h3>Why this matters</h3><p>Project-local executable settings and possible legacy values may be written to an unintended path.</p></section><section><h3>Recommended mitigation</h3><p>Validate parent components with lstat/realpath containment before create or replace. Reject escaping links by default, including Windows junctions; avoid following a destination link.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-08: MCP config writes can follow a symlink outside the project.
+
+Inspect first: cli/src/utils/mcp-integration.ts:801-803 and 925-985. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: The MCP directory is joined under projectRoot and recursively created. Parent components are not checked for symlinks or junctions; stat checks only the final file. Testable assumption: .augment or .augment/mcp redirection can write outside the selected project.
+
+Implement: Add a narrow safe-parent check before mkdir and temp creation, reusing path helpers. Preserve atomic replacement, mode 0600, root overrides, and non-sensitive errors.
+
+Preserve: Validate parent components with lstat/realpath containment before create or replace. Reject escaping links by default, including Windows junctions; avoid following a destination link.
+
+Regression tests: Point fixture .augment/mcp to external temp directory; add must refuse before any external file is created. Cover normal path, parent link, destination link, dangling link, and Windows junction.
+
+Additional baseline tests: Run MCP permission, add/remove, and atomic replacement suites.
+
+Acceptance criteria: No write follows an escaping parent; ordinary config paths remain protected and usable.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-08, and MCP config writes can follow a symlink outside the project; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Point fixture .augment/mcp to external temp directory; add must refuse before any external file is created. Cover normal path, parent link, destination link, dangling link, and Windows junction.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run MCP permission, add/remove, and atomic replacement suites.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>No write follows an escaping parent; ordinary config paths remain protected and usable.</li></ul></section>
+<section><h3>Confidence</h3><p>Medium. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-09" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 09</p><p class="issue-kind">Core</p><h2 class="issue-title">Lifecycle archives can traverse an ai-prompts root symlink</h2>
+<p class="priority-label" data-priority="p1">Priority P1</p><p class="severity-label" data-severity="2">Severity 2 (High)</p>
+<div class="issue-actions"><label for="issue-09-progress">Progress</label><select id="issue-09-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P1</dd><dt>Severity</dt><dd>2</dd><dt>Likelihood</dt><dd>Possible</dd><dt>Impacted area</dt><dd>Privacy, archive boundary, lifecycle operations</dd><dt>Confidence</dt><dd>High</dd></dl>
+<section><h3>Title</h3><p>Lifecycle archives can traverse an ai-prompts root symlink</p></section><section><h3>Kind</h3><p>Core</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p1">P1</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="2">Severity 2 (High)</p></section><section><h3>Likelihood</h3><p>Possible</p></section><section><h3>Impacted area</h3><p>Privacy, archive boundary, lifecycle operations</p></section>
+<section><h3>Failure mode</h3><p>createAiPromptsArchive checks existence then passes ai-prompts to the archiver. The archiver resolves the root with realpath and rejects nested links, but does not reject a symlink at the root. Testable assumption: root redirection includes external files.</p></section><section><h3>Evidence or rationale</h3><p>cli/src/utils/lifecycle.ts:1208-1221; cli/src/utils/zip-archive.ts:188-199.</p></section><section><h3>Why this matters</h3><p>A local ZIP can include content outside the repository and later be shared or restored as project data.</p></section><section><h3>Recommended mitigation</h3><p>lstat the root and assert the resolved path stays under project root. Keep nested-link rejection; require explicit consent only if external roots are intentionally supported.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-09: Lifecycle archives can traverse an ai-prompts root symlink.
+
+Inspect first: cli/src/utils/lifecycle.ts:1208-1221; cli/src/utils/zip-archive.ts:188-199. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: createAiPromptsArchive checks existence then passes ai-prompts to the archiver. The archiver resolves the root with realpath and rejects nested links, but does not reject a symlink at the root. Testable assumption: root redirection includes external files.
+
+Implement: Add root containment to archive entry point or general archiver. Preserve normalization, nested link checks, and archive destination safety. Reject before archive creation.
+
+Preserve: lstat the root and assert the resolved path stays under project root. Keep nested-link rejection; require explicit consent only if external roots are intentionally supported.
+
+Regression tests: Make ai-prompts a symlink to external temp sentinel; assert refusal and no ZIP with sentinel. Test ordinary root, nested symlink, and Windows junction.
+
+Additional baseline tests: Run lifecycle archive, checksum, extraction, restore, and traversal tests.
+
+Acceptance criteria: No external content is archived; in-project archives remain compatible.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-09, and Lifecycle archives can traverse an ai-prompts root symlink; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Make ai-prompts a symlink to external temp sentinel; assert refusal and no ZIP with sentinel. Test ordinary root, nested symlink, and Windows junction.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run lifecycle archive, checksum, extraction, restore, and traversal tests.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>No external content is archived; in-project archives remain compatible.</li></ul></section>
+<section><h3>Confidence</h3><p>High. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-10" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 10</p><p class="issue-kind">Core</p><h2 class="issue-title">Invalid export targets can be silently filtered</h2>
+<p class="priority-label" data-priority="p2">Priority P2</p><p class="severity-label" data-severity="3">Severity 3 (Medium)</p>
+<div class="issue-actions"><label for="issue-10-progress">Progress</label><select id="issue-10-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P2</dd><dt>Severity</dt><dd>3</dd><dt>Likelihood</dt><dd>Likely</dd><dt>Impacted area</dt><dd>Config correctness, cross-tool rules</dd><dt>Confidence</dt><dd>High</dd></dl>
+<section><h3>Title</h3><p>Invalid export targets can be silently filtered</p></section><section><h3>Kind</h3><p>Core</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p2">P2</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="3">Severity 3 (Medium)</p></section><section><h3>Likelihood</h3><p>Likely</p></section><section><h3>Impacted area</h3><p>Config correctness, cross-tool rules</p></section>
+<section><h3>Failure mode</h3><p>Export config is cast from JSON without schema validation. pickAdapters filters unknown targets and returns the remaining subset, so a misspelled target may be omitted while export succeeds.</p></section><section><h3>Evidence or rationale</h3><p>cli/src/commands/export.ts:63-74 parses without schema validation; lines 82-98 filter target names.</p></section><section><h3>Why this matters</h3><p>Teams can believe every AI rules surface was refreshed while one remains stale.</p></section><section><h3>Recommended mitigation</h3><p>Validate the entire target list and reject the config before writes. Reuse strict mirror export validation where possible.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-10: Invalid export targets can be silently filtered.
+
+Inspect first: cli/src/commands/export.ts:63-74 parses without schema validation; lines 82-98 filter target names. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: Export config is cast from JSON without schema validation. pickAdapters filters unknown targets and returns the remaining subset, so a misspelled target may be omitted while export succeeds.
+
+Implement: Add runtime checks for type, duplicates, and supported names before output path creation. Preserve explicit --target precedence and drift protections.
+
+Preserve: Validate the entire target list and reject the config before writes. Reuse strict mirror export validation where possible.
+
+Regression tests: Set targets to [cursor, invalid-tool]; assert usage error names export.targets and no output changes. Cover missing, empty, duplicate, malformed, mixed, valid, invalid values.
+
+Additional baseline tests: Run export adapters, dry-run, drift refusal, and mirror config tests.
+
+Acceptance criteria: Every target is validated or rejected before writes; valid lists keep behavior.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-10, and Invalid export targets can be silently filtered; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Set targets to [cursor, invalid-tool]; assert usage error names export.targets and no output changes. Cover missing, empty, duplicate, malformed, mixed, valid, invalid values.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run export adapters, dry-run, drift refusal, and mirror config tests.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>Every target is validated or rejected before writes; valid lists keep behavior.</li></ul></section>
+<section><h3>Confidence</h3><p>High. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-11" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 11</p><p class="issue-kind">Core</p><h2 class="issue-title">Target-all export can write earlier files before a later refusal</h2>
+<p class="priority-label" data-priority="p2">Priority P2</p><p class="severity-label" data-severity="2">Severity 2 (High)</p>
+<div class="issue-actions"><label for="issue-11-progress">Progress</label><select id="issue-11-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P2</dd><dt>Severity</dt><dd>2</dd><dt>Likelihood</dt><dd>Possible</dd><dt>Impacted area</dt><dd>Cross-tool consistency, partial success</dd><dt>Confidence</dt><dd>Medium</dd></dl>
+<section><h3>Title</h3><p>Target-all export can write earlier files before a later refusal</p></section><section><h3>Kind</h3><p>Core</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p2">P2</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="2">Severity 2 (High)</p></section><section><h3>Likelihood</h3><p>Possible</p></section><section><h3>Impacted area</h3><p>Cross-tool consistency, partial success</p></section>
+<section><h3>Failure mode</h3><p>exportCommand processes adapters sequentially. A later hand-edited target can be refused after an earlier target was written. The command returns an error without cross-target preflight or rollback.</p></section><section><h3>Evidence or rationale</h3><p>cli/src/commands/export.ts:230-336 loops, assesses drift, writes each output, and accumulates failures.</p></section><section><h3>Why this matters</h3><p>Different assistant surfaces can end with different source hashes; users may assume failed command changed nothing.</p></section><section><h3>Recommended mitigation</h3><p>Preflight all targets before writes. For later I/O failure, rollback safely or report exact partial success and recovery. Never replace hand edits without force.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-11: Target-all export can write earlier files before a later refusal.
+
+Inspect first: cli/src/commands/export.ts:230-336 loops, assesses drift, writes each output, and accumulates failures. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: exportCommand processes adapters sequentially. A later hand-edited target can be refused after an earlier target was written. The command returns an error without cross-target preflight or rollback.
+
+Implement: Separate plan, preflight, commit, and reporting. Reuse drift/hash helpers, keep dry-run read-only, and avoid unrelated mirror changes.
+
+Preserve: Preflight all targets before writes. For later I/O failure, rollback safely or report exact partial success and recovery. Never replace hand edits without force.
+
+Regression tests: Make target one writable and target two drifted; assert no writes or explicit partial report. Inject second write failure and assert rollback or exact path listing.
+
+Additional baseline tests: Run multi-target, dry-run, no-op, force, drift, and output-path tests; compare hashes.
+
+Acceptance criteria: No undocumented partial result occurs; hand edits remain protected.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-11, and Target-all export can write earlier files before a later refusal; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Make target one writable and target two drifted; assert no writes or explicit partial report. Inject second write failure and assert rollback or exact path listing.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run multi-target, dry-run, no-op, force, drift, and output-path tests; compare hashes.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>No undocumented partial result occurs; hand edits remain protected.</li></ul></section>
+<section><h3>Confidence</h3><p>Medium. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-12" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 12</p><p class="issue-kind">Core</p><h2 class="issue-title">Direct export writes can truncate generated guidance</h2>
+<p class="priority-label" data-priority="p2">Priority P2</p><p class="severity-label" data-severity="2">Severity 2 (High)</p>
+<div class="issue-actions"><label for="issue-12-progress">Progress</label><select id="issue-12-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P2</dd><dt>Severity</dt><dd>2</dd><dt>Likelihood</dt><dd>Possible</dd><dt>Impacted area</dt><dd>Data integrity, generated rules</dd><dt>Confidence</dt><dd>High</dd></dl>
+<section><h3>Title</h3><p>Direct export writes can truncate generated guidance</p></section><section><h3>Kind</h3><p>Core</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p2">P2</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="2">Severity 2 (High)</p></section><section><h3>Likelihood</h3><p>Possible</p></section><section><h3>Impacted area</h3><p>Data integrity, generated rules</p></section>
+<section><h3>Failure mode</h3><p>writeFileLF writes directly to the final path. Interruption or disk error after truncation can leave an empty or partial CLAUDE.md, Copilot, Windsurf, Cursor, or custom output.</p></section><section><h3>Evidence or rationale</h3><p>cli/src/commands/export.ts:125-135 calls fs.writeFileSync on target without staging.</p></section><section><h3>Why this matters</h3><p>Generated rule file may be the only native guidance consumed by another tool.</p></section><section><h3>Recommended mitigation</h3><p>Stage a unique same-directory temp file, flush and close, then atomically replace with platform-aware semantics. Clean temp on failure and preserve previous bytes.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-12: Direct export writes can truncate generated guidance.
+
+Inspect first: cli/src/commands/export.ts:125-135 calls fs.writeFileSync on target without staging. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: writeFileLF writes directly to the final path. Interruption or disk error after truncation can leave an empty or partial CLAUDE.md, Copilot, Windsurf, Cursor, or custom output.
+
+Implement: Use an existing atomic helper if compatible. Retain LF normalization, deterministic bytes, no-op detection, banners, and drift checks. Do not change content.
+
+Preserve: Stage a unique same-directory temp file, flush and close, then atomically replace with platform-aware semantics. Clean temp on failure and preserve previous bytes.
+
+Regression tests: Inject temp-write and replace failure; assert prior bytes survive and temp is removed. Verify successful output is exact LF.
+
+Additional baseline tests: Run export custom path, force, no-op, and hand-edit refusal tests.
+
+Acceptance criteria: Failed writes preserve prior full output; successful output stays deterministic.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-12, and Direct export writes can truncate generated guidance; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Inject temp-write and replace failure; assert prior bytes survive and temp is removed. Verify successful output is exact LF.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run export custom path, force, no-op, and hand-edit refusal tests.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>Failed writes preserve prior full output; successful output stays deterministic.</li></ul></section>
+<section><h3>Confidence</h3><p>High. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-13" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 13</p><p class="issue-kind">Core</p><h2 class="issue-title">Mirror rollback does not run after abrupt process termination</h2>
+<p class="priority-label" data-priority="p2">Priority P2</p><p class="severity-label" data-severity="3">Severity 3 (Medium)</p>
+<div class="issue-actions"><label for="issue-13-progress">Progress</label><select id="issue-13-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P2</dd><dt>Severity</dt><dd>3</dd><dt>Likelihood</dt><dd>Possible</dd><dt>Impacted area</dt><dd>Filesystem recovery, mirrors</dd><dt>Confidence</dt><dd>Medium</dd></dl>
+<section><h3>Title</h3><p>Mirror rollback does not run after abrupt process termination</p></section><section><h3>Kind</h3><p>Core</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p2">P2</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="3">Severity 3 (Medium)</p></section><section><h3>Likelihood</h3><p>Possible</p></section><section><h3>Impacted area</h3><p>Filesystem recovery, mirrors</p></section>
+<section><h3>Failure mode</h3><p>Mirror actions apply sequentially. Caught exceptions trigger rollback, but process termination bypasses catch and can leave partial targets without committed manifest state.</p></section><section><h3>Evidence or rationale</h3><p>cli/src/lib/mirror-runner.ts:377-443 applies actions and commits last; lines 444-475 roll back only caught errors.</p></section><section><h3>Why this matters</h3><p>Untracked native rules may remain and later unlink/update may not know they are owned.</p></section><section><h3>Recommended mitigation</h3><p>Write a durable operation journal before first mutation or make each step recoverable. Reconcile on next run without deleting user edits. Keep current exception rollback.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-13: Mirror rollback does not run after abrupt process termination.
+
+Inspect first: cli/src/lib/mirror-runner.ts:377-443 applies actions and commits last; lines 444-475 roll back only caught errors. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: Mirror actions apply sequentially. Caught exceptions trigger rollback, but process termination bypasses catch and can leave partial targets without committed manifest state.
+
+Implement: Inspect mirror recovery records, snapshots, link commit callback, and unlink. Add minimal idempotent recovery with ownership checks. Do not weaken conflict detection.
+
+Preserve: Write a durable operation journal before first mutation or make each step recoverable. Reconcile on next run without deleting user edits. Keep current exception rollback.
+
+Regression tests: Terminate child at a test failpoint after first target write, rerun, and assert safe restore/completion. Edit target before recovery and assert preservation.
+
+Additional baseline tests: Run mirror runner, link mirror, unlink, and recovery tests.
+
+Acceptance criteria: Interruption leaves durable recovery signal; recovery is idempotent and preserves later edits.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-13, and Mirror rollback does not run after abrupt process termination; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Terminate child at a test failpoint after first target write, rerun, and assert safe restore/completion. Edit target before recovery and assert preservation.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run mirror runner, link mirror, unlink, and recovery tests.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>Interruption leaves durable recovery signal; recovery is idempotent and preserves later edits.</li></ul></section>
+<section><h3>Confidence</h3><p>Medium. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-14" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 14</p><p class="issue-kind">Core</p><h2 class="issue-title">MCP cancellation may leave spawned descendants alive</h2>
+<p class="priority-label" data-priority="p2">Priority P2</p><p class="severity-label" data-severity="3">Severity 3 (Medium)</p>
+<div class="issue-actions"><label for="issue-14-progress">Progress</label><select id="issue-14-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P2</dd><dt>Severity</dt><dd>3</dd><dt>Likelihood</dt><dd>Possible</dd><dt>Impacted area</dt><dd>Process lifecycle, resource cleanup</dd><dt>Confidence</dt><dd>Medium</dd></dl>
+<section><h3>Title</h3><p>MCP cancellation may leave spawned descendants alive</p></section><section><h3>Kind</h3><p>Core</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p2">P2</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="3">Severity 3 (Medium)</p></section><section><h3>Likelihood</h3><p>Possible</p></section><section><h3>Impacted area</h3><p>Process lifecycle, resource cleanup</p></section>
+<section><h3>Failure mode</h3><p>Timeout and abort send SIGTERM then SIGKILL to the direct child. A wrapper that starts workers may leave descendants running. Testable assumption: configured commands can create child processes.</p></section><section><h3>Evidence or rationale</h3><p>cli/src/utils/mcp-integration.ts:568-591; spawn options at 505-509 do not establish a process group or Job Object.</p></section><section><h3>Why this matters</h3><p>Stray servers can retain resources, ports, files, or credentials after Augx reports cancellation.</p></section><section><h3>Recommended mitigation</h3><p>Use platform-appropriate process-tree ownership: POSIX process groups and Windows Job Objects or supported tree kill. Retain bounded graceful then forceful cleanup.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-14: MCP cancellation may leave spawned descendants alive.
+
+Inspect first: cli/src/utils/mcp-integration.ts:568-591; spawn options at 505-509 do not establish a process group or Job Object. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: Timeout and abort send SIGTERM then SIGKILL to the direct child. A wrapper that starts workers may leave descendants running. Testable assumption: configured commands can create child processes.
+
+Implement: Inspect other spawn helpers and Node support. Make cleanup idempotent. Preserve one-settlement cancellation and never kill unowned processes.
+
+Preserve: Use platform-appropriate process-tree ownership: POSIX process groups and Windows Job Objects or supported tree kill. Retain bounded graceful then forceful cleanup.
+
+Regression tests: Fixture parent starts heartbeat child; abort and timeout; assert both stop within bound on Windows and POSIX. Verify unrelated process survives.
+
+Additional baseline tests: Run MCP timeout, abort, close, and spawn-error tests.
+
+Acceptance criteria: Owned descendants stop, unrelated processes survive, normal responses remain.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-14, and MCP cancellation may leave spawned descendants alive; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Fixture parent starts heartbeat child; abort and timeout; assert both stop within bound on Windows and POSIX. Verify unrelated process survives.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run MCP timeout, abort, close, and spawn-error tests.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>Owned descendants stop, unrelated processes survive, normal responses remain.</li></ul></section>
+<section><h3>Confidence</h3><p>Medium. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-15" data-issue-kind="core" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 15</p><p class="issue-kind">Core</p><h2 class="issue-title">Lifecycle ZIP creation retains every input and output buffer</h2>
+<p class="priority-label" data-priority="p2">Priority P2</p><p class="severity-label" data-severity="3">Severity 3 (Medium)</p>
+<div class="issue-actions"><label for="issue-15-progress">Progress</label><select id="issue-15-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P2</dd><dt>Severity</dt><dd>3</dd><dt>Likelihood</dt><dd>Possible</dd><dt>Impacted area</dt><dd>Performance, memory, lifecycle reliability</dd><dt>Confidence</dt><dd>High</dd></dl>
+<section><h3>Title</h3><p>Lifecycle ZIP creation retains every input and output buffer</p></section><section><h3>Kind</h3><p>Core</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p2">P2</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="3">Severity 3 (Medium)</p></section><section><h3>Likelihood</h3><p>Possible</p></section><section><h3>Impacted area</h3><p>Performance, memory, lifecycle reliability</p></section>
+<section><h3>Failure mode</h3><p>Archive creation reads every file into a Buffer, retains entries, compresses parts, concatenates the complete ZIP, then writes it. No creation-side byte or entry limit exists.</p></section><section><h3>Evidence or rationale</h3><p>cli/src/utils/zip-archive.ts:188-229 reads; 232-294 builds buffers; 297-325 writes. lifecycle.ts:1208-1221 invokes it.</p></section><section><h3>Why this matters</h3><p>Large ai-prompts archives can use several times source size in memory and block or crash repair/uninstall.</p></section><section><h3>Recommended mitigation</h3><p>Stream ZIP records and checksums incrementally, or reject input using documented byte and entry limits before allocation. Preserve cleanup and checksum behavior.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-15: Lifecycle ZIP creation retains every input and output buffer.
+
+Inspect first: cli/src/utils/zip-archive.ts:188-229 reads; 232-294 builds buffers; 297-325 writes. lifecycle.ts:1208-1221 invokes it. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: Archive creation reads every file into a Buffer, retains entries, compresses parts, concatenates the complete ZIP, then writes it. No creation-side byte or entry limit exists.
+
+Implement: Inspect archive compatibility and restore code. Use existing facilities or a bounded preflight; avoid new dependency without need.
+
+Preserve: Stream ZIP records and checksums incrementally, or reject input using documented byte and entry limits before allocation. Preserve cleanup and checksum behavior.
+
+Regression tests: Archive synthetic data around limit and assert bounded memory or early refusal. Inject mid-write failure and assert previous archive survives.
+
+Additional baseline tests: Run archive creation, lifecycle backup, checksum, extraction, and restore tests.
+
+Acceptance criteria: Memory is bounded or oversize is rejected before full allocation; failed output is never published.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-15, and Lifecycle ZIP creation retains every input and output buffer; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Archive synthetic data around limit and assert bounded memory or early refusal. Inject mid-write failure and assert previous archive survives.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run archive creation, lifecycle backup, checksum, extraction, and restore tests.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>Memory is bounded or oversize is rejected before full allocation; failed output is never published.</li></ul></section>
+<section><h3>Confidence</h3><p>High. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-16" data-issue-kind="additional" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 16</p><p class="issue-kind">Additional</p><h2 class="issue-title">OpenSpec fallback watch count scales with every directory</h2>
+<p class="priority-label" data-priority="p2">Priority P2</p><p class="severity-label" data-severity="3">Severity 3 (Medium)</p>
+<div class="issue-actions"><label for="issue-16-progress">Progress</label><select id="issue-16-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P2</dd><dt>Severity</dt><dd>3</dd><dt>Likelihood</dt><dd>Possible</dd><dt>Impacted area</dt><dd>Scalability, file watching</dd><dt>Confidence</dt><dd>Medium</dd></dl>
+<section><h3>Title</h3><p>OpenSpec fallback watch count scales with every directory</p></section><section><h3>Kind</h3><p>Additional</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p2">P2</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="3">Severity 3 (Medium)</p></section><section><h3>Likelihood</h3><p>Possible</p></section><section><h3>Impacted area</h3><p>Scalability, file watching</p></section>
+<section><h3>Failure mode</h3><p>When recursive watch is unavailable, fallback enumerates the tree and opens one fs.watch handle per directory. There is no explicit cap. Large trees can approach OS descriptor limits; setup cleanup closes handles only after an error.</p></section><section><h3>Evidence or rationale</h3><p>cli/src/utils/auto-sync.ts:89-104 and 130-179; setup cleanup at 318-329.</p></section><section><h3>Why this matters</h3><p>Watch setup may fail or consume excessive handles for unusually large OpenSpec trees.</p></section><section><h3>Recommended mitigation</h3><p>Preflight and cap watcher count or use a scalable supported fallback. Never silently skip directories or report complete watching when incomplete.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-16: OpenSpec fallback watch count scales with every directory.
+
+Inspect first: cli/src/utils/auto-sync.ts:89-104 and 130-179; setup cleanup at 318-329. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: When recursive watch is unavailable, fallback enumerates the tree and opens one fs.watch handle per directory. There is no explicit cap. Large trees can approach OS descriptor limits; setup cleanup closes handles only after an error.
+
+Implement: Inspect recursive watch detection and cleanup. Add a bounded strategy with clear explanation and close all handles on failure.
+
+Preserve: Preflight and cap watcher count or use a scalable supported fallback. Never silently skip directories or report complete watching when incomplete.
+
+Regression tests: Generate below/at/above limit trees and assert complete watch or early refusal. Inject fs.watch failure midway and assert all handles close.
+
+Additional baseline tests: Run auto-sync Jest suite and minimum-runtime smoke.
+
+Acceptance criteria: Watcher use is bounded; setup error leaves no handles open; supported trees still sync.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-16, and OpenSpec fallback watch count scales with every directory; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Generate below/at/above limit trees and assert complete watch or early refusal. Inject fs.watch failure midway and assert all handles close.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run auto-sync Jest suite and minimum-runtime smoke.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>Watcher use is bounded; setup error leaves no handles open; supported trees still sync.</li></ul></section>
+<section><h3>Confidence</h3><p>Medium. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-17" data-issue-kind="additional" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 17</p><p class="issue-kind">Additional</p><h2 class="issue-title">Package declares itself as an older dependency</h2>
+<p class="priority-label" data-priority="p3">Priority P3</p><p class="severity-label" data-severity="3">Severity 3 (Medium)</p>
+<div class="issue-actions"><label for="issue-17-progress">Progress</label><select id="issue-17-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P3</dd><dt>Severity</dt><dd>3</dd><dt>Likelihood</dt><dd>Likely</dd><dt>Impacted area</dt><dd>Package graph, install cost, release clarity</dd><dt>Confidence</dt><dd>High</dd></dl>
+<section><h3>Title</h3><p>Package declares itself as an older dependency</p></section><section><h3>Kind</h3><p>Additional</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p3">P3</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="3">Severity 3 (Medium)</p></section><section><h3>Likelihood</h3><p>Likely</p></section><section><h3>Impacted area</h3><p>Package graph, install cost, release clarity</p></section>
+<section><h3>Failure mode</h3><p>Version 3.10.2 lists @mytechtoday/augment-extensions ^3.8.0 as its dependency. npm ls resolves 3.8.0 under the root, while source search found no self-package imports.</p></section><section><h3>Evidence or rationale</h3><p>package.json:105; npm ls @mytechtoday/augment-extensions --depth=1 returned nested 3.8.0.</p></section><section><h3>Why this matters</h3><p>Consumers may install an older redundant package and dependency graph without an observed runtime use.</p></section><section><h3>Recommended mitigation</h3><p>Trace source, package files, and consumer tests. If unused, remove with package manager; if required, document and test the intentional self-reference.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-17: Package declares itself as an older dependency.
+
+Inspect first: package.json:105; npm ls @mytechtoday/augment-extensions --depth=1 returned nested 3.8.0. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: Version 3.10.2 lists @mytechtoday/augment-extensions ^3.8.0 as its dependency. npm ls resolves 3.8.0 under the root, while source search found no self-package imports.
+
+Implement: Do not bump version or hand-edit lockfile. Preserve entry points. Change only after clean packed-consumer checks prove no use.
+
+Preserve: Trace source, package files, and consumer tests. If unused, remove with package manager; if required, document and test the intentional self-reference.
+
+Regression tests: Inspect imports, npm pack dry run, dependency tree, and clean consumer install. Assert no redundant self package or validate intended resolution.
+
+Additional baseline tests: Run build and packed-consumer checks.
+
+Acceptance criteria: No unexplained older self dependency; clean consumer install and CLI remain functional.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-17, and Package declares itself as an older dependency; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Inspect imports, npm pack dry run, dependency tree, and clean consumer install. Assert no redundant self package or validate intended resolution.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run build and packed-consumer checks.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>No unexplained older self dependency; clean consumer install and CLI remain functional.</li></ul></section>
+<section><h3>Confidence</h3><p>High. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-18" data-issue-kind="additional" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 18</p><p class="issue-kind">Additional</p><h2 class="issue-title">Explicit plaintext MCP mode can persist literal secrets in shared config</h2>
+<p class="priority-label" data-priority="p3">Priority P3</p><p class="severity-label" data-severity="3">Severity 3 (Medium)</p>
+<div class="issue-actions"><label for="issue-18-progress">Progress</label><select id="issue-18-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P3</dd><dt>Severity</dt><dd>3</dd><dt>Likelihood</dt><dd>Possible</dd><dt>Impacted area</dt><dd>Secret management, repository privacy</dd><dt>Confidence</dt><dd>High</dd></dl>
+<section><h3>Title</h3><p>Explicit plaintext MCP mode can persist literal secrets in shared config</p></section><section><h3>Kind</h3><p>Additional</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p3">P3</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="3">Severity 3 (Medium)</p></section><section><h3>Likelihood</h3><p>Possible</p></section><section><h3>Impacted area</h3><p>Secret management, repository privacy</p></section>
+<section><h3>Failure mode</h3><p>--allow-plaintext-env permits literal values in .augment/mcp/servers.json. CLI warns and docs describe risk. This is an explicit compatibility mode, not a silent default.</p></section><section><h3>Evidence or rationale</h3><p>cli/src/commands/mcp.ts:285-298 and cli/src/utils/mcp-integration.ts:483-488.</p></section><section><h3>Why this matters</h3><p>Users can commit or share local config containing credentials after overlooking the warning.</p></section><section><h3>Recommended mitigation</h3><p>Keep opt-in explicit. Strengthen noninteractive consent and point to environment references without echoing values.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-18: Explicit plaintext MCP mode can persist literal secrets in shared config.
+
+Inspect first: cli/src/commands/mcp.ts:285-298 and cli/src/utils/mcp-integration.ts:483-488. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: --allow-plaintext-env permits literal values in .augment/mcp/servers.json. CLI warns and docs describe risk. This is an explicit compatibility mode, not a silent default.
+
+Implement: Review every add/runtime warning path. Preserve deliberate compatibility and restrictive permissions. Never print values.
+
+Preserve: Keep opt-in explicit. Strengthen noninteractive consent and point to environment references without echoing values.
+
+Regression tests: Without flag, literals fail before write. With flag, warning identifies risk but not value. Test noninteractive behavior and secure mode.
+
+Additional baseline tests: Run parser, warning, redaction, and permission tests.
+
+Acceptance criteria: Plaintext is never implicit and consent remains explicit and secret-safe.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-18, and Explicit plaintext MCP mode can persist literal secrets in shared config; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Without flag, literals fail before write. With flag, warning identifies risk but not value. Test noninteractive behavior and secure mode.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run parser, warning, redaction, and permission tests.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>Plaintext is never implicit and consent remains explicit and secret-safe.</li></ul></section>
+<section><h3>Confidence</h3><p>High. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-19" data-issue-kind="additional" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 19</p><p class="issue-kind">Additional</p><h2 class="issue-title">Node 16 support has only a narrow CI runtime smoke</h2>
+<p class="priority-label" data-priority="p3">Priority P3</p><p class="severity-label" data-severity="3">Severity 3 (Medium)</p>
+<div class="issue-actions"><label for="issue-19-progress">Progress</label><select id="issue-19-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P3</dd><dt>Severity</dt><dd>3</dd><dt>Likelihood</dt><dd>Possible</dd><dt>Impacted area</dt><dd>Runtime compatibility, release confidence</dd><dt>Confidence</dt><dd>High</dd></dl>
+<section><h3>Title</h3><p>Node 16 support has only a narrow CI runtime smoke</p></section><section><h3>Kind</h3><p>Additional</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p3">P3</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="3">Severity 3 (Medium)</p></section><section><h3>Likelihood</h3><p>Possible</p></section><section><h3>Impacted area</h3><p>Runtime compatibility, release confidence</p></section>
+<section><h3>Failure mode</h3><p>package.json declares Node &gt;=16. Full workflow matrix uses Node 22, 24, 26; Node 16 gets a focused sync-watch smoke. Testable assumption: other commands may use APIs unavailable at the declared minimum.</p></section><section><h3>Evidence or rationale</h3><p>package.json engines; .github/workflows/release-validation.yml:37-71.</p></section><section><h3>Why this matters</h3><p>Consumers may rely on a broad support claim without evidence for common CLI commands on the minimum.</p></section><section><h3>Recommended mitigation</h3><p>Add representative minimum-version checks or revise engine policy through explicit release decision. Do not change claim just to silence gap.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-19: Node 16 support has only a narrow CI runtime smoke.
+
+Inspect first: package.json engines; .github/workflows/release-validation.yml:37-71. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: package.json declares Node &gt;=16. Full workflow matrix uses Node 22, 24, 26; Node 16 gets a focused sync-watch smoke. Testable assumption: other commands may use APIs unavailable at the declared minimum.
+
+Implement: Inventory runtime APIs, then expand disposable CI checks or document reviewed engine change. Keep modern matrix.
+
+Preserve: Add representative minimum-version checks or revise engine policy through explicit release decision. Do not change claim just to silence gap.
+
+Regression tests: Under Node 16 test build and representative list/show/init fixture/MCP validation/sync watch; assert outputs and exit codes.
+
+Additional baseline tests: Run current Node16 smoke and modern matrix where available; report OS coverage exactly.
+
+Acceptance criteria: Engine support claim matches runtime evidence; modern release gates remain.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-19, and Node 16 support has only a narrow CI runtime smoke; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Under Node 16 test build and representative list/show/init fixture/MCP validation/sync watch; assert outputs and exit codes.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run current Node16 smoke and modern matrix where available; report OS coverage exactly.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>Engine support claim matches runtime evidence; modern release gates remain.</li></ul></section>
+<section><h3>Confidence</h3><p>High. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article>
+<article class="issue" id="issue-20" data-issue-kind="additional" data-progress="incomplete">
+<header class="issue-header"><p class="issue-number">Issue 20</p><p class="issue-kind">Additional</p><h2 class="issue-title">Malformed export.ignore may become character-based glob patterns</h2>
+<p class="priority-label" data-priority="p3">Priority P3</p><p class="severity-label" data-severity="3">Severity 3 (Medium)</p>
+<div class="issue-actions"><label for="issue-20-progress">Progress</label><select id="issue-20-progress" data-issue-progress-control disabled><option value="incomplete" selected>Incomplete</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><span class="issue-progress-state" data-issue-progress-state data-progress="incomplete">Incomplete</span></div></header>
+<dl class="issue-fields"><dt>Priority</dt><dd>P3</dd><dt>Severity</dt><dd>3</dd><dt>Likelihood</dt><dd>Possible</dd><dt>Impacted area</dt><dd>Config validation, generated content</dd><dt>Confidence</dt><dd>Medium</dd></dl>
+<section><h3>Title</h3><p>Malformed export.ignore may become character-based glob patterns</p></section><section><h3>Kind</h3><p>Additional</p></section><section><h3>Priority</h3><p class="priority-label" data-priority="p3">P3</p></section><section><h3>Severity</h3><p class="severity-label" data-severity="3">Severity 3 (Medium)</p></section><section><h3>Likelihood</h3><p>Possible</p></section><section><h3>Impacted area</h3><p>Config validation, generated content</p></section>
+<section><h3>Failure mode</h3><p>Export config is type-cast without runtime schema validation. A nonempty string ignore value is spread into an array of characters. Testable assumption: glob matching can then omit unexpected content while export succeeds.</p></section><section><h3>Evidence or rationale</h3><p>cli/src/commands/export.ts:63-74 and 205-208; link mirror path has stricter export validation.</p></section><section><h3>Why this matters</h3><p>A typo can produce incomplete rules without a clear configuration error.</p></section><section><h3>Recommended mitigation</h3><p>Require an array of nonempty strings and reject malformed fields before source resolution or writes. Reuse shared validator.</p></section>
+<section><h3>Implementation prompt</h3><pre class="implementation-prompt" data-copy-target><code>Work in the current Augment Extensions project and resolve its root yourself. Address issue-20: Malformed export.ignore may become character-based glob patterns.
+
+Inspect first: cli/src/commands/export.ts:63-74 and 205-208; link mirror path has stricter export validation. Read applicable root and cli AGENTS.md instructions and focused tests.
+
+Observed behavior: Export config is type-cast without runtime schema validation. A nonempty string ignore value is spread into an array of characters. Testable assumption: glob matching can then omit unexpected content while export succeeds.
+
+Implement: Add runtime validation for export.ignore. Preserve valid glob behavior, default exclusions, source hash, and drift checks; do not coerce scalar values.
+
+Preserve: Require an array of nonempty strings and reject malformed fields before source resolution or writes. Reuse shared validator.
+
+Regression tests: Test absent, empty, valid, mixed, empty pattern, string, number, object. Assert malformed config fails before output changes.
+
+Additional baseline tests: Run export glob, dry-run, hash, and mirror schema tests.
+
+Acceptance criteria: Only validated arrays reach matcher; valid output remains unchanged.
+
+Fail closed before destructive writes. Preserve valid user data, show the affected path and safe next steps, and keep secrets and raw exception stacks out of diagnostics. Use isolated fixtures for fault injection. Run focused commands before broader checks. Do not claim unrun tests or platforms passed. Avoid unrelated refactors and new dependencies.
+
+Recheck .beads/config.yaml, openspec/config.yaml, and current CLI or agent-workflow availability. This repository has embedded-Dolt Beads and OpenSpec configured; bd 1.3.4 and OpenSpec 2.2.0 were available during report generation, but no tracking state was changed. Do not install, bootstrap, or initialize. If available, follow AGENTS.md, run bd.exe prime on Windows (bd prime elsewhere) if supported, use local help and ready/list/show to find a record matching pre-mortem-2026-12-12-00-54-49.html, issue-20, and Malformed export.ignore may become character-based glob patterns; reuse or create exactly one, update/claim as documented, and verify with bd show before reporting an ID. For OpenSpec, inspect schema, specs, and active changes, then use the configured propose/apply workflow and link it to the verified Beads record. Never invent identifiers or statuses. If unavailable, proceed and report that. Keep report progress independent.
+
+Final report: changed files, exact test commands and outcomes, verified tracking IDs and statuses, unresolved assumptions, platform limits, and recovery steps. Do not expose private chain-of-thought.</code></pre></section>
+<section><h3>Regression tests</h3><ul><li>Test absent, empty, valid, mixed, empty pattern, string, number, object. Assert malformed config fails before output changes.</li></ul></section><section><h3>Additional baseline tests</h3><ul><li>Run export glob, dry-run, hash, and mirror schema tests.</li></ul></section><section><h3>Acceptance criteria</h3><ul><li>Only validated arrays reach matcher; valid output remains unchanged.</li></ul></section>
+<section><h3>Confidence</h3><p>Medium. Confidence concerns the cited behavior; inferred effects are explicitly labeled Testable assumption and include confirmation steps.</p></section>
+</article></section>
+<section class="scope-notes"><h2>Scope notes and limitations</h2><ul>
+<li><strong>Severity:</strong> No reviewed issue met Critical. The requested 15 P1 / Severity 1 quota is unmet rather than filled with inflated ratings.</li>
+<li><strong>Testable assumptions:</strong> Effects depending on an untrusted process, symlinked workspace, large tree, abrupt termination, or non-default migration root are labeled and paired with a confirmation procedure.</li>
+<li><strong>OpenSpec migration test:</strong> The failing case is in cli/src/utils/__tests__/coordination-manifest-persistence.test.ts. Migration collects records from the supplied root but applies cleanup using the helper default. The normal CLI path uses defaults; non-default callers require the specified regression test.</li>
+<li><strong>Shared assets:</strong> The exact stylesheet returned HTTP 200, text/css, 24,005 UTF-8 bytes, and loaded in the report page. It lacks .company-info-grid and .company-info-card selectors; the company grid computed to block layout. Direct retrieval of the exact script returned HTTP 200, text/plain; charset=utf-8, 28,180 bytes with appearance and progress markers. In the actual page, Playwright's script request failed with net::ERR_BLOCKED_BY_ORB.</li>
+<li><strong>Browser verification:</strong> Playwright loaded the report through loopback HTTP at 1280 and 390 pixels. The document and body widths matched both viewports, and all 20 articles and issue text were present. Because the shared script request was blocked, no copy buttons were injected, the appearance fieldset and all 20 progress selectors stayed disabled, and both initial status messages remained. Print-to-PDF produced 58 pages; text extraction found 20 implementation prompt headings, Issue 01, Issue 20, and the footer. Visual print clipping was not inspected. Playwright refused file:// navigation, so file-origin behavior was not checked.</li>
+<li><strong>Work tracking:</strong> Repository has embedded-Dolt Beads and OpenSpec configuration; bd and OpenSpec CLIs were available. No task or specification record was created or changed.</li>
+<li><strong>External boundary:</strong> Review used local source. No remote branch protection, deployed service, provider runtime, or consumer installation was inspected.</li>
+<li><strong>Output:</strong> ai-prompts/pre-mortem-2026-12-12-00-54-49.html. This is the only authorized project-file addition.</li></ul>
+<h3>Follow-up validation</h3><p>Resolve the script's browser ORB failure by correcting the shared asset delivery or an approved same-origin release mechanism, then recheck the exact script response and initialization in the actual report context. Retest accessible live regions, appearance persistence, copy and progress controls, keyboard focus, and all nine style and color combinations. The stylesheet does not define the supplied company-card selectors, and the current cards render as block content. A visual print review remains outstanding. The Playwright CLI blocked file:// navigation, so compare that context only with a browser workflow that permits it.</p></section>
+</main>
+<footer class="report-footer"><p>Reviewed repository: @mytechtoday/augment-extensions. Source revision f6fa43c44e0d9e56031b5a63bea0eb41571bf8df, branch fix/mcp-env-secret-references.</p><p>Generated 2026-12-12-00-54-49. Report file: ai-prompts/pre-mortem-2026-12-12-00-54-49.html. Scope: repository-source pre-mortem with 20 findings and independent implementation prompts.</p><p>myTech.Today · Professional IT Services · Serving Omaha and Lincoln · <a href="https://mytech.today">mytech.today</a></p></footer>
+<script defer="" src="https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/js/code.js"></script>
+</body>
+</html>

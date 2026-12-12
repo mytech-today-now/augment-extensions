@@ -2,6 +2,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import crypto from 'crypto';
+import zlib from 'zlib';
 import { spawnSync } from 'child_process';
 
 const release = require('../../../../scripts/release-automation.cjs');
@@ -113,6 +114,23 @@ function gitShow(root: string, expression: string): string {
   return result.stdout;
 }
 
+function packageArchiveEntries(packagePath: string): string[] {
+  const archive = zlib.gunzipSync(fs.readFileSync(packagePath));
+  const entries: string[] = [];
+  for (let offset = 0; offset + 512 <= archive.length;) {
+    const header = archive.subarray(offset, offset + 512);
+    const name = header.subarray(0, 100).toString('utf8').split('\0', 1)[0];
+    if (!name) break;
+    const prefix = header.subarray(345, 500).toString('utf8').split('\0', 1)[0];
+    entries.push(prefix ? `${prefix}/${name}` : name);
+    const sizeText = header.subarray(124, 136).toString('ascii').split('\0', 1)[0].trim();
+    const size = Number.parseInt(sizeText || '0', 8);
+    if (!Number.isFinite(size)) throw new Error(`Invalid tar entry size for ${name}.`);
+    offset += 512 + Math.ceil(size / 512) * 512;
+  }
+  return entries;
+}
+
 function makeCandidate(fixture: ReturnType<typeof createGitFixture>): any {
   const sourceCommit = fixture.sources[1];
   release.stageReleaseFiles(fixture.root, {
@@ -216,6 +234,60 @@ describe('release candidate planning', () => {
     expect(gitShow(fixture.root, `${plan.items[1].candidateCommit}:source.txt`)).toBe('second change\n');
     expect(gitShow(fixture.root, `${plan.items[0].candidateCommit}:VERSION`).trim()).toBe('1.0.1');
     expect(gitShow(fixture.root, `${plan.items[1].candidateCommit}:VERSION`).trim()).toBe('1.0.2');
+  });
+
+  test('plans and packages a report-only commit under the explicit every-commit policy', async () => {
+    const fixture = createGitFixture();
+    const reportPath = 'docs/reports/maintenance-snapshot.md';
+    const reportSubject = 'chore: refresh maintenance report';
+    write(fixture.root, reportPath, '# Routine maintenance snapshot\n');
+    git(fixture.root, ['add', reportPath]);
+    git(fixture.root, ['commit', '-m', reportSubject]);
+    const reportSource = git(fixture.root, ['rev-parse', 'HEAD']);
+    git(fixture.root, ['push', 'origin', 'main']);
+
+    const plan = await release.buildReleasePlan({
+      repoRoot: fixture.root, repository: 'owner/repo', token: 'synthetic-token',
+      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(), date: '2026-12-04'
+    });
+    const item = plan.items[2];
+    expect(plan.items.map((candidate: any) => candidate.sourceCommit)).toEqual([...fixture.sources, reportSource]);
+    expect(item.version).toBe('1.0.3');
+    expect(gitShow(fixture.root, `${item.candidateCommit}:${reportPath}`)).toBe('# Routine maintenance snapshot\n');
+    expect(gitShow(fixture.root, `${item.candidateCommit}:VERSION`).trim()).toBe(item.version);
+    expect(JSON.parse(gitShow(fixture.root, `${item.candidateCommit}:package.json`)).version).toBe(item.version);
+    expect(JSON.parse(gitShow(fixture.root, `${item.candidateCommit}:package-lock.json`)).packages[''].version).toBe(item.version);
+    expect(gitShow(fixture.root, `${item.candidateCommit}:CHANGELOG.md`)).toContain(reportSubject);
+
+    const policy = fs.readFileSync(path.join(repositoryRoot, 'docs', 'GITHUB_RELEASE_AUTOMATION.md'), 'utf8');
+    const spec = fs.readFileSync(path.join(repositoryRoot, 'openspec', 'specs', 'ci-release-validation', 'spec.md'), 'utf8');
+    expect(policy).toMatch(/includes documentation-only, report-only, and routine maintenance commits/i);
+    expect(policy).toMatch(/does not classify releases by changed paths or commit subject/i);
+    expect(spec).toContain('Scenario: Documentation-only or report-only main commit');
+
+    const candidateRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-release-report-candidate-'));
+    fixtures.push(candidateRoot);
+    for (const relativePath of ['VERSION', 'package.json', 'package-lock.json', 'CHANGELOG.md', 'README.md']) {
+      write(candidateRoot, relativePath, gitShow(fixture.root, `${item.candidateCommit}:${relativePath}`));
+    }
+    const assetsRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-release-report-assets-'));
+    fixtures.push(assetsRoot);
+    const assetDirectory = path.join(assetsRoot, `release-assets-${item.version}`);
+    const provenance = release.createAssetSet({
+      repoRoot: candidateRoot, assetDirectory, version: item.version,
+      sourceCommit: item.sourceCommit, candidateCommit: item.candidateCommit, workflowRunId: '123456789'
+    });
+    const entries = packageArchiveEntries(path.join(assetDirectory, 'package.tgz'));
+    expect(entries).toContain('package/VERSION');
+    expect(entries).toContain('package/README.md');
+    expect(entries).not.toContain(`package/${reportPath}`);
+    expect(provenance).toMatchObject({
+      version: item.version,
+      sourceCommit: reportSource,
+      releaseCommit: item.candidateCommit,
+      workflowRunId: '123456789'
+    });
+    expect(release.verifyAssetSet(fixture.root, assetDirectory, item, 'owner/repo')).toHaveLength(3);
   });
 
   test('resumes exact candidates already fast-forwarded to main after an interrupted publish', async () => {
@@ -353,6 +425,41 @@ describe('release publication safety', () => {
     const directory = makeAssetDirectory(fixture.root, assetsRoot, item);
     fs.appendFileSync(path.join(directory, 'package.tgz'), 'tampered');
     expect(() => release.verifyAssetSet(fixture.root, directory, item, 'owner/repo')).toThrow(/checksum is invalid/);
+
+    const packagePath = path.join(directory, 'package.tgz');
+    fs.writeFileSync(packagePath, Buffer.from(`synthetic tarball for ${item.version}`));
+    const provenancePath = path.join(directory, 'provenance.json');
+    const provenance = JSON.parse(fs.readFileSync(provenancePath, 'utf8'));
+    provenance.releaseCommit = item.sourceCommit;
+    fs.writeFileSync(provenancePath, `${JSON.stringify(provenance, null, 2)}\n`);
+    expect(() => release.verifyAssetSet(fixture.root, directory, item, 'owner/repo'))
+      .toThrow(/Release provenance does not match candidate/);
+  });
+
+  test('does not publish a candidate whose provenance names a different exact commit', async () => {
+    const fixture = createGitFixture();
+    const plan = await release.buildReleasePlan({
+      repoRoot: fixture.root, repository: 'owner/repo', token: 'synthetic-token',
+      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(), date: '2026-12-04'
+    });
+    const assetsRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-release-bad-provenance-'));
+    fixtures.push(assetsRoot);
+    for (const item of plan.items) makeAssetDirectory(fixture.root, assetsRoot, item);
+    const first = plan.items[0];
+    const provenancePath = path.join(assetsRoot, `release-assets-${first.version}`, 'provenance.json');
+    const provenance = JSON.parse(fs.readFileSync(provenancePath, 'utf8'));
+    provenance.releaseCommit = first.sourceCommit;
+    fs.writeFileSync(provenancePath, `${JSON.stringify(provenance, null, 2)}\n`);
+
+    const mainBefore = git(fixture.root, ['ls-remote', 'origin', 'refs/heads/main']).split(/\s+/)[0];
+    const fetchImpl = jest.fn();
+    await expect(release.publishPlan({
+      repoRoot: fixture.root, plan, assetsRoot, repository: 'owner/repo', token: 'synthetic-token',
+      apiBase: 'https://api.example.test', fetchImpl
+    })).rejects.toThrow(/Release provenance does not match candidate/);
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(git(fixture.root, ['ls-remote', 'origin', 'refs/heads/main']).split(/\s+/)[0]).toBe(mainBefore);
+    expect(git(fixture.root, ['ls-remote', '--tags', 'origin'])).not.toContain('refs/tags/v1.0.1');
   });
 
   test('does not update main or call the release API when a validated artifact is missing', async () => {
@@ -410,6 +517,7 @@ describe('GitHub workflow release gate', () => {
     expect(workflow.permissions).toEqual({ contents: 'read' });
     expect(workflow.jobs.publish.permissions).toEqual({ contents: 'write' });
     expect(workflow.jobs.publish.needs).toContain('required-release');
+    expect(workflow.jobs.publish.needs).toContain('validate-release');
     expect(workflow.jobs['required-release'].needs).toContain('validate-release');
     expect(workflow.jobs['validate-release'].needs).toContain('prepare-release');
     expect(workflow.jobs.validate.strategy.matrix['node-version']).toEqual(['22.x', '24.x', '26.x']);
@@ -418,8 +526,9 @@ describe('GitHub workflow release gate', () => {
     expect(workflow.jobs['validate-release'].steps.find((step: any) => step.name === 'Validate each exact release candidate').shell).toBe('bash');
     expect(workflow.jobs['validate-release'].steps.find((step: any) => step.name === 'Validate each exact release candidate').run)
       .toContain('while IFS=$');
-    expect(workflow.jobs['validate-release'].steps.find((step: any) => step.name === 'Validate each exact release candidate').run)
-      .toContain("readFileSync('VERSION','utf8').trim()");
+    const exactValidation = workflow.jobs['validate-release'].steps.find((step: any) => step.name === 'Validate each exact release candidate').run;
+    expect(exactValidation).toContain('test "$(git rev-parse HEAD)" = "$candidate_commit"');
+    expect(exactValidation).toContain("readFileSync('VERSION','utf8').trim()");
     expect(workflow.concurrency.queue).toBe('max');
     expect(workflow.concurrency['cancel-in-progress']).toBe(false);
     for (const step of [
@@ -435,5 +544,8 @@ describe('GitHub workflow release gate', () => {
     expect(uses.every((reference: string) => /@[0-9a-f]{40}/.test(reference))).toBe(true);
     expect(uses).toContain('actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4');
     expect(uses).toContain('actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0');
+    const publishCommands = workflow.jobs.publish.steps.map((step: any) => step.run || '').join('\n');
+    expect(publishCommands).not.toMatch(/\bnpm\s+publish\b/i);
+    expect(publishCommands).not.toMatch(/\bdeploy\b/i);
   });
 });

@@ -109,6 +109,10 @@ The release process SHALL account for every commit in a main-branch push and ass
 - **WHEN** a push adds multiple commits to main
 - **THEN** the workflow creates one ordered versioned release candidate for every added commit
 
+#### Scenario: Documentation-only or report-only main commit
+- **WHEN** unreleased main history contains a commit that changes only documentation or report files
+- **THEN** the planner creates an ordered candidate for that source commit regardless of its changed paths or commit subject, and the candidate passes the same exact-commit validation and provenance checks as every other candidate
+
 #### Scenario: Routine compatible change
 - **WHEN** a source commit does not select a higher valid stable version than the latest release
 - **THEN** its candidate uses the next unused patch version

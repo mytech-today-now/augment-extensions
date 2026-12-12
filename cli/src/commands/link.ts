@@ -1,4 +1,5 @@
 import chalk from 'chalk';
+import semver from 'semver';
 import { randomBytes } from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -188,7 +189,24 @@ export async function linkModule(
       throw new Error(`Module not found: ${moduleName}`);
     }
 
-    const requestedVersion = options.version ?? module.metadata.version;
+    const resolvedSourceVersion = semver.valid(module.metadata.version);
+    if (resolvedSourceVersion === null) {
+      throw new Error(`Invalid local module version for ${module.fullName}; correct the bundled module metadata before linking.`);
+    }
+
+    const requestedVersion = options.version === undefined
+      ? resolvedSourceVersion
+      : semver.valid(options.version);
+    if (requestedVersion === null) {
+      throw new Error('Invalid --version value. Use an exact semantic version matching the locally bundled source or omit --version.');
+    }
+    if (requestedVersion !== resolvedSourceVersion) {
+      throw new Error(
+        `Requested --version is unavailable for ${module.fullName}; local rules are v${resolvedSourceVersion}. ` +
+          `Use that local version or omit --version. No other versions are fetched.`
+      );
+    }
+
     const hasVersionOverride = options.version !== undefined;
     const existingIndex = modules.findIndex((m: any) =>
       m.name === module.fullName || m.name === moduleName
@@ -200,6 +218,29 @@ export async function linkModule(
     if (!Array.isArray(mirrorChoice)) {
       throw new Error(`Usage error: ${mirrorChoice.error}`);
     }
+
+    let resolved: NonNullable<ReturnType<typeof resolveSingleModule>> | undefined;
+    let materializedVersion = resolvedSourceVersion;
+    if (mirrorChoice.length > 0) {
+      const localResolvedModule = resolveSingleModule(module.fullName, DEFAULT_EXPORT_IGNORE);
+      if (!localResolvedModule) {
+        throw Object.assign(
+          new Error(`Resolution error: could not load rules for ${module.fullName}`),
+          { exitCode: 2 }
+        );
+      }
+
+      const resolvedRulesVersion = semver.valid(localResolvedModule.version);
+      if (resolvedRulesVersion === null || resolvedRulesVersion !== resolvedSourceVersion) {
+        throw new Error(
+          `Local version metadata is inconsistent for ${module.fullName}. ` +
+            `Reconcile the bundled module manifest before linking.`
+        );
+      }
+      resolved = localResolvedModule;
+      materializedVersion = resolvedRulesVersion;
+    }
+
     const recordedByTarget = mirrorChoice.length > 0
       ? recordedEntriesByTarget(manifest, module.fullName)
       : new Map();
@@ -210,12 +251,12 @@ export async function linkModule(
     if (existingIndex < 0) {
       modules.push({
         name: module.fullName,
-        version: requestedVersion,
+        version: materializedVersion,
         type: module.metadata.type,
         description: module.metadata.description,
       });
       configAction = 'link';
-      configSuccessMessage = `✓ Linked ${module.fullName} (v${requestedVersion})`;
+      configSuccessMessage = `✓ Linked ${module.fullName} (v${materializedVersion})`;
     } else if (hasVersionOverride) {
       const existingModule = modules[existingIndex];
       if (!existingModule || typeof existingModule !== 'object' || Array.isArray(existingModule)) {
@@ -228,12 +269,12 @@ export async function linkModule(
         typeof existingModule.version === 'string' ? existingModule.version : undefined;
       modules[existingIndex] = {
         ...existingModule,
-        version: requestedVersion,
+        version: materializedVersion,
       };
-      if (currentVersion && currentVersion !== requestedVersion) {
-        configSuccessMessage = `✓ Updated ${module.fullName} (v${currentVersion} → v${requestedVersion})`;
+      if (currentVersion && currentVersion !== materializedVersion) {
+        configSuccessMessage = `✓ Updated ${module.fullName} (v${currentVersion} → v${materializedVersion})`;
       } else {
-        configSuccessMessage = `✓ Updated ${module.fullName} (v${requestedVersion})`;
+        configSuccessMessage = `✓ Updated ${module.fullName} (v${materializedVersion})`;
       }
       configAction = 'update';
     } else {
@@ -249,7 +290,6 @@ export async function linkModule(
       return;
     }
 
-    const resolved = resolveSingleModule(module.fullName, DEFAULT_EXPORT_IGNORE);
     if (!resolved) {
       throw Object.assign(new Error(`Resolution error: could not load rules for ${module.fullName}`), { exitCode: 2 });
     }

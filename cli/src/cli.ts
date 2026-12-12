@@ -218,7 +218,7 @@ program
 program
   .command('link <module>')
   .description('Link an extension module to current project')
-  .option('--version <version>', 'Specific version to link')
+  .option('--version <version>', 'Require this exact version from the locally bundled module; no other versions are fetched')
   .option(
     '--mirror <tools>',
     'Mirror the module into native tool locations (claude-code, cursor, windsurf, copilot, all - comma-separated)'

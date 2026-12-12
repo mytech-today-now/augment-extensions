@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as fs from 'fs';
-import { readFile, writeFile } from 'fs/promises';
+import * as path from 'path';
+import { mkdir, readFile, writeFile } from 'fs/promises';
 import { TestEnvironment } from '../../helpers/test-env';
 import { linkCommand } from '@cli/commands/link';
 import { findModule } from '@cli/utils/module-system';
@@ -74,6 +75,34 @@ const fakeResolvedModule = {
   readmePath: undefined,
 } as const;
 
+async function seedMirrorTarget(projectPath: string, contents: string): Promise<string> {
+  const targetPath = path.join(projectPath, '.cursor', 'rules', 'augx-visual-design.mdc');
+  await mkdir(path.dirname(targetPath), { recursive: true });
+  await writeFile(targetPath, contents);
+  return targetPath;
+}
+
+function mockMirrorTargetWrite(targetPath: string, contents: string, manifestPath: string): void {
+  vi.mocked(mirrorModule).mockImplementationOnce((_module, _tools, context) => {
+    fs.writeFileSync(targetPath, contents, 'utf-8');
+    const result = {
+      entries: [{
+        tool: 'cursor',
+        sourcePath: 'visual-design/README.md',
+        targetPath: '.cursor/rules/augx-visual-design.mdc',
+        mode: 'copy',
+      }],
+      claudeStubsAdded: false,
+    } as any;
+    context.commit?.(result);
+    return result;
+  });
+  vi.mocked(persistMirrorEntriesIfCurrent).mockImplementationOnce(() => {
+    fs.writeFileSync(manifestPath, '{"mirrors":{"visual-design":"updated"}}', 'utf-8');
+    return {} as any;
+  });
+}
+
 describe('linkCommand version pinning', () => {
   let testEnv: TestEnvironment;
   let originalCwd: string;
@@ -85,6 +114,8 @@ describe('linkCommand version pinning', () => {
     testEnv = new TestEnvironment();
     await testEnv.setup();
     vi.clearAllMocks();
+    vi.mocked(mirrorModule).mockReset();
+    vi.mocked(persistMirrorEntriesIfCurrent).mockReset();
 
     consoleLogSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
@@ -175,7 +206,7 @@ describe('linkCommand version pinning', () => {
     const writeMock = vi.mocked(fs.writeFileSync);
 
     await expect(
-      linkCommand('visual-design', { version: '2.0.0', mirror: 'bogus' })
+      linkCommand('visual-design', { version: '1.0.0', mirror: 'bogus' })
     ).rejects.toThrow('process.exit(1)');
 
     expect(consoleErrorSpy.mock.calls.flat().map(String).join('\n')).toContain(
@@ -293,50 +324,108 @@ describe('linkCommand version pinning', () => {
     ).toBe(true);
   });
 
-  it('updates only the version field when relinked with a new --version', async () => {
-    const project = await testEnv.createProject({ name: 'version-update-project' });
-    const existingEntry = {
+  it('accepts a valid --version that matches the locally bundled source', async () => {
+    const project = await testEnv.createProject({ name: 'matching-version-project' });
+    process.chdir(project.path);
+
+    await linkCommand('visual-design', { version: '1.0.0', mirror: 'cursor' });
+
+    const config = JSON.parse(await readFile(project.configPath, 'utf-8'));
+    expect(config.modules).toEqual([expect.objectContaining({
       name: fakeModule.fullName,
       version: '1.0.0',
+    })]);
+    expect(vi.mocked(mirrorModule)).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(mirrorModule).mock.calls[0]?.[0].version).toBe(fakeModule.metadata.version);
+  });
+
+  it('rejects a valid but unavailable version before changing config, mirror ownership, or a user target', async () => {
+    const project = await testEnv.createProject({ name: 'unavailable-version-project' });
+    const existingEntry = {
+      name: fakeModule.fullName,
+      version: '0.9.0',
       type: fakeModule.metadata.type,
       description: fakeModule.metadata.description,
       notes: 'keep-me',
     };
-    await writeFile(
-      project.configPath,
-      JSON.stringify({ version: '1.0.0', modules: [existingEntry] }, null, 2)
-    );
+    const initialConfig = JSON.stringify({ version: '1.0.0', modules: [existingEntry] }, null, 2);
+    await writeFile(project.configPath, initialConfig);
+    const manifestPath = path.join(project.augmentDir, 'coordination.json');
+    const initialManifest = '{"export":{"mirror":false},"mirrors":{"visual-design":[]}}';
+    await writeFile(manifestPath, initialManifest);
+    const targetPath = await seedMirrorTarget(project.path, 'hand-edited user rules');
     process.chdir(project.path);
 
     const writeMock = vi.mocked(fs.writeFileSync);
+    mockMirrorTargetWrite(targetPath, 'rules rendered from local version 1.0.0', manifestPath);
 
-    await linkCommand('visual-design', { version: '2.0.0', mirror: 'cursor' });
+    await expect(linkCommand('visual-design', {
+      version: '2.0.0', mirror: 'cursor', force: true,
+    })).rejects.toThrow('process.exit(1)');
 
-    const config = JSON.parse(await readFile(project.configPath, 'utf-8'));
-    expect(config.modules).toEqual([
-      {
-        ...existingEntry,
-        version: '2.0.0',
-      },
-    ]);
-    expect(writeMock).toHaveBeenCalledTimes(1);
-    expect(vi.mocked(mirrorModule)).toHaveBeenCalledTimes(1);
-    expect(vi.mocked(persistMirrorEntriesIfCurrent)).toHaveBeenCalledWith(
-      project.path,
-      fakeModule.fullName,
-      [],
-      expect.any(Array)
-    );
-    expect(
-      consoleLogSpy.mock.calls.some((call) =>
-        call.some((part) => String(part).includes('✓ Updated visual-design (v1.0.0 → v2.0.0)'))
-      )
-    ).toBe(true);
-    expect(
-      consoleLogSpy.mock.calls.some((call) =>
-        call.some((part) => String(part).includes('✓ Mirrored visual-design -> cursor (1 entries)'))
-      )
-    ).toBe(true);
+    const diagnostic = consoleErrorSpy.mock.calls.flat().map(String).join('\n');
+    expect(diagnostic).toContain('local rules are v1.0.0');
+    expect(diagnostic).not.toContain('2.0.0');
+    expect(await readFile(project.configPath, 'utf-8')).toBe(initialConfig);
+    expect(await readFile(manifestPath, 'utf-8')).toBe(initialManifest);
+    expect(await readFile(targetPath, 'utf-8')).toBe('hand-edited user rules');
+    expect(writeMock).not.toHaveBeenCalled();
+    expect(vi.mocked(mirrorModule)).not.toHaveBeenCalled();
+    expect(vi.mocked(persistMirrorEntriesIfCurrent)).not.toHaveBeenCalled();
+  });
+
+  it('rejects malformed --version input before changing config or mirror targets without echoing the input', async () => {
+    const project = await testEnv.createProject({ name: 'malformed-version-project' });
+    const initialConfig = await readFile(project.configPath, 'utf-8');
+    const manifestPath = path.join(project.augmentDir, 'coordination.json');
+    const initialManifest = '{"mirrors":{"visual-design":[]}}';
+    await writeFile(manifestPath, initialManifest);
+    const targetPath = await seedMirrorTarget(project.path, 'hand-edited user rules');
+    process.chdir(project.path);
+
+    const writeMock = vi.mocked(fs.writeFileSync);
+    mockMirrorTargetWrite(targetPath, 'unexpected output', manifestPath);
+    const malformedVersion = 'not-a-version';
+
+    await expect(linkCommand('visual-design', {
+      version: malformedVersion, mirror: 'cursor', force: true,
+    })).rejects.toThrow('process.exit(1)');
+
+    const diagnostic = consoleErrorSpy.mock.calls.flat().map(String).join('\n');
+    expect(diagnostic).toContain('Invalid --version');
+    expect(diagnostic).not.toContain(malformedVersion);
+    expect(await readFile(project.configPath, 'utf-8')).toBe(initialConfig);
+    expect(await readFile(manifestPath, 'utf-8')).toBe(initialManifest);
+    expect(await readFile(targetPath, 'utf-8')).toBe('hand-edited user rules');
+    expect(writeMock).not.toHaveBeenCalled();
+    expect(vi.mocked(mirrorModule)).not.toHaveBeenCalled();
+  });
+
+  it('rejects inconsistent resolved source metadata before mirroring', async () => {
+    const project = await testEnv.createProject({ name: 'inconsistent-source-version-project' });
+    const initialConfig = await readFile(project.configPath, 'utf-8');
+    const manifestPath = path.join(project.augmentDir, 'coordination.json');
+    const initialManifest = '{"mirrors":{"visual-design":[]}}';
+    await writeFile(manifestPath, initialManifest);
+    const targetPath = await seedMirrorTarget(project.path, 'hand-edited user rules');
+    process.chdir(project.path);
+    vi.mocked(resolveSingleModule).mockReturnValue({
+      ...fakeResolvedModule,
+      version: '1.1.0',
+    } as any);
+
+    const writeMock = vi.mocked(fs.writeFileSync);
+    mockMirrorTargetWrite(targetPath, 'unexpected output', manifestPath);
+
+    await expect(linkCommand('visual-design', { mirror: 'cursor', force: true }))
+      .rejects.toThrow('process.exit(1)');
+
+    expect(consoleErrorSpy.mock.calls.flat().map(String).join('\n')).toContain('metadata');
+    expect(await readFile(project.configPath, 'utf-8')).toBe(initialConfig);
+    expect(await readFile(manifestPath, 'utf-8')).toBe(initialManifest);
+    expect(await readFile(targetPath, 'utf-8')).toBe('hand-edited user rules');
+    expect(writeMock).not.toHaveBeenCalled();
+    expect(vi.mocked(mirrorModule)).not.toHaveBeenCalled();
   });
 
   it('forwards --force to the mirror runner when mirroring', async () => {
@@ -353,7 +442,7 @@ describe('linkCommand version pinning', () => {
     const project = await testEnv.createProject({ name: 'update-failure-project' });
     const existingEntry = {
       name: fakeModule.fullName,
-      version: '1.0.0',
+      version: '0.9.0',
       type: fakeModule.metadata.type,
       description: fakeModule.metadata.description,
       notes: 'keep-me',
@@ -368,7 +457,7 @@ describe('linkCommand version pinning', () => {
       throw new Error('disk full');
     });
 
-    await expect(linkCommand('visual-design', { version: '2.0.0' })).rejects.toThrow(
+    await expect(linkCommand('visual-design', { version: '1.0.0' })).rejects.toThrow(
       'process.exit(1)'
     );
 

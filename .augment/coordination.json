@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-12T07:31:00.899Z",
+  "lastUpdated": "2026-12-12T07:56:55.716Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -857,7 +857,8 @@
         "bd-ih26",
         "bd-kwq6",
         "bd-teir",
-        "bd-cdas"
+        "bd-cdas",
+        "bd-wemn"
       ],
       "relatedRules": [
         "module-development.md",
@@ -882,7 +883,15 @@
         "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/proposal.md",
         "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/specs/automatic-module-context/spec.md",
         "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/design.md",
-        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/tasks.md"
+        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/tasks.md",
+        ".augment/coordination.json",
+        "openspec/changes/archive/2026-12-12-link-version-provenance/.openspec.yaml",
+        "openspec/changes/archive/2026-12-12-link-version-provenance/README.md",
+        "openspec/changes/archive/2026-12-12-link-version-provenance/proposal.md",
+        "openspec/changes/archive/2026-12-12-link-version-provenance/design.md",
+        "openspec/changes/archive/2026-12-12-link-version-provenance/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-12-link-version-provenance/tasks.md",
+        "openspec/specs/automatic-module-context/spec.md"
       ],
       "dependencies": [
         "cross-platform/export-command",
@@ -1030,7 +1039,8 @@
         "bd-7f51",
         "bd-7n3j",
         "bd-cdas",
-        "bd-qkm6"
+        "bd-qkm6",
+        "bd-wemn"
       ],
       "relatedRules": [
         "module-development.md",
@@ -1186,7 +1196,16 @@
         "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/tasks.md",
         "cli/src/commands/module-management.ts",
         "cli/src/utils/extensions-config.ts",
-        "tests/unit/utils/extensions-config.test.ts"
+        "tests/unit/utils/extensions-config.test.ts",
+        "cli/src/commands/link.ts",
+        "tests/unit/modules/link-command.test.ts",
+        "tests/mirror-transaction.test.ts",
+        "openspec/changes/archive/2026-12-12-link-version-provenance/.openspec.yaml",
+        "openspec/changes/archive/2026-12-12-link-version-provenance/README.md",
+        "openspec/changes/archive/2026-12-12-link-version-provenance/proposal.md",
+        "openspec/changes/archive/2026-12-12-link-version-provenance/design.md",
+        "openspec/changes/archive/2026-12-12-link-version-provenance/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-12-link-version-provenance/tasks.md"
       ],
       "dependencies": []
     },
@@ -8069,6 +8088,35 @@
         "openspec/specs/beads-init-readiness/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-wemn": {
+      "title": "Issue 03: link --version can label current rules with a different version",
+      "status": "closed",
+      "relatedSpecs": [
+        "automatic-module-context",
+        "cross-platform/mirror-hook"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/cli.ts",
+        "cli/src/commands/link.ts",
+        "tests/unit/modules/link-command.test.ts",
+        "tests/mirror-transaction.test.ts",
+        "openspec/changes/archive/2026-12-12-link-version-provenance/.openspec.yaml",
+        "openspec/changes/archive/2026-12-12-link-version-provenance/README.md",
+        "openspec/changes/archive/2026-12-12-link-version-provenance/proposal.md",
+        "openspec/changes/archive/2026-12-12-link-version-provenance/design.md",
+        "openspec/changes/archive/2026-12-12-link-version-provenance/specs/automatic-module-context/spec.md",
+        "openspec/changes/archive/2026-12-12-link-version-provenance/tasks.md",
+        "openspec/specs/automatic-module-context/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -10817,7 +10865,8 @@
         "bd-wivg",
         "bd-4kul",
         "bd-7n3j",
-        "bd-wsjw"
+        "bd-wsjw",
+        "bd-wemn"
       ],
       "governedBy": [
         "workflows/decision-layer",
@@ -10830,7 +10879,8 @@
         "skill-frontmatter-discovery",
         "module-update-aggregate-outcome",
         "mcp-config-integrity",
-        "beads-init-readiness"
+        "beads-init-readiness",
+        "cross-platform/mirror-hook"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11237,7 +11287,8 @@
         "bd-fvt5",
         "bd-mhwm",
         "bd-lvjw",
-        "bd-wsjw"
+        "bd-wsjw",
+        "bd-wemn"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11299,12 +11350,14 @@
         "coordination-manifest-persistence",
         "require-secure-remote-mcp-http",
         "add-nodejs-coding-standards",
-        "beads-init-readiness"
+        "beads-init-readiness",
+        "cross-platform/mirror-hook"
       ],
       "rulesApplied": [
         "character-count-management.md",
         "coordination-system.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "module-development.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -11510,17 +11563,21 @@
         "bd-xplat3-3",
         "bd-lluw",
         "bd-ih26",
-        "bd-kwq6"
+        "bd-kwq6",
+        "bd-wemn"
       ],
       "governedBy": [
         "terminal-manager",
         "rename-modules-folder",
         "augment-extensions/spec",
-        "cross-platform/mirror-hook"
+        "cross-platform/mirror-hook",
+        "automatic-module-context"
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "module-development.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/commands/unlink.ts": {
@@ -11918,7 +11975,8 @@
         "bd-fvt5",
         "bd-mhwm",
         "bd-lvjw",
-        "bd-wsjw"
+        "bd-wsjw",
+        "bd-wemn"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11976,7 +12034,8 @@
       ],
       "rulesApplied": [
         "coordination-system.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "module-development.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -13734,7 +13793,8 @@
         "bd-owd6",
         "bd-58d4",
         "bd-7n3j",
-        "bd-cdas"
+        "bd-cdas",
+        "bd-wemn"
       ],
       "governedBy": [
         "terminal-manager",
@@ -13744,7 +13804,8 @@
         "module-update-aggregate-outcome",
         "coding-standards/rust",
         "coding-standards/r",
-        "coding-standards/nextjs"
+        "coding-standards/nextjs",
+        "cross-platform/mirror-hook"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -23621,22 +23682,30 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-ih26",
-        "bd-kwq6"
+        "bd-kwq6",
+        "bd-wemn"
       ],
-      "governedBy": [],
+      "governedBy": [
+        "automatic-module-context",
+        "cross-platform/mirror-hook"
+      ],
       "rulesApplied": [
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "module-development.md",
+        "coordination-system.md"
       ]
     },
     "tests/mirror-transaction.test.ts": {
       "createdBy": "bd-kwq6",
       "modifiedBy": [
-        "bd-teir"
+        "bd-teir",
+        "bd-wemn"
       ],
       "governedBy": [
         "cross-platform/mirror-hook",
-        "cross-platform/mirror-unlink"
+        "cross-platform/mirror-unlink",
+        "automatic-module-context"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -24408,6 +24477,84 @@
       "rulesApplied": [
         "coordination-system.md",
         "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-link-version-provenance/.openspec.yaml": {
+      "createdBy": "bd-wemn",
+      "modifiedBy": [],
+      "governedBy": [
+        "automatic-module-context",
+        "cross-platform/mirror-hook"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-link-version-provenance/README.md": {
+      "createdBy": "bd-wemn",
+      "modifiedBy": [],
+      "governedBy": [
+        "automatic-module-context",
+        "cross-platform/mirror-hook"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-link-version-provenance/proposal.md": {
+      "createdBy": "bd-wemn",
+      "modifiedBy": [],
+      "governedBy": [
+        "automatic-module-context",
+        "cross-platform/mirror-hook"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-link-version-provenance/design.md": {
+      "createdBy": "bd-wemn",
+      "modifiedBy": [],
+      "governedBy": [
+        "automatic-module-context",
+        "cross-platform/mirror-hook"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-link-version-provenance/specs/automatic-module-context/spec.md": {
+      "createdBy": "bd-wemn",
+      "modifiedBy": [],
+      "governedBy": [
+        "automatic-module-context",
+        "cross-platform/mirror-hook"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-link-version-provenance/tasks.md": {
+      "createdBy": "bd-wemn",
+      "modifiedBy": [],
+      "governedBy": [
+        "automatic-module-context",
+        "cross-platform/mirror-hook"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     }
   }

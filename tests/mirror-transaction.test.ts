@@ -7,6 +7,7 @@ import type { ResolvedModule } from '@cli/adapters/types';
 import type { MirrorEntry, MirrorTool } from '@cli/types/coordination-export';
 import { mirrorModule } from '@cli/lib/mirror-runner';
 import { linkModule } from '@cli/commands/link';
+import { findModule } from '@cli/utils/module-system';
 import { unlinkModule } from '@cli/commands/unlink';
 import { persistMirrorEntriesBatchIfCurrent } from '@cli/lib/mirror-coordination';
 
@@ -419,6 +420,40 @@ describe('mirrorModule multi-target rollback', () => {
     const [entry] = manifest.mirrors[LINK_MODULE_ID];
     expect(entry.mode).toBe('copy');
     expect(entry.sourceDigest).toBe(targetDigest);
+  });
+
+  it('links the local source version and matches copy mirror digests to source bytes', async () => {
+    const augmentDir = path.join(tmp, '.augment');
+    fs.mkdirSync(augmentDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(augmentDir, 'extensions.json'),
+      JSON.stringify({ version: '1.0.0', modules: [] }),
+      'utf-8'
+    );
+    fs.writeFileSync(path.join(augmentDir, 'coordination.json'), JSON.stringify({ sentinel: 'preserve' }), 'utf-8');
+
+    const sourceModule = findModule(LINK_MODULE_ID);
+    if (!sourceModule) throw new Error(`Missing local test module ${LINK_MODULE_ID}`);
+
+    await linkModule(LINK_MODULE_ID, {
+      version: sourceModule.metadata.version,
+      mirror: 'claude-code',
+    }, tmp);
+
+    const config = JSON.parse(fs.readFileSync(path.join(augmentDir, 'extensions.json'), 'utf-8'));
+    expect(config.modules[0].version).toBe(sourceModule.metadata.version);
+    const manifest = JSON.parse(fs.readFileSync(path.join(augmentDir, 'coordination.json'), 'utf-8'));
+    const entries = manifest.mirrors[LINK_MODULE_ID] as MirrorEntry[];
+    expect(entries.length).toBeGreaterThan(0);
+
+    for (const entry of entries) {
+      const sourceAbs = path.resolve(tmp, entry.sourcePath);
+      const targetAbs = path.resolve(tmp, entry.targetPath);
+      const sourceDigest = createHash('sha256').update(fs.readFileSync(sourceAbs)).digest('hex');
+      const targetDigest = createHash('sha256').update(fs.readFileSync(targetAbs)).digest('hex');
+      expect(targetDigest).toBe(sourceDigest);
+      if (entry.mode === 'copy') expect(entry.sourceDigest).toBe(sourceDigest);
+    }
   });
 
   it('restores Claude targets, its include stub, and linked config when metadata commit fails', async () => {

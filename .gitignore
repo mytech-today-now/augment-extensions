@@ -109,6 +109,7 @@ cli/test-output.md
 cli/test-*.md
 cli/wizard-*.md
 cli/evaluation/
+cli/.issue*-smoke-*/
 
 # =============================================================================
 # Root-level test/work artifacts

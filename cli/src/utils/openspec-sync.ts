@@ -47,7 +47,7 @@ function parseFrontmatter(filePath: string, content: string): SpecFrontmatter | 
 
   if (!match) {
     if (/^---(?:\r?\n|[ \t])/.test(content)) {
-      throw new Error(`OpenSpec scan is incomplete: malformed frontmatter in ${filePath}`);
+      throw new Error(`OpenSpec scan is incomplete: malformed frontmatter in ${filePath}. Correct the frontmatter and retry.`);
     }
     return null;
   }
@@ -56,14 +56,14 @@ function parseFrontmatter(filePath: string, content: string): SpecFrontmatter | 
   try {
     parsed = yaml.load(match[1]);
   } catch {
-    throw new Error(`OpenSpec scan is incomplete: malformed frontmatter in ${filePath}`);
+    throw new Error(`OpenSpec scan is incomplete: malformed frontmatter in ${filePath}. Correct the frontmatter and retry.`);
   }
 
   if (!isRecord(parsed)) {
-    throw new Error(`OpenSpec scan is incomplete: frontmatter must be a mapping in ${filePath}`);
+    throw new Error(`OpenSpec scan is incomplete: frontmatter must be a mapping in ${filePath}. Correct the frontmatter and retry.`);
   }
   if ('id' in parsed && (typeof parsed.id !== 'string' || parsed.id.trim() === '')) {
-    throw new Error(`OpenSpec scan is incomplete: invalid spec id in ${filePath}`);
+    throw new Error(`OpenSpec scan is incomplete: invalid spec id in ${filePath}. Correct the id and retry.`);
   }
 
   return parsed as SpecFrontmatter;
@@ -90,14 +90,22 @@ export function findSpecFiles(baseDir: string = 'openspec'): string[] {
   try {
     rootStats = fs.statSync(baseDir);
   } catch {
-    throw new Error(`OpenSpec source root is unavailable: ${baseDir}`);
+    throw new Error(`OpenSpec source root is unavailable: ${baseDir}. Verify the path and read access, then retry.`);
   }
   if (!rootStats.isDirectory()) {
-    throw new Error(`OpenSpec source root is not a directory: ${baseDir}`);
+    throw new Error(`OpenSpec source root is not a directory: ${baseDir}. Pass the project's OpenSpec directory and retry.`);
+  }
+
+  function readDirectory(dir: string): fs.Dirent[] {
+    try {
+      return fs.readdirSync(dir, { withFileTypes: true });
+    } catch {
+      throw new Error(`OpenSpec scan is incomplete: could not read source directory ${dir}. Check read access and retry.`);
+    }
   }
   
   function walkDir(dir: string) {
-    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    const entries = readDirectory(dir);
     
     for (const entry of entries) {
       const fullPath = path.join(dir, entry.name);
@@ -107,23 +115,18 @@ export function findSpecFiles(baseDir: string = 'openspec'): string[] {
       } else if (entry.isFile() && entry.name.endsWith('.md')) {
         specFiles.push(fullPath);
       } else if (entry.isSymbolicLink()) {
-        throw new Error(`OpenSpec scan is incomplete: symbolic link in source tree ${fullPath}`);
+        throw new Error(`OpenSpec scan is incomplete: symbolic link in source tree ${fullPath}. Replace it with a regular file or directory and retry.`);
       }
     }
   }
 
-  let rootEntries: fs.Dirent[];
-  try {
-    rootEntries = fs.readdirSync(baseDir, { withFileTypes: true });
-  } catch {
-    throw new Error(`OpenSpec source root could not be read: ${baseDir}`);
-  }
+  const rootEntries = readDirectory(baseDir);
 
   for (const sourceDirectory of ['specs', 'changes', 'archive']) {
     const sourceEntry = rootEntries.find(entry => entry.name === sourceDirectory);
     if (!sourceEntry) continue;
     if (!sourceEntry.isDirectory()) {
-      throw new Error(`OpenSpec scan is incomplete: source path is not a directory ${path.join(baseDir, sourceDirectory)}`);
+      throw new Error(`OpenSpec scan is incomplete: source path is not a directory ${path.join(baseDir, sourceDirectory)}. Repair the source tree and retry.`);
     }
     walkDir(path.join(baseDir, sourceDirectory));
   }
@@ -145,7 +148,13 @@ export function readCoordinationManifest(manifestPath: string = '.augment/coordi
 export function collectOpenSpecRecords(openspecDir: string): OpenSpecRecord[] {
   const records: OpenSpecRecord[] = [];
   for (const specFile of findSpecFiles(openspecDir)) {
-    const frontmatter = parseFrontmatter(specFile, fs.readFileSync(specFile, 'utf-8'));
+    let content: string;
+    try {
+      content = fs.readFileSync(specFile, 'utf-8');
+    } catch {
+      throw new Error(`OpenSpec scan is incomplete: could not read source file ${specFile}. Check read access and retry.`);
+    }
+    const frontmatter = parseFrontmatter(specFile, content);
     if (frontmatter?.id) {
       records.push({ path: specFile, frontmatter });
     }
@@ -203,7 +212,7 @@ export function applyOpenSpecRecords(
       continue;
     }
     if (!isScannedOpenSpecPath(existingSpec.path, openspecDir)) continue;
-    if (openSpecPathExists(existingSpec.path)) continue;
+    if (openSpecPathExists(existingSpec.path, openspecDir)) continue;
     const archivedPath = findArchivedCounterpartPath(existingSpec.path, openspecDir);
     if (archivedPath) {
       existingSpec.path = archivedPath;
@@ -219,14 +228,44 @@ export function applyOpenSpecRecords(
   return { added, updated, removed };
 }
 
-function relativeOpenSpecPath(specPath: unknown, openspecDir: string): string | undefined {
+function isWithinOpenSpecRoot(candidate: string, openspecDir: string): boolean {
+  const relativePath = path.relative(path.resolve(openspecDir), candidate);
+  return Boolean(relativePath)
+    && relativePath !== '..'
+    && !relativePath.startsWith(`..${path.sep}`)
+    && !path.isAbsolute(relativePath);
+}
+
+function resolveOpenSpecPath(specPath: unknown, openspecDir: string): string | undefined {
   if (typeof specPath !== 'string' || specPath.trim() === '') return undefined;
 
-  const relativePath = path.relative(path.resolve(openspecDir), path.resolve(specPath));
-  if (!relativePath || relativePath === '..' || relativePath.startsWith(`..${path.sep}`) || path.isAbsolute(relativePath)) {
-    return undefined;
+  const rootPath = path.resolve(openspecDir);
+  if (path.isAbsolute(specPath)) {
+    const absolutePath = path.resolve(specPath);
+    return isWithinOpenSpecRoot(absolutePath, rootPath) ? absolutePath : undefined;
   }
-  return relativePath;
+
+  const normalizedPath = path.normalize(specPath);
+  const candidates = [path.resolve(normalizedPath)];
+  const firstSegment = normalizedPath.split(path.sep)[0];
+  const rootName = path.basename(rootPath);
+  const matchesRootName = path.sep === '\\'
+    ? firstSegment.toLowerCase() === rootName.toLowerCase()
+    : firstSegment === rootName;
+  if (matchesRootName) {
+    candidates.push(path.resolve(path.dirname(rootPath), normalizedPath));
+  }
+  candidates.push(path.resolve(rootPath, normalizedPath));
+
+  return candidates.find(candidate => isWithinOpenSpecRoot(candidate, rootPath));
+}
+
+function relativeOpenSpecPath(specPath: unknown, openspecDir: string): string | undefined {
+  const resolvedPath = resolveOpenSpecPath(specPath, openspecDir);
+  if (!resolvedPath) return undefined;
+
+  const relativePath = path.relative(path.resolve(openspecDir), resolvedPath);
+  return relativePath || undefined;
 }
 
 function isArchivedStatus(status: unknown): boolean {
@@ -260,22 +299,23 @@ function findArchivedCounterpartPath(specPath: unknown, openspecDir: string): st
     } catch (error) {
       const code = (error as NodeJS.ErrnoException).code;
       if (code !== 'ENOENT' && code !== 'ENOTDIR') {
-        throw new Error(`OpenSpec scan is incomplete: could not inspect archive path ${candidate}`);
+        throw new Error(`OpenSpec scan is incomplete: could not inspect archive path ${candidate}. Check read access and retry.`);
       }
     }
   }
   return undefined;
 }
 
-function openSpecPathExists(specPath: unknown): boolean {
-  if (typeof specPath !== 'string' || specPath.trim() === '') return false;
+function openSpecPathExists(specPath: unknown, openspecDir: string): boolean {
+  const resolvedPath = resolveOpenSpecPath(specPath, openspecDir);
+  if (!resolvedPath) return false;
 
   try {
-    return fs.statSync(specPath).isFile();
+    return fs.statSync(resolvedPath).isFile();
   } catch (error) {
     const code = (error as NodeJS.ErrnoException).code;
     if (code === 'ENOENT' || code === 'ENOTDIR') return false;
-    throw new Error(`OpenSpec scan is incomplete: could not inspect source path ${specPath}`);
+    throw new Error(`OpenSpec scan is incomplete: could not inspect source path ${resolvedPath}. Check read access and retry.`);
   }
 }
 

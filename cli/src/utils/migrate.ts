@@ -144,9 +144,23 @@ export function migrateExistingData(
   if (beadsTasks.length === 0) {
     throw new EmptySnapshotApprovalRequiredError();
   }
-  const openSpecRecords: OpenSpecRecord[] | undefined = fs.existsSync(openspecDir)
-    ? collectOpenSpecRecords(openspecDir)
-    : undefined;
+  let openSpecRecords: OpenSpecRecord[] | undefined;
+  try {
+    const sourceRootStats = fs.statSync(openspecDir);
+    if (!sourceRootStats.isDirectory()) {
+      throw new Error(`OpenSpec source root is not a directory: ${openspecDir}. Pass the project's OpenSpec directory and retry.`);
+    }
+    openSpecRecords = collectOpenSpecRecords(openspecDir);
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code === 'ENOENT') {
+      openSpecRecords = undefined;
+    } else if (error instanceof Error && error.message.startsWith('OpenSpec')) {
+      throw error;
+    } else {
+      throw new Error(`OpenSpec source root is unavailable: ${openspecDir}. Verify the path and read access, then retry.`);
+    }
+  }
 
   const { beadsStats, openspecStats } = updateCoordinationManifestSync(manifestPath, manifest => {
     if (!manifest.specs || !manifest.tasks || !manifest.rules || !manifest.files) {
@@ -154,7 +168,7 @@ export function migrateExistingData(
     }
     const beads = applyBeadsSnapshot(manifest, beadsTasks);
     const openspec = openSpecRecords
-      ? applyOpenSpecRecords(manifest, openSpecRecords)
+      ? applyOpenSpecRecords(manifest, openSpecRecords, openspecDir)
       : { added: 0, updated: 0, removed: 0 };
 
     console.log('Validating migration...');

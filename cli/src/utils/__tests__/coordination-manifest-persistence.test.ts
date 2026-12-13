@@ -243,6 +243,7 @@ describe('coordination manifest persistence', () => {
     const openSpecDir = path.join(root, 'openspec');
     const specDir = path.join(openSpecDir, 'specs');
     fs.mkdirSync(specDir, { recursive: true });
+    fs.writeFileSync(path.join(specDir, 'existing-spec.md'), '# Existing OpenSpec document\n', 'utf-8');
     fs.writeFileSync(path.join(specDir, 'from-openspec.md'), [
       '---',
       'id: from-openspec',
@@ -324,6 +325,7 @@ describe('coordination manifest persistence', () => {
     const openSpecDir = path.join(root, 'openspec');
     const specDir = path.join(openSpecDir, 'specs');
     fs.mkdirSync(specDir, { recursive: true });
+    fs.writeFileSync(path.join(specDir, 'existing-spec.md'), '# Existing OpenSpec document\n', 'utf-8');
     fs.writeFileSync(path.join(specDir, 'migration-spec.md'), [
       '---',
       'id: migration-spec',
@@ -364,6 +366,199 @@ describe('coordination manifest persistence', () => {
     expect(manifest.tasks).toHaveProperty('bd-migration');
     expect(manifest.tasks).not.toHaveProperty('bd-integration');
     expect(manifest.specs).toHaveProperty('migration-spec');
+    expect(manifest.specs['existing-spec']).toEqual(expect.objectContaining({
+      path: 'openspec/specs/existing-spec.md',
+      status: 'active'
+    }));
     expect(manifest.extensionBlock).toEqual({ nested: ['preserve', { enabled: true }] });
+  });
+
+  it('finds archived counterparts inside the supplied absolute root during migration', () => {
+    const { root, manifestPath } = createFixture();
+    const openSpecDir = path.join(root, 'openspec');
+    const existingSpecDir = path.join(openSpecDir, 'specs');
+    const archivedSpecPath = path.join(openSpecDir, 'changes', 'archive', 'completed', 'spec.md');
+    fs.mkdirSync(existingSpecDir, { recursive: true });
+    fs.writeFileSync(path.join(existingSpecDir, 'existing-spec.md'), '# Existing OpenSpec document\n', 'utf-8');
+    fs.mkdirSync(path.dirname(archivedSpecPath), { recursive: true });
+    fs.writeFileSync(archivedSpecPath, '# Archived OpenSpec document\n', 'utf-8');
+
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+    manifest.specs['archived-change'] = {
+      path: 'changes/completed/spec.md',
+      status: 'active',
+      relatedTasks: [],
+      relatedRules: [],
+      affectedFiles: [],
+      dependencies: []
+    };
+    fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf-8');
+
+    const beadsPath = path.join(root, '.beads', 'issues.jsonl');
+    fs.mkdirSync(path.dirname(beadsPath), { recursive: true });
+    fs.writeFileSync(beadsPath, `${JSON.stringify({
+      _type: 'issue',
+      id: 'bd-archive-migration',
+      title: 'Archive migration task',
+      status: 'open',
+      priority: 2,
+      issue_type: 'task',
+      created_at: '2026-12-01T00:00:00Z',
+      updated_at: '2026-12-01T00:00:00Z'
+    })}\n`, 'utf-8');
+
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const storeSpy = vi.spyOn(coordinationStore, 'updateCoordinationManifestSync');
+    const result = migrateExistingData(beadsPath, openSpecDir, manifestPath);
+
+    expect(result.openspec).toEqual({ added: 0, updated: 1, removed: 0 });
+    expect(storeSpy).toHaveBeenCalledTimes(1);
+    const updatedManifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+    expect(updatedManifest.specs['existing-spec']).toBeDefined();
+    expect(updatedManifest.specs['archived-change']).toMatchObject({
+      path: archivedSpecPath,
+      status: 'archived'
+    });
+  });
+
+  it('preserves the manifest when an OpenSpec source file cannot be read', () => {
+    const { root, manifestPath } = createFixture();
+    const openSpecDir = path.join(root, 'openspec');
+    const specDir = path.join(openSpecDir, 'specs');
+    const specPath = path.join(specDir, 'unreadable-spec.md');
+    fs.mkdirSync(specDir, { recursive: true });
+    fs.writeFileSync(specPath, '---\nid: unreadable-spec\n---\n# Unreadable spec\n', 'utf-8');
+
+    const beadsPath = path.join(root, '.beads', 'issues.jsonl');
+    fs.mkdirSync(path.dirname(beadsPath), { recursive: true });
+    fs.writeFileSync(beadsPath, `${JSON.stringify({
+      _type: 'issue',
+      id: 'bd-unreadable-migration',
+      title: 'Unreadable migration task',
+      status: 'open',
+      priority: 2,
+      issue_type: 'task',
+      created_at: '2026-12-01T00:00:00Z',
+      updated_at: '2026-12-01T00:00:00Z'
+    })}\n`, 'utf-8');
+
+    const originalManifest = fs.readFileSync(manifestPath, 'utf-8');
+    const originalReadFileSync = fs.readFileSync;
+    vi.spyOn(fs, 'readFileSync').mockImplementation((...args: Parameters<typeof fs.readFileSync>) => {
+      if (String(args[0]) === specPath) {
+        const error = new Error('RAW_SPEC_READ_FAILURE') as NodeJS.ErrnoException;
+        error.code = 'EACCES';
+        throw error;
+      }
+      return originalReadFileSync(...args);
+    });
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const storeSpy = vi.spyOn(coordinationStore, 'updateCoordinationManifestSync');
+    let failure: unknown;
+    try {
+      migrateExistingData(beadsPath, openSpecDir, manifestPath);
+    } catch (error) {
+      failure = error;
+    }
+
+    expect(failure).toBeInstanceOf(Error);
+    expect((failure as Error).message).toBe(
+      `OpenSpec scan is incomplete: could not read source file ${specPath}. Check read access and retry.`
+    );
+    expect((failure as Error).stack).not.toContain('RAW_SPEC_READ_FAILURE');
+    expect(storeSpy).not.toHaveBeenCalled();
+    expect(fs.readFileSync(manifestPath, 'utf-8')).toBe(originalManifest);
+  });
+
+  it('fails before manifest replacement when an OpenSpec source directory cannot be read', () => {
+    const { root, manifestPath } = createFixture();
+    const openSpecDir = path.join(root, 'openspec');
+    const specDir = path.join(openSpecDir, 'specs');
+    fs.mkdirSync(specDir, { recursive: true });
+    fs.writeFileSync(path.join(specDir, 'blocked-spec.md'), '# Spec\n', 'utf-8');
+
+    const beadsPath = path.join(root, '.beads', 'issues.jsonl');
+    fs.mkdirSync(path.dirname(beadsPath), { recursive: true });
+    fs.writeFileSync(beadsPath, `${JSON.stringify({
+      _type: 'issue',
+      id: 'bd-unreadable-tree',
+      title: 'Unreadable tree migration task',
+      status: 'open',
+      priority: 2,
+      issue_type: 'task',
+      created_at: '2026-12-01T00:00:00Z',
+      updated_at: '2026-12-01T00:00:00Z'
+    })}\n`, 'utf-8');
+
+    const originalManifest = fs.readFileSync(manifestPath, 'utf-8');
+    const originalReaddirSync = fs.readdirSync;
+    vi.spyOn(fs, 'readdirSync').mockImplementation((...args: Parameters<typeof fs.readdirSync>) => {
+      if (path.resolve(String(args[0])) === openSpecDir) {
+        const error = new Error('RAW_DIRECTORY_READ_FAILURE') as NodeJS.ErrnoException;
+        error.code = 'EACCES';
+        throw error;
+      }
+      return originalReaddirSync(...args);
+    });
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const storeSpy = vi.spyOn(coordinationStore, 'updateCoordinationManifestSync');
+    let failure: unknown;
+    try {
+      migrateExistingData(beadsPath, openSpecDir, manifestPath);
+    } catch (error) {
+      failure = error;
+    }
+
+    expect(failure).toBeInstanceOf(Error);
+    expect((failure as Error).message).toBe(
+      `OpenSpec scan is incomplete: could not read source directory ${openSpecDir}. Check read access and retry.`
+    );
+    expect((failure as Error).stack).not.toContain('RAW_DIRECTORY_READ_FAILURE');
+    expect(storeSpy).not.toHaveBeenCalled();
+    expect(fs.readFileSync(manifestPath, 'utf-8')).toBe(originalManifest);
+  });
+
+  it('does not treat an unreadable OpenSpec root as an absent optional root', () => {
+    const { root, manifestPath } = createFixture();
+    const openSpecDir = path.join(root, 'openspec');
+    const beadsPath = path.join(root, '.beads', 'issues.jsonl');
+    fs.mkdirSync(path.dirname(beadsPath), { recursive: true });
+    fs.writeFileSync(beadsPath, `${JSON.stringify({
+      _type: 'issue',
+      id: 'bd-unavailable-root',
+      title: 'Unavailable root migration task',
+      status: 'open',
+      priority: 2,
+      issue_type: 'task',
+      created_at: '2026-12-01T00:00:00Z',
+      updated_at: '2026-12-01T00:00:00Z'
+    })}\n`, 'utf-8');
+
+    const originalManifest = fs.readFileSync(manifestPath, 'utf-8');
+    const originalStatSync = fs.statSync;
+    vi.spyOn(fs, 'statSync').mockImplementation((...args: Parameters<typeof fs.statSync>) => {
+      if (String(args[0]) === openSpecDir) {
+        const error = new Error('RAW_ROOT_STAT_FAILURE') as NodeJS.ErrnoException;
+        error.code = 'EACCES';
+        throw error;
+      }
+      return originalStatSync(...args);
+    });
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const storeSpy = vi.spyOn(coordinationStore, 'updateCoordinationManifestSync');
+    let failure: unknown;
+    try {
+      migrateExistingData(beadsPath, openSpecDir, manifestPath);
+    } catch (error) {
+      failure = error;
+    }
+
+    expect(failure).toBeInstanceOf(Error);
+    expect((failure as Error).message).toBe(
+      `OpenSpec source root is unavailable: ${openSpecDir}. Verify the path and read access, then retry.`
+    );
+    expect((failure as Error).stack).not.toContain('RAW_ROOT_STAT_FAILURE');
+    expect(storeSpy).not.toHaveBeenCalled();
+    expect(fs.readFileSync(manifestPath, 'utf-8')).toBe(originalManifest);
   });
 });

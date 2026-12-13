@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-12T20:22:38.142Z",
+  "lastUpdated": "2026-12-13T01:42:27.066Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -2817,7 +2817,8 @@
       "status": "active",
       "relatedTasks": [
         "bd-vq3l",
-        "bd-pr6o"
+        "bd-pr6o",
+        "bd-l9j5"
       ],
       "relatedRules": [
         "coordination-system.md"
@@ -2839,7 +2840,11 @@
         "openspec/archive/coordination-manifest-persistence/design.md",
         "openspec/archive/coordination-manifest-persistence/tasks.md",
         "openspec/archive/coordination-manifest-persistence/specs/coordination-manifest-persistence/spec.md",
-        "openspec/specs/coordination-manifest-persistence/spec.md"
+        "openspec/specs/coordination-manifest-persistence/spec.md",
+        "openspec/changes/archive/2026-12-12-fix-openspec-migration-root/proposal.md",
+        "openspec/changes/archive/2026-12-12-fix-openspec-migration-root/specs/coordination-manifest-persistence/spec.md",
+        "openspec/changes/archive/2026-12-12-fix-openspec-migration-root/design.md",
+        "openspec/changes/archive/2026-12-12-fix-openspec-migration-root/tasks.md"
       ],
       "dependencies": []
     },
@@ -8259,6 +8264,29 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-l9j5": {
+      "title": "Migration applies OpenSpec cleanup against the wrong root",
+      "status": "closed",
+      "relatedSpecs": [
+        "coordination-manifest-persistence"
+      ],
+      "relatedRules": [
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/migrate.ts",
+        "cli/src/utils/openspec-sync.ts",
+        "cli/src/utils/__tests__/coordination-manifest-persistence.test.ts",
+        "openspec/changes/archive/2026-12-12-fix-openspec-migration-root/proposal.md",
+        "openspec/changes/archive/2026-12-12-fix-openspec-migration-root/specs/coordination-manifest-persistence/spec.md",
+        "openspec/changes/archive/2026-12-12-fix-openspec-migration-root/design.md",
+        "openspec/changes/archive/2026-12-12-fix-openspec-migration-root/tasks.md",
+        "openspec/specs/coordination-manifest-persistence/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -11444,7 +11472,8 @@
         "bd-wemn",
         "bd-26au",
         "bd-6q4i",
-        "bd-wk70"
+        "bd-wk70",
+        "bd-l9j5"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11461,6 +11490,7 @@
         "harmonize-workflows",
         "augment-config/standardized-structure",
         "powershell-coding-standards",
+        "cross-platform/mirror-hook",
         "cross-platform/coordination-export-block",
         "visual-design/guidance",
         "workflows/agent-engineering",
@@ -11506,14 +11536,11 @@
         "coordination-manifest-persistence",
         "require-secure-remote-mcp-http",
         "add-nodejs-coding-standards",
-        "beads-init-readiness",
-        "cross-platform/mirror-hook"
+        "beads-init-readiness"
       ],
       "rulesApplied": [
         "character-count-management.md",
-        "coordination-system.md",
-        "no-em-dash.md",
-        "module-development.md"
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -12141,7 +12168,8 @@
         "bd-wemn",
         "bd-26au",
         "bd-6q4i",
-        "bd-wk70"
+        "bd-wk70",
+        "bd-l9j5"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12198,9 +12226,7 @@
         "beads-init-readiness"
       ],
       "rulesApplied": [
-        "coordination-system.md",
-        "no-em-dash.md",
-        "module-development.md"
+        "coordination-system.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -15549,16 +15575,18 @@
       "createdBy": "bd-bgf3",
       "modifiedBy": [
         "bd-bgf3",
-        "bd-vq3l"
+        "bd-vq3l",
+        "bd-l9j5"
       ],
       "governedBy": [
-        "coordination-sync",
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "fail-closed-beads-coordination-sync",
         "coordination-manifest-persistence"
       ],
       "rulesApplied": [
-        "coordination-system.md",
-        "augment-extensions-workflow.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
       ]
     },
     "cli/src/utils/__tests__/beads-sync.test.ts": {
@@ -23682,7 +23710,8 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-vq3l",
-        "bd-pr6o"
+        "bd-pr6o",
+        "bd-l9j5"
       ],
       "governedBy": [
         "rename-modules-folder",
@@ -23709,7 +23738,9 @@
     },
     "cli/src/utils/__tests__/coordination-manifest-persistence.test.ts": {
       "createdBy": "bd-vq3l",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-l9j5"
+      ],
       "governedBy": [
         "rename-modules-folder",
         "augment-extensions/spec",
@@ -23795,7 +23826,9 @@
     },
     "openspec/specs/coordination-manifest-persistence/spec.md": {
       "createdBy": "bd-vq3l",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-l9j5"
+      ],
       "governedBy": [
         "harmonize-workflows",
         "coordination-manifest-persistence"
@@ -24927,6 +24960,58 @@
       ],
       "rulesApplied": [
         "module-development.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-fix-openspec-migration-root/proposal.md": {
+      "createdBy": "bd-l9j5",
+      "modifiedBy": [],
+      "governedBy": [
+        "coordination-manifest-persistence"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-fix-openspec-migration-root/specs/coordination-manifest-persistence/spec.md": {
+      "createdBy": "bd-l9j5",
+      "modifiedBy": [],
+      "governedBy": [
+        "coordination-manifest-persistence"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-fix-openspec-migration-root/design.md": {
+      "createdBy": "bd-l9j5",
+      "modifiedBy": [],
+      "governedBy": [
+        "coordination-manifest-persistence"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-fix-openspec-migration-root/tasks.md": {
+      "createdBy": "bd-l9j5",
+      "modifiedBy": [],
+      "governedBy": [
+        "coordination-manifest-persistence"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     }
   }

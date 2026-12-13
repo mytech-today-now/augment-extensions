@@ -3,7 +3,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { execFileSync, spawn, spawnSync, type ChildProcess } from 'child_process';
 import { EventEmitter } from 'events';
-import { spawnCommand } from '../process';
+import { spawnCommand, terminateProcessTree } from '../process';
 import { vi } from 'vitest';
 import {
   addMCPServer,
@@ -45,10 +45,14 @@ vi.mock('fs', async (importOriginal) => {
   };
 });
 
-vi.mock('../process', () => ({
-  spawnCommand: vi.fn(),
-  spawnCommandSync: vi.fn(),
-}));
+vi.mock('../process', async importOriginal => {
+  const actual = await importOriginal<typeof import('../process')>();
+  return {
+    ...actual,
+    spawnCommand: vi.fn(),
+    spawnCommandSync: vi.fn(),
+  };
+});
 
 const mockSpawn = vi.mocked(spawnCommand);
 
@@ -108,6 +112,34 @@ async function waitForAnyFixtureFile(filePaths: string[], timeoutMs = 15_000): P
     await new Promise(resolve => setTimeout(resolve, 10));
   }
   throw new Error(`Timed out waiting for MCP test signals: ${filePaths.map(filePath => path.basename(filePath)).join(', ')}`);
+}
+
+function isProcessRunning(pid: number): boolean {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function waitForHeartbeatToStop(filePath: string, stableMs = 250, timeoutMs = 3000): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  let lastHeartbeat = fs.readFileSync(filePath, 'utf-8');
+  let stableSince = Date.now();
+
+  while (Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 25));
+    const currentHeartbeat = fs.readFileSync(filePath, 'utf-8');
+    if (currentHeartbeat !== lastHeartbeat) {
+      lastHeartbeat = currentHeartbeat;
+      stableSince = Date.now();
+    } else if (Date.now() - stableSince >= stableMs) {
+      return;
+    }
+  }
+
+  throw new Error('MCP process-tree heartbeat continued after cancellation.');
 }
 
 const mcpMutationWorker = String.raw`
@@ -980,6 +1012,7 @@ describe('MCP integration transport handling', () => {
       ['server.js'],
       expect.objectContaining({
         stdio: ['pipe', 'pipe', 'pipe'],
+        detached: process.platform !== 'win32',
         env: expect.objectContaining({
           BEADS_DIR: '.beads',
         }),
@@ -1114,6 +1147,147 @@ describe('MCP integration transport handling', () => {
     expect(child.kill).toHaveBeenCalledWith('SIGTERM');
     child.emit('close', null, 'SIGTERM');
   });
+
+  it('sanitizes MCP spawn errors without exposing exception stacks', async () => {
+    const repoRoot = newTempRoot();
+    const secret = 'spawn-error-private-value';
+    writeServersConfig(repoRoot, [{
+      name: 'failed-server',
+      command: 'missing-mcp-server',
+      transport: 'stdio',
+      env: { API_TOKEN: secret },
+    }]);
+    const child = createMockChildProcess();
+    mockSpawn.mockReturnValue(child as any);
+
+    const request = executeMCPCommand('failed-server', 'tasks/list', {}, repoRoot);
+    const spawnError = new Error(`spawn failed with ${secret}`);
+    spawnError.stack = `Error: spawn failed with ${secret}\n    at private-spawn-stack-frame`;
+    child.emit('error', spawnError);
+
+    let diagnostic = '';
+    try {
+      await request;
+    } catch (error) {
+      diagnostic = (error as Error).message;
+    }
+
+    expect(diagnostic).toContain('Failed to spawn MCP server');
+    expect(diagnostic).not.toContain(secret);
+    expect(diagnostic).not.toContain('private-spawn-stack-frame');
+    expect(() => child.emit('error', new Error('late private spawn error'))).not.toThrow();
+  });
+
+  it.each(['abort', 'timeout'] as const)(
+    'stops the owned parent and heartbeat child on %s without stopping an unrelated process',
+    async cancellationMode => {
+      const repoRoot = newTempRoot();
+      const fixtureRoot = path.join(repoRoot, 'process-tree-fixture');
+      fs.mkdirSync(fixtureRoot);
+      const heartbeatFile = path.join(fixtureRoot, 'heartbeat');
+      const parentPidFile = path.join(fixtureRoot, 'parent.pid');
+      const childPidFile = path.join(fixtureRoot, 'worker.pid');
+      const killGraceMs = 150;
+      const processCleanupBoundMs = killGraceMs + 1000;
+      const unrelated = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], {
+        stdio: 'ignore',
+      });
+      let serverProcess: ChildProcess | undefined;
+      let workerPid: number | undefined;
+      const processUtils = await vi.importActual<typeof import('../process')>('../process');
+
+      const workerSource = `
+        const fs = require('node:fs');
+        const [heartbeatPath, pidPath] = process.argv.slice(1);
+        fs.writeFileSync(pidPath, String(process.pid));
+        process.on('SIGTERM', () => {});
+        setInterval(() => fs.appendFileSync(heartbeatPath, 'c'), 20);
+      `;
+      const serverSource = `
+        const fs = require('node:fs');
+        const { spawn } = require('node:child_process');
+        const [heartbeatPath, parentPidPath, childPidPath] = process.argv.slice(1);
+        spawn(process.execPath, ['-e', ${JSON.stringify(workerSource)}, heartbeatPath, childPidPath], { stdio: 'ignore' });
+        fs.writeFileSync(parentPidPath, String(process.pid));
+        process.on('SIGTERM', () => {});
+        setInterval(() => fs.appendFileSync(heartbeatPath, 'p'), 20);
+      `;
+
+      writeServersConfig(repoRoot, [{
+        name: `process-tree-${cancellationMode}`,
+        command: process.execPath,
+        args: ['-e', serverSource, heartbeatFile, parentPidFile, childPidFile],
+        transport: 'stdio',
+      }]);
+
+      mockSpawn.mockImplementation((command, args, options) => {
+        serverProcess = processUtils.spawnCommand(command, args, options);
+        return serverProcess;
+      });
+
+      const controller = new AbortController();
+      const request = executeMCPCommand(
+        `process-tree-${cancellationMode}`,
+        'tasks/list',
+        {},
+        repoRoot,
+        {
+          timeoutMs: cancellationMode === 'timeout' ? 2500 : 5000,
+          killGraceMs,
+          signal: controller.signal,
+        }
+      );
+
+      try {
+        await waitForFixtureFile(parentPidFile, 2000, serverProcess);
+        await waitForFixtureFile(childPidFile, 2000, serverProcess);
+        workerPid = Number(fs.readFileSync(childPidFile, 'utf-8'));
+        const heartbeatDeadline = Date.now() + 1000;
+        while (Date.now() < heartbeatDeadline) {
+          const heartbeat = fs.readFileSync(heartbeatFile, 'utf-8');
+          if (heartbeat.includes('p') && heartbeat.includes('c')) break;
+          await new Promise(resolve => setTimeout(resolve, 20));
+        }
+        expect(fs.readFileSync(heartbeatFile, 'utf-8')).toContain('p');
+        expect(fs.readFileSync(heartbeatFile, 'utf-8')).toContain('c');
+
+        if (cancellationMode === 'abort') {
+          controller.abort();
+        }
+
+        await expect(request).rejects.toThrow(
+          cancellationMode === 'abort' ? 'was cancelled' : 'timed out'
+        );
+        const cancellationSettledAt = Date.now();
+        await waitForHeartbeatToStop(heartbeatFile, 200, processCleanupBoundMs);
+        expect(Date.now() - cancellationSettledAt).toBeLessThanOrEqual(processCleanupBoundMs);
+
+        expect(serverProcess && (serverProcess.exitCode !== null || serverProcess.signalCode !== null)).toBe(true);
+        expect(workerPid).toBeDefined();
+        expect(isProcessRunning(workerPid!)).toBe(false);
+        expect(unrelated.exitCode).toBeNull();
+        expect(unrelated.signalCode).toBeNull();
+        expect(unrelated.pid).toBeDefined();
+        expect(isProcessRunning(unrelated.pid!)).toBe(true);
+      } finally {
+        if (serverProcess && serverProcess.exitCode === null && serverProcess.signalCode === null) {
+          terminateProcessTree(serverProcess, 'SIGKILL');
+          serverProcess.kill('SIGKILL');
+        }
+        if (workerPid !== undefined && isProcessRunning(workerPid)) {
+          try {
+            process.kill(workerPid, 'SIGKILL');
+          } catch {
+            // The fixture worker may already have exited.
+          }
+        }
+        if (unrelated.exitCode === null && unrelated.signalCode === null) {
+          unrelated.kill('SIGKILL');
+        }
+      }
+    },
+    10_000
+  );
 
   it('persists literal argv and passes it unchanged to spawnCommand', async () => {
     const repoRoot = newTempRoot();

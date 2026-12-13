@@ -10,7 +10,7 @@ import * as path from 'path';
 import * as crypto from 'crypto';
 import * as yaml from 'js-yaml';
 import { type ChildProcess } from 'child_process';
-import { spawnCommand, spawnCommandSync } from './process';
+import { spawnCommand, spawnCommandSync, terminateProcessTree } from './process';
 import { parseSkillCliCommand, parseSkillContent, validateSkillMetadata } from './skill-system';
 import {
   discoverMCPHttpTools,
@@ -534,6 +534,7 @@ async function runMCPJSONRPCRequest<T>(
     try {
       child = spawnCommand(config.command, config.args || [], {
         stdio: ['pipe', 'pipe', 'pipe'],
+        detached: process.platform !== 'win32',
         env: { ...process.env, ...configuredEnvironment.values }
       });
     } catch (error) {
@@ -548,11 +549,20 @@ async function runMCPJSONRPCRequest<T>(
     let stdoutLineBuffer = '';
     let settled = false;
     let exited = false;
+    let terminationStarted = false;
+    let cleanupCompleted = false;
     let timeoutTimer: NodeJS.Timeout | null = null;
     let forceKillTimer: NodeJS.Timeout | null = null;
     let matchedValue: T | null = null;
 
+    const absorbLateChildError = (): void => {};
+
     const cleanup = (): void => {
+      if (cleanupCompleted) {
+        return;
+      }
+      cleanupCompleted = true;
+
       if (timeoutTimer) {
         clearTimeout(timeoutTimer);
         timeoutTimer = null;
@@ -566,6 +576,7 @@ async function runMCPJSONRPCRequest<T>(
       child.stdout?.off('data', onStdoutData);
       child.stderr?.off('data', onStderrData);
       child.off('error', onError);
+      child.on('error', absorbLateChildError);
       child.off('close', onClose);
       processOptions.signal?.removeEventListener('abort', onAbort);
     };
@@ -595,27 +606,16 @@ async function runMCPJSONRPCRequest<T>(
     };
 
     const requestTermination = (): void => {
-      if (forceKillTimer) {
+      if (terminationStarted) {
         return;
       }
+      terminationStarted = true;
 
-      try {
-        child.kill('SIGTERM');
-      } catch {
-        // Best effort only; the follow-up timer will try again.
-      }
+      terminateProcessTree(child, 'SIGTERM');
 
       forceKillTimer = setTimeout(() => {
         forceKillTimer = null;
-
-        if (!exited) {
-          try {
-            child.kill('SIGKILL');
-          } catch {
-            // Best effort only.
-          }
-        }
-
+        terminateProcessTree(child, 'SIGKILL');
         cleanup();
       }, limits.killGraceMs);
     };
@@ -685,19 +685,23 @@ async function runMCPJSONRPCRequest<T>(
 
     const onError = (error: Error): void => {
       if (settled) {
-        cleanup();
+        if (!terminationStarted || child.pid === undefined) {
+          cleanup();
+        }
         return;
       }
 
       cleanup();
-      reject(createSafeProcessError(`Failed to spawn MCP server: ${error.message}`));
+      settleReject(createSafeProcessError(`Failed to spawn MCP server: ${error.message}`));
     };
 
     const onClose = (code: number | null, signal: NodeJS.Signals | null): void => {
       exited = true;
 
       if (settled) {
-        cleanup();
+        if (!terminationStarted || child.pid === undefined) {
+          cleanup();
+        }
         return;
       }
 

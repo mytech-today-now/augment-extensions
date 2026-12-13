@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-13T07:58:17.577Z",
+  "lastUpdated": "2026-12-13T08:07:03.390Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -3138,6 +3138,32 @@
       "dependencies": [
         "cross-platform/mirror-hook"
       ]
+    },
+    "mcp-process-lifecycle": {
+      "path": "openspec/specs/mcp-process-lifecycle/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-d1s2"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/process.ts",
+        "cli/src/utils/mcp-integration.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "openspec/changes/archive/2026-12-13-mcp-process-tree-cleanup/proposal.md",
+        "openspec/changes/archive/2026-12-13-mcp-process-tree-cleanup/specs/mcp-process-lifecycle/spec.md",
+        "openspec/changes/archive/2026-12-13-mcp-process-tree-cleanup/design.md",
+        "openspec/changes/archive/2026-12-13-mcp-process-tree-cleanup/tasks.md",
+        "openspec/changes/archive/2026-12-13-mcp-process-tree-cleanup/.openspec.yaml",
+        "openspec/specs/mcp-process-lifecycle/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -8623,6 +8649,33 @@
       ],
       "dependencies": [],
       "notes": "OpenSpec change archived at openspec/changes/archive/2026-12-13-mirror-crash-recovery. Capability: cross-platform/mirror-operation-recovery. Affected files are tracked in .augment/coordination.json."
+    },
+    "bd-d1s2": {
+      "title": "MCP cancellation may leave spawned descendants alive",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "mcp-process-lifecycle"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/process.ts",
+        "cli/src/utils/mcp-integration.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "openspec/changes/archive/2026-12-13-mcp-process-tree-cleanup/proposal.md",
+        "openspec/changes/archive/2026-12-13-mcp-process-tree-cleanup/specs/mcp-process-lifecycle/spec.md",
+        "openspec/changes/archive/2026-12-13-mcp-process-tree-cleanup/design.md",
+        "openspec/changes/archive/2026-12-13-mcp-process-tree-cleanup/tasks.md",
+        "openspec/changes/archive/2026-12-13-mcp-process-tree-cleanup/.openspec.yaml",
+        "openspec/specs/mcp-process-lifecycle/spec.md"
+      ],
+      "dependencies": [],
+      "notes": "OpenSpec change archived at openspec/changes/archive/2026-12-13-mcp-process-tree-cleanup. Capability: mcp-process-lifecycle. POSIX runtime validation remains unverified in this environment."
     }
   },
   "rules": {
@@ -8681,7 +8734,8 @@
           "coding-standards/azure",
           "coding-standards/google-cloud",
           "coding-standards/cordova",
-          "coding-standards/r"
+          "coding-standards/r",
+          "mcp-process-lifecycle"
         ],
         "tasks": [
           "bd-k0z6",
@@ -8689,7 +8743,8 @@
           "bd-xjv0",
           "bd-gvb6",
           "bd-4jju",
-          "bd-36ge"
+          "bd-36ge",
+          "bd-d1s2"
         ]
       },
       "priority": "medium"
@@ -8709,7 +8764,8 @@
           "coding-standards/azure",
           "coding-standards/google-cloud",
           "coding-standards/cordova",
-          "coding-standards/r"
+          "coding-standards/r",
+          "mcp-process-lifecycle"
         ],
         "tasks": [
           "bd-k0z6",
@@ -8719,7 +8775,8 @@
           "bd-2875",
           "bd-4jju",
           "bd-36ge",
-          "bd-wsjw"
+          "bd-wsjw",
+          "bd-d1s2"
         ]
       },
       "priority": "high"
@@ -8751,12 +8808,14 @@
           "cross-platform/coordination-export-block",
           "coding-standards/r",
           "terminal-manager",
-          "automatic-module-context"
+          "automatic-module-context",
+          "mcp-process-lifecycle"
         ],
         "tasks": [
           "bd-2875",
           "bd-4jju",
-          "bd-wsjw"
+          "bd-wsjw",
+          "bd-d1s2"
         ]
       },
       "priority": "high"
@@ -8823,12 +8882,14 @@
         "bd-ew6j",
         "bd-wivg",
         "bd-6q4i",
-        "bd-j0mo"
+        "bd-j0mo",
+        "bd-d1s2"
       ],
       "governedBy": [
         "terminal-manager",
         "mcp-config-integrity",
-        "mcp-wrapper-safety"
+        "mcp-wrapper-safety",
+        "mcp-process-lifecycle"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11817,7 +11878,8 @@
         "bd-l83a",
         "bd-xjmp",
         "bd-m9fh",
-        "bd-4tw1"
+        "bd-4tw1",
+        "bd-d1s2"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11884,12 +11946,14 @@
         "lifecycle-archive",
         "cross-platform/export-configuration",
         "cross-platform/export-write-safety",
-        "cross-platform/mirror-operation-recovery"
+        "cross-platform/mirror-operation-recovery",
+        "mcp-process-lifecycle"
       ],
       "rulesApplied": [
         "character-count-management.md",
         "coordination-system.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "module-development.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -12533,7 +12597,8 @@
         "bd-l83a",
         "bd-xjmp",
         "bd-m9fh",
-        "bd-4tw1"
+        "bd-4tw1",
+        "bd-d1s2"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12591,11 +12656,13 @@
         "lifecycle-archive",
         "cross-platform/export-command",
         "cross-platform/export-write-safety",
-        "cross-platform/mirror-operation-recovery"
+        "cross-platform/mirror-operation-recovery",
+        "mcp-process-lifecycle"
       ],
       "rulesApplied": [
         "coordination-system.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "module-development.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -14146,12 +14213,14 @@
         "bd-388n",
         "bd-ew6j",
         "bd-6q4i",
-        "bd-j0mo"
+        "bd-j0mo",
+        "bd-d1s2"
       ],
       "governedBy": [
         "portable-cli-process-execution",
         "mcp-config-integrity",
-        "mcp-wrapper-safety"
+        "mcp-wrapper-safety",
+        "mcp-process-lifecycle"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -14164,15 +14233,18 @@
       "modifiedBy": [
         "bd-9sta",
         "bd-in7s",
-        "bd-uf52"
+        "bd-uf52",
+        "bd-d1s2"
       ],
       "governedBy": [
         "portable-cli-process-execution",
-        "bounded-command-help-capture"
+        "bounded-command-help-capture",
+        "mcp-process-lifecycle"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/utils/vscode-editor.ts": {
@@ -25849,6 +25921,78 @@
         "cross-platform/mirror-operation-recovery"
       ],
       "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-mcp-process-tree-cleanup/proposal.md": {
+      "createdBy": "bd-d1s2",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-process-lifecycle"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-mcp-process-tree-cleanup/specs/mcp-process-lifecycle/spec.md": {
+      "createdBy": "bd-d1s2",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-process-lifecycle"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-mcp-process-tree-cleanup/design.md": {
+      "createdBy": "bd-d1s2",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-process-lifecycle"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-mcp-process-tree-cleanup/tasks.md": {
+      "createdBy": "bd-d1s2",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-process-lifecycle"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-mcp-process-tree-cleanup/.openspec.yaml": {
+      "createdBy": "bd-d1s2",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-process-lifecycle"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/mcp-process-lifecycle/spec.md": {
+      "createdBy": "bd-d1s2",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-process-lifecycle"
+      ],
+      "rulesApplied": [
+        "module-development.md",
         "no-em-dash.md",
         "coordination-system.md"
       ]

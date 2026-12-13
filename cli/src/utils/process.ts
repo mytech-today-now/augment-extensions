@@ -5,6 +5,7 @@ import {
   type SpawnSyncReturns,
   spawn as nodeSpawn
 } from 'child_process';
+import * as path from 'path';
 import crossSpawnModule from 'cross-spawn';
 
 type CrossSpawn = typeof nodeSpawn & {
@@ -87,6 +88,61 @@ export function spawnCommand(
   options: SpawnOptions = {}
 ): ChildProcess {
   return crossSpawn(command, args, { windowsHide: true, ...options });
+}
+
+export function terminateProcessTree(
+  child: ChildProcess,
+  signal: 'SIGTERM' | 'SIGKILL'
+): void {
+  const pid = child.pid;
+  const terminateDirectChild = (): void => {
+    try {
+      child.kill(signal);
+    } catch {
+      // The child may already have exited; cancellation cleanup is best effort.
+    }
+  };
+
+  if (pid === undefined) {
+    terminateDirectChild();
+    return;
+  }
+
+  if (process.platform !== 'win32') {
+    try {
+      process.kill(-pid, signal);
+    } catch {
+      terminateDirectChild();
+    }
+    return;
+  }
+
+  const systemRoot = process.env.SystemRoot || 'C:\\Windows';
+  const taskkillPath = path.join(systemRoot, 'System32', 'taskkill.exe');
+  const args = ['/PID', String(pid), '/T'];
+  if (signal === 'SIGKILL') {
+    args.push('/F');
+  }
+
+  let fallbackAttempted = false;
+  const fallbackToOwnedChild = (): void => {
+    if (fallbackAttempted) return;
+    fallbackAttempted = true;
+    terminateDirectChild();
+  };
+
+  try {
+    const treeTerminator = nodeSpawn(taskkillPath, args, {
+      stdio: 'ignore',
+      windowsHide: true,
+    });
+    treeTerminator.once('error', fallbackToOwnedChild);
+    treeTerminator.once('close', code => {
+      if (code !== 0) fallbackToOwnedChild();
+    });
+  } catch {
+    fallbackToOwnedChild();
+  }
 }
 
 export function spawnCommandSync(

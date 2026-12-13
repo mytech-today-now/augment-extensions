@@ -163,6 +163,13 @@ function resolveOutputPath(
   return adapter.exportPaths(projectRoot).single;
 }
 
+interface ExportTargetPlan {
+  adapter: ToolAdapter;
+  targetPath: string;
+  content: string;
+  writeNeeded: boolean;
+}
+
 /**
  * Main entry point for `augx export`.
  *
@@ -222,10 +229,8 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
     now: timestampFactory(),
   });
 
-  const outcomes: WriteOutcome[] = [];
-  let driftRefused = false;
-  let ioError = false;
-
+  // Plan every destination and its generated content before reading targets.
+  const plans: ExportTargetPlan[] = [];
   for (const adapter of adapters) {
     const dest = resolveOutputPath(
       adapter,
@@ -238,20 +243,37 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
       return finish(EXIT.USAGE);
     }
 
-    const fresh = aggregate(adapter, meta, modules);
+    plans.push({
+      adapter,
+      targetPath: dest,
+      content: aggregate(adapter, meta, modules),
+      writeNeeded: false,
+    });
+  }
 
+  // Preflight all targets before allowing the commit phase to write anything.
+  const outcomes: WriteOutcome[] = [];
+  let driftRefused = false;
+  let preflightIoError = false;
+
+  for (const plan of plans) {
+    const { adapter, targetPath: dest, content: fresh } = plan;
     let existing: string | null;
     try {
       existing = readExistingTarget(dest);
-    } catch (err) {
-      console.error(chalk.red(`I/O error reading ${dest}: ${(err as Error).message}`));
-      ioError = true;
+    } catch {
+      console.error(
+        chalk.red(
+          `[I/O error] Could not read ${dest}. No output files were written. Check the path and read permissions, then rerun.`
+        )
+      );
+      preflightIoError = true;
       outcomes.push({
         tool: adapter.id,
         targetPath: dest,
         bytes: 0,
         moduleCount: meta.modules.length,
-        status: 'drift-refused',
+        status: 'io-failed',
         detail: 'read failed',
       });
       continue;
@@ -304,54 +326,119 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
       continue;
     }
 
+    plan.writeNeeded = true;
+  }
+
+  if (options.dryRun) {
+    return finish(preflightIoError ? EXIT.IO : EXIT.OK);
+  }
+
+  if (preflightIoError || driftRefused) {
+    printSummary(outcomes);
+    if (preflightIoError) {
+      console.error(
+        chalk.red('[preflight] No outputs were written because at least one target could not be read.')
+      );
+      return finish(EXIT.IO);
+    }
+    return finish(EXIT.DRIFT);
+  }
+
+  // Commit only after every target passed preflight. A write failure stops
+  // later targets and reports exactly what completed, failed, or was skipped.
+  for (let index = 0; index < plans.length; index += 1) {
+    const plan = plans[index];
+    if (!plan.writeNeeded) {
+      continue;
+    }
+
     try {
-      const bytes = writeFileLF(dest, drift.newContent);
+      const bytes = writeFileLF(plan.targetPath, plan.content);
       if (options.verbose) {
-        console.log(chalk.green(`[write] ${adapter.id} -> ${dest} (${bytes} bytes)`));
+        console.log(
+          chalk.green(
+            `[write] ${plan.adapter.id} -> ${plan.targetPath} (${bytes} bytes)`
+          )
+        );
       }
       outcomes.push({
-        tool: adapter.id,
-        targetPath: dest,
+        tool: plan.adapter.id,
+        targetPath: plan.targetPath,
         bytes,
         moduleCount: meta.modules.length,
         status: 'written',
       });
-    } catch (err) {
-      console.error(chalk.red(`I/O error writing ${dest}: ${(err as Error).message}`));
-      ioError = true;
+    } catch {
+      console.error(
+        chalk.red(
+          `[I/O error] Could not write ${plan.targetPath}. This target may contain partial output.`
+        )
+      );
       outcomes.push({
-        tool: adapter.id,
-        targetPath: dest,
+        tool: plan.adapter.id,
+        targetPath: plan.targetPath,
         bytes: 0,
         moduleCount: meta.modules.length,
-        status: 'drift-refused',
+        status: 'io-failed',
         detail: 'write failed',
       });
+      printPartialWriteReport(plans, index, outcomes);
+      printSummary(outcomes);
+      return finish(EXIT.IO);
     }
   }
 
-  if (!options.dryRun) {
-    printSummary(outcomes);
-  }
-  if (ioError) {
-    return finish(EXIT.IO);
-  }
-  if (driftRefused) {
-    return finish(EXIT.DRIFT);
-  }
+  printSummary(outcomes);
   return finish(EXIT.OK);
+}
+
+function printPartialWriteReport(
+  plans: ExportTargetPlan[],
+  failedIndex: number,
+  outcomes: WriteOutcome[]
+): void {
+  const completedPaths = outcomes
+    .filter((outcome) => outcome.status === 'written')
+    .map((outcome) => outcome.targetPath);
+  const unprocessedPaths = plans
+    .slice(failedIndex + 1)
+    .filter((plan) => plan.writeNeeded)
+    .map((plan) => plan.targetPath);
+
+  console.error(chalk.yellow('\nPartial export report:'));
+  console.error(
+    chalk.yellow(
+      `  Completed: ${completedPaths.length > 0 ? completedPaths.join(', ') : 'none'}`
+    )
+  );
+  console.error(chalk.yellow(`  Failed and possibly partial: ${plans[failedIndex].targetPath}`));
+  console.error(
+    chalk.yellow(
+      `  Not attempted: ${unprocessedPaths.length > 0 ? unprocessedPaths.join(', ') : 'none'}`
+    )
+  );
+  console.error(
+    chalk.yellow(
+      '  Recovery: Inspect and preserve any needed content from the failed target, fix its path or write permissions, then rerun the same export command. Use --force only after reviewing and saving content from a target that is now refused as drift.'
+    )
+  );
 }
 
 function printSummary(outcomes: WriteOutcome[]): void {
   const written = outcomes.filter((o) => o.status === 'written').length;
   const noop = outcomes.filter((o) => o.status === 'noop').length;
   const drift = outcomes.filter((o) => o.status === 'drift-refused').length;
-  if (written + noop + drift === 0) {
+  const ioFailed = outcomes.filter((o) => o.status === 'io-failed').length;
+  if (written + noop + drift + ioFailed === 0) {
     return;
   }
+  const ioSummary =
+    ioFailed > 0
+      ? `, ${ioFailed} I/O failure${ioFailed === 1 ? '' : 's'}`
+      : '';
   console.log(
     chalk.gray(
-      `\nExport summary: ${written} written, ${noop} unchanged, ${drift} refused.`
+      `\nExport summary: ${written} written, ${noop} unchanged, ${drift} refused${ioSummary}.`
     )
   );
 }

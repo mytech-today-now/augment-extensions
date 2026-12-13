@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-13T06:36:37.240Z",
+  "lastUpdated": "2026-12-13T07:03:17.897Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -827,7 +827,8 @@
         "bd-xplat2-4",
         "bd-xplat2-5",
         "bd-xplat2-6",
-        "bd-5gim"
+        "bd-5gim",
+        "bd-xjmp"
       ],
       "relatedRules": [
         "module-development.md",
@@ -839,7 +840,10 @@
         "cli/src/commands/export.ts",
         "cli/src/lib/export-runner.ts",
         "cli/src/lib/source-hash.ts",
-        "cli/src/cli.ts"
+        "cli/src/cli.ts",
+        ".beads/issues.jsonl",
+        "tests/export-preflight.test.ts",
+        "openspec/changes/archive/2026-12-13-issue-11-export-preflight/**"
       ],
       "dependencies": [
         "cross-platform/coordination-export-block"
@@ -3068,6 +3072,27 @@
         "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/tasks.md"
       ],
       "dependencies": []
+    },
+    "cross-platform/export-write-safety": {
+      "path": "openspec/specs/cross-platform/export-write-safety/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-xjmp"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        "cli/src/commands/export.ts",
+        "cli/src/lib/export-runner.ts",
+        "tests/export-preflight.test.ts",
+        "openspec/specs/cross-platform/export-write-safety/spec.md",
+        "openspec/changes/archive/2026-12-13-issue-11-export-preflight/**"
+      ],
+      "dependencies": [
+        "cross-platform/export-command"
+      ]
     }
   },
   "tasks": {
@@ -8475,6 +8500,32 @@
         "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/tasks.md"
       ],
       "dependencies": []
+    },
+    "bd-xjmp": {
+      "title": "Target-all export can write earlier files before a later refusal",
+      "status": "closed",
+      "relatedSpecs": [
+        "cross-platform/export-command",
+        "cross-platform/export-write-safety"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/export.ts",
+        "cli/src/lib/export-runner.ts",
+        "tests/export-preflight.test.ts",
+        "openspec/specs/cross-platform/export-write-safety/spec.md",
+        "openspec/changes/archive/2026-12-13-issue-11-export-preflight/.openspec.yaml",
+        "openspec/changes/archive/2026-12-13-issue-11-export-preflight/proposal.md",
+        "openspec/changes/archive/2026-12-13-issue-11-export-preflight/design.md",
+        "openspec/changes/archive/2026-12-13-issue-11-export-preflight/tasks.md",
+        "openspec/changes/archive/2026-12-13-issue-11-export-preflight/specs/cross-platform/export-write-safety/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -11666,7 +11717,8 @@
         "bd-l9j5",
         "bd-gyyv",
         "bd-j0mo",
-        "bd-l83a"
+        "bd-l83a",
+        "bd-xjmp"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11730,7 +11782,8 @@
         "require-secure-remote-mcp-http",
         "add-nodejs-coding-standards",
         "beads-init-readiness",
-        "lifecycle-archive"
+        "lifecycle-archive",
+        "cross-platform/export-configuration"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -11925,9 +11978,12 @@
     },
     "cli/src/commands/export.ts": {
       "createdBy": "bd-xplat2-5",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-xjmp"
+      ],
       "governedBy": [
-        "cross-platform/export-command"
+        "cross-platform/export-command",
+        "cross-platform/export-write-safety"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -11997,11 +12053,13 @@
       "createdBy": "bd-xplat2-5",
       "modifiedBy": [
         "bd-xplat2-6",
-        "bd-xplat4-2"
+        "bd-xplat4-2",
+        "bd-xjmp"
       ],
       "governedBy": [
         "cross-platform/export-command",
-        "cross-platform/mcp-template"
+        "cross-platform/mcp-template",
+        "cross-platform/export-write-safety"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12367,7 +12425,8 @@
         "bd-l9j5",
         "bd-gyyv",
         "bd-j0mo",
-        "bd-l83a"
+        "bd-l83a",
+        "bd-xjmp"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12422,7 +12481,8 @@
         "require-secure-remote-mcp-http",
         "add-nodejs-coding-standards",
         "beads-init-readiness",
-        "lifecycle-archive"
+        "lifecycle-archive",
+        "cross-platform/export-command"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -25454,6 +25514,77 @@
       "modifiedBy": [],
       "governedBy": [
         "lifecycle-archive"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "tests/export-preflight.test.ts": {
+      "createdBy": "bd-xjmp",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-command",
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/specs/cross-platform/export-write-safety/spec.md": {
+      "createdBy": "bd-xjmp",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-issue-11-export-preflight/.openspec.yaml": {
+      "createdBy": "bd-xjmp",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-issue-11-export-preflight/proposal.md": {
+      "createdBy": "bd-xjmp",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-issue-11-export-preflight/design.md": {
+      "createdBy": "bd-xjmp",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-issue-11-export-preflight/tasks.md": {
+      "createdBy": "bd-xjmp",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-issue-11-export-preflight/specs/cross-platform/export-write-safety/spec.md": {
+      "createdBy": "bd-xjmp",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
       ],
       "rulesApplied": [
         "no-em-dash.md"

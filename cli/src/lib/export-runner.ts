@@ -42,7 +42,7 @@ export interface WriteOutcome {
   targetPath: string;
   bytes: number;
   moduleCount: number;
-  status: 'written' | 'noop' | 'dry-run' | 'drift-refused';
+  status: 'written' | 'noop' | 'dry-run' | 'drift-refused' | 'io-failed';
   detail?: string;
 }
 

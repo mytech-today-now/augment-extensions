@@ -155,6 +155,14 @@ interface MCPConfigDocument {
   servers: MCPServerConfig[];
 }
 
+interface MCPConfigPaths {
+  projectRoot: string;
+  projectRootRealPath: string;
+  configDir: string;
+  configFile: string;
+  displayConfigFile: string;
+}
+
 export class MCPConfigReadError extends Error {
   constructor(configFile?: string) {
     super(configFile
@@ -168,7 +176,9 @@ export class MCPConfigWriteError extends Error {
   constructor(stage: string, configFile?: string) {
     const location = configFile ? ` at ${configFile}` : '';
     const recovery = configFile
-      ? ` Check the file and directory permissions and available storage at ${configFile}, then retry.`
+      ? stage === 'configuration path validation'
+        ? ` Inspect ${configFile} and ensure its parent directories resolve within the selected project. Remove or retarget escaping symlinks or junctions, and use a regular file for servers.json before retrying.`
+        : ` Check the file and directory permissions and available storage at ${configFile}, then retry.`
       : '';
     super(`MCP configuration could not be saved during ${stage}${location}; no changes were saved.${recovery}`);
     this.name = 'MCPConfigWriteError';
@@ -838,6 +848,86 @@ function hasErrorCode(error: unknown, code: string): boolean {
   );
 }
 
+function prepareMCPConfigPaths(repoRoot?: string): MCPConfigPaths {
+  const projectRoot = path.resolve(repoRoot ?? process.cwd());
+  const displayConfigFile = path.resolve(getMCPConfigDir(repoRoot), 'servers.json');
+
+  try {
+    const projectRootRealPath = fs.realpathSync(projectRoot);
+    if (!fs.statSync(projectRootRealPath).isDirectory()) {
+      throw new Error('Selected project root is not a directory');
+    }
+
+    let configDir = projectRootRealPath;
+    for (const segment of ['.augment', 'mcp']) {
+      const componentPath = path.join(configDir, segment);
+      let componentStats: fs.Stats;
+
+      try {
+        componentStats = fs.lstatSync(componentPath);
+      } catch (error) {
+        if (!hasErrorCode(error, 'ENOENT')) throw error;
+        try {
+          fs.mkdirSync(componentPath);
+        } catch (mkdirError) {
+          if (!hasErrorCode(mkdirError, 'EEXIST')) throw mkdirError;
+        }
+        componentStats = fs.lstatSync(componentPath);
+      }
+
+      const resolvedComponentPath = fs.realpathSync(componentPath);
+      const targetStats = componentStats.isSymbolicLink()
+        ? fs.statSync(componentPath)
+        : componentStats;
+      if (
+        !targetStats.isDirectory()
+        || !isPathWithinRoot(projectRootRealPath, resolvedComponentPath)
+      ) {
+        throw new Error('MCP configuration directory escapes the selected project');
+      }
+
+      configDir = resolvedComponentPath;
+    }
+
+    return {
+      projectRoot,
+      projectRootRealPath,
+      configDir,
+      configFile: path.join(configDir, 'servers.json'),
+      displayConfigFile,
+    };
+  } catch {
+    throw new MCPConfigWriteError('configuration path validation', displayConfigFile);
+  }
+}
+
+function validateMCPConfigPaths(paths: MCPConfigPaths): MCPConfigPaths {
+  try {
+    const projectRootRealPath = fs.realpathSync(paths.projectRoot);
+    const configDir = fs.realpathSync(paths.configDir);
+    if (
+      !fs.statSync(projectRootRealPath).isDirectory()
+      || !fs.statSync(configDir).isDirectory()
+      || !isPathWithinRoot(projectRootRealPath, configDir)
+    ) {
+      throw new Error('MCP configuration directory escapes the selected project');
+    }
+
+    const configFile = path.join(configDir, 'servers.json');
+    try {
+      if (fs.lstatSync(configFile).isSymbolicLink()) {
+        throw new Error('MCP configuration destination is a symbolic link');
+      }
+    } catch (error) {
+      if (!hasErrorCode(error, 'ENOENT')) throw error;
+    }
+
+    return { ...paths, projectRootRealPath, configDir, configFile };
+  } catch {
+    throw new MCPConfigWriteError('configuration path validation', paths.displayConfigFile);
+  }
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -903,8 +993,8 @@ function isMCPConfigDocument(value: unknown): value is MCPConfigDocument {
   );
 }
 
-function readMCPConfigDocument(repoRoot?: string): MCPConfigDocument {
-  const configFile = path.join(getMCPConfigDir(repoRoot), 'servers.json');
+function readMCPConfigDocument(repoRoot?: string, configDir = getMCPConfigDir(repoRoot)): MCPConfigDocument {
+  const configFile = path.join(configDir, 'servers.json');
   let content: string;
 
   try {
@@ -946,33 +1036,35 @@ export function saveMCPConfigs(
   repoRoot?: string,
   existingDocument?: MCPConfigDocument
 ): void {
-  const configDir = getMCPConfigDir(repoRoot);
-  const configFile = path.join(configDir, 'servers.json');
-  const document = existingDocument ?? readMCPConfigDocument(repoRoot);
+  const paths = validateMCPConfigPaths(prepareMCPConfigPaths(repoRoot));
+  const document = existingDocument ?? readMCPConfigDocument(repoRoot, paths.configDir);
+  saveMCPConfigsAtPath(configs, paths, document);
+}
+
+function saveMCPConfigsAtPath(
+  configs: MCPServerConfig[],
+  initialPaths: MCPConfigPaths,
+  document: MCPConfigDocument
+): void {
+  const paths = validateMCPConfigPaths(initialPaths);
+  if (
+    !isPathWithinRoot(initialPaths.configDir, paths.configDir)
+    || !isPathWithinRoot(paths.configDir, initialPaths.configDir)
+  ) {
+    throw new MCPConfigWriteError('configuration path validation', paths.displayConfigFile);
+  }
+
+  const { configDir, configFile, displayConfigFile } = paths;
   const nextDocument = { ...document, servers: configs };
   if (!isMCPConfigDocument(nextDocument)) {
-    throw new MCPConfigWriteError('configuration validation', configFile);
+    throw new MCPConfigWriteError('configuration validation', displayConfigFile);
   }
 
   let serialized: string;
   try {
     serialized = JSON.stringify(nextDocument, null, 2);
   } catch {
-    throw new MCPConfigWriteError('configuration serialization', configFile);
-  }
-
-  try {
-    fs.mkdirSync(configDir, { recursive: true });
-  } catch {
-    throw new MCPConfigWriteError('configuration directory creation', configFile);
-  }
-
-  try {
-    fs.statSync(configFile);
-  } catch (error) {
-    if (!hasErrorCode(error, 'ENOENT')) {
-      throw new MCPConfigWriteError('destination metadata read', configFile);
-    }
+    throw new MCPConfigWriteError('configuration serialization', displayConfigFile);
   }
 
   // MCP configuration may contain legacy literal values, so every replacement
@@ -993,15 +1085,25 @@ export function saveMCPConfigs(
       mode: fileMode,
     });
 
+    failureStage = 'configuration path validation';
+    const pathsBeforeRename = validateMCPConfigPaths(paths);
+    if (
+      !isPathWithinRoot(configDir, pathsBeforeRename.configDir)
+      || !isPathWithinRoot(pathsBeforeRename.configDir, configDir)
+    ) {
+      throw new MCPConfigWriteError('configuration path validation', displayConfigFile);
+    }
+
     failureStage = 'atomic rename';
-    fs.renameSync(temporaryFile, configFile);
-  } catch {
+    fs.renameSync(temporaryFile, pathsBeforeRename.configFile);
+  } catch (error) {
     try {
       fs.unlinkSync(temporaryFile);
     } catch {
       // Best-effort cleanup; the original configuration has not been replaced.
     }
-    throw new MCPConfigWriteError(failureStage, configFile);
+    if (error instanceof MCPConfigWriteError) throw error;
+    throw new MCPConfigWriteError(failureStage, displayConfigFile);
   }
 }
 
@@ -1088,15 +1190,17 @@ function tryCreateMCPConfigLock(
   }
 }
 
-function acquireMCPConfigLock(configFile: string): () => void {
-  const lockPath = `${configFile}.lock`;
-  try {
-    fs.mkdirSync(path.dirname(configFile), { recursive: true });
-  } catch {
-    throw new MCPConfigLockError(
-      `Could not prepare the MCP configuration lock for ${configFile} at ${lockPath}. Check the project directory permissions and retry.`
-    );
+function acquireMCPConfigLock(initialPaths: MCPConfigPaths): { release: () => void; paths: MCPConfigPaths } {
+  const paths = validateMCPConfigPaths(initialPaths);
+  if (
+    !isPathWithinRoot(initialPaths.configDir, paths.configDir)
+    || !isPathWithinRoot(paths.configDir, initialPaths.configDir)
+  ) {
+    throw new MCPConfigWriteError('configuration path validation', paths.displayConfigFile);
   }
+
+  const { configFile } = paths;
+  const lockPath = `${configFile}.lock`;
 
   const owner: MCPConfigLockOwner = {
     pid: process.pid,
@@ -1108,7 +1212,7 @@ function acquireMCPConfigLock(configFile: string): () => void {
 
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
     const release = tryCreateMCPConfigLock(configFile, lockPath, owner);
-    if (release) return release;
+    if (release) return { release, paths };
     if (Date.now() >= deadline) break;
     Atomics.wait(MCP_CONFIG_LOCK_WAIT, 0, 0, MCP_CONFIG_LOCK_RETRY_MS);
   }
@@ -1124,13 +1228,13 @@ function mutateMCPConfig<T>(
   repoRoot: string | undefined,
   mutate: (document: MCPConfigDocument) => { changed: boolean; result: T }
 ): T {
-  const configFile = path.resolve(getMCPConfigDir(repoRoot), 'servers.json');
-  const release = acquireMCPConfigLock(configFile);
+  const initialPaths = prepareMCPConfigPaths(repoRoot);
+  const { release, paths } = acquireMCPConfigLock(initialPaths);
   try {
-    const document = readMCPConfigDocument(repoRoot);
+    const document = readMCPConfigDocument(repoRoot, paths.configDir);
     const mutation = mutate(document);
     if (mutation.changed) {
-      saveMCPConfigs(document.servers, repoRoot, document);
+      saveMCPConfigsAtPath(document.servers, paths, document);
     }
     return mutation.result;
   } finally {

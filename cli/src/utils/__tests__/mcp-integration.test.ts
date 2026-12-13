@@ -14,6 +14,7 @@ import {
   removeMCPServer,
   resolveMCPWrapperTarget,
   MCP_CONFIG_READ_FAILURE_MESSAGE,
+  MCPConfigWriteError,
   MCP_HTTP_ENDPOINT_INVALID_MESSAGE,
   MCP_WRAPPER_UNREPRESENTABLE_NAME_MESSAGE,
   UNSUPPORTED_MCP_TRANSPORT_MESSAGE,
@@ -452,6 +453,19 @@ describe('MCP integration transport handling', () => {
       });
     }
 
+    function expectPathWriteRejected(run: () => void, configFile: string): void {
+      let thrown: unknown;
+      try {
+        run();
+      } catch (error) {
+        thrown = error;
+      }
+      expect(thrown).toBeInstanceOf(MCPConfigWriteError);
+      expect((thrown as Error).message).toContain(configFile);
+      expect((thrown as Error).message).toContain('selected project');
+      expect((thrown as Error).message).not.toContain('Error:');
+    }
+
     it.each(['add', 'remove'] as const)(
       'rejects truncated JSON during %s without writing or exposing configuration values',
       (operation) => {
@@ -584,6 +598,143 @@ describe('MCP integration transport handling', () => {
       expect(saved.servers).toEqual([{ name: 'first', command: 'node', transport: 'stdio' }]);
       expect(path.dirname(temporaryFile)).toBe(path.dirname(configFile));
       expect(destinationFile).toBe(configFile);
+    });
+
+    it.each(['.augment', path.join('.augment', 'mcp')])(
+      'rejects an escaping MCP parent link at %s before creating external files',
+      (relativeLinkPath) => {
+        const repoRoot = newTempRoot();
+        const externalRoot = createTempRoot();
+        tempRoots.push(externalRoot);
+        const linkPath = path.join(repoRoot, relativeLinkPath);
+        fs.mkdirSync(path.dirname(linkPath), { recursive: true });
+        fs.symlinkSync(externalRoot, linkPath, process.platform === 'win32' ? 'junction' : 'dir');
+        const configFile = path.join(repoRoot, '.augment', 'mcp', 'servers.json');
+
+        expectPathWriteRejected(() => addMCPServer(
+          { name: 'outside', command: 'node', transport: 'stdio' },
+          repoRoot
+        ), configFile);
+
+        expect(fs.readdirSync(externalRoot)).toEqual([]);
+        expect(fs.existsSync(configFile)).toBe(false);
+      }
+    );
+
+    it('rejects remove through an escaping .augment/mcp link before creating external files', () => {
+      const repoRoot = newTempRoot();
+      const externalRoot = createTempRoot();
+      tempRoots.push(externalRoot);
+      const augmentDir = path.join(repoRoot, '.augment');
+      fs.mkdirSync(augmentDir);
+      const linkedMcpDir = path.join(augmentDir, 'mcp');
+      fs.symlinkSync(externalRoot, linkedMcpDir, process.platform === 'win32' ? 'junction' : 'dir');
+      const configFile = path.join(linkedMcpDir, 'servers.json');
+
+      expectPathWriteRejected(() => removeMCPServer('outside', repoRoot), configFile);
+
+      expect(fs.readdirSync(externalRoot)).toEqual([]);
+      expect(fs.existsSync(configFile)).toBe(false);
+    });
+
+    it.skipIf(process.platform === 'win32')('rejects a destination symlink without reading or changing its external target', () => {
+      const repoRoot = newTempRoot();
+      const externalRoot = createTempRoot();
+      tempRoots.push(externalRoot);
+      const configDir = path.join(repoRoot, '.augment', 'mcp');
+      fs.mkdirSync(configDir, { recursive: true });
+      const configFile = path.join(configDir, 'servers.json');
+      const externalConfig = path.join(externalRoot, 'servers.json');
+      const externalBytes = '{"servers":[],"outside":"preserve"}';
+      fs.writeFileSync(externalConfig, externalBytes, 'utf-8');
+      fs.symlinkSync(externalConfig, configFile, 'file');
+
+      expectPathWriteRejected(() => addMCPServer(
+        { name: 'outside', command: 'node', transport: 'stdio' },
+        repoRoot
+      ), configFile);
+
+      expect(fs.readFileSync(externalConfig, 'utf-8')).toBe(externalBytes);
+      expect(fs.lstatSync(configFile).isSymbolicLink()).toBe(true);
+      expect(fs.readdirSync(configDir)).toEqual(['servers.json']);
+      expect(fs.readdirSync(externalRoot)).toEqual(['servers.json']);
+    });
+
+    it.skipIf(process.platform === 'win32')('rejects a dangling destination symlink without creating its target', () => {
+      const repoRoot = newTempRoot();
+      const externalRoot = createTempRoot();
+      tempRoots.push(externalRoot);
+      const configDir = path.join(repoRoot, '.augment', 'mcp');
+      fs.mkdirSync(configDir, { recursive: true });
+      const configFile = path.join(configDir, 'servers.json');
+      const missingTarget = path.join(externalRoot, 'missing-servers.json');
+      fs.symlinkSync(missingTarget, configFile, 'file');
+
+      expectPathWriteRejected(() => addMCPServer(
+        { name: 'outside', command: 'node', transport: 'stdio' },
+        repoRoot
+      ), configFile);
+
+      expect(fs.existsSync(missingTarget)).toBe(false);
+      expect(fs.lstatSync(configFile).isSymbolicLink()).toBe(true);
+      expect(fs.readdirSync(configDir)).toEqual(['servers.json']);
+      expect(fs.readdirSync(externalRoot)).toEqual([]);
+    });
+
+    it.skipIf(process.platform !== 'win32')('rejects an escaping Windows junction before creating external files', () => {
+      const repoRoot = newTempRoot();
+      const externalRoot = createTempRoot();
+      tempRoots.push(externalRoot);
+      const augmentDir = path.join(repoRoot, '.augment');
+      fs.symlinkSync(externalRoot, augmentDir, 'junction');
+      const configFile = path.join(augmentDir, 'mcp', 'servers.json');
+
+      expectPathWriteRejected(() => addMCPServer(
+        { name: 'outside', command: 'node', transport: 'stdio' },
+        repoRoot
+      ), configFile);
+
+      expect(fs.readdirSync(externalRoot)).toEqual([]);
+      expect(fs.existsSync(configFile)).toBe(false);
+    });
+
+    it.skipIf(process.platform !== 'win32')('rejects a destination junction without creating external files', () => {
+      const repoRoot = newTempRoot();
+      const externalRoot = createTempRoot();
+      tempRoots.push(externalRoot);
+      const configDir = path.join(repoRoot, '.augment', 'mcp');
+      fs.mkdirSync(configDir, { recursive: true });
+      const configFile = path.join(configDir, 'servers.json');
+      fs.symlinkSync(externalRoot, configFile, 'junction');
+
+      expectPathWriteRejected(() => addMCPServer(
+        { name: 'outside', command: 'node', transport: 'stdio' },
+        repoRoot
+      ), configFile);
+
+      expect(fs.readdirSync(externalRoot)).toEqual([]);
+      expect(fs.lstatSync(configFile).isSymbolicLink()).toBe(true);
+      expect(fs.readdirSync(configDir)).toEqual(['servers.json']);
+    });
+
+    it.skipIf(process.platform !== 'win32')('rejects a dangling destination junction without recreating its target', () => {
+      const repoRoot = newTempRoot();
+      const externalRoot = createTempRoot();
+      tempRoots.push(externalRoot);
+      const configDir = path.join(repoRoot, '.augment', 'mcp');
+      fs.mkdirSync(configDir, { recursive: true });
+      const configFile = path.join(configDir, 'servers.json');
+      fs.symlinkSync(externalRoot, configFile, 'junction');
+      fs.rmdirSync(externalRoot);
+
+      expectPathWriteRejected(() => addMCPServer(
+        { name: 'outside', command: 'node', transport: 'stdio' },
+        repoRoot
+      ), configFile);
+
+      expect(fs.existsSync(externalRoot)).toBe(false);
+      expect(fs.lstatSync(configFile).isSymbolicLink()).toBe(true);
+      expect(fs.readdirSync(configDir)).toEqual(['servers.json']);
     });
 
     it('preserves remaining servers and top-level fields when removing a server', () => {

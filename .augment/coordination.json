@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-13T03:24:15.950Z",
+  "lastUpdated": "2026-12-13T04:20:30.873Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -1261,7 +1261,8 @@
         "bd-388n",
         "bd-wivg",
         "bd-nrnb",
-        "bd-6q4i"
+        "bd-6q4i",
+        "bd-j0mo"
       ],
       "relatedRules": [
         "no-em-dash.md",
@@ -1302,7 +1303,13 @@
         "openspec/changes/serialize-mcp-server-config-mutations/specs/mcp-config-integrity/spec.md",
         "openspec/changes/serialize-mcp-server-config-mutations/design.md",
         "openspec/changes/serialize-mcp-server-config-mutations/tasks.md",
-        "openspec/changes/serialize-mcp-server-config-mutations/.openspec.yaml"
+        "openspec/changes/serialize-mcp-server-config-mutations/.openspec.yaml",
+        "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/.openspec.yaml",
+        "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/README.md",
+        "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/proposal.md",
+        "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/specs/mcp-config-integrity/spec.md",
+        "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/design.md",
+        "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/tasks.md"
       ],
       "dependencies": []
     },
@@ -8322,6 +8329,31 @@
         "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/specs/coordination-manifest-persistence/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-j0mo": {
+      "title": "MCP config writes can follow a symlink outside the project",
+      "status": "closed",
+      "relatedSpecs": [
+        "mcp-config-integrity"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "cli/src/utils/mcp-integration.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "openspec/specs/mcp-config-integrity/spec.md",
+        "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/.openspec.yaml",
+        "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/README.md",
+        "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/proposal.md",
+        "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/specs/mcp-config-integrity/spec.md",
+        "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/design.md",
+        "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/tasks.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -8521,7 +8553,8 @@
         "bd-388n",
         "bd-ew6j",
         "bd-wivg",
-        "bd-6q4i"
+        "bd-6q4i",
+        "bd-j0mo"
       ],
       "governedBy": [
         "terminal-manager",
@@ -8531,7 +8564,8 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/csharp/rules/testing-and-tooling.md": {
@@ -11509,7 +11543,8 @@
         "bd-6q4i",
         "bd-wk70",
         "bd-l9j5",
-        "bd-gyyv"
+        "bd-gyyv",
+        "bd-j0mo"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11576,7 +11611,8 @@
       ],
       "rulesApplied": [
         "character-count-management.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "no-em-dash.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -12206,7 +12242,8 @@
         "bd-6q4i",
         "bd-wk70",
         "bd-l9j5",
-        "bd-gyyv"
+        "bd-gyyv",
+        "bd-j0mo"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12263,7 +12300,8 @@
         "beads-init-readiness"
       ],
       "rulesApplied": [
-        "coordination-system.md"
+        "coordination-system.md",
+        "no-em-dash.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -13813,7 +13851,8 @@
         "bd-9sta",
         "bd-388n",
         "bd-ew6j",
-        "bd-6q4i"
+        "bd-6q4i",
+        "bd-j0mo"
       ],
       "governedBy": [
         "portable-cli-process-execution",
@@ -13822,7 +13861,8 @@
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/utils/process.ts": {
@@ -15528,7 +15568,8 @@
       "createdBy": "bd-388n",
       "modifiedBy": [
         "bd-388n",
-        "bd-wivg"
+        "bd-wivg",
+        "bd-j0mo"
       ],
       "governedBy": [
         "mcp-config-integrity"
@@ -25134,6 +25175,72 @@
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/.openspec.yaml": {
+      "createdBy": "bd-j0mo",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/README.md": {
+      "createdBy": "bd-j0mo",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/proposal.md": {
+      "createdBy": "bd-j0mo",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/specs/mcp-config-integrity/spec.md": {
+      "createdBy": "bd-j0mo",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/design.md": {
+      "createdBy": "bd-j0mo",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/tasks.md": {
+      "createdBy": "bd-j0mo",
+      "modifiedBy": [],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     }

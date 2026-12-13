@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-13T18:37:15Z",
+  "lastUpdated": "2026-12-13T19:07:28Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -8819,6 +8819,45 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-ffxx": {
+      "dependencies": [],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "modules.md",
+        "cli/MODULES.md",
+        "augment-extensions/domain-rules/pricing/CHANGELOG.md",
+        "augment-extensions/domain-rules/pricing/README.md",
+        "augment-extensions/domain-rules/pricing/examples/discount-policy.md",
+        "augment-extensions/domain-rules/pricing/examples/packaging-matrix.md",
+        "augment-extensions/domain-rules/pricing/examples/price-test-design.md",
+        "augment-extensions/domain-rules/pricing/examples/pricing-model-comparison.md",
+        "augment-extensions/domain-rules/pricing/examples/pricing-schema.json",
+        "augment-extensions/domain-rules/pricing/examples/value-metric-definition.md",
+        "augment-extensions/domain-rules/pricing/module.json",
+        "augment-extensions/domain-rules/pricing/rules/00-universal-pricing-standards.md",
+        "augment-extensions/domain-rules/pricing/rules/01-pricing-strategy-and-philosophy.md",
+        "augment-extensions/domain-rules/pricing/rules/02-pricing-models-and-structures.md",
+        "augment-extensions/domain-rules/pricing/rules/03-value-metrics-and-packaging.md",
+        "augment-extensions/domain-rules/pricing/rules/04-competitive-and-market-pricing.md",
+        "augment-extensions/domain-rules/pricing/rules/05-discounting-and-promotional-rules.md",
+        "augment-extensions/domain-rules/pricing/rules/06-pricing-psychology-and-perception.md",
+        "augment-extensions/domain-rules/pricing/rules/07-price-experimentation-and-testing.md",
+        "augment-extensions/domain-rules/pricing/rules/08-pricing-operations-and-governance.md",
+        "augment-extensions/domain-rules/pricing/rules/09-metrics-and-performance-measurement.md",
+        "augment-extensions/domain-rules/pricing/rules/10-ethics-compliance-and-transparency.md"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "relatedSpecs": [],
+      "status": "closed",
+      "title": "Add pricing-only domain-rules module"
     }
   },
   "rules": {
@@ -12026,7 +12065,8 @@
         "bd-a984",
         "bd-sdd1",
         "bd-u969",
-        "bd-fx4f"
+        "bd-fx4f",
+        "bd-ffxx"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12752,7 +12792,8 @@
         "bd-a984",
         "bd-sdd1",
         "bd-u969",
-        "bd-fx4f"
+        "bd-fx4f",
+        "bd-ffxx"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13679,7 +13720,8 @@
         "bd-vhe3",
         "bd-owd6",
         "bd-lvjw",
-        "bd-u969"
+        "bd-u969",
+        "bd-ffxx"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13758,7 +13800,8 @@
         "bd-vhe3",
         "bd-owd6",
         "bd-lvjw",
-        "bd-u969"
+        "bd-u969",
+        "bd-ffxx"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -14285,7 +14328,8 @@
         "bd-vkik",
         "bd-vhe3",
         "bd-owd6",
-        "bd-u969"
+        "bd-u969",
+        "bd-ffxx"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -26494,6 +26538,186 @@
       "createdBy": "bd-u969",
       "modifiedBy": [],
       "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/CHANGELOG.md": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/README.md": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/examples/discount-policy.md": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/examples/packaging-matrix.md": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/examples/price-test-design.md": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/examples/pricing-model-comparison.md": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/examples/pricing-schema.json": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/examples/value-metric-definition.md": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/module.json": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/rules/00-universal-pricing-standards.md": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/rules/01-pricing-strategy-and-philosophy.md": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/rules/02-pricing-models-and-structures.md": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/rules/03-value-metrics-and-packaging.md": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/rules/04-competitive-and-market-pricing.md": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/rules/05-discounting-and-promotional-rules.md": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/rules/06-pricing-psychology-and-perception.md": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/rules/07-price-experimentation-and-testing.md": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/rules/08-pricing-operations-and-governance.md": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/rules/09-metrics-and-performance-measurement.md": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/pricing/rules/10-ethics-compliance-and-transparency.md": {
+      "createdBy": "bd-ffxx",
+      "governedBy": [],
+      "modifiedBy": [],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md"

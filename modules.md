@@ -1019,6 +1019,24 @@ augx link domain-rules/seo-sales-marketing
 augx link domain-rules/sales
 ```
 
+### Pricing Standards
+- **Module**: `domain-rules/pricing`
+- **Version**: 1.0.0
+- **Character Count**: 49,911
+- **Description**: Pricing-only guidance for strategy, models, value metrics, packaging, price comparisons, discounts, experimentation, operations, measurement, and transparency. Marketing and sales guidance are out of scope.
+- **Contents**:
+  - Pricing strategy and model selection
+  - Billing units, packaging, and entitlements
+  - Competitive price evidence and discount governance
+  - Ethical price presentation and controlled experiments
+  - Pricing operations, metrics, and compliance transparency
+  - 5 reusable Markdown templates and a JSON pricing schema
+
+**Usage**:
+```bash
+augx link domain-rules/pricing
+```
+
 ### Software Architecture Design
 - **Module**: `domain-rules/software-architecture`
 - **Version**: 1.0.0
@@ -1363,11 +1381,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 75
-- **Coding Standards**: 40
-- **Domain Rules**: 24
+- **Total Modules**: 76
+- **Coding Standards**: 41
+- **Domain Rules**: 25
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~7,041,073
+- **Total Character Count**: ~7,090,984

@@ -996,6 +996,29 @@ augx link domain-rules/design/color/themes/tokyo-night
 augx link domain-rules/mcp
 ```
 
+### Pricing Standards
+- **Module**: `domain-rules/pricing`
+- **Version**: 1.0.0
+- **Character Count**: ~49,911
+- **Description**: Pricing-only guidance for strategy, models, value metrics, packaging, discounts, experiments, governance, measurement, and transparency. Marketing and sales are out of scope.
+- **Contents**:
+  - 00 universal pricing standards
+  - 01 pricing strategy and philosophy
+  - 02 pricing models and structures
+  - 03 value metrics and packaging
+  - 04 competitive and market pricing
+  - 05 discounting and promotional rules
+  - 06 pricing psychology and perception
+  - 07 price experimentation and testing
+  - 08 pricing operations and governance
+  - 09 metrics and performance measurement
+  - 10 ethics compliance and transparency
+
+**Usage**:
+```bash
+augx link domain-rules/pricing
+```
+
 ### Sales Standards
 - **Module**: `domain-rules/sales`
 - **Version**: 1.0.0
@@ -1322,10 +1345,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 75
+- **Total Modules**: 76
 - **Coding Standards**: 41
-- **Domain Rules**: 24
+- **Domain Rules**: 25
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,052,392
+- **Total Character Count**: ~5,102,303

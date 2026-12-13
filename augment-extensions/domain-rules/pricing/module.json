@@ -1,0 +1,78 @@
+{
+  "name": "pricing",
+  "version": "1.0.0",
+  "displayName": "Pricing Standards",
+  "description": "Pricing-only guidance for strategy, models, value metrics, packaging, discounts, experiments, governance, measurement, and transparency. Marketing and sales are out of scope.",
+  "type": "domain-rules",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "repository": "https://github.com/mytech-today-now/augment-extensions",
+  "tags": [
+    "pricing",
+    "pricing-only",
+    "pricing-strategy",
+    "pricing-models",
+    "value-metrics",
+    "packaging",
+    "discounting",
+    "price-testing",
+    "saas-pricing",
+    "monetization",
+    "pricing-psychology",
+    "price-governance",
+    "usage-based-pricing",
+    "tiered-pricing",
+    "price-transparency"
+  ],
+  "dependencies": [],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "examples/discount-policy.md",
+    "examples/packaging-matrix.md",
+    "examples/price-test-design.md",
+    "examples/pricing-model-comparison.md",
+    "examples/pricing-schema.json",
+    "examples/value-metric-definition.md",
+    "module.json",
+    "rules/00-universal-pricing-standards.md",
+    "rules/01-pricing-strategy-and-philosophy.md",
+    "rules/02-pricing-models-and-structures.md",
+    "rules/03-value-metrics-and-packaging.md",
+    "rules/04-competitive-and-market-pricing.md",
+    "rules/05-discounting-and-promotional-rules.md",
+    "rules/06-pricing-psychology-and-perception.md",
+    "rules/07-price-experimentation-and-testing.md",
+    "rules/08-pricing-operations-and-governance.md",
+    "rules/09-metrics-and-performance-measurement.md",
+    "rules/10-ethics-compliance-and-transparency.md"
+  ],
+  "augment": {
+    "characterCount": 49911,
+    "priority": "high",
+    "category": "domain-rules",
+    "autoLoad": false,
+    "appliesTo": {
+      "filePatterns": [
+        "**/*pricing*",
+        "**/pricing/**"
+      ],
+      "contentTypes": [
+        "pricing-strategy",
+        "pricing-model",
+        "pricing-structure",
+        "value-metric",
+        "pricing-package",
+        "price-experiment",
+        "pricing-catalog",
+        "pricing-governance"
+      ]
+    }
+  },
+  "installation": {
+    "required": false,
+    "cli": "augx link domain-rules/pricing",
+    "manual": "Use the module files as static guidance when the Augx CLI is unavailable.",
+    "dependencies": []
+  }
+}

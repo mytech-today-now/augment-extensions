@@ -23,6 +23,7 @@ import {
   DEFAULT_EXPORT_IGNORE,
   MIRROR_TOOLS,
   isMirrorTool,
+  validateExportTargets,
 } from '../types/coordination-export';
 import type {
   ExportBlock,
@@ -99,18 +100,7 @@ function validatedExportBlock(manifest: unknown): ExportBlock | undefined {
     throw new Error('Invalid export settings: export must be an object in .augment/coordination.json');
   }
 
-  if (value.targets !== undefined) {
-    if (!Array.isArray(value.targets)) {
-      throw new Error('Invalid export settings: export.targets must be an array');
-    }
-    for (const target of value.targets) {
-      if (!isMirrorTool(target)) {
-        throw new Error(
-          `Invalid export settings: unknown export target: ${String(target)}. Valid: ${MIRROR_TOOLS.join(', ')}`
-        );
-      }
-    }
-  }
+  validateExportTargets(value.targets);
 
   if (
     value.ignore !== undefined &&

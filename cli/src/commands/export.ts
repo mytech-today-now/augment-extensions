@@ -32,9 +32,9 @@ import {
 } from '../lib/export-runner';
 import {
   DEFAULT_EXPORT_IGNORE,
-  MIRROR_TOOLS,
+  validateExportTargets,
 } from '../types/coordination-export';
-import type { MirrorTool, ExportBlock } from '../types/coordination-export';
+import type { ExportBlock } from '../types/coordination-export';
 
 const COORDINATION_PATH = path.join('.augment', 'coordination.json');
 
@@ -86,14 +86,9 @@ function pickAdapters(
   if (opts.target) {
     return resolveTargets(opts.target);
   }
-  if (block?.targets && block.targets.length > 0) {
-    const tools = block.targets.filter((t): t is MirrorTool =>
-      (MIRROR_TOOLS as readonly string[]).includes(t as string)
-    );
-    if (tools.length === 0) {
-      return null;
-    }
-    return tools.map((t) => ADAPTERS[t]);
+  const tools = validateExportTargets(block?.targets);
+  if (tools && tools.length > 0) {
+    return tools.map((tool) => ADAPTERS[tool]);
   }
   return null;
 }

@@ -264,7 +264,7 @@ describe('linkCommand version pinning', () => {
     await expect(linkCommand('visual-design', {})).rejects.toThrow('process.exit(1)');
 
     expect(consoleErrorSpy.mock.calls.flat().map(String).join('\n')).toContain(
-      'Invalid export settings: export.targets must be an array'
+      'Invalid export settings in .augment/coordination.json: export.targets must be an array. Correct export.targets and rerun the command.'
     );
     expect(await readFile(project.configPath, 'utf-8')).toBe(before);
   });
@@ -280,10 +280,27 @@ describe('linkCommand version pinning', () => {
 
     await expect(linkCommand('visual-design', {})).rejects.toThrow('process.exit(1)');
 
+    expect(consoleErrorSpy.mock.calls.flat().map(String).join('\n')).toContain('export.targets[0]');
+    expect(consoleErrorSpy.mock.calls.flat().map(String).join('\n')).not.toContain('bogus');
+    expect(await readFile(project.configPath, 'utf-8')).toBe(before);
+  });
+
+  it('rejects duplicate export targets before changing linked config or mirroring', async () => {
+    const project = await testEnv.createProject({ name: 'duplicate-export-target-project' });
+    process.chdir(project.path);
+    const before = await readFile(project.configPath, 'utf-8');
+    vi.mocked(readMirrorManifest).mockReturnValue({
+      manifest: { export: { targets: ['cursor', 'cursor'], mirror: true } },
+      existed: true,
+    } as any);
+
+    await expect(linkCommand('visual-design', {})).rejects.toThrow('process.exit(1)');
+
     expect(consoleErrorSpy.mock.calls.flat().map(String).join('\n')).toContain(
-      'Invalid export settings: unknown export target: bogus'
+      'export.targets contains duplicate target cursor'
     );
     expect(await readFile(project.configPath, 'utf-8')).toBe(before);
+    expect(vi.mocked(mirrorModule)).not.toHaveBeenCalled();
   });
 
   it('keeps an explicit --mirror target ahead of valid export defaults', async () => {

@@ -34,7 +34,9 @@ Define two new optional top-level keys in `.augment/coordination.json` that let 
 | `mirror` | `boolean` | `false` | When `true`, `augx link` runs the mirror hook for all `targets` without requiring `--mirror`. |
 
 Validation:
-- `targets` elements MUST be from the closed enumeration above.
+- `targets` MUST be an array of unique names from the closed enumeration above.
+- Consumers MUST validate the entire `targets` array when using it and reject the value if it is malformed, contains a duplicate, or contains an unsupported name; they MUST NOT silently filter entries.
+- Export validation failures MUST identify `export.targets` and occur before output destinations are written.
 - `ignore` MUST be strings; invalid globs are reported but do not block.
 - `mirror` MUST be a boolean.
 

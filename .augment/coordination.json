@@ -826,7 +826,8 @@
         "bd-xplat2-3",
         "bd-xplat2-4",
         "bd-xplat2-5",
-        "bd-xplat2-6"
+        "bd-xplat2-6",
+        "bd-5gim"
       ],
       "relatedRules": [
         "module-development.md",
@@ -839,6 +840,35 @@
         "cli/src/lib/export-runner.ts",
         "cli/src/lib/source-hash.ts",
         "cli/src/cli.ts"
+      ],
+      "dependencies": [
+        "cross-platform/coordination-export-block"
+      ]
+    },
+    "cross-platform/export-configuration": {
+      "path": "openspec/specs/cross-platform/export-configuration/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-5gim"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        "cli/src/types/coordination-export.ts",
+        "cli/src/commands/export.ts",
+        "cli/src/commands/link.ts",
+        "tests/export-e2e.test.ts",
+        "tests/unit/modules/link-command.test.ts",
+        "tests/fixtures/cross-platform-e2e/goldens/*",
+        "openspec/specs/cross-platform/export-command.md",
+        "openspec/specs/cross-platform/coordination-export-block.md",
+        "openspec/specs/cross-platform/export-configuration/spec.md",
+        "openspec/changes/archive/2026-12-13-issue-10-export-target-validation/**",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
       ],
       "dependencies": [
         "cross-platform/coordination-export-block"
@@ -3041,6 +3071,43 @@
     }
   },
   "tasks": {
+    "bd-5gim": {
+      "title": "Invalid export targets can be silently filtered",
+      "status": "closed",
+      "relatedSpecs": [
+        "cross-platform/export-configuration",
+        "cross-platform/export-command",
+        "cross-platform/coordination-export-block"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/types/coordination-export.ts",
+        "cli/src/commands/export.ts",
+        "cli/src/commands/link.ts",
+        "tests/export-e2e.test.ts",
+        "tests/unit/modules/link-command.test.ts",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "openspec/specs/cross-platform/export-command.md",
+        "openspec/specs/cross-platform/coordination-export-block.md",
+        "openspec/specs/cross-platform/export-configuration/spec.md",
+        "openspec/changes/archive/2026-12-13-issue-10-export-target-validation/README.md",
+        "openspec/changes/archive/2026-12-13-issue-10-export-target-validation/.openspec.yaml",
+        "openspec/changes/archive/2026-12-13-issue-10-export-target-validation/proposal.md",
+        "openspec/changes/archive/2026-12-13-issue-10-export-target-validation/specs/cross-platform/export-configuration/spec.md",
+        "openspec/changes/archive/2026-12-13-issue-10-export-target-validation/design.md",
+        "openspec/changes/archive/2026-12-13-issue-10-export-target-validation/tasks.md"
+      ],
+      "dependencies": []
+    },
     "bd-nlaj": {
       "title": "Implement Provider Hub web-page style catalog",
       "status": "closed",

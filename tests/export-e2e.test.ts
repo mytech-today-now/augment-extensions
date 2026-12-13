@@ -184,4 +184,74 @@ describe('augx export --target all (I1, end-to-end)', () => {
       ).toBe(firstSnapshot[t.tool]);
     }
   });
+
+  it.each([
+    ['missing targets', {}, 'set "export.targets"'],
+    ['empty targets', { targets: [] }, 'set "export.targets"'],
+    ['non-array targets', { targets: 'cursor' }, 'Correct export.targets and rerun the command'],
+    ['unsupported target', { targets: ['invalid-tool'] }, 'Correct export.targets and rerun the command'],
+    ['mixed valid and invalid targets', { targets: ['cursor', 'invalid-tool'] }, 'Correct export.targets and rerun the command'],
+    ['duplicate targets', { targets: ['cursor', 'cursor'] }, 'Correct export.targets and rerun the command'],
+    ['null target value', { targets: [null] }, 'Correct export.targets and rerun the command'],
+    ['number target value', { targets: [7] }, 'Correct export.targets and rerun the command'],
+    ['object target value', { targets: [{}] }, 'Correct export.targets and rerun the command'],
+    ['empty-string target value', { targets: [''] }, 'Correct export.targets and rerun the command'],
+  ])('rejects %s before changing export outputs', async (_case, exportBlock, recoveryHint) => {
+    fs.writeFileSync(
+      path.join(tmp, '.augment', 'coordination.json'),
+      JSON.stringify({ export: exportBlock }),
+      'utf-8'
+    );
+
+    const output = path.join(tmp, 'preserved', 'rules.md');
+    fs.mkdirSync(path.dirname(output), { recursive: true });
+    fs.writeFileSync(output, 'existing user output\n', 'utf-8');
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    try {
+      const result = await exportCommand({ output });
+      const diagnostic = errorSpy.mock.calls.flat().map(String).join('\n');
+
+      expect(result).toBe(EXIT.USAGE);
+      expect(diagnostic).toContain('.augment/coordination.json');
+      expect(diagnostic).toContain('export.targets');
+      expect(diagnostic).toContain(recoveryHint);
+      expect(diagnostic).not.toContain('invalid-tool');
+      expect(fs.readFileSync(output, 'utf-8')).toBe('existing user output\n');
+      expect(fs.existsSync(path.join(tmp, '.cursor', 'rules', 'augx.mdc'))).toBe(false);
+      expect(fs.existsSync(path.join(tmp, 'CLAUDE.md'))).toBe(false);
+    } finally {
+      errorSpy.mockRestore();
+    }
+  });
+
+  it('exports every configured target when the complete list is valid', async () => {
+    fs.writeFileSync(
+      path.join(tmp, '.augment', 'coordination.json'),
+      JSON.stringify({ export: { targets: ['cursor', 'copilot'] } }),
+      'utf-8'
+    );
+
+    const result = await exportCommand({});
+
+    expect(result).toBe(EXIT.OK);
+    expect(fs.existsSync(path.join(tmp, '.cursor', 'rules', 'augx.mdc'))).toBe(true);
+    expect(fs.existsSync(path.join(tmp, '.github', 'copilot-instructions.md'))).toBe(true);
+    expect(fs.existsSync(path.join(tmp, 'CLAUDE.md'))).toBe(false);
+    expect(fs.existsSync(path.join(tmp, '.windsurfrules'))).toBe(false);
+  });
+
+  it('preserves explicit --target precedence over invalid configured targets', async () => {
+    fs.writeFileSync(
+      path.join(tmp, '.augment', 'coordination.json'),
+      JSON.stringify({ export: { targets: ['cursor', 'invalid-tool'] } }),
+      'utf-8'
+    );
+
+    const result = await exportCommand({ target: 'copilot' });
+
+    expect(result).toBe(EXIT.OK);
+    expect(fs.existsSync(path.join(tmp, '.github', 'copilot-instructions.md'))).toBe(true);
+    expect(fs.existsSync(path.join(tmp, '.cursor', 'rules', 'augx.mdc'))).toBe(false);
+  });
 });

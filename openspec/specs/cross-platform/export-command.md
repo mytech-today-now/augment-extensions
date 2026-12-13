@@ -33,7 +33,7 @@ augx export --target <claude-code|cursor|windsurf|copilot|all>
 | `--force` | No | false | Overwrite even if drift is detected. |
 | `--verbose` | No | false | Print symlink/copy fallback decisions and per-module sizes. |
 
-If `--target` is omitted, `augx export` reads `.augment/coordination.json.export.targets`. If that is also absent, exit non-zero with a usage error.
+If `--target` is omitted, `augx export` reads `.augment/coordination.json.export.targets`. The configured value MUST be a nonempty array of unique supported tool names. The CLI MUST reject the entire list with a usage error naming `export.targets` if its type, any entry, or uniqueness is invalid, before resolving output destinations or writing files. A valid explicit `--target` takes precedence over `export.targets` for tool selection. If the flag is omitted and the configured list is absent or empty, exit non-zero with a usage error.
 
 ## Per-Target Output Paths
 

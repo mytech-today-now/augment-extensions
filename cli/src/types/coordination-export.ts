@@ -45,6 +45,43 @@ export function isMirrorTool(value: unknown): value is MirrorTool {
   return typeof value === 'string' && (MIRROR_TOOLS as readonly string[]).includes(value);
 }
 
+function invalidExportTargets(detail: string): Error {
+  return new Error(
+    `Invalid export settings in .augment/coordination.json: ${detail}. Correct export.targets and rerun the command.`
+  );
+}
+
+/**
+ * Validate a configured export target list without exposing malformed values.
+ * `undefined` means the optional setting is absent; an empty array is valid
+ * here because mirror defaults may intentionally select no tools.
+ */
+export function validateExportTargets(value: unknown): MirrorTool[] | undefined {
+  if (value === undefined) {
+    return undefined;
+  }
+  if (!Array.isArray(value)) {
+    throw invalidExportTargets('export.targets must be an array');
+  }
+
+  const targets: MirrorTool[] = [];
+  for (const [index, target] of value.entries()) {
+    if (!isMirrorTool(target)) {
+      throw invalidExportTargets(
+        `export.targets[${index}] must be one of ${MIRROR_TOOLS.join(', ')}`
+      );
+    }
+    if (targets.includes(target)) {
+      throw invalidExportTargets(
+        `export.targets contains duplicate target ${target}`
+      );
+    }
+    targets.push(target);
+  }
+
+  return targets;
+}
+
 export function isMirrorMode(value: unknown): value is MirrorMode {
   return value === 'symlink' || value === 'copy';
 }

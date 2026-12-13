@@ -115,6 +115,13 @@ async function verify(consumer, packageRoot) {
   const sourceVersion = fs.readFileSync(path.join(sourceRoot, 'VERSION'), 'utf8').trim();
   const sourcePackage = JSON.parse(fs.readFileSync(path.join(sourceRoot, 'package.json'), 'utf8'));
   const sourceLock = JSON.parse(fs.readFileSync(path.join(sourceRoot, 'package-lock.json'), 'utf8'));
+  check('packed package does not declare itself as a runtime dependency', () => {
+    for (const section of ['dependencies', 'optionalDependencies']) {
+      const dependencies = packageMetadata[section] || {};
+      assert(!Object.prototype.hasOwnProperty.call(dependencies, packageMetadata.name),
+        `Packed manifest declares itself under ${section}`);
+    }
+  });
   check('installed package version matches authoritative VERSION and root lockfile', () => {
     assert.strictEqual(packageMetadata.version, sourceVersion, 'Packed package.json version differs from VERSION');
     assert.strictEqual(sourcePackage.version, sourceVersion, 'Root package.json version differs from VERSION');

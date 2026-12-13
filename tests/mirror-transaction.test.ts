@@ -1,15 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createHash } from 'crypto';
+import { spawnSync } from 'child_process';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import type { ResolvedModule } from '@cli/adapters/types';
 import type { MirrorEntry, MirrorTool } from '@cli/types/coordination-export';
-import { mirrorModule } from '@cli/lib/mirror-runner';
+import { mirrorModule, refreshCopyMirrors, unlinkModuleMirrors } from '@cli/lib/mirror-runner';
 import { linkModule } from '@cli/commands/link';
 import { findModule } from '@cli/utils/module-system';
 import { unlinkModule } from '@cli/commands/unlink';
-import { persistMirrorEntriesBatchIfCurrent } from '@cli/lib/mirror-coordination';
+import { persistMirrorEntries, persistMirrorEntriesBatchIfCurrent } from '@cli/lib/mirror-coordination';
 
 vi.mock('fs', async () => {
   const actual = await vi.importActual<typeof import('fs')>('fs');
@@ -90,6 +91,80 @@ function injectedIoError(): NodeJS.ErrnoException {
   const error = new Error('injected target write failure') as NodeJS.ErrnoException;
   error.code = 'ENOSPC';
   return error;
+}
+
+type MirrorChildFailpoint = 'first-target-write' | 'during-recovery' | 'after-commit';
+
+function runMirrorChildAtFailpoint(failpoint: MirrorChildFailpoint) {
+  const script = String.raw`
+const fs = require('fs');
+const path = require('path');
+const projectRoot = process.env.AUGX_MIRROR_FIXTURE_ROOT;
+const failpoint = process.env.AUGX_MIRROR_FAILPOINT;
+const moduleId = 'coding-standards/transaction-demo';
+const moduleRoot = path.join(projectRoot, 'augment-extensions', 'coding-standards', 'transaction-demo');
+const target = path.join(projectRoot, '.cursor', 'rules', 'augx-coding-standards-transaction-demo.mdc');
+if (failpoint === 'first-target-write') {
+  const rename = fs.renameSync;
+  fs.renameSync = function (from, to) {
+    const result = rename.call(fs, from, to);
+    if (path.resolve(String(to)) === path.resolve(target)) process.exit(86);
+    return result;
+  };
+}
+if (failpoint === 'during-recovery') {
+  const unlink = fs.unlinkSync;
+  fs.unlinkSync = function (destination) {
+    const result = unlink.call(fs, destination);
+    if (path.resolve(String(destination)) === path.resolve(target)) process.exit(89);
+    return result;
+  };
+}
+const { mirrorModule } = require('./cli/src/lib/mirror-runner.ts');
+const rulesRoot = path.join(moduleRoot, 'rules');
+const resolved = {
+  id: moduleId,
+  version: '1.0.0',
+  rootPath: moduleRoot,
+  rulesFiles: fs.readdirSync(rulesRoot).sort().map((name) => ({
+    relativePath: 'rules/' + name,
+    content: fs.readFileSync(path.join(rulesRoot, name), 'utf-8'),
+  })),
+  examplesFiles: [],
+};
+const commit = failpoint === 'after-commit' ? (result) => {
+  const { persistMirrorEntries } = require('./cli/src/lib/mirror-coordination.ts');
+  persistMirrorEntries(projectRoot, moduleId, result.entries);
+  process.exit(88);
+} : undefined;
+mirrorModule(resolved, ['cursor', 'windsurf', 'copilot'], {
+  projectRoot,
+  augxVersion: '0.0.0-test',
+  ignorePatterns: [],
+  now: () => '2026-12-10T12:00:00Z',
+  recordedByTarget: new Map(),
+  commit,
+});
+`;
+
+  return spawnSync(process.execPath, ['-r', 'tsx/cjs', '-e', script], {
+    cwd: path.resolve(__dirname, '..'),
+    env: {
+      ...process.env,
+      AUGX_MIRROR_FIXTURE_ROOT: tmp,
+      AUGX_MIRROR_FAILPOINT: failpoint,
+    },
+    encoding: 'utf-8',
+    timeout: 20_000,
+  });
+}
+
+function operationJournals(): string[] {
+  const recoveryDir = path.join(tmp, '.augment', 'mirror-recovery');
+  if (!fs.existsSync(recoveryDir)) return [];
+  return fs.readdirSync(recoveryDir)
+    .filter((name) => name.startsWith('operation-') && name.endsWith('.json'))
+    .map((name) => path.join(recoveryDir, name));
 }
 
 interface UnlinkFixture {
@@ -217,6 +292,144 @@ describe('mirrorModule multi-target rollback', () => {
 
     expect(() => mirrorModule(moduleFromDisk(), GENERATED_TOOLS, context())).toThrow(/injected/);
     for (const target of targets) expect(fs.existsSync(target)).toBe(false);
+  });
+
+  it('does not mutate targets when the durable recovery journal cannot be installed', () => {
+    const targets = GENERATED_TOOLS.map(generatedTarget);
+    const recoveryDir = path.join(tmp, '.augment', 'mirror-recovery');
+    vi.mocked(fs.renameSync).mockImplementation((source, destination) => {
+      const destinationAbs = path.resolve(String(destination));
+      if (
+        destinationAbs.startsWith(`${path.resolve(recoveryDir)}${path.sep}`) &&
+        path.basename(destinationAbs).startsWith('operation-')
+      ) {
+        throw injectedIoError();
+      }
+      return realFs.renameSync(source, destination);
+    });
+
+    expect(() => mirrorModule(moduleFromDisk(), GENERATED_TOOLS, context()))
+      .toThrow('.augment/mirror-recovery');
+    for (const target of targets) expect(fs.existsSync(target)).toBe(false);
+    expect(operationJournals()).toEqual([]);
+  });
+
+  it('recovers a child-process interruption and remains idempotent if recovery is interrupted', () => {
+    const targets = GENERATED_TOOLS.map(generatedTarget);
+    const interrupted = runMirrorChildAtFailpoint('first-target-write');
+    expect(interrupted.status).toBe(86);
+    expect(fs.existsSync(targets[0])).toBe(true);
+    expect(fs.existsSync(targets[1])).toBe(false);
+    expect(operationJournals()).toHaveLength(1);
+
+    const recoveryInterruption = runMirrorChildAtFailpoint('during-recovery');
+    expect(recoveryInterruption.status).toBe(89);
+    expect(fs.existsSync(targets[0])).toBe(false);
+    expect(operationJournals()).toHaveLength(1);
+
+    const completed = mirrorModule(moduleFromDisk(), GENERATED_TOOLS, {
+      ...context(),
+      commit: (result) => persistMirrorEntries(tmp, MODULE_ID, result.entries),
+    });
+    expect(completed.entries).toHaveLength(3);
+    const manifestPath = path.join(tmp, '.augment', 'coordination.json');
+    const ownedEntries = JSON.parse(fs.readFileSync(manifestPath, 'utf-8')).mirrors[MODULE_ID];
+    expect(ownedEntries).toEqual(completed.entries);
+    const bytesAfterCompletion = targets.map((target) => fs.readFileSync(target, 'utf-8'));
+    for (const target of targets) expect(fs.existsSync(target)).toBe(true);
+    expect(operationJournals()).toEqual([]);
+
+    const repeated = mirrorModule(moduleFromDisk(), GENERATED_TOOLS, {
+      ...context(new Map(ownedEntries.map((entry: MirrorEntry) => [entry.targetPath, entry]))),
+    });
+    expect(repeated.entries).toEqual(completed.entries);
+    expect(targets.map((target) => fs.readFileSync(target, 'utf-8'))).toEqual(bytesAfterCompletion);
+    expect(operationJournals()).toEqual([]);
+  });
+
+  it('runs pending recovery before copy refresh and unlink', () => {
+    const targets = GENERATED_TOOLS.map(generatedTarget);
+    const refreshInterruption = runMirrorChildAtFailpoint('first-target-write');
+    expect(refreshInterruption.status).toBe(86);
+
+    const refreshed = refreshCopyMirrors(moduleFromDisk(), {
+      projectRoot: tmp,
+      augxVersion: '0.0.0-test',
+      ignorePatterns: [],
+      now: NOW,
+    });
+    expect(refreshed.failed).toEqual([]);
+    expect(fs.existsSync(targets[0])).toBe(false);
+    expect(operationJournals()).toEqual([]);
+
+    const unlinkInterruption = runMirrorChildAtFailpoint('first-target-write');
+    expect(unlinkInterruption.status).toBe(86);
+    unlinkModuleMirrors(tmp, MODULE_ID, []);
+    expect(targets.every((target) => !fs.existsSync(target))).toBe(true);
+    expect(operationJournals()).toEqual([]);
+  });
+
+  it('preserves a target edited after interruption and performs no recovery writes', () => {
+    const targets = GENERATED_TOOLS.map(generatedTarget);
+    const interrupted = runMirrorChildAtFailpoint('first-target-write');
+    expect(interrupted.status).toBe(86);
+    const edited = '# user edit made after the interrupted operation\n';
+    fs.writeFileSync(targets[0], edited, 'utf-8');
+
+    expect(() => mirrorModule(moduleFromDisk(), GENERATED_TOOLS, context()))
+      .toThrow('.cursor/rules/augx-coding-standards-transaction-demo.mdc');
+
+    expect(fs.readFileSync(targets[0], 'utf-8')).toBe(edited);
+    expect(fs.existsSync(targets[1])).toBe(false);
+    expect(fs.existsSync(targets[2])).toBe(false);
+    expect(operationJournals()).toHaveLength(1);
+  });
+
+  it('finalizes a journal when ownership committed before process termination', () => {
+    const targets = GENERATED_TOOLS.map(generatedTarget);
+    const interrupted = runMirrorChildAtFailpoint('after-commit');
+    expect(interrupted.status).toBe(88);
+    const manifestPath = path.join(tmp, '.augment', 'coordination.json');
+    const ownedEntries = JSON.parse(fs.readFileSync(manifestPath, 'utf-8')).mirrors[MODULE_ID];
+    expect(ownedEntries).toHaveLength(3);
+    expect(operationJournals()).toHaveLength(1);
+    const bytesBeforeRecovery = targets.map((target) => fs.readFileSync(target, 'utf-8'));
+
+    const result = mirrorModule(moduleFromDisk(), GENERATED_TOOLS, {
+      ...context(new Map(ownedEntries.map((entry: MirrorEntry) => [entry.targetPath, entry]))),
+    });
+
+    expect(result.entries).toEqual(ownedEntries);
+    expect(targets.map((target) => fs.readFileSync(target, 'utf-8'))).toEqual(bytesBeforeRecovery);
+    expect(operationJournals()).toEqual([]);
+  });
+
+  it('preserves targets when another module claims an interrupted target', () => {
+    const targets = GENERATED_TOOLS.map(generatedTarget);
+    const interrupted = runMirrorChildAtFailpoint('first-target-write');
+    expect(interrupted.status).toBe(86);
+    const targetPath = path.relative(tmp, targets[0]).split(path.sep).join('/');
+    const claimedEntry: MirrorEntry = {
+      tool: 'cursor',
+      sourcePath: 'fixtures/other-module/rules/index.md',
+      targetPath,
+      mode: 'copy',
+      sourceDigest: 'a'.repeat(64),
+    };
+    fs.mkdirSync(path.dirname(path.join(tmp, '.augment', 'coordination.json')), { recursive: true });
+    fs.writeFileSync(
+      path.join(tmp, '.augment', 'coordination.json'),
+      JSON.stringify({ mirrors: { 'other/module': [claimedEntry] } }),
+      'utf-8'
+    );
+    const bytesBeforeRecovery = fs.readFileSync(targets[0], 'utf-8');
+
+    expect(() => mirrorModule(moduleFromDisk(), GENERATED_TOOLS, context()))
+      .toThrow(targetPath);
+
+    expect(fs.readFileSync(targets[0], 'utf-8')).toBe(bytesBeforeRecovery);
+    expect(fs.existsSync(targets[1])).toBe(false);
+    expect(operationJournals()).toHaveLength(1);
   });
 
   it('records exact recovery state if rollback itself cannot remove a target', () => {
@@ -397,7 +610,8 @@ describe('mirrorModule multi-target rollback', () => {
       return realFs.writeFileSync(filePath as never, ...args as never[]);
     }) as typeof fs.writeFileSync);
 
-    await expect(linkModule(LINK_MODULE_ID, { mirror: 'windsurf' }, tmp)).rejects.toThrow(/injected/);
+    await expect(linkModule(LINK_MODULE_ID, { mirror: 'windsurf' }, tmp))
+      .rejects.toThrow(/previous configuration was preserved/);
 
     expect(injected).toBe(true);
     expect(fs.readFileSync(configPath, 'utf-8')).toBe(originalConfig);
@@ -530,7 +744,8 @@ describe('mirrorModule multi-target rollback', () => {
         return realFs.unlinkSync(filePath);
       });
 
-      await expect(unlinkModule(LINK_MODULE_ID, {}, tmp)).rejects.toThrow(/injected/);
+      await expect(unlinkModule(LINK_MODULE_ID, {}, tmp))
+        .rejects.toThrow(/injected/);
 
       expect(fs.readFileSync(fixture.configPath, 'utf-8')).toBe(fixture.originalConfig);
       expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8')).mirrors[LINK_MODULE_ID])
@@ -551,7 +766,8 @@ describe('mirrorModule multi-target rollback', () => {
         return realFs.renameSync(oldPath, newPath);
       });
 
-      await expect(unlinkModule(LINK_MODULE_ID, {}, tmp)).rejects.toThrow(/injected/);
+      await expect(unlinkModule(LINK_MODULE_ID, {}, tmp))
+        .rejects.toThrow(/injected/);
 
       expect(fs.readFileSync(fixture.configPath, 'utf-8')).toBe(fixture.originalConfig);
       expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8')).mirrors[LINK_MODULE_ID])
@@ -584,7 +800,8 @@ describe('mirrorModule multi-target rollback', () => {
         return realFs.renameSync(oldPath, newPath);
       });
 
-      await expect(unlinkModule(LINK_MODULE_ID, {}, tmp)).rejects.toThrow(/injected/);
+      await expect(unlinkModule(LINK_MODULE_ID, {}, tmp))
+        .rejects.toThrow(/Could not save .*extensions\.json/);
 
       expect(fs.readFileSync(fixture.configPath, 'utf-8')).toBe(fixture.originalConfig);
       expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8')))
@@ -609,7 +826,8 @@ describe('mirrorModule multi-target rollback', () => {
         return realFs.writeFileSync(filePath as never, ...args as never[]);
       }) as typeof fs.writeFileSync);
 
-      await expect(unlinkModule(LINK_MODULE_ID, {}, tmp)).rejects.toThrow(/injected/);
+      await expect(unlinkModule(LINK_MODULE_ID, {}, tmp))
+        .rejects.toThrow(/Could not save .*extensions\.json/);
 
       expect(fs.readFileSync(fixture.configPath, 'utf-8')).toBe(fixture.originalConfig);
       expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8')))

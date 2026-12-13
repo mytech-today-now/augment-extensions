@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-13T07:36:32.368Z",
+  "lastUpdated": "2026-12-13T07:58:17.577Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -893,7 +893,8 @@
         "bd-kwq6",
         "bd-teir",
         "bd-cdas",
-        "bd-wemn"
+        "bd-wemn",
+        "bd-4tw1"
       ],
       "relatedRules": [
         "module-development.md",
@@ -926,7 +927,11 @@
         "openspec/changes/archive/2026-12-12-link-version-provenance/design.md",
         "openspec/changes/archive/2026-12-12-link-version-provenance/specs/automatic-module-context/spec.md",
         "openspec/changes/archive/2026-12-12-link-version-provenance/tasks.md",
-        "openspec/specs/automatic-module-context/spec.md"
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/changes/mirror-crash-recovery/proposal.md",
+        "openspec/changes/mirror-crash-recovery/specs/cross-platform/mirror-operation-recovery/spec.md",
+        "openspec/changes/mirror-crash-recovery/design.md",
+        "openspec/changes/mirror-crash-recovery/tasks.md"
       ],
       "dependencies": [
         "cross-platform/export-command",
@@ -3105,6 +3110,33 @@
       ],
       "dependencies": [
         "cross-platform/export-command"
+      ]
+    },
+    "cross-platform/mirror-operation-recovery": {
+      "path": "openspec/specs/cross-platform/mirror-operation-recovery/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-4tw1"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/lib/mirror-runner.ts",
+        "tests/mirror-transaction.test.ts",
+        "openspec/changes/archive/2026-12-13-mirror-crash-recovery/proposal.md",
+        "openspec/changes/archive/2026-12-13-mirror-crash-recovery/specs/cross-platform/mirror-operation-recovery/spec.md",
+        "openspec/changes/archive/2026-12-13-mirror-crash-recovery/design.md",
+        "openspec/changes/archive/2026-12-13-mirror-crash-recovery/tasks.md",
+        "openspec/changes/archive/2026-12-13-mirror-crash-recovery/.openspec.yaml",
+        "openspec/specs/cross-platform/mirror-operation-recovery/spec.md"
+      ],
+      "dependencies": [
+        "cross-platform/mirror-hook"
       ]
     }
   },
@@ -8563,6 +8595,34 @@
         "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/README.md"
       ],
       "dependencies": []
+    },
+    "bd-4tw1": {
+      "title": "Mirror rollback does not run after abrupt process termination",
+      "status": "closed",
+      "relatedSpecs": [
+        "cross-platform/mirror-operation-recovery",
+        "cross-platform/mirror-hook",
+        "cross-platform/mirror-unlink"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/lib/mirror-runner.ts",
+        "tests/mirror-transaction.test.ts",
+        "openspec/changes/archive/2026-12-13-mirror-crash-recovery/proposal.md",
+        "openspec/changes/archive/2026-12-13-mirror-crash-recovery/specs/cross-platform/mirror-operation-recovery/spec.md",
+        "openspec/changes/archive/2026-12-13-mirror-crash-recovery/design.md",
+        "openspec/changes/archive/2026-12-13-mirror-crash-recovery/tasks.md",
+        "openspec/changes/archive/2026-12-13-mirror-crash-recovery/.openspec.yaml",
+        "openspec/specs/cross-platform/mirror-operation-recovery/spec.md"
+      ],
+      "dependencies": [],
+      "notes": "OpenSpec change archived at openspec/changes/archive/2026-12-13-mirror-crash-recovery. Capability: cross-platform/mirror-operation-recovery. Affected files are tracked in .augment/coordination.json."
     }
   },
   "rules": {
@@ -11756,7 +11816,8 @@
         "bd-j0mo",
         "bd-l83a",
         "bd-xjmp",
-        "bd-m9fh"
+        "bd-m9fh",
+        "bd-4tw1"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11822,7 +11883,8 @@
         "beads-init-readiness",
         "lifecycle-archive",
         "cross-platform/export-configuration",
-        "cross-platform/export-write-safety"
+        "cross-platform/export-write-safety",
+        "cross-platform/mirror-operation-recovery"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -12112,18 +12174,21 @@
         "bd-xplat3-3",
         "bd-kwq6",
         "bd-teir",
-        "bd-cdas"
+        "bd-cdas",
+        "bd-4tw1"
       ],
       "governedBy": [
         "rename-modules-folder",
         "augment-extensions/spec",
         "cross-platform/mirror-hook",
         "automatic-module-context",
-        "cross-platform/mirror-unlink"
+        "cross-platform/mirror-unlink",
+        "cross-platform/mirror-operation-recovery"
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/lib/mirror-coordination.ts": {
@@ -12467,7 +12532,8 @@
         "bd-j0mo",
         "bd-l83a",
         "bd-xjmp",
-        "bd-m9fh"
+        "bd-m9fh",
+        "bd-4tw1"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12524,7 +12590,8 @@
         "beads-init-readiness",
         "lifecycle-archive",
         "cross-platform/export-command",
-        "cross-platform/export-write-safety"
+        "cross-platform/export-write-safety",
+        "cross-platform/mirror-operation-recovery"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -24242,12 +24309,14 @@
       "createdBy": "bd-kwq6",
       "modifiedBy": [
         "bd-teir",
-        "bd-wemn"
+        "bd-wemn",
+        "bd-4tw1"
       ],
       "governedBy": [
         "cross-platform/mirror-hook",
         "cross-platform/mirror-unlink",
-        "automatic-module-context"
+        "automatic-module-context",
+        "cross-platform/mirror-operation-recovery"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -25716,6 +25785,72 @@
       ],
       "rulesApplied": [
         "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-mirror-crash-recovery/proposal.md": {
+      "createdBy": "bd-4tw1",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/mirror-operation-recovery"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-mirror-crash-recovery/specs/cross-platform/mirror-operation-recovery/spec.md": {
+      "createdBy": "bd-4tw1",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/mirror-operation-recovery"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-mirror-crash-recovery/design.md": {
+      "createdBy": "bd-4tw1",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/mirror-operation-recovery"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-mirror-crash-recovery/tasks.md": {
+      "createdBy": "bd-4tw1",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/mirror-operation-recovery"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-mirror-crash-recovery/.openspec.yaml": {
+      "createdBy": "bd-4tw1",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/mirror-operation-recovery"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/cross-platform/mirror-operation-recovery/spec.md": {
+      "createdBy": "bd-4tw1",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/mirror-operation-recovery"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     }
   }

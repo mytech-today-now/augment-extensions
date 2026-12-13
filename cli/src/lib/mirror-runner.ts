@@ -30,7 +30,11 @@ import { aggregate, assessDrift, buildExportMeta } from './export-runner';
 import { hasBeadsMcpServer, loadBeadsMcpSnippet } from './mcp-detection';
 import { DEFAULT_EXPORT_IGNORE } from '../types/coordination-export';
 import { extractEmbeddedHash } from './source-hash';
-import { persistMirrorEntriesIfCurrent, readMirrorManifest } from './mirror-coordination';
+import {
+  persistMirrorEntriesIfCurrent,
+  readMirrorManifest,
+  type MirrorManifest,
+} from './mirror-coordination';
 
 /** Errno codes that mark a permission/feature gap and trigger copy fallback. */
 const SYMLINK_FALLBACK_CODES: ReadonlySet<string> = new Set([
@@ -311,6 +315,7 @@ export function mirrorModule(
   tools: readonly MirrorTool[],
   ctx: MirrorToolContext
 ): MirrorModuleResult {
+  recoverMirrorOperations(ctx.projectRoot, [module.id]);
   const log = ctx.log ?? (() => {});
   const planned: PlannedMirrorAction[] = [];
   const desiredKeys = new Set<string>();
@@ -374,8 +379,70 @@ export function mirrorModule(
   }
   if (stubPlan) snapshots.set(stubPlan.targetAbs, stubPlan.before);
 
+  const journalTargets: MirrorOperationJournalTarget[] = [];
+  for (const action of actions) {
+    if (action.kind === 'materialize' && !action.materialization.reused) {
+      const sourceDigest = digestFile(action.item.sourceAbs);
+      const expectedAfter: JournalExpectedState[] = action.materialization.recordedMode === 'copy'
+        ? [{ kind: 'file', digest: sourceDigest }]
+        : [
+            { kind: 'symlink', sourcePath: action.item.entry.sourcePath },
+            { kind: 'file', digest: sourceDigest },
+          ];
+      journalTargets.push({
+        kind: 'mirror-target',
+        tool: action.item.entry.tool,
+        sourcePath: action.item.entry.sourcePath,
+        targetPath: action.item.entry.targetPath,
+        before: snapshotForRecovery(action.materialization.before),
+        expectedAfter,
+      });
+    } else if (action.kind === 'generated' && action.generated.needsWrite) {
+      journalTargets.push({
+        kind: 'mirror-target',
+        tool: action.item.entry.tool,
+        sourcePath: action.item.entry.sourcePath,
+        targetPath: action.item.entry.targetPath,
+        before: snapshotForRecovery(action.generated.before),
+        expectedAfter: [{ kind: 'file', digest: digestGeneratedContent(action.content) }],
+      });
+    } else if (action.kind === 'prune') {
+      journalTargets.push({
+        kind: 'mirror-target',
+        tool: action.recorded.tool,
+        sourcePath: action.recorded.sourcePath,
+        targetPath: action.recorded.targetPath,
+        before: snapshotForRecovery(action.before),
+        expectedAfter: [{ kind: 'missing' }],
+      });
+    }
+  }
+  if (stubPlan?.changed) {
+    journalTargets.push({
+      kind: 'claude-stub',
+      targetPath: relativeForward(ctx.projectRoot, stubPlan.targetAbs),
+      before: snapshotForRecovery(stubPlan.before),
+      expectedAfter: [{ kind: 'file', digest: digestBytes(stubPlan.after) }],
+    });
+  }
+
+  let journalHandle: MirrorOperationJournalHandle | undefined;
+  let operationJournal: MirrorOperationJournal | undefined;
+  if (journalTargets.length > 0) {
+    operationJournal = {
+      schemaVersion: 1,
+      kind: 'mirror-operation',
+      moduleId: module.id,
+      createdAt: new Date().toISOString(),
+      priorEntries: [...ctx.recordedByTarget.values()].sort(compareMirrorEntries),
+      targets: journalTargets,
+    };
+    journalHandle = persistMirrorOperationJournal(ctx.projectRoot, operationJournal);
+  }
+
   const expected = new Map<string, ExpectedPathState>();
   const entries: MirrorEntry[] = [];
+  let commitSucceeded = false;
   try {
     for (const action of actions) {
       if (action.kind === 'materialize') {
@@ -439,9 +506,16 @@ export function mirrorModule(
 
     entries.sort(compareMirrorEntries);
     const result = { entries, claudeStubsAdded: claudeStub };
+    if (journalHandle && operationJournal) {
+      operationJournal = { ...operationJournal, attemptedEntries: entries };
+      updateMirrorOperationJournal(ctx.projectRoot, journalHandle, operationJournal);
+    }
     ctx.commit?.(result);
+    commitSucceeded = true;
+    if (journalHandle) removeMirrorOperationJournal(ctx.projectRoot, journalHandle);
     return result;
   } catch (error) {
+    if (commitSucceeded) throw error;
     const rollbackFailures: Array<{ absPath: string; before: FileSnapshot; reason: string }> = [];
     for (const [abs, snapshot] of [...snapshots.entries()].reverse()) {
       try {
@@ -477,6 +551,15 @@ export function mirrorModule(
         `${detail}. Mirror rollback was incomplete for ${rollbackFailures.map((failure) => relativeForward(ctx.projectRoot, failure.absPath)).join(', ')}; ` +
           `a recovery record was saved at ${relativeForward(ctx.projectRoot, recoveryPath)}. Follow its recoveryInstructions before retrying.`
       );
+    }
+    if (journalHandle) {
+      try {
+        removeMirrorOperationJournal(ctx.projectRoot, journalHandle);
+      } catch {
+        throw new Error(
+          `Mirror targets were restored, but the recovery journal remains at ${relativeForward(ctx.projectRoot, journalHandle.absPath)}. Preserve it and inspect that path before retrying.`
+        );
+      }
     }
     throw error;
   }
@@ -514,6 +597,19 @@ export function refreshCopyMirrors(
   options: CopyMirrorRefreshOptions
 ): CopyMirrorRefreshResult {
   const result: CopyMirrorRefreshResult = { refreshed: [], unchanged: [], failed: [] };
+  try {
+    recoverMirrorOperations(options.projectRoot, [module.id]);
+  } catch (error) {
+    result.failed.push({
+      tool: 'claude-code',
+      targetPath: '.augment/mirror-recovery',
+      message: error instanceof Error
+        ? error.message
+        : 'Mirror recovery is blocked. Preserve current targets and inspect .augment/mirror-recovery before retrying.',
+    });
+    return result;
+  }
+
   let initialEntries: unknown;
   try {
     initialEntries = readMirrorManifest(options.projectRoot).manifest.mirrors?.[module.id];
@@ -864,6 +960,37 @@ interface ExpectedPathState {
   linkDest?: string;
 }
 
+interface JournalExpectedState {
+  kind: 'missing' | 'file' | 'symlink';
+  digest?: string;
+  sourcePath?: string;
+  linkDest?: string;
+}
+
+interface MirrorOperationJournalTarget {
+  kind: 'mirror-target' | 'claude-stub';
+  tool?: MirrorTool;
+  sourcePath?: string;
+  targetPath: string;
+  before: Record<string, unknown>;
+  expectedAfter: JournalExpectedState[];
+}
+
+interface MirrorOperationJournal {
+  schemaVersion: 1;
+  kind: 'mirror-operation';
+  moduleId: string;
+  createdAt: string;
+  priorEntries: MirrorEntry[];
+  attemptedEntries?: MirrorEntry[];
+  targets: MirrorOperationJournalTarget[];
+}
+
+interface MirrorOperationJournalHandle {
+  absPath: string;
+  content: string;
+}
+
 function snapshotPath(absPath: string): FileSnapshot {
   const stat = lstatIfPresent(absPath);
   if (!stat) return { kind: 'missing' };
@@ -1007,6 +1134,547 @@ function snapshotForRecovery(snapshot: FileSnapshot): Record<string, unknown> {
     return { kind: snapshot.kind, linkDest: snapshot.linkDest, mode: snapshot.mode };
   }
   return { kind: snapshot.kind };
+}
+
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function canonicalizeJson(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(canonicalizeJson);
+  if (!isPlainRecord(value)) return value;
+  const result: Record<string, unknown> = {};
+  for (const key of Object.keys(value).sort()) result[key] = canonicalizeJson(value[key]);
+  return result;
+}
+
+function mirrorEntriesEqual(left: readonly MirrorEntry[], right: readonly MirrorEntry[]): boolean {
+  const sortEntries = (entries: readonly MirrorEntry[]) =>
+    [...entries].sort(compareMirrorEntries);
+  return JSON.stringify(canonicalizeJson(sortEntries(left))) ===
+    JSON.stringify(canonicalizeJson(sortEntries(right)));
+}
+
+function isSafeModuleId(value: string): boolean {
+  return value.split('/').every((segment) =>
+    segment.length > 0 && segment !== '.' && segment !== '..' && /^[A-Za-z0-9._@-]+$/.test(segment)
+  );
+}
+
+function resolveJournalRelativePath(projectRoot: string, value: unknown): string | undefined {
+  if (
+    typeof value !== 'string' || value.length === 0 || value.includes('\\') || value.includes('\0') ||
+    path.isAbsolute(value) || value.split('/').some((segment) => !segment || segment === '.' || segment === '..')
+  ) return undefined;
+
+  const absPath = path.resolve(projectRoot, ...value.split('/'));
+  const relative = path.relative(path.resolve(projectRoot), absPath);
+  if (relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) return undefined;
+  return absPath;
+}
+
+function isMirrorTargetPath(projectRoot: string, moduleId: string, tool: MirrorTool, targetAbs: string): boolean {
+  const adapterTarget = path.resolve(ADAPTERS[tool].mirrorPath(projectRoot, moduleId));
+  if (tool !== 'claude-code') return targetAbs === adapterTarget;
+  const relative = path.relative(adapterTarget, targetAbs);
+  return relative.length > 0 && relative !== '..' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
+}
+
+function parseJournalSnapshot(value: unknown): FileSnapshot | undefined {
+  if (!isPlainRecord(value) || typeof value.kind !== 'string') return undefined;
+  const mode = value.mode;
+  if (mode !== undefined && (typeof mode !== 'number' || !Number.isInteger(mode) || mode < 0 || mode > 0o777)) {
+    return undefined;
+  }
+  if (value.kind === 'missing') return { kind: 'missing' };
+  if (value.kind === 'symlink' && typeof value.linkDest === 'string') {
+    return { kind: 'symlink', linkDest: value.linkDest, mode: mode as number | undefined };
+  }
+  if (value.kind === 'file' && typeof value.contentBase64 === 'string') {
+    const data = Buffer.from(value.contentBase64, 'base64');
+    if (data.toString('base64') !== value.contentBase64) return undefined;
+    return { kind: 'file', data, mode: mode as number | undefined };
+  }
+  return undefined;
+}
+
+function parseJournalExpectedState(
+  projectRoot: string,
+  value: unknown
+): JournalExpectedState | undefined {
+  if (!isPlainRecord(value) || typeof value.kind !== 'string') return undefined;
+  if (value.kind === 'missing') return { kind: 'missing' };
+  if (value.kind === 'file' && typeof value.digest === 'string' && /^[a-f0-9]{64}$/i.test(value.digest)) {
+    return { kind: 'file', digest: value.digest.toLowerCase() };
+  }
+  if (value.kind === 'symlink' && resolveJournalRelativePath(projectRoot, value.sourcePath)) {
+    return { kind: 'symlink', sourcePath: value.sourcePath as string };
+  }
+  return undefined;
+}
+
+function parseJournalEntries(
+  projectRoot: string,
+  moduleId: string,
+  value: unknown
+): MirrorEntry[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const entries: MirrorEntry[] = [];
+  const targets = new Set<string>();
+  for (const candidate of value) {
+    if (!isPlainRecord(candidate) || !isMirrorTool(candidate.tool) || !isMirrorMode(candidate.mode)) return undefined;
+    if (typeof candidate.sourcePath !== 'string' || typeof candidate.targetPath !== 'string') return undefined;
+    if (!resolveJournalRelativePath(projectRoot, candidate.sourcePath)) return undefined;
+    const targetAbs = resolveJournalRelativePath(projectRoot, candidate.targetPath);
+    if (!targetAbs || !isMirrorTargetPath(projectRoot, moduleId, candidate.tool, targetAbs)) return undefined;
+    if (candidate.sourceDigest !== undefined && typeof candidate.sourceDigest !== 'string') return undefined;
+    if (targets.has(candidate.targetPath)) return undefined;
+    targets.add(candidate.targetPath);
+    entries.push(candidate as unknown as MirrorEntry);
+  }
+  return entries;
+}
+
+function parseMirrorOperationJournal(
+  projectRoot: string,
+  value: unknown
+): MirrorOperationJournal | undefined {
+  if (
+    !isPlainRecord(value) || value.schemaVersion !== 1 || value.kind !== 'mirror-operation' ||
+    typeof value.moduleId !== 'string' || !isSafeModuleId(value.moduleId) ||
+    typeof value.createdAt !== 'string' || !Array.isArray(value.targets)
+  ) return undefined;
+
+  const priorEntries = parseJournalEntries(projectRoot, value.moduleId, value.priorEntries);
+  if (!priorEntries) return undefined;
+  const attemptedEntries = value.attemptedEntries === undefined
+    ? undefined
+    : parseJournalEntries(projectRoot, value.moduleId, value.attemptedEntries);
+  if (value.attemptedEntries !== undefined && !attemptedEntries) return undefined;
+
+  const targets: MirrorOperationJournalTarget[] = [];
+  const targetPaths = new Set<string>();
+  for (const candidate of value.targets) {
+    if (!isPlainRecord(candidate) || typeof candidate.kind !== 'string' || typeof candidate.targetPath !== 'string') {
+      return undefined;
+    }
+    const targetAbs = resolveJournalRelativePath(projectRoot, candidate.targetPath);
+    const before = parseJournalSnapshot(candidate.before);
+    if (!targetAbs || !before || !Array.isArray(candidate.expectedAfter) || candidate.expectedAfter.length === 0) {
+      return undefined;
+    }
+    if (targetPaths.has(candidate.targetPath)) return undefined;
+    targetPaths.add(candidate.targetPath);
+
+    const expectedAfter: JournalExpectedState[] = [];
+    for (const expectedCandidate of candidate.expectedAfter) {
+      const expected = parseJournalExpectedState(projectRoot, expectedCandidate);
+      if (!expected) return undefined;
+      expectedAfter.push(expected);
+    }
+
+    if (candidate.kind === 'mirror-target') {
+      if (
+        !isMirrorTool(candidate.tool) || typeof candidate.sourcePath !== 'string' ||
+        !resolveJournalRelativePath(projectRoot, candidate.sourcePath) ||
+        !isMirrorTargetPath(projectRoot, value.moduleId, candidate.tool, targetAbs)
+      ) return undefined;
+      if (expectedAfter.some((state) => state.kind === 'symlink' && state.sourcePath !== candidate.sourcePath)) {
+        return undefined;
+      }
+      const relatedEntries = [...priorEntries, ...(attemptedEntries ?? [])]
+        .filter((entry) => entry.targetPath === candidate.targetPath);
+      if (relatedEntries.some((entry) => entry.tool !== candidate.tool || entry.sourcePath !== candidate.sourcePath)) {
+        return undefined;
+      }
+      targets.push({
+        kind: 'mirror-target',
+        tool: candidate.tool,
+        sourcePath: candidate.sourcePath,
+        targetPath: candidate.targetPath,
+        before: snapshotForRecovery(before),
+        expectedAfter,
+      });
+    } else if (candidate.kind === 'claude-stub') {
+      if (
+        candidate.targetPath !== 'CLAUDE.md' || candidate.tool !== undefined || candidate.sourcePath !== undefined ||
+        expectedAfter.some((state) => state.kind !== 'file')
+      ) return undefined;
+      targets.push({
+        kind: 'claude-stub',
+        targetPath: candidate.targetPath,
+        before: snapshotForRecovery(before),
+        expectedAfter,
+      });
+    } else {
+      return undefined;
+    }
+  }
+  if (targets.length === 0) return undefined;
+
+  return {
+    schemaVersion: 1,
+    kind: 'mirror-operation',
+    moduleId: value.moduleId,
+    createdAt: value.createdAt,
+    priorEntries,
+    attemptedEntries,
+    targets,
+  };
+}
+
+function ensureMirrorRecoveryDirectory(projectRoot: string, create: boolean): string | undefined {
+  const augmentDir = path.join(projectRoot, '.augment');
+  const recoveryDir = path.join(augmentDir, 'mirror-recovery');
+  let blockedPath = '.augment/mirror-recovery';
+  try {
+    let augmentStat = lstatIfPresent(augmentDir);
+    if (!augmentStat) {
+      if (!create) return undefined;
+      fs.mkdirSync(augmentDir);
+      augmentStat = fs.lstatSync(augmentDir);
+    }
+    if (!augmentStat.isDirectory() || augmentStat.isSymbolicLink()) {
+      blockedPath = '.augment';
+      throw new Error('unsafe parent');
+    }
+
+    let recoveryStat = lstatIfPresent(recoveryDir);
+    if (!recoveryStat) {
+      if (!create) return undefined;
+      fs.mkdirSync(recoveryDir);
+      recoveryStat = fs.lstatSync(recoveryDir);
+    }
+    if (!recoveryStat.isDirectory() || recoveryStat.isSymbolicLink()) {
+      throw new Error('unsafe directory');
+    }
+    assertSafeParentDirectories(projectRoot, path.join(recoveryDir, 'placeholder.json'));
+    return recoveryDir;
+  } catch {
+    throw new Error(
+      `Mirror recovery cannot safely access ${blockedPath}. Preserve mirror targets, inspect that path, and retry after it is a regular project directory.`
+    );
+  }
+}
+
+function writeMirrorJournalFile(
+  projectRoot: string,
+  handle: MirrorOperationJournalHandle,
+  content: string,
+  expectedCurrent: string | undefined
+): void {
+  const relativeJournal = relativeForward(projectRoot, handle.absPath);
+  let stagePath: string | undefined;
+  try {
+    const recoveryDir = ensureMirrorRecoveryDirectory(projectRoot, true)!;
+    if (path.dirname(path.resolve(handle.absPath)) !== path.resolve(recoveryDir)) throw new Error('invalid location');
+    const currentStat = lstatIfPresent(handle.absPath);
+    if (expectedCurrent === undefined) {
+      if (currentStat) throw new Error('journal already exists');
+    } else {
+      if (!currentStat || !currentStat.isFile() || currentStat.isSymbolicLink()) throw new Error('journal changed');
+      if (fs.readFileSync(handle.absPath, 'utf-8') !== expectedCurrent) throw new Error('journal changed');
+    }
+
+    stagePath = path.join(
+      recoveryDir,
+      `.${path.basename(handle.absPath)}.${process.pid}-${randomBytes(6).toString('hex')}.tmp`
+    );
+    const descriptor = fs.openSync(stagePath, 'wx', 0o600);
+    try {
+      fs.writeSync(descriptor, content, 0, 'utf-8');
+      fs.fsyncSync(descriptor);
+    } finally {
+      fs.closeSync(descriptor);
+    }
+    fs.renameSync(stagePath, handle.absPath);
+    handle.content = content;
+  } catch {
+    if (stagePath) {
+      try { removeIfPresent(stagePath); } catch { /* Preserve the original safe diagnostic. */ }
+    }
+    throw new Error(
+      `Could not persist mirror recovery journal at ${relativeJournal}. Preserve current targets and inspect the recovery directory before retrying.`
+    );
+  }
+}
+
+function persistMirrorOperationJournal(
+  projectRoot: string,
+  journal: MirrorOperationJournal
+): MirrorOperationJournalHandle {
+  let recoveryDir: string | undefined;
+  try {
+    recoveryDir = ensureMirrorRecoveryDirectory(projectRoot, true);
+  } catch {
+    throw new Error(
+      `Could not create a mirror recovery journal under .augment/mirror-recovery. No mirror targets were changed; inspect that path and retry.`
+    );
+  }
+  if (!recoveryDir) {
+    throw new Error('Could not create a mirror recovery journal under .augment/mirror-recovery. No mirror targets were changed; inspect that path and retry.');
+  }
+  const safeModuleId = journal.moduleId.replace(/[^a-zA-Z0-9._-]+/g, '-') || 'module';
+  const absPath = path.join(
+    recoveryDir,
+    `operation-${safeModuleId}-${process.pid}-${randomBytes(8).toString('hex')}.json`
+  );
+  const handle: MirrorOperationJournalHandle = { absPath, content: '' };
+  const content = `${JSON.stringify(journal, null, 2)}\n`;
+  writeMirrorJournalFile(projectRoot, handle, content, undefined);
+  return handle;
+}
+
+function updateMirrorOperationJournal(
+  projectRoot: string,
+  handle: MirrorOperationJournalHandle,
+  journal: MirrorOperationJournal
+): void {
+  const content = `${JSON.stringify(journal, null, 2)}\n`;
+  writeMirrorJournalFile(projectRoot, handle, content, handle.content);
+}
+
+function removeMirrorOperationJournal(projectRoot: string, handle: MirrorOperationJournalHandle): void {
+  const relativeJournal = relativeForward(projectRoot, handle.absPath);
+  try {
+    const stat = lstatIfPresent(handle.absPath);
+    if (!stat) return;
+    if (!stat.isFile() || stat.isSymbolicLink() || fs.readFileSync(handle.absPath, 'utf-8') !== handle.content) {
+      throw new Error('changed journal');
+    }
+    fs.unlinkSync(handle.absPath);
+  } catch {
+    throw new Error(
+      `Mirror recovery journal ${relativeJournal} could not be safely removed. Preserve it and inspect that path before retrying.`
+    );
+  }
+}
+
+function journalExpectedMatchesSnapshot(
+  projectRoot: string,
+  absPath: string,
+  current: FileSnapshot,
+  expected: JournalExpectedState
+): boolean {
+  if (expected.kind !== current.kind) return false;
+  if (expected.kind === 'missing') return true;
+  if (expected.kind === 'file') {
+    return current.kind === 'file' && digestBytes(current.data ?? Buffer.alloc(0)) === expected.digest;
+  }
+  if (current.kind !== 'symlink') return false;
+  if (expected.sourcePath) {
+    const sourceAbs = resolveJournalRelativePath(projectRoot, expected.sourcePath);
+    if (!sourceAbs) return false;
+    const resolved = path.isAbsolute(current.linkDest!)
+      ? current.linkDest!
+      : path.resolve(path.dirname(absPath), current.linkDest!);
+    return path.resolve(resolved) === path.resolve(sourceAbs);
+  }
+  return current.linkDest === expected.linkDest;
+}
+
+function journalExpectedPathState(
+  projectRoot: string,
+  expected: JournalExpectedState
+): ExpectedPathState {
+  if (expected.kind === 'symlink' && expected.sourcePath) {
+    return {
+      kind: 'symlink',
+      sourceAbs: resolveJournalRelativePath(projectRoot, expected.sourcePath),
+    };
+  }
+  return {
+    kind: expected.kind,
+    digest: expected.digest,
+    linkDest: expected.linkDest,
+  };
+}
+
+function journalSnapshotTargetPath(
+  projectRoot: string,
+  moduleId: string,
+  target: MirrorOperationJournalTarget
+): string | undefined {
+  const targetAbs = resolveJournalRelativePath(projectRoot, target.targetPath);
+  if (!targetAbs) return undefined;
+  if (target.kind === 'claude-stub') {
+    return target.targetPath === 'CLAUDE.md' ? targetAbs : undefined;
+  }
+  if (!target.tool || !target.sourcePath) return undefined;
+  if (!resolveJournalRelativePath(projectRoot, target.sourcePath)) return undefined;
+  return isMirrorTargetPath(projectRoot, moduleId, target.tool, targetAbs) ? targetAbs : undefined;
+}
+
+function mirrorRecoveryBlocked(
+  journalPath: string,
+  reason: string,
+  targetPath?: string
+): Error {
+  const location = targetPath ? ` Target: ${targetPath}.` : '';
+  return new Error(
+    `Mirror recovery is blocked at ${journalPath}: ${reason}.${location} Preserve current targets and ownership, inspect this journal and .augment/coordination.json, then retry after reconciling them.`
+  );
+}
+
+function readJournalManifest(projectRoot: string, journalPath: string): MirrorManifest {
+  const manifestPath = path.join(projectRoot, '.augment', 'coordination.json');
+  try {
+    const stat = lstatIfPresent(manifestPath);
+    if (stat && (!stat.isFile() || stat.isSymbolicLink())) {
+      throw new Error('unsafe manifest path');
+    }
+    return readMirrorManifest(projectRoot).manifest;
+  } catch {
+    throw mirrorRecoveryBlocked(journalPath, 'mirror ownership could not be safely read');
+  }
+}
+
+function recoverOneMirrorOperation(
+  projectRoot: string,
+  journalPath: string,
+  handle: MirrorOperationJournalHandle,
+  journal: MirrorOperationJournal
+): void {
+  const manifest = readJournalManifest(projectRoot, journalPath);
+  const mirrorsValue = manifest.mirrors ?? {};
+  if (!isPlainRecord(mirrorsValue)) {
+    throw mirrorRecoveryBlocked(journalPath, 'mirror ownership has an unrecognized format');
+  }
+
+  const currentEntries = parseJournalEntries(projectRoot, journal.moduleId, mirrorsValue[journal.moduleId] ?? []);
+  if (!currentEntries) throw mirrorRecoveryBlocked(journalPath, 'module mirror ownership has an unrecognized format');
+  const priorOwnershipMatches = mirrorEntriesEqual(currentEntries, journal.priorEntries);
+  const committedOwnershipMatches = journal.attemptedEntries !== undefined &&
+    mirrorEntriesEqual(currentEntries, journal.attemptedEntries);
+
+  const mirrorTargets = new Set(
+    journal.targets.filter((target) => target.kind === 'mirror-target').map((target) => target.targetPath)
+  );
+  for (const [otherModuleId, otherEntries] of Object.entries(mirrorsValue)) {
+    if (otherModuleId === journal.moduleId) continue;
+    if (!Array.isArray(otherEntries)) {
+      throw mirrorRecoveryBlocked(journalPath, 'another module ownership record cannot be verified');
+    }
+    for (const entry of otherEntries) {
+      if (isPlainRecord(entry) && typeof entry.targetPath === 'string' && mirrorTargets.has(entry.targetPath)) {
+        throw mirrorRecoveryBlocked(journalPath, `another module (${otherModuleId}) claims a mirror target`, entry.targetPath);
+      }
+    }
+  }
+
+  if (!priorOwnershipMatches && !committedOwnershipMatches) {
+    throw mirrorRecoveryBlocked(journalPath, 'module mirror ownership changed after the operation');
+  }
+
+  const inspected: Array<{
+    target: MirrorOperationJournalTarget;
+    absPath: string;
+    before: FileSnapshot;
+    current: FileSnapshot;
+    expectedMatch?: JournalExpectedState;
+  }> = [];
+  for (const target of journal.targets) {
+    const targetAbs = journalSnapshotTargetPath(projectRoot, journal.moduleId, target);
+    if (!targetAbs) {
+      throw mirrorRecoveryBlocked(journalPath, 'the journal contains a target outside its module mirror path', target.targetPath);
+    }
+    try {
+      assertSafeParentDirectories(projectRoot, targetAbs);
+      const before = parseJournalSnapshot(target.before);
+      if (!before) throw new Error('invalid snapshot');
+      const current = snapshotPath(targetAbs);
+      const expectedMatch = target.expectedAfter.find((expected) =>
+        journalExpectedMatchesSnapshot(projectRoot, targetAbs, current, expected)
+      );
+      if (!snapshotsEqual(current, before) && !expectedMatch) {
+        throw mirrorRecoveryBlocked(journalPath, 'a target differs from both journaled states', target.targetPath);
+      }
+      if (committedOwnershipMatches && !expectedMatch) {
+        throw mirrorRecoveryBlocked(journalPath, 'committed ownership does not match the current target', target.targetPath);
+      }
+      inspected.push({ target, absPath: targetAbs, before, current, expectedMatch });
+    } catch (error) {
+      if (error instanceof Error && error.message.startsWith('Mirror recovery is blocked at ')) throw error;
+      throw mirrorRecoveryBlocked(journalPath, 'a target path could not be safely inspected', target.targetPath);
+    }
+  }
+
+  if (committedOwnershipMatches && inspected.every((item) => item.expectedMatch !== undefined)) {
+    removeMirrorOperationJournal(projectRoot, handle);
+    return;
+  }
+
+  if (!priorOwnershipMatches) {
+    throw mirrorRecoveryBlocked(journalPath, 'committed ownership could not be reconciled with target state');
+  }
+
+  for (const item of [...inspected].reverse()) {
+    if (snapshotsEqual(item.current, item.before)) continue;
+    let expected: JournalExpectedState | undefined;
+    try {
+      const current = snapshotPath(item.absPath);
+      expected = item.target.expectedAfter.find((candidate) =>
+        journalExpectedMatchesSnapshot(projectRoot, item.absPath, current, candidate)
+      );
+    } catch {
+      throw new Error(
+        `Mirror recovery stopped while inspecting ${item.target.targetPath}; the journal remains at ${journalPath}. Preserve the target and retry after checking the recovery directory.`
+      );
+    }
+    if (!expected) {
+      throw mirrorRecoveryBlocked(journalPath, 'a target changed while recovery was running', item.target.targetPath);
+    }
+    try {
+      restorePathSnapshot(item.absPath, item.before, journalExpectedPathState(projectRoot, expected));
+    } catch {
+      throw new Error(
+        `Mirror recovery stopped while restoring ${item.target.targetPath}; the journal remains at ${journalPath}. Preserve the target and retry after checking the recovery directory.`
+      );
+    }
+  }
+  pruneEmptyDirsBottomUp(
+    projectRoot,
+    new Set(inspected.map((item) => path.dirname(item.absPath)))
+  );
+  removeMirrorOperationJournal(projectRoot, handle);
+}
+
+/** Recover incomplete mirror transactions before a later mirror operation mutates targets. */
+export function recoverMirrorOperations(
+  projectRoot: string,
+  moduleIds?: readonly string[]
+): void {
+  const recoveryDir = ensureMirrorRecoveryDirectory(projectRoot, false);
+  if (!recoveryDir) return;
+  const selectedModules = moduleIds === undefined ? undefined : new Set(moduleIds);
+  let names: string[];
+  try {
+    names = fs.readdirSync(recoveryDir)
+      .filter((name) => name.startsWith('operation-') && name.endsWith('.json'))
+      .sort();
+  } catch {
+    throw new Error(
+      'Mirror recovery cannot list .augment/mirror-recovery. Preserve targets, inspect that directory, and retry after access is restored.'
+    );
+  }
+
+  for (const name of names) {
+    const absPath = path.join(recoveryDir, name);
+    const relativeJournal = relativeForward(projectRoot, absPath);
+    let content: string;
+    let parsed: MirrorOperationJournal | undefined;
+    try {
+      const stat = lstatIfPresent(absPath);
+      if (!stat || !stat.isFile() || stat.isSymbolicLink()) throw new Error('unsafe journal');
+      content = fs.readFileSync(absPath, 'utf-8');
+      parsed = parseMirrorOperationJournal(projectRoot, JSON.parse(content) as unknown);
+      if (!parsed) throw new Error('invalid journal');
+    } catch {
+      throw mirrorRecoveryBlocked(relativeJournal, 'the operation journal is unreadable or invalid');
+    }
+    if (selectedModules && !selectedModules.has(parsed.moduleId)) continue;
+    recoverOneMirrorOperation(projectRoot, relativeJournal, { absPath, content }, parsed);
+  }
 }
 
 function stagingPath(targetAbs: string): string {
@@ -1338,6 +2006,7 @@ export function unlinkModulesMirrors(
   if (new Set(moduleIds).size !== moduleIds.length) {
     throw new Error('Cannot unlink the same module more than once in one operation.');
   }
+  recoverMirrorOperations(projectRoot, moduleIds);
   for (const moduleId of moduleIds) {
     results.set(moduleId, { outcomes: [], claudeStubRemoved: false });
   }

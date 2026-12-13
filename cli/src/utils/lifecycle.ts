@@ -75,6 +75,13 @@ const LIFECYCLE_OPERATION_STATUS_VALUES: LifecycleOperationStatus[] = [
   'failed',
 ];
 
+export class LifecycleArchiveError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'LifecycleArchiveError';
+  }
+}
+
 export interface LifecycleArtifactInspection {
   exists: boolean;
   valid: boolean;
@@ -1210,21 +1217,78 @@ export function restoreExtensionsConfigFromArtifact(projectRoot: string): Lifecy
   });
 }
 
+function resolveAiPromptsArchiveSource(projectRoot: string): string {
+  const promptsDir = path.join(projectRoot, AI_PROMPTS_DIR);
+  let promptsStat: ReturnType<typeof lstatSync>;
+
+  try {
+    promptsStat = lstatSync(promptsDir);
+  } catch {
+    throw new LifecycleArchiveError(
+      `Source directory not found or inaccessible: ${promptsDir}. Create an in-project ai-prompts directory and retry.`
+    );
+  }
+
+  if (promptsStat.isSymbolicLink()) {
+    throw new LifecycleArchiveError(
+      `Refusing to archive ai-prompts through a symbolic link or junction: ${promptsDir}. ` +
+        'Replace it with a regular in-project directory and retry.'
+    );
+  }
+
+  if (!promptsStat.isDirectory()) {
+    throw new LifecycleArchiveError(
+      `Refusing to archive ai-prompts because the source is not a directory: ${promptsDir}. ` +
+        'Create a regular in-project directory and retry.'
+    );
+  }
+
+  let resolvedProjectRoot: string;
+  let resolvedPromptsDir: string;
+  try {
+    resolvedProjectRoot = realpathSync(projectRoot);
+    resolvedPromptsDir = realpathSync(promptsDir);
+  } catch {
+    throw new LifecycleArchiveError(
+      `Could not resolve the ai-prompts source path: ${promptsDir}. ` +
+        'Check that the project and source directory are accessible, then retry.'
+    );
+  }
+
+  const relativeSourcePath = path.relative(resolvedProjectRoot, resolvedPromptsDir);
+  if (
+    relativeSourcePath.length === 0 ||
+    relativeSourcePath === '..' ||
+    relativeSourcePath.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(relativeSourcePath)
+  ) {
+    throw new LifecycleArchiveError(
+      `Refusing to archive ai-prompts because its resolved source is outside the project root: ${promptsDir}. ` +
+        'Replace it with a regular directory inside the project and retry.'
+    );
+  }
+
+  return resolvedPromptsDir;
+}
+
 export function createAiPromptsArchive(
   projectRoot: string,
   reason: string
 ): LifecycleArchive {
-  const promptsDir = path.join(projectRoot, AI_PROMPTS_DIR);
-  if (!existsSync(promptsDir)) {
-    throw new Error(`Source directory not found: ${promptsDir}`);
-  }
-
-  ensureLifecycleDirectories(projectRoot);
+  const resolvedPromptsDir = resolveAiPromptsArchiveSource(projectRoot);
   const archiveId = nowIso().replace(/[:.]/g, '-');
   const archivePath = path.join(getLifecycleArchiveRoot(projectRoot), `${archiveId}.zip`);
-  const archiveResult = createZipArchiveFromDirectory(promptsDir, archivePath, {
-    rootFolder: AI_PROMPTS_DIR,
-  });
+  let archiveResult: ReturnType<typeof createZipArchiveFromDirectory>;
+  try {
+    archiveResult = createZipArchiveFromDirectory(resolvedPromptsDir, archivePath, {
+      rootFolder: AI_PROMPTS_DIR,
+    });
+  } catch {
+    throw new LifecycleArchiveError(
+      `Could not create the ai-prompts archive from ${path.join(projectRoot, AI_PROMPTS_DIR)}. ` +
+        'Review the source for nested symbolic links, check the archive destination, and retry.'
+    );
+  }
 
   return {
     id: archiveId,

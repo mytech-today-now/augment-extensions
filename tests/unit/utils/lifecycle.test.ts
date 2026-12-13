@@ -1,17 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { existsSync } from 'fs';
+import { existsSync, symlinkSync } from 'fs';
 import { mkdir, readFile, writeFile } from 'fs/promises';
 import { join } from 'path';
 import { TestEnvironment } from '../../helpers/test-env';
 import {
   buildLifecycleSnapshot,
   restoreAiPromptsArchive,
+  createAiPromptsArchive,
   createLifecycleBackup,
   exportLifecycleReport,
+  getLifecycleArchiveRoot,
   loadLifecycleArtifact,
   restoreLifecycleBackup,
 } from '@cli/utils/lifecycle';
-import { createZipArchiveFromEntries } from '@cli/utils/zip-archive';
+import { checksumFile, createZipArchiveFromEntries } from '@cli/utils/zip-archive';
 
 function makeValidArtifact(projectRoot: string, overrides: Record<string, unknown> = {}): Record<string, unknown> {
   const now = new Date().toISOString();
@@ -131,6 +133,54 @@ describe('lifecycle utilities', () => {
 
     expect(snapshot.status).toBe('recovery-required');
     expect(snapshot.issues.some((issue) => issue.id === 'lifecycle-artifact-wrong-identity')).toBe(true);
+  });
+
+  it('creates a compatible in-project ai-prompts archive with a checksum and restorable content', async () => {
+    const project = await testEnv.createProject({ name: 'archive-create-project' });
+    const promptsDir = join(project.path, 'ai-prompts');
+    const promptContents = '# Prompt\nKeep this in the project archive.\n';
+    await mkdir(join(promptsDir, 'notes'), { recursive: true });
+    await writeFile(join(promptsDir, 'notes', 'prompt.md'), promptContents, 'utf-8');
+
+    const archive = createAiPromptsArchive(project.path, 'test archive');
+    const restoreDir = join(testEnv.tempDir, 'restored-project');
+    await mkdir(restoreDir, { recursive: true });
+    const restored = await restoreAiPromptsArchive(archive.path, restoreDir);
+
+    expect(archive.path).toBe(join(getLifecycleArchiveRoot(project.path), `${archive.id}.zip`));
+    expect(existsSync(archive.path)).toBe(true);
+    expect(archive.checksum).toBe(checksumFile(archive.path));
+    expect(restored.extracted).toBe(1);
+    expect(await readFile(join(restoreDir, 'ai-prompts', 'notes', 'prompt.md'), 'utf-8')).toBe(promptContents);
+  });
+
+  it('refuses an external ai-prompts root symlink or junction before creating archive output', async () => {
+    const project = await testEnv.createProject({ name: 'archive-root-link-project' });
+    const promptsDir = join(project.path, 'ai-prompts');
+    const externalPromptsDir = join(testEnv.tempDir, 'external-ai-prompts');
+    const sentinelPath = join(externalPromptsDir, 'private-sentinel.txt');
+    await mkdir(externalPromptsDir, { recursive: true });
+    await writeFile(sentinelPath, 'EXTERNAL_ARCHIVE_SENTINEL', 'utf-8');
+    symlinkSync(externalPromptsDir, promptsDir, process.platform === 'win32' ? 'junction' : 'dir');
+
+    expect(() => createAiPromptsArchive(project.path, 'test external root')).toThrow(
+      new RegExp(`Refusing to archive.*${promptsDir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}.*in-project directory`)
+    );
+    expect(existsSync(sentinelPath)).toBe(true);
+    expect(existsSync(getLifecycleArchiveRoot(project.path))).toBe(false);
+  });
+
+  it('rejects nested ai-prompts links before creating a lifecycle ZIP', async () => {
+    const project = await testEnv.createProject({ name: 'archive-nested-link-project' });
+    const promptsDir = join(project.path, 'ai-prompts');
+    const externalPromptsDir = join(testEnv.tempDir, 'nested-external-prompts');
+    await mkdir(promptsDir, { recursive: true });
+    await mkdir(externalPromptsDir, { recursive: true });
+    await writeFile(join(externalPromptsDir, 'private-sentinel.txt'), 'EXTERNAL_ARCHIVE_SENTINEL', 'utf-8');
+    symlinkSync(externalPromptsDir, join(promptsDir, 'external'), process.platform === 'win32' ? 'junction' : 'dir');
+
+    expect(() => createAiPromptsArchive(project.path, 'test nested link')).toThrow('nested symbolic link');
+    expect(existsSync(getLifecycleArchiveRoot(project.path))).toBe(false);
   });
 
   it('restores ai-prompts from a retained archive without changing the archive or receipt', async () => {

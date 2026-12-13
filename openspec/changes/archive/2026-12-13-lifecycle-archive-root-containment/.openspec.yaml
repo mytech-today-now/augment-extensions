@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-13
+goal: Keep lifecycle archives within the project root while preserving safe
+  in-project archives.

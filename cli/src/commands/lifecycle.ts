@@ -16,6 +16,7 @@ import {
   createLifecycleSnapshotFromArtifact,
   exportLifecycleReport,
   getLatestLifecycleBackup,
+  LifecycleArchiveError,
   listSafeFixes,
   refreshLifecycleArtifact,
   restoreAiPromptsArchive,
@@ -515,31 +516,40 @@ export async function lifecycleCommand(
 ): Promise<void> {
   const loadedPrompt = promptApi ?? (options.force ? null : await getInteractivePrompt());
 
-  switch ((action || 'interactive').toLowerCase()) {
-    case 'interactive':
-      await runInteractiveMenu(options);
-      return;
-    case 'status':
-    case 'diagnose':
-      await runStatus(options);
-      return;
-    case 'repair':
-    case 'reinstall':
-    case 'install':
-      await runRepair(options, loadedPrompt);
-      return;
-    case 'rollback':
-      await runRollback(options);
-      return;
-    case 'report':
-      await runReport(options);
-      return;
-    case 'uninstall':
-      await runUninstall(options, loadedPrompt);
-      return;
-    default:
-      console.log(chalk.yellow(`Unknown lifecycle action: ${action}`));
-      await runStatus(options);
-      return;
+  try {
+    switch ((action || 'interactive').toLowerCase()) {
+      case 'interactive':
+        await runInteractiveMenu(options);
+        return;
+      case 'status':
+      case 'diagnose':
+        await runStatus(options);
+        return;
+      case 'repair':
+      case 'reinstall':
+      case 'install':
+        await runRepair(options, loadedPrompt);
+        return;
+      case 'rollback':
+        await runRollback(options);
+        return;
+      case 'report':
+        await runReport(options);
+        return;
+      case 'uninstall':
+        await runUninstall(options, loadedPrompt);
+        return;
+      default:
+        console.log(chalk.yellow(`Unknown lifecycle action: ${action}`));
+        await runStatus(options);
+        return;
+    }
+  } catch (error) {
+    if (!(error instanceof LifecycleArchiveError)) {
+      throw error;
+    }
+
+    console.error(chalk.red(`Error: ${error.message}`));
+    process.exitCode = 1;
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-13T04:20:30.873Z",
+  "lastUpdated": "2026-12-13T06:36:37.240Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -3009,6 +3009,33 @@
         "tests/unit/modules/link-command.test.ts",
         "tests/unit/modules/unlink.test.ts",
         "tests/unit/utils/extensions-config.test.ts"
+      ],
+      "dependencies": []
+    },
+    "lifecycle-archive": {
+      "path": "openspec/specs/lifecycle-archive/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-l83a"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/lifecycle.ts",
+        "cli/src/utils/lifecycle.ts",
+        "openspec/specs/lifecycle-archive/spec.md",
+        "tests/unit/commands/lifecycle.test.ts",
+        "tests/unit/utils/lifecycle.test.ts",
+        "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/.openspec.yaml",
+        "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/README.md",
+        "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/design.md",
+        "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/proposal.md",
+        "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/specs/lifecycle-archive/spec.md",
+        "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/tasks.md"
       ],
       "dependencies": []
     }
@@ -8354,6 +8381,33 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-l83a": {
+      "title": "Issue 09: Lifecycle archives can traverse an ai-prompts root symlink",
+      "status": "closed",
+      "relatedSpecs": [
+        "lifecycle-archive"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/lifecycle.ts",
+        "cli/src/utils/lifecycle.ts",
+        "openspec/specs/lifecycle-archive/spec.md",
+        "tests/unit/commands/lifecycle.test.ts",
+        "tests/unit/utils/lifecycle.test.ts",
+        "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/.openspec.yaml",
+        "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/README.md",
+        "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/design.md",
+        "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/proposal.md",
+        "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/specs/lifecycle-archive/spec.md",
+        "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/tasks.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -11544,7 +11598,8 @@
         "bd-wk70",
         "bd-l9j5",
         "bd-gyyv",
-        "bd-j0mo"
+        "bd-j0mo",
+        "bd-l83a"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11607,7 +11662,8 @@
         "coordination-manifest-persistence",
         "require-secure-remote-mcp-http",
         "add-nodejs-coding-standards",
-        "beads-init-readiness"
+        "beads-init-readiness",
+        "lifecycle-archive"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -12243,7 +12299,8 @@
         "bd-wk70",
         "bd-l9j5",
         "bd-gyyv",
-        "bd-j0mo"
+        "bd-j0mo",
+        "bd-l83a"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12297,7 +12354,8 @@
         "coordination-manifest-persistence",
         "require-secure-remote-mcp-http",
         "add-nodejs-coding-standards",
-        "beads-init-readiness"
+        "beads-init-readiness",
+        "lifecycle-archive"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -16066,11 +16124,13 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-jj5h",
-        "bd-26au"
+        "bd-26au",
+        "bd-l83a"
       ],
       "governedBy": [
         "archive-restoration",
-        "extensions-config-persistence"
+        "extensions-config-persistence",
+        "lifecycle-archive"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -16093,10 +16153,12 @@
     "tests/unit/utils/lifecycle.test.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-jj5h"
+        "bd-jj5h",
+        "bd-l83a"
       ],
       "governedBy": [
-        "archive-restoration"
+        "archive-restoration",
+        "lifecycle-archive"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -24871,12 +24933,17 @@
     "cli/src/commands/lifecycle.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-26au"
+        "bd-26au",
+        "bd-l83a"
       ],
       "governedBy": [
-        "extensions-config-persistence"
+        "extensions-config-persistence",
+        "lifecycle-archive"
       ],
-      "rulesApplied": []
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
     },
     "cli/src/commands/self-remove.ts": {
       "createdBy": null,
@@ -25242,6 +25309,87 @@
       "rulesApplied": [
         "no-em-dash.md",
         "coordination-system.md"
+      ]
+    },
+    "openspec/specs/lifecycle-archive/spec.md": {
+      "createdBy": "bd-l83a",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-archive"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "tests/unit/commands/lifecycle.test.ts": {
+      "createdBy": "bd-l83a",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-archive"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/.openspec.yaml": {
+      "createdBy": "bd-l83a",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-archive"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/README.md": {
+      "createdBy": "bd-l83a",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-archive"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/design.md": {
+      "createdBy": "bd-l83a",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-archive"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/proposal.md": {
+      "createdBy": "bd-l83a",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-archive"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/specs/lifecycle-archive/spec.md": {
+      "createdBy": "bd-l83a",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-archive"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/tasks.md": {
+      "createdBy": "bd-l83a",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-archive"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
       ]
     }
   }

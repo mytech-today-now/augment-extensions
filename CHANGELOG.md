@@ -8,6 +8,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.4] - 2026-12-13
+
+### Added
+
+- Add Sales, Pricing, and Marketing domain-rule modules with dedicated guidance, examples, schemas, and catalog entries.
+- Add a repository-only React coding-skill prompt.
+
+### Changed
+
+- Validate cross-platform export targets, preflight every destination before writing, and write exported guidance atomically.
+- Recover interrupted mirror operations, coordinate locks held by dead processes, and bound OpenSpec fallback watchers.
+- Stream lifecycle archives within safe resource limits, reject archive-root links, and terminate Augx-owned MCP process trees on cancellation.
+- Scope OpenSpec migration cleanup to the requested project root and remove the package's self-dependency.
+
+### Fixed
+
+- Prevent MCP configuration paths from escaping their selected configuration root.
+- Align archived issue documentation with Beads and ignore temporary CLI smoke artifacts.
+- Expand regression coverage for export, mirror recovery, lifecycle archives, MCP paths, coordination races, and package behavior.
+
 ## [3.10.3] - 2026-12-12
 
 ### Added

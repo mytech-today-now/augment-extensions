@@ -2,11 +2,11 @@
 
 **Reusable, versioned AI coding guidance for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot.**
 
-[![Version](https://img.shields.io/badge/version-3.10.3-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.10.4-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
-[Quickstart](#quickstart) · [Module catalog](./modules.md) · [CLI reference](#cli-reference) · [FAQ](./docs/FAQ.md) · [Release notes](./CHANGELOG.md#3103-2026-12-12) · [Contributing](./CONTRIBUTING.md) · [Support](https://github.com/mytech-today-now/augment-extensions/issues)
+[Quickstart](#quickstart) · [Module catalog](./modules.md) · [CLI reference](#cli-reference) · [FAQ](./docs/FAQ.md) · [Release notes](./CHANGELOG.md#3104---2026-12-13) · [Contributing](./CONTRIBUTING.md) · [Support](https://github.com/mytech-today-now/augment-extensions/issues)
 
 Augment Extensions is for developers and teams who want to keep project guidance in one source across supported AI coding tools. It combines a library of versioned coding standards, domain rules, workflows, and examples with the `augx` CLI.
 
@@ -15,13 +15,17 @@ Use `augx` to find modules, link them into projects, mirror individual modules i
 Four module categories exist:
 
 - **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, Next.js, Node.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, TypeScript, Vue.
-- **domain-rules** - subject-matter guidance independent of language. Currently shipped: AI Development, API Design, Database, Design (color), MCP, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
+- **domain-rules** - subject-matter guidance independent of language. Currently shipped: AI Development, API Design, Database, Design (color), MCP, Marketing Standards, Pricing Standards, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
 - **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.
 
 Augx automatically refreshes relevant linked module guidance in Codex, Claude Code, local Copilot sessions, Gemini CLI, and Muse Code.
 
-Workspace version: **3.10.3**. npm's latest package, [**3.10.2**](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.2), was published from source commit [5e8400c](https://github.com/mytech-today-now/augment-extensions/commit/5e8400c6dee295d0093eddc4a550454eebb0629f). This README summarizes later changes in [Changes Since npm v3.10.2](#changes-since-npm-v3102). Version 3.10.3 is not published to npm. See [Changes Through npm v3.10.2](#changes-through-npm-v3102), [Changes Through npm v3.10.1](#changes-through-npm-v3101), [What's New in 3.10.0](#whats-new-in-3100), and [Changes Through npm v3.9.0](#changes-through-npm-v390) for earlier release history.
+Current version: **3.10.4**. This release covers export, mirror, lifecycle, MCP, and coordination reliability improvements, plus new Sales, Pricing, and Marketing standards. See the [3.10.4 release notes](CHANGELOG.md#3104---2026-12-13).
+
+[Latest release](./CHANGELOG.md#3104---2026-12-13)
+
+npm's latest package, [**3.10.3**](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.3), was published from source commit [4b5336a](https://github.com/mytech-today-now/augment-extensions/commit/4b5336aebcd857d0b33bf4ef74140ddc006ebb96). This README summarizes later changes in [Changes Since npm v3.10.3](#changes-since-npm-v3103). Version 3.10.4 is not published to npm. See [Changes Through npm v3.10.3](#changes-through-npm-v3103), [Changes Through npm v3.10.2](#changes-through-npm-v3102), [Changes Through npm v3.10.1](#changes-through-npm-v3101), [What's New in 3.10.0](#whats-new-in-3100), and [Changes Through npm v3.9.0](#changes-through-npm-v390) for earlier release history.
 
 The main-branch workflow plans a release candidate for every unreleased commit, including documentation-only and report-only commits, and publishes its GitHub Release only after the exact candidate passes validation. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).
 
@@ -32,7 +36,8 @@ The main-branch workflow plans a release candidate for every unreleased commit, 
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
-- [Changes Since npm v3.10.2](#changes-since-npm-v3102)
+- [Changes Since npm v3.10.3](#changes-since-npm-v3103)
+- [Changes Through npm v3.10.3](#changes-through-npm-v3103)
 - [Changes Through npm v3.10.2](#changes-through-npm-v3102)
 - [Changes Through npm v3.10.1](#changes-through-npm-v3101)
 - [What's New in 3.10.0](#whats-new-in-3100)
@@ -209,28 +214,52 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
 
-## Changes Since npm v3.10.2
+## Changes Since npm v3.10.3
 
-The latest published npm package is [3.10.2](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.2), built from source commit [5e8400c](https://github.com/mytech-today-now/augment-extensions/commit/5e8400c6dee295d0093eddc4a550454eebb0629f). The following summarizes subsequent changes in this checkout. Repository-only skills, prompts, and reports are identified separately because they are not shipped in the npm package.
+The latest published npm package is [3.10.3](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.3), built from source commit [4b5336a](https://github.com/mytech-today-now/augment-extensions/commit/4b5336aebcd857d0b33bf4ef74140ddc006ebb96). The following summarizes changes since that source. Repository-only prompts and OpenSpec records are identified separately because they are not shipped in the npm package.
+
+### New domain standards
+
+- Add standalone Sales, Pricing, and Marketing domain-rule modules with dedicated topic guidance, examples, schemas, and module metadata.
+
+### Export, mirror, and coordination reliability
+
+- Validate configured export targets and preflight all destinations before writing; write generated guidance atomically to avoid partial files.
+- Recover interrupted mirror operations safely, recover coordination locks held by dead owners, and bound OpenSpec fallback watchers.
+- Scope OpenSpec migration cleanup to the project root supplied to the command.
+
+### Lifecycle and MCP safety
+
+- Stream lifecycle ZIP archives within safe resource limits and reject links at archive roots.
+- Terminate Augx-owned MCP process trees when commands are cancelled and prevent MCP configuration paths from escaping their selected root.
+
+### Package and repository maintenance
+
+- Remove the package self-dependency and strengthen the packed-consumer verification path.
+- Update module catalogs and archived Beads issue guidance; ignore temporary CLI smoke artifacts.
+- Add regression coverage for target validation, atomic export, mirror recovery, coordination races, lifecycle archives, MCP path containment, and package behavior.
+
+### Repository-only prompt
+
+- Add a React coding-skill prompt under `ai-prompts/`; it is not included in the npm package.
+
+## Changes Through npm v3.10.3
+
+The npm v3.10.3 package was published from source commit [4b5336a](https://github.com/mytech-today-now/augment-extensions/commit/4b5336aebcd857d0b33bf4ef74140ddc006ebb96). Its changes after npm v3.10.2 are recorded here; [Changes Since npm v3.10.3](#changes-since-npm-v3103) covers later workspace work.
 
 ### Node.js coding standards
 
 - Add a Node.js coding-standards module with runtime, module and package interface, asynchronous work, filesystem and process boundaries, testing, diagnostics, and performance guidance, plus examples and CLI/GUI catalog coverage.
 
-### CLI reliability
+### CLI and repository guidance
 
 - Make `augx init beads` report native embedded-Dolt readiness without changing Beads files.
-- Check local module content against the requested version before `augx link` writes linked configuration.
-- Serialize linked-extension and MCP configuration mutations to prevent lost updates from concurrent commands.
-
-### Repository-only skills and report
-
-- Add TypeScript and JavaScript VS Code workflow skills with their implementation prompts, plus a provider-neutral React coding skill. These remain repository-only.
-- Add a dated repository pre-mortem report.
+- Check local module content against the requested version before `augx link` writes linked configuration and serialize linked-extension and MCP configuration mutations to prevent lost updates.
+- Add repository-only TypeScript and JavaScript VS Code workflow skills with implementation prompts, a provider-neutral React coding skill, and a dated repository pre-mortem report.
 
 ## Changes Through npm v3.10.2
 
-The npm v3.10.2 package was published from source commit [5e8400c](https://github.com/mytech-today-now/augment-extensions/commit/5e8400c6dee295d0093eddc4a550454eebb0629f). This section records the changes included in that release after npm v3.10.1. Repository-only prompts and reports are identified separately; [Changes Since npm v3.10.2](#changes-since-npm-v3102) covers later work.
+The npm v3.10.2 package was published from source commit [5e8400c](https://github.com/mytech-today-now/augment-extensions/commit/5e8400c6dee295d0093eddc4a550454eebb0629f). This section records the changes included in that release after npm v3.10.1. Repository-only prompts and reports are identified separately; [Changes Through npm v3.10.3](#changes-through-npm-v3103) covers the next published package, and [Changes Since npm v3.10.3](#changes-since-npm-v3103) covers later workspace changes.
 
 ### Automatic module-rule refresh
 
@@ -257,7 +286,7 @@ The npm v3.10.2 package was published from source commit [5e8400c](https://githu
 
 ## Changes Through npm v3.10.1
 
-This section preserves the previous summary of work after npm v3.10.0, published from source commit `7584d63`, through npm v3.10.1, published from source commit `e974a01`. Repository-only material is identified separately; [Changes Through npm v3.10.2](#changes-through-npm-v3102) summarizes the next release, and [Changes Since npm v3.10.2](#changes-since-npm-v3102) covers later workspace changes.
+This section preserves the previous summary of work after npm v3.10.0, published from source commit `7584d63`, through npm v3.10.1, published from source commit `e974a01`. Repository-only material is identified separately; [Changes Through npm v3.10.2](#changes-through-npm-v3102) and [Changes Through npm v3.10.3](#changes-through-npm-v3103) summarize later published packages.
 
 ### New coding standards
 
@@ -289,7 +318,7 @@ The repository also gained a dated [reliability and security pre-mortem report](
 
 ## Changes Through npm v3.9.0
 
-This cumulative overview covers the main user-facing changes included in the npm v3.9.0 package, built from source commit `0c31cd2`. Those changes were added after the v3.7.3 tag. [What's New in 3.10.0](#whats-new-in-3100) and [Changes Through npm v3.10.2](#changes-through-npm-v3102) cover later published releases; [Changes Since npm v3.10.2](#changes-since-npm-v3102) covers subsequent workspace changes.
+This cumulative overview covers the main user-facing changes included in the npm v3.9.0 package, built from source commit `0c31cd2`. Those changes were added after the v3.7.3 tag. [What's New in 3.10.0](#whats-new-in-3100) and [Changes Through npm v3.10.3](#changes-through-npm-v3103) cover later published releases; [Changes Since npm v3.10.3](#changes-since-npm-v3103) covers subsequent workspace changes.
 
 ### New coding standards and domain guidance
 

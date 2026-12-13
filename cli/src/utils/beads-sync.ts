@@ -96,10 +96,12 @@ export class EmptySnapshotApprovalRequiredError extends Error {
 
 export class CoordinationPersistenceError extends Error {
   readonly operationCode = 'AUGX_BEADS_SYNC_PERSIST_FAILED';
+  readonly lockDiagnostic?: string;
 
-  constructor() {
+  constructor(lockDiagnostic?: string) {
     super('Coordination manifest persistence failed.');
     this.name = 'CoordinationPersistenceError';
+    this.lockDiagnostic = lockDiagnostic;
   }
 }
 
@@ -117,7 +119,9 @@ export function describeBeadsSyncError(error: unknown): string {
   }
 
   if (error instanceof CoordinationPersistenceError) {
-    return 'Manifest write failed; prior kept. [AUGX_BEADS_SYNC_PERSIST_FAILED]';
+    return error.lockDiagnostic
+      ? `${error.lockDiagnostic} [${error.operationCode}]`
+      : 'Manifest write failed; prior kept. [AUGX_BEADS_SYNC_PERSIST_FAILED]';
   }
 
   return 'Beads sync failed; coordination was not changed. [AUGX_BEADS_SYNC_FAILED]';
@@ -465,7 +469,10 @@ export function syncBeadsToCoordination(
       return applyBeadsSnapshot(manifest, beadsTasks);
     });
   } catch (error) {
-    if (error instanceof SharedPersistenceError || error instanceof CoordinationManifestLockTimeoutError) {
+    if (error instanceof CoordinationManifestLockTimeoutError) {
+      throw new CoordinationPersistenceError(error.message);
+    }
+    if (error instanceof SharedPersistenceError) {
       throw new CoordinationPersistenceError();
     }
     throw error;

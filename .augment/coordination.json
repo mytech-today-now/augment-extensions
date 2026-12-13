@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-13T01:42:27.066Z",
+  "lastUpdated": "2026-12-13T03:20:31.853Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -2818,7 +2818,8 @@
       "relatedTasks": [
         "bd-vq3l",
         "bd-pr6o",
-        "bd-l9j5"
+        "bd-l9j5",
+        "bd-gyyv"
       ],
       "relatedRules": [
         "coordination-system.md"
@@ -2844,7 +2845,14 @@
         "openspec/changes/archive/2026-12-12-fix-openspec-migration-root/proposal.md",
         "openspec/changes/archive/2026-12-12-fix-openspec-migration-root/specs/coordination-manifest-persistence/spec.md",
         "openspec/changes/archive/2026-12-12-fix-openspec-migration-root/design.md",
-        "openspec/changes/archive/2026-12-12-fix-openspec-migration-root/tasks.md"
+        "openspec/changes/archive/2026-12-12-fix-openspec-migration-root/tasks.md",
+        "cli/src/utils/__tests__/beads-sync.test.ts",
+        "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/.openspec.yaml",
+        "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/README.md",
+        "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/proposal.md",
+        "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/design.md",
+        "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/tasks.md",
+        "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/specs/coordination-manifest-persistence/spec.md"
       ],
       "dependencies": []
     },
@@ -8287,6 +8295,33 @@
         "openspec/specs/coordination-manifest-persistence/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-gyyv": {
+      "title": "A crashed writer leaves a coordination lock that blocks updates",
+      "status": "closed",
+      "relatedSpecs": [
+        "coordination-manifest-persistence"
+      ],
+      "relatedRules": [
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/coordination-manifest.ts",
+        "cli/src/utils/beads-sync.ts",
+        "cli/src/utils/__tests__/coordination-manifest-persistence.test.ts",
+        "cli/src/utils/__tests__/coordination-manifest-race.regression.test.ts",
+        "cli/src/utils/__tests__/beads-sync.test.ts",
+        "openspec/specs/coordination-manifest-persistence/spec.md",
+        "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/.openspec.yaml",
+        "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/README.md",
+        "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/proposal.md",
+        "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/design.md",
+        "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/tasks.md",
+        "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/specs/coordination-manifest-persistence/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -11473,7 +11508,8 @@
         "bd-26au",
         "bd-6q4i",
         "bd-wk70",
-        "bd-l9j5"
+        "bd-l9j5",
+        "bd-gyyv"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12169,7 +12205,8 @@
         "bd-26au",
         "bd-6q4i",
         "bd-wk70",
-        "bd-l9j5"
+        "bd-l9j5",
+        "bd-gyyv"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -15531,16 +15568,18 @@
       "createdBy": "bd-bgf3",
       "modifiedBy": [
         "bd-bgf3",
-        "bd-vq3l"
+        "bd-vq3l",
+        "bd-gyyv"
       ],
       "governedBy": [
-        "coordination-sync",
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "fail-closed-beads-coordination-sync",
         "coordination-manifest-persistence"
       ],
       "rulesApplied": [
-        "coordination-system.md",
-        "augment-extensions-workflow.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
       ]
     },
     "cli/src/commands/sync.ts": {
@@ -15592,15 +15631,18 @@
     "cli/src/utils/__tests__/beads-sync.test.ts": {
       "createdBy": "bd-bgf3",
       "modifiedBy": [
-        "bd-bgf3"
+        "bd-bgf3",
+        "bd-gyyv"
       ],
       "governedBy": [
-        "coordination-sync"
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "fail-closed-beads-coordination-sync",
+        "coordination-manifest-persistence"
       ],
       "rulesApplied": [
-        "coordination-system.md",
-        "augment-extensions-workflow.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
       ]
     },
     "openspec/changes/archive/2026-11-30-fail-closed-beads-coordination-sync/proposal.md": {
@@ -23725,7 +23767,9 @@
     },
     "cli/src/utils/coordination-manifest.ts": {
       "createdBy": "bd-vq3l",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-gyyv"
+      ],
       "governedBy": [
         "rename-modules-folder",
         "augment-extensions/spec",
@@ -23739,7 +23783,8 @@
     "cli/src/utils/__tests__/coordination-manifest-persistence.test.ts": {
       "createdBy": "bd-vq3l",
       "modifiedBy": [
-        "bd-l9j5"
+        "bd-l9j5",
+        "bd-gyyv"
       ],
       "governedBy": [
         "rename-modules-folder",
@@ -23753,7 +23798,9 @@
     },
     "cli/src/utils/__tests__/coordination-manifest-race.regression.test.ts": {
       "createdBy": "bd-vq3l",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-gyyv"
+      ],
       "governedBy": [
         "rename-modules-folder",
         "augment-extensions/spec",
@@ -23827,7 +23874,8 @@
     "openspec/specs/coordination-manifest-persistence/spec.md": {
       "createdBy": "bd-vq3l",
       "modifiedBy": [
-        "bd-l9j5"
+        "bd-l9j5",
+        "bd-gyyv"
       ],
       "governedBy": [
         "harmonize-workflows",
@@ -25003,6 +25051,79 @@
     },
     "openspec/changes/archive/2026-12-12-fix-openspec-migration-root/tasks.md": {
       "createdBy": "bd-l9j5",
+      "modifiedBy": [],
+      "governedBy": [
+        "coordination-manifest-persistence"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/.openspec.yaml": {
+      "createdBy": "bd-gyyv",
+      "modifiedBy": [],
+      "governedBy": [
+        "coordination-manifest-persistence"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/README.md": {
+      "createdBy": "bd-gyyv",
+      "modifiedBy": [],
+      "governedBy": [
+        "coordination-manifest-persistence"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/proposal.md": {
+      "createdBy": "bd-gyyv",
+      "modifiedBy": [],
+      "governedBy": [
+        "coordination-manifest-persistence"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/design.md": {
+      "createdBy": "bd-gyyv",
+      "modifiedBy": [],
+      "governedBy": [
+        "coordination-manifest-persistence"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/tasks.md": {
+      "createdBy": "bd-gyyv",
+      "modifiedBy": [],
+      "governedBy": [
+        "coordination-manifest-persistence"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/specs/coordination-manifest-persistence/spec.md": {
+      "createdBy": "bd-gyyv",
       "modifiedBy": [],
       "governedBy": [
         "coordination-manifest-persistence"

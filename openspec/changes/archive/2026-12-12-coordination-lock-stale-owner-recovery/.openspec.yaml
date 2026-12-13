@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-12
+goal: Enable guarded recovery of validated dead owners without reclaiming live
+  or ambiguous locks.

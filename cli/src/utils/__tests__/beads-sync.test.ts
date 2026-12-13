@@ -5,6 +5,8 @@ import * as path from 'path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { syncBeadsCommand } from '../../commands/sync';
 import { migrateExistingData } from '../migrate';
+import * as coordinationStore from '../coordination-manifest';
+import { CoordinationManifestLockTimeoutError } from '../coordination-manifest';
 import {
   BeadsSnapshotIncompleteError,
   CoordinationPersistenceError,
@@ -427,6 +429,51 @@ describe('Beads snapshot synchronization', () => {
     expect(vi.mocked(fs.writeFileSync)).toHaveBeenCalledTimes(1);
     expect(vi.mocked(fs.renameSync)).toHaveBeenCalledTimes(1);
     expect(fs.readdirSync(path.dirname(project.manifestPath)).some(name => name.endsWith('.tmp'))).toBe(false);
+  });
+
+  it('preserves sanitized lock recovery guidance through Beads sync errors', () => {
+    const project = fixture(snapshotOf([makeTask('bd-open', 'open')]));
+    const originalManifest = fs.readFileSync(project.manifestPath, 'utf-8');
+    const lockPath = `${project.manifestPath}.lock`;
+    const timeout = new CoordinationManifestLockTimeoutError(
+      lockPath,
+      321,
+      'The recorded PID is present or may have been reused.'
+    );
+    vi.spyOn(coordinationStore, 'updateCoordinationManifestSync').mockImplementation(() => {
+      throw timeout;
+    });
+
+    let thrown: unknown;
+    try {
+      syncBeadsToCoordination(project.beadsPath, project.manifestPath);
+    } catch (error) {
+      thrown = error;
+    }
+
+    expect(thrown).toBeInstanceOf(CoordinationPersistenceError);
+    const safeMessage = describeBeadsSyncError(thrown);
+    expect(safeMessage).toContain(lockPath);
+    expect(safeMessage).toContain('Do not delete by age alone.');
+    expect(safeMessage).toContain('[AUGX_BEADS_SYNC_PERSIST_FAILED]');
+    expect(safeMessage).not.toContain('a'.repeat(32));
+    expect(safeMessage).not.toContain('RAW_');
+    expect(fs.readFileSync(project.manifestPath, 'utf-8')).toBe(originalManifest);
+
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const previousCwd = process.cwd();
+    try {
+      process.chdir(project.root);
+      syncBeadsCommand();
+    } finally {
+      process.chdir(previousCwd);
+    }
+    const commandOutput = [...log.mock.calls, ...error.mock.calls].flat().join(' ');
+    expect(error.mock.calls.flat().join(' ')).toContain(lockPath);
+    expect(commandOutput).toContain('Do not delete by age alone.');
+    expect(commandOutput).not.toContain('a'.repeat(32));
+    expect(process.exitCode).toBe(1);
   });
 
   it('reports persistence failure without exposing raw errors or success counts', () => {

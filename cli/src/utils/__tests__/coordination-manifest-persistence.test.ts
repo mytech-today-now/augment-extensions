@@ -10,7 +10,10 @@ import { syncOpenSpecToCoordination } from '../openspec-sync';
 import { trackFileChange, trackFileChanges } from '../file-tracking';
 import { migrateExistingData } from '../migrate';
 import * as coordinationStore from '../coordination-manifest';
-import { CoordinationManifestPersistenceError } from '../coordination-manifest';
+import {
+  CoordinationManifestLockTimeoutError,
+  CoordinationManifestPersistenceError
+} from '../coordination-manifest';
 
 const originalRename = vi.hoisted(() => ({
   renameSync: null as ((...args: any[]) => any) | null,
@@ -76,6 +79,21 @@ function createFixture(): { root: string; manifestPath: string } {
   };
   fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf-8');
   return { root, manifestPath };
+}
+
+function validLockOwner(overrides: Partial<{
+  pid: number;
+  token: string;
+  startedAt: string;
+  hostname: string;
+}> = {}): { pid: number; token: string; startedAt: string; hostname: string } {
+  return {
+    pid: process.pid,
+    token: 'a'.repeat(32),
+    startedAt: new Date().toISOString(),
+    hostname: os.hostname(),
+    ...overrides
+  };
 }
 
 async function waitForFile(filePath: string, timeoutMs = 10000): Promise<void> {
@@ -222,19 +240,102 @@ describe('coordination manifest persistence', () => {
     expect(fs.readdirSync(path.dirname(manifestPath)).some(name => name.endsWith('.tmp'))).toBe(false);
   });
 
-  it('fails closed when another process holds the lock past the bounded wait', () => {
+  it('fails closed with path-specific guidance when the lock owner record is missing', () => {
     const { manifestPath } = createFixture();
     const before = fs.readFileSync(manifestPath, 'utf-8');
     const lockPath = `${manifestPath}.lock`;
     const lockDescriptor = fs.openSync(lockPath, 'wx');
     fs.closeSync(lockDescriptor);
 
-    expect(() => coordinationStore.updateCoordinationManifestSync(manifestPath, manifest => {
-      manifest.tasks['bd-new'] = { title: 'must not persist' };
-    }, { lockTimeoutMs: 30 })).toThrow(/Timed out waiting for the coordination manifest lock/);
+    let failure: unknown;
+    try {
+      coordinationStore.updateCoordinationManifestSync(manifestPath, manifest => {
+        manifest.tasks['bd-new'] = { title: 'must not persist' };
+      }, { lockTimeoutMs: 30 });
+    } catch (error) {
+      failure = error;
+    }
+
+    expect(failure).toBeInstanceOf(CoordinationManifestLockTimeoutError);
+    expect((failure as Error).message).toContain(lockPath);
+    expect((failure as Error).message).toMatch(/verify|confirm/i);
 
     expect(fs.readFileSync(manifestPath, 'utf-8')).toBe(before);
     expect(() => JSON.parse(fs.readFileSync(manifestPath, 'utf-8'))).not.toThrow();
+    expect(fs.readFileSync(lockPath, 'utf-8')).toBe('');
+    fs.unlinkSync(lockPath);
+  });
+
+  it('does not reclaim a present PID that may have been reused', () => {
+    const { manifestPath } = createFixture();
+    const before = fs.readFileSync(manifestPath, 'utf-8');
+    const lockPath = `${manifestPath}.lock`;
+    const ownerBytes = `${JSON.stringify(validLockOwner())}\n`;
+    fs.writeFileSync(lockPath, ownerBytes, 'utf-8');
+
+    let failure: unknown;
+    try {
+      coordinationStore.updateCoordinationManifestSync(manifestPath, manifest => {
+        manifest.tasks['bd-new'] = { title: 'must not persist' };
+      }, { lockTimeoutMs: 30 });
+    } catch (error) {
+      failure = error;
+    }
+
+    expect(failure).toBeInstanceOf(CoordinationManifestLockTimeoutError);
+    expect((failure as Error).message).toContain(lockPath);
+    expect((failure as Error).message).toMatch(/present|reused/i);
+    expect(fs.readFileSync(lockPath, 'utf-8')).toBe(ownerBytes);
+    expect(fs.readFileSync(manifestPath, 'utf-8')).toBe(before);
+    fs.unlinkSync(lockPath);
+  });
+
+  it('fails closed when the operating system cannot verify owner liveness', () => {
+    const { manifestPath } = createFixture();
+    const before = fs.readFileSync(manifestPath, 'utf-8');
+    const lockPath = `${manifestPath}.lock`;
+    const ownerBytes = `${JSON.stringify(validLockOwner({ pid: 987654321 }))}\n`;
+    fs.writeFileSync(lockPath, ownerBytes, 'utf-8');
+    vi.spyOn(process, 'kill').mockImplementation(() => {
+      const error = new Error('sensitive process details') as NodeJS.ErrnoException;
+      error.code = 'EPERM';
+      throw error;
+    });
+
+    let failure: unknown;
+    try {
+      coordinationStore.updateCoordinationManifestSync(manifestPath, manifest => {
+        manifest.tasks['bd-new'] = { title: 'must not persist' };
+      }, { lockTimeoutMs: 30 });
+    } catch (error) {
+      failure = error;
+    }
+
+    expect(failure).toBeInstanceOf(CoordinationManifestLockTimeoutError);
+    expect((failure as Error).message).toContain(lockPath);
+    expect((failure as Error).message).toMatch(/could not confirm|unable to verify/i);
+    expect((failure as Error).message).not.toContain('sensitive process details');
+    expect(fs.readFileSync(lockPath, 'utf-8')).toBe(ownerBytes);
+    expect(fs.readFileSync(manifestPath, 'utf-8')).toBe(before);
+    fs.unlinkSync(lockPath);
+  });
+
+  it('does not release a lock whose owner token changed', () => {
+    const { manifestPath } = createFixture();
+    const lockPath = `${manifestPath}.lock`;
+    let replacementToken = '';
+
+    coordinationStore.updateCoordinationManifestSync(manifestPath, manifest => {
+      const owner = JSON.parse(fs.readFileSync(lockPath, 'utf-8')) as ReturnType<typeof validLockOwner>;
+      replacementToken = owner.token === 'f'.repeat(32) ? 'e'.repeat(32) : 'f'.repeat(32);
+      fs.writeFileSync(lockPath, `${JSON.stringify({ ...owner, token: replacementToken })}\n`, 'utf-8');
+      manifest.tasks['bd-new'] = { title: 'persisted before token mismatch' };
+    });
+
+    expect(JSON.parse(fs.readFileSync(lockPath, 'utf-8')).token).toBe(replacementToken);
+    expect(JSON.parse(fs.readFileSync(manifestPath, 'utf-8')).tasks['bd-new']).toEqual({
+      title: 'persisted before token mismatch'
+    });
     fs.unlinkSync(lockPath);
   });
 

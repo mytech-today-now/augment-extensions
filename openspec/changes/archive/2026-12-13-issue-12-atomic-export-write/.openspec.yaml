@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-13
+goal: Preserve complete existing exports on temp-write or replacement failure
+  while keeping deterministic LF output.

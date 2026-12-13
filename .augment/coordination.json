@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-13T07:03:17.897Z",
+  "lastUpdated": "2026-12-13T07:36:32.368Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -3077,7 +3077,8 @@
       "path": "openspec/specs/cross-platform/export-write-safety/spec.md",
       "status": "active",
       "relatedTasks": [
-        "bd-xjmp"
+        "bd-xjmp",
+        "bd-m9fh"
       ],
       "relatedRules": [
         "module-development.md",
@@ -3088,7 +3089,19 @@
         "cli/src/lib/export-runner.ts",
         "tests/export-preflight.test.ts",
         "openspec/specs/cross-platform/export-write-safety/spec.md",
-        "openspec/changes/archive/2026-12-13-issue-11-export-preflight/**"
+        "openspec/changes/archive/2026-12-13-issue-11-export-preflight/**",
+        "cli/src/utils/atomic-file.ts",
+        "tests/export-atomic-write.test.ts",
+        "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/.openspec.yaml",
+        "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/proposal.md",
+        "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/design.md",
+        "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/tasks.md",
+        "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/specs/cross-platform/export-write-safety/spec.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/coordination-manifest.ts",
+        "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/**",
+        "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/README.md"
       ],
       "dependencies": [
         "cross-platform/export-command"
@@ -8526,6 +8539,30 @@
         "openspec/changes/archive/2026-12-13-issue-11-export-preflight/specs/cross-platform/export-write-safety/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-m9fh": {
+      "title": "Issue 12: Direct export writes can truncate generated guidance",
+      "status": "closed",
+      "relatedSpecs": [
+        "cross-platform/export-write-safety"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/export.ts",
+        "cli/src/utils/atomic-file.ts",
+        "cli/src/utils/coordination-manifest.ts",
+        "tests/export-atomic-write.test.ts",
+        "tests/export-preflight.test.ts",
+        "openspec/specs/cross-platform/export-write-safety/spec.md",
+        "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/**",
+        "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/README.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -11718,7 +11755,8 @@
         "bd-gyyv",
         "bd-j0mo",
         "bd-l83a",
-        "bd-xjmp"
+        "bd-xjmp",
+        "bd-m9fh"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11783,7 +11821,8 @@
         "add-nodejs-coding-standards",
         "beads-init-readiness",
         "lifecycle-archive",
-        "cross-platform/export-configuration"
+        "cross-platform/export-configuration",
+        "cross-platform/export-write-safety"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -11979,7 +12018,8 @@
     "cli/src/commands/export.ts": {
       "createdBy": "bd-xplat2-5",
       "modifiedBy": [
-        "bd-xjmp"
+        "bd-xjmp",
+        "bd-m9fh"
       ],
       "governedBy": [
         "cross-platform/export-command",
@@ -12426,7 +12466,8 @@
         "bd-gyyv",
         "bd-j0mo",
         "bd-l83a",
-        "bd-xjmp"
+        "bd-xjmp",
+        "bd-m9fh"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12482,7 +12523,8 @@
         "add-nodejs-coding-standards",
         "beads-init-readiness",
         "lifecycle-archive",
-        "cross-platform/export-command"
+        "cross-platform/export-command",
+        "cross-platform/export-write-safety"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -23998,12 +24040,14 @@
     "cli/src/utils/coordination-manifest.ts": {
       "createdBy": "bd-vq3l",
       "modifiedBy": [
-        "bd-gyyv"
+        "bd-gyyv",
+        "bd-m9fh"
       ],
       "governedBy": [
         "rename-modules-folder",
         "augment-extensions/spec",
-        "coordination-manifest-persistence"
+        "coordination-manifest-persistence",
+        "cross-platform/export-write-safety"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -25521,7 +25565,9 @@
     },
     "tests/export-preflight.test.ts": {
       "createdBy": "bd-xjmp",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-m9fh"
+      ],
       "governedBy": [
         "cross-platform/export-command",
         "cross-platform/export-write-safety"
@@ -25532,7 +25578,9 @@
     },
     "openspec/specs/cross-platform/export-write-safety/spec.md": {
       "createdBy": "bd-xjmp",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-m9fh"
+      ],
       "governedBy": [
         "cross-platform/export-write-safety"
       ],
@@ -25582,6 +25630,86 @@
     },
     "openspec/changes/archive/2026-12-13-issue-11-export-preflight/specs/cross-platform/export-write-safety/spec.md": {
       "createdBy": "bd-xjmp",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/atomic-file.ts": {
+      "createdBy": "bd-m9fh",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "tests/export-atomic-write.test.ts": {
+      "createdBy": "bd-m9fh",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/.openspec.yaml": {
+      "createdBy": "bd-m9fh",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/proposal.md": {
+      "createdBy": "bd-m9fh",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/design.md": {
+      "createdBy": "bd-m9fh",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/tasks.md": {
+      "createdBy": "bd-m9fh",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/specs/cross-platform/export-write-safety/spec.md": {
+      "createdBy": "bd-m9fh",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/README.md": {
+      "createdBy": "bd-m9fh",
       "modifiedBy": [],
       "governedBy": [
         "cross-platform/export-write-safety"

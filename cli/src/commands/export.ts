@@ -19,6 +19,7 @@ import {
 import type { ToolAdapter } from '../adapters/types';
 import { resolveLinkedModules } from '../lib/module-resolver';
 import { resolveExtensionsProjectRoot } from '../utils/extensions-config';
+import { writeFileAtomicallySync } from '../utils/atomic-file';
 import {
   hasBeadsMcpServer,
   loadBeadsMcpSnippet,
@@ -126,7 +127,7 @@ function writeFileLF(targetPath: string, content: string): number {
   fs.mkdirSync(dir, { recursive: true });
   // Force LF on output regardless of host OS.
   const lf = content.replace(/\r\n?/g, '\n');
-  fs.writeFileSync(targetPath, lf, { encoding: 'utf-8' });
+  writeFileAtomicallySync(targetPath, lf);
   return Buffer.byteLength(lf, 'utf-8');
 }
 
@@ -371,7 +372,7 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
     } catch {
       console.error(
         chalk.red(
-          `[I/O error] Could not write ${plan.targetPath}. This target may contain partial output.`
+          `[I/O error] Could not write ${plan.targetPath}. The destination was left unchanged. Check the path and write permissions, then rerun.`
         )
       );
       outcomes.push({
@@ -411,7 +412,7 @@ function printPartialWriteReport(
       `  Completed: ${completedPaths.length > 0 ? completedPaths.join(', ') : 'none'}`
     )
   );
-  console.error(chalk.yellow(`  Failed and possibly partial: ${plans[failedIndex].targetPath}`));
+  console.error(chalk.yellow(`  Failed (unchanged): ${plans[failedIndex].targetPath}`));
   console.error(
     chalk.yellow(
       `  Not attempted: ${unprocessedPaths.length > 0 ? unprocessedPaths.join(', ') : 'none'}`
@@ -419,7 +420,7 @@ function printPartialWriteReport(
   );
   console.error(
     chalk.yellow(
-      '  Recovery: Inspect and preserve any needed content from the failed target, fix its path or write permissions, then rerun the same export command. Use --force only after reviewing and saving content from a target that is now refused as drift.'
+      '  Recovery: The failed destination retains its prior bytes. Fix its path or write permissions, review the completed outputs above, then rerun the same export command. Use --force only after reviewing and saving content from a destination refused as drift.'
     )
   );
 }

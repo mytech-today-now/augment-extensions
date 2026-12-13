@@ -30,20 +30,22 @@ vi.mock('fs', async () => {
     return (actual.readFileSync as unknown as (...a: unknown[]) => unknown)(...args);
   }) as unknown as typeof actual.readFileSync;
   const writeFileSync = vi.fn((...args: unknown[]) => {
-    if (typeof args[0] !== 'number') {
-      const targetPath = String(args[0]);
-      fsState.writePaths.push(targetPath);
-      if (targetPath === fsState.failWritePath) {
-        throw new Error('PRIVATE_TEST_WRITE_DETAIL');
-      }
-    }
     return (actual.writeFileSync as unknown as (...a: unknown[]) => unknown)(...args);
   }) as unknown as typeof actual.writeFileSync;
+  const renameSync = vi.fn((...args: unknown[]) => {
+    const targetPath = String(args[1]);
+    fsState.writePaths.push(targetPath);
+    if (targetPath === fsState.failWritePath) {
+      throw new Error('PRIVATE_TEST_WRITE_DETAIL');
+    }
+    return (actual.renameSync as unknown as (...a: unknown[]) => unknown)(...args);
+  }) as unknown as typeof actual.renameSync;
   return {
     ...actual,
     default: actual,
     readFileSync,
     writeFileSync,
+    renameSync,
   };
 });
 
@@ -145,7 +147,7 @@ describe('augx export target preflight and partial-write reporting', () => {
     }
   });
 
-  it('reports exact partial progress and stops after a second-target write failure', async () => {
+  it('reports exact progress and stops after a second-target replacement failure', async () => {
     expect(await exportCommand({ target: 'all' })).toBe(EXIT.OK);
     const paths = targetPaths();
     const beforeHashes = paths.map(fileHash);
@@ -164,7 +166,7 @@ describe('augx export target preflight and partial-write reporting', () => {
       expect(result).toBe(EXIT.IO);
       expect(fsState.writePaths).toEqual(paths.slice(0, 2));
       expect(partialReport).toContain(`Completed: ${paths[0]}`);
-      expect(partialReport).toContain(`Failed and possibly partial: ${paths[1]}`);
+      expect(partialReport).toContain(`Failed (unchanged): ${paths[1]}`);
       expect(partialReport).toContain(`Not attempted: ${paths[2]}, ${paths[3]}`);
       expect(partialReport).toContain('Recovery:');
       expect(afterDiagnostic).not.toContain('PRIVATE_TEST_WRITE_DETAIL');
@@ -204,6 +206,18 @@ describe('augx export target preflight and partial-write reporting', () => {
     }
   });
 
+  it('skips replacement when generated output is unchanged', async () => {
+    expect(await exportCommand({ target: 'all' })).toBe(EXIT.OK);
+    const paths = targetPaths();
+    const beforeHashes = paths.map(fileHash);
+    fsState.writePaths.length = 0;
+
+    expect(await exportCommand({ target: 'all' })).toBe(EXIT.OK);
+
+    expect(fsState.writePaths).toEqual([]);
+    expect(paths.map(fileHash)).toEqual(beforeHashes);
+  });
+
   it('writes an explicit single-target output path and rejects it for multiple targets', async () => {
     const customPath = path.join(tmp, 'custom', 'rules.md');
     expect(await exportCommand({ target: 'cursor', output: customPath })).toBe(EXIT.OK);
@@ -216,6 +230,25 @@ describe('augx export target preflight and partial-write reporting', () => {
         await exportCommand({ target: 'all', output: rejectedPath })
       ).toBe(EXIT.USAGE);
       expect(fs.existsSync(rejectedPath)).toBe(false);
+    } finally {
+      errorSpy.mockRestore();
+    }
+  });
+
+  it('refuses a hand-edited target without --force and replaces it with --force', async () => {
+    const destination = targetPaths()[0];
+    expect(await exportCommand({ target: 'claude-code' })).toBe(EXIT.OK);
+    fs.appendFileSync(destination, 'retained user edit\n', 'utf-8');
+    const handEditedBytes = fs.readFileSync(destination);
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    try {
+      expect(await exportCommand({ target: 'claude-code' })).toBe(EXIT.DRIFT);
+      expect(fs.readFileSync(destination)).toEqual(handEditedBytes);
+
+      expect(await exportCommand({ target: 'claude-code', force: true })).toBe(EXIT.OK);
+      expect(fs.readFileSync(destination, 'utf-8')).not.toContain('retained user edit');
+      expect(fs.readFileSync(destination, 'utf-8')).toContain('# Initial export rule');
     } finally {
       errorSpy.mockRestore();
     }

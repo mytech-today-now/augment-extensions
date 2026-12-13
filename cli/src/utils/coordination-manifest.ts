@@ -2,6 +2,7 @@ import { randomBytes } from 'crypto';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
+import { writeFileAtomicallySync } from './atomic-file';
 
 export type CoordinationManifest = Record<string, any>;
 export type CoordinationManifestUpdater<T> = (manifest: CoordinationManifest) => T;
@@ -296,40 +297,10 @@ function readCurrentManifest(targetPath: string, createIfMissing: boolean, initi
 }
 
 function atomicReplace(targetPath: string, manifest: CoordinationManifest): void {
-  const directory = path.dirname(targetPath);
-  const tempPath = path.join(
-    directory,
-    `.${path.basename(targetPath)}.${process.pid}.${randomBytes(8).toString('hex')}.tmp`
-  );
   const serialized = `${JSON.stringify(manifest, null, 2)}\n`;
-  let mode = 0o666;
   try {
-    mode = fs.statSync(targetPath).mode & 0o777;
+    writeFileAtomicallySync(targetPath, serialized);
   } catch {
-    // Use the normal umask-derived mode when this is the first write.
-  }
-
-  let descriptor: number | undefined;
-  try {
-    descriptor = fs.openSync(tempPath, 'wx', mode);
-    fs.writeFileSync(descriptor, serialized, 'utf-8');
-    fs.fsyncSync(descriptor);
-    fs.closeSync(descriptor);
-    descriptor = undefined;
-    fs.renameSync(tempPath, targetPath);
-  } catch {
-    if (descriptor !== undefined) {
-      try {
-        fs.closeSync(descriptor);
-      } catch {
-        // Preserve the persistence failure.
-      }
-    }
-    try {
-      fs.unlinkSync(tempPath);
-    } catch {
-      // The temp file may not have been created or may already have been renamed.
-    }
     throw new CoordinationManifestPersistenceError();
   }
 }

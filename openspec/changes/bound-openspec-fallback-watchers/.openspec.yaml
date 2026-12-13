@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-13
+goal: Keep watcher use bounded and ensure setup never leaves partially watched
+  trees or leaked handles.

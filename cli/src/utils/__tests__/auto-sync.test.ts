@@ -30,6 +30,8 @@ interface WatchRecord {
   watcher: fs.FSWatcher;
 }
 
+const OPENSPEC_FALLBACK_WATCHER_LIMIT = 512;
+
 describe('auto-sync filesystem watchers', () => {
   let root: string;
   let beadsPath: string;
@@ -42,6 +44,13 @@ describe('auto-sync filesystem watchers', () => {
   let consoleLogSpy: jest.SpyInstance;
   let consoleErrorSpy: jest.SpyInstance;
   let mockedFsWatch: jest.MockedFunction<typeof fs.watch>;
+
+  const createOpenSpecTreeWithDirectoryCount = (directoryCount: number): void => {
+    const existingDirectoryCount = 3;
+    for (let index = existingDirectoryCount; index < directoryCount; index += 1) {
+      fs.mkdirSync(path.join(openspecDir, `directory-${index}`));
+    }
+  };
 
   beforeEach(() => {
     root = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-auto-sync-'));
@@ -145,6 +154,76 @@ describe('auto-sync filesystem watchers', () => {
     beadsWatcher!.callback('change', null);
     jest.advanceTimersByTime(50);
     expect(beadsSync.syncBeadsToCoordination).toHaveBeenCalledWith(beadsPath, manifestPath);
+
+    cleanup();
+    cleanup = undefined;
+    for (const record of watchRecords) {
+      expect(record.watcher.close).toHaveBeenCalledTimes(1);
+    }
+  });
+
+  it.each([
+    { boundary: 'below', directoryCount: OPENSPEC_FALLBACK_WATCHER_LIMIT - 1, shouldStart: true },
+    { boundary: 'at', directoryCount: OPENSPEC_FALLBACK_WATCHER_LIMIT, shouldStart: true },
+    { boundary: 'above', directoryCount: OPENSPEC_FALLBACK_WATCHER_LIMIT + 1, shouldStart: false }
+  ])('handles an OpenSpec tree $boundary the fallback watcher limit', ({ directoryCount, shouldStart }) => {
+    createOpenSpecTreeWithDirectoryCount(directoryCount);
+
+    if (!shouldStart) {
+      let setupError: Error | undefined;
+      try {
+        watchForChanges(beadsPath, openspecDir, manifestPath);
+      } catch (error) {
+        setupError = error as Error;
+      }
+
+      expect(setupError).toBeDefined();
+      expect(setupError!.message).toMatch(/512.*recursive fs\.watch.*rerun augx sync watch/i);
+      expect(setupError!.message).toContain(openspecDir);
+      expect(watchRecords.filter(record => record.path === openspecDir
+        || record.path.startsWith(`${openspecDir}${path.sep}`))).toHaveLength(0);
+      expect(watchRecords).toHaveLength(1);
+      expect(watchRecords[0].watcher.close).toHaveBeenCalledTimes(1);
+      return;
+    }
+
+    cleanup = watchForChanges(beadsPath, openspecDir, manifestPath);
+
+    const openSpecWatchers = watchRecords.filter(record => record.path === openspecDir
+      || record.path.startsWith(`${openspecDir}${path.sep}`));
+    expect(openSpecWatchers).toHaveLength(directoryCount);
+    const rootWatcher = openSpecWatchers.find(record => record.path === openspecDir);
+    expect(rootWatcher).toBeDefined();
+    rootWatcher!.callback('change', 'supported-tree.md');
+    expect(openSpecSync.syncOpenSpecToCoordination).toHaveBeenCalledWith(openspecDir, manifestPath);
+
+    cleanup();
+    cleanup = undefined;
+    for (const record of watchRecords) {
+      expect(record.watcher.close).toHaveBeenCalledTimes(1);
+    }
+  });
+
+  it('closes every watcher when the OpenSpec tree grows beyond the fallback limit', () => {
+    createOpenSpecTreeWithDirectoryCount(OPENSPEC_FALLBACK_WATCHER_LIMIT);
+    cleanup = watchForChanges(beadsPath, openspecDir, manifestPath);
+
+    fs.mkdirSync(path.join(openspecDir, 'growth-after-limit'));
+    const rootWatcher = watchRecords.find(record => record.path === openspecDir);
+    expect(rootWatcher).toBeDefined();
+    rootWatcher!.callback('rename', 'growth-after-limit');
+
+    expect(consoleErrorSpy).toHaveBeenCalledWith(expect.stringMatching(
+      /Unable to watch OpenSpec directory.*512.*recursive fs\.watch.*rerun augx sync watch/i
+    ));
+    for (const record of watchRecords) {
+      expect(record.watcher.close).toHaveBeenCalledTimes(1);
+    }
+
+    const closedWatcherCount = watchRecords.length;
+    rootWatcher!.callback('rename', 'late-event-after-close');
+    expect(watchRecords).toHaveLength(closedWatcherCount);
+    expect(openSpecSync.syncOpenSpecToCoordination).not.toHaveBeenCalled();
 
     cleanup();
     cleanup = undefined;
@@ -276,19 +355,21 @@ describe('auto-sync filesystem watchers', () => {
     expect(beadsSync.syncBeadsToCoordination).toHaveBeenCalledTimes(2);
   });
 
-  it('reports unsupported filesystems without leaking already opened watchers', () => {
+  it('closes every watcher when fs.watch fails midway through fallback setup', () => {
     fs.writeFileSync(beadsPath, '{}\n');
-    failedWatchPath = openspecDir;
+    failedWatchPath = path.join(openspecDir, 'specs', 'nested');
 
     expect(() => watchForChanges(beadsPath, openspecDir, manifestPath)).toThrow(/Unable to watch OpenSpec directory.*Permission denied/i);
 
-    const beadsDirectory = path.dirname(path.resolve(beadsPath));
-    const beadsWatcher = watchRecords.find(record => record.path === beadsDirectory);
-    expect(beadsWatcher).toBeDefined();
-    expect(beadsWatcher!.watcher.close).toHaveBeenCalledTimes(1);
+    expect(watchRecords.filter(record => record.path === openspecDir
+      || record.path.startsWith(`${openspecDir}${path.sep}`))).toHaveLength(2);
+    expect(watchRecords).toHaveLength(3);
+    for (const record of watchRecords) {
+      expect(record.watcher.close).toHaveBeenCalledTimes(1);
+    }
   });
 
-  it('reports asynchronous watcher errors with an actionable message and keeps Beads open', () => {
+  it('reports an asynchronous fallback watcher error and stops all watching', () => {
     fs.writeFileSync(beadsPath, '{}\n');
     cleanup = watchForChanges(beadsPath, openspecDir, manifestPath);
 
@@ -301,6 +382,8 @@ describe('auto-sync filesystem watchers', () => {
     expect(() => openspecWatcher!.watcher.emit('error', Object.assign(new Error('inotify limit reached'), { code: 'ENOSPC' }))).not.toThrow();
     expect(consoleErrorSpy).toHaveBeenCalledWith(expect.stringMatching(/Unable to watch OpenSpec directory.*inotify limit reached.*rerun augx sync watch/i));
     expect(openspecWatcher!.watcher.close).toHaveBeenCalledTimes(1);
-    expect(beadsWatcher!.watcher.close).not.toHaveBeenCalled();
+    for (const record of watchRecords) {
+      expect(record.watcher.close).toHaveBeenCalledTimes(1);
+    }
   });
 });

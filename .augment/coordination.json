@@ -3174,6 +3174,30 @@
         "openspec/specs/mcp-process-lifecycle/spec.md"
       ],
       "dependencies": []
+    },
+    "coordination-watch": {
+      "path": "openspec/changes/bound-openspec-fallback-watchers/proposal.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-sdd1"
+      ],
+      "relatedRules": [
+        "AGENTS.md",
+        "cli/AGENTS.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/auto-sync.ts",
+        "cli/src/utils/__tests__/auto-sync.test.ts",
+        "openspec/changes/bound-openspec-fallback-watchers/README.md",
+        "openspec/changes/bound-openspec-fallback-watchers/.openspec.yaml",
+        "openspec/changes/bound-openspec-fallback-watchers/proposal.md",
+        "openspec/changes/bound-openspec-fallback-watchers/specs/coordination-watch/spec.md",
+        "openspec/changes/bound-openspec-fallback-watchers/design.md",
+        "openspec/changes/bound-openspec-fallback-watchers/tasks.md"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -8716,6 +8740,31 @@
         "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/tasks.md"
       ],
       "dependencies": []
+    },
+    "bd-sdd1": {
+      "title": "Bound OpenSpec fallback watchers (Issue 16)",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "coordination-watch"
+      ],
+      "relatedRules": [
+        "AGENTS.md",
+        "cli/AGENTS.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/auto-sync.ts",
+        "cli/src/utils/__tests__/auto-sync.test.ts",
+        "openspec/changes/bound-openspec-fallback-watchers/README.md",
+        "openspec/changes/bound-openspec-fallback-watchers/.openspec.yaml",
+        "openspec/changes/bound-openspec-fallback-watchers/proposal.md",
+        "openspec/changes/bound-openspec-fallback-watchers/specs/coordination-watch/spec.md",
+        "openspec/changes/bound-openspec-fallback-watchers/design.md",
+        "openspec/changes/bound-openspec-fallback-watchers/tasks.md"
+      ],
+      "dependencies": [],
+      "notes": "OpenSpec change: bound-openspec-fallback-watchers (spec-driven). Node 16 minimum-runtime smoke remains open because no Node 16 runtime is installed; Windows Node 24.14.1 smoke passed."
     }
   },
   "rules": {
@@ -11920,7 +11969,8 @@
         "bd-m9fh",
         "bd-4tw1",
         "bd-d1s2",
-        "bd-a984"
+        "bd-a984",
+        "bd-sdd1"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -11988,13 +12038,16 @@
         "cross-platform/export-configuration",
         "cross-platform/export-write-safety",
         "cross-platform/mirror-operation-recovery",
-        "mcp-process-lifecycle"
+        "mcp-process-lifecycle",
+        "coordination-watch"
       ],
       "rulesApplied": [
         "character-count-management.md",
         "coordination-system.md",
         "no-em-dash.md",
-        "module-development.md"
+        "module-development.md",
+        "AGENTS.md",
+        "cli/AGENTS.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -12640,7 +12693,8 @@
         "bd-m9fh",
         "bd-4tw1",
         "bd-d1s2",
-        "bd-a984"
+        "bd-a984",
+        "bd-sdd1"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12699,12 +12753,15 @@
         "cross-platform/export-command",
         "cross-platform/export-write-safety",
         "cross-platform/mirror-operation-recovery",
-        "mcp-process-lifecycle"
+        "mcp-process-lifecycle",
+        "coordination-watch"
       ],
       "rulesApplied": [
         "coordination-system.md",
         "no-em-dash.md",
-        "module-development.md"
+        "module-development.md",
+        "AGENTS.md",
+        "cli/AGENTS.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -16048,15 +16105,19 @@
     "cli/src/utils/auto-sync.ts": {
       "createdBy": "bd-bgf3",
       "modifiedBy": [
-        "bd-bgf3"
+        "bd-bgf3",
+        "bd-sdd1"
       ],
       "governedBy": [
-        "coordination-sync"
+        "coordination-sync",
+        "coordination-watch"
       ],
       "rulesApplied": [
         "coordination-system.md",
         "augment-extensions-workflow.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "AGENTS.md",
+        "cli/AGENTS.md"
       ]
     },
     "cli/src/utils/migrate.ts": {
@@ -26112,6 +26173,85 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/__tests__/auto-sync.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-sdd1"
+      ],
+      "governedBy": [
+        "coordination-watch"
+      ],
+      "rulesApplied": [
+        "AGENTS.md",
+        "cli/AGENTS.md"
+      ]
+    },
+    "openspec/changes/bound-openspec-fallback-watchers/README.md": {
+      "createdBy": "bd-sdd1",
+      "modifiedBy": [],
+      "governedBy": [
+        "coordination-watch"
+      ],
+      "rulesApplied": [
+        "AGENTS.md",
+        "cli/AGENTS.md"
+      ]
+    },
+    "openspec/changes/bound-openspec-fallback-watchers/.openspec.yaml": {
+      "createdBy": "bd-sdd1",
+      "modifiedBy": [],
+      "governedBy": [
+        "coordination-watch"
+      ],
+      "rulesApplied": [
+        "AGENTS.md",
+        "cli/AGENTS.md"
+      ]
+    },
+    "openspec/changes/bound-openspec-fallback-watchers/proposal.md": {
+      "createdBy": "bd-sdd1",
+      "modifiedBy": [],
+      "governedBy": [
+        "coordination-watch"
+      ],
+      "rulesApplied": [
+        "AGENTS.md",
+        "cli/AGENTS.md"
+      ]
+    },
+    "openspec/changes/bound-openspec-fallback-watchers/specs/coordination-watch/spec.md": {
+      "createdBy": "bd-sdd1",
+      "modifiedBy": [],
+      "governedBy": [
+        "coordination-watch"
+      ],
+      "rulesApplied": [
+        "AGENTS.md",
+        "cli/AGENTS.md"
+      ]
+    },
+    "openspec/changes/bound-openspec-fallback-watchers/design.md": {
+      "createdBy": "bd-sdd1",
+      "modifiedBy": [],
+      "governedBy": [
+        "coordination-watch"
+      ],
+      "rulesApplied": [
+        "AGENTS.md",
+        "cli/AGENTS.md"
+      ]
+    },
+    "openspec/changes/bound-openspec-fallback-watchers/tasks.md": {
+      "createdBy": "bd-sdd1",
+      "modifiedBy": [],
+      "governedBy": [
+        "coordination-watch"
+      ],
+      "rulesApplied": [
+        "AGENTS.md",
+        "cli/AGENTS.md"
       ]
     }
   }

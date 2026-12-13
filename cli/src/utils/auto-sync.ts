@@ -19,6 +19,7 @@ interface FileChange {
 
 const BEADS_SYNC_DEBOUNCE_MS = 50;
 const BEADS_WATCH_RETRY_MS = 1000;
+const MAX_OPENSPEC_FALLBACK_WATCHERS = 512;
 
 /**
  * Batch file changes to avoid excessive writes
@@ -86,7 +87,7 @@ function describeWatchError(label: string, watchedPath: string, error: unknown):
   return `Unable to watch ${label} "${watchedPath}" for augx sync watch: ${detail}. Check that the path exists and is accessible and that its filesystem supports change notifications, then rerun augx sync watch.`;
 }
 
-function listDirectories(rootPath: string): string[] {
+function listDirectories(rootPath: string, maxDirectories: number): string[] {
   const directories: string[] = [];
   const pending = [rootPath];
 
@@ -96,6 +97,13 @@ function listDirectories(rootPath: string): string[] {
 
     for (const entry of fs.readdirSync(currentPath, { withFileTypes: true })) {
       if (entry.isDirectory()) {
+        if (directories.length + pending.length >= maxDirectories) {
+          throw new Error(
+            `OpenSpec tree exceeds the fallback watcher limit of ${maxDirectories} directories. `
+            + `Reduce the tree to ${maxDirectories} or fewer directories, or use a platform/runtime `
+            + 'with recursive fs.watch support, then rerun augx sync watch.'
+          );
+        }
         pending.push(path.join(currentPath, entry.name));
       }
     }
@@ -130,12 +138,17 @@ function trackWatcher(
 function watchOpenSpecDirectoryTree(
   openspecDir: string,
   watchers: fs.FSWatcher[],
-  onMarkdownChange: () => void
+  onMarkdownChange: () => void,
+  stopWatching: () => void,
+  isClosed: () => boolean
 ): void {
   const directoryWatchers = new Map<string, fs.FSWatcher>();
 
   const refreshWatchers = (): boolean => {
-    const directories = new Set(listDirectories(openspecDir));
+    if (isClosed()) {
+      return false;
+    }
+    const directories = new Set(listDirectories(openspecDir, MAX_OPENSPEC_FALLBACK_WATCHERS));
     let directoriesChanged = false;
 
     for (const [directory, watcher] of directoryWatchers) {
@@ -153,12 +166,17 @@ function watchOpenSpecDirectoryTree(
       directoriesChanged = true;
 
       const watcher = fs.watch(directory, (eventType, filename) => {
+        if (isClosed()) {
+          return;
+        }
         let directoryTreeChanged = false;
         if (eventType === 'rename' || !filename) {
           try {
             directoryTreeChanged = refreshWatchers();
           } catch (error) {
-            console.error(describeWatchError('OpenSpec directory', directory, error));
+            stopWatching();
+            console.error(describeWatchError('OpenSpec directory', openspecDir, error));
+            return;
           }
         }
 
@@ -170,6 +188,7 @@ function watchOpenSpecDirectoryTree(
       directoryWatchers.set(directory, watcher);
       trackWatcher(watcher, watchers, 'OpenSpec directory', directory, () => {
         directoryWatchers.delete(directory);
+        stopWatching();
       });
     }
 
@@ -197,6 +216,22 @@ export function watchForChanges(
     for (const watcher of [...watchers]) {
       removeAndCloseWatcher(watcher, watchers);
     }
+  };
+
+  const stopWatching = (): void => {
+    if (closed) {
+      return;
+    }
+    closed = true;
+    if (beadsSyncTimer) {
+      clearTimeout(beadsSyncTimer);
+      beadsSyncTimer = null;
+    }
+    if (beadsRearmTimer) {
+      clearTimeout(beadsRearmTimer);
+      beadsRearmTimer = null;
+    }
+    closeAllWatchers();
   };
 
   let setupTarget = { label: 'Beads issues file', path: beadsPath };
@@ -312,39 +347,15 @@ export function watchForChanges(
         if (!isRecursiveWatchUnavailable(error)) {
           throw error;
         }
-        watchOpenSpecDirectoryTree(openspecDir, watchers, syncOpenSpec);
+        watchOpenSpecDirectoryTree(openspecDir, watchers, syncOpenSpec, stopWatching, () => closed);
       }
     }
   } catch (error) {
-    closed = true;
-    if (beadsSyncTimer) {
-      clearTimeout(beadsSyncTimer);
-      beadsSyncTimer = null;
-    }
-    if (beadsRearmTimer) {
-      clearTimeout(beadsRearmTimer);
-      beadsRearmTimer = null;
-    }
-    closeAllWatchers();
+    stopWatching();
     throw new Error(describeWatchError(setupTarget.label, setupTarget.path, error));
   }
 
-  // Return cleanup function
-  return () => {
-    if (closed) {
-      return;
-    }
-    closed = true;
-    if (beadsSyncTimer) {
-      clearTimeout(beadsSyncTimer);
-      beadsSyncTimer = null;
-    }
-    if (beadsRearmTimer) {
-      clearTimeout(beadsRearmTimer);
-      beadsRearmTimer = null;
-    }
-    closeAllWatchers();
-  };
+  return stopWatching;
 }
 
 /**

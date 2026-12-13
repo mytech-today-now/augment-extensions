@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-13T03:20:31.853Z",
+  "lastUpdated": "2026-12-13T03:24:15.950Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -25085,7 +25085,9 @@
     },
     "openspec/changes/archive/2026-12-12-coordination-lock-stale-owner-recovery/proposal.md": {
       "createdBy": "bd-gyyv",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-gyyv"
+      ],
       "governedBy": [
         "coordination-manifest-persistence"
       ],

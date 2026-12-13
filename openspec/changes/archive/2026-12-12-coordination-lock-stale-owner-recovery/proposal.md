@@ -28,4 +28,4 @@ None.
 
 ## Related Beads
 
-- `bd-gyyv` — A crashed writer leaves a coordination lock that blocks updates (P2, in progress).
+- `bd-gyyv` — A crashed writer leaves a coordination lock that blocks updates (P2, closed).

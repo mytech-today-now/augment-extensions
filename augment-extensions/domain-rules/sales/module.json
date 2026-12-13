@@ -1,0 +1,77 @@
+{
+  "name": "sales",
+  "version": "1.0.0",
+  "displayName": "Sales Standards",
+  "description": "Sales-only guidance for discovery, qualification, objections, negotiation, closing, account management, CRM, forecasting, and ethical conduct. No marketing guidance.",
+  "type": "domain-rules",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "repository": "https://github.com/mytech-today-now/augment-extensions",
+  "tags": [
+    "sales",
+    "selling",
+    "sales-process",
+    "discovery",
+    "qualification",
+    "needs-analysis",
+    "solution-selling",
+    "objection-handling",
+    "negotiation",
+    "closing",
+    "account-management",
+    "crm",
+    "pipeline-management",
+    "forecasting",
+    "sales-ethics",
+    "b2b-sales",
+    "b2c-sales"
+  ],
+  "dependencies": [],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "examples/closing-framework.md",
+    "examples/discovery-call-script.md",
+    "examples/objection-handling-playbook.md",
+    "examples/proposal-structure.md",
+    "examples/qualification-checklist.md",
+    "examples/sales-process-schema.json",
+    "module.json",
+    "rules/00-universal-sales-standards.md",
+    "rules/01-sales-process-and-methodology.md",
+    "rules/02-discovery-and-qualification.md",
+    "rules/03-needs-analysis-and-solution-selling.md",
+    "rules/04-objection-handling.md",
+    "rules/05-negotiation-and-closing.md",
+    "rules/06-proposal-and-pitch-structure.md",
+    "rules/07-account-management-and-expansion.md",
+    "rules/08-sales-operations-and-crm.md",
+    "rules/09-metrics-and-forecasting.md",
+    "rules/10-ethics-compliance-and-professional-standards.md"
+  ],
+  "augment": {
+    "characterCount": 49850,
+    "priority": "high",
+    "category": "domain-rules",
+    "autoLoad": false,
+    "appliesTo": {
+      "filePatterns": [
+        "**/sales/**",
+        "**/crm/**",
+        "**/*proposal*.md",
+        "**/*account-plan*.md"
+      ],
+      "contentTypes": [
+        "discovery",
+        "qualification",
+        "solution-proposal",
+        "account-plan",
+        "sales-forecast"
+      ]
+    }
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  }
+}

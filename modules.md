@@ -1001,6 +1001,24 @@ augx link domain-rules/security
 augx link domain-rules/seo-sales-marketing
 ```
 
+### Sales Standards
+- **Module**: `domain-rules/sales`
+- **Version**: 1.0.0
+- **Character Count**: 49,850
+- **Description**: Sales-only guidance for discovery, qualification, needs analysis, solution selling, objections, negotiation, closing, account management, CRM operations, metrics, forecasting, and ethical conduct. Marketing guidance is out of scope.
+- **Contents**:
+  - Universal standards and adaptable sales stages
+  - Discovery, qualification, needs analysis, and solution fit
+  - Objection handling, negotiation, proposals, demos, and closing
+  - Account management, CRM hygiene, pipeline management, and forecasting
+  - Ethics, privacy, compliance boundaries, and professional conduct
+  - 6 practical scripts, checklists, templates, and a JSON process schema
+
+**Usage**:
+```bash
+augx link domain-rules/sales
+```
+
 ### Software Architecture Design
 - **Module**: `domain-rules/software-architecture`
 - **Version**: 1.0.0
@@ -1345,11 +1363,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 73
+- **Total Modules**: 75
 - **Coding Standards**: 40
-- **Domain Rules**: 23
+- **Domain Rules**: 24
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~6,952,448
+- **Total Character Count**: ~7,041,073

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-13T08:37:05.642Z",
+  "lastUpdated": "2026-12-13T18:37:15Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -8765,6 +8765,60 @@
       ],
       "dependencies": [],
       "notes": "OpenSpec change: bound-openspec-fallback-watchers (spec-driven). Node 16 minimum-runtime smoke remains open because no Node 16 runtime is installed; Windows Node 24.14.1 smoke passed."
+    },
+    "bd-u969": {
+      "title": "Add sales-only domain-rules module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "augment-extensions/domain-rules/sales/CHANGELOG.md",
+        "augment-extensions/domain-rules/sales/examples/closing-framework.md",
+        "augment-extensions/domain-rules/sales/examples/discovery-call-script.md",
+        "augment-extensions/domain-rules/sales/examples/objection-handling-playbook.md",
+        "augment-extensions/domain-rules/sales/examples/proposal-structure.md",
+        "augment-extensions/domain-rules/sales/examples/qualification-checklist.md",
+        "augment-extensions/domain-rules/sales/examples/sales-process-schema.json",
+        "augment-extensions/domain-rules/sales/module.json",
+        "augment-extensions/domain-rules/sales/README.md",
+        "augment-extensions/domain-rules/sales/rules/00-universal-sales-standards.md",
+        "augment-extensions/domain-rules/sales/rules/01-sales-process-and-methodology.md",
+        "augment-extensions/domain-rules/sales/rules/02-discovery-and-qualification.md",
+        "augment-extensions/domain-rules/sales/rules/03-needs-analysis-and-solution-selling.md",
+        "augment-extensions/domain-rules/sales/rules/04-objection-handling.md",
+        "augment-extensions/domain-rules/sales/rules/05-negotiation-and-closing.md",
+        "augment-extensions/domain-rules/sales/rules/06-proposal-and-pitch-structure.md",
+        "augment-extensions/domain-rules/sales/rules/07-account-management-and-expansion.md",
+        "augment-extensions/domain-rules/sales/rules/08-sales-operations-and-crm.md",
+        "augment-extensions/domain-rules/sales/rules/09-metrics-and-forecasting.md",
+        "augment-extensions/domain-rules/sales/rules/10-ethics-compliance-and-professional-standards.md"
+      ],
+      "dependencies": []
+    },
+    "bd-fx4f": {
+      "title": "Support Claude Code mirror and aggregate export together",
+      "status": "open",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -11970,7 +12024,9 @@
         "bd-4tw1",
         "bd-d1s2",
         "bd-a984",
-        "bd-sdd1"
+        "bd-sdd1",
+        "bd-u969",
+        "bd-fx4f"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12694,7 +12750,9 @@
         "bd-4tw1",
         "bd-d1s2",
         "bd-a984",
-        "bd-sdd1"
+        "bd-sdd1",
+        "bd-u969",
+        "bd-fx4f"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12818,7 +12876,8 @@
         "bd-7n3j",
         "bd-lvjw",
         "bd-wsjw",
-        "bd-wk70"
+        "bd-wk70",
+        "bd-u969"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -12853,7 +12912,8 @@
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md"
       ]
     },
     "augment-extensions/visual-design/metadata.json": {
@@ -13618,7 +13678,8 @@
         "bd-nlaj",
         "bd-vhe3",
         "bd-owd6",
-        "bd-lvjw"
+        "bd-lvjw",
+        "bd-u969"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13653,7 +13714,8 @@
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "module-development.md"
       ]
     },
     "cli/MODULES.md": {
@@ -13695,7 +13757,8 @@
         "bd-vkik",
         "bd-vhe3",
         "bd-owd6",
-        "bd-lvjw"
+        "bd-lvjw",
+        "bd-u969"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -13728,7 +13791,8 @@
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "module-development.md"
       ]
     },
     "augment-extensions/workflows/agent-engineering/examples/contracts.cjs": {
@@ -14220,7 +14284,8 @@
         "bd-4jju",
         "bd-vkik",
         "bd-vhe3",
-        "bd-owd6"
+        "bd-owd6",
+        "bd-u969"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -26252,6 +26317,186 @@
       "rulesApplied": [
         "AGENTS.md",
         "cli/AGENTS.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/CHANGELOG.md": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/examples/closing-framework.md": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/examples/discovery-call-script.md": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/examples/objection-handling-playbook.md": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/examples/proposal-structure.md": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/examples/qualification-checklist.md": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/examples/sales-process-schema.json": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/module.json": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/README.md": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/rules/00-universal-sales-standards.md": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/rules/01-sales-process-and-methodology.md": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/rules/02-discovery-and-qualification.md": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/rules/03-needs-analysis-and-solution-selling.md": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/rules/04-objection-handling.md": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/rules/05-negotiation-and-closing.md": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/rules/06-proposal-and-pitch-structure.md": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/rules/07-account-management-and-expansion.md": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/rules/08-sales-operations-and-crm.md": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/rules/09-metrics-and-forecasting.md": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/sales/rules/10-ethics-compliance-and-professional-standards.md": {
+      "createdBy": "bd-u969",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
       ]
     }
   }

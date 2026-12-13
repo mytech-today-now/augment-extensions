@@ -996,6 +996,29 @@ augx link domain-rules/design/color/themes/tokyo-night
 augx link domain-rules/mcp
 ```
 
+### Sales Standards
+- **Module**: `domain-rules/sales`
+- **Version**: 1.0.0
+- **Character Count**: ~49,850
+- **Description**: Sales-only guidance for discovery, qualification, objections, negotiation, closing, account management, CRM, forecasting, and ethical conduct. No marketing guidance.
+- **Contents**:
+  - 00 universal sales standards
+  - 01 sales process and methodology
+  - 02 discovery and qualification
+  - 03 needs analysis and solution selling
+  - 04 objection handling
+  - 05 negotiation and closing
+  - 06 proposal and pitch structure
+  - 07 account management and expansion
+  - 08 sales operations and crm
+  - 09 metrics and forecasting
+  - 10 ethics compliance and professional standards
+
+**Usage**:
+```bash
+augx link domain-rules/sales
+```
+
 ### Security Guidelines
 - **Module**: `domain-rules/security`
 - **Version**: 1.0.0
@@ -1299,10 +1322,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 74
+- **Total Modules**: 75
 - **Coding Standards**: 41
-- **Domain Rules**: 23
+- **Domain Rules**: 24
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,002,542
+- **Total Character Count**: ~5,052,392

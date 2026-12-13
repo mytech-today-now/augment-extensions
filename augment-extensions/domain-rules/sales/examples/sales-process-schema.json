@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/sales-process.schema.json",
+  "title": "Vendor-neutral sales process record",
+  "description": "A teaching schema for recording evidence and buyer-approved next steps. Adapt and review privacy, retention, and legal requirements before production use.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["opportunityId", "stage", "status", "updatedAt", "nextStep"],
+  "properties": {
+    "opportunityId": {"type": "string", "minLength": 1},
+    "stage": {
+      "type": "string",
+      "enum": ["initial-fit", "discovery", "qualified", "evaluation", "proposal", "negotiation", "closed", "account-development"]
+    },
+    "status": {"type": "string", "enum": ["open", "won", "lost", "paused", "disqualified"]},
+    "updatedAt": {"type": "string", "format": "date-time"},
+    "owner": {"type": "string"},
+    "buyerNeed": {"type": "string"},
+    "desiredOutcome": {"type": "string"},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "kind", "source", "recordedAt"],
+        "properties": {
+          "claim": {"type": "string"},
+          "kind": {"type": "string", "enum": ["buyer-stated", "measured", "estimated", "seller-inference", "external-source"]},
+          "source": {"type": "string"},
+          "recordedAt": {"type": "string", "format": "date-time"},
+          "confidence": {"type": "string", "enum": ["high", "medium", "low", "unknown"]}
+        }
+      }
+    },
+    "decisionProcess": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "criteria": {"type": "array", "items": {"type": "string"}},
+        "participants": {"type": "array", "items": {"type": "string"}},
+        "approvals": {"type": "array", "items": {"type": "string"}},
+        "targetDate": {"type": ["string", "null"], "format": "date"},
+        "unknowns": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "amount": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {"type": "number", "minimum": 0},
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "basis": {"type": "string"},
+        "confidence": {"type": "string", "enum": ["confirmed", "estimated", "unknown"]}
+      }
+    },
+    "risks": {"type": "array", "items": {"type": "string"}},
+    "nextStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "agreed"],
+      "properties": {
+        "description": {"type": "string"},
+        "owner": {"type": "string"},
+        "dueDate": {"type": ["string", "null"], "format": "date"},
+        "agreed": {"type": "boolean"}
+      }
+    },
+    "outcomeReason": {"type": "string"},
+    "contactPreference": {"type": "string"}
+  }
+}

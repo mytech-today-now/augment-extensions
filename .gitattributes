@@ -26,4 +26,5 @@ augment-extensions/coding-standards/dart/** text eol=lf
 augment-extensions/coding-standards/r/** text eol=lf
 augment-extensions/coding-standards/lua/** text eol=lf
 augment-extensions/domain-rules/ai-development/** text eol=lf
+augment-extensions/domain-rules/sales/** text eol=lf
 skills/**/*.md text eol=lf

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-13T19:07:28Z",
+  "lastUpdated": "2026-12-13T19:26:40.774Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -8858,6 +8858,44 @@
       "relatedSpecs": [],
       "status": "closed",
       "title": "Add pricing-only domain-rules module"
+    },
+    "bd-c9hu": {
+      "title": "Create marketing-only domain-rules module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/domain-rules/marketing/module.json",
+        "augment-extensions/domain-rules/marketing/README.md",
+        "augment-extensions/domain-rules/marketing/CHANGELOG.md",
+        "augment-extensions/domain-rules/marketing/rules/00-universal-marketing-standards.md",
+        "augment-extensions/domain-rules/marketing/rules/01-brand-voice-and-positioning.md",
+        "augment-extensions/domain-rules/marketing/rules/02-seo-and-content-discovery.md",
+        "augment-extensions/domain-rules/marketing/rules/03-content-marketing.md",
+        "augment-extensions/domain-rules/marketing/rules/04-social-media-marketing.md",
+        "augment-extensions/domain-rules/marketing/rules/05-email-marketing.md",
+        "augment-extensions/domain-rules/marketing/rules/06-paid-media-and-ppc.md",
+        "augment-extensions/domain-rules/marketing/rules/07-conversion-optimization.md",
+        "augment-extensions/domain-rules/marketing/rules/08-analytics-and-measurement.md",
+        "augment-extensions/domain-rules/marketing/rules/09-legal-compliance-and-ethics.md",
+        "augment-extensions/domain-rules/marketing/rules/10-asset-and-campaign-management.md",
+        "augment-extensions/domain-rules/marketing/examples/seo-optimized-blog-post.md",
+        "augment-extensions/domain-rules/marketing/examples/social-campaign-brief.md",
+        "augment-extensions/domain-rules/marketing/examples/email-nurture-sequence.md",
+        "augment-extensions/domain-rules/marketing/examples/landing-page-copy.md",
+        "augment-extensions/domain-rules/marketing/examples/ppc-ad-set.md",
+        "augment-extensions/domain-rules/marketing/examples/brand-kit-schema.json",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -12066,7 +12104,8 @@
         "bd-sdd1",
         "bd-u969",
         "bd-fx4f",
-        "bd-ffxx"
+        "bd-ffxx",
+        "bd-c9hu"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12793,7 +12832,8 @@
         "bd-sdd1",
         "bd-u969",
         "bd-fx4f",
-        "bd-ffxx"
+        "bd-ffxx",
+        "bd-c9hu"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12918,7 +12958,8 @@
         "bd-lvjw",
         "bd-wsjw",
         "bd-wk70",
-        "bd-u969"
+        "bd-u969",
+        "bd-c9hu"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -13721,7 +13762,8 @@
         "bd-owd6",
         "bd-lvjw",
         "bd-u969",
-        "bd-ffxx"
+        "bd-ffxx",
+        "bd-c9hu"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13801,7 +13843,8 @@
         "bd-owd6",
         "bd-lvjw",
         "bd-u969",
-        "bd-ffxx"
+        "bd-ffxx",
+        "bd-c9hu"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -14329,7 +14372,8 @@
         "bd-vhe3",
         "bd-owd6",
         "bd-u969",
-        "bd-ffxx"
+        "bd-ffxx",
+        "bd-c9hu"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -26718,6 +26762,186 @@
       "createdBy": "bd-ffxx",
       "governedBy": [],
       "modifiedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/module.json": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/README.md": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/CHANGELOG.md": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/rules/00-universal-marketing-standards.md": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/rules/01-brand-voice-and-positioning.md": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/rules/02-seo-and-content-discovery.md": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/rules/03-content-marketing.md": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/rules/04-social-media-marketing.md": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/rules/05-email-marketing.md": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/rules/06-paid-media-and-ppc.md": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/rules/07-conversion-optimization.md": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/rules/08-analytics-and-measurement.md": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/rules/09-legal-compliance-and-ethics.md": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/rules/10-asset-and-campaign-management.md": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/examples/seo-optimized-blog-post.md": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/examples/social-campaign-brief.md": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/examples/email-nurture-sequence.md": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/examples/landing-page-copy.md": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/examples/ppc-ad-set.md": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/marketing/examples/brand-kit-schema.json": {
+      "createdBy": "bd-c9hu",
+      "modifiedBy": [],
+      "governedBy": [],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md"

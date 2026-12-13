@@ -1,0 +1,87 @@
+{
+  "name": "marketing",
+  "version": "1.0.0",
+  "displayName": "Marketing Standards",
+  "description": "Marketing-only guidance for brand, discovery, content, social, email, paid media, conversion optimization, measurement, and compliance. Sales guidance is out of scope.",
+  "type": "domain-rules",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "repository": "https://github.com/mytech-today-now/augment-extensions",
+  "tags": [
+    "marketing",
+    "marketing-only",
+    "brand",
+    "brand-positioning",
+    "brand-voice",
+    "seo",
+    "content-discovery",
+    "content-marketing",
+    "editorial-strategy",
+    "social-media",
+    "email-marketing",
+    "ppc",
+    "paid-media",
+    "advertising",
+    "conversion-optimization",
+    "analytics",
+    "attribution",
+    "campaign-management",
+    "marketing-compliance",
+    "accessibility"
+  ],
+  "dependencies": [],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "examples/brand-kit-schema.json",
+    "examples/email-nurture-sequence.md",
+    "examples/landing-page-copy.md",
+    "examples/ppc-ad-set.md",
+    "examples/seo-optimized-blog-post.md",
+    "examples/social-campaign-brief.md",
+    "module.json",
+    "rules/00-universal-marketing-standards.md",
+    "rules/01-brand-voice-and-positioning.md",
+    "rules/02-seo-and-content-discovery.md",
+    "rules/03-content-marketing.md",
+    "rules/04-social-media-marketing.md",
+    "rules/05-email-marketing.md",
+    "rules/06-paid-media-and-ppc.md",
+    "rules/07-conversion-optimization.md",
+    "rules/08-analytics-and-measurement.md",
+    "rules/09-legal-compliance-and-ethics.md",
+    "rules/10-asset-and-campaign-management.md"
+  ],
+  "augment": {
+    "characterCount": 49890,
+    "priority": "medium",
+    "category": "domain-rules",
+    "autoLoad": false,
+    "appliesTo": {
+      "filePatterns": [
+        "**/marketing/**",
+        "**/*campaign-brief*",
+        "**/*content-calendar*",
+        "**/*brand-kit*",
+        "**/*marketing-analytics*"
+      ],
+      "contentTypes": [
+        "brand-positioning",
+        "marketing-strategy",
+        "seo",
+        "content-marketing",
+        "social-media",
+        "email-marketing",
+        "paid-media",
+        "conversion-optimization",
+        "marketing-analytics"
+      ]
+    }
+  },
+  "installation": {
+    "required": false,
+    "cli": "augx link domain-rules/marketing",
+    "manual": "Use the module files as static marketing guidance when the Augx CLI is unavailable.",
+    "dependencies": []
+  }
+}

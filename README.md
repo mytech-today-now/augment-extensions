@@ -310,6 +310,7 @@ This cumulative overview covers the main user-facing changes included in the npm
 - [**SQL Coding Standards**](augment-extensions/coding-standards/sql/README.md) cover dialect-aware queries, parameter binding, schema changes, performance, transactions, and testing.
 - [**AI Development**](augment-extensions/domain-rules/ai-development/README.md) covers cross-language RAG and Hugging Face workflows, including embeddings, tuning, inference, evaluation, and safe AI systems.
 - [**Sales Standards**](augment-extensions/domain-rules/sales/README.md) covers sales-only discovery, qualification, solution fit, objections, negotiation, proposals, closing, account management, CRM operations, and forecasting. Marketing guidance is out of scope.
+- [**Marketing Standards**](augment-extensions/domain-rules/marketing/README.md) covers brand positioning, SEO, content, social and email marketing, paid media, conversion optimization, measurement, and compliance.
 
 ### CLI, interoperability, and reliability
 
@@ -1428,7 +1429,7 @@ The [Playwright Testing Standards](augment-extensions/coding-standards/playwrigh
 
 ### domain-rules
 
-`ai-development`, `api-design`, `database`, `design`, `mcp`, `sales`, `security`, `seo-sales-marketing`, `software-architecture`, `wordpress`, `wordpress-plugin`, plus the sibling `visual-design/` tree of vendor and domain palettes with its Provider Hub web-page style catalog.
+`ai-development`, `api-design`, `database`, `design`, `marketing`, `mcp`, `sales`, `security`, `seo-sales-marketing`, `software-architecture`, `wordpress`, `wordpress-plugin`, plus the sibling `visual-design/` tree of vendor and domain palettes with its Provider Hub web-page style catalog.
 
 ### workflows
 

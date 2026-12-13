@@ -980,6 +980,7 @@ augx link domain-rules/security
 - **Version**: 1.0.0
 - **Character Count**: ~288,256
 - **Description**: Comprehensive marketing and sales content standards for AI-driven content creation including SEO optimization, social media marketing, email campaigns, PPC advertising, content marketing, and direct sales
+- **Status**: Legacy combined module. For new work, use Marketing Standards for marketing guidance and Sales Standards for sales guidance.
 - **Contents**:
   - Universal marketing standards (audience targeting, messaging frameworks, metrics)
   - Brand consistency (voice, colors, logos, typography)
@@ -1000,6 +1001,27 @@ augx link domain-rules/security
 ```bash
 augx link domain-rules/seo-sales-marketing
 ```
+
+### Marketing Standards
+- **Module**: `domain-rules/marketing`
+- **Version**: 1.0.0
+- **Character Count**: 49,890
+- **Description**: Marketing-only guidance for brand positioning, SEO, content, social, email, paid media, conversion optimization, analytics, asset management, and compliance. Sales guidance is out of scope.
+- **Contents**:
+  - Universal marketing principles, audience research, message frameworks, evidence, and consent
+  - Brand voice, positioning, and message architecture
+  - SEO, technical discovery, content strategy, social, and email
+  - Paid media specifications, conversion optimization, and analytics
+  - Legal compliance, accessibility, and campaign asset management
+  - 6 reusable examples, including a brand-kit JSON schema
+
+**Usage**:
+```bash
+augx search marketing
+augx link domain-rules/marketing
+```
+
+**Scope**: Marketing only; direct sales copy and sales-process guidance are out of scope.
 
 ### Sales Standards
 - **Module**: `domain-rules/sales`

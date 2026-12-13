@@ -975,6 +975,29 @@ augx link domain-rules/design/color/themes/solarized-light
 augx link domain-rules/design/color/themes/tokyo-night
 ```
 
+### Marketing Standards
+- **Module**: `domain-rules/marketing`
+- **Version**: 1.0.0
+- **Character Count**: ~49,890
+- **Description**: Marketing-only guidance for brand, discovery, content, social, email, paid media, conversion optimization, measurement, and compliance. Sales guidance is out of scope.
+- **Contents**:
+  - 00 universal marketing standards
+  - 01 brand voice and positioning
+  - 02 seo and content discovery
+  - 03 content marketing
+  - 04 social media marketing
+  - 05 email marketing
+  - 06 paid media and ppc
+  - 07 conversion optimization
+  - 08 analytics and measurement
+  - 09 legal compliance and ethics
+  - 10 asset and campaign management
+
+**Usage**:
+```bash
+augx link domain-rules/marketing
+```
+
 ### Model Context Protocol (MCP) Guidelines
 - **Module**: `domain-rules/mcp`
 - **Version**: 1.0.0
@@ -1345,10 +1368,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 76
+- **Total Modules**: 77
 - **Coding Standards**: 41
-- **Domain Rules**: 25
+- **Domain Rules**: 26
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,102,303
+- **Total Character Count**: ~5,152,193

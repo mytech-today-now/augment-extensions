@@ -58,6 +58,18 @@ When run with no action in an interactive terminal, the command opens a menu.
 
 The artifact is JSON and is safe to regenerate when the current state is valid. Invalid or unsupported artifacts are preserved for diagnostics.
 
+## ai-prompts Archive Limits
+
+Lifecycle archive creation streams files and ZIP data, then publishes a completed archive atomically. The defaults match the lifecycle restore limits:
+
+- At most 10,000 files
+- At most 64 MiB per file
+- At most 512 MiB of expanded file data in total
+- At most 128 MiB for the completed ZIP
+- At most a 1,000:1 compression ratio per file
+
+File count and source-byte limits are checked before file contents are opened. ZIP-size and compression-ratio limits are checked while staging output. If a limit or write failure prevents archive creation, the source directory and previously published archives remain available, and temporary files are removed. The diagnostic identifies the project-visible `ai-prompts` path. Back up that directory before moving or reducing files, then retry the lifecycle action.
+
 ## Safe Fixes
 
 The repair flow can apply these safe fixes when they are relevant:

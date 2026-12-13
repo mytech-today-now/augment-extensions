@@ -24,7 +24,13 @@ import {
   type LifecycleSnapshot,
   type LifecycleStatus,
 } from '../types/lifecycle';
-import { checksumFile, createZipArchiveFromDirectory, extractZipArchiveSafely } from './zip-archive';
+import {
+  checksumFile,
+  createZipArchiveFromDirectory,
+  extractZipArchiveSafely,
+  ZipArchiveCreationLimitError,
+  type ZipArchiveResult,
+} from './zip-archive';
 
 const LIFECYCLE_SCHEMA_VERSION = 1;
 const LIFECYCLE_ROOT_DIR = 'lifecycle';
@@ -1271,19 +1277,26 @@ function resolveAiPromptsArchiveSource(projectRoot: string): string {
   return resolvedPromptsDir;
 }
 
-export function createAiPromptsArchive(
+export async function createAiPromptsArchive(
   projectRoot: string,
   reason: string
-): LifecycleArchive {
+): Promise<LifecycleArchive> {
   const resolvedPromptsDir = resolveAiPromptsArchiveSource(projectRoot);
   const archiveId = nowIso().replace(/[:.]/g, '-');
   const archivePath = path.join(getLifecycleArchiveRoot(projectRoot), `${archiveId}.zip`);
-  let archiveResult: ReturnType<typeof createZipArchiveFromDirectory>;
+  let archiveResult: ZipArchiveResult;
   try {
-    archiveResult = createZipArchiveFromDirectory(resolvedPromptsDir, archivePath, {
+    archiveResult = await createZipArchiveFromDirectory(resolvedPromptsDir, archivePath, {
       rootFolder: AI_PROMPTS_DIR,
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof ZipArchiveCreationLimitError) {
+      throw new LifecycleArchiveError(
+        `Could not create the ai-prompts archive from ${path.join(projectRoot, AI_PROMPTS_DIR)} because it exceeds ` +
+          'safe archive limits (10,000 files, 64 MiB per file, 512 MiB total, 128 MiB ZIP, and 1,000:1 compression ratio). ' +
+          'Back up this directory before moving or reducing files, then retry. Existing lifecycle archives were preserved.'
+      );
+    }
     throw new LifecycleArchiveError(
       `Could not create the ai-prompts archive from ${path.join(projectRoot, AI_PROMPTS_DIR)}. ` +
         'Review the source for nested symbolic links, check the archive destination, and retry.'

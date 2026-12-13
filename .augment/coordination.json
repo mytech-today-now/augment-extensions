@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-13T08:07:03.390Z",
+  "lastUpdated": "2026-12-13T08:37:05.642Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -3055,7 +3055,8 @@
       "path": "openspec/specs/lifecycle-archive/spec.md",
       "status": "active",
       "relatedTasks": [
-        "bd-l83a"
+        "bd-l83a",
+        "bd-a984"
       ],
       "relatedRules": [
         "module-development.md",
@@ -3074,7 +3075,16 @@
         "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/design.md",
         "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/proposal.md",
         "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/specs/lifecycle-archive/spec.md",
-        "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/tasks.md"
+        "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/tasks.md",
+        "cli/src/utils/zip-archive.ts",
+        "tests/unit/utils/zip-archive.test.ts",
+        "docs/LIFECYCLE.md",
+        "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/.openspec.yaml",
+        "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/README.md",
+        "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/design.md",
+        "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/proposal.md",
+        "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/specs/lifecycle-archive/spec.md",
+        "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/tasks.md"
       ],
       "dependencies": []
     },
@@ -8676,6 +8686,36 @@
       ],
       "dependencies": [],
       "notes": "OpenSpec change archived at openspec/changes/archive/2026-12-13-mcp-process-tree-cleanup. Capability: mcp-process-lifecycle. POSIX runtime validation remains unverified in this environment."
+    },
+    "bd-a984": {
+      "title": "Issue 15: Lifecycle ZIP creation retains every input and output buffer",
+      "status": "closed",
+      "relatedSpecs": [
+        "lifecycle-archive"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/zip-archive.ts",
+        "cli/src/utils/lifecycle.ts",
+        "cli/src/commands/lifecycle.ts",
+        "tests/unit/utils/zip-archive.test.ts",
+        "tests/unit/utils/lifecycle.test.ts",
+        "tests/unit/commands/lifecycle.test.ts",
+        "docs/LIFECYCLE.md",
+        "openspec/specs/lifecycle-archive/spec.md",
+        "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/.openspec.yaml",
+        "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/README.md",
+        "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/design.md",
+        "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/proposal.md",
+        "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/specs/lifecycle-archive/spec.md",
+        "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/tasks.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -11879,7 +11919,8 @@
         "bd-xjmp",
         "bd-m9fh",
         "bd-4tw1",
-        "bd-d1s2"
+        "bd-d1s2",
+        "bd-a984"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12598,7 +12639,8 @@
         "bd-xjmp",
         "bd-m9fh",
         "bd-4tw1",
-        "bd-d1s2"
+        "bd-d1s2",
+        "bd-a984"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16418,7 +16460,8 @@
     "cli/src/utils/zip-archive.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-jj5h"
+        "bd-jj5h",
+        "bd-a984"
       ],
       "governedBy": [
         "archive-restoration"
@@ -16433,7 +16476,8 @@
       "modifiedBy": [
         "bd-jj5h",
         "bd-26au",
-        "bd-l83a"
+        "bd-l83a",
+        "bd-a984"
       ],
       "governedBy": [
         "archive-restoration",
@@ -16448,7 +16492,8 @@
     "tests/unit/utils/zip-archive.test.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-jj5h"
+        "bd-jj5h",
+        "bd-a984"
       ],
       "governedBy": [
         "archive-restoration"
@@ -16462,7 +16507,8 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-jj5h",
-        "bd-l83a"
+        "bd-l83a",
+        "bd-a984"
       ],
       "governedBy": [
         "archive-restoration",
@@ -25246,7 +25292,8 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-26au",
-        "bd-l83a"
+        "bd-l83a",
+        "bd-a984"
       ],
       "governedBy": [
         "extensions-config-persistence",
@@ -25625,17 +25672,22 @@
     },
     "openspec/specs/lifecycle-archive/spec.md": {
       "createdBy": "bd-l83a",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-a984"
+      ],
       "governedBy": [
         "lifecycle-archive"
       ],
       "rulesApplied": [
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "module-development.md"
       ]
     },
     "tests/unit/commands/lifecycle.test.ts": {
       "createdBy": "bd-l83a",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-a984"
+      ],
       "governedBy": [
         "lifecycle-archive"
       ],
@@ -25995,6 +26047,71 @@
         "module-development.md",
         "no-em-dash.md",
         "coordination-system.md"
+      ]
+    },
+    "docs/LIFECYCLE.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-a984"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/.openspec.yaml": {
+      "createdBy": "bd-a984",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/README.md": {
+      "createdBy": "bd-a984",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/design.md": {
+      "createdBy": "bd-a984",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/proposal.md": {
+      "createdBy": "bd-a984",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/specs/lifecycle-archive/spec.md": {
+      "createdBy": "bd-a984",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/tasks.md": {
+      "createdBy": "bd-a984",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
       ]
     }
   }

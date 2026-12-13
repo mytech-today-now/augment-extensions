@@ -17,7 +17,8 @@ import { join } from 'path';
 
 const fsTestHooks = vi.hoisted(() => ({
   onCreateReadStream: undefined as ((stream: { destroyed: boolean }) => void) | undefined,
-  createWriteStream: undefined as (() => Writable) | undefined,
+  onReadChunk: undefined as ((chunk: Buffer) => void) | undefined,
+  createWriteStream: undefined as ((filePath: string) => Writable | undefined) | undefined,
   renameSync: undefined as ((source: string, target: string, perform: () => void) => void) | undefined,
 }));
 
@@ -28,10 +29,13 @@ vi.mock('fs', async (importOriginal) => {
     createReadStream: (...args: Parameters<typeof actual.createReadStream>) => {
       const stream = actual.createReadStream(...args);
       fsTestHooks.onCreateReadStream?.(stream);
+      if (fsTestHooks.onReadChunk) {
+        stream.on('data', (chunk: Buffer) => fsTestHooks.onReadChunk?.(chunk));
+      }
       return stream;
     },
     createWriteStream: (...args: Parameters<typeof actual.createWriteStream>) => {
-      const injected = fsTestHooks.createWriteStream?.();
+      const injected = fsTestHooks.createWriteStream?.(String(args[0]));
       return injected ?? actual.createWriteStream(...args);
     },
     renameSync: (source: Parameters<typeof actual.renameSync>[0], target: Parameters<typeof actual.renameSync>[1]) => {
@@ -43,7 +47,11 @@ vi.mock('fs', async (importOriginal) => {
 });
 
 import {
+  DEFAULT_ZIP_CREATE_LIMITS,
   DEFAULT_ZIP_EXTRACT_LIMITS,
+  ZIP_STREAM_CHUNK_BYTES,
+  ZipArchiveCreationLimitError,
+  checksumFile,
   createZipArchiveFromDirectory,
   createZipArchiveFromEntries,
   extractZipArchiveSafely,
@@ -51,10 +59,20 @@ import {
 
 const SAFE_LIMIT_MESSAGE = 'Archive exceeds safe restore limits; existing files were preserved.';
 
-function createArchive(root: string, name: string, entries: Array<{ relativePath: string; data: Buffer }>): string {
+async function createArchive(root: string, name: string, entries: Array<{ relativePath: string; data: Buffer }>): Promise<string> {
   const archivePath = join(root, name);
-  createZipArchiveFromEntries(entries, archivePath);
+  await createZipArchiveFromEntries(entries, archivePath);
   return archivePath;
+}
+
+function fillSyntheticChunk(chunk: Buffer): void {
+  let state = 0x9e3779b9;
+  for (let index = 0; index < chunk.length; index++) {
+    state ^= state << 13;
+    state ^= state >>> 17;
+    state ^= state << 5;
+    chunk[index] = state & 0xff;
+  }
 }
 
 function patchDeclaredUncompressedSize(archivePath: string, size: number): void {
@@ -92,6 +110,7 @@ describe('zip archive utilities', () => {
 
   afterEach(() => {
     fsTestHooks.onCreateReadStream = undefined;
+    fsTestHooks.onReadChunk = undefined;
     fsTestHooks.createWriteStream = undefined;
     fsTestHooks.renameSync = undefined;
     while (tempRoots.length > 0) {
@@ -111,7 +130,7 @@ describe('zip archive utilities', () => {
     writeFileSync(join(promptsDir, 'notes', 'prompt.md'), '# Prompt\nHello world\n', 'utf-8');
 
     const archivePath = join(root, 'ai-prompts.zip');
-    const archive = createZipArchiveFromDirectory(promptsDir, archivePath, {
+    const archive = await createZipArchiveFromDirectory(promptsDir, archivePath, {
       rootFolder: 'ai-prompts',
     });
 
@@ -120,14 +139,126 @@ describe('zip archive utilities', () => {
     const result = await extractZipArchiveSafely(archive.path, root, { force: true });
 
     expect(result.extracted).toBe(1);
+    expect(archive.checksum).toBe(checksumFile(archive.path));
     expect(readFileSync(join(root, 'ai-prompts', 'notes', 'prompt.md'), 'utf-8')).toContain('Hello world');
   });
 
-  it('rejects traversal attempts when building an archive', () => {
+  it('streams a synthetic source at the file-size limit in bounded chunks', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'augx-zip-create-boundary-'));
+    tempRoots.push(root);
+    const source = join(root, 'source');
+    mkdirSync(source);
+    const sourceFile = join(source, 'boundary.bin');
+    const chunk = Buffer.allocUnsafe(ZIP_STREAM_CHUNK_BYTES);
+    fillSyntheticChunk(chunk);
+    const fileDescriptor = fs.openSync(sourceFile, 'w');
+    try {
+      for (let written = 0; written < DEFAULT_ZIP_CREATE_LIMITS.maxFileBytes; written += chunk.length) {
+        let offset = 0;
+        while (offset < chunk.length) {
+          offset += fs.writeSync(fileDescriptor, chunk, offset, chunk.length - offset);
+        }
+      }
+    } finally {
+      fs.closeSync(fileDescriptor);
+    }
+
+    let maximumReadChunk = 0;
+    fsTestHooks.onReadChunk = (readChunk) => {
+      maximumReadChunk = Math.max(maximumReadChunk, readChunk.length);
+    };
+    const archivePath = join(root, 'boundary.zip');
+    const archive = await createZipArchiveFromDirectory(source, archivePath, { rootFolder: 'ai-prompts' });
+
+    expect(archive.fileCount).toBe(1);
+    expect(archive.checksum).toBe(checksumFile(archivePath));
+    expect(maximumReadChunk).toBeGreaterThan(0);
+    expect(maximumReadChunk).toBeLessThanOrEqual(ZIP_STREAM_CHUNK_BYTES);
+    expect(statSync(archivePath).size).toBeLessThan(DEFAULT_ZIP_CREATE_LIMITS.maxArchiveBytes);
+    expect(readdirSync(root).some((name) => name.startsWith('.boundary.zip.augx-'))).toBe(false);
+  }, 15_000);
+
+  it('refuses an oversized source before reading file contents or replacing an archive', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'augx-zip-create-limit-'));
+    tempRoots.push(root);
+    const source = join(root, 'source');
+    mkdirSync(source);
+    const sourceFile = join(source, 'too-large.bin');
+    writeFileSync(sourceFile, Buffer.from([0]));
+    fs.truncateSync(sourceFile, DEFAULT_ZIP_CREATE_LIMITS.maxFileBytes + 1);
+    const archivePath = join(root, 'existing.zip');
+    const previousArchive = Buffer.from('previous archive bytes');
+    writeFileSync(archivePath, previousArchive);
+    let openedReadStream = false;
+    fsTestHooks.onCreateReadStream = () => {
+      openedReadStream = true;
+    };
+
+    await expect(createZipArchiveFromDirectory(source, archivePath)).rejects.toBeInstanceOf(
+      ZipArchiveCreationLimitError
+    );
+
+    expect(openedReadStream).toBe(false);
+    expect(readFileSync(archivePath).equals(previousArchive)).toBe(true);
+    expect(readdirSync(root).some((name) => name.startsWith('.existing.zip.augx-'))).toBe(false);
+  });
+
+  it('refuses entry counts above the documented creation limit before opening output', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'augx-zip-create-entry-limit-'));
+    tempRoots.push(root);
+    const entries = Array.from({ length: DEFAULT_ZIP_CREATE_LIMITS.maxEntries + 1 }, (_, index) => ({
+      relativePath: index === 0 ? '../outside.txt' : `entry-${index}.txt`,
+      data: Buffer.alloc(0),
+    }));
+    const archivePath = join(root, 'too-many.zip');
+
+    await expect(createZipArchiveFromEntries(entries, archivePath)).rejects.toBeInstanceOf(
+      ZipArchiveCreationLimitError
+    );
+
+    expect(existsSync(archivePath)).toBe(false);
+    expect(readdirSync(root)).toEqual([]);
+  });
+
+  it('keeps a previous archive and removes staging files after an injected mid-write failure', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'augx-zip-create-write-failure-'));
+    tempRoots.push(root);
+    const source = join(root, 'source');
+    mkdirSync(source);
+    const sourceFile = join(source, 'payload.bin');
+    const payload = Buffer.alloc(256 * 1024);
+    fillSyntheticChunk(payload);
+    writeFileSync(sourceFile, payload);
+    const archivePath = join(root, 'archive.zip');
+    const previousArchive = Buffer.from('previous valid archive');
+    writeFileSync(archivePath, previousArchive);
+    let archiveWriteCount = 0;
+    fsTestHooks.createWriteStream = (filePath) => {
+      if (!filePath.includes('.archive.zip.augx-') || !filePath.endsWith('.zip.tmp')) {
+        return undefined;
+      }
+      return new Writable({
+        write(_chunk: Buffer, _encoding, callback) {
+          archiveWriteCount += 1;
+          callback(archiveWriteCount === 3 ? new Error('simulated archive disk failure') : undefined);
+        },
+      });
+    };
+
+    await expect(createZipArchiveFromDirectory(source, archivePath)).rejects.toThrow(
+      'simulated archive disk failure'
+    );
+
+    expect(archiveWriteCount).toBe(3);
+    expect(readFileSync(archivePath).equals(previousArchive)).toBe(true);
+    expect(readdirSync(root).some((name) => name.startsWith('.archive.zip.augx-'))).toBe(false);
+  });
+
+  it('rejects traversal attempts when building an archive', async () => {
     const root = mkdtempSync(join(tmpdir(), 'augx-zip-'));
     tempRoots.push(root);
 
-    expect(() =>
+    await expect(
       createZipArchiveFromEntries(
         [
           {
@@ -137,7 +268,7 @@ describe('zip archive utilities', () => {
         ],
         join(root, 'evil.zip')
       )
-    ).toThrow('Unsafe archive path');
+    ).rejects.toThrow('Unsafe archive path');
   });
 
   it('rejects extraction through a symlink ancestor', async () => {
@@ -150,7 +281,7 @@ describe('zip archive utilities', () => {
     writeFileSync(join(promptsDir, 'prompt.md'), '# Prompt\nHello world\n', 'utf-8');
 
     const archivePath = join(root, 'archive.zip');
-    createZipArchiveFromDirectory(promptsDir, archivePath, { rootFolder: 'ai-prompts' });
+    await createZipArchiveFromDirectory(promptsDir, archivePath, { rootFolder: 'ai-prompts' });
 
     const destinationRoot = join(root, 'destination');
     const linkedTarget = join(root, 'linked-target');
@@ -168,7 +299,7 @@ describe('zip archive utilities', () => {
   it('accepts entries just below the entry, file, and aggregate byte budgets', async () => {
     const root = mkdtempSync(join(tmpdir(), 'augx-zip-below-'));
     tempRoots.push(root);
-    const archivePath = createArchive(root, 'below.zip', [
+    const archivePath = await createArchive(root, 'below.zip', [
       { relativePath: 'one.txt', data: Buffer.from('ab') },
       { relativePath: 'two.txt', data: Buffer.from('cde') },
     ]);
@@ -189,7 +320,7 @@ describe('zip archive utilities', () => {
   it('rejects one entry beyond the configured entry-count budget without creating the destination', async () => {
     const root = mkdtempSync(join(tmpdir(), 'augx-zip-entry-limit-'));
     tempRoots.push(root);
-    const archivePath = createArchive(root, 'many.zip', [
+    const archivePath = await createArchive(root, 'many.zip', [
       { relativePath: 'one.txt', data: Buffer.from('1') },
       { relativePath: 'two.txt', data: Buffer.from('2') },
       { relativePath: 'three.txt', data: Buffer.from('3') },
@@ -208,7 +339,7 @@ describe('zip archive utilities', () => {
   it('rejects actual per-file output above its budget and preserves existing destination bytes', async () => {
     const root = mkdtempSync(join(tmpdir(), 'augx-zip-file-limit-'));
     tempRoots.push(root);
-    const archivePath = createArchive(root, 'large.zip', [
+    const archivePath = await createArchive(root, 'large.zip', [
       { relativePath: 'ai-prompts/current.md', data: Buffer.alloc(33, 0x61) },
     ]);
     patchDeclaredUncompressedSize(archivePath, 1);
@@ -245,7 +376,7 @@ describe('zip archive utilities', () => {
   it('rejects an oversized declared size before allocating output based on that declaration', async () => {
     const root = mkdtempSync(join(tmpdir(), 'augx-zip-header-limit-'));
     tempRoots.push(root);
-    const archivePath = createArchive(root, 'misleading.zip', [
+    const archivePath = await createArchive(root, 'misleading.zip', [
       { relativePath: 'small.txt', data: Buffer.from('tiny') },
     ]);
     patchDeclaredUncompressedSize(archivePath, 0xffff_ffff);
@@ -270,7 +401,7 @@ describe('zip archive utilities', () => {
   it('rejects aggregate output above its budget even when each file fits', async () => {
     const root = mkdtempSync(join(tmpdir(), 'augx-zip-total-limit-'));
     tempRoots.push(root);
-    const archivePath = createArchive(root, 'total.zip', [
+    const archivePath = await createArchive(root, 'total.zip', [
       { relativePath: 'one.txt', data: Buffer.from('123') },
       { relativePath: 'two.txt', data: Buffer.from('456') },
     ]);
@@ -298,14 +429,14 @@ describe('zip archive utilities', () => {
   it('bounds actual archive input bytes and declared compression ratio', async () => {
     const root = mkdtempSync(join(tmpdir(), 'augx-zip-input-limit-'));
     tempRoots.push(root);
-    const archivePath = createArchive(root, 'compressed.zip', [
+    const archivePath = await createArchive(root, 'compressed.zip', [
       { relativePath: 'repetitive.txt', data: Buffer.alloc(1024, 0x61) },
     ]);
     const archiveBytes = statSync(archivePath).size;
     const data = readFileSync(archivePath);
-    const localHeader = data.indexOf(Buffer.from([0x50, 0x4b, 0x03, 0x04]));
-    const declaredCompressedBytes = data.readUInt32LE(localHeader + 18);
-    const declaredExpandedBytes = data.readUInt32LE(localHeader + 22);
+    const centralHeader = data.indexOf(Buffer.from([0x50, 0x4b, 0x01, 0x02]));
+    const declaredCompressedBytes = data.readUInt32LE(centralHeader + 20);
+    const declaredExpandedBytes = data.readUInt32LE(centralHeader + 24);
     const declaredRatio = declaredExpandedBytes / declaredCompressedBytes;
     const belowLimitDestination = join(root, 'below-limit-destination');
 
@@ -334,7 +465,7 @@ describe('zip archive utilities', () => {
   it('does not overwrite existing files unless force is enabled', async () => {
     const root = mkdtempSync(join(tmpdir(), 'augx-zip-force-'));
     tempRoots.push(root);
-    const archivePath = createArchive(root, 'replace.zip', [
+    const archivePath = await createArchive(root, 'replace.zip', [
       { relativePath: 'current.txt', data: Buffer.from('restored') },
     ]);
     const destination = join(root, 'destination');
@@ -352,7 +483,7 @@ describe('zip archive utilities', () => {
   it('rejects traversal paths before destination writes', async () => {
     const root = mkdtempSync(join(tmpdir(), 'augx-zip-traversal-'));
     tempRoots.push(root);
-    const archivePath = createArchive(root, 'traversal.zip', [
+    const archivePath = await createArchive(root, 'traversal.zip', [
       { relativePath: 'a/bc', data: Buffer.from('unsafe') },
     ]);
     patchEntryPath(archivePath, 'a/bc', '../x');
@@ -368,7 +499,7 @@ describe('zip archive utilities', () => {
   it('cleans only its staging output after a simulated staging disk-write failure', async () => {
     const root = mkdtempSync(join(tmpdir(), 'augx-zip-write-failure-'));
     tempRoots.push(root);
-    const archivePath = createArchive(root, 'write-failure.zip', [
+    const archivePath = await createArchive(root, 'write-failure.zip', [
       { relativePath: 'current.txt', data: Buffer.from('replacement') },
     ]);
     const destination = join(root, 'destination');
@@ -394,7 +525,7 @@ describe('zip archive utilities', () => {
   it('rolls back earlier replacements after an injected commit write failure', async () => {
     const root = mkdtempSync(join(tmpdir(), 'augx-zip-commit-failure-'));
     tempRoots.push(root);
-    const archivePath = createArchive(root, 'commit-failure.zip', [
+    const archivePath = await createArchive(root, 'commit-failure.zip', [
       { relativePath: 'first.txt', data: Buffer.from('new first') },
       { relativePath: 'second.txt', data: Buffer.from('new second') },
     ]);
@@ -427,7 +558,7 @@ describe('zip archive utilities', () => {
   it('rejects overrides above the documented hard ceilings', async () => {
     const root = mkdtempSync(join(tmpdir(), 'augx-zip-override-'));
     tempRoots.push(root);
-    const archivePath = createArchive(root, 'override.zip', [
+    const archivePath = await createArchive(root, 'override.zip', [
       { relativePath: 'small.txt', data: Buffer.from('ok') },
     ]);
 

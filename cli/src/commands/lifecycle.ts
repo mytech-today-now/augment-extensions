@@ -454,7 +454,7 @@ async function runUninstall(options: LifecycleCommandOptions, promptApi: Interac
   let archive: LifecycleArchive | undefined;
   const promptsDir = path.join(projectRoot(), 'ai-prompts');
   if (fs.existsSync(promptsDir)) {
-    archive = createAiPromptsArchive(projectRoot(), 'uninstall');
+    archive = await createAiPromptsArchive(projectRoot(), 'uninstall');
   }
 
   await selfRemoveCommand({ force: true });

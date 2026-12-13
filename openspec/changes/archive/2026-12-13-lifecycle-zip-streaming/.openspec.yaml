@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-13
+goal: Keep lifecycle archive creation memory bounded and preserve prior archives
+  on failure.

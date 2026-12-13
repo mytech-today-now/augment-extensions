@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { existsSync, symlinkSync } from 'fs';
+import { existsSync, readdirSync, symlinkSync, truncateSync } from 'fs';
 import { mkdir, readFile, writeFile } from 'fs/promises';
 import { join } from 'path';
 import { TestEnvironment } from '../../helpers/test-env';
@@ -13,7 +13,7 @@ import {
   loadLifecycleArtifact,
   restoreLifecycleBackup,
 } from '@cli/utils/lifecycle';
-import { checksumFile, createZipArchiveFromEntries } from '@cli/utils/zip-archive';
+import { DEFAULT_ZIP_CREATE_LIMITS, checksumFile, createZipArchiveFromEntries } from '@cli/utils/zip-archive';
 
 function makeValidArtifact(projectRoot: string, overrides: Record<string, unknown> = {}): Record<string, unknown> {
   const now = new Date().toISOString();
@@ -142,7 +142,7 @@ describe('lifecycle utilities', () => {
     await mkdir(join(promptsDir, 'notes'), { recursive: true });
     await writeFile(join(promptsDir, 'notes', 'prompt.md'), promptContents, 'utf-8');
 
-    const archive = createAiPromptsArchive(project.path, 'test archive');
+    const archive = await createAiPromptsArchive(project.path, 'test archive');
     const restoreDir = join(testEnv.tempDir, 'restored-project');
     await mkdir(restoreDir, { recursive: true });
     const restored = await restoreAiPromptsArchive(archive.path, restoreDir);
@@ -154,6 +154,32 @@ describe('lifecycle utilities', () => {
     expect(await readFile(join(restoreDir, 'ai-prompts', 'notes', 'prompt.md'), 'utf-8')).toBe(promptContents);
   });
 
+  it('reports safe creation limits and preserves existing lifecycle archives', async () => {
+    const project = await testEnv.createProject({ name: 'archive-create-limit-project' });
+    const promptsDir = join(project.path, 'ai-prompts');
+    const oversizedFile = join(promptsDir, 'too-large.bin');
+    await mkdir(promptsDir, { recursive: true });
+    await writeFile(oversizedFile, Buffer.from([0]));
+    truncateSync(oversizedFile, DEFAULT_ZIP_CREATE_LIMITS.maxFileBytes + 1);
+
+    const archiveRoot = getLifecycleArchiveRoot(project.path);
+    const retainedArchive = join(archiveRoot, 'retained.zip');
+    const previousArchive = Buffer.from('previous archive remains available');
+    await mkdir(archiveRoot, { recursive: true });
+    await writeFile(retainedArchive, previousArchive);
+
+    const archiveFailure = createAiPromptsArchive(project.path, 'test oversized source');
+    await expect(archiveFailure).rejects.toThrow(
+      `Could not create the ai-prompts archive from ${promptsDir}`
+    );
+    await expect(archiveFailure).rejects.toThrow(
+      'Back up this directory before moving or reducing files, then retry.'
+    );
+
+    expect((await readFile(retainedArchive)).equals(previousArchive)).toBe(true);
+    expect(readdirSync(archiveRoot)).toEqual(['retained.zip']);
+  });
+
   it('refuses an external ai-prompts root symlink or junction before creating archive output', async () => {
     const project = await testEnv.createProject({ name: 'archive-root-link-project' });
     const promptsDir = join(project.path, 'ai-prompts');
@@ -163,7 +189,7 @@ describe('lifecycle utilities', () => {
     await writeFile(sentinelPath, 'EXTERNAL_ARCHIVE_SENTINEL', 'utf-8');
     symlinkSync(externalPromptsDir, promptsDir, process.platform === 'win32' ? 'junction' : 'dir');
 
-    expect(() => createAiPromptsArchive(project.path, 'test external root')).toThrow(
+    await expect(createAiPromptsArchive(project.path, 'test external root')).rejects.toThrow(
       new RegExp(`Refusing to archive.*${promptsDir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}.*in-project directory`)
     );
     expect(existsSync(sentinelPath)).toBe(true);
@@ -179,14 +205,14 @@ describe('lifecycle utilities', () => {
     await writeFile(join(externalPromptsDir, 'private-sentinel.txt'), 'EXTERNAL_ARCHIVE_SENTINEL', 'utf-8');
     symlinkSync(externalPromptsDir, join(promptsDir, 'external'), process.platform === 'win32' ? 'junction' : 'dir');
 
-    expect(() => createAiPromptsArchive(project.path, 'test nested link')).toThrow('nested symbolic link');
+    await expect(createAiPromptsArchive(project.path, 'test nested link')).rejects.toThrow('nested symbolic link');
     expect(existsSync(getLifecycleArchiveRoot(project.path))).toBe(false);
   });
 
   it('restores ai-prompts from a retained archive without changing the archive or receipt', async () => {
     const project = await testEnv.createProject({ name: 'archive-restore-project' });
     const archivePath = join(project.path, '.augment', 'lifecycle', 'archives', 'recovery.zip');
-    const archive = createZipArchiveFromEntries(
+    const archive = await createZipArchiveFromEntries(
       [{ relativePath: 'ai-prompts/recovered.md', data: Buffer.from('# Recovered prompt\n') }],
       archivePath
     );
@@ -219,7 +245,7 @@ describe('lifecycle utilities', () => {
   it('preserves lifecycle receipts and existing prompts when archive metadata exceeds safe limits', async () => {
     const project = await testEnv.createProject({ name: 'rejected-archive-restore-project' });
     const archivePath = join(project.path, '.augment', 'lifecycle', 'archives', 'rejected.zip');
-    createZipArchiveFromEntries(
+    await createZipArchiveFromEntries(
       [{ relativePath: 'ai-prompts/current.md', data: Buffer.from('small fixture') }],
       archivePath
     );

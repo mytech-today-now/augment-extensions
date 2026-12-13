@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { existsSync, readdirSync, symlinkSync } from 'fs';
-import { mkdir, writeFile } from 'fs/promises';
+import { existsSync, readdirSync, symlinkSync, truncateSync } from 'fs';
+import { mkdir, readFile, writeFile } from 'fs/promises';
 import { join } from 'path';
 import { TestEnvironment } from '../../helpers/test-env';
 import { lifecycleCommand } from '@cli/commands/lifecycle';
 import { getLifecycleArchiveRoot } from '@cli/utils/lifecycle';
+import { DEFAULT_ZIP_CREATE_LIMITS } from '@cli/utils/zip-archive';
 
 describe('lifecycle command archive diagnostics', () => {
   let testEnv: TestEnvironment;
@@ -50,5 +51,37 @@ describe('lifecycle command archive diagnostics', () => {
     const archiveFiles = readdirSync(getLifecycleArchiveRoot(project.path)).filter((name) => name.endsWith('.zip'));
     expect(archiveFiles).toEqual([]);
     expect(existsSync(join(externalPromptsDir, 'private-sentinel.txt'))).toBe(true);
+  });
+
+  it('reports a creation-limit refusal without replacing retained archives or exposing a stack', async () => {
+    const project = await testEnv.createProject({ name: 'archive-command-limit-project' });
+    const promptsDir = join(project.path, 'ai-prompts');
+    const oversizedFile = join(promptsDir, 'too-large.bin');
+    await mkdir(promptsDir, { recursive: true });
+    await writeFile(oversizedFile, Buffer.from([0]));
+    truncateSync(oversizedFile, DEFAULT_ZIP_CREATE_LIMITS.maxFileBytes + 1);
+
+    const archiveRoot = getLifecycleArchiveRoot(project.path);
+    const retainedArchive = join(archiveRoot, 'retained.zip');
+    const retainedContents = Buffer.from('retained archive contents');
+    await mkdir(archiveRoot, { recursive: true });
+    await writeFile(retainedArchive, retainedContents);
+    process.chdir(project.path);
+
+    const diagnostic = vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+
+    await lifecycleCommand('repair', { fix: 'rebuild-ai-prompts-archive', force: true });
+
+    expect(process.exitCode).toBe(1);
+    expect(diagnostic).toHaveBeenCalledTimes(1);
+    const diagnosticText = String(diagnostic.mock.calls[0][0]);
+    expect(diagnosticText).toContain(promptsDir);
+    expect(diagnosticText).toContain('64 MiB per file');
+    expect(diagnosticText).toContain('Back up this directory before moving or reducing files, then retry.');
+    expect(diagnosticText).not.toContain('ZipArchiveCreationLimitError');
+    expect(diagnosticText).not.toContain(' at ');
+    expect((await readFile(retainedArchive)).equals(retainedContents)).toBe(true);
+    expect(readdirSync(archiveRoot).sort()).toEqual(['retained.zip']);
   });
 });

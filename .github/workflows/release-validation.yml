@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   sync-watch-runtime:
-    name: Sync watch (Node 16, ${{ matrix.os }})
+    name: Minimum CLI runtime (Node 16, ${{ matrix.os }})
     if: ${{ github.event_name != 'schedule' }}
     runs-on: ${{ matrix.os }}
     strategy:
@@ -46,6 +46,12 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '16.x'
+
+      - name: Build the CLI on Node 16
+        run: npm run build
+
+      - name: Exercise representative commands from a packed consumer on Node 16
+        run: node scripts/verify-gui-package.cjs --minimum-runtime
 
       - name: Exercise augx sync watch in a disposable project
         run: node scripts/test-sync-watch-runtime.cjs

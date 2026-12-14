@@ -1894,6 +1894,261 @@ async function verify(consumer, packageRoot) {
   console.log(JSON.stringify({ node: process.version, consumer, checks }));
 }
 
+function runMinimumRuntimeCommand(cli, args, cwd, commandEnv = env) {
+  const result = cp.spawnSync(process.execPath, [cli, ...args], {
+    cwd,
+    env: commandEnv,
+    encoding: 'utf8',
+    shell: false,
+    windowsHide: true,
+    timeout: 30000,
+    maxBuffer: 2 * 1024 * 1024
+  });
+  if (result.error) {
+    const operation = args.slice(0, 2).join(' ');
+    throw new Error(`Packaged CLI ${operation || 'command'} could not finish (${result.error.code || 'unknown'}).`);
+  }
+  return result;
+}
+
+function requireMinimumRuntimeStatus(result, command, expectedStatus = 0) {
+  if (result.status !== expectedStatus) {
+    throw new Error(`${command} exited with ${result.status}; expected ${expectedStatus}.`);
+  }
+}
+
+async function verifyMinimumRuntimeConsumer(consumer, packageRoot) {
+  if (process.versions.node.split('.')[0] !== '16') {
+    throw new Error('The minimum-runtime smoke must run under Node.js 16.');
+  }
+
+  const cli = path.join(packageRoot, 'cli', 'dist', 'cli.js');
+  if (!fs.existsSync(cli)) throw new Error('The packed consumer CLI is missing.');
+  const checks = [];
+
+  const promptImport = cp.spawnSync(process.execPath, ['-e', [
+    'import("inquirer").then(module => {',
+    '  if (typeof module.default?.prompt !== "function") process.exitCode = 2;',
+    '  else console.log("prompt dependency loaded");',
+    '}).catch(() => { console.error("prompt dependency could not be loaded"); process.exitCode = 1; });'
+  ].join('\n')], {
+    cwd: consumer,
+    env,
+    encoding: 'utf8',
+    shell: false,
+    windowsHide: true,
+    timeout: 30000
+  });
+  if (promptImport.error) {
+    throw new Error(`Could not load the packaged prompt dependency (${promptImport.error.code || 'unknown'}).`);
+  }
+  requireMinimumRuntimeStatus(promptImport, 'packaged prompt dependency import');
+  if (!promptImport.stdout.includes('prompt dependency loaded')) {
+    throw new Error('The packaged prompt dependency did not report successful loading.');
+  }
+  checks.push('prompt dependency import');
+
+  const listed = runMinimumRuntimeCommand(cli, ['list', '--json'], consumer);
+  requireMinimumRuntimeStatus(listed, 'augx list --json');
+  const modules = JSON.parse(listed.stdout);
+  if (!modules.some(module => module.name === nodejsId)) {
+    throw new Error('augx list --json did not include the packaged Node.js module.');
+  }
+  checks.push('list');
+
+  const shown = runMinimumRuntimeCommand(
+    cli,
+    ['show', nodejsId, 'README.md', '--format', 'text'],
+    consumer
+  );
+  requireMinimumRuntimeStatus(shown, 'augx show coding-standards/nodejs README.md');
+  if (!shown.stdout.includes('# Node.js Coding Standards')) {
+    throw new Error('augx show did not return the expected packaged module content.');
+  }
+  checks.push('show');
+
+  const initRoot = path.join(consumer, 'init fixture');
+  const initConfig = path.join(initRoot, '.augment', 'extensions.json');
+  fs.mkdirSync(path.dirname(initConfig), { recursive: true });
+  const initConfigBytes = `${JSON.stringify({
+    version: 'fixture',
+    modules: [{ name: 'coding-standards/python', version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true }
+  }, null, 2)}\n`;
+  fs.writeFileSync(initConfig, initConfigBytes);
+  const initFixtureEnv = { ...env, PATH: path.dirname(process.execPath) };
+
+  const initialized = runMinimumRuntimeCommand(
+    cli,
+    ['init', '--yes', '--no-optional-rules'],
+    initRoot,
+    initFixtureEnv
+  );
+  requireMinimumRuntimeStatus(initialized, 'augx init --yes --no-optional-rules');
+  if (!initialized.stdout.includes('Augment Extensions initialized successfully')) {
+    throw new Error('augx init did not report successful initialization.');
+  }
+  if (fs.readFileSync(initConfig, 'utf8') !== initConfigBytes) {
+    throw new Error('augx init changed the existing fixture configuration.');
+  }
+  if (!fs.existsSync(path.join(initRoot, 'AGENTS.md'))) {
+    throw new Error('augx init did not create its fixture integration file.');
+  }
+  checks.push('init fixture');
+
+  const mcpRoot = path.join(consumer, 'mcp fixture');
+  const mcpConfig = path.join(mcpRoot, '.augment', 'mcp', 'servers.json');
+  fs.mkdirSync(path.dirname(mcpConfig), { recursive: true });
+  const mcpConfigBytes = `${JSON.stringify({
+    customSettings: { preserve: true },
+    servers: [{ name: 'existing-fixture', command: 'node', transport: 'stdio' }]
+  }, null, 2)}\n`;
+  fs.writeFileSync(mcpConfig, mcpConfigBytes);
+
+  const listedMcp = runMinimumRuntimeCommand(cli, ['mcp', 'list', '--json'], mcpRoot);
+  requireMinimumRuntimeStatus(listedMcp, 'augx mcp list --json');
+  const mcpServers = JSON.parse(listedMcp.stdout);
+  if (!mcpServers.some(server => server.name === 'existing-fixture' && server.transport === 'stdio')) {
+    throw new Error('augx mcp list did not return the valid fixture server.');
+  }
+
+  const rejectedMcp = runMinimumRuntimeCommand(cli, [
+    'mcp', 'add', 'rejected-fixture', '--transport', 'http', '--url', 'http://mcp.example.invalid/mcp'
+  ], mcpRoot);
+  requireMinimumRuntimeStatus(rejectedMcp, 'invalid MCP endpoint validation', 1);
+  const rejectedOutput = `${rejectedMcp.stdout}\n${rejectedMcp.stderr}`;
+  if (!rejectedOutput.includes('MCP HTTP endpoint must be an absolute HTTPS URL')) {
+    throw new Error('Invalid MCP endpoint validation did not return the expected safe diagnostic.');
+  }
+  if (/\n\s+at\s/.test(rejectedOutput)) {
+    throw new Error('Invalid MCP endpoint validation exposed an exception stack.');
+  }
+  if (fs.readFileSync(mcpConfig, 'utf8') !== mcpConfigBytes) {
+    throw new Error('Invalid MCP endpoint validation changed the existing fixture configuration.');
+  }
+  checks.push('MCP validation');
+
+  const syncSmoke = cp.spawnSync(process.execPath, [path.join(sourceRoot, 'scripts/test-sync-watch-runtime.cjs')], {
+    cwd: sourceRoot,
+    env: { ...env, AUGX_CLI_PATH: cli },
+    encoding: 'utf8',
+    shell: false,
+    windowsHide: true,
+    timeout: 60000,
+    maxBuffer: 2 * 1024 * 1024
+  });
+  if (syncSmoke.error) {
+    throw new Error(`Could not start the packaged sync-watch smoke (${syncSmoke.error.code || 'unknown'}).`);
+  }
+  requireMinimumRuntimeStatus(syncSmoke, 'packaged sync-watch smoke');
+  if (!/sync watch runtime passed on (?:win32|linux) with v16\./.test(syncSmoke.stdout)) {
+    throw new Error('The packaged sync-watch smoke did not report its Node.js 16 result.');
+  }
+  checks.push('packaged sync watch');
+
+  console.log(JSON.stringify({ status: 'passed', node: process.version, checks }));
+}
+
+function removeVerifiedTemporaryDirectory(directory) {
+  const absolute = path.resolve(directory);
+  const temporaryRoot = path.resolve(os.tmpdir());
+  const relative = path.relative(temporaryRoot, absolute);
+  if (!relative || relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
+    throw new Error('Refusing to remove a runtime fixture outside the system temporary directory.');
+  }
+  fs.rmSync(absolute, { recursive: true, force: true });
+}
+
+async function verifyMinimumRuntimeTarball() {
+  if (process.versions.node.split('.')[0] !== '16') {
+    throw new Error('The minimum-runtime package check must run under Node.js 16.');
+  }
+
+  const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-node16-runtime-'));
+  const packWorkspace = path.join(workspace, 'pack');
+  const consumer = path.join(workspace, 'consumer');
+  fs.mkdirSync(packWorkspace);
+  fs.mkdirSync(consumer);
+
+  try {
+    const npm = resolveNpmCli();
+    const packed = cp.spawnSync(process.execPath, [
+      npm, 'pack', '--json', '--ignore-scripts', '--pack-destination', packWorkspace
+    ], {
+      cwd: sourceRoot,
+      env,
+      encoding: 'utf8',
+      shell: false,
+      windowsHide: true,
+      timeout: 180000,
+      maxBuffer: 2 * 1024 * 1024
+    });
+    if (packed.error) throw new Error(`Could not start npm pack (${packed.error.code || 'unknown'}).`);
+    requireMinimumRuntimeStatus(packed, 'npm pack');
+
+    let packageFile;
+    try {
+      packageFile = JSON.parse(packed.stdout)[0]?.filename;
+    } catch {
+      throw new Error('npm pack did not return valid package metadata.');
+    }
+    if (typeof packageFile !== 'string' || path.isAbsolute(packageFile) || !packageFile.endsWith('.tgz')) {
+      throw new Error('npm pack returned an invalid package filename.');
+    }
+    const tarballs = [];
+    const collectTarballs = directory => {
+      for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+        const entryPath = path.join(directory, entry.name);
+        if (entry.isDirectory()) collectTarballs(entryPath);
+        else if (entry.isFile() && entry.name.endsWith('.tgz')) tarballs.push(entryPath);
+      }
+    };
+    collectTarballs(packWorkspace);
+    if (tarballs.length !== 1) throw new Error(`npm pack created ${tarballs.length} tarballs; expected exactly one.`);
+    const tarball = tarballs[0];
+
+    const installed = cp.spawnSync(process.execPath, [
+      npm, 'install', '--prefix', consumer, tarball, '--ignore-scripts', '--no-audit', '--no-fund',
+      '--offline=false', '--registry=https://registry.npmjs.org'
+    ], {
+      cwd: consumer,
+      env,
+      encoding: 'utf8',
+      shell: false,
+      windowsHide: true,
+      timeout: 180000,
+      maxBuffer: 2 * 1024 * 1024
+    });
+    if (installed.error) throw new Error(`Could not start the Node.js 16 consumer install (${installed.error.code || 'unknown'}).`);
+    requireMinimumRuntimeStatus(installed, 'Node.js 16 consumer install');
+
+    const packageRoot = path.join(consumer, 'node_modules', '@mytechtoday', 'augment-extensions');
+    const result = cp.spawnSync(process.execPath, [
+      __filename, '--minimum-runtime-consumer', consumer, packageRoot
+    ], {
+      cwd: sourceRoot,
+      env,
+      encoding: 'utf8',
+      shell: false,
+      windowsHide: true,
+      timeout: 180000,
+      maxBuffer: 2 * 1024 * 1024
+    });
+    if (result.error) throw new Error(`Could not start the Node.js 16 consumer smoke (${result.error.code || 'unknown'}).`);
+    if (result.status !== 0) {
+      const detail = (result.stderr || result.stdout || '').trim();
+      throw new Error(`Node.js 16 consumer smoke failed with exit code ${result.status}.${detail ? ` ${detail}` : ''}`);
+    }
+    const summary = JSON.parse(result.stdout.trim().split(/\r?\n/).pop());
+    if (summary.status !== 'passed' || !summary.node.startsWith('v16.')) {
+      throw new Error('The Node.js 16 consumer smoke returned an invalid result.');
+    }
+    console.log(JSON.stringify(summary));
+  } finally {
+    removeVerifiedTemporaryDirectory(workspace);
+  }
+}
+
 async function verifyTarball(tarball, additionalNode, offline = false) {
   tarball = path.resolve(tarball);
   const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'augx GUI package '));
@@ -1928,6 +2183,11 @@ async function verifyTarball(tarball, additionalNode, offline = false) {
 async function main() {
   const offline = process.argv.includes('--offline');
   const args = process.argv.slice(2).filter(argument => argument !== '--offline');
+  if (args[0] === '--minimum-runtime') return verifyMinimumRuntimeTarball();
+  if (args[0] === '--minimum-runtime-consumer') {
+    if (args.length !== 3) throw new Error('Minimum-runtime consumer mode requires a consumer and package path.');
+    return verifyMinimumRuntimeConsumer(path.resolve(args[1]), path.resolve(args[2]));
+  }
   if (args[0] === '--consumer') return verify(path.resolve(args[1]), path.resolve(args[2]));
   if (args[0]) return verifyTarball(args[0], args[1], offline);
 
@@ -1945,4 +2205,7 @@ async function main() {
     fs.rmSync(packWorkspace, { recursive: true, force: true });
   }
 }
-main().catch(error => { console.error(error.stack); process.exitCode = 1; });
+main().catch(error => {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exitCode = 1;
+});

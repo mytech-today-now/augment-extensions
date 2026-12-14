@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-14T05:26:31.709Z",
+  "lastUpdated": "2026-12-14T06:13:03.972Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -1852,7 +1852,8 @@
         "bd-67na",
         "bd-min2",
         "bd-xbeh",
-        "bd-wk70"
+        "bd-wk70",
+        "bd-m0po"
       ],
       "relatedRules": [
         "no-em-dash.md",
@@ -1916,7 +1917,14 @@
         "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/proposal.md",
         "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/design.md",
         "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/tasks.md",
-        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/specs/ci-release-validation/spec.md"
+        "openspec/changes/archive/2026-12-05-restore-vitest-release-coverage/specs/ci-release-validation/spec.md",
+        "scripts/test-sync-watch-runtime.cjs",
+        "scripts/verify-gui-package.cjs",
+        "openspec/changes/node16-cli-runtime-coverage/proposal.md",
+        "openspec/changes/node16-cli-runtime-coverage/specs/ci-release-validation/spec.md",
+        "openspec/changes/node16-cli-runtime-coverage/design.md",
+        "openspec/changes/node16-cli-runtime-coverage/tasks.md",
+        "openspec/changes/node16-cli-runtime-coverage/.openspec.yaml"
       ],
       "dependencies": []
     },
@@ -8931,6 +8939,27 @@
         "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/tasks.md"
       ],
       "dependencies": []
+    },
+    "bd-m0po": {
+      "title": "Issue 19: Expand Node 16 CLI runtime coverage",
+      "status": "closed",
+      "relatedSpecs": [
+        "ci-release-validation"
+      ],
+      "relatedRules": [],
+      "outputFiles": [
+        ".beads/issues.jsonl",
+        ".github/workflows/release-validation.yml",
+        "scripts/test-sync-watch-runtime.cjs",
+        "scripts/verify-gui-package.cjs",
+        "openspec/changes/node16-cli-runtime-coverage/proposal.md",
+        "openspec/changes/node16-cli-runtime-coverage/specs/ci-release-validation/spec.md",
+        "openspec/changes/node16-cli-runtime-coverage/design.md",
+        "openspec/changes/node16-cli-runtime-coverage/tasks.md",
+        ".augment/coordination.json",
+        "openspec/changes/node16-cli-runtime-coverage/.openspec.yaml"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -11068,7 +11097,8 @@
         "bd-vkik",
         "bd-vhe3",
         "bd-owd6",
-        "bd-lvjw"
+        "bd-lvjw",
+        "bd-m0po"
       ],
       "governedBy": [
         "terminal-manager",
@@ -11092,7 +11122,8 @@
         "coding-standards/lua",
         "coding-standards/vue",
         "coding-standards/nextjs",
-        "add-nodejs-coding-standards"
+        "add-nodejs-coding-standards",
+        "ci-release-validation"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -12143,7 +12174,8 @@
         "bd-fx4f",
         "bd-ffxx",
         "bd-c9hu",
-        "bd-4stf"
+        "bd-4stf",
+        "bd-m0po"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12872,7 +12904,8 @@
         "bd-fx4f",
         "bd-ffxx",
         "bd-c9hu",
-        "bd-4stf"
+        "bd-4stf",
+        "bd-m0po"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17661,7 +17694,8 @@
       "createdBy": "bd-zhgt",
       "modifiedBy": [
         "bd-5zpr",
-        "bd-htsp"
+        "bd-htsp",
+        "bd-m0po"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -27062,6 +27096,82 @@
       ],
       "governedBy": [
         "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "scripts/test-sync-watch-runtime.cjs": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-m0po"
+      ],
+      "governedBy": [
+        "ci-release-validation"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "openspec/changes/node16-cli-runtime-coverage/proposal.md": {
+      "createdBy": "bd-m0po",
+      "modifiedBy": [],
+      "governedBy": [
+        "ci-release-validation"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/node16-cli-runtime-coverage/specs/ci-release-validation/spec.md": {
+      "createdBy": "bd-m0po",
+      "modifiedBy": [],
+      "governedBy": [
+        "ci-release-validation"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/node16-cli-runtime-coverage/design.md": {
+      "createdBy": "bd-m0po",
+      "modifiedBy": [],
+      "governedBy": [
+        "ci-release-validation"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/node16-cli-runtime-coverage/tasks.md": {
+      "createdBy": "bd-m0po",
+      "modifiedBy": [],
+      "governedBy": [
+        "ci-release-validation"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/node16-cli-runtime-coverage/.openspec.yaml": {
+      "createdBy": "bd-m0po",
+      "modifiedBy": [],
+      "governedBy": [
+        "ci-release-validation"
       ],
       "rulesApplied": [
         "no-em-dash.md",

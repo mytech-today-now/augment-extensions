@@ -7,7 +7,9 @@ const os = require('os');
 const path = require('path');
 
 const repositoryRoot = path.resolve(__dirname, '..');
-const cliPath = path.join(repositoryRoot, 'cli', 'dist', 'cli.js');
+const cliPath = process.env.AUGX_CLI_PATH
+  ? path.resolve(process.env.AUGX_CLI_PATH)
+  : path.join(repositoryRoot, 'cli', 'dist', 'cli.js');
 const timeoutMs = 15000;
 
 function waitForOutput(child, readOutput, expectedText, timeout = timeoutMs) {

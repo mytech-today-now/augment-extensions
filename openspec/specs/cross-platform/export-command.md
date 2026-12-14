@@ -101,7 +101,7 @@ No filesystem writes. Exit 0 if all targets are valid; non-zero on resolution er
 
 ## Ignore Patterns
 
-`.augment/coordination.json.export.ignore` is an array of glob patterns evaluated relative to each module's root. Defaults to `["**/examples/**"]` to keep aggregated files within practical size budgets. Patterns use forward slashes regardless of host OS.
+`.augment/coordination.json.export.ignore` is an optional array of nonempty glob strings evaluated relative to each module's root. Malformed values and empty entries are rejected before source resolution or output changes. Accepted patterns are passed unchanged to the existing matcher. The default is `["**/examples/**"]` when the field is absent or empty, to keep aggregated files within practical size budgets. Patterns use forward slashes regardless of host OS.
 
 ## Exit Codes
 

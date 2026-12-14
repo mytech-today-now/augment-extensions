@@ -29,6 +29,8 @@ import type { ResolvedModule } from '@cli/adapters/types';
 
 const resolverMocks = vi.hoisted(() => ({
   modules: [] as ResolvedModule[],
+  calls: 0,
+  ignorePatterns: [] as string[],
 }));
 
 vi.mock('@cli/lib/module-resolver', async () => {
@@ -37,7 +39,11 @@ vi.mock('@cli/lib/module-resolver', async () => {
   );
   return {
     ...actual,
-    resolveLinkedModules: () => resolverMocks.modules,
+    resolveLinkedModules: (_projectRoot: string, ignorePatterns: readonly string[]) => {
+      resolverMocks.calls += 1;
+      resolverMocks.ignorePatterns = [...ignorePatterns];
+      return resolverMocks.modules;
+    },
   };
 });
 
@@ -134,6 +140,8 @@ describe('augx export --target all (I1, end-to-end)', () => {
         OS_RULE_BODY
       ),
     ];
+    resolverMocks.calls = 0;
+    resolverMocks.ignorePatterns = [];
     process.exitCode = 0;
   });
 
@@ -239,6 +247,75 @@ describe('augx export --target all (I1, end-to-end)', () => {
     expect(fs.existsSync(path.join(tmp, '.github', 'copilot-instructions.md'))).toBe(true);
     expect(fs.existsSync(path.join(tmp, 'CLAUDE.md'))).toBe(false);
     expect(fs.existsSync(path.join(tmp, '.windsurfrules'))).toBe(false);
+  });
+
+  it('preserves default exclusions when ignore is absent or empty', async () => {
+    const output = path.join(tmp, 'CLAUDE.md');
+    expect(await exportCommand({ target: 'claude-code' })).toBe(EXIT.OK);
+    const absentIgnoreOutput = fs.readFileSync(output, 'utf-8');
+    expect(resolverMocks.ignorePatterns).toEqual(['**/examples/**']);
+
+    fs.writeFileSync(
+      path.join(tmp, '.augment', 'coordination.json'),
+      JSON.stringify({ export: { ignore: [] } }),
+      'utf-8'
+    );
+    expect(await exportCommand({ target: 'claude-code' })).toBe(EXIT.OK);
+
+    expect(resolverMocks.ignorePatterns).toEqual(['**/examples/**']);
+    expect(fs.readFileSync(output, 'utf-8')).toBe(absentIgnoreOutput);
+  });
+
+  it('passes valid configured ignore patterns to the resolver unchanged', async () => {
+    const patterns = ['rules/**/*.md', '**/generated/**'];
+    fs.writeFileSync(
+      path.join(tmp, '.augment', 'coordination.json'),
+      JSON.stringify({ export: { ignore: patterns } }),
+      'utf-8'
+    );
+
+    expect(await exportCommand({ target: 'claude-code' })).toBe(EXIT.OK);
+    expect(resolverMocks.ignorePatterns).toEqual(patterns);
+  });
+
+  it.each([
+    ['string', 'PRIVATE_IGNORE_VALUE'],
+    ['number', 42],
+    ['object', { marker: 'PRIVATE_IGNORE_VALUE' }],
+    ['mixed array', ['rules/**/*.md', 42]],
+    ['empty pattern', ['']],
+    ['whitespace-only pattern', ['  \t  ']],
+    ['null', null],
+  ])('rejects malformed export.ignore (%s) before resolution or output changes', async (_case, ignore) => {
+    fs.writeFileSync(
+      path.join(tmp, '.augment', 'coordination.json'),
+      JSON.stringify({ export: { targets: ['claude-code'], ignore } }),
+      'utf-8'
+    );
+    const output = path.join(tmp, 'CLAUDE.md');
+    const priorOutput = `user-owned output for ${String(_case)}\n`;
+    fs.writeFileSync(output, priorOutput, 'utf-8');
+    resolverMocks.calls = 0;
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    try {
+      const result = await exportCommand({ target: 'claude-code' });
+      const diagnostic = errorSpy.mock.calls.flat().map(String).join('\n');
+
+      expect(result).toBe(EXIT.USAGE);
+      expect(diagnostic).toContain('.augment/coordination.json');
+      expect(diagnostic).toContain('export.ignore');
+      expect(diagnostic).toContain('Correct export.ignore and rerun the command');
+      expect(diagnostic).not.toContain('PRIVATE_IGNORE_VALUE');
+      expect(diagnostic).not.toContain('42');
+      expect(diagnostic).not.toContain('[object Object]');
+      expect(resolverMocks.calls).toBe(0);
+      expect(fs.readFileSync(output, 'utf-8')).toBe(priorOutput);
+      expect(fs.existsSync(path.join(tmp, '.cursor', 'rules', 'augx.mdc'))).toBe(false);
+      expect(fs.existsSync(path.join(tmp, '.github', 'copilot-instructions.md'))).toBe(false);
+    } finally {
+      errorSpy.mockRestore();
+    }
   });
 
   it('preserves explicit --target precedence over invalid configured targets', async () => {

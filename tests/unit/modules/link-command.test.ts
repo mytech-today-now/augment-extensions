@@ -269,6 +269,36 @@ describe('linkCommand version pinning', () => {
     expect(await readFile(project.configPath, 'utf-8')).toBe(before);
   });
 
+  it.each([
+    ['string', 'PRIVATE_IGNORE_VALUE', 'PRIVATE_IGNORE_VALUE'],
+    ['number', 42, '42'],
+    ['object', { marker: 'PRIVATE_IGNORE_VALUE' }, 'PRIVATE_IGNORE_VALUE'],
+    ['mixed array', ['**/examples/**', 42], '42'],
+    ['empty pattern', [''], ''],
+    ['whitespace-only pattern', ['  \t  '], ''],
+  ])('rejects malformed export.ignore (%s) before mirror or config writes', async (_case, ignore, rawMarker) => {
+    const project = await testEnv.createProject({ name: `malformed-ignore-${String(_case)}-project` });
+    process.chdir(project.path);
+    const before = await readFile(project.configPath, 'utf-8');
+    vi.mocked(readMirrorManifest).mockReturnValue({
+      manifest: { export: { targets: ['cursor'], ignore, mirror: true } },
+      existed: true,
+    } as any);
+
+    await expect(linkCommand('visual-design', {})).rejects.toThrow('process.exit(1)');
+
+    const diagnostic = consoleErrorSpy.mock.calls.flat().map(String).join('\n');
+    expect(diagnostic).toContain('.augment/coordination.json');
+    expect(diagnostic).toContain('export.ignore');
+    expect(diagnostic).toContain('Correct export.ignore and rerun the command');
+    if (rawMarker) {
+      expect(diagnostic).not.toContain(rawMarker);
+    }
+    expect(await readFile(project.configPath, 'utf-8')).toBe(before);
+    expect(vi.mocked(mirrorModule)).not.toHaveBeenCalled();
+    expect(vi.mocked(fs.writeFileSync)).not.toHaveBeenCalled();
+  });
+
   it('rejects unknown export targets before changing the config bytes', async () => {
     const project = await testEnv.createProject({ name: 'unknown-export-target-project' });
     process.chdir(project.path);

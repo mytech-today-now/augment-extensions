@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-14
+goal: Ensure only arrays of nonempty strings reach export glob matching while
+  preserving valid output behavior.

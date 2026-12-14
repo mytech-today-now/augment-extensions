@@ -33,6 +33,7 @@ import {
 } from '../lib/export-runner';
 import {
   DEFAULT_EXPORT_IGNORE,
+  validateExportIgnore,
   validateExportTargets,
 } from '../types/coordination-export';
 import type { ExportBlock } from '../types/coordination-export';
@@ -182,8 +183,10 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
   const projectRoot = resolveExtensionsProjectRoot();
   const exportBlock = readExportBlock(projectRoot);
 
+  let configuredIgnore: string[] | undefined;
   let adapters: ToolAdapter[] | null;
   try {
+    configuredIgnore = validateExportIgnore(exportBlock?.ignore);
     adapters = pickAdapters(options, exportBlock);
   } catch (err) {
     console.error(chalk.red(`Usage error: ${(err as Error).message}`));
@@ -206,8 +209,8 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
   }
 
   const ignore =
-    exportBlock?.ignore && exportBlock.ignore.length > 0
-      ? [...exportBlock.ignore]
+    configuredIgnore && configuredIgnore.length > 0
+      ? [...configuredIgnore]
       : [...DEFAULT_EXPORT_IGNORE];
 
   let modules;

@@ -23,6 +23,7 @@ import {
   DEFAULT_EXPORT_IGNORE,
   MIRROR_TOOLS,
   isMirrorTool,
+  validateExportIgnore,
   validateExportTargets,
 } from '../types/coordination-export';
 import type {
@@ -102,12 +103,7 @@ function validatedExportBlock(manifest: unknown): ExportBlock | undefined {
 
   validateExportTargets(value.targets);
 
-  if (
-    value.ignore !== undefined &&
-    (!Array.isArray(value.ignore) || value.ignore.some((pattern) => typeof pattern !== 'string'))
-  ) {
-    throw new Error('Invalid export settings: export.ignore must be an array of strings');
-  }
+  validateExportIgnore(value.ignore);
   if (value.mirror !== undefined && typeof value.mirror !== 'boolean') {
     throw new Error('Invalid export settings: export.mirror must be a boolean');
   }

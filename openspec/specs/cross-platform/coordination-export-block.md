@@ -30,14 +30,14 @@ Define two new optional top-level keys in `.augment/coordination.json` that let 
 | Key | Type | Default | Description |
 |---|---|---|---|
 | `targets` | `string[]` | `[]` | Default target list for `augx export` when `--target` is omitted. Each element is one of `claude-code`, `cursor`, `windsurf`, `copilot`. |
-| `ignore` | `string[]` | `["**/examples/**"]` | Glob patterns excluded from aggregation, relative to each module root. Forward-slash paths. |
+| `ignore` | `string[]` | `["**/examples/**"]` | Nonempty glob patterns excluded from aggregation, relative to each module root. Forward-slash paths. |
 | `mirror` | `boolean` | `false` | When `true`, `augx link` runs the mirror hook for all `targets` without requiring `--mirror`. |
 
 Validation:
 - `targets` MUST be an array of unique names from the closed enumeration above.
 - Consumers MUST validate the entire `targets` array when using it and reject the value if it is malformed, contains a duplicate, or contains an unsupported name; they MUST NOT silently filter entries.
 - Export validation failures MUST identify `export.targets` and occur before output destinations are written.
-- `ignore` MUST be strings; invalid globs are reported but do not block.
+- `ignore` MUST be an optional array of nonempty strings. Consumers MUST reject malformed shapes and empty entries before source resolution or output changes; accepted patterns are passed unchanged to the existing matcher.
 - `mirror` MUST be a boolean.
 
 Absence of the entire `export` block preserves current behavior exactly.

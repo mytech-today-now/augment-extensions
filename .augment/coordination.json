@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-14T06:13:03.972Z",
+  "lastUpdated": "2026-12-14T06:45:23.254Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -853,7 +853,8 @@
       "path": "openspec/specs/cross-platform/export-configuration/spec.md",
       "status": "active",
       "relatedTasks": [
-        "bd-5gim"
+        "bd-5gim",
+        "bd-2xyf"
       ],
       "relatedRules": [
         "coordination-system.md",
@@ -872,7 +873,13 @@
         "openspec/specs/cross-platform/export-configuration/spec.md",
         "openspec/changes/archive/2026-12-13-issue-10-export-target-validation/**",
         ".augment/coordination.json",
-        ".beads/issues.jsonl"
+        ".beads/issues.jsonl",
+        "openspec/changes/issue-20-export-ignore-validation/.openspec.yaml",
+        "openspec/changes/issue-20-export-ignore-validation/README.md",
+        "openspec/changes/issue-20-export-ignore-validation/proposal.md",
+        "openspec/changes/issue-20-export-ignore-validation/specs/cross-platform/export-configuration/spec.md",
+        "openspec/changes/issue-20-export-ignore-validation/design.md",
+        "openspec/changes/issue-20-export-ignore-validation/tasks.md"
       ],
       "dependencies": [
         "cross-platform/coordination-export-block"
@@ -3213,6 +3220,38 @@
         "openspec/changes/bound-openspec-fallback-watchers/tasks.md"
       ],
       "dependencies": []
+    },
+    "issue-20-export-ignore-validation": {
+      "path": "openspec/changes/issue-20-export-ignore-validation/proposal.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-2xyf"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/types/coordination-export.ts",
+        "cli/src/commands/export.ts",
+        "cli/src/commands/link.ts",
+        "tests/export-e2e.test.ts",
+        "tests/unit/modules/link-command.test.ts",
+        "openspec/specs/cross-platform/export-command.md",
+        "openspec/specs/cross-platform/coordination-export-block.md",
+        "openspec/changes/issue-20-export-ignore-validation/.openspec.yaml",
+        "openspec/changes/issue-20-export-ignore-validation/README.md",
+        "openspec/changes/issue-20-export-ignore-validation/proposal.md",
+        "openspec/changes/issue-20-export-ignore-validation/specs/cross-platform/export-configuration/spec.md",
+        "openspec/changes/issue-20-export-ignore-validation/design.md",
+        "openspec/changes/issue-20-export-ignore-validation/tasks.md"
+      ],
+      "dependencies": [
+        "cross-platform/export-configuration"
+      ]
     }
   },
   "tasks": {
@@ -8960,6 +8999,37 @@
         "openspec/changes/node16-cli-runtime-coverage/.openspec.yaml"
       ],
       "dependencies": []
+    },
+    "bd-2xyf": {
+      "title": "Malformed export.ignore may become character-based glob patterns",
+      "status": "closed",
+      "relatedSpecs": [
+        "cross-platform/export-configuration",
+        "issue-20-export-ignore-validation"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/types/coordination-export.ts",
+        "cli/src/commands/export.ts",
+        "cli/src/commands/link.ts",
+        "tests/export-e2e.test.ts",
+        "tests/unit/modules/link-command.test.ts",
+        "openspec/specs/cross-platform/export-command.md",
+        "openspec/specs/cross-platform/coordination-export-block.md",
+        "openspec/changes/issue-20-export-ignore-validation/.openspec.yaml",
+        "openspec/changes/issue-20-export-ignore-validation/README.md",
+        "openspec/changes/issue-20-export-ignore-validation/proposal.md",
+        "openspec/changes/issue-20-export-ignore-validation/specs/cross-platform/export-configuration/spec.md",
+        "openspec/changes/issue-20-export-ignore-validation/design.md",
+        "openspec/changes/issue-20-export-ignore-validation/tasks.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -12175,7 +12245,8 @@
         "bd-ffxx",
         "bd-c9hu",
         "bd-4stf",
-        "bd-m0po"
+        "bd-m0po",
+        "bd-2xyf"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12444,15 +12515,18 @@
       "createdBy": "bd-xplat2-5",
       "modifiedBy": [
         "bd-xjmp",
-        "bd-m9fh"
+        "bd-m9fh",
+        "bd-2xyf"
       ],
       "governedBy": [
         "cross-platform/export-command",
-        "cross-platform/export-write-safety"
+        "cross-platform/export-write-safety",
+        "cross-platform/export-configuration"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/commands/link.ts": {
@@ -12464,7 +12538,8 @@
         "bd-ih26",
         "bd-kwq6",
         "bd-wemn",
-        "bd-26au"
+        "bd-26au",
+        "bd-2xyf"
       ],
       "governedBy": [
         "terminal-manager",
@@ -12472,7 +12547,8 @@
         "augment-extensions/spec",
         "cross-platform/mirror-hook",
         "automatic-module-context",
-        "extensions-config-persistence"
+        "extensions-config-persistence",
+        "cross-platform/export-configuration"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -12589,9 +12665,12 @@
     },
     "cli/src/types/coordination-export.ts": {
       "createdBy": "bd-xplat1-2",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-2xyf"
+      ],
       "governedBy": [
-        "cross-platform/coordination-export-block"
+        "cross-platform/coordination-export-block",
+        "cross-platform/export-configuration"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12905,7 +12984,8 @@
         "bd-ffxx",
         "bd-c9hu",
         "bd-4stf",
-        "bd-m0po"
+        "bd-m0po",
+        "bd-2xyf"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12965,7 +13045,8 @@
         "cross-platform/export-write-safety",
         "cross-platform/mirror-operation-recovery",
         "mcp-process-lifecycle",
-        "coordination-watch"
+        "coordination-watch",
+        "cross-platform/export-configuration"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -24700,12 +24781,14 @@
         "bd-ih26",
         "bd-kwq6",
         "bd-wemn",
-        "bd-26au"
+        "bd-26au",
+        "bd-2xyf"
       ],
       "governedBy": [
         "automatic-module-context",
         "cross-platform/mirror-hook",
-        "extensions-config-persistence"
+        "extensions-config-persistence",
+        "cross-platform/export-configuration"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -24767,10 +24850,12 @@
     "openspec/specs/cross-platform/coordination-export-block.md": {
       "createdBy": "bd-teir",
       "modifiedBy": [
-        "bd-teir"
+        "bd-teir",
+        "bd-2xyf"
       ],
       "governedBy": [
-        "cross-platform/mirror-unlink"
+        "cross-platform/mirror-unlink",
+        "cross-platform/export-configuration"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -27176,6 +27261,106 @@
       "rulesApplied": [
         "no-em-dash.md",
         "coordination-system.md"
+      ]
+    },
+    "tests/export-e2e.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-2xyf"
+      ],
+      "governedBy": [
+        "cross-platform/export-configuration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/specs/cross-platform/export-command.md": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-2xyf"
+      ],
+      "governedBy": [
+        "cross-platform/export-configuration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/issue-20-export-ignore-validation/.openspec.yaml": {
+      "createdBy": "bd-2xyf",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-configuration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/issue-20-export-ignore-validation/README.md": {
+      "createdBy": "bd-2xyf",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-configuration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/issue-20-export-ignore-validation/proposal.md": {
+      "createdBy": "bd-2xyf",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-configuration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/issue-20-export-ignore-validation/specs/cross-platform/export-configuration/spec.md": {
+      "createdBy": "bd-2xyf",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-configuration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/issue-20-export-ignore-validation/design.md": {
+      "createdBy": "bd-2xyf",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-configuration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/issue-20-export-ignore-validation/tasks.md": {
+      "createdBy": "bd-2xyf",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-configuration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
       ]
     }
   }

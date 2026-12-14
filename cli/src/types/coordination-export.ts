@@ -82,6 +82,35 @@ export function validateExportTargets(value: unknown): MirrorTool[] | undefined 
   return targets;
 }
 
+function invalidExportIgnore(detail: string): Error {
+  return new Error(
+    `Invalid export settings in .augment/coordination.json: ${detail}. Correct export.ignore and rerun the command.`
+  );
+}
+
+/**
+ * Validate optional export ignore patterns at the coordination-manifest boundary.
+ * A returned array is a copy containing only nonempty strings; undefined means absent.
+ */
+export function validateExportIgnore(value: unknown): string[] | undefined {
+  if (value === undefined) {
+    return undefined;
+  }
+  if (!Array.isArray(value)) {
+    throw invalidExportIgnore('export.ignore must be an array of nonempty strings');
+  }
+
+  const patterns: string[] = [];
+  for (const [index, pattern] of value.entries()) {
+    if (typeof pattern !== 'string' || pattern.trim().length === 0) {
+      throw invalidExportIgnore(`export.ignore[${index}] must be a nonempty string`);
+    }
+    patterns.push(pattern);
+  }
+
+  return patterns;
+}
+
 export function isMirrorMode(value: unknown): value is MirrorMode {
   return value === 'symlink' || value === 'copy';
 }

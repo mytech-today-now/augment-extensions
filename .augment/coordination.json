@@ -140,7 +140,8 @@
         "bd-xv4l",
         "bd-2k3t",
         "bd-n5le",
-        "bd-wk70"
+        "bd-wk70",
+        "bd-87re"
       ],
       "relatedRules": [
         "module-development.md",
@@ -1860,7 +1861,8 @@
         "bd-min2",
         "bd-xbeh",
         "bd-wk70",
-        "bd-m0po"
+        "bd-m0po",
+        "bd-87re"
       ],
       "relatedRules": [
         "no-em-dash.md",
@@ -1931,7 +1933,11 @@
         "openspec/changes/node16-cli-runtime-coverage/specs/ci-release-validation/spec.md",
         "openspec/changes/node16-cli-runtime-coverage/design.md",
         "openspec/changes/node16-cli-runtime-coverage/tasks.md",
-        "openspec/changes/node16-cli-runtime-coverage/.openspec.yaml"
+        "openspec/changes/node16-cli-runtime-coverage/.openspec.yaml",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "scripts/release-automation.cjs",
+        "cli/src/utils/__tests__/release-automation.test.ts",
+        "docs/GITHUB_RELEASE_AUTOMATION.md"
       ],
       "dependencies": []
     },
@@ -9152,6 +9158,35 @@
       ],
       "dependencies": [],
       "notes": "OpenSpec change archived at openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement; capability: lifecycle-backup-restoration. Acceptance checks passed and Beads issue closed."
+    },
+    "bd-87re": {
+      "title": "Prepare Augx 3.10.5 release and resolve CI validation blockers",
+      "relatedSpecs": [
+        "ci-release-validation",
+        "cli-version"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "VERSION",
+        "CHANGELOG.md",
+        "README.md",
+        "package.json",
+        "package-lock.json",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "scripts/release-automation.cjs",
+        "cli/src/utils/__tests__/release-automation.test.ts",
+        "docs/GITHUB_RELEASE_AUTOMATION.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules"
+      ],
+      "dependencies": []
     }
   },
   "rules": {

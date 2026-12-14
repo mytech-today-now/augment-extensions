@@ -40,7 +40,7 @@ function metadataFiles(cwd: string, version = '1.0.0'): void {
   fs.cpSync(path.join(repositoryRoot, 'node_modules', 'semver'), path.join(cwd, 'node_modules', 'semver'), { recursive: true });
 }
 
-function createGitFixture(): { root: string; remote: string; baseline: string; sources: string[] } {
+function createGitFixture(options: { conflictingMetadata?: boolean } = {}): { root: string; remote: string; baseline: string; sources: string[] } {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-release-test-'));
   fixtures.push(root);
   const remote = path.join(root, 'remote.git');
@@ -62,12 +62,25 @@ function createGitFixture(): { root: string; remote: string; baseline: string; s
   git(repo, ['push', 'origin', '--tags']);
 
   const sources: string[] = [];
-  for (const [contents, message] of [
+  for (const [index, [contents, message]] of [
     ['first change\n', 'fix: handle the first source change'],
     ['second change\n', 'docs: clarify the second source change']
-  ]) {
+  ].entries()) {
     write(repo, 'source.txt', contents);
-    git(repo, ['add', 'source.txt']);
+    const changedFiles = ['source.txt'];
+    if (index === 1 && options.conflictingMetadata) {
+      const packageJson = JSON.parse(fs.readFileSync(path.join(repo, 'package.json'), 'utf8'));
+      packageJson.description = 'Source second source description';
+      write(repo, 'package.json', `${JSON.stringify(packageJson, null, 2)}\n`);
+      const changelogPath = path.join(repo, 'CHANGELOG.md');
+      const changelog = fs.readFileSync(changelogPath, 'utf8').replace(
+        '## [Unreleased]\n',
+        '## [Unreleased]\n\n- Source second changelog update.\n'
+      );
+      fs.writeFileSync(changelogPath, changelog, 'utf8');
+      changedFiles.push('package.json', 'CHANGELOG.md');
+    }
+    git(repo, ['add', ...changedFiles]);
     git(repo, ['commit', '-m', message]);
     sources.push(git(repo, ['rev-parse', 'HEAD']));
   }
@@ -199,6 +212,28 @@ describe('release version and metadata rules', () => {
     expect(updated).toContain('Current version: **3.7.4**. This release covers Release metadata automation.');
   });
 
+  test('updates the legacy workspace summary and preserves npm history', () => {
+    const readme = [
+      '# Legacy fixture',
+      '',
+      '[![Version](https://img.shields.io/badge/version-3.10.3-blue.svg)](https://github.com/owner/repo)',
+      '',
+      '[Release notes](./CHANGELOG.md#3103-2026-12-12)',
+      '',
+      'Workspace version: **3.10.3**. npm\'s latest package is [3.10.2](https://www.npmjs.com/package/example). Version 3.10.3 is not published to npm.',
+      ''
+    ].join('\n');
+    const updated = release.updateReadme(readme, {
+      version: '3.10.4', date: '2026-12-04', sourceCommit: 'abcdef0123456', subject: 'Legacy release update'
+    });
+
+    expect(updated).toContain('badge/version-3.10.4-blue.svg');
+    expect(updated).toContain('[Latest release](./CHANGELOG.md#3104---2026-12-04)');
+    expect(updated).toContain('Current version: **3.10.4**. This release covers Legacy release update.');
+    expect(updated).toContain('npm\'s latest package is [3.10.2]');
+    expect(updated).toContain('Version 3.10.4 is not published to npm.');
+  });
+
   test('updates all canonical package versions through the existing sync script', () => {
     const fixture = createGitFixture();
     const result = release.stageReleaseFiles(fixture.root, {
@@ -234,6 +269,27 @@ describe('release candidate planning', () => {
     expect(gitShow(fixture.root, `${plan.items[1].candidateCommit}:source.txt`)).toBe('second change\n');
     expect(gitShow(fixture.root, `${plan.items[0].candidateCommit}:VERSION`).trim()).toBe('1.0.1');
     expect(gitShow(fixture.root, `${plan.items[1].candidateCommit}:VERSION`).trim()).toBe('1.0.2');
+  });
+
+  test('preserves source package changes and prior release notes through metadata conflicts', async () => {
+    const fixture = createGitFixture({ conflictingMetadata: true });
+    const plan = await release.buildReleasePlan({
+      repoRoot: fixture.root,
+      repository: 'owner/repo',
+      token: 'synthetic-token',
+      apiBase: 'https://api.example.test',
+      fetchImpl: baselineReleaseFetch(),
+      date: '2026-12-04'
+    });
+    const secondCandidate = plan.items[1];
+    const packageJson = JSON.parse(gitShow(fixture.root, `${secondCandidate.candidateCommit}:package.json`));
+    const changelog = gitShow(fixture.root, `${secondCandidate.candidateCommit}:CHANGELOG.md`);
+
+    expect(packageJson.description).toBe('Source second source description');
+    expect(packageJson.version).toBe('1.0.2');
+    expect(changelog).toContain('- Source second changelog update.');
+    expect(changelog).toContain('## [1.0.1] - 2026-12-04');
+    expect(changelog).toContain('## [1.0.2] - 2026-12-04');
   });
 
   test('plans and packages a report-only commit under the explicit every-commit policy', async () => {

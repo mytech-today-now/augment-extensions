@@ -1281,21 +1281,25 @@ describe('MCP integration transport handling', () => {
       });
 
       const controller = new AbortController();
-      const request = executeMCPCommand(
+      const requestOutcome = executeMCPCommand(
         `process-tree-${cancellationMode}`,
         'tasks/list',
         {},
         repoRoot,
         {
-          timeoutMs: cancellationMode === 'timeout' ? 2500 : 5000,
+          timeoutMs: cancellationMode === 'timeout' ? 8000 : 5000,
           killGraceMs,
           signal: controller.signal,
         }
+      ).then(
+        value => ({ value }),
+        error => ({ error })
       );
 
       try {
         await waitForFixtureFile(parentPidFile, 2000, serverProcess);
         await waitForFixtureFile(childPidFile, 2000, serverProcess);
+        await waitForFixtureFile(heartbeatFile, 2000, serverProcess);
         workerPid = Number(fs.readFileSync(childPidFile, 'utf-8'));
         const heartbeatDeadline = Date.now() + 1000;
         while (Date.now() < heartbeatDeadline) {
@@ -1310,9 +1314,13 @@ describe('MCP integration transport handling', () => {
           controller.abort();
         }
 
-        await expect(request).rejects.toThrow(
-          cancellationMode === 'abort' ? 'was cancelled' : 'timed out'
-        );
+        const outcome = await requestOutcome;
+        expect('error' in outcome).toBe(true);
+        if ('error' in outcome) {
+          expect((outcome.error as Error).message).toContain(
+            cancellationMode === 'abort' ? 'was cancelled' : 'timed out'
+          );
+        }
         const cancellationSettledAt = Date.now();
         await waitForHeartbeatToStop(heartbeatFile, 200, processCleanupBoundMs);
         expect(Date.now() - cancellationSettledAt).toBeLessThanOrEqual(processCleanupBoundMs);
@@ -1341,7 +1349,7 @@ describe('MCP integration transport handling', () => {
         }
       }
     },
-    10_000
+    15_000
   );
 
   it('persists literal argv and passes it unchanged to spawnCommand', async () => {

@@ -143,6 +143,28 @@ function insertChangelogEntry(changelog, version, entry) {
   return `${before}${entry.trim()}\n\n${after}`;
 }
 
+function carryReleaseChangelog(sourceChangelog, candidateChangelog) {
+  const headings = [...candidateChangelog.matchAll(/^## \[([^\]]+)\] - \d{4}-\d{2}-\d{2}\s*$/gm)];
+  let merged = sourceChangelog;
+  for (let index = headings.length - 1; index >= 0; index--) {
+    const heading = headings[index];
+    const version = heading[1];
+    try {
+      parseStableVersion(version, 'changelog release version');
+    } catch {
+      continue;
+    }
+    const start = heading.index;
+    const nextHeading = /^## \[/gm;
+    nextHeading.lastIndex = start + heading[0].length;
+    const next = nextHeading.exec(candidateChangelog);
+    const section = candidateChangelog.slice(start, next ? next.index : candidateChangelog.length).trim();
+    const alreadyPresent = merged.split(/\r?\n/).some(line => line.startsWith(`## [${version}] - `));
+    if (!alreadyPresent) merged = insertChangelogEntry(merged, version, section);
+  }
+  return merged;
+}
+
 function updateReadme(readme, { version, date, sourceCommit, subject }) {
   parseStableVersion(version);
   const anchor = changelogAnchor(version, date);
@@ -153,16 +175,27 @@ function updateReadme(readme, { version, date, sourceCommit, subject }) {
   if (!badge.test(updated)) fail('README.md does not contain the expected version badge.');
   updated = updated.replace(badge, `$1${version}$2`);
 
-  const latestLink = /\[Latest release\]\(\.\/CHANGELOG\.md#[^)]+\)/;
-  if (!latestLink.test(updated)) fail('README.md does not contain the expected latest-release link.');
-  updated = updated.replace(latestLink, `[Latest release](./CHANGELOG.md#${anchor})`);
+  const latestLink = /\[(?:Latest release|Release notes)\]\(\.\/CHANGELOG\.md#[^)]+\)/;
+  if (latestLink.test(updated)) {
+    updated = updated.replace(latestLink, `[Latest release](./CHANGELOG.md#${anchor})`);
+  }
 
   const currentLine = /^Current version:.*$/m;
-  if (!currentLine.test(updated)) fail('README.md does not contain its current-version summary.');
-  updated = updated.replace(
-    currentLine,
-    `Current version: **${version}**. This release covers ${summary}. See the [${version} release notes](CHANGELOG.md#${anchor}).`
-  );
+  const newSummary = `Current version: **${version}**. This release covers ${summary}. See the [${version} release notes](CHANGELOG.md#${anchor}).`;
+  if (currentLine.test(updated)) {
+    updated = updated.replace(currentLine, newSummary);
+  } else {
+    const workspaceLine = /^Workspace version: \*\*([^*]+)\*\*\.?(.*)$/m;
+    const legacySummary = workspaceLine.exec(updated);
+    if (!legacySummary) fail('README.md does not contain a supported version summary.');
+    const retainedNpmSummary = legacySummary[2].trim();
+    const replacement = `${newSummary}${retainedNpmSummary ? `\n\n${retainedNpmSummary}` : ''}`;
+    updated = updated.replace(workspaceLine, replacement);
+    updated = updated.replaceAll(
+      `Version ${legacySummary[1]} is not published to npm.`,
+      `Version ${version} is not published to npm.`
+    );
+  }
   return updated;
 }
 
@@ -384,9 +417,25 @@ function mergePreviousCandidate(repoRoot, sourceCommit, previousCandidate) {
       encoding: 'utf8',
       windowsHide: true
     });
-    const conflictPaths = (conflicts.stdout || '').trim();
-    spawnSync('git', ['merge', '--abort'], { cwd: repoRoot, encoding: 'utf8', windowsHide: true });
-    fail(`Could not carry prior release metadata into source ${sourceCommit}${conflictPaths ? `; conflicts: ${conflictPaths}` : ''}.`);
+    const conflictPaths = (conflicts.stdout || '').trim().split(/\r?\n/).filter(Boolean);
+    const releaseMetadataPaths = new Set(['VERSION', 'package.json', 'package-lock.json', 'README.md', 'CHANGELOG.md']);
+    const unsupportedConflicts = conflictPaths.filter(file => !releaseMetadataPaths.has(file));
+    if (!conflictPaths.length || unsupportedConflicts.length) {
+      spawnSync('git', ['merge', '--abort'], { cwd: repoRoot, encoding: 'utf8', windowsHide: true });
+      const details = (unsupportedConflicts.length ? unsupportedConflicts : conflictPaths).join(', ');
+      fail(`Could not carry prior release metadata into source ${sourceCommit}${details ? `; conflicts: ${details}` : ''}.`);
+    }
+
+    for (const file of conflictPaths) {
+      if (file === 'CHANGELOG.md') {
+        const sourceChangelog = gitShow(repoRoot, `${sourceCommit}:CHANGELOG.md`);
+        const candidateChangelog = gitShow(repoRoot, `${previousCandidate}:CHANGELOG.md`);
+        fs.writeFileSync(path.join(repoRoot, file), carryReleaseChangelog(sourceChangelog, candidateChangelog), 'utf8');
+      } else {
+        runGit(['checkout', '--ours', '--', file], repoRoot);
+      }
+      runGit(['add', '--', file], repoRoot);
+    }
   }
 
   runGit(['commit', '--no-edit', '-m', 'Merge previous versioned release metadata', '-m', `${RELEASE_INTERNAL_TRAILER}: release-metadata-merge`], repoRoot);

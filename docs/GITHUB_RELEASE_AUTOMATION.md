@@ -10,6 +10,8 @@ A separate required compatibility job installs and builds with Node.js 24, then 
 
 After the stable **Release validation required** check passes for a main event, the planner reads the latest published stable GitHub Release and walks every unreleased commit on `origin/main`. It creates one candidate per source commit in history order. A candidate starts from that exact source commit, synchronizes root `VERSION`, `package.json`, and both root lockfile version fields, adds a source-linked changelog entry, and refreshes the README version badge, latest-release link, and current-version summary.
 
+The planner supports both the current `Current version` README summary and the earlier `Workspace version` format. When a source commit overlaps generated release metadata, it preserves the source package and README changes, carries forward prior generated changelog sections, and then applies the next release version.
+
 This policy includes documentation-only, report-only, and routine maintenance commits, even when they do not change runtime package files. The planner does not classify releases by changed paths or commit subject. A commit subject is used as changelog text only. Treat every commit delivered to `main` as intent to create a validated public GitHub Release. The package may contain unchanged runtime files with new generated version metadata. If a change must not produce a release, do not deliver it to `main` under this policy.
 
 All candidates run the same six-entry platform and Node.js matrix. Each matrix lane tests every candidate by its exact commit SHA. The Ubuntu Node.js 22 lane creates each npm tarball only after its checks pass and records the source commit, candidate commit, workflow run ID, and SHA-256 in provenance files.

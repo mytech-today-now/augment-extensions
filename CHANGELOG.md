@@ -8,6 +8,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.5] - 2026-12-14
+
+### Added
+
+- Exercise the Node.js 16 CLI runtime with packed-consumer and `augx sync watch` checks on Windows and Linux.
+
+### Changed
+
+- Validate configured export ignore patterns before applying them, confine lifecycle backup restoration to the selected project, and preserve hand-edited mirror targets when unlinking.
+- Isolate stdio MCP child environments to configured values and approved inheritance, and stop Augx-owned process trees on cancellation.
+- Resolve collection GUI version ranges to concrete local module versions and keep generated module counts and export snapshots consistent across line endings.
+
+### Fixed
+
+- Warn about legacy literal MCP environment values without displaying them, and redact resolved secret values from failure diagnostics.
+- Repair Jest and Vitest inventories, GUI save-denial handling, Beads sync fixtures, release-validation fixtures, legacy README release planning, and refresh all four export goldens to 3.10.5.
+- Stabilize MCP process-tree tests by waiting for heartbeat readiness and handling cancellation outcomes while fixture startup is in progress.
+
 ## [3.10.4] - 2026-12-13
 
 ### Added

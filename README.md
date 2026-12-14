@@ -2,11 +2,11 @@
 
 **Reusable, versioned AI coding guidance for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot.**
 
-[![Version](https://img.shields.io/badge/version-3.10.4-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.10.5-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
-[Quickstart](#quickstart) · [Module catalog](./modules.md) · [CLI reference](#cli-reference) · [FAQ](./docs/FAQ.md) · [Release notes](./CHANGELOG.md#3104---2026-12-13) · [Contributing](./CONTRIBUTING.md) · [Support](https://github.com/mytech-today-now/augment-extensions/issues)
+[Quickstart](#quickstart) · [Module catalog](./modules.md) · [CLI reference](#cli-reference) · [FAQ](./docs/FAQ.md) · [Release notes](./CHANGELOG.md#3105---2026-12-14) · [Contributing](./CONTRIBUTING.md) · [Support](https://github.com/mytech-today-now/augment-extensions/issues)
 
 Augment Extensions is for developers and teams who want to keep project guidance in one source across supported AI coding tools. It combines a library of versioned coding standards, domain rules, workflows, and examples with the `augx` CLI.
 
@@ -21,11 +21,11 @@ Four module categories exist:
 
 Augx automatically refreshes relevant linked module guidance in Codex, Claude Code, local Copilot sessions, Gemini CLI, and Muse Code.
 
-Current version: **3.10.4**. This release covers export, mirror, lifecycle, MCP, and coordination reliability improvements, plus new Sales, Pricing, and Marketing standards. See the [3.10.4 release notes](CHANGELOG.md#3104---2026-12-13).
+Current version: **3.10.5**. This release strengthens MCP process isolation, export validation, lifecycle restore boundaries, mirror unlink safety, and cross-platform release checks. See the [3.10.5 release notes](CHANGELOG.md#3105---2026-12-14).
 
-[Latest release](./CHANGELOG.md#3104---2026-12-13)
+[Latest release](./CHANGELOG.md#3105---2026-12-14)
 
-npm's latest package, [**3.10.3**](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.3), was published from source commit [4b5336a](https://github.com/mytech-today-now/augment-extensions/commit/4b5336aebcd857d0b33bf4ef74140ddc006ebb96). This README summarizes later changes in [Changes Since npm v3.10.3](#changes-since-npm-v3103). Version 3.10.4 is not published to npm. See [Changes Through npm v3.10.3](#changes-through-npm-v3103), [Changes Through npm v3.10.2](#changes-through-npm-v3102), [Changes Through npm v3.10.1](#changes-through-npm-v3101), [What's New in 3.10.0](#whats-new-in-3100), and [Changes Through npm v3.9.0](#changes-through-npm-v390) for earlier release history.
+npm's latest package, [**3.10.4**](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.4), was published from source commit [073ae1c](https://github.com/mytech-today-now/augment-extensions/commit/073ae1c924d243255cd70a129f3cc71581521b3f). This README summarizes later changes in [Changes Since npm v3.10.4](#changes-since-npm-v3104). Version 3.10.5 is not published to npm. See [Changes Since npm v3.10.3](#changes-since-npm-v3103), [Changes Through npm v3.10.3](#changes-through-npm-v3103), [Changes Through npm v3.10.2](#changes-through-npm-v3102), [Changes Through npm v3.10.1](#changes-through-npm-v3101), [What's New in 3.10.0](#whats-new-in-3100), and [Changes Through npm v3.9.0](#changes-through-npm-v390) for earlier release history.
 
 The main-branch workflow plans a release candidate for every unreleased commit, including documentation-only and report-only commits, and publishes its GitHub Release only after the exact candidate passes validation. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).
 
@@ -36,6 +36,7 @@ The main-branch workflow plans a release candidate for every unreleased commit, 
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
+- [Changes Since npm v3.10.4](#changes-since-npm-v3104)
 - [Changes Since npm v3.10.3](#changes-since-npm-v3103)
 - [Changes Through npm v3.10.3](#changes-through-npm-v3103)
 - [Changes Through npm v3.10.2](#changes-through-npm-v3102)
@@ -213,6 +214,32 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 ```
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
+
+## Changes Since npm v3.10.4
+
+The latest published npm package is [3.10.4](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.4), built from source commit [073ae1c](https://github.com/mytech-today-now/augment-extensions/commit/073ae1c924d243255cd70a129f3cc71581521b3f). The following summarizes later changes from the repository history. OpenSpec and coordination records are identified separately because they are not shipped in the npm package.
+
+### MCP configuration and process safety
+
+- Warn about legacy literal MCP environment values without displaying them, redact resolved secrets from failure diagnostics, and limit child-process environment inheritance to the configured boundary.
+- Stop Augx-owned MCP process trees on abort or timeout while leaving unrelated processes running.
+
+### Export, lifecycle, and mirror safety
+
+- Validate configured export ignore patterns before use and fail early when the patterns are invalid.
+- Confine lifecycle backup restoration to the selected project root.
+- Keep hand-edited mirror targets during unlink while releasing their Augx ownership records.
+- Resolve collection GUI version ranges to concrete local module versions.
+
+### Compatibility and release validation
+
+- Exercise packed consumers and `augx sync watch` on the declared Node.js 16 runtime across Windows and Linux.
+- Correct Jest/Vitest inventory boundaries, GUI save-denial behavior, sync fixtures, and generated module counts; support release planning across legacy README layouts and source metadata conflicts; refresh the four cross-platform export snapshots for 3.10.5.
+- Stabilize MCP process-tree tests by waiting for heartbeat readiness and handling cancellation outcomes throughout fixture startup.
+
+### Repository-only specifications and task records
+
+- Add or archive OpenSpec records for MCP configuration integrity, lifecycle restore confinement, export ignore validation, and Node.js 16 validation. These design and task records are not included in the npm package.
 
 ## Changes Since npm v3.10.3
 

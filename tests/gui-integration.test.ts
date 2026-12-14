@@ -15,9 +15,14 @@ import { DEFAULT_GUI_CONFIG } from '../cli/src/types/gui';
 
 vi.mock('fs', async () => {
   const actual = await vi.importActual<typeof import('fs')>('fs');
-  return { ...actual, writeFileSync: vi.fn(actual.writeFileSync) };
+  return {
+    ...actual,
+    writeFileSync: vi.fn(actual.writeFileSync),
+    renameSync: vi.fn(actual.renameSync)
+  };
 });
 const writeFile = require('fs').writeFileSync as typeof fs.writeFileSync;
+const renameFile = require('fs').renameSync as typeof fs.renameSync;
 
 const repository = process.cwd();
 const cli = path.join(repository, 'cli/dist/cli.js');
@@ -38,6 +43,7 @@ function scripted(answers: Record<string, unknown>[], inspect?: (questions: any[
 }
 beforeEach(() => {
   vi.mocked(fs.writeFileSync).mockImplementation(writeFile);
+  vi.mocked(fs.renameSync).mockImplementation(renameFile);
   root = fs.mkdtempSync(path.join(os.tmpdir(), 'augx GUI unicodé '));
   fs.mkdirSync(path.join(root, '.augment'));
   fs.mkdirSync(path.join(root, '.git'));
@@ -66,15 +72,17 @@ describe('real terminal manager integration', () => {
 
   it('reports a simulated filesystem write denial through the real lifecycle without changing bytes or exiting', async () => {
     const original = fs.readFileSync(configPath(), 'utf8');
-    vi.mocked(fs.writeFileSync).mockImplementation(((file: any, ...args: any[]) => {
-      if (path.resolve(String(file)) === path.resolve(configPath())) throw Object.assign(new Error('Permission denied'), { code: 'EACCES' });
-      return (writeFile as any)(file, ...args);
+    vi.mocked(fs.renameSync).mockImplementation(((source: any, destination: any) => {
+      if (path.resolve(String(destination)) === path.resolve(configPath())) {
+        throw Object.assign(new Error('Permission denied'), { code: 'EACCES' });
+      }
+      return renameFile(source, destination);
     }) as any);
     await guiCommand({}, scripted([
       { action: 'link-modules' }, { selectedModules: ['coding-standards/java'] }, { confirm: true }, { action: 'exit' }
     ]));
     expect(fs.readFileSync(configPath(), 'utf8')).toBe(original);
-    expect(errors.mock.calls.flat().join()).toContain('Permission denied');
+    expect(errors.mock.calls.flat().join()).toContain('Could not save');
     expect(log.mock.calls.flat().join()).toContain('0 succeeded, 1 failed');
     expect(log.mock.calls.flat().join()).toContain('Goodbye');
   });

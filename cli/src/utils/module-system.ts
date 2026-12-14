@@ -1233,7 +1233,7 @@ export function calculateModuleCharacterCount(modulePath: string): number {
       if (entry.isDirectory()) {
         countFilesRecursively(fullPath);
       } else if (entry.isFile()) {
-        const content = fs.readFileSync(fullPath, 'utf-8');
+        const content = fs.readFileSync(fullPath, 'utf-8').replace(/\r\n/g, '\n');
         totalChars += content.length;
       }
     }

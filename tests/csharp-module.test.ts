@@ -240,8 +240,10 @@ describe('C# and C++ consumer integration', () => {
       const edited = path.join(root, entries[0].targetPath);
       if (fs.lstatSync(edited).isSymbolicLink()) fs.unlinkSync(edited);
       fs.writeFileSync(edited, 'Retained mirror edit\n');
-      command(['unlink', language]);
+      const unlinkOutput = command(['unlink', language]);
+      expect(unlinkOutput).toContain(`Warning: kept hand-edited mirror target(s) for ${language}: ${entries[0].targetPath}`);
       expect(fs.readFileSync(edited, 'utf8')).toBe('Retained mirror edit\n');
+      expect(read().modules.some((m: any) => m.name === language)).toBe(false);
     }
     expect(read().modules[0]).toEqual(initial[0]);
   }, 60000);

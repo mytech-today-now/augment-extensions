@@ -357,7 +357,7 @@ export function mirrorModule(
     const absTarget = path.resolve(ctx.projectRoot, ...targetPath.split('/'));
     const absSource = path.resolve(ctx.projectRoot, ...recorded.sourcePath.split('/'));
     assertContainedPath(ctx.projectRoot, absTarget, 'mirror target');
-    const state = planTrackedRemoval(absSource, absTarget, recorded);
+    const state = planTrackedRemoval(absSource, absTarget, recorded, ctx.projectRoot);
     if (state === 'remove') {
       pruned.push({ kind: 'prune', targetAbs: absTarget, recorded, before: snapshotPath(absTarget) });
     } else if (ctx.verbose && state === 'hand-edited') {
@@ -861,7 +861,8 @@ function planMaterialization(
   const trackedState = planTrackedRemoval(
     recordedSource,
     targetAbs,
-    recorded
+    recorded,
+    ctx.projectRoot
   );
   if (trackedState !== 'remove') {
     throw new Error(
@@ -924,7 +925,8 @@ type RemovalPlan = 'absent' | 'remove' | 'hand-edited';
 function planTrackedRemoval(
   sourceAbs: string,
   targetAbs: string,
-  recorded: Pick<MirrorEntry, 'mode' | 'sourceDigest'>
+  recorded: Pick<MirrorEntry, 'mode' | 'sourceDigest'>,
+  projectRoot?: string
 ): RemovalPlan {
   const stat = lstatIfPresent(targetAbs);
   if (!stat) return 'absent';
@@ -939,11 +941,29 @@ function planTrackedRemoval(
     if (recorded.sourceDigest !== undefined) {
       return digestFile(targetAbs) === recorded.sourceDigest ? 'remove' : 'hand-edited';
     }
+    // Older copy records have no digest. Read their source only when its real
+    // path stays inside this project; package sources may live outside it.
+    if (projectRoot && !isContainedSourcePath(projectRoot, sourceAbs)) return 'hand-edited';
     return fs.existsSync(sourceAbs) && fs.statSync(sourceAbs).isFile() && filesEqual(sourceAbs, targetAbs)
       ? 'remove'
       : 'hand-edited';
   }
   return 'hand-edited';
+}
+
+function isContainedSourcePath(projectRoot: string, sourceAbs: string): boolean {
+  let rootAbs: string;
+  let sourceRealPath: string;
+  try {
+    rootAbs = resolveProjectRoot(projectRoot);
+    sourceRealPath = fs.realpathSync(sourceAbs);
+  } catch {
+    return false;
+  }
+  const relative = path.relative(rootAbs, sourceRealPath);
+  return relative === '' || (
+    relative !== '..' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative)
+  );
 }
 
 interface FileSnapshot {
@@ -1173,6 +1193,21 @@ function resolveJournalRelativePath(projectRoot: string, value: unknown): string
   return absPath;
 }
 
+/**
+ * Resolve the recorded module source without imposing project-root containment.
+ * Installed module files commonly live beside the CLI package, outside the
+ * consuming project. Callers use this path only to verify symlink provenance;
+ * mutation targets continue to use `resolveJournalRelativePath`.
+ */
+function resolveJournalSourcePath(projectRoot: string, value: unknown): string | undefined {
+  if (
+    typeof value !== 'string' || value.length === 0 || value.includes('\\') || value.includes('\0') ||
+    path.isAbsolute(value) || path.win32.isAbsolute(value) ||
+    value.split('/').some((segment) => !segment || segment === '.')
+  ) return undefined;
+  return path.resolve(projectRoot, ...value.split('/'));
+}
+
 function isMirrorTargetPath(projectRoot: string, moduleId: string, tool: MirrorTool, targetAbs: string): boolean {
   const adapterTarget = path.resolve(ADAPTERS[tool].mirrorPath(projectRoot, moduleId));
   if (tool !== 'claude-code') return targetAbs === adapterTarget;
@@ -1207,7 +1242,7 @@ function parseJournalExpectedState(
   if (value.kind === 'file' && typeof value.digest === 'string' && /^[a-f0-9]{64}$/i.test(value.digest)) {
     return { kind: 'file', digest: value.digest.toLowerCase() };
   }
-  if (value.kind === 'symlink' && resolveJournalRelativePath(projectRoot, value.sourcePath)) {
+  if (value.kind === 'symlink' && resolveJournalSourcePath(projectRoot, value.sourcePath)) {
     return { kind: 'symlink', sourcePath: value.sourcePath as string };
   }
   return undefined;
@@ -1224,7 +1259,7 @@ function parseJournalEntries(
   for (const candidate of value) {
     if (!isPlainRecord(candidate) || !isMirrorTool(candidate.tool) || !isMirrorMode(candidate.mode)) return undefined;
     if (typeof candidate.sourcePath !== 'string' || typeof candidate.targetPath !== 'string') return undefined;
-    if (!resolveJournalRelativePath(projectRoot, candidate.sourcePath)) return undefined;
+    if (!resolveJournalSourcePath(projectRoot, candidate.sourcePath)) return undefined;
     const targetAbs = resolveJournalRelativePath(projectRoot, candidate.targetPath);
     if (!targetAbs || !isMirrorTargetPath(projectRoot, moduleId, candidate.tool, targetAbs)) return undefined;
     if (candidate.sourceDigest !== undefined && typeof candidate.sourceDigest !== 'string') return undefined;
@@ -1276,7 +1311,7 @@ function parseMirrorOperationJournal(
     if (candidate.kind === 'mirror-target') {
       if (
         !isMirrorTool(candidate.tool) || typeof candidate.sourcePath !== 'string' ||
-        !resolveJournalRelativePath(projectRoot, candidate.sourcePath) ||
+        !resolveJournalSourcePath(projectRoot, candidate.sourcePath) ||
         !isMirrorTargetPath(projectRoot, value.moduleId, candidate.tool, targetAbs)
       ) return undefined;
       if (expectedAfter.some((state) => state.kind === 'symlink' && state.sourcePath !== candidate.sourcePath)) {
@@ -1463,7 +1498,7 @@ function journalExpectedMatchesSnapshot(
   }
   if (current.kind !== 'symlink') return false;
   if (expected.sourcePath) {
-    const sourceAbs = resolveJournalRelativePath(projectRoot, expected.sourcePath);
+    const sourceAbs = resolveJournalSourcePath(projectRoot, expected.sourcePath);
     if (!sourceAbs) return false;
     const resolved = path.isAbsolute(current.linkDest!)
       ? current.linkDest!
@@ -1480,7 +1515,7 @@ function journalExpectedPathState(
   if (expected.kind === 'symlink' && expected.sourcePath) {
     return {
       kind: 'symlink',
-      sourceAbs: resolveJournalRelativePath(projectRoot, expected.sourcePath),
+      sourceAbs: resolveJournalSourcePath(projectRoot, expected.sourcePath),
     };
   }
   return {
@@ -1501,7 +1536,7 @@ function journalSnapshotTargetPath(
     return target.targetPath === 'CLAUDE.md' ? targetAbs : undefined;
   }
   if (!target.tool || !target.sourcePath) return undefined;
-  if (!resolveJournalRelativePath(projectRoot, target.sourcePath)) return undefined;
+  if (!resolveJournalSourcePath(projectRoot, target.sourcePath)) return undefined;
   return isMirrorTargetPath(projectRoot, moduleId, target.tool, targetAbs) ? targetAbs : undefined;
 }
 
@@ -1987,7 +2022,7 @@ interface PlannedUnlinkTarget {
 /**
  * Preflight and remove mirrors for one or more modules as one filesystem
  * transaction. `commit` persists ownership and linked-module metadata only
- * after all tracked targets and Claude stubs have been cleaned up.
+ * after removable targets and Claude stubs have been handled.
  */
 export function unlinkModulesMirrors(
   projectRoot: string,
@@ -2022,7 +2057,6 @@ export function unlinkModulesMirrors(
         const absTarget = path.resolve(projectRoot, ...entry.targetPath.split('/'));
         const absSource = path.resolve(projectRoot, ...entry.sourcePath.split('/'));
         assertContainedPath(projectRoot, absTarget, 'mirror target');
-        assertContainedPath(projectRoot, absSource, 'mirror source');
         assertSafeParentDirectories(projectRoot, absTarget);
 
         const previousOwner = targetOwners.get(absTarget);
@@ -2033,7 +2067,7 @@ export function unlinkModulesMirrors(
         }
         targetOwners.set(absTarget, moduleId);
 
-        const state = planTrackedRemoval(absSource, absTarget, entry);
+        const state = planTrackedRemoval(absSource, absTarget, entry, projectRoot);
         const before = state === 'remove' ? snapshotPath(absTarget) : undefined;
         plannedTargets.push({ moduleId, entry, absSource, absTarget, state, before });
       }
@@ -2054,16 +2088,15 @@ export function unlinkModulesMirrors(
     );
   }
 
-  const handEdited = plannedTargets.filter((plan) => plan.state === 'hand-edited');
-  if (handEdited.length > 0) {
-    const details = handEdited.map((plan) => `${plan.moduleId}: ${plan.entry.targetPath}`).join(', ');
-    throw new Error(
-      `Cannot unlink ${moduleIds.join(', ')} because tracked mirror targets have hand edits: ${details}. ` +
-        'No targets or manifests were changed. Restore these targets from their recorded sources or remove the edits, then retry.'
-    );
-  }
-
   for (const plan of plannedTargets) {
+    if (plan.state === 'hand-edited') {
+      results.get(plan.moduleId)!.outcomes.push({
+        tool: plan.entry.tool,
+        targetPath: plan.entry.targetPath,
+        status: 'kept-hand-edited',
+      });
+      continue;
+    }
     if (plan.state === 'absent') {
       results.get(plan.moduleId)!.outcomes.push({
         tool: plan.entry.tool,

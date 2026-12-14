@@ -5,7 +5,11 @@ module.exports = {
   testMatch: ['**/__tests__/**/*.test.ts'],
   testPathIgnorePatterns: [
     '<rootDir>/cli/src/utils/__tests__/mcp-integration.test.ts',
-    '<rootDir>/cli/src/utils/__tests__/beads-sync.test.ts'
+    '<rootDir>/cli/src/utils/__tests__/beads-sync.test.ts',
+    '<rootDir>/cli/src/utils/__tests__/coordination-manifest-persistence.test.ts',
+    '<rootDir>/cli/src/utils/__tests__/coordination-manifest-race.regression.test.ts',
+    '<rootDir>/cli/src/utils/__tests__/openspec-sync.test.ts',
+    '<rootDir>/cli/src/utils/__tests__/mcp-http.test.ts'
   ],
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
   moduleNameMapper: {

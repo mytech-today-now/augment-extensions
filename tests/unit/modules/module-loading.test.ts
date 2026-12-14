@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { TestEnvironment } from '../../helpers/test-env';
-import { loadModule, discoverModules, discoverCollections, validateModuleMetadata } from '@cli/utils/module-system';
+import { calculateModuleCharacterCount, loadModule, discoverModules, discoverCollections, validateModuleMetadata } from '@cli/utils/module-system';
 import { writeFile, mkdir } from 'fs/promises';
 import { join } from 'path';
 
@@ -14,6 +14,15 @@ describe('Module Loading and Discovery', () => {
 
   afterEach(async () => {
     await testEnv.cleanup();
+  });
+
+  it('counts CRLF files using the same canonical total as LF files', async () => {
+    const modulePath = join(testEnv.tempDir, 'line-ending-count');
+    const rulesPath = join(modulePath, 'rules');
+    await mkdir(rulesPath, { recursive: true });
+    await writeFile(join(rulesPath, 'guide.md'), 'first line\r\nsecond line\r\n', 'utf-8');
+
+    expect(calculateModuleCharacterCount(modulePath)).toBe('first line\nsecond line\n'.length);
   });
 
   describe('HTML Module Loading', () => {

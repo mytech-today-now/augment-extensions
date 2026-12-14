@@ -25,13 +25,13 @@ The CLI SHALL preflight all tracked targets before mutation and SHALL either com
 - **WHEN** cleanup fails at any collection member after earlier members were processed
 - **THEN** all earlier target changes are rolled back when possible and no collection member is removed from the linked-module configuration
 
-### Requirement: Hand-edited mirror targets prevent unlink
-The CLI SHALL preserve hand-edited tracked targets and SHALL leave linked-module configuration and mirror ownership unchanged when any target prevents cleanup.
+### Requirement: Hand-edited mirror targets remain user-owned after unlink
+The CLI SHALL leave hand-edited tracked targets untouched, release their mirror ownership, and complete the module unlink with a warning that identifies the retained targets.
 
 #### Scenario: A tracked copy has user edits
 - **WHEN** unlink finds that a tracked copy no longer matches its recorded digest
-- **THEN** the target remains untouched, the module remains linked, its ownership entry remains in the coordination manifest, and the failure identifies the target
+- **THEN** the target remains untouched, the module is unlinked, its ownership entry is removed from the coordination manifest, and a warning identifies the target
 
 #### Scenario: A tracked symlink no longer points to its recorded source
 - **WHEN** unlink finds that a tracked symlink has been replaced or redirected
-- **THEN** the target remains untouched, the module remains linked, its ownership entry remains in the coordination manifest, and the failure identifies the target
+- **THEN** the target remains untouched, the module is unlinked, its ownership entry is removed from the coordination manifest, and a warning identifies the target

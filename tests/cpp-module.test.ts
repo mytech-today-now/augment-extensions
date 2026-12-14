@@ -204,8 +204,11 @@ describe('real C++ consumer workflows', () => {
     // Replace a disposable symlink before editing, so the module source is never written.
     if (fs.lstatSync(mirrorPath).isSymbolicLink()) fs.unlinkSync(mirrorPath);
     fs.writeFileSync(mirrorPath, 'Retained edited mirror\n');
-    command(['unlink', id]);
+    const unlinkOutput = command(['unlink', id]);
+    expect(unlinkOutput).toContain(`Warning: kept hand-edited mirror target(s) for ${id}: ${mirrors[0].targetPath}`);
     expect(fs.readFileSync(mirrorPath, 'utf8')).toBe('Retained edited mirror\n');
     expect(readConfig().modules).toEqual([initial]);
+    expect(JSON.parse(fs.readFileSync(path.join(consumer, '.augment/coordination.json'), 'utf8')).mirrors?.[id])
+      .toBeUndefined();
   }, 60000);
 });

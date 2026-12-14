@@ -86,9 +86,11 @@ describe('extractCommandHelp integration tests', () => {
     });
 
     it('handles command execution failures gracefully', async () => {
+      const missingExecutable = path.join(tempDir, 'augx-command-that-does-not-exist.exe');
+      fs.writeFileSync(missingExecutable, '');
       const failingTool: Tool = {
         name: 'Missing Tool',
-        command: 'augx-command-that-does-not-exist',
+        command: missingExecutable,
         directory: '.beads'
       };
       fs.mkdirSync(path.join(tempDir, failingTool.directory), { recursive: true });

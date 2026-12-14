@@ -332,6 +332,7 @@ describe('Beads snapshot synchronization', () => {
 
   it('forwards the sync-all empty-snapshot flag through Commander in an isolated project', () => {
     const project = fixture('');
+    fs.mkdirSync(path.join(project.root, 'openspec'));
     const result = runCli(project.root, ['sync', 'all', '--allow-empty-beads']);
 
     expect(result.error).toBeUndefined();

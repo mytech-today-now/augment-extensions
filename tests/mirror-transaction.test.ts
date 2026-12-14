@@ -835,22 +835,19 @@ describe('mirrorModule multi-target rollback', () => {
       expect(fs.readFileSync(fixture.targets[0], 'utf-8')).toBe(fixture.targetContents[0]);
     });
 
-    it('keeps the module and ownership linked when a target has hand edits', async () => {
+    it('unlinks the module while preserving hand-edited targets and releasing ownership', async () => {
       const fixture = createUnlinkFixture([LINK_MODULE_ID]);
       const editedContent = '# user-owned edit\n';
       fs.writeFileSync(fixture.targets[0], editedContent, 'utf-8');
 
-      await expect(unlinkModule(LINK_MODULE_ID, {}, tmp)).rejects.toThrow(
-        fixture.entries[LINK_MODULE_ID][0].targetPath
-      );
+      await unlinkModule(LINK_MODULE_ID, {}, tmp);
 
-      expect(fs.readFileSync(fixture.configPath, 'utf-8')).toBe(fixture.originalConfig);
-      expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8')).mirrors[LINK_MODULE_ID])
-        .toEqual(fixture.entries[LINK_MODULE_ID]);
+      expect(JSON.parse(fs.readFileSync(fixture.configPath, 'utf-8')).modules).toEqual([]);
+      expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8')).mirrors?.[LINK_MODULE_ID]).toBeUndefined();
       expect(fs.readFileSync(fixture.targets[0], 'utf-8')).toBe(editedContent);
     });
 
-    it('keeps a redirected symlink and its module ownership linked', async () => {
+    it('unlinks a module with a redirected symlink and releases its ownership', async () => {
       const fixture = createUnlinkFixture([LINK_MODULE_ID]);
       const entry = fixture.entries[LINK_MODULE_ID][0];
       const alternateSource = path.join(tmp, 'fixtures', 'sources', 'alternate.md');
@@ -877,31 +874,29 @@ describe('mirrorModule multi-target rollback', () => {
         return realFs.readlinkSync(filePath);
       }) as typeof fs.readlinkSync);
 
-      await expect(unlinkModule(LINK_MODULE_ID, {}, tmp)).rejects.toThrow(entry.targetPath);
+      await unlinkModule(LINK_MODULE_ID, {}, tmp);
 
       expect(JSON.parse(fs.readFileSync(fixture.configPath, 'utf-8')).modules.map((m: { name: string }) => m.name))
-        .toEqual([LINK_MODULE_ID]);
-      expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8')).mirrors[LINK_MODULE_ID])
-        .toEqual(fixture.entries[LINK_MODULE_ID]);
-      expect(fs.readFileSync(fixture.targets[0], 'utf-8')).toBe(fixture.targetContents[0]);
+        .toEqual([]);
+      expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8')).mirrors?.[LINK_MODULE_ID]).toBeUndefined();
+      expect(fs.lstatSync(fixture.targets[0]).isSymbolicLink()).toBe(true);
+      expect(fs.readlinkSync(fixture.targets[0])).toBe(alternateSource);
     });
 
-    it('aborts a collection before mutation when a later member has hand edits', async () => {
+    it('unlinks a collection, removes clean targets, and releases ownership of hand-edited targets', async () => {
       const moduleIds = ['coding-standards/html', 'coding-standards/css', 'coding-standards/js'];
       const fixture = createUnlinkFixture(moduleIds);
       const editedContent = '# user-owned collection edit\n';
       fs.writeFileSync(fixture.targets[1], editedContent, 'utf-8');
 
-      await expect(unlinkModule('collections/html-css-js', {}, tmp)).rejects.toThrow(
-        fixture.entries[moduleIds[1]][0].targetPath
-      );
+      await unlinkModule('collections/html-css-js', {}, tmp);
 
       expect(JSON.parse(fs.readFileSync(fixture.configPath, 'utf-8')).modules.map((m: { name: string }) => m.name))
-        .toEqual(moduleIds);
-      expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8')).mirrors).toEqual(fixture.entries);
-      expect(fs.readFileSync(fixture.targets[0], 'utf-8')).toBe(fixture.targetContents[0]);
+        .toEqual([]);
+      expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8')).mirrors).toBeUndefined();
+      expect(fs.existsSync(fixture.targets[0])).toBe(false);
       expect(fs.readFileSync(fixture.targets[1], 'utf-8')).toBe(editedContent);
-      expect(fs.readFileSync(fixture.targets[2], 'utf-8')).toBe(fixture.targetContents[2]);
+      expect(fs.existsSync(fixture.targets[2])).toBe(false);
     });
 
     it('refuses to overwrite mirror ownership changed after planning', () => {

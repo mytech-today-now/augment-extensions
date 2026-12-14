@@ -64,11 +64,20 @@ describe('Unlink and Self-Remove Integration Tests', () => {
     mockPrompt.mockReset();
     mockGetInteractivePrompt.mockReset();
     mockGetInteractivePrompt.mockResolvedValue(interactivePrompt);
-    mockFs.lstatSync.mockReturnValue({
-      mode: 0o666,
-      isSymbolicLink: () => false,
-      isFile: () => true
-    } as any);
+    mockFs.lstatSync.mockImplementation(((filePath: any) => {
+      const resolvedPath = path.resolve(String(filePath));
+      const recoveryPath = path.join(process.cwd(), '.augment', 'mirror-recovery');
+      if (resolvedPath === recoveryPath) {
+        throw Object.assign(new Error('Not found'), { code: 'ENOENT' });
+      }
+      const isAugmentDirectory = resolvedPath === path.join(process.cwd(), '.augment');
+      return {
+        mode: 0o666,
+        isSymbolicLink: () => false,
+        isFile: () => !isAugmentDirectory,
+        isDirectory: () => isAugmentDirectory
+      } as any;
+    }) as any);
     mockFs.mkdtempSync.mockImplementation(prefix => `${prefix}test`);
     mockFs.renameSync.mockImplementation(() => undefined);
     mockFs.rmSync.mockImplementation(() => undefined);

@@ -22,13 +22,20 @@ function mirrorEntriesEqual(left: readonly MirrorEntry[], right: readonly Mirror
 
 function logMirrorCleanup(
   moduleIds: readonly string[],
-  results: ReadonlyMap<string, { outcomes: { status: string }[]; claudeStubRemoved: boolean }>
+  results: ReadonlyMap<string, { outcomes: { status: string; targetPath: string }[]; claudeStubRemoved: boolean }>
 ): void {
   for (const moduleId of moduleIds) {
     const result = results.get(moduleId);
     if (!result) continue;
     const removed = result.outcomes.filter((outcome) => outcome.status === 'removed').length;
+    const keptHandEdited = result.outcomes.filter((outcome) => outcome.status === 'kept-hand-edited');
     if (removed > 0) console.log(chalk.gray(`  Pruned ${removed} mirror target(s) for ${moduleId}`));
+    if (keptHandEdited.length > 0) {
+      const targets = keptHandEdited.map((outcome) => outcome.targetPath).join(', ');
+      console.log(chalk.yellow(
+        `  Warning: kept hand-edited mirror target(s) for ${moduleId}: ${targets}. Augx ownership was released.`
+      ));
+    }
     if (result.claudeStubRemoved) console.log(chalk.gray(`  Removed CLAUDE.md include stub for ${moduleId}`));
   }
 }
@@ -62,14 +69,14 @@ function unlinkLinkedModules(
 
   const results = unlinkModulesMirrors(projectRoot, mirrorPlans, (cleanupResults) => {
     for (const moduleId of moduleIds) {
-      const removedTargets = new Set(
+      const releasedTargets = new Set(
         (cleanupResults.get(moduleId)?.outcomes ?? [])
-          .filter((outcome) => outcome.status === 'removed' || outcome.status === 'absent')
+          .filter((outcome) => outcome.status === 'removed' || outcome.status === 'absent' || outcome.status === 'kept-hand-edited')
           .map((outcome) => outcome.targetPath)
       );
       nextEntries.set(
         moduleId,
-        (previousEntries.get(moduleId) ?? []).filter((entry) => !removedTargets.has(entry.targetPath))
+        (previousEntries.get(moduleId) ?? []).filter((entry) => !releasedTargets.has(entry.targetPath))
       );
     }
 

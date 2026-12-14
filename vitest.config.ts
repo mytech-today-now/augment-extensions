@@ -26,7 +26,8 @@ export default defineConfig({
       'cli/src/utils/__tests__/init-integrations.test.ts',
       'cli/src/utils/__tests__/decision-runner-hosts.test.ts',
       'cli/src/utils/__tests__/init-jev.test.ts',
-      'cli/src/utils/__tests__/release-automation.test.ts'
+      'cli/src/utils/__tests__/release-automation.test.ts',
+      'cli/src/utils/__tests__/auto-sync.test.ts'
     ],
     coverage: {
       provider: 'v8',

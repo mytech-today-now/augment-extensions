@@ -1,7 +1,7 @@
 import chalk from 'chalk';
 import * as fs from 'fs';
 import * as path from 'path';
-import { discoverModules, discoverCollections, moduleMatchesSearch, resolveContainedPath, listModuleFiles, type Module, type Collection } from '../utils/module-system';
+import { discoverModules, discoverCollections, findModule, satisfiesVersionRange, moduleMatchesSearch, resolveContainedPath, listModuleFiles, type Module, type Collection } from '../utils/module-system';
 import { loadExtensionsConfig, resolveExtensionsProjectRoot } from '../utils/extensions-config';
 import { getInteractivePrompt, type InteractivePrompt } from '../utils/interactive-prompt';
 import { redactDecisionText } from '../utils/decision-runner';
@@ -171,7 +171,17 @@ async function linkCollectionInteractive(collections: Collection[], project: str
   console.log(`Project: ${project}\nCollection: ${collection.fullName}\n${additions.map(m => `${m.id} (${m.version})`).join('\n') || 'All collection modules are already linked; pinned versions are preserved.'}`);
   if (!additions.length) return;
   const { confirm } = await prompt.prompt([{ type: 'confirm', name: 'confirm', message: 'Link these collection modules?', default: false }]);
-  if (confirm === true) await applyChanges([], additions, project); else console.log('Cancelled.');
+  if (confirm === true) {
+    const resolvedAdditions = additions.map(({ id, version }) => {
+      const module = findModule(id);
+      if (!module) throw new Error(`Collection ${collection.fullName} references unavailable module ${id}.`);
+      if (!satisfiesVersionRange(module.metadata.version, version)) {
+        throw new Error(`Collection ${collection.fullName} requires ${id} ${version}, but the available version is ${module.metadata.version}.`);
+      }
+      return { id, version: module.metadata.version };
+    });
+    await applyChanges([], resolvedAdditions, project);
+  } else console.log('Cancelled.');
 }
 
 async function searchModulesInteractive(modules: Module[], project: string, prompt: InteractivePrompt): Promise<void> {

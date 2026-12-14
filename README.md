@@ -236,6 +236,7 @@ The latest published npm package is [3.10.4](https://www.npmjs.com/package/@myte
 - Exercise packed consumers and `augx sync watch` on the declared Node.js 16 runtime across Windows and Linux.
 - Correct Jest/Vitest inventory boundaries, GUI save-denial behavior, sync fixtures, and generated module counts; support release planning across legacy README layouts and source metadata conflicts; refresh the four cross-platform export snapshots for 3.10.5.
 - Stabilize MCP process-tree tests by waiting for heartbeat readiness and handling cancellation outcomes throughout fixture startup.
+- Reset process exit state after init command tests and wait for failed skill child processes to close before returning, keeping the full test run and Windows cleanup reliable.
 
 ### Repository-only specifications and task records
 

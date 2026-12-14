@@ -429,26 +429,30 @@ export async function skillExecCommandWithSpawn(
         shell: false
       });
 
-      child.on('error', (error) => {
-        const spawnError = error as NodeJS.ErrnoException;
+      let spawnError: NodeJS.ErrnoException | undefined;
+      child.once('error', (error) => {
+        spawnError = error as NodeJS.ErrnoException;
+      });
 
-        if (spawnError.code === 'ENOENT') {
+      child.once('close', (code, signal) => {
+        if (spawnError) {
+          if (spawnError.code === 'ENOENT') {
+            reject(
+              new Error(
+                `Skill ${skillId} cannot execute command ${formatSkillCommandForMessage(cliCommand)}: executable not found`
+              )
+            );
+            return;
+          }
+
           reject(
             new Error(
-              `Skill ${skillId} cannot execute command ${formatSkillCommandForMessage(cliCommand)}: executable not found`
+              `Skill ${skillId} failed to execute command ${formatSkillCommandForMessage(cliCommand)}: ${spawnError.message}`
             )
           );
           return;
         }
 
-        reject(
-          new Error(
-            `Skill ${skillId} failed to execute command ${formatSkillCommandForMessage(cliCommand)}: ${spawnError.message}`
-          )
-        );
-      });
-
-      child.on('exit', (code, signal) => {
         if (signal) {
           reject(
             new SkillExecExitError(

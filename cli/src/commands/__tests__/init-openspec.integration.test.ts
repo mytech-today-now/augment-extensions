@@ -51,10 +51,14 @@ describe('augx init openspec filesystem states', () => {
   });
 
   afterEach(() => {
-    process.chdir(originalCwd);
-    fs.rmSync(projectRoot, { recursive: true, force: true });
-    consoleLogSpy.mockRestore();
-    consoleErrorSpy.mockRestore();
+    try {
+      process.chdir(originalCwd);
+      fs.rmSync(projectRoot, { recursive: true, force: true });
+    } finally {
+      consoleLogSpy.mockRestore();
+      consoleErrorSpy.mockRestore();
+      process.exitCode = 0;
+    }
   });
 
   it('initializes an absent path and recognizes the completed setup on repeat', async () => {

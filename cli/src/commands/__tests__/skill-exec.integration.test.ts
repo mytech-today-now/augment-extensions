@@ -6,6 +6,8 @@
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
+import { EventEmitter } from 'events';
+import type { ChildProcess } from 'child_process';
 import * as skillCommands from '../skill';
 
 jest.mock('chalk', () => ({
@@ -154,6 +156,29 @@ describe('Skill execution integration', () => {
     expect(consoleErrorSpy).toHaveBeenCalledWith(
       expect.stringContaining('shell syntax is not interpreted')
     );
+    expect(processExitSpy).toHaveBeenCalledWith(1);
+  });
+
+  it('waits for a failed child to close before returning', async () => {
+    const repoRoot = createTempRepo();
+    tempRoots.push(repoRoot);
+    writeSkillFile(repoRoot, 'missing-exec-skill', 'missing-tool --flag');
+    const child = new EventEmitter() as unknown as ChildProcess;
+    let settled = false;
+
+    const command = withRepoCwd(repoRoot, () =>
+      skillCommands.skillExecCommandWithSpawn('missing-exec-skill', [], () => child)
+    ).then(() => { settled = true; });
+    await new Promise<void>(resolve => setImmediate(resolve));
+
+    child.emit('error', Object.assign(new Error('spawn failed'), { code: 'ENOENT' }));
+    await new Promise<void>(resolve => setImmediate(resolve));
+    expect(settled).toBe(false);
+
+    child.emit('close', null, null);
+    await command;
+
+    expect(settled).toBe(true);
     expect(processExitSpy).toHaveBeenCalledWith(1);
   });
 

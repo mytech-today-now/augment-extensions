@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Warn about legacy literal MCP environment values without displaying them, and redact resolved secret values from failure diagnostics.
 - Repair Jest and Vitest inventories, GUI save-denial handling, Beads sync fixtures, release-validation fixtures, legacy README release planning, and refresh all four export goldens to 3.10.5.
 - Stabilize MCP process-tree tests by waiting for heartbeat readiness and handling cancellation outcomes while fixture startup is in progress.
+- Reset process exit state after init command tests and wait for failed skill child processes to close before reporting spawn errors, preventing CI failures and Windows fixture cleanup races.
 
 ## [3.10.4] - 2026-12-13
 

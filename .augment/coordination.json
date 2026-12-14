@@ -170,7 +170,11 @@
         "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
         "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
         "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
-        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules"
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
+        "cli/src/commands/skill.ts",
+        "cli/src/commands/__tests__/skill-exec.integration.test.ts",
+        "cli/src/commands/__tests__/init-openspec.integration.test.ts",
+        "cli/src/commands/__tests__/init.test.ts"
       ],
       "dependencies": []
     },
@@ -10107,7 +10111,8 @@
     "cli/src/commands/__tests__/skill-exec.integration.test.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-x55u"
+        "bd-x55u",
+        "bd-87re"
       ],
       "governedBy": [
         "cli-version"
@@ -10238,7 +10243,8 @@
         "bd-in7s",
         "bd-mhwm",
         "bd-wsjw",
-        "bd-26au"
+        "bd-26au",
+        "bd-87re"
       ],
       "governedBy": [
         "jev-init-onboarding",
@@ -14722,7 +14728,8 @@
         "bd-9sta",
         "bd-ncix",
         "bd-0wh3",
-        "bd-qsua"
+        "bd-qsua",
+        "bd-87re"
       ],
       "governedBy": [
         "portable-cli-process-execution",
@@ -25308,9 +25315,16 @@
     },
     "cli/src/commands/__tests__/init-openspec.integration.test.ts": {
       "createdBy": "bd-mhwm",
-      "modifiedBy": [],
-      "governedBy": [],
-      "rulesApplied": []
+      "modifiedBy": [
+        "bd-87re"
+      ],
+      "governedBy": [
+        "ci-release-validation"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
     },
     "ai-prompts/nodejs.md": {
       "createdBy": "bd-lvjw",

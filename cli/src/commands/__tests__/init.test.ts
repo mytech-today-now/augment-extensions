@@ -110,8 +110,12 @@ describe('Init Command', () => {
   });
 
   afterEach(() => {
-    consoleLogSpy.mockRestore();
-    consoleErrorSpy.mockRestore();
+    try {
+      consoleLogSpy.mockRestore();
+      consoleErrorSpy.mockRestore();
+    } finally {
+      process.exitCode = 0;
+    }
   });
 
   it('prompts before overwriting an existing initialization', async () => {

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { existsSync, readdirSync, symlinkSync, truncateSync } from 'fs';
-import { mkdir, readFile, writeFile } from 'fs/promises';
+import { mkdir, readFile, rename, writeFile } from 'fs/promises';
 import { join } from 'path';
 import { TestEnvironment } from '../../helpers/test-env';
 import {
@@ -10,6 +10,8 @@ import {
   createLifecycleBackup,
   exportLifecycleReport,
   getLifecycleArchiveRoot,
+  getLifecycleBackupRoot,
+  getLatestLifecycleBackup,
   loadLifecycleArtifact,
   restoreLifecycleBackup,
 } from '@cli/utils/lifecycle';
@@ -291,6 +293,9 @@ describe('lifecycle utilities', () => {
     const snapshot = buildLifecycleSnapshot(project.path);
     const backup = createLifecycleBackup(project.path, 'test backup');
     const artifactPath = join(project.path, '.augment', 'lifecycle.json');
+    const storedManifest = JSON.parse(await readFile(join(backup.path, 'manifest.json'), 'utf-8'));
+
+    expect(storedManifest.path).toBe(backup.id);
 
     await writeFile(
       project.configPath,
@@ -302,7 +307,9 @@ describe('lifecycle utilities', () => {
     );
     await writeFile(artifactPath, '{ invalid json', 'utf-8');
 
-    await restoreLifecycleBackup(project.path, backup);
+    const selectedBackup = getLatestLifecycleBackup(project.path);
+    if (!selectedBackup) throw new Error('Expected the test backup to be selected');
+    await restoreLifecycleBackup(project.path, selectedBackup);
 
     const restoredConfig = JSON.parse(await readFile(project.configPath, 'utf-8'));
     const restoredArtifact = await readFile(artifactPath, 'utf-8');
@@ -311,6 +318,282 @@ describe('lifecycle utilities', () => {
     expect(restoredArtifact).toContain('"schemaVersion": 1');
     expect(loadLifecycleArtifact(project.path)).not.toBeNull();
   });
+
+  it('restores a legacy backup whose absolute path exactly matches its directory', async () => {
+    const project = await testEnv.createProject({ name: 'legacy-backup-path-project' });
+    const backup = createLifecycleBackup(project.path, 'legacy path compatibility test');
+    const manifestPath = join(backup.path, 'manifest.json');
+    const manifest = JSON.parse(await readFile(manifestPath, 'utf-8'));
+    const expectedConfig = await readFile(join(backup.path, '.augment', 'extensions.json'));
+    manifest.path = backup.path;
+    await writeFile(manifestPath, JSON.stringify(manifest, null, 2), 'utf-8');
+    await writeFile(project.configPath, JSON.stringify({ version: '1.0.0', modules: [] }, null, 2), 'utf-8');
+
+    const selected = getLatestLifecycleBackup(project.path);
+    if (!selected) throw new Error('Expected the legacy test backup to be selected');
+    await restoreLifecycleBackup(project.path, selected);
+
+    expect((await readFile(project.configPath)).equals(expectedConfig)).toBe(true);
+  });
+
+  it.each(['traversal', 'absolute'] as const)(
+    'rejects %s manifest paths before restoring any target',
+    async (pathKind) => {
+      const project = await testEnv.createProject({ name: `backup-${pathKind}-path-project` });
+      const backup = createLifecycleBackup(project.path, 'malformed path test');
+      const manifestPath = join(backup.path, 'manifest.json');
+      const manifest = JSON.parse(await readFile(manifestPath, 'utf-8'));
+      const externalSentinel = join(testEnv.tempDir, 'outside-sentinel.txt');
+      const sentinelContents = Buffer.from('outside project sentinel');
+      await writeFile(externalSentinel, sentinelContents);
+
+      const invalidPath = pathKind === 'traversal' ? '../outside-sentinel.txt' : externalSentinel;
+      manifest.files.push({ path: invalidPath, checksum: 'a'.repeat(64), size: 0 });
+      await writeFile(manifestPath, JSON.stringify(manifest, null, 2), 'utf-8');
+
+      const currentConfig = Buffer.from('current project config must remain unchanged');
+      await writeFile(project.configPath, currentConfig);
+      const manifestBefore = await readFile(manifestPath);
+
+      expect(() => {
+        const selected = getLatestLifecycleBackup(project.path);
+        if (!selected) throw new Error('Expected the test backup to be selected');
+        restoreLifecycleBackup(project.path, selected);
+      }).toThrow('files[1].path');
+
+      expect((await readFile(project.configPath)).equals(currentConfig)).toBe(true);
+      expect((await readFile(externalSentinel)).equals(sentinelContents)).toBe(true);
+      expect((await readFile(manifestPath)).equals(manifestBefore)).toBe(true);
+      expect(readdirSync(testEnv.tempDir).filter((name) => name === 'outside-sentinel.txt')).toEqual([
+        'outside-sentinel.txt',
+      ]);
+    }
+  );
+
+  it('rejects a traversal manifest alongside an external destination junction before restoring any target', async (context) => {
+    const project = await testEnv.createProject({ name: 'backup-traversal-and-destination-link-project' });
+    const backup = createLifecycleBackup(project.path, 'traversal and destination link test');
+    const manifestPath = join(backup.path, 'manifest.json');
+    const manifest = JSON.parse(await readFile(manifestPath, 'utf-8'));
+    const externalRoot = join(testEnv.tempDir, 'outside-target');
+    const externalSentinel = join(externalRoot, 'sentinel.txt');
+    const destinationLink = join(project.path, 'redirect');
+    const sentinelContents = Buffer.from('outside sentinel must remain byte-identical');
+    await mkdir(externalRoot, { recursive: true });
+    await writeFile(externalSentinel, sentinelContents);
+
+    const sourcePath = join(backup.path, 'redirect', 'sentinel.txt');
+    const backupContents = Buffer.from('verified backup content');
+    await mkdir(join(backup.path, 'redirect'), { recursive: true });
+    await writeFile(sourcePath, backupContents);
+    manifest.files.push({
+      path: 'redirect/sentinel.txt',
+      checksum: checksumFile(sourcePath),
+      size: backupContents.length,
+    });
+    manifest.files.push({
+      path: '../outside-target/sentinel.txt',
+      checksum: 'a'.repeat(64),
+      size: 0,
+    });
+    await writeFile(manifestPath, JSON.stringify(manifest, null, 2), 'utf-8');
+
+    try {
+      symlinkSync(externalRoot, destinationLink, process.platform === 'win32' ? 'junction' : 'dir');
+    } catch {
+      context.skip('The current platform does not permit creating the required directory link.');
+      return;
+    }
+
+    const currentConfig = Buffer.from('current project config must remain unchanged');
+    await writeFile(project.configPath, currentConfig);
+    const manifestBefore = await readFile(manifestPath);
+    const outsideEntriesBefore = readdirSync(testEnv.tempDir).sort();
+
+    expect(() => {
+      const selected = getLatestLifecycleBackup(project.path);
+      if (!selected) throw new Error('Expected the test backup to be selected');
+      restoreLifecycleBackup(project.path, selected);
+    }).toThrow('files[2].path');
+
+    expect((await readFile(project.configPath)).equals(currentConfig)).toBe(true);
+    expect((await readFile(externalSentinel)).equals(sentinelContents)).toBe(true);
+    expect((await readFile(manifestPath)).equals(manifestBefore)).toBe(true);
+    expect(readdirSync(externalRoot)).toEqual(['sentinel.txt']);
+    expect(readdirSync(testEnv.tempDir).sort()).toEqual(outsideEntriesBefore);
+    expect(existsSync(destinationLink)).toBe(true);
+  });
+
+  it('rejects a destination junction before restoring an earlier valid entry', async (context) => {
+    const project = await testEnv.createProject({ name: 'backup-destination-link-project' });
+    const backup = createLifecycleBackup(project.path, 'destination link test');
+    const manifestPath = join(backup.path, 'manifest.json');
+    const manifest = JSON.parse(await readFile(manifestPath, 'utf-8'));
+    const externalRoot = join(testEnv.tempDir, 'external-restore-target');
+    const externalSentinel = join(externalRoot, 'sentinel.txt');
+    const sentinelContents = Buffer.from('external destination must remain unchanged');
+    const destinationLink = join(project.path, 'redirect');
+    await mkdir(externalRoot, { recursive: true });
+    await writeFile(externalSentinel, sentinelContents);
+
+    const sourcePath = join(backup.path, 'redirect', 'sentinel.txt');
+    const backupContents = Buffer.from('verified backup content');
+    await mkdir(join(backup.path, 'redirect'), { recursive: true });
+    await writeFile(sourcePath, backupContents);
+    manifest.files.push({
+      path: 'redirect/sentinel.txt',
+      checksum: checksumFile(sourcePath),
+      size: backupContents.length,
+    });
+    await writeFile(manifestPath, JSON.stringify(manifest, null, 2), 'utf-8');
+
+    try {
+      symlinkSync(externalRoot, destinationLink, process.platform === 'win32' ? 'junction' : 'dir');
+    } catch {
+      context.skip('The current platform does not permit creating the required directory link.');
+      return;
+    }
+
+    const currentConfig = Buffer.from('current project config must remain unchanged');
+    await writeFile(project.configPath, currentConfig);
+
+    expect(() => {
+      const selected = getLatestLifecycleBackup(project.path);
+      if (!selected) throw new Error('Expected the test backup to be selected');
+      restoreLifecycleBackup(project.path, selected);
+    }).toThrow('files[1].path');
+
+    expect((await readFile(project.configPath)).equals(currentConfig)).toBe(true);
+    expect((await readFile(externalSentinel)).equals(sentinelContents)).toBe(true);
+    expect(readdirSync(externalRoot)).toEqual(['sentinel.txt']);
+  });
+
+  it('rejects a source junction before reading its external target', async (context) => {
+    const project = await testEnv.createProject({ name: 'backup-source-link-project' });
+    const backup = createLifecycleBackup(project.path, 'source link test');
+    const sourcePath = join(backup.path, '.augment', 'extensions.json');
+    const originalBackupContents = await readFile(sourcePath);
+    const savedAugmentDirectory = join(backup.path, 'augment-original');
+    const externalRoot = join(testEnv.tempDir, 'external-backup-source');
+    const externalSource = join(externalRoot, 'extensions.json');
+    await mkdir(externalRoot, { recursive: true });
+    await writeFile(externalSource, originalBackupContents);
+    await rename(join(backup.path, '.augment'), savedAugmentDirectory);
+
+    try {
+      symlinkSync(externalRoot, join(backup.path, '.augment'), process.platform === 'win32' ? 'junction' : 'dir');
+    } catch {
+      context.skip('The current platform does not permit creating the required source link.');
+      return;
+    }
+
+    const currentConfig = Buffer.from('current project config must remain unchanged');
+    await writeFile(project.configPath, currentConfig);
+    const externalBefore = await readFile(externalSource);
+
+    expect(() => {
+      const selected = getLatestLifecycleBackup(project.path);
+      if (!selected) throw new Error('Expected the test backup to be selected');
+      restoreLifecycleBackup(project.path, selected);
+    }).toThrow('files[0].path');
+
+    expect((await readFile(project.configPath)).equals(currentConfig)).toBe(true);
+    expect((await readFile(externalSource)).equals(externalBefore)).toBe(true);
+  });
+
+  it('rejects a symlinked backup root without following it', async (context) => {
+    const project = await testEnv.createProject({ name: 'backup-root-link-project' });
+    const backup = createLifecycleBackup(project.path, 'backup root link test');
+    const backupRoot = getLifecycleBackupRoot(project.path);
+    const retainedRoot = `${backupRoot}-retained`;
+    const externalRoot = join(testEnv.tempDir, 'external-backup-root');
+    const externalSentinel = join(externalRoot, 'sentinel.txt');
+    const sentinelContents = Buffer.from('external backup root sentinel');
+    await mkdir(externalRoot, { recursive: true });
+    await writeFile(externalSentinel, sentinelContents);
+    await rename(backupRoot, retainedRoot);
+
+    try {
+      symlinkSync(externalRoot, backupRoot, process.platform === 'win32' ? 'junction' : 'dir');
+    } catch {
+      context.skip('The current platform does not permit creating the required backup-root link.');
+      return;
+    }
+
+    expect(() => getLatestLifecycleBackup(project.path)).toThrow('backup.root');
+    expect((await readFile(externalSentinel)).equals(sentinelContents)).toBe(true);
+    expect(existsSync(join(retainedRoot, backup.id, 'manifest.json'))).toBe(true);
+  });
+
+  it('rejects a malformed newest manifest instead of falling back to an older backup', async () => {
+    const project = await testEnv.createProject({ name: 'backup-malformed-newest-project' });
+    createLifecycleBackup(project.path, 'older valid backup');
+    const malformedDirectory = join(getLifecycleBackupRoot(project.path), 'zzzz-malformed');
+    await mkdir(malformedDirectory, { recursive: true });
+    await writeFile(
+      join(malformedDirectory, 'manifest.json'),
+      JSON.stringify({
+        id: 'zzzz-malformed',
+        createdAt: new Date().toISOString(),
+        reason: 'malformed newest backup',
+        path: 'zzzz-malformed',
+        files: [{ path: '../outside.txt', checksum: 'a'.repeat(64), size: 0 }],
+      }),
+      'utf-8'
+    );
+
+    const currentConfig = Buffer.from('current project config must remain unchanged');
+    await writeFile(project.configPath, currentConfig);
+
+    expect(() => getLatestLifecycleBackup(project.path)).toThrow('files[0].path');
+    expect((await readFile(project.configPath)).equals(currentConfig)).toBe(true);
+  });
+
+  it('rejects a manifest backup path that resolves outside the backup root', async () => {
+    const project = await testEnv.createProject({ name: 'backup-manifest-root-escape-project' });
+    const backup = createLifecycleBackup(project.path, 'manifest root escape test');
+    const manifestPath = join(backup.path, 'manifest.json');
+    const manifest = JSON.parse(await readFile(manifestPath, 'utf-8'));
+    const externalRoot = join(testEnv.tempDir, 'external-manifest-backup');
+    const externalSentinel = join(externalRoot, 'sentinel.txt');
+    const sentinelContents = Buffer.from('external manifest backup sentinel');
+    await mkdir(externalRoot, { recursive: true });
+    await writeFile(externalSentinel, sentinelContents);
+    manifest.path = externalRoot;
+    await writeFile(manifestPath, JSON.stringify(manifest, null, 2), 'utf-8');
+
+    const currentConfig = Buffer.from('current project config must remain unchanged');
+    await writeFile(project.configPath, currentConfig);
+
+    expect(() => getLatestLifecycleBackup(project.path)).toThrow('path');
+    expect((await readFile(project.configPath)).equals(currentConfig)).toBe(true);
+    expect((await readFile(externalSentinel)).equals(sentinelContents)).toBe(true);
+  });
+
+  it.each(['size', 'checksum'] as const)(
+    'rejects a mismatched source %s before changing the target',
+    async (field) => {
+      const project = await testEnv.createProject({ name: `backup-invalid-${field}-project` });
+      const backup = createLifecycleBackup(project.path, `invalid ${field} test`);
+      const manifestPath = join(backup.path, 'manifest.json');
+      const manifest = JSON.parse(await readFile(manifestPath, 'utf-8'));
+      if (field === 'size') {
+        manifest.files[0].size += 1;
+      } else {
+        manifest.files[0].checksum = 'f'.repeat(64);
+      }
+      await writeFile(manifestPath, JSON.stringify(manifest, null, 2), 'utf-8');
+
+      const currentConfig = Buffer.from('current project config must remain unchanged');
+      await writeFile(project.configPath, currentConfig);
+      const selected = getLatestLifecycleBackup(project.path);
+      if (!selected) throw new Error('Expected the test backup to be selected');
+
+      expect(() => restoreLifecycleBackup(project.path, selected)).toThrow(`files[0].${field}`);
+      expect((await readFile(project.configPath)).equals(currentConfig)).toBe(true);
+      expect(existsSync(manifestPath)).toBe(true);
+    }
+  );
 
   it('redacts path-like evidence in lifecycle reports', async () => {
     const project = await testEnv.createProject({ name: 'redaction-lifecycle-project' });

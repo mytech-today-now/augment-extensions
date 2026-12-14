@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import semver from 'semver';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync, renameSync, rmSync, realpathSync, lstatSync } from 'fs';
-import { createHash } from 'crypto';
+import { createHash, randomUUID } from 'crypto';
 import { discoverModules, compareSemanticVersions, findModule } from './module-system';
 import {
   loadExtensionsConfig,
@@ -85,6 +85,15 @@ export class LifecycleArchiveError extends Error {
   constructor(message: string) {
     super(message);
     this.name = 'LifecycleArchiveError';
+  }
+}
+
+export class LifecycleBackupError extends Error {
+  constructor(field: string, outcome: 'rejected' | 'restore failed for validated file' = 'rejected') {
+    super(
+      `Lifecycle backup ${outcome}: ${field}. Inspect .augment/lifecycle/backups and retain a verified backup for manual recovery into a new directory.`
+    );
+    this.name = 'LifecycleBackupError';
   }
 }
 
@@ -573,26 +582,305 @@ function buildIssue(
   };
 }
 
-function getLatestBackup(projectRoot: string): LifecycleBackup | null {
-  const root = getLifecycleBackupRoot(projectRoot);
-  if (!existsSync(root)) {
-    return null;
+interface LifecycleBackupRoots {
+  projectRoot: string;
+  backupRoot: string;
+}
+
+interface StagedLifecycleBackupFile extends LifecycleBackupFile {
+  targetPath: string;
+  contents: Buffer;
+  mode: number;
+}
+
+function isStrictlyWithinPath(rootPath: string, candidatePath: string): boolean {
+  const relativePath = path.relative(rootPath, candidatePath);
+  return (
+    relativePath.length > 0 &&
+    relativePath !== '..' &&
+    !relativePath.startsWith(`..${path.sep}`) &&
+    !path.isAbsolute(relativePath)
+  );
+}
+
+function sameNormalizedPath(firstPath: string, secondPath: string): boolean {
+  const first = path.normalize(path.resolve(firstPath));
+  const second = path.normalize(path.resolve(secondPath));
+  return process.platform === 'win32'
+    ? first.toLowerCase() === second.toLowerCase()
+    : first === second;
+}
+
+function isMissingPathError(error: unknown): boolean {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    'code' in error &&
+    (error as NodeJS.ErrnoException).code === 'ENOENT'
+  );
+}
+
+function resolveLifecycleBackupRoots(projectRoot: string, allowMissing: boolean): LifecycleBackupRoots | null {
+  let projectRootRealPath: string;
+  try {
+    projectRootRealPath = realpathSync(projectRoot);
+    if (!fs.statSync(projectRootRealPath).isDirectory()) {
+      throw new Error('Selected project root is not a directory');
+    }
+  } catch {
+    throw new LifecycleBackupError('projectRoot');
   }
 
-  const backupDirs = fs.readdirSync(root, { withFileTypes: true })
-    .filter((dirent) => dirent.isDirectory())
-    .map((dirent) => path.join(root, dirent.name))
-    .sort((a, b) => b.localeCompare(a));
+  let currentPath = projectRootRealPath;
+  for (const segment of ['.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_BACKUP_DIR]) {
+    currentPath = path.join(currentPath, segment);
+    let stats: ReturnType<typeof lstatSync>;
+    try {
+      stats = lstatSync(currentPath);
+    } catch (error) {
+      if (allowMissing && isMissingPathError(error)) {
+        return null;
+      }
+      throw new LifecycleBackupError('backup.root');
+    }
 
-  for (const backupPath of backupDirs) {
-    const manifestPath = path.join(backupPath, 'manifest.json');
-    const manifest = safeReadJson(manifestPath);
-    if (manifest && typeof manifest.id === 'string') {
-      return manifest as LifecycleBackup;
+    if (stats.isSymbolicLink() || !stats.isDirectory()) {
+      throw new LifecycleBackupError('backup.root');
+    }
+
+    try {
+      const resolvedPath = realpathSync(currentPath);
+      if (!isStrictlyWithinPath(projectRootRealPath, resolvedPath)) {
+        throw new Error('Lifecycle backup root escapes the project');
+      }
+      currentPath = resolvedPath;
+    } catch {
+      throw new LifecycleBackupError('backup.root');
     }
   }
 
-  return null;
+  return { projectRoot: projectRootRealPath, backupRoot: currentPath };
+}
+
+function validateBackupId(value: unknown, field: string): string {
+  if (
+    typeof value !== 'string' ||
+    value.length === 0 ||
+    value !== value.trim() ||
+    value === '.' ||
+    value === '..' ||
+    /[\\/:\0]/.test(value) ||
+    path.isAbsolute(value) ||
+    path.win32.isAbsolute(value)
+  ) {
+    throw new LifecycleBackupError(field);
+  }
+  return value;
+}
+
+function validateBackupDirectory(
+  roots: LifecycleBackupRoots,
+  id: string,
+  pathValue: unknown,
+  field: string
+): string {
+  const backupId = validateBackupId(id, 'id');
+  const expectedPath = path.join(roots.backupRoot, backupId);
+  let expectedStats: ReturnType<typeof lstatSync>;
+  try {
+    expectedStats = lstatSync(expectedPath);
+  } catch {
+    throw new LifecycleBackupError(field);
+  }
+  if (expectedStats.isSymbolicLink() || !expectedStats.isDirectory()) {
+    throw new LifecycleBackupError(field);
+  }
+
+  let expectedRealPath: string;
+  try {
+    expectedRealPath = realpathSync(expectedPath);
+  } catch {
+    throw new LifecycleBackupError(field);
+  }
+  if (!isStrictlyWithinPath(roots.backupRoot, expectedRealPath)) {
+    throw new LifecycleBackupError(field);
+  }
+
+  if (typeof pathValue !== 'string' || pathValue.length === 0 || pathValue !== pathValue.trim()) {
+    throw new LifecycleBackupError(field);
+  }
+
+  const segments = pathValue.split(/[\\/]+/);
+  if (segments.some((segment) => segment === '.' || segment === '..')) {
+    throw new LifecycleBackupError(field);
+  }
+
+  if (path.isAbsolute(pathValue) || path.win32.isAbsolute(pathValue)) {
+    if (!sameNormalizedPath(pathValue, expectedRealPath)) {
+      throw new LifecycleBackupError(field);
+    }
+  } else {
+    const normalized = path.normalize(pathValue.replace(/[\\/]+/g, path.sep));
+    if (normalized !== backupId) {
+      throw new LifecycleBackupError(field);
+    }
+  }
+
+  return expectedRealPath;
+}
+
+function normalizeBackupFilePath(value: unknown, projectRoot: string, field: string): string {
+  if (
+    typeof value !== 'string' ||
+    value.length === 0 ||
+    value !== value.trim() ||
+    value.includes(':') ||
+    value.includes('\0') ||
+    path.isAbsolute(value) ||
+    path.win32.isAbsolute(value)
+  ) {
+    throw new LifecycleBackupError(field);
+  }
+
+  const segments = value.split(/[\\/]+/);
+  if (segments.some((segment) => segment === '.' || segment === '..')) {
+    throw new LifecycleBackupError(field);
+  }
+
+  const normalizedPath = value.replace(/[\\/]+/g, path.sep);
+  const targetPath = path.resolve(projectRoot, normalizedPath);
+  if (!isStrictlyWithinPath(projectRoot, targetPath)) {
+    throw new LifecycleBackupError(field);
+  }
+  return path.relative(projectRoot, targetPath);
+}
+
+function isLifecycleBackupRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function validateLifecycleBackupManifest(
+  value: unknown,
+  roots: LifecycleBackupRoots,
+  backupPath: string,
+  expectedId: string
+): LifecycleBackup {
+  if (!isLifecycleBackupRecord(value)) {
+    throw new LifecycleBackupError('manifest');
+  }
+
+  const id = validateBackupId(value.id, 'id');
+  if (id !== expectedId) {
+    throw new LifecycleBackupError('id');
+  }
+  if (typeof value.createdAt !== 'string' || !Number.isFinite(Date.parse(value.createdAt))) {
+    throw new LifecycleBackupError('createdAt');
+  }
+  if (typeof value.reason !== 'string') {
+    throw new LifecycleBackupError('reason');
+  }
+  const resolvedBackupPath = validateBackupDirectory(roots, id, value.path, 'backup.path');
+  if (!sameNormalizedPath(resolvedBackupPath, backupPath)) {
+    throw new LifecycleBackupError('path');
+  }
+  if (!Array.isArray(value.files)) {
+    throw new LifecycleBackupError('files');
+  }
+
+  const files: LifecycleBackupFile[] = value.files.map((entry, index) => {
+    const field = `files[${index}]`;
+    if (!isLifecycleBackupRecord(entry)) {
+      throw new LifecycleBackupError(field);
+    }
+    const filePath = normalizeBackupFilePath(entry.path, roots.projectRoot, `${field}.path`);
+    if (typeof entry.checksum !== 'string' || !/^[a-f0-9]{64}$/i.test(entry.checksum)) {
+      throw new LifecycleBackupError(`${field}.checksum`);
+    }
+    if (typeof entry.size !== 'number' || !Number.isSafeInteger(entry.size) || entry.size < 0) {
+      throw new LifecycleBackupError(`${field}.size`);
+    }
+    return { path: filePath, checksum: entry.checksum, size: entry.size };
+  });
+
+  const filePathKeys = files.map((file) => (
+    process.platform === 'win32' ? file.path.toLowerCase() : file.path
+  ));
+  for (let index = 0; index < filePathKeys.length; index += 1) {
+    for (let otherIndex = index + 1; otherIndex < filePathKeys.length; otherIndex += 1) {
+      const firstPath = filePathKeys[index];
+      const secondPath = filePathKeys[otherIndex];
+      if (
+        firstPath === secondPath ||
+        firstPath.startsWith(`${secondPath}${path.sep}`) ||
+        secondPath.startsWith(`${firstPath}${path.sep}`)
+      ) {
+        throw new LifecycleBackupError(`files[${otherIndex}].path`);
+      }
+    }
+  }
+
+  return {
+    id,
+    createdAt: value.createdAt,
+    reason: value.reason,
+    path: backupPath,
+    files,
+  };
+}
+
+function getLatestBackup(projectRoot: string): LifecycleBackup | null {
+  const roots = resolveLifecycleBackupRoots(projectRoot, true);
+  if (!roots) {
+    return null;
+  }
+
+  let entries: string[];
+  try {
+    entries = fs.readdirSync(roots.backupRoot);
+  } catch {
+    throw new LifecycleBackupError('backup.root');
+  }
+
+  const backupDirectories: string[] = [];
+  for (const entry of entries) {
+    const entryPath = path.join(roots.backupRoot, entry);
+    let stats: ReturnType<typeof lstatSync>;
+    try {
+      stats = lstatSync(entryPath);
+    } catch {
+      throw new LifecycleBackupError('backup.directory');
+    }
+    if (stats.isSymbolicLink()) {
+      throw new LifecycleBackupError('backup.directory');
+    }
+    if (stats.isDirectory()) {
+      backupDirectories.push(entry);
+    }
+  }
+
+  backupDirectories.sort((first, second) => second.localeCompare(first));
+  const latestId = backupDirectories[0];
+  if (!latestId) {
+    return null;
+  }
+
+  const backupPath = validateBackupDirectory(roots, latestId, latestId, 'backup.directory');
+  const manifestPath = path.join(backupPath, 'manifest.json');
+  try {
+    const manifestStats = lstatSync(manifestPath);
+    if (manifestStats.isSymbolicLink() || !manifestStats.isFile()) {
+      throw new LifecycleBackupError('manifest.json');
+    }
+  } catch (error) {
+    if (error instanceof LifecycleBackupError) throw error;
+    throw new LifecycleBackupError('manifest.json');
+  }
+
+  const manifest = safeReadJson(manifestPath);
+  if (!manifest) {
+    throw new LifecycleBackupError('manifest.json');
+  }
+  return validateLifecycleBackupManifest(manifest, roots, backupPath, latestId);
 }
 
 function moduleUpgradeIssues(projectRoot: string, artifact: LifecycleArtifact | null): LifecycleIssue[] {
@@ -1159,35 +1447,161 @@ export function createLifecycleBackup(
     files,
   };
 
-  writeJsonAtomic(path.join(backupDir, 'manifest.json'), backup);
+  writeJsonAtomic(path.join(backupDir, 'manifest.json'), { ...backup, path: backupId });
   return backup;
+}
+
+function validatePathComponents(
+  rootPath: string,
+  relativePath: string,
+  field: string,
+  allowMissingTarget: boolean
+): string {
+  const targetPath = path.resolve(rootPath, relativePath);
+  if (!isStrictlyWithinPath(rootPath, targetPath)) {
+    throw new LifecycleBackupError(field);
+  }
+
+  const segments = path.relative(rootPath, targetPath).split(path.sep).filter(Boolean);
+  let currentPath = rootPath;
+  for (let index = 0; index < segments.length; index += 1) {
+    currentPath = path.join(currentPath, segments[index]);
+    const isTarget = index === segments.length - 1;
+    let stats: ReturnType<typeof lstatSync>;
+    try {
+      stats = lstatSync(currentPath);
+    } catch (error) {
+      if (allowMissingTarget && isMissingPathError(error)) {
+        return targetPath;
+      }
+      throw new LifecycleBackupError(field);
+    }
+
+    if (stats.isSymbolicLink() || (isTarget ? !stats.isFile() : !stats.isDirectory())) {
+      throw new LifecycleBackupError(field);
+    }
+
+    try {
+      const resolvedPath = realpathSync(currentPath);
+      if (!isStrictlyWithinPath(rootPath, resolvedPath)) {
+        throw new Error('Lifecycle backup path escapes its root');
+      }
+    } catch {
+      throw new LifecycleBackupError(field);
+    }
+  }
+
+  return targetPath;
+}
+
+function stageLifecycleBackup(projectRoot: string, backupValue: unknown): {
+  backup: LifecycleBackup;
+  roots: LifecycleBackupRoots;
+  files: StagedLifecycleBackupFile[];
+} {
+  if (!isLifecycleBackupRecord(backupValue)) {
+    throw new LifecycleBackupError('manifest');
+  }
+
+  const roots = resolveLifecycleBackupRoots(projectRoot, false);
+  if (!roots) {
+    throw new LifecycleBackupError('backup.root');
+  }
+
+  const id = validateBackupId(backupValue.id, 'id');
+  const backupPath = validateBackupDirectory(roots, id, backupValue.path, 'backup.path');
+  const backup = validateLifecycleBackupManifest(backupValue, roots, backupPath, id);
+  const files: StagedLifecycleBackupFile[] = backup.files.map((file, index) => {
+    const field = `files[${index}]`;
+    const sourcePath = validatePathComponents(
+      roots.backupRoot,
+      path.join(backup.id, file.path),
+      `${field}.path`,
+      false
+    );
+    const targetPath = validatePathComponents(
+      roots.projectRoot,
+      file.path,
+      `${field}.path`,
+      true
+    );
+
+    let sourceStats: ReturnType<typeof lstatSync>;
+    let contents: Buffer;
+    try {
+      sourceStats = lstatSync(sourcePath);
+      contents = readFileSync(sourcePath);
+    } catch {
+      throw new LifecycleBackupError(`${field}.path`);
+    }
+    if (!sourceStats.isFile() || sourceStats.size !== file.size || contents.length !== file.size) {
+      throw new LifecycleBackupError(`${field}.size`);
+    }
+
+    const checksum = createHash('sha256').update(contents).digest('hex');
+    if (checksum !== file.checksum.toLowerCase()) {
+      throw new LifecycleBackupError(`${field}.checksum`);
+    }
+
+    return {
+      ...file,
+      targetPath,
+      contents,
+      mode: sourceStats.mode & 0o777,
+    };
+  });
+
+  return { backup, roots, files };
+}
+
+function writeStagedLifecycleFile(
+  file: StagedLifecycleBackupFile,
+  projectRoot: string,
+  field: string
+): void {
+  mkdirSync(path.dirname(file.targetPath), { recursive: true });
+  validatePathComponents(projectRoot, file.path, field, true);
+
+  const temporaryPath = path.join(
+    path.dirname(file.targetPath),
+    `.${path.basename(file.targetPath)}.restore-${randomUUID()}.tmp`
+  );
+  let temporaryFileCreated = false;
+  try {
+    writeFileSync(temporaryPath, file.contents, { flag: 'wx', mode: file.mode });
+    temporaryFileCreated = true;
+    fs.chmodSync(temporaryPath, file.mode);
+    validatePathComponents(projectRoot, file.path, field, true);
+    renameSync(temporaryPath, file.targetPath);
+  } catch {
+    if (temporaryFileCreated) {
+      try {
+        rmSync(temporaryPath, { force: true });
+      } catch {
+        // Preserve the safe restore error if temporary-file cleanup is denied.
+      }
+    }
+    throw new LifecycleBackupError(field, 'restore failed for validated file');
+  }
 }
 
 export function restoreLifecycleBackup(
   projectRoot: string,
   backup: LifecycleBackup
 ): LifecycleBackup {
-  return withExtensionsConfigTransaction(projectRoot, (transaction) => {
-    for (const file of backup.files) {
-      const backupFilePath = path.join(backup.path, file.path);
-      if (!existsSync(backupFilePath)) {
-        throw new Error(`Backup file missing: ${backupFilePath}`);
-      }
-
-      if (checksumFile(backupFilePath) !== file.checksum) {
-        throw new Error(`Backup checksum mismatch: ${backupFilePath}`);
-      }
-
-      const targetPath = path.join(projectRoot, file.path);
-      mkdirSync(path.dirname(targetPath), { recursive: true });
+  const staged = stageLifecycleBackup(projectRoot, backup);
+  return withExtensionsConfigTransaction(staged.roots.projectRoot, (transaction) => {
+    for (const [index, file] of staged.files.entries()) {
+      const field = `files[${index}].path`;
+      validatePathComponents(staged.roots.projectRoot, file.path, field, true);
       if (file.path === AUGMENT_CONFIG_PATH) {
-        transaction.replaceContents(readFileSync(backupFilePath, 'utf-8'));
+        transaction.replaceContents(file.contents.toString('utf-8'));
       } else {
-        copyFileSync(backupFilePath, targetPath);
+        writeStagedLifecycleFile(file, staged.roots.projectRoot, field);
       }
     }
 
-    return backup;
+    return staged.backup;
   });
 }
 

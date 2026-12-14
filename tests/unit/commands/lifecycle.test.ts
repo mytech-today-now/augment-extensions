@@ -4,7 +4,7 @@ import { mkdir, readFile, writeFile } from 'fs/promises';
 import { join } from 'path';
 import { TestEnvironment } from '../../helpers/test-env';
 import { lifecycleCommand } from '@cli/commands/lifecycle';
-import { getLifecycleArchiveRoot } from '@cli/utils/lifecycle';
+import { createLifecycleBackup, getLifecycleArchiveRoot } from '@cli/utils/lifecycle';
 import { DEFAULT_ZIP_CREATE_LIMITS } from '@cli/utils/zip-archive';
 
 describe('lifecycle command archive diagnostics', () => {
@@ -83,5 +83,38 @@ describe('lifecycle command archive diagnostics', () => {
     expect(diagnosticText).not.toContain(' at ');
     expect((await readFile(retainedArchive)).equals(retainedContents)).toBe(true);
     expect(readdirSync(archiveRoot).sort()).toEqual(['retained.zip']);
+  });
+
+  it('reports a malformed lifecycle backup field without changing targets or exposing a stack', async () => {
+    const project = await testEnv.createProject({ name: 'backup-command-malformed-manifest-project' });
+    const backup = createLifecycleBackup(project.path, 'command malformed manifest test');
+    const manifestPath = join(backup.path, 'manifest.json');
+    const manifest = JSON.parse(await readFile(manifestPath, 'utf-8'));
+    const externalSentinel = join(testEnv.tempDir, 'outside-command-sentinel.txt');
+    const sentinelContents = Buffer.from('outside command sentinel');
+    await writeFile(externalSentinel, sentinelContents);
+    manifest.files.push({ path: '../outside-command-sentinel.txt', checksum: 'a'.repeat(64), size: 0 });
+    await writeFile(manifestPath, JSON.stringify(manifest, null, 2), 'utf-8');
+
+    const currentConfig = Buffer.from('current project config must remain unchanged');
+    await writeFile(project.configPath, currentConfig);
+    process.chdir(project.path);
+
+    const diagnostic = vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+
+    await lifecycleCommand('repair', { fix: 'restore-backup', force: true });
+
+    expect(process.exitCode).toBe(1);
+    expect(diagnostic).toHaveBeenCalledTimes(1);
+    const diagnosticText = String(diagnostic.mock.calls[0][0]);
+    expect(diagnosticText).toContain('files[1].path');
+    expect(diagnosticText).toContain('Inspect .augment/lifecycle/backups');
+    expect(diagnosticText).toContain('manual recovery into a new directory');
+    expect(diagnosticText).not.toContain(externalSentinel);
+    expect(diagnosticText).not.toContain('outside command sentinel');
+    expect(diagnosticText).not.toContain(' at ');
+    expect((await readFile(project.configPath)).equals(currentConfig)).toBe(true);
+    expect((await readFile(externalSentinel)).equals(sentinelContents)).toBe(true);
   });
 });

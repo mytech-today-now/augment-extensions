@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-14T15:15:09.095Z",
+  "lastUpdated": "2026-12-14T17:22:22.139Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -3282,6 +3282,34 @@
         "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/tasks.md",
         "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/specs/mcp-config-integrity/spec.md",
         "openspec/specs/mcp-config-integrity/spec.md"
+      ],
+      "dependencies": []
+    },
+    "lifecycle-backup-restoration": {
+      "path": "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-kigl"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/lifecycle.ts",
+        "cli/src/commands/lifecycle.ts",
+        "tests/unit/utils/lifecycle.test.ts",
+        "tests/unit/commands/lifecycle.test.ts",
+        "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/.openspec.yaml",
+        "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/README.md",
+        "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/proposal.md",
+        "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/specs/lifecycle-backup-restoration/spec.md",
+        "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/design.md",
+        "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/tasks.md",
+        "openspec/specs/lifecycle-backup-restoration/spec.md"
       ],
       "dependencies": []
     }
@@ -9095,6 +9123,35 @@
       ],
       "dependencies": [],
       "notes": "OpenSpec change archived at openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation; capability: mcp-config-integrity. Acceptance checks passed and Beads issue closed."
+    },
+    "bd-kigl": {
+      "title": "Lifecycle restore confines manifest paths to the project",
+      "status": "closed",
+      "relatedSpecs": [
+        "lifecycle-backup-restoration"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/lifecycle.ts",
+        "cli/src/commands/lifecycle.ts",
+        "tests/unit/utils/lifecycle.test.ts",
+        "tests/unit/commands/lifecycle.test.ts",
+        "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/.openspec.yaml",
+        "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/README.md",
+        "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/proposal.md",
+        "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/specs/lifecycle-backup-restoration/spec.md",
+        "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/design.md",
+        "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/tasks.md",
+        "openspec/specs/lifecycle-backup-restoration/spec.md"
+      ],
+      "dependencies": [],
+      "notes": "OpenSpec change archived at openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement; capability: lifecycle-backup-restoration. Acceptance checks passed and Beads issue closed."
     }
   },
   "rules": {
@@ -12314,7 +12371,8 @@
         "bd-4stf",
         "bd-m0po",
         "bd-2xyf",
-        "bd-8aex"
+        "bd-8aex",
+        "bd-kigl"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12331,6 +12389,7 @@
         "harmonize-workflows",
         "augment-config/standardized-structure",
         "powershell-coding-standards",
+        "cross-platform/export-configuration",
         "cross-platform/mirror-hook",
         "cross-platform/coordination-export-block",
         "visual-design/guidance",
@@ -12379,19 +12438,17 @@
         "add-nodejs-coding-standards",
         "beads-init-readiness",
         "lifecycle-archive",
-        "cross-platform/export-configuration",
         "cross-platform/export-write-safety",
         "cross-platform/mirror-operation-recovery",
         "mcp-process-lifecycle",
-        "coordination-watch"
+        "coordination-watch",
+        "issue-20-export-ignore-validation",
+        "mcp-stdio-environment-isolation",
+        "lifecycle-backup-restoration"
       ],
       "rulesApplied": [
         "character-count-management.md",
-        "coordination-system.md",
-        "no-em-dash.md",
-        "module-development.md",
-        "AGENTS.md",
-        "cli/AGENTS.md"
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -13054,7 +13111,8 @@
         "bd-4stf",
         "bd-m0po",
         "bd-2xyf",
-        "bd-8aex"
+        "bd-8aex",
+        "bd-kigl"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13067,6 +13125,8 @@
         "workflows/decision-layer",
         "beads-prefix-standardization",
         "harmonize-workflows",
+        "cross-platform/export-command",
+        "cross-platform/export-configuration",
         "cross-platform/mirror-hook",
         "workflows/agent-engineering",
         "portable-cli-process-execution",
@@ -13110,19 +13170,16 @@
         "add-nodejs-coding-standards",
         "beads-init-readiness",
         "lifecycle-archive",
-        "cross-platform/export-command",
         "cross-platform/export-write-safety",
         "cross-platform/mirror-operation-recovery",
         "mcp-process-lifecycle",
         "coordination-watch",
-        "cross-platform/export-configuration"
+        "issue-20-export-ignore-validation",
+        "mcp-stdio-environment-isolation",
+        "lifecycle-backup-restoration"
       ],
       "rulesApplied": [
-        "coordination-system.md",
-        "no-em-dash.md",
-        "module-development.md",
-        "AGENTS.md",
-        "cli/AGENTS.md"
+        "coordination-system.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -16922,16 +16979,20 @@
         "bd-jj5h",
         "bd-26au",
         "bd-l83a",
-        "bd-a984"
+        "bd-a984",
+        "bd-kigl"
       ],
       "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
         "archive-restoration",
         "extensions-config-persistence",
-        "lifecycle-archive"
+        "lifecycle-archive",
+        "lifecycle-backup-restoration"
       ],
       "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
       ]
     },
     "tests/unit/utils/zip-archive.test.ts": {
@@ -16953,15 +17014,17 @@
       "modifiedBy": [
         "bd-jj5h",
         "bd-l83a",
-        "bd-a984"
+        "bd-a984",
+        "bd-kigl"
       ],
       "governedBy": [
         "archive-restoration",
-        "lifecycle-archive"
+        "lifecycle-archive",
+        "lifecycle-backup-restoration"
       ],
       "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
       ]
     },
     "openspec/changes/archive/2026-12-01-archive-restore-budgets/proposal.md": {
@@ -25746,15 +25809,19 @@
       "modifiedBy": [
         "bd-26au",
         "bd-l83a",
-        "bd-a984"
+        "bd-a984",
+        "bd-kigl"
       ],
       "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
         "extensions-config-persistence",
-        "lifecycle-archive"
+        "lifecycle-archive",
+        "lifecycle-backup-restoration"
       ],
       "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
       ]
     },
     "cli/src/commands/self-remove.ts": {
@@ -26139,14 +26206,16 @@
     "tests/unit/commands/lifecycle.test.ts": {
       "createdBy": "bd-l83a",
       "modifiedBy": [
-        "bd-a984"
+        "bd-a984",
+        "bd-kigl"
       ],
       "governedBy": [
-        "lifecycle-archive"
+        "lifecycle-archive",
+        "lifecycle-backup-restoration"
       ],
       "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
       ]
     },
     "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/.openspec.yaml": {
@@ -27511,6 +27580,93 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/.openspec.yaml": {
+      "createdBy": "bd-kigl",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/design.md": {
+      "createdBy": "bd-kigl",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/proposal.md": {
+      "createdBy": "bd-kigl",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/README.md": {
+      "createdBy": "bd-kigl",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/specs/lifecycle-backup-restoration/spec.md": {
+      "createdBy": "bd-kigl",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/tasks.md": {
+      "createdBy": "bd-kigl",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/lifecycle-backup-restoration/spec.md": {
+      "createdBy": "bd-kigl",
+      "modifiedBy": [],
+      "governedBy": [
+        "harmonize-workflows",
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
         "coordination-system.md"
       ]
     }

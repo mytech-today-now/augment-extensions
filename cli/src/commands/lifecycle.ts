@@ -17,6 +17,7 @@ import {
   exportLifecycleReport,
   getLatestLifecycleBackup,
   LifecycleArchiveError,
+  LifecycleBackupError,
   listSafeFixes,
   refreshLifecycleArtifact,
   restoreAiPromptsArchive,
@@ -545,7 +546,7 @@ export async function lifecycleCommand(
         return;
     }
   } catch (error) {
-    if (!(error instanceof LifecycleArchiveError)) {
+    if (!(error instanceof LifecycleArchiveError) && !(error instanceof LifecycleBackupError)) {
       throw error;
     }
 

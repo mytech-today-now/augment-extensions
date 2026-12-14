@@ -7,7 +7,7 @@ import { augxVersion } from './version';
 export const MCP_HTTP_ENDPOINT_INVALID_MESSAGE =
   'MCP HTTP endpoint must be an absolute HTTPS URL, or an HTTP URL to localhost or a loopback IP, without credentials, credential query parameters, or a fragment.';
 export const MCP_HTTP_PROCESS_OPTIONS_MESSAGE =
-  'HTTP transport does not accept a process command, --args, or --env.';
+  'HTTP transport does not accept a process command, --args, --env, or --inherit-env.';
 
 const MCP_JSONRPC_VERSION = '2.0';
 const MCP_CURRENT_PROTOCOL_VERSION = '2026-07-28';

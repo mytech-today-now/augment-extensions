@@ -1,0 +1,5 @@
+schema: spec-driven
+created: 2026-12-14
+goal: Launch stdio MCP servers with documented safe baseline and explicitly
+  configured environment values only, with an opt-in inherited-variable
+  allowlist.

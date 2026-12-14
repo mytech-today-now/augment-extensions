@@ -29,6 +29,18 @@ export const MCP_LEGACY_ENV_WARNING_MESSAGE =
   'MCP stdio configuration contains legacy literal environment values; they remain supported for compatibility, but shared .augment/mcp/servers.json may be committed. Replace them with full "${NAME}" references and set those variables in the parent process environment. Values are not displayed.';
 
 const MCP_ENVIRONMENT_REFERENCE_PATTERN = /^\$\{([A-Za-z_][A-Za-z0-9_]*)\}$/;
+const MCP_ENVIRONMENT_VARIABLE_NAME_PATTERN = /^[A-Za-z_][A-Za-z0-9_]*$/;
+const MCP_POSIX_CHILD_ENVIRONMENT_BASELINE = ['PATH'];
+const MCP_WINDOWS_CHILD_ENVIRONMENT_BASELINE = [
+  'PATH',
+  'SystemRoot',
+  'WINDIR',
+  'COMSPEC',
+  'PATHEXT',
+  'SystemDrive',
+  'TEMP',
+  'TMP',
+];
 
 export function isMCPEnvironmentReference(value: string): boolean {
   return MCP_ENVIRONMENT_REFERENCE_PATTERN.test(value);
@@ -41,13 +53,11 @@ export function hasLegacyMCPEnvironmentValues(config: MCPServerConfig): boolean 
 
 interface ResolvedMCPEnvironment {
   values: Record<string, string>;
-  sensitiveValues: string[];
   hasLegacyValues: boolean;
 }
 
 function resolveMCPEnvironment(env: Record<string, string> | undefined): ResolvedMCPEnvironment {
   const values = Object.create(null) as Record<string, string>;
-  const sensitiveValues: string[] = [];
   let hasLegacyValues = false;
 
   for (const [key, configuredValue] of Object.entries(env ?? {})) {
@@ -55,23 +65,75 @@ function resolveMCPEnvironment(env: Record<string, string> | undefined): Resolve
     if (reference) {
       const resolvedValue = process.env[reference[1]];
       if (resolvedValue === undefined) {
-        throw new Error(`MCP environment variable "${reference[1]}" is not set in the parent process.`);
+        const variableName = reference[1];
+        throw new Error(
+          `MCP environment variable "${variableName}" is not set in the parent process. ` +
+          `Set it before launching Augx (PowerShell: $env:${variableName} = '<value>'; ` +
+          `POSIX shell: export ${variableName}='<value>'), or remove the reference from .augment/mcp/servers.json.`
+        );
       }
       values[key] = resolvedValue;
-      if (resolvedValue.length > 0) {
-        sensitiveValues.push(resolvedValue);
-      }
       continue;
     }
 
     values[key] = configuredValue;
     hasLegacyValues = true;
-    if (configuredValue.length > 0) {
-      sensitiveValues.push(configuredValue);
+  }
+
+  return { values, hasLegacyValues };
+}
+
+function isMCPEnvironmentVariableName(value: unknown): value is string {
+  return typeof value === 'string' && MCP_ENVIRONMENT_VARIABLE_NAME_PATTERN.test(value);
+}
+
+function readParentEnvironmentValue(variableName: string): string | undefined {
+  const exactValue = process.env[variableName];
+  if (exactValue !== undefined || process.platform !== 'win32') {
+    return exactValue;
+  }
+
+  const normalizedName = variableName.toUpperCase();
+  const matchingName = Object.keys(process.env).find(name => name.toUpperCase() === normalizedName);
+  return matchingName === undefined ? undefined : process.env[matchingName];
+}
+
+function setChildEnvironmentValue(
+  environment: Record<string, string>,
+  variableName: string,
+  value: string
+): void {
+  if (process.platform === 'win32') {
+    const normalizedName = variableName.toUpperCase();
+    const existingName = Object.keys(environment).find(name => name.toUpperCase() === normalizedName);
+    if (existingName !== undefined && existingName !== variableName) {
+      delete environment[existingName];
+    }
+  }
+  environment[variableName] = value;
+}
+
+function createMCPChildEnvironment(
+  config: MCPStdioServerConfig,
+  configuredValues: Record<string, string>
+): Record<string, string> {
+  const environment = Object.create(null) as Record<string, string>;
+  const platformBaseline = process.platform === 'win32'
+    ? MCP_WINDOWS_CHILD_ENVIRONMENT_BASELINE
+    : MCP_POSIX_CHILD_ENVIRONMENT_BASELINE;
+
+  for (const variableName of [...platformBaseline, ...(config.inheritEnv ?? [])]) {
+    const value = readParentEnvironmentValue(variableName);
+    if (value !== undefined) {
+      setChildEnvironmentValue(environment, variableName, value);
     }
   }
 
-  return { values, sensitiveValues, hasLegacyValues };
+  for (const [variableName, value] of Object.entries(configuredValues)) {
+    setChildEnvironmentValue(environment, variableName, value);
+  }
+
+  return environment;
 }
 
 function redactMCPDiagnosticText(value: string, sensitiveValues: string[]): string {
@@ -92,6 +154,7 @@ export interface MCPStdioServerConfig {
   transport: 'stdio';
   url?: string;
   env?: Record<string, string>;
+  inheritEnv?: string[];
 }
 
 export interface MCPHttpServerConfig {
@@ -101,6 +164,7 @@ export interface MCPHttpServerConfig {
   command?: never;
   args?: never;
   env?: never;
+  inheritEnv?: never;
 }
 
 export type MCPServerConfig = MCPStdioServerConfig | MCPHttpServerConfig;
@@ -510,6 +574,8 @@ async function runMCPJSONRPCRequest<T>(
   }
 
   const configuredEnvironment = resolveMCPEnvironment(config.env);
+  const childEnvironment = createMCPChildEnvironment(config, configuredEnvironment.values);
+  const sensitiveValues = Object.values(childEnvironment).filter(value => value.length > 0);
   if (configuredEnvironment.hasLegacyValues) {
     process.emitWarning(MCP_LEGACY_ENV_WARNING_MESSAGE, {
       code: 'AUGX_MCP_LEGACY_ENV',
@@ -521,21 +587,21 @@ async function runMCPJSONRPCRequest<T>(
       createMCPProcessError(
         serverName,
         toolName,
-        redactMCPDiagnosticText(summary, configuredEnvironment.sensitiveValues),
-        details.map(detail => redactMCPDiagnosticText(detail, configuredEnvironment.sensitiveValues))
+        redactMCPDiagnosticText(summary, sensitiveValues),
+        details.map(detail => redactMCPDiagnosticText(detail, sensitiveValues))
       );
     const capturedOutputDetails = (): string[] => buildStdoutStderrDetails(
       stdout,
       stderr,
       limits.outputLimitChars
-    ).map(detail => redactMCPDiagnosticText(detail, configuredEnvironment.sensitiveValues));
+    ).map(detail => redactMCPDiagnosticText(detail, sensitiveValues));
     let child: ChildProcess;
 
     try {
       child = spawnCommand(config.command, config.args || [], {
         stdio: ['pipe', 'pipe', 'pipe'],
         detached: process.platform !== 'win32',
-        env: { ...process.env, ...configuredEnvironment.values }
+        env: childEnvironment
       });
     } catch (error) {
       reject(createSafeProcessError(
@@ -964,6 +1030,12 @@ function assertMCPServerConfig(value: unknown): asserts value is MCPServerConfig
     if (value.env !== undefined && !isStringMap(value.env)) {
       throw new Error('stdio transport environment must be an object with string values.');
     }
+    if (
+      value.inheritEnv !== undefined
+      && (!Array.isArray(value.inheritEnv) || value.inheritEnv.some(name => !isMCPEnvironmentVariableName(name)))
+    ) {
+      throw new Error('stdio transport inherited environment allowlist must be an array of valid variable names.');
+    }
     if (value.url !== undefined && typeof value.url !== 'string') {
       throw new Error('MCP server URL must be a string.');
     }
@@ -974,6 +1046,7 @@ function assertMCPServerConfig(value: unknown): asserts value is MCPServerConfig
     Object.prototype.hasOwnProperty.call(value, 'command')
     || Object.prototype.hasOwnProperty.call(value, 'args')
     || Object.prototype.hasOwnProperty.call(value, 'env')
+    || Object.prototype.hasOwnProperty.call(value, 'inheritEnv')
   ) {
     throw new Error(MCP_HTTP_PROCESS_OPTIONS_MESSAGE);
   }

@@ -324,6 +324,7 @@ describe('MCP integration transport handling', () => {
         command: 'python',
         args: ['-m', 'beads_mcp'],
         transport: 'stdio',
+        inheritEnv: ['HOME', 'AWS_PROFILE'],
         env: {
           BEADS_DIR: '${workspaceFolder}/.beads',
         },
@@ -338,6 +339,7 @@ describe('MCP integration transport handling', () => {
       command: 'python',
       transport: 'stdio',
       args: ['-m', 'beads_mcp'],
+      inheritEnv: ['HOME', 'AWS_PROFILE'],
     });
   });
 
@@ -440,6 +442,24 @@ describe('MCP integration transport handling', () => {
   });
 
   it.each([
+    ['non-array allowlist', 'HOME'],
+    ['invalid variable name', ['BAD-NAME']],
+  ])('rejects a saved %s before launching a stdio server', async (_label, inheritEnv) => {
+    const repoRoot = newTempRoot();
+    writeMCPConfigDocument(repoRoot, {
+      servers: [{
+        name: 'invalid-allowlist',
+        command: 'node',
+        transport: 'stdio',
+        inheritEnv,
+      }],
+    });
+
+    await expect(discoverMCPTools('invalid-allowlist', repoRoot)).rejects.toThrow(MCP_CONFIG_READ_FAILURE_MESSAGE);
+    expect(mockSpawn).not.toHaveBeenCalled();
+  });
+
+  it.each([
     ['missing URL', { name: 'remote-beads', transport: 'http' }],
     ['credentials in URL', { name: 'remote-beads', transport: 'http', url: 'https://user:pass@example.invalid/mcp' }],
     ['non-loopback cleartext HTTP endpoint', { name: 'remote-beads', transport: 'http', url: 'http://mcp.example.invalid/mcp' }],
@@ -448,6 +468,7 @@ describe('MCP integration transport handling', () => {
     ['signed URL query value', { name: 'remote-beads', transport: 'http', url: 'https://example.invalid/mcp?X-Goog-Signature=private-value' }],
     ['URL fragment', { name: 'remote-beads', transport: 'http', url: 'https://example.invalid/mcp#fragment' }],
     ['process options on HTTP', { name: 'remote-beads', transport: 'http', url: 'https://example.invalid/mcp', command: 'node' }],
+    ['inherited environment on HTTP', { name: 'remote-beads', transport: 'http', url: 'https://example.invalid/mcp', inheritEnv: ['HOME'] }],
     ['unsupported transport', { name: 'remote-beads', transport: 'websocket', url: 'https://example.invalid/mcp' }],
   ])('rejects %s before changing existing config bytes', (_label, invalidConfig) => {
     const repoRoot = newTempRoot();
@@ -1027,13 +1048,26 @@ describe('MCP integration transport handling', () => {
     const repoRoot = newTempRoot();
     const secret = 'resolved-mcp-token-must-not-be-written';
     const reference = '${AUGX_MCP_TEST_RESOLVED_TOKEN}';
+    const ambientName = 'AUGX_MCP_TEST_UNCONFIGURED_SECRET';
+    const ambientSecret = 'unconfigured-parent-secret';
+    const allowedName = 'AUGX_MCP_TEST_ALLOWED_CONTEXT';
+    const allowedValue = 'explicitly-allowlisted-context';
+    const overrideName = 'AUGX_MCP_TEST_CONFIGURED_OVERRIDE';
+    const inheritedOverride = 'allowlisted-override-value';
+    const configuredOverride = 'configured-override-value';
+    const overrideReference = '${AUGX_MCP_TEST_OVERRIDE_REFERENCE}';
     vi.stubEnv('AUGX_MCP_TEST_RESOLVED_TOKEN', secret);
+    vi.stubEnv(ambientName, ambientSecret);
+    vi.stubEnv(allowedName, allowedValue);
+    vi.stubEnv(overrideName, inheritedOverride);
+    vi.stubEnv('AUGX_MCP_TEST_OVERRIDE_REFERENCE', configuredOverride);
     const configFile = writeMCPConfigDocument(repoRoot, {
       servers: [{
         name: 'private-server',
         command: 'node',
         transport: 'stdio',
-        env: { API_TOKEN: reference },
+        env: { API_TOKEN: reference, [overrideName]: overrideReference },
+        inheritEnv: [allowedName, overrideName],
       }],
     });
     const child = createMockChildProcess();
@@ -1047,9 +1081,18 @@ describe('MCP integration transport handling', () => {
     expect(mockSpawn).toHaveBeenCalledWith('node', [], expect.objectContaining({
       env: expect.objectContaining({ API_TOKEN: secret }),
     }));
+    const spawnedEnvironment = (mockSpawn.mock.calls[0][2] as { env: NodeJS.ProcessEnv }).env;
+    expect(spawnedEnvironment[allowedName]).toBe(allowedValue);
+    expect(spawnedEnvironment[overrideName]).toBe(configuredOverride);
+    expect(spawnedEnvironment[ambientName]).toBeUndefined();
+    expect(spawnedEnvironment.PATH ?? spawnedEnvironment.Path).toBeDefined();
+    expect(Object.keys(spawnedEnvironment).filter(name => name.toUpperCase() === 'PATH')).toHaveLength(1);
     const savedBytes = fs.readFileSync(configFile, 'utf-8');
     expect(savedBytes).toContain(reference);
+    expect(savedBytes).toContain(overrideReference);
     expect(savedBytes).not.toContain(secret);
+    expect(savedBytes).not.toContain(configuredOverride);
+    expect(savedBytes).toContain(allowedName);
     expect(warningSpy).not.toHaveBeenCalled();
 
     const missingRepoRoot = newTempRoot();
@@ -1072,6 +1115,8 @@ describe('MCP integration transport handling', () => {
 
     expect(missingError).toBeInstanceOf(Error);
     expect((missingError as Error).message).toContain(`"${missingVariable}" is not set`);
+    expect((missingError as Error).message).toContain(`PowerShell: $env:${missingVariable}`);
+    expect((missingError as Error).message).toContain(`POSIX shell: export ${missingVariable}`);
     expect(mockSpawn).not.toHaveBeenCalled();
   });
 
@@ -1106,18 +1151,23 @@ describe('MCP integration transport handling', () => {
   it('redacts resolved environment values from stdio failure diagnostics', async () => {
     const repoRoot = newTempRoot();
     const secret = 'resolved-secret-echoed-by-child';
+    const inheritedSecretName = 'AUGX_MCP_TEST_ALLOWED_SECRET';
+    const inheritedSecret = 'allowlisted-secret-echoed-by-child';
+    const parentPath = process.env.PATH ?? process.env.Path ?? '';
     vi.stubEnv('AUGX_MCP_TEST_FAILURE_TOKEN', secret);
+    vi.stubEnv(inheritedSecretName, inheritedSecret);
     writeServersConfig(repoRoot, [{
       name: 'failing-server',
       command: 'node',
       transport: 'stdio',
       env: { API_TOKEN: '${AUGX_MCP_TEST_FAILURE_TOKEN}' },
+      inheritEnv: [inheritedSecretName],
     }]);
     const child = createMockChildProcess();
     mockSpawn.mockReturnValue(child as any);
 
     const resultPromise = executeMCPCommand('failing-server', 'tasks/list', {}, repoRoot);
-    child.stderr.emit('data', Buffer.from(`child failed with ${secret}\n`));
+    child.stderr.emit('data', Buffer.from(`child failed with ${secret}, ${inheritedSecret}, PATH=${parentPath}\n`));
     child.emit('close', 1, null);
 
     let failureOutput = '';
@@ -1128,6 +1178,8 @@ describe('MCP integration transport handling', () => {
     }
     expect(failureOutput).toContain('[REDACTED]');
     expect(failureOutput).not.toContain(secret);
+    expect(failureOutput).not.toContain(inheritedSecret);
+    if (parentPath.length > 0) expect(failureOutput).not.toContain(parentPath);
   });
 
   it('cancels a stdio request through the configured AbortSignal', async () => {

@@ -39,6 +39,9 @@ const MCP_ADD_UNTERMINATED_QUOTE_MESSAGE =
   'MCP server not added: arguments contain an unterminated quote.';
 const MCP_ADD_INVALID_ENV_MESSAGE =
   'MCP server not added: --env must be a JSON object with string values.';
+const MCP_ADD_INVALID_INHERIT_ENV_MESSAGE =
+  'MCP server not added: --inherit-env must be a comma-separated list of valid environment variable names.';
+const MCP_ADD_ENVIRONMENT_NAME_PATTERN = /^[A-Za-z_][A-Za-z0-9_]*$/;
 const MCP_ADD_PLAINTEXT_ENV_MESSAGE =
   'MCP server not added: each --env value must be a full ${NAME} environment reference. Set the named variable in the parent process; use --allow-plaintext-env only when plaintext storage in .augment/mcp/servers.json is intentional.';
 const MCP_ADD_PLAINTEXT_ENV_WARNING =
@@ -123,6 +126,19 @@ function parseMCPAddEnvironment(
   }
 
   return parsed;
+}
+
+function parseMCPAddInheritedEnvironment(value: string | undefined): string[] | undefined {
+  if (value === undefined) {
+    return undefined;
+  }
+
+  const names = value.split(',').map(name => name.trim());
+  if (names.some(name => !MCP_ADD_ENVIRONMENT_NAME_PATTERN.test(name))) {
+    throw new Error(MCP_ADD_INVALID_INHERIT_ENV_MESSAGE);
+  }
+
+  return [...new Set(names)];
 }
 
 function safeMCPAddFailure(error: unknown): string {
@@ -302,6 +318,7 @@ export async function mcpAddCommand(
     args?: string;
     transport?: string;
     env?: string;
+    inheritEnv?: string;
     allowPlaintextEnv?: boolean;
     url?: string;
   } = {}
@@ -311,7 +328,12 @@ export async function mcpAddCommand(
     let config: MCPServerConfig;
 
     if (transport === 'http') {
-      if (command !== undefined || options.args !== undefined || options.env !== undefined) {
+      if (
+        command !== undefined
+        || options.args !== undefined
+        || options.env !== undefined
+        || options.inheritEnv !== undefined
+      ) {
         throw new Error(MCP_HTTP_PROCESS_OPTIONS_MESSAGE);
       }
       if (!options.url) {
@@ -326,12 +348,14 @@ export async function mcpAddCommand(
       if (options.url !== undefined) {
         throw new Error('The --url option requires --transport http.');
       }
+      const inheritEnv = parseMCPAddInheritedEnvironment(options.inheritEnv);
       config = {
         name,
         command,
         transport: 'stdio',
         args: parseMCPAddArguments(options.args),
-        env: parseMCPAddEnvironment(options.env, options.allowPlaintextEnv === true)
+        env: parseMCPAddEnvironment(options.env, options.allowPlaintextEnv === true),
+        ...(inheritEnv === undefined ? {} : { inheritEnv }),
       };
     } else {
       throw new Error(UNSUPPORTED_MCP_TRANSPORT_MESSAGE);
@@ -353,6 +377,7 @@ export async function mcpAddCommand(
     if (
       message === MCP_ADD_UNTERMINATED_QUOTE_MESSAGE
       || message === MCP_ADD_INVALID_ENV_MESSAGE
+      || message === MCP_ADD_INVALID_INHERIT_ENV_MESSAGE
       || message === MCP_ADD_PLAINTEXT_ENV_MESSAGE
       || message === MCP_HTTP_ENDPOINT_INVALID_MESSAGE
       || message === MCP_HTTP_PROCESS_OPTIONS_MESSAGE

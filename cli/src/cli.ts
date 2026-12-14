@@ -495,6 +495,7 @@ mcpCommand
   )
   .option('--transport <type>', 'Transport type: stdio (default) or http', 'stdio')
   .option('--env <json>', 'Environment variables as JSON; each value must be a full ${NAME} reference')
+  .option('--inherit-env <names>', 'Comma-separated parent environment variable names to inherit for stdio servers')
   .option('--allow-plaintext-env', 'Explicit consent to store literal MCP env values as plaintext in shared config, including noninteractive use; prefer full ${NAME} references')
   .option('--url <endpoint>', 'HTTPS endpoint, or loopback-only HTTP endpoint (required for HTTP transport)')
   .action(mcpAddCommand);

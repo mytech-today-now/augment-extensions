@@ -221,6 +221,33 @@ describe('MCP Commands', () => {
       expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('Added MCP server'));
     });
 
+    it('parses and saves explicitly inherited environment variable names', async () => {
+      (mcpIntegration.addMCPServer as jest.Mock).mockImplementation();
+
+      await mcpCommands.mcpAddCommand('profile-server', 'node', {
+        inheritEnv: ' HOME, AWS_PROFILE '
+      });
+
+      expect(mcpIntegration.addMCPServer).toHaveBeenCalledWith(expect.objectContaining({
+        name: 'profile-server',
+        transport: 'stdio',
+        inheritEnv: ['HOME', 'AWS_PROFILE'],
+      }));
+    });
+
+    it.each(['', 'HOME,,PATH', 'BAD-NAME'])('rejects invalid inherited environment names before saving: %s', async inheritEnv => {
+      (mcpIntegration.addMCPServer as jest.Mock).mockImplementation();
+
+      await mcpCommands.mcpAddCommand('profile-server', 'node', { inheritEnv });
+
+      expect(mcpIntegration.addMCPServer).not.toHaveBeenCalled();
+      expect(consoleErrorSpy).toHaveBeenCalledWith(
+        'MCP server not added: --inherit-env must be a comma-separated list of valid environment variable names.'
+      );
+      expect(consoleErrorSpy.mock.calls.flat().join(' ')).not.toContain('BAD-NAME');
+      expect(processExitSpy).toHaveBeenCalledWith(1);
+    });
+
     it('preserves quoted paths and literal metacharacters in argv', async () => {
       (mcpIntegration.addMCPServer as jest.Mock).mockImplementation();
 
@@ -273,59 +300,79 @@ describe('MCP Commands', () => {
       }
     });
 
-    it('starts a real stdio child with the resolved value and redacts its echoed failure output', async () => {
+    it('isolates a real stdio child environment while resolving and redacting explicit references', async () => {
       const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-mcp-env-startup-'));
       const serverScript = path.join(repoRoot, 'fake-mcp.js');
       const markerPath = path.join(repoRoot, 'server-started.marker');
       const tokenName = 'AUGX_TEST_MCP_STARTUP_TOKEN';
-      const markerName = 'AUGX_TEST_MCP_STARTUP_MARKER';
+      const sentinelName = 'AUGX_TEST_MCP_STARTUP_AMBIENT_SENTINEL';
       const token = 'fake-token-echoed-by-isolated-mcp-server';
+      const sentinel = 'ambient-parent-secret-must-not-reach-the-child';
       const previousToken = process.env[tokenName];
-      const previousMarker = process.env[markerName];
+      const previousSentinel = process.env[sentinelName];
       const realMCPIntegration = jest.requireActual('../../utils/mcp-integration') as typeof mcpIntegration;
       const script = [
         "const fs = require('fs');",
-        "fs.writeFileSync(process.env.AUGX_TEST_MCP_STARTUP_MARKER, 'started');",
+        "fs.writeFileSync(process.argv[2], 'started');",
         "let input = '';",
         "process.stdin.setEncoding('utf8');",
         "process.stdin.on('data', chunk => { input += chunk; });",
         "process.stdin.on('end', () => {",
-        "  const message = process.env.API_TOKEN === process.env.AUGX_TEST_MCP_STARTUP_TOKEN",
-        "    ? `fake failure echoed ${process.env.API_TOKEN}`",
-        "    : 'environment reference did not resolve';",
-        "  process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: 1, error: { message } }) + '\\n');",
+        "  const request = JSON.parse(input.trim());",
+        "  if (request.method === 'tools/fail') {",
+        "    const message = 'fake failure echoed ' + process.env.API_TOKEN + '; sentinel=' + (process.env.AUGX_TEST_MCP_STARTUP_AMBIENT_SENTINEL ?? 'absent');",
+        "    process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, error: { message } }) + '\\n');",
+        "    return;",
+        "  }",
+        "  const result = {",
+        "    hasAmbientSentinel: Object.prototype.hasOwnProperty.call(process.env, 'AUGX_TEST_MCP_STARTUP_AMBIENT_SENTINEL'),",
+        "    ambientSentinelValue: process.env.AUGX_TEST_MCP_STARTUP_AMBIENT_SENTINEL ?? null,",
+        "    hasPath: Boolean(process.env.PATH || process.env.Path),",
+        `    tokenMatches: process.env.API_TOKEN === ${JSON.stringify(token)}`,
+        "  };",
+        "  process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, result }) + '\\n');",
         "});",
       ].join('\n');
       fs.writeFileSync(serverScript, script, 'utf-8');
       process.env[tokenName] = token;
-      process.env[markerName] = markerPath;
+      process.env[sentinelName] = sentinel;
 
       try {
         realMCPIntegration.addMCPServer({
           name: 'startup-server',
           command: process.execPath,
-          args: [serverScript],
+          args: [serverScript, markerPath],
           transport: 'stdio',
           env: { API_TOKEN: `\${${tokenName}}` },
         }, repoRoot);
 
+        const response = await realMCPIntegration.executeMCPCommand('startup-server', 'probe', {}, repoRoot);
+
+        expect(fs.existsSync(markerPath)).toBe(true);
+        expect(response).toEqual({
+          hasAmbientSentinel: false,
+          ambientSentinelValue: null,
+          hasPath: true,
+          tokenMatches: true,
+        });
+        expect(JSON.stringify(response)).not.toContain(sentinel);
+
         let failureOutput = '';
         try {
-          await realMCPIntegration.executeMCPCommand('startup-server', 'probe', {}, repoRoot);
+          await realMCPIntegration.executeMCPCommand('startup-server', 'fail', {}, repoRoot);
         } catch (error) {
           failureOutput = (error as Error).message;
         }
-
-        expect(fs.existsSync(markerPath)).toBe(true);
         expect(failureOutput).toContain('[REDACTED]');
         expect(failureOutput).not.toContain(token);
+        expect(failureOutput).not.toContain(sentinel);
         expect(fs.readFileSync(path.join(repoRoot, '.augment', 'mcp', 'servers.json'), 'utf-8')).not.toContain(token);
 
         fs.rmSync(markerPath, { force: true });
         realMCPIntegration.addMCPServer({
           name: 'missing-variable-server',
           command: process.execPath,
-          args: [serverScript],
+          args: [serverScript, markerPath],
           transport: 'stdio',
           env: { API_TOKEN: '${AUGX_TEST_MCP_STARTUP_MISSING}' },
         }, repoRoot);
@@ -337,6 +384,8 @@ describe('MCP Commands', () => {
           missingError = (error as Error).message;
         }
         expect(missingError).toContain('is not set');
+        expect(missingError).toContain('PowerShell');
+        expect(missingError).toContain('export');
         expect(fs.existsSync(markerPath)).toBe(false);
       } finally {
         if (previousToken === undefined) {
@@ -344,10 +393,10 @@ describe('MCP Commands', () => {
         } else {
           process.env[tokenName] = previousToken;
         }
-        if (previousMarker === undefined) {
-          delete process.env[markerName];
+        if (previousSentinel === undefined) {
+          delete process.env[sentinelName];
         } else {
-          process.env[markerName] = previousMarker;
+          process.env[sentinelName] = previousSentinel;
         }
         fs.rmSync(repoRoot, { recursive: true, force: true });
       }
@@ -474,11 +523,12 @@ describe('MCP Commands', () => {
       await mcpCommands.mcpAddCommand('remote', 'node', {
         transport: 'http',
         url: 'https://mcp.example.test/mcp',
+        inheritEnv: 'HOME',
       });
 
       expect(mcpIntegration.addMCPServer).not.toHaveBeenCalled();
       expect(consoleErrorSpy).toHaveBeenCalledWith(
-        'HTTP transport does not accept a process command, --args, or --env.'
+        'HTTP transport does not accept a process command, --args, --env, or --inherit-env.'
       );
       expect(processExitSpy).toHaveBeenCalledWith(1);
     });

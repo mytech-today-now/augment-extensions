@@ -902,6 +902,7 @@ describe('CLI Command Parsing', () => {
         .command('add <name> [command]')
         .option('--transport <type>', 'Transport type: stdio or http', 'stdio')
         .option('--env <json>', 'Environment variables')
+        .option('--inherit-env <names>', 'Comma-separated inherited environment variable names')
         .option('--allow-plaintext-env', 'Explicitly store literal environment values as plaintext')
         .option('--url <endpoint>', 'HTTP endpoint')
         .action(mockAction);
@@ -910,6 +911,7 @@ describe('CLI Command Parsing', () => {
         'node', 'augx', 'mcp', 'add', 'test-server', 'node server.js',
         '--transport', 'stdio',
         '--env', '{"KEY":"${KEY}"}',
+        '--inherit-env', 'HOME,AWS_PROFILE',
         '--allow-plaintext-env'
       ]);
 
@@ -919,6 +921,7 @@ describe('CLI Command Parsing', () => {
       expect(mockAction.mock.calls[0][1]).toBe('node server.js');
       expect(mockAction.mock.calls[0][2].transport).toBe('stdio');
       expect(mockAction.mock.calls[0][2].env).toBe('{"KEY":"${KEY}"}');
+      expect(mockAction.mock.calls[0][2].inheritEnv).toBe('HOME,AWS_PROFILE');
       expect(mockAction.mock.calls[0][2].allowPlaintextEnv).toBe(true);
     });
 

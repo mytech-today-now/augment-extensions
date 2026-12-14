@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-14T06:45:23.254Z",
+  "lastUpdated": "2026-12-14T15:15:09.095Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -3252,6 +3252,38 @@
       "dependencies": [
         "cross-platform/export-configuration"
       ]
+    },
+    "mcp-stdio-environment-isolation": {
+      "path": "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-8aex"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/mcp.ts",
+        "cli/src/commands/__tests__/mcp.test.ts",
+        "cli/src/utils/mcp-http.ts",
+        "cli/src/utils/mcp-integration.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "cli/src/__tests__/cli.test.ts",
+        "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/.openspec.yaml",
+        "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/README.md",
+        "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/proposal.md",
+        "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/design.md",
+        "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/tasks.md",
+        "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/specs/mcp-config-integrity/spec.md",
+        "openspec/specs/mcp-config-integrity/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -9030,6 +9062,39 @@
         "openspec/changes/issue-20-export-ignore-validation/tasks.md"
       ],
       "dependencies": []
+    },
+    "bd-8aex": {
+      "title": "MCP stdio children inherit unrelated parent secrets",
+      "status": "closed",
+      "relatedSpecs": [
+        "mcp-config-integrity"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/mcp.ts",
+        "cli/src/commands/__tests__/mcp.test.ts",
+        "cli/src/utils/mcp-http.ts",
+        "cli/src/utils/mcp-integration.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "cli/src/__tests__/cli.test.ts",
+        "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/.openspec.yaml",
+        "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/README.md",
+        "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/proposal.md",
+        "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/design.md",
+        "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/tasks.md",
+        "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/specs/mcp-config-integrity/spec.md",
+        "openspec/specs/mcp-config-integrity/spec.md"
+      ],
+      "dependencies": [],
+      "notes": "OpenSpec change archived at openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation; capability: mcp-config-integrity. Acceptance checks passed and Beads issue closed."
     }
   },
   "rules": {
@@ -9238,7 +9303,8 @@
         "bd-6q4i",
         "bd-j0mo",
         "bd-d1s2",
-        "bd-4stf"
+        "bd-4stf",
+        "bd-8aex"
       ],
       "governedBy": [
         "terminal-manager",
@@ -11804,7 +11870,8 @@
         "bd-7n3j",
         "bd-wsjw",
         "bd-wemn",
-        "bd-4stf"
+        "bd-4stf",
+        "bd-8aex"
       ],
       "governedBy": [
         "workflows/decision-layer",
@@ -12246,7 +12313,8 @@
         "bd-c9hu",
         "bd-4stf",
         "bd-m0po",
-        "bd-2xyf"
+        "bd-2xyf",
+        "bd-8aex"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12985,7 +13053,8 @@
         "bd-c9hu",
         "bd-4stf",
         "bd-m0po",
-        "bd-2xyf"
+        "bd-2xyf",
+        "bd-8aex"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13113,7 +13182,8 @@
         "bd-wk70",
         "bd-u969",
         "bd-c9hu",
-        "bd-4stf"
+        "bd-4stf",
+        "bd-8aex"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -14621,7 +14691,8 @@
         "bd-6q4i",
         "bd-j0mo",
         "bd-d1s2",
-        "bd-4stf"
+        "bd-4stf",
+        "bd-8aex"
       ],
       "governedBy": [
         "portable-cli-process-execution",
@@ -16267,7 +16338,8 @@
         "bd-ew6j",
         "bd-wivg",
         "bd-6q4i",
-        "bd-4stf"
+        "bd-4stf",
+        "bd-8aex"
       ],
       "governedBy": [
         "mcp-config-integrity",
@@ -16343,7 +16415,8 @@
       "modifiedBy": [
         "bd-388n",
         "bd-wivg",
-        "bd-j0mo"
+        "bd-j0mo",
+        "bd-8aex"
       ],
       "governedBy": [
         "mcp-config-integrity"
@@ -16613,7 +16686,8 @@
       "modifiedBy": [
         "bd-wivg",
         "bd-6q4i",
-        "bd-4stf"
+        "bd-4stf",
+        "bd-8aex"
       ],
       "governedBy": [
         "mcp-wrapper-safety",
@@ -19031,9 +19105,12 @@
     "cli/src/__tests__/cli.test.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-4kul"
+        "bd-4kul",
+        "bd-8aex"
       ],
-      "governedBy": [],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
       "rulesApplied": [
         "no-em-dash.md"
       ]
@@ -27361,6 +27438,80 @@
         "module-development.md",
         "coordination-system.md",
         "no-em-dash.md"
+      ]
+    },
+    "cli/src/utils/mcp-http.ts": {
+      "createdBy": "bd-8aex",
+      "modifiedBy": [
+        "bd-8aex"
+      ],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/.openspec.yaml": {
+      "createdBy": "bd-8aex",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/README.md": {
+      "createdBy": "bd-8aex",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/proposal.md": {
+      "createdBy": "bd-8aex",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/design.md": {
+      "createdBy": "bd-8aex",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/tasks.md": {
+      "createdBy": "bd-8aex",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-14-mcp-stdio-environment-isolation/specs/mcp-config-integrity/spec.md": {
+      "createdBy": "bd-8aex",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     }
   }

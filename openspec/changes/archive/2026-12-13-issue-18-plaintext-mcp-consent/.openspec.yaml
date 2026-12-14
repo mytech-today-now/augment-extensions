@@ -1,0 +1,5 @@
+schema: spec-driven
+created: 2026-12-13
+goal: Keep literal MCP environment persistence opt-in, secret-safe, and explicit
+  in noninteractive use while preserving runtime compatibility and secure file
+  permissions.

@@ -26,7 +26,7 @@ export type MCPTransport = 'stdio' | 'http';
 export const UNSUPPORTED_MCP_TRANSPORT_MESSAGE =
   'MCP transport must be stdio or http.';
 export const MCP_LEGACY_ENV_WARNING_MESSAGE =
-  'MCP stdio configuration contains legacy literal environment values; they remain supported for compatibility but may be committed. Replace them with "${NAME}" references. Values are not displayed.';
+  'MCP stdio configuration contains legacy literal environment values; they remain supported for compatibility, but shared .augment/mcp/servers.json may be committed. Replace them with full "${NAME}" references and set those variables in the parent process environment. Values are not displayed.';
 
 const MCP_ENVIRONMENT_REFERENCE_PATTERN = /^\$\{([A-Za-z_][A-Za-z0-9_]*)\}$/;
 

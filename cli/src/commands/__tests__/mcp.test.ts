@@ -39,6 +39,20 @@ function useRealMCPCommandHelpers(): typeof mcpIntegration {
   return realMCPIntegration;
 }
 
+async function withNonInteractiveStdin(action: () => Promise<void>): Promise<void> {
+  const descriptor = Object.getOwnPropertyDescriptor(process.stdin, 'isTTY');
+  Object.defineProperty(process.stdin, 'isTTY', { configurable: true, value: false });
+  try {
+    await action();
+  } finally {
+    if (descriptor) {
+      Object.defineProperty(process.stdin, 'isTTY', descriptor);
+    } else {
+      Reflect.deleteProperty(process.stdin, 'isTTY');
+    }
+  }
+}
+
 // Mock dependencies
 jest.mock('../../utils/mcp-integration');
 jest.mock('chalk', () => ({
@@ -182,6 +196,9 @@ describe('MCP Commands', () => {
 
       const diagnostic = consoleErrorSpy.mock.calls.map(([value]) => String(value)).join('\n');
       expect(diagnostic).toContain('legacy literal environment values');
+      expect(diagnostic).toContain('shared .augment/mcp/servers.json may be committed');
+      expect(diagnostic).toContain('full "${NAME}" references');
+      expect(diagnostic).toContain('parent process environment');
       expect(diagnostic).not.toContain('legacy-private-value');
       const output = consoleLogSpy.mock.calls.map(([value]) => String(value)).join('\n');
       expect(output).not.toContain('legacy-private-value');
@@ -339,12 +356,16 @@ describe('MCP Commands', () => {
     it('rejects literal environment values unless plaintext storage is explicitly enabled', async () => {
       const value = 'private-test-token-should-not-print';
 
-      await mcpCommands.mcpAddCommand('new-server', 'node', {
-        env: JSON.stringify({ TOKEN: value }),
+      await withNonInteractiveStdin(async () => {
+        expect(process.stdin.isTTY).toBe(false);
+        await mcpCommands.mcpAddCommand('new-server', 'node', {
+          env: JSON.stringify({ TOKEN: value }),
+        });
       });
 
       const diagnostics = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
-      expect(diagnostics).toContain('Use --allow-plaintext-env only when you understand values will be stored as plaintext');
+      expect(diagnostics).toContain('Set the named variable in the parent process');
+      expect(diagnostics).toContain('use --allow-plaintext-env only when plaintext storage');
       expect(diagnostics).not.toContain(value);
       expect(mcpIntegration.addMCPServer).not.toHaveBeenCalled();
       expect(processExitSpy).toHaveBeenCalledWith(1);
@@ -353,9 +374,12 @@ describe('MCP Commands', () => {
     it('warns before explicitly saving literal environment values without printing them', async () => {
       const value = 'private-test-token-should-not-print';
 
-      await mcpCommands.mcpAddCommand('new-server', 'node', {
-        env: JSON.stringify({ TOKEN: value }),
-        allowPlaintextEnv: true,
+      await withNonInteractiveStdin(async () => {
+        expect(process.stdin.isTTY).toBe(false);
+        await mcpCommands.mcpAddCommand('new-server', 'node', {
+          env: JSON.stringify({ TOKEN: value }),
+          allowPlaintextEnv: true,
+        });
       });
 
       expect(mcpIntegration.addMCPServer).toHaveBeenCalledWith(expect.objectContaining({
@@ -363,13 +387,48 @@ describe('MCP Commands', () => {
         env: { TOKEN: value },
       }));
       const warning = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
-      expect(warning).toContain('--allow-plaintext-env stores literal MCP environment values as plaintext');
+      expect(warning).toContain('--allow-plaintext-env explicitly consents to storing literal MCP environment values as plaintext');
+      expect(warning).toContain('shared .augment/mcp/servers.json, which may be committed');
+      expect(warning).toContain('full ${NAME} references');
+      expect(warning).toContain('set those variables in the parent process');
       expect(warning).not.toContain(value);
       const output = consoleLogSpy.mock.calls.map(([message]) => String(message)).join('\n');
       expect(output).not.toContain(value);
       expect(consoleErrorSpy.mock.invocationCallOrder[0]).toBeLessThan(
         (mcpIntegration.addMCPServer as jest.Mock).mock.invocationCallOrder[0]
       );
+    });
+
+    it('keeps explicitly saved plaintext config owner-only on POSIX', async () => {
+      const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-mcp-plaintext-permissions-'));
+      const configFile = path.join(repoRoot, '.augment', 'mcp', 'servers.json');
+      const value = 'explicit-plaintext-permission-test-value';
+      const realMCPIntegration = jest.requireActual('../../utils/mcp-integration') as typeof mcpIntegration;
+      (mcpIntegration.addMCPServer as jest.Mock).mockImplementation(
+        (config: mcpIntegration.MCPServerConfig) => realMCPIntegration.addMCPServer(config, repoRoot)
+      );
+
+      try {
+        await withNonInteractiveStdin(async () => {
+          expect(process.stdin.isTTY).toBe(false);
+          await mcpCommands.mcpAddCommand('plaintext-server', 'node', {
+            env: JSON.stringify({ TOKEN: value }),
+            allowPlaintextEnv: true,
+          });
+        });
+
+        const saved = fs.readFileSync(configFile, 'utf-8');
+        expect(JSON.parse(saved).servers[0].env).toEqual({ TOKEN: value });
+        const warning = consoleErrorSpy.mock.calls.map(([message]) => String(message)).join('\n');
+        const output = consoleLogSpy.mock.calls.map(([message]) => String(message)).join('\n');
+        expect(warning).not.toContain(value);
+        expect(output).not.toContain(value);
+        if (process.platform !== 'win32') {
+          expect(fs.statSync(configFile).mode & 0o777).toBe(0o600);
+        }
+      } finally {
+        fs.rmSync(repoRoot, { recursive: true, force: true });
+      }
     });
 
     it('adds an HTTP server without a process command and reports a sanitized endpoint', async () => {

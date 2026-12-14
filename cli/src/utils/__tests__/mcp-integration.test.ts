@@ -1097,6 +1097,9 @@ describe('MCP integration transport handling', () => {
     }));
     const warning = String(warningSpy.mock.calls[0]?.[0] ?? '');
     expect(warning).toContain('legacy literal environment values');
+    expect(warning).toContain('shared .augment/mcp/servers.json may be committed');
+    expect(warning).toContain('full "${NAME}" references');
+    expect(warning).toContain('parent process environment');
     expect(warning).not.toContain(legacyValue);
   });
 

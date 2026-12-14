@@ -40,9 +40,9 @@ const MCP_ADD_UNTERMINATED_QUOTE_MESSAGE =
 const MCP_ADD_INVALID_ENV_MESSAGE =
   'MCP server not added: --env must be a JSON object with string values.';
 const MCP_ADD_PLAINTEXT_ENV_MESSAGE =
-  'MCP server not added: each --env value must be a full ${NAME} environment reference. Use --allow-plaintext-env only when you understand values will be stored as plaintext in .augment/mcp/servers.json.';
+  'MCP server not added: each --env value must be a full ${NAME} environment reference. Set the named variable in the parent process; use --allow-plaintext-env only when plaintext storage in .augment/mcp/servers.json is intentional.';
 const MCP_ADD_PLAINTEXT_ENV_WARNING =
-  'Warning: --allow-plaintext-env stores literal MCP environment values as plaintext in .augment/mcp/servers.json, which may be committed. Values are not displayed.';
+  'Warning: --allow-plaintext-env explicitly consents to storing literal MCP environment values as plaintext in shared .augment/mcp/servers.json, which may be committed. Safer option: use full ${NAME} references and set those variables in the parent process. Values are not displayed.';
 const MCP_ADD_NOT_SAVED_MESSAGE =
   'MCP server was not saved; the existing configuration was retained.';
 const MCP_EXEC_INVALID_ARGS_MESSAGE =

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-13T19:26:40.774Z",
+  "lastUpdated": "2026-12-14T05:26:31.709Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -1301,7 +1301,8 @@
         "bd-wivg",
         "bd-nrnb",
         "bd-6q4i",
-        "bd-j0mo"
+        "bd-j0mo",
+        "bd-4stf"
       ],
       "relatedRules": [
         "no-em-dash.md",
@@ -1348,7 +1349,13 @@
         "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/proposal.md",
         "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/specs/mcp-config-integrity/spec.md",
         "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/design.md",
-        "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/tasks.md"
+        "openspec/changes/archive/2026-12-12-secure-mcp-config-path-containment/tasks.md",
+        "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/.openspec.yaml",
+        "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/README.md",
+        "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/proposal.md",
+        "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/specs/mcp-config-integrity/spec.md",
+        "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/design.md",
+        "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/tasks.md"
       ],
       "dependencies": []
     },
@@ -8896,6 +8903,34 @@
         ".gitattributes"
       ],
       "dependencies": []
+    },
+    "bd-4stf": {
+      "title": "Explicit plaintext MCP mode can persist literal secrets in shared config",
+      "status": "closed",
+      "relatedSpecs": [
+        "mcp-config-integrity"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/mcp.ts",
+        "cli/src/commands/__tests__/mcp.test.ts",
+        "cli/src/utils/mcp-integration.ts",
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/.openspec.yaml",
+        "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/README.md",
+        "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/proposal.md",
+        "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/specs/mcp-config-integrity/spec.md",
+        "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/design.md",
+        "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/tasks.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -9103,7 +9138,8 @@
         "bd-wivg",
         "bd-6q4i",
         "bd-j0mo",
-        "bd-d1s2"
+        "bd-d1s2",
+        "bd-4stf"
       ],
       "governedBy": [
         "terminal-manager",
@@ -11666,7 +11702,8 @@
         "bd-4kul",
         "bd-7n3j",
         "bd-wsjw",
-        "bd-wemn"
+        "bd-wemn",
+        "bd-4stf"
       ],
       "governedBy": [
         "workflows/decision-layer",
@@ -12105,7 +12142,8 @@
         "bd-u969",
         "bd-fx4f",
         "bd-ffxx",
-        "bd-c9hu"
+        "bd-c9hu",
+        "bd-4stf"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12833,7 +12871,8 @@
         "bd-u969",
         "bd-fx4f",
         "bd-ffxx",
-        "bd-c9hu"
+        "bd-c9hu",
+        "bd-4stf"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12959,7 +12998,8 @@
         "bd-wsjw",
         "bd-wk70",
         "bd-u969",
-        "bd-c9hu"
+        "bd-c9hu",
+        "bd-4stf"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -14466,7 +14506,8 @@
         "bd-ew6j",
         "bd-6q4i",
         "bd-j0mo",
-        "bd-d1s2"
+        "bd-d1s2",
+        "bd-4stf"
       ],
       "governedBy": [
         "portable-cli-process-execution",
@@ -16111,7 +16152,8 @@
         "bd-388n",
         "bd-ew6j",
         "bd-wivg",
-        "bd-6q4i"
+        "bd-6q4i",
+        "bd-4stf"
       ],
       "governedBy": [
         "mcp-config-integrity",
@@ -16456,7 +16498,8 @@
       "createdBy": "bd-ew6j",
       "modifiedBy": [
         "bd-wivg",
-        "bd-6q4i"
+        "bd-6q4i",
+        "bd-4stf"
       ],
       "governedBy": [
         "mcp-wrapper-safety",
@@ -26945,6 +26988,84 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/.openspec.yaml": {
+      "createdBy": "bd-4stf",
+      "modifiedBy": [
+        "bd-4stf"
+      ],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/README.md": {
+      "createdBy": "bd-4stf",
+      "modifiedBy": [
+        "bd-4stf"
+      ],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/proposal.md": {
+      "createdBy": "bd-4stf",
+      "modifiedBy": [
+        "bd-4stf"
+      ],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/specs/mcp-config-integrity/spec.md": {
+      "createdBy": "bd-4stf",
+      "modifiedBy": [
+        "bd-4stf"
+      ],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/design.md": {
+      "createdBy": "bd-4stf",
+      "modifiedBy": [
+        "bd-4stf"
+      ],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-13-issue-18-plaintext-mcp-consent/tasks.md": {
+      "createdBy": "bd-4stf",
+      "modifiedBy": [
+        "bd-4stf"
+      ],
+      "governedBy": [
+        "mcp-config-integrity"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     }
   }

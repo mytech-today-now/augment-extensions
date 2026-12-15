@@ -103,23 +103,35 @@ Adding or running the workflow SHALL NOT change repository branch-protection or 
 - **THEN** release publication stops without bypassing or changing that policy
 
 ### Requirement: Create one ordered version for each new main-branch commit
-The release process SHALL account for every commit in a main-branch push and assign each an unused, monotonically increasing stable semantic version before building its release artifact. It SHALL honor a valid higher version selected in the source tree and otherwise increment the patch version.
+The release process SHALL identify the latest published source boundary from the stable GitHub Release and npm publication histories, then create one unused stable semantic version for all unreleased main commits after that boundary. The candidate SHALL contain the newest unreleased source commit and all earlier unreleased commits. It SHALL preserve a valid higher stable version selected in the source tree, or otherwise increment the highest published stable version by one patch.
+
+#### Scenario: npm source is newer than the GitHub Release source
+- **WHEN** the latest npm package's `gitHead` is a descendant of the latest stable GitHub Release source and both are ancestors of main
+- **THEN** the planner uses the npm `gitHead` as the boundary and excludes earlier commits from the candidate range
+
+#### Scenario: GitHub Release source is newer than the npm source
+- **WHEN** the latest stable GitHub Release source is a descendant of the latest npm package's `gitHead` and both are ancestors of main
+- **THEN** the planner uses the GitHub Release source as the boundary
 
 #### Scenario: Main push contains multiple commits
-- **WHEN** a push adds multiple commits to main
-- **THEN** the workflow creates one ordered versioned release candidate for every added commit
+- **WHEN** a push adds multiple source commits to main after the selected published boundary
+- **THEN** the workflow creates one ordered release candidate from the newest source commit and includes the entire unreleased range
 
 #### Scenario: Documentation-only or report-only main commit
-- **WHEN** unreleased main history contains a commit that changes only documentation or report files
-- **THEN** the planner creates an ordered candidate for that source commit regardless of its changed paths or commit subject, and the candidate passes the same exact-commit validation and provenance checks as every other candidate
+- **WHEN** an unreleased source commit changes only documentation or report files
+- **THEN** the planner includes it in the grouped candidate regardless of changed paths or commit subject, and the candidate passes the same exact-commit validation and provenance checks
+
+#### Scenario: Published source histories cannot be ordered
+- **WHEN** the GitHub Release source and npm `gitHead` are not on the same main ancestry line, or either source is not an ancestor of main
+- **THEN** planning fails before creating a candidate, tag, or release
 
 #### Scenario: Routine compatible change
-- **WHEN** a source commit does not select a higher valid stable version than the latest release
+- **WHEN** the newest source commit does not select a higher valid stable version than the latest published version
 - **THEN** its candidate uses the next unused patch version
 
 #### Scenario: Invalid or incomplete push evidence
-- **WHEN** the workflow cannot verify the complete set and order of commits in the main push
-- **THEN** it stops before publishing any release for that push
+- **WHEN** the npm version or `gitHead` is missing or invalid, the published sources are not ordered on main, or the complete main range cannot be verified
+- **THEN** planning stops before publishing a release
 
 ### Requirement: Keep release source and version metadata aligned
 Each versioned candidate SHALL contain the source commit's content, the selected version in `VERSION` and synchronized npm metadata, an accurate changelog entry, and current README version links. Its GitHub tag SHALL resolve to that exact candidate commit.

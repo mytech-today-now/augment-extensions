@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Validate configured export ignore patterns before applying them, confine lifecycle backup restoration to the selected project, and preserve hand-edited mirror targets when unlinking.
 - Isolate stdio MCP child environments to configured values and approved inheritance, and stop Augx-owned process trees on cancellation.
 - Resolve collection GUI version ranges to concrete local module versions and keep generated module counts and export snapshots consistent across line endings.
+- Use the published npm `gitHead` and latest GitHub Release source to plan one validated candidate for the full unreleased main range.
 
 ### Fixed
 

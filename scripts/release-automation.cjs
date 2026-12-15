@@ -103,6 +103,14 @@ function extractChangelogSection(changelog, version) {
   return section;
 }
 
+function existingChangelogReleaseDate(changelog, version) {
+  const escaped = version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const heading = new RegExp(`^## \\[${escaped}\\] - (\\d{4}-\\d{2}-\\d{2})\\s*$`, 'gm');
+  const matches = [...changelog.matchAll(heading)];
+  if (matches.length > 1) fail(`CHANGELOG.md contains duplicate sections for ${version}.`);
+  return matches[0]?.[1] || null;
+}
+
 function createChangelogEntry({ version, date, sourceCommit, subject, repository }) {
   parseStableVersion(version);
   if (!/^[0-9a-f]{7,40}$/i.test(sourceCommit)) fail('Source commit must be a full or abbreviated hexadecimal commit ID.');
@@ -183,7 +191,8 @@ function updateReadme(readme, { version, date, sourceCommit, subject }) {
   const currentLine = /^Current version:.*$/m;
   const newSummary = `Current version: **${version}**. This release covers ${summary}. See the [${version} release notes](CHANGELOG.md#${anchor}).`;
   if (currentLine.test(updated)) {
-    updated = updated.replace(currentLine, newSummary);
+    const currentVersion = /^Current version: \*\*([^*]+)\*\*\./m.exec(updated)?.[1];
+    if (currentVersion !== version) updated = updated.replace(currentLine, newSummary);
   } else {
     const workspaceLine = /^Workspace version: \*\*([^*]+)\*\*\.?(.*)$/m;
     const legacySummary = workspaceLine.exec(updated);
@@ -352,6 +361,31 @@ function stablePublishedReleases(releases) {
     .sort((left, right) => semver.compare(left.version, right.version));
 }
 
+function validateNpmPublication(publication) {
+  if (!publication || typeof publication !== 'object') fail('Latest npm package metadata is invalid.');
+  const version = parseStableVersion(publication.version, 'latest npm package version');
+  if (typeof publication.gitHead !== 'string' || !/^[0-9a-f]{40}$/i.test(publication.gitHead)) {
+    fail('Latest npm package metadata must include a full gitHead commit SHA.');
+  }
+  return { version, gitHead: publication.gitHead.toLowerCase() };
+}
+
+async function latestNpmPublication({ fetchImpl = fetch, packageName }) {
+  if (typeof packageName !== 'string' || !/^@?[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)?$/.test(packageName)) {
+    fail('The package manifest must contain a valid npm package name.');
+  }
+  const url = `https://registry.npmjs.org/${encodeURIComponent(packageName)}/latest`;
+  const response = await fetchImpl(url, { headers: { Accept: 'application/vnd.npm.install-v1+json' } });
+  if (!response.ok) fail(`npm registry request failed with HTTP ${response.status}.`);
+  let publication;
+  try {
+    publication = await response.json();
+  } catch {
+    fail('npm registry returned invalid latest package metadata.');
+  }
+  return validateNpmPublication(publication);
+}
+
 function stageReleaseFiles(repoRoot, { version, sourceCommit, date, repository, subject }) {
   const versionPath = path.join(repoRoot, 'VERSION');
   const changelogPath = path.join(repoRoot, 'CHANGELOG.md');
@@ -373,11 +407,12 @@ function stageReleaseFiles(repoRoot, { version, sourceCommit, date, repository, 
     fail(`Version metadata synchronization failed${detail ? `: ${detail}` : ''}`);
   }
 
-  const entry = createChangelogEntry({ version, date, sourceCommit, subject, repository });
   const changelog = fs.readFileSync(changelogPath, 'utf8');
+  const releaseDate = existingChangelogReleaseDate(changelog, version) || date;
+  const entry = createChangelogEntry({ version, date: releaseDate, sourceCommit, subject, repository });
   fs.writeFileSync(changelogPath, insertChangelogEntry(changelog, version, entry), 'utf8');
   const readme = fs.readFileSync(readmePath, 'utf8');
-  fs.writeFileSync(readmePath, updateReadme(readme, { version, date, sourceCommit, subject }), 'utf8');
+  fs.writeFileSync(readmePath, updateReadme(readme, { version, date: releaseDate, sourceCommit, subject }), 'utf8');
 
   const packageJson = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
   const packageLock = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package-lock.json'), 'utf8'));
@@ -475,7 +510,10 @@ function getMainCommitMessages(repoRoot, mainRef) {
   return messages;
 }
 
-function makeReleaseWorklist(repoRoot, { mainHead, anchorCommit, anchorSource, existingCandidates, tagInfo, releasesByTag, latestVersion }) {
+function makeReleaseWorklist(repoRoot, {
+  mainHead, anchorCommit, anchorSource, existingCandidates, tagInfo, releasesByTag,
+  latestVersion, latestGitHubVersion, npmVersion, npmGitHead
+}) {
   let graphBase = anchorCommit;
   if (!isAncestor(repoRoot, graphBase, mainHead)) {
     if (!anchorSource || !isAncestor(repoRoot, anchorSource, mainHead)) {
@@ -492,23 +530,29 @@ function makeReleaseWorklist(repoRoot, { mainHead, anchorCommit, anchorSource, e
     return !trailers[RELEASE_SOURCE_TRAILER] && !trailers[RELEASE_INTERNAL_TRAILER];
   });
 
-  const pending = [];
+  const pendingCandidates = [];
   for (const sourceCommit of sources) {
     const candidates = existingCandidates.get(sourceCommit) || [];
     if (candidates.length > 1) fail(`More than one versioned candidate exists for source commit ${sourceCommit}.`);
-    if (candidates.length === 1) {
-      const candidate = candidates[0];
+    for (const candidate of candidates) {
       if (releasesByTag.has(candidate.tag)) {
         const existingRelease = releasesByTag.get(candidate.tag);
         if (existingRelease.draft || existingRelease.prerelease) fail(`GitHub Release ${candidate.tag} exists as a draft or prerelease.`);
         continue;
       }
       if (semver.lte(candidate.version, latestVersion)) {
-        fail(`Unpublished candidate ${candidate.tag} is at or below the latest published release.`);
+        fail(`Unpublished candidate ${candidate.tag} is at or below the latest published version.`);
       }
-      pending.push(candidate);
-    } else {
-      pending.push({ sourceCommit, newCandidate: true });
+      pendingCandidates.push(candidate);
+    }
+  }
+
+  for (const candidates of existingCandidates.values()) {
+    const publishedNpmCandidate = candidates.find(candidate => candidate.version === npmVersion
+      && candidate.candidateCommit === npmGitHead);
+    if (publishedNpmCandidate && !releasesByTag.has(publishedNpmCandidate.tag)
+      && semver.gt(publishedNpmCandidate.version, latestGitHubVersion)) {
+      pendingCandidates.push(publishedNpmCandidate);
     }
   }
 
@@ -518,16 +562,35 @@ function makeReleaseWorklist(repoRoot, { mainHead, anchorCommit, anchorSource, e
       if (existingRelease.draft || existingRelease.prerelease) fail(`GitHub Release ${tag.tag} exists as a draft or prerelease.`);
       continue;
     }
-    if (semver.lte(tag.version, latestVersion)) continue;
+    if (semver.lte(tag.version, latestGitHubVersion)) continue;
+    const taggedCandidate = tag.source
+      ? (existingCandidates.get(tag.source) || []).find(candidate => candidate.tag === tag.tag && candidate.commit === tag.commit)
+      : null;
+    const npmCoveredTag = semver.lte(tag.version, npmVersion) && isAncestor(repoRoot, tag.commit, npmGitHead);
+    const retryNpmCandidate = taggedCandidate && tag.version === npmVersion
+      && isAncestor(repoRoot, taggedCandidate.commit, npmGitHead);
+    if (npmCoveredTag && !retryNpmCandidate) continue;
+    if (semver.lte(tag.version, latestVersion) && !retryNpmCandidate) {
+      fail(`Unpublished candidate ${tag.tag} is at or below the latest published version.`);
+    }
     if (!tag.source) fail(`Unpublished version tag ${tag.tag} has no release source metadata.`);
-    if (!sources.includes(tag.source)) {
+    if (!sources.includes(tag.source) && !retryNpmCandidate && !isAncestor(repoRoot, tag.source, graphBase)) {
       fail(`Unpublished candidate ${tag.tag} has a source outside the main release worklist.`);
     }
+    if (!sources.includes(tag.source) && !retryNpmCandidate && taggedCandidate
+      && !pendingCandidates.some(candidate => candidate.tag === taggedCandidate.tag)) {
+      pendingCandidates.push(taggedCandidate);
+    }
   }
+
+  pendingCandidates.sort((left, right) => semver.compare(left.version, right.version));
+  const pending = pendingCandidates.length
+    ? [pendingCandidates[0]]
+    : sources.length ? [{ sourceCommit: sources[sources.length - 1], newCandidate: true }] : [];
   return { graphBase, sources, pending };
 }
 
-async function buildReleasePlan({ repoRoot = process.cwd(), repository, token, apiBase, fetchImpl = fetch, date }) {
+async function buildReleasePlan({ repoRoot = process.cwd(), repository, token, apiBase, fetchImpl = fetch, date, npmPublication: suppliedNpmPublication }) {
   if (!repository || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)) fail('GITHUB_REPOSITORY is required.');
   if (!token) fail('GITHUB_TOKEN is required to inspect published releases.');
   runGit(['fetch', '--tags', 'origin', 'main'], repoRoot);
@@ -536,6 +599,12 @@ async function buildReleasePlan({ repoRoot = process.cwd(), repository, token, a
   const published = stablePublishedReleases(releases);
   if (!published.length) fail('No published stable GitHub Release is available as a version baseline.');
   const latestPublished = published[published.length - 1];
+  const packageJson = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
+  const npmPublication = validateNpmPublication(suppliedNpmPublication || await latestNpmPublication({
+    fetchImpl,
+    packageName: packageJson.name
+  }));
+  const latestVersion = maxVersion([latestPublished.version, npmPublication.version]);
   const releasesByTag = new Map(releases.map(release => [release.tag_name, release]));
 
   const tags = listTags(repoRoot).map(tag => readTagInfo(repoRoot, tag)).filter(Boolean);
@@ -552,22 +621,37 @@ async function buildReleasePlan({ repoRoot = process.cwd(), repository, token, a
     }
   }
 
-  const baselineSource = baseline.source || baseline.commit;
+  const githubReleaseSource = baseline.source || baseline.commit;
+  if (!isAncestor(repoRoot, githubReleaseSource, mainHead)) {
+    fail('The latest published release is not on main and its source commit cannot be found on main.');
+  }
+  if (!isAncestor(repoRoot, npmPublication.gitHead, mainHead)) {
+    fail('The latest npm package source commit cannot be found on main.');
+  }
+  let graphBase;
+  if (isAncestor(repoRoot, githubReleaseSource, npmPublication.gitHead)) {
+    graphBase = npmPublication.gitHead;
+  } else if (isAncestor(repoRoot, npmPublication.gitHead, githubReleaseSource)) {
+    graphBase = githubReleaseSource;
+  } else {
+    fail('The latest GitHub Release and npm package sources are not ordered on main.');
+  }
   const work = makeReleaseWorklist(repoRoot, {
     mainHead,
-    anchorCommit: baseline.commit,
-    anchorSource: baselineSource,
+    anchorCommit: graphBase,
+    anchorSource: graphBase,
     existingCandidates: candidatesBySource,
     tagInfo: tags,
     releasesByTag,
-    latestVersion: latestPublished.version
+    latestVersion,
+    latestGitHubVersion: latestPublished.version,
+    npmVersion: npmPublication.version,
+    npmGitHead: npmPublication.gitHead
   });
 
   const allStableVersions = tags.map(tag => tag.version);
-  let highestVersion = allStableVersions.length ? maxVersion(allStableVersions) : latestPublished.version;
-  let previousCandidate = tags.length
-    ? tags.reduce((highest, tag) => semver.gt(tag.version, highest.version) ? tag : highest, baseline).commit
-    : baseline.commit;
+  let highestVersion = allStableVersions.length ? maxVersion([...allStableVersions, latestVersion]) : latestVersion;
+  let previousCandidate = work.graphBase;
   let finalCandidate = null;
   const items = [];
   const today = date || new Date().toISOString().slice(0, 10);
@@ -615,7 +699,7 @@ async function buildReleasePlan({ repoRoot = process.cwd(), repository, token, a
     if (tagVersion(item.tag) !== item.version) fail(`Release plan tag ${item.tag} does not match its version.`);
   }
 
-  if (finalCandidate && !isAncestor(repoRoot, mainHead, finalCandidate)) {
+  if (finalCandidate && !isAncestor(repoRoot, mainHead, finalCandidate) && !isAncestor(repoRoot, finalCandidate, mainHead)) {
     fail(`Final release candidate ${finalCandidate} is not a fast-forward from main ${mainHead}.`);
   }
 
@@ -625,8 +709,11 @@ async function buildReleasePlan({ repoRoot = process.cwd(), repository, token, a
     createdAt: new Date().toISOString(),
     mainHead,
     graphBase: work.graphBase,
+    sourceCommits: work.sources,
     latestPublishedTag: baseline.tag,
-    latestPublishedVersion: latestPublished.version,
+    latestPublishedVersion: latestVersion,
+    latestNpmVersion: npmPublication.version,
+    latestNpmGitHead: npmPublication.gitHead,
     finalCandidate,
     items
   };
@@ -1043,6 +1130,7 @@ module.exports = {
   ensureReleaseAssets,
   extractChangelogSection,
   insertChangelogEntry,
+  latestNpmPublication,
   listGitHubReleases,
   maxVersion,
   parseStableVersion,
@@ -1051,6 +1139,7 @@ module.exports = {
   stablePublishedReleases,
   stageReleaseFiles,
   tagVersion,
+  validateNpmPublication,
   updateReadme,
   verifyAssetSet
 };

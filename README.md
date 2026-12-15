@@ -21,13 +21,13 @@ Four module categories exist:
 
 Augx automatically refreshes relevant linked module guidance in Codex, Claude Code, local Copilot sessions, Gemini CLI, and Muse Code.
 
-Current version: **3.10.5**. This release strengthens MCP process isolation, export validation, lifecycle restore boundaries, mirror unlink safety, and cross-platform release checks. See the [3.10.5 release notes](CHANGELOG.md#3105---2026-12-14).
+Current version: **3.10.5**. This release strengthens MCP process isolation, export validation, lifecycle restore boundaries, mirror unlink safety, and cross-platform release checks, while aligning release planning with the latest published npm source. See the [3.10.5 release notes](CHANGELOG.md#3105---2026-12-14).
 
 [Latest release](./CHANGELOG.md#3105---2026-12-14)
 
 npm's latest package, [**3.10.4**](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.4), was published from source commit [073ae1c](https://github.com/mytech-today-now/augment-extensions/commit/073ae1c924d243255cd70a129f3cc71581521b3f). This README summarizes later changes in [Changes Since npm v3.10.4](#changes-since-npm-v3104). Version 3.10.5 is not published to npm. See [Changes Since npm v3.10.3](#changes-since-npm-v3103), [Changes Through npm v3.10.3](#changes-through-npm-v3103), [Changes Through npm v3.10.2](#changes-through-npm-v3102), [Changes Through npm v3.10.1](#changes-through-npm-v3101), [What's New in 3.10.0](#whats-new-in-3100), and [Changes Through npm v3.9.0](#changes-through-npm-v390) for earlier release history.
 
-The main-branch workflow plans a release candidate for every unreleased commit, including documentation-only and report-only commits, and publishes its GitHub Release only after the exact candidate passes validation. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).
+The main-branch workflow compares the latest stable GitHub Release source with npm's latest published `gitHead`, then plans one validated release candidate for the full unreleased main range. Documentation-only and report-only commits in that range are included. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).
 
 ## Table of Contents
 
@@ -306,7 +306,7 @@ The npm v3.10.2 package was published from source commit [5e8400c](https://githu
 
 ### Release policy
 
-- Every unreleased main commit, including documentation-only and report-only commits, receives a candidate. Publication still requires exact-candidate validation and matching provenance. npm publication and deployment remain separate operations.
+- The main workflow compares the latest GitHub Release source with npm's published `gitHead` and validates one candidate for the full unreleased range, including documentation-only and report-only changes. Publication still requires exact-candidate validation and matching provenance. npm publication and deployment remain separate operations.
 
 ### Repository-only prompts and report
 

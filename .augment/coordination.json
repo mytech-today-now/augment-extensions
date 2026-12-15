@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-14T17:22:22.139Z",
+  "lastUpdated": "2026-12-15T05:34:24.700Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -1941,7 +1941,12 @@
         "cli/src/utils/__tests__/mcp-integration.test.ts",
         "scripts/release-automation.cjs",
         "cli/src/utils/__tests__/release-automation.test.ts",
-        "docs/GITHUB_RELEASE_AUTOMATION.md"
+        "docs/GITHUB_RELEASE_AUTOMATION.md",
+        "openspec/changes/archive/2026-12-14-npm-baseline-batched-release/.openspec.yaml",
+        "openspec/changes/archive/2026-12-14-npm-baseline-batched-release/proposal.md",
+        "openspec/changes/archive/2026-12-14-npm-baseline-batched-release/design.md",
+        "openspec/changes/archive/2026-12-14-npm-baseline-batched-release/tasks.md",
+        "openspec/changes/archive/2026-12-14-npm-baseline-batched-release/specs/ci-release-validation/spec.md"
       ],
       "dependencies": []
     },

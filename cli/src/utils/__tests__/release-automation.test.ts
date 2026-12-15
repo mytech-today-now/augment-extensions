@@ -98,6 +98,10 @@ function baselineReleaseFetch(): typeof fetch {
   }])) as unknown as typeof fetch;
 }
 
+function npmBaseline(fixture: ReturnType<typeof createGitFixture>, version = '1.0.0', gitHead = fixture.baseline) {
+  return { version, gitHead };
+}
+
 function makeAssetDirectory(repoRoot: string, assetsRoot: string, item: any): string {
   const directory = path.join(assetsRoot, `release-assets-${item.version}`);
   fs.mkdirSync(directory, { recursive: true });
@@ -234,6 +238,61 @@ describe('release version and metadata rules', () => {
     expect(updated).toContain('Version 3.10.4 is not published to npm.');
   });
 
+  test('preserves a curated README summary when the selected release version already matches', () => {
+    const summary = 'Current version: **3.10.5**. This release covers the complete prepared change set. See the [3.10.5 release notes](CHANGELOG.md#3105---2026-12-14).';
+    const readme = [
+      '[![Version](https://img.shields.io/badge/version-3.10.5-blue.svg)](https://github.com/owner/repo)',
+      '[Latest release](./CHANGELOG.md#3105---2026-12-14)',
+      summary
+    ].join('\n');
+    const updated = release.updateReadme(readme, {
+      version: '3.10.5', date: '2026-12-14', sourceCommit: 'abcdef0123456', subject: 'fix: newest source commit'
+    });
+
+    expect(updated).toContain(summary);
+    expect(updated).not.toContain('This release covers fix');
+  });
+
+  test('keeps the prepared changelog date in README links when planning on a later UTC day', () => {
+    const fixture = createGitFixture();
+    const preparedDate = '2026-12-14';
+    const readme = [
+      '[![Version](https://img.shields.io/badge/version-1.0.1-blue.svg)](https://github.com/owner/repo)',
+      '[Latest release](./CHANGELOG.md#101---2026-12-14)',
+      'Current version: **1.0.1**. Prepared release summary. See the [1.0.1 release notes](CHANGELOG.md#101---2026-12-14).'
+    ].join('\n');
+    const changelog = [
+      '# Changelog', '', '## [Unreleased]', '',
+      `## [1.0.1] - ${preparedDate}`, '', '### Changed', '', '- Prepared release notes.', '',
+      '## [1.0.0] - 2026-12-01', '', '### Changed', '', '- Initial release.', ''
+    ].join('\n');
+    write(fixture.root, 'README.md', readme);
+    write(fixture.root, 'CHANGELOG.md', changelog);
+
+    release.stageReleaseFiles(fixture.root, {
+      version: '1.0.1', sourceCommit: fixture.sources[0], date: '2026-12-15',
+      repository: 'owner/repo', subject: 'fix: latest source commit'
+    });
+
+    const candidateReadme = fs.readFileSync(path.join(fixture.root, 'README.md'), 'utf8');
+    expect(candidateReadme).toContain('./CHANGELOG.md#101---2026-12-14');
+    expect(candidateReadme).not.toContain('#101---2026-12-15');
+    expect(fs.readFileSync(path.join(fixture.root, 'CHANGELOG.md'), 'utf8')).toContain(`## [1.0.1] - ${preparedDate}`);
+  });
+
+  test('reads and validates stable npm publication metadata', async () => {
+    const gitHead = 'a'.repeat(40);
+    const fetchImpl = jest.fn(async (input: RequestInfo | URL) => {
+      expect(String(input)).toBe('https://registry.npmjs.org/%40example%2Frelease-fixture/latest');
+      return apiResponse({ version: '1.2.3', gitHead });
+    }) as unknown as typeof fetch;
+
+    await expect(release.latestNpmPublication({ fetchImpl, packageName: '@example/release-fixture' }))
+      .resolves.toEqual({ version: '1.2.3', gitHead });
+    expect(() => release.validateNpmPublication({ version: '1.2.3-rc.1', gitHead })).toThrow(/canonical stable semantic version/);
+    expect(() => release.validateNpmPublication({ version: '1.2.3', gitHead: 'short' })).toThrow(/full gitHead commit SHA/);
+  });
+
   test('updates all canonical package versions through the existing sync script', () => {
     const fixture = createGitFixture();
     const result = release.stageReleaseFiles(fixture.root, {
@@ -252,7 +311,7 @@ describe('release version and metadata rules', () => {
 });
 
 describe('release candidate planning', () => {
-  test('plans every commit in order with distinct versions and exact source trees', async () => {
+  test('plans one candidate for the full unreleased range at its newest source commit', async () => {
     const fixture = createGitFixture();
     const plan = await release.buildReleasePlan({
       repoRoot: fixture.root,
@@ -260,15 +319,110 @@ describe('release candidate planning', () => {
       token: 'synthetic-token',
       apiBase: 'https://api.example.test',
       fetchImpl: baselineReleaseFetch(),
+      npmPublication: npmBaseline(fixture),
       date: '2026-12-04'
     });
     expect(plan.latestPublishedVersion).toBe('1.0.0');
-    expect(plan.items.map((item: any) => item.version)).toEqual(['1.0.1', '1.0.2']);
-    expect(plan.items.map((item: any) => item.sourceCommit)).toEqual(fixture.sources);
-    expect(gitShow(fixture.root, `${plan.items[0].candidateCommit}:source.txt`)).toBe('first change\n');
-    expect(gitShow(fixture.root, `${plan.items[1].candidateCommit}:source.txt`)).toBe('second change\n');
+    expect(plan.sourceCommits).toEqual(fixture.sources);
+    expect(plan.items.map((item: any) => item.version)).toEqual(['1.0.1']);
+    expect(plan.items.map((item: any) => item.sourceCommit)).toEqual([fixture.sources[1]]);
+    expect(gitShow(fixture.root, `${plan.items[0].candidateCommit}:source.txt`)).toBe('second change\n');
     expect(gitShow(fixture.root, `${plan.items[0].candidateCommit}:VERSION`).trim()).toBe('1.0.1');
-    expect(gitShow(fixture.root, `${plan.items[1].candidateCommit}:VERSION`).trim()).toBe('1.0.2');
+  });
+
+  test('uses the npm gitHead when it is newer than the GitHub Release source', async () => {
+    const fixture = createGitFixture();
+    git(fixture.root, ['tag', '-a', 'v1.0.1', fixture.sources[0], '-m', 'npm-covered release version']);
+    const plan = await release.buildReleasePlan({
+      repoRoot: fixture.root, repository: 'owner/repo', token: 'synthetic-token',
+      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(),
+      npmPublication: npmBaseline(fixture, '1.0.1', fixture.sources[0]), date: '2026-12-04'
+    });
+
+    expect(plan.graphBase).toBe(fixture.sources[0]);
+    expect(plan.latestPublishedVersion).toBe('1.0.1');
+    expect(plan.items).toHaveLength(1);
+    expect(plan.items[0]).toMatchObject({ sourceCommit: fixture.sources[1], version: '1.0.2' });
+  });
+
+  test('resumes a tagged candidate when npm already contains the candidate commit', async () => {
+    const fixture = createGitFixture();
+    const first = await release.buildReleasePlan({
+      repoRoot: fixture.root, repository: 'owner/repo', token: 'synthetic-token',
+      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(),
+      npmPublication: npmBaseline(fixture), date: '2026-12-04'
+    });
+    git(fixture.root, ['push', 'origin', `${first.finalCandidate}:refs/heads/main`]);
+    git(fixture.root, ['tag', '-a', 'v1.0.1', first.finalCandidate, '-m', 'Release 1.0.1']);
+
+    const resumed = await release.buildReleasePlan({
+      repoRoot: fixture.root, repository: 'owner/repo', token: 'synthetic-token',
+      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(),
+      npmPublication: { version: '1.0.1', gitHead: first.finalCandidate }, date: '2026-12-04'
+    });
+
+    expect(resumed.items).toHaveLength(1);
+    expect(resumed.items[0]).toMatchObject({
+      sourceCommit: first.items[0].sourceCommit,
+      candidateCommit: first.finalCandidate,
+      version: '1.0.1'
+    });
+  });
+
+  test('uses the GitHub Release source when it is newer than npm gitHead', async () => {
+    const fixture = createGitFixture();
+    git(fixture.root, ['tag', '-a', 'v1.0.1', fixture.sources[0], '-m', 'Release 1.0.1']);
+    const fetchImpl = jest.fn(async () => apiResponse([
+      { tag_name: 'v1.0.0', draft: false, prerelease: false, body: 'Initial fixture.' },
+      { tag_name: 'v1.0.1', draft: false, prerelease: false, body: 'Second release fixture.' }
+    ])) as unknown as typeof fetch;
+    const plan = await release.buildReleasePlan({
+      repoRoot: fixture.root, repository: 'owner/repo', token: 'synthetic-token',
+      apiBase: 'https://api.example.test', fetchImpl, npmPublication: npmBaseline(fixture), date: '2026-12-04'
+    });
+
+    expect(plan.graphBase).toBe(fixture.sources[0]);
+    expect(plan.latestPublishedVersion).toBe('1.0.1');
+    expect(plan.items).toHaveLength(1);
+    expect(plan.items[0]).toMatchObject({ sourceCommit: fixture.sources[1], version: '1.0.2' });
+  });
+
+  test('fails closed when the npm source is not on main', async () => {
+    const fixture = createGitFixture();
+    git(fixture.root, ['checkout', '--orphan', 'unpublished-npm-source']);
+    write(fixture.root, 'alternate.txt', 'not on main\n');
+    git(fixture.root, ['add', 'alternate.txt']);
+    git(fixture.root, ['commit', '-m', 'chore: unrelated npm source']);
+    const npmSource = git(fixture.root, ['rev-parse', 'HEAD']);
+
+    await expect(release.buildReleasePlan({
+      repoRoot: fixture.root, repository: 'owner/repo', token: 'synthetic-token',
+      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(),
+      npmPublication: { version: '1.0.1', gitHead: npmSource }, date: '2026-12-04'
+    })).rejects.toThrow(/npm package source commit cannot be found on main/);
+  });
+
+  test('fails closed when the published source histories are incomparable', async () => {
+    const fixture = createGitFixture();
+    git(fixture.root, ['tag', '-a', 'v1.0.1', fixture.sources[0], '-m', 'Release 1.0.1']);
+    git(fixture.root, ['checkout', '-b', 'npm-source', fixture.baseline]);
+    write(fixture.root, 'npm-only.txt', 'npm branch source\n');
+    git(fixture.root, ['add', 'npm-only.txt']);
+    git(fixture.root, ['commit', '-m', 'chore: npm branch source']);
+    const npmSource = git(fixture.root, ['rev-parse', 'HEAD']);
+    git(fixture.root, ['checkout', 'main']);
+    git(fixture.root, ['merge', '--no-ff', 'npm-source', '-m', 'merge published source histories']);
+    git(fixture.root, ['push', 'origin', 'main']);
+    const fetchImpl = jest.fn(async () => apiResponse([
+      { tag_name: 'v1.0.0', draft: false, prerelease: false, body: 'Initial fixture.' },
+      { tag_name: 'v1.0.1', draft: false, prerelease: false, body: 'Second release fixture.' }
+    ])) as unknown as typeof fetch;
+
+    await expect(release.buildReleasePlan({
+      repoRoot: fixture.root, repository: 'owner/repo', token: 'synthetic-token',
+      apiBase: 'https://api.example.test', fetchImpl,
+      npmPublication: { version: '1.0.1', gitHead: npmSource }, date: '2026-12-04'
+    })).rejects.toThrow(/sources are not ordered on main/);
   });
 
   test('preserves source package changes and prior release notes through metadata conflicts', async () => {
@@ -279,20 +433,21 @@ describe('release candidate planning', () => {
       token: 'synthetic-token',
       apiBase: 'https://api.example.test',
       fetchImpl: baselineReleaseFetch(),
+      npmPublication: npmBaseline(fixture),
       date: '2026-12-04'
     });
-    const secondCandidate = plan.items[1];
+    const secondCandidate = plan.items[0];
     const packageJson = JSON.parse(gitShow(fixture.root, `${secondCandidate.candidateCommit}:package.json`));
     const changelog = gitShow(fixture.root, `${secondCandidate.candidateCommit}:CHANGELOG.md`);
 
     expect(packageJson.description).toBe('Source second source description');
-    expect(packageJson.version).toBe('1.0.2');
+    expect(plan.items).toHaveLength(1);
+    expect(packageJson.version).toBe('1.0.1');
     expect(changelog).toContain('- Source second changelog update.');
     expect(changelog).toContain('## [1.0.1] - 2026-12-04');
-    expect(changelog).toContain('## [1.0.2] - 2026-12-04');
   });
 
-  test('plans and packages a report-only commit under the explicit every-commit policy', async () => {
+  test('includes a report-only source in the single candidate for the unreleased range', async () => {
     const fixture = createGitFixture();
     const reportPath = 'docs/reports/maintenance-snapshot.md';
     const reportSubject = 'chore: refresh maintenance report';
@@ -304,11 +459,13 @@ describe('release candidate planning', () => {
 
     const plan = await release.buildReleasePlan({
       repoRoot: fixture.root, repository: 'owner/repo', token: 'synthetic-token',
-      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(), date: '2026-12-04'
+      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(), npmPublication: npmBaseline(fixture), date: '2026-12-04'
     });
-    const item = plan.items[2];
-    expect(plan.items.map((candidate: any) => candidate.sourceCommit)).toEqual([...fixture.sources, reportSource]);
-    expect(item.version).toBe('1.0.3');
+    const item = plan.items[0];
+    expect(plan.items).toHaveLength(1);
+    expect(plan.sourceCommits).toEqual([...fixture.sources, reportSource]);
+    expect(item.sourceCommit).toBe(reportSource);
+    expect(item.version).toBe('1.0.1');
     expect(gitShow(fixture.root, `${item.candidateCommit}:${reportPath}`)).toBe('# Routine maintenance snapshot\n');
     expect(gitShow(fixture.root, `${item.candidateCommit}:VERSION`).trim()).toBe(item.version);
     expect(JSON.parse(gitShow(fixture.root, `${item.candidateCommit}:package.json`)).version).toBe(item.version);
@@ -316,10 +473,8 @@ describe('release candidate planning', () => {
     expect(gitShow(fixture.root, `${item.candidateCommit}:CHANGELOG.md`)).toContain(reportSubject);
 
     const policy = fs.readFileSync(path.join(repositoryRoot, 'docs', 'GITHUB_RELEASE_AUTOMATION.md'), 'utf8');
-    const spec = fs.readFileSync(path.join(repositoryRoot, 'openspec', 'specs', 'ci-release-validation', 'spec.md'), 'utf8');
-    expect(policy).toMatch(/includes documentation-only, report-only, and routine maintenance commits/i);
-    expect(policy).toMatch(/does not classify releases by changed paths or commit subject/i);
-    expect(spec).toContain('Scenario: Documentation-only or report-only main commit');
+    expect(policy).toMatch(/entire unreleased range, including documentation-only, report-only, and routine maintenance commits/i);
+    expect(policy).toMatch(/creates one candidate at the newest source commit/i);
 
     const candidateRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-release-report-candidate-'));
     fixtures.push(candidateRoot);
@@ -350,12 +505,12 @@ describe('release candidate planning', () => {
     const fixture = createGitFixture();
     const first = await release.buildReleasePlan({
       repoRoot: fixture.root, repository: 'owner/repo', token: 'synthetic-token',
-      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(), date: '2026-12-04'
+      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(), npmPublication: npmBaseline(fixture), date: '2026-12-04'
     });
     git(fixture.root, ['push', 'origin', `${first.finalCandidate}:refs/heads/main`]);
     const resumed = await release.buildReleasePlan({
       repoRoot: fixture.root, repository: 'owner/repo', token: 'synthetic-token',
-      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(), date: '2026-12-04'
+      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(), npmPublication: npmBaseline(fixture), date: '2026-12-04'
     });
     expect(resumed.finalCandidate).toBe(first.finalCandidate);
     expect(resumed.items.map((item: any) => item.candidateCommit)).toEqual(first.items.map((item: any) => item.candidateCommit));
@@ -366,7 +521,7 @@ describe('release candidate planning', () => {
     git(fixture.root, ['tag', 'v1.0.1', fixture.sources[0]]);
     await expect(release.buildReleasePlan({
       repoRoot: fixture.root, repository: 'owner/repo', token: 'synthetic-token',
-      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(), date: '2026-12-04'
+      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(), npmPublication: npmBaseline(fixture), date: '2026-12-04'
     })).rejects.toThrow(/no release source metadata/);
   });
 });
@@ -496,7 +651,7 @@ describe('release publication safety', () => {
     const fixture = createGitFixture();
     const plan = await release.buildReleasePlan({
       repoRoot: fixture.root, repository: 'owner/repo', token: 'synthetic-token',
-      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(), date: '2026-12-04'
+      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(), npmPublication: npmBaseline(fixture), date: '2026-12-04'
     });
     const assetsRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-release-bad-provenance-'));
     fixtures.push(assetsRoot);
@@ -522,7 +677,7 @@ describe('release publication safety', () => {
     const fixture = createGitFixture();
     const plan = await release.buildReleasePlan({
       repoRoot: fixture.root, repository: 'owner/repo', token: 'synthetic-token',
-      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(), date: '2026-12-04'
+      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(), npmPublication: npmBaseline(fixture), date: '2026-12-04'
     });
     const before = git(fixture.root, ['ls-remote', 'origin', 'refs/heads/main']).split(/\s+/)[0];
     const fetchImpl = jest.fn();
@@ -539,7 +694,7 @@ describe('release publication safety', () => {
     const fixture = createGitFixture();
     const plan = await release.buildReleasePlan({
       repoRoot: fixture.root, repository: 'owner/repo', token: 'synthetic-token',
-      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(), date: '2026-12-04'
+      apiBase: 'https://api.example.test', fetchImpl: baselineReleaseFetch(), npmPublication: npmBaseline(fixture), date: '2026-12-04'
     });
     const assetsRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-release-race-'));
     fixtures.push(assetsRoot);

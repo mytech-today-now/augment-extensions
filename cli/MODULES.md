@@ -993,6 +993,27 @@ augx link domain-rules/design/color/themes/tokyo-night
 augx link domain-rules/docker
 ```
 
+### Kubernetes Guidance
+- **Module**: `domain-rules/kubernetes`
+- **Version**: 1.0.0
+- **Character Count**: ~41,003
+- **Description**: Project-agnostic guidance for Kubernetes APIs, workloads, networking, security, storage, validation, and operations, scoped to the consuming project's cluster versions and policies.
+- **Contents**:
+  - 01 api and manifest baselines
+  - 02 workload controllers and rollouts
+  - 03 health resources and disruptions
+  - 04 scheduling and scaling
+  - 05 services and networking
+  - 06 identity configuration and secrets
+  - 07 workload security and image trust
+  - 08 storage
+  - 09 validation observability and operations
+
+**Usage**:
+```bash
+augx link domain-rules/kubernetes
+```
+
 ### Marketing Standards
 - **Module**: `domain-rules/marketing`
 - **Version**: 1.0.0
@@ -1386,10 +1407,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 78
+- **Total Modules**: 79
 - **Coding Standards**: 41
-- **Domain Rules**: 27
+- **Domain Rules**: 28
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,186,846
+- **Total Character Count**: ~5,227,849

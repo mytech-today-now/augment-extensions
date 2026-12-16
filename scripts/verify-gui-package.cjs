@@ -15,6 +15,7 @@ const cordovaId = 'coding-standards/cordova';
 const sqlId = 'coding-standards/sql';
 const aiDevelopmentId = 'domain-rules/ai-development';
 const dockerId = 'domain-rules/docker';
+const kubernetesId = 'domain-rules/kubernetes';
 const pythonId = 'coding-standards/python';
 const pythonMlAiId = 'coding-standards/python-ml-ai';
 const angularId = 'coding-standards/angular';
@@ -29,7 +30,7 @@ const rId = 'coding-standards/r';
 const luaId = 'coding-standards/lua';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, dockerId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -143,6 +144,13 @@ async function verify(consumer, packageRoot) {
       const output = command(['search', query]).stdout;
       assert(output.includes(`Module: ${dockerId}`), `Packaged Docker search missed ${query}`);
       assert.strictEqual(output.split(`Module: ${dockerId}`).length - 1, 1, `Packaged Docker search returned duplicates for ${query}`);
+    });
+  }
+  for (const query of ['Kubernetes', 'KUBERNETES', 'k8s', 'K8', 'kubectl', 'kubernetes yaml', 'Deployment', 'NetworkPolicy', 'Helm', 'Kustomize', 'RBAC']) {
+    check(`search ${query}`, () => {
+      const output = command(['search', query]).stdout;
+      assert(output.includes(`Module: ${kubernetesId}`), `Packaged Kubernetes search missed ${query}`);
+      assert.strictEqual(output.split(`Module: ${kubernetesId}`).length - 1, 1, `Packaged Kubernetes search returned duplicates for ${query}`);
     });
   }
   check('F# search aliases remain independent from C#, Q#, and Fortran', () => {
@@ -1209,6 +1217,107 @@ async function verify(consumer, packageRoot) {
   command(['unlink', dockerId]);
   check('installed GUI unlinks Docker and repeated unlink keeps original sibling configuration', () => {
     assert.deepStrictEqual(read(), dockerBeforeGui);
+    assertDependenciesUnchanged();
+  });
+  const packagedKubernetes = discoverModules().find(module => module.fullName === kubernetesId);
+  const kubernetesBeforeGui = read();
+  check('installed Kubernetes module metadata, complete assets, exact count, validation, and CLI discovery survive packaging', () => {
+    assert(packagedKubernetes, 'Packaged Kubernetes module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedKubernetes.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(packagedKubernetes.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    const actualFiles = listModuleFiles(packagedKubernetes.path).sort();
+    assert.strictEqual(manifest.name, 'kubernetes');
+    assert.strictEqual(manifest.displayName, 'Kubernetes Guidance');
+    assert.strictEqual(manifest.type, 'domain-rules');
+    assert.strictEqual(manifest.augment.category, 'domain-rules');
+    assert.strictEqual(manifest.augment.autoLoad, false);
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual([...manifest.files].sort(), actualFiles, 'Packaged Kubernetes inventory differs from its manifest');
+    assert.deepStrictEqual([...metadata.files.rules].sort(), [...packagedKubernetes.rules].sort());
+    assert.deepStrictEqual([...metadata.files.examples].sort(), [...packagedKubernetes.examples].sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(packagedKubernetes.path), manifest.augment.characterCount);
+    assert(manifest.augment.characterCount < 50000, 'Kubernetes module exceeds the module character limit');
+    for (const file of manifest.files) assert(fs.statSync(path.join(packagedKubernetes.path, file)).isFile(), `Missing packaged Kubernetes file: ${file}`);
+    const assets = getGuiModuleAssets(packagedKubernetes);
+    for (const asset of ['README.md', 'rules/01-api-and-manifest-baselines.md',
+      'rules/09-validation-observability-and-operations.md', 'examples/README.md',
+      'examples/application.yaml', 'examples/network-policy.yaml']) {
+      assert(assets.includes(asset), `Packaged Kubernetes GUI does not expose ${asset}`);
+    }
+    assert(command(['validate', kubernetesId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', kubernetesId, 'README.md', '--format', 'text']).stdout.includes('# Kubernetes Guidance'));
+    assert(command(['show', kubernetesId, 'examples/application.yaml', '--format', 'text']).stdout.includes('PodDisruptionBudget'));
+    const curatedCatalog = fs.readFileSync(path.join(packageRoot, 'modules.md'), 'utf8');
+    assert.strictEqual(curatedCatalog.split(`- **Module**: \`${kubernetesId}\``).length - 1, 1);
+    assert(!kubernetesBeforeGui.modules.some(record => record.name === kubernetesId), 'Kubernetes was linked before GUI selection');
+    assertDependenciesUnchanged();
+  });
+  const kubernetesGuiLogStart = logs.length;
+  let kubernetesChoiceCount = 0;
+  await session([
+    { action: 'search' }, { searchTerm: 'k8s' }, { linkNow: false }, { viewDetails: true },
+    { moduleId: kubernetesId }, { asset: 'README.md' }, { asset: 'rules/02-workload-controllers-and-rollouts.md' },
+    { asset: 'rules/09-validation-observability-and-operations.md' }, { asset: 'examples/README.md' },
+    { asset: 'examples/application.yaml' }, { asset: 'examples/network-policy.yaml' },
+    { asset: 'manage' }, { selectedModules: [kubernetesId] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const selector = questions.find(question => question.name === 'selectedModules');
+    if (selector) kubernetesChoiceCount = selector.choices.filter(choice => choice.value === kubernetesId).length;
+  });
+  check('installed GUI searches and browses Kubernetes assets, then links without changing sibling configuration', () => {
+    const output = logs.slice(kubernetesGuiLogStart).join('\n');
+    assert.strictEqual(kubernetesChoiceCount, 1, 'Kubernetes is not a unique installed GUI selection');
+    for (const text of ['ID: ' + kubernetesId, '# Kubernetes Guidance', '# Workload Controllers and Rollouts',
+      '# Validation, Observability, and Operations', '# Kubernetes guidance examples', 'PodDisruptionBudget', 'NetworkPolicy']) {
+      assert(output.includes(text), `Installed Kubernetes GUI did not show ${text}`);
+    }
+    assert.strictEqual(read().modules.filter(record => record.name === kubernetesId).length, 1);
+    for (const existing of kubernetesBeforeGui.modules) {
+      assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing,
+        `Kubernetes GUI changed sibling module ${existing.name}`);
+    }
+    assert.deepStrictEqual(read().settings, kubernetesBeforeGui.settings);
+    assertDependenciesUnchanged();
+  });
+  const kubernetesAfterLink = read();
+  await session([
+    { action: 'search' }, { searchTerm: 'Kubernetes' }, { linkNow: true },
+    { selectedModules: [kubernetesId] }, { action: 'exit' }
+  ]);
+  check('installed GUI repeated Kubernetes linking remains singular and preserves siblings', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === kubernetesId).length, 1);
+    for (const existing of kubernetesBeforeGui.modules) {
+      assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing);
+    }
+    assert.deepStrictEqual(read().settings, kubernetesBeforeGui.settings);
+    assertDependenciesUnchanged();
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: kubernetesId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: false }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI cancellation keeps the Kubernetes link and siblings unchanged', () => {
+    assert.deepStrictEqual(read(), kubernetesAfterLink);
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: kubernetesId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  command(['link', kubernetesId]);
+  command(['link', kubernetesId]);
+  command(['unlink', kubernetesId]);
+  command(['unlink', kubernetesId]);
+  check('installed Kubernetes GUI and CLI unlink repeatedly and preserve original sibling configuration', () => {
+    assert.deepStrictEqual(read(), kubernetesBeforeGui);
     assertDependenciesUnchanged();
   });
   const packagedKotlin = discoverModules().find(module => module.fullName === kotlinId);

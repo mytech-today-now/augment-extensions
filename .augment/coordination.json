@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-16T16:10:38Z",
+  "lastUpdated": "2026-12-16T18:02:12Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -9229,6 +9229,41 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-uowc": {
+      "title": "Implement Kubernetes guidance module",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".gitattributes",
+        "augment-extensions/domain-rules/kubernetes/module.json",
+        "augment-extensions/domain-rules/kubernetes/metadata.json",
+        "augment-extensions/domain-rules/kubernetes/README.md",
+        "augment-extensions/domain-rules/kubernetes/CHANGELOG.md",
+        "augment-extensions/domain-rules/kubernetes/rules/01-api-and-manifest-baselines.md",
+        "augment-extensions/domain-rules/kubernetes/rules/02-workload-controllers-and-rollouts.md",
+        "augment-extensions/domain-rules/kubernetes/rules/03-health-resources-and-disruptions.md",
+        "augment-extensions/domain-rules/kubernetes/rules/04-scheduling-and-scaling.md",
+        "augment-extensions/domain-rules/kubernetes/rules/05-services-and-networking.md",
+        "augment-extensions/domain-rules/kubernetes/rules/06-identity-configuration-and-secrets.md",
+        "augment-extensions/domain-rules/kubernetes/rules/07-workload-security-and-image-trust.md",
+        "augment-extensions/domain-rules/kubernetes/rules/08-storage.md",
+        "augment-extensions/domain-rules/kubernetes/rules/09-validation-observability-and-operations.md",
+        "augment-extensions/domain-rules/kubernetes/examples/README.md",
+        "augment-extensions/domain-rules/kubernetes/examples/application.yaml",
+        "augment-extensions/domain-rules/kubernetes/examples/network-policy.yaml",
+        "tests/kubernetes-module.test.ts",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -11374,7 +11409,8 @@
         "bd-owd6",
         "bd-lvjw",
         "bd-m0po",
-        "bd-pnp9"
+        "bd-pnp9",
+        "bd-uowc"
       ],
       "governedBy": [
         "terminal-manager",
@@ -11400,7 +11436,8 @@
         "coding-standards/nextjs",
         "add-nodejs-coding-standards",
         "ci-release-validation",
-        "domain-rules/docker"
+        "domain-rules/docker",
+        "domain-rules/kubernetes"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -12457,7 +12494,8 @@
         "bd-2xyf",
         "bd-8aex",
         "bd-kigl",
-        "bd-pnp9"
+        "bd-pnp9",
+        "bd-uowc"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12529,11 +12567,13 @@
         "coordination-watch",
         "issue-20-export-ignore-validation",
         "mcp-stdio-environment-isolation",
-        "lifecycle-backup-restoration"
+        "lifecycle-backup-restoration",
+        "domain-rules/kubernetes"
       ],
       "rulesApplied": [
         "character-count-management.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "no-em-dash.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -13198,7 +13238,8 @@
         "bd-2xyf",
         "bd-8aex",
         "bd-kigl",
-        "bd-pnp9"
+        "bd-pnp9",
+        "bd-uowc"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13262,10 +13303,12 @@
         "coordination-watch",
         "issue-20-export-ignore-validation",
         "mcp-stdio-environment-isolation",
-        "lifecycle-backup-restoration"
+        "lifecycle-backup-restoration",
+        "domain-rules/kubernetes"
       ],
       "rulesApplied": [
-        "coordination-system.md"
+        "coordination-system.md",
+        "no-em-dash.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -14131,7 +14174,8 @@
         "bd-u969",
         "bd-ffxx",
         "bd-c9hu",
-        "bd-pnp9"
+        "bd-pnp9",
+        "bd-uowc"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14162,7 +14206,8 @@
         "coding-standards/vue",
         "coding-standards/nextjs",
         "add-nodejs-coding-standards",
-        "domain-rules/docker"
+        "domain-rules/docker",
+        "domain-rules/kubernetes"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -14214,7 +14259,8 @@
         "bd-u969",
         "bd-ffxx",
         "bd-c9hu",
-        "bd-pnp9"
+        "bd-pnp9",
+        "bd-uowc"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -14243,7 +14289,8 @@
         "coding-standards/vue",
         "coding-standards/nextjs",
         "add-nodejs-coding-standards",
-        "domain-rules/docker"
+        "domain-rules/docker",
+        "domain-rules/kubernetes"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -14744,7 +14791,8 @@
         "bd-owd6",
         "bd-u969",
         "bd-ffxx",
-        "bd-c9hu"
+        "bd-c9hu",
+        "bd-uowc"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -14762,7 +14810,8 @@
         "coding-standards/r",
         "coding-standards/lua",
         "coding-standards/vue",
-        "coding-standards/nextjs"
+        "coding-standards/nextjs",
+        "domain-rules/kubernetes"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -27941,6 +27990,176 @@
       ],
       "rulesApplied": [
         "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/module.json": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/metadata.json": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/README.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/CHANGELOG.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/rules/01-api-and-manifest-baselines.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/rules/02-workload-controllers-and-rollouts.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/rules/03-health-resources-and-disruptions.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/rules/04-scheduling-and-scaling.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/rules/05-services-and-networking.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/rules/06-identity-configuration-and-secrets.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/rules/07-workload-security-and-image-trust.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/rules/08-storage.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/rules/09-validation-observability-and-operations.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/examples/README.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/examples/application.yaml": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/examples/network-policy.yaml": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "tests/kubernetes-module.test.ts": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
         "no-em-dash.md"
       ]
     }

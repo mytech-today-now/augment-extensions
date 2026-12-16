@@ -29,4 +29,5 @@ augment-extensions/domain-rules/ai-development/** text eol=lf
 augment-extensions/domain-rules/sales/** text eol=lf
 augment-extensions/domain-rules/pricing/** text eol=lf
 augment-extensions/domain-rules/marketing/** text eol=lf
+augment-extensions/domain-rules/kubernetes/** text eol=lf
 skills/**/*.md text eol=lf

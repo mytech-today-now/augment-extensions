@@ -955,6 +955,26 @@ augx gui
 
 See the [Docker and Compose guide](augment-extensions/domain-rules/docker/README.md) for supported version boundaries and example prerequisites.
 
+### Kubernetes Guidance
+- **Module**: `domain-rules/kubernetes`
+- **Version**: 1.0.0
+- **Character Count**: ~41,003
+- **Description**: Project-agnostic guidance for Kubernetes APIs, workloads, networking, security, storage, validation, and operations, scoped to the consuming project's cluster versions and policies.
+- **Contents**:
+  - Nine focused rules for API and manifest baselines, controllers, rollouts, probes, resources, scheduling, scaling, networking, identity, security, storage, validation, and operations
+  - Static YAML examples for a Deployment, Service, service account, disruption budget, and NetworkPolicy
+  - Dated official Kubernetes, Helm, and Kustomize references with explicit cluster and tool boundaries
+
+**Usage**:
+```bash
+augx search Kubernetes
+augx show domain-rules/kubernetes
+augx link domain-rules/kubernetes
+augx gui
+```
+
+See the [Kubernetes guidance](augment-extensions/domain-rules/kubernetes/README.md) for version scope, examples, and validation limits.
+
 ### Model Context Protocol (MCP) Guidelines
 - **Module**: `domain-rules/mcp`
 - **Version**: 1.0.0

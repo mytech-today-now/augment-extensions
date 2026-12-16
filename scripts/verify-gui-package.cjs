@@ -14,6 +14,7 @@ const googleCloudId = 'coding-standards/google-cloud';
 const cordovaId = 'coding-standards/cordova';
 const sqlId = 'coding-standards/sql';
 const aiDevelopmentId = 'domain-rules/ai-development';
+const dockerId = 'domain-rules/docker';
 const pythonId = 'coding-standards/python';
 const pythonMlAiId = 'coding-standards/python-ml-ai';
 const angularId = 'coding-standards/angular';
@@ -28,7 +29,7 @@ const rId = 'coding-standards/r';
 const luaId = 'coding-standards/lua';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, dockerId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -136,6 +137,13 @@ async function verify(consumer, packageRoot) {
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
   for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], [kotlinId, kotlinId], ['Kotlin', kotlinId], ['KOTLIN', kotlinId], ['Kotlin Coding Standards', kotlinId], ['kotlin-standards', kotlinId], ['kotlin-lang', kotlinId], ['kotlin-language', kotlinId], ['kotlin-coroutines', kotlinId], ['kotlin-jvm', kotlinId], ['kotlin-android', kotlinId], ['kotlin-multiplatform', kotlinId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
+  }
+  for (const query of ['Docker', 'DOCKER', 'Dockerfile', 'Containerfile', 'containers', 'Docker Compose', 'docker-compose', 'compose.yaml', 'compose.yml']) {
+    check(`search ${query}`, () => {
+      const output = command(['search', query]).stdout;
+      assert(output.includes(`Module: ${dockerId}`), `Packaged Docker search missed ${query}`);
+      assert.strictEqual(output.split(`Module: ${dockerId}`).length - 1, 1, `Packaged Docker search returned duplicates for ${query}`);
+    });
   }
   check('F# search aliases remain independent from C#, Q#, and Fortran', () => {
     for (const query of ['F#', 'fsharp', 'F sharp', 'f-sharp']) {
@@ -1106,6 +1114,101 @@ async function verify(consumer, packageRoot) {
     assert.deepStrictEqual(read(), nextjsBeforeGui, 'Next.js GUI flow did not restore the original project config');
     assert.deepStrictEqual(read().modules, nextjsBeforeGui.modules);
     assert.strictEqual(read().settings.custom, true);
+    assertDependenciesUnchanged();
+  });
+  const packagedDocker = discoverModules().find(module => module.fullName === dockerId);
+  const dockerBeforeGui = read();
+  check('installed Docker module metadata, complete assets, exact count, validation, and CLI discovery survive packaging', () => {
+    assert(packagedDocker, 'Packaged Docker module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedDocker.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(packagedDocker.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    const actualFiles = listModuleFiles(packagedDocker.path).sort();
+    assert.strictEqual(manifest.name, 'docker');
+    assert.strictEqual(manifest.displayName, 'Docker and Compose Guidance');
+    assert.strictEqual(manifest.type, 'domain-rules');
+    assert.strictEqual(manifest.augment.autoLoad, false);
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual([...manifest.files].sort(), actualFiles, 'Packaged Docker inventory differs from its manifest');
+    assert.deepStrictEqual([...metadata.files.rules].sort(), [...packagedDocker.rules].sort());
+    assert.deepStrictEqual([...metadata.files.examples].sort(), [...packagedDocker.examples].sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(packagedDocker.path), manifest.augment.characterCount);
+    assert(manifest.augment.characterCount < 50000, 'Docker module exceeds the module character limit');
+    for (const file of manifest.files) assert(fs.statSync(path.join(packagedDocker.path, file)).isFile(), `Missing packaged Docker file: ${file}`);
+    const assets = getGuiModuleAssets(packagedDocker);
+    for (const asset of ['README.md', 'rules/01-baselines-and-dockerfiles.md', 'rules/05-compose-configuration-and-state.md',
+      'examples/README.md', 'examples/Dockerfile', 'examples/dockerignore.example', 'examples/compose.yaml']) {
+      assert(assets.includes(asset), `Packaged Docker GUI does not expose ${asset}`);
+    }
+    assert(command(['validate', dockerId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', dockerId, 'README.md', '--format', 'text']).stdout.includes('# Docker and Compose Guidance'));
+    assert(command(['show', dockerId, 'examples/Dockerfile', '--format', 'text']).stdout.includes('ENTRYPOINT ["node", "dist/server.js"]'));
+    const curatedCatalog = fs.readFileSync(path.join(packageRoot, 'modules.md'), 'utf8');
+    assert.strictEqual(curatedCatalog.split(`- **Module**: \`${dockerId}\``).length - 1, 1);
+    assert(!dockerBeforeGui.modules.some(record => record.name === dockerId), 'Docker was linked before GUI selection');
+    assertDependenciesUnchanged();
+  });
+  const dockerGuiLogStart = logs.length;
+  let dockerChoiceCount = 0;
+  await session([
+    { action: 'search' }, { searchTerm: 'Containerfile' }, { linkNow: false }, { viewDetails: true },
+    { moduleId: dockerId }, { asset: 'README.md' }, { asset: 'rules/03-image-trust-and-build-security.md' },
+    { asset: 'examples/Dockerfile' }, { asset: 'examples/dockerignore.example' }, { asset: 'examples/compose.yaml' },
+    { asset: 'manage' }, { selectedModules: [dockerId] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const selector = questions.find(question => question.name === 'selectedModules');
+    if (selector) dockerChoiceCount = selector.choices.filter(choice => choice.value === dockerId).length;
+  });
+  check('installed GUI searches, browses, selects, and links Docker while preserving sibling configuration', () => {
+    const output = logs.slice(dockerGuiLogStart).join('\n');
+    assert.strictEqual(dockerChoiceCount, 1, 'Docker is not a unique installed GUI selection');
+    for (const text of ['ID: ' + dockerId, '# Docker and Compose Guidance', '# Image Trust and Build Security',
+      'ENTRYPOINT ["node", "dist/server.js"]', '**/node_modules', 'service_healthy']) {
+      assert(output.includes(text), `Installed Docker GUI did not show ${text}`);
+    }
+    assert.strictEqual(read().modules.filter(record => record.name === dockerId).length, 1);
+    for (const existing of dockerBeforeGui.modules) {
+      assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing,
+        `Docker GUI changed sibling module ${existing.name}`);
+    }
+    assert.deepStrictEqual(read().settings, dockerBeforeGui.settings);
+    assertDependenciesUnchanged();
+  });
+  const dockerAfterLink = read();
+  await session([
+    { action: 'search' }, { searchTerm: 'docker-compose' }, { linkNow: true },
+    { selectedModules: [dockerId] }, { action: 'exit' }
+  ]);
+  check('installed GUI repeated Docker linking remains singular and preserves sibling modules', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === dockerId).length, 1);
+    for (const existing of dockerBeforeGui.modules) {
+      assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing);
+    }
+    assert.strictEqual(read().settings.custom, true);
+    assertDependenciesUnchanged();
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: dockerId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: false }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI cancellation leaves the Docker link and siblings unchanged', () => {
+    assert.deepStrictEqual(read(), dockerAfterLink);
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: dockerId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  command(['unlink', dockerId]);
+  command(['unlink', dockerId]);
+  check('installed GUI unlinks Docker and repeated unlink keeps original sibling configuration', () => {
+    assert.deepStrictEqual(read(), dockerBeforeGui);
     assertDependenciesUnchanged();
   });
   const packagedKotlin = discoverModules().find(module => module.fullName === kotlinId);

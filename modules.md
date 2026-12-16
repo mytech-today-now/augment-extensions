@@ -935,6 +935,26 @@ See the [AI Development guide](augment-extensions/domain-rules/ai-development/RE
 augx link domain-rules/database
 ```
 
+### Docker and Compose Guidance
+- **Module**: `domain-rules/docker`
+- **Version**: 1.0.0
+- **Character Count**: ~34,653
+- **Description**: Project-agnostic Dockerfile, image build, runtime security, process lifecycle, and Docker Compose guidance scoped to the consuming project's configured versions and platform.
+- **Contents**:
+  - Six focused rules for Dockerfile baselines, context and cache, image trust, runtime behavior, Compose state, validation, and operations
+  - Static Dockerfile, dockerignore, Compose, and development override examples
+  - Current official Docker documentation references and explicit daemon, registry, and platform limits
+
+**Usage**:
+```bash
+augx search Dockerfile
+augx show domain-rules/docker
+augx link domain-rules/docker
+augx gui
+```
+
+See the [Docker and Compose guide](augment-extensions/domain-rules/docker/README.md) for supported version boundaries and example prerequisites.
+
 ### Model Context Protocol (MCP) Guidelines
 - **Module**: `domain-rules/mcp`
 - **Version**: 1.0.0
@@ -1403,11 +1423,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 76
+- **Total Modules**: 77
 - **Coding Standards**: 41
-- **Domain Rules**: 25
+- **Domain Rules**: 26
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~7,090,984
+- **Total Character Count**: ~7,125,637

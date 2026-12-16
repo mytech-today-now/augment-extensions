@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-15T05:34:24.700Z",
+  "lastUpdated": "2026-12-16T16:10:38Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -9196,6 +9196,39 @@
         "tests/fixtures/cross-platform-e2e/goldens/windsurfrules"
       ],
       "dependencies": []
+    },
+    "bd-pnp9": {
+      "title": "Implement Docker container guidance module",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/domain-rules/docker/module.json",
+        "augment-extensions/domain-rules/docker/metadata.json",
+        "augment-extensions/domain-rules/docker/README.md",
+        "augment-extensions/domain-rules/docker/CHANGELOG.md",
+        "augment-extensions/domain-rules/docker/rules/01-baselines-and-dockerfiles.md",
+        "augment-extensions/domain-rules/docker/rules/02-build-context-cache-and-reproducibility.md",
+        "augment-extensions/domain-rules/docker/rules/03-image-trust-and-build-security.md",
+        "augment-extensions/domain-rules/docker/rules/04-process-runtime-and-health.md",
+        "augment-extensions/domain-rules/docker/rules/05-compose-configuration-and-state.md",
+        "augment-extensions/domain-rules/docker/rules/06-validation-and-operations.md",
+        "augment-extensions/domain-rules/docker/examples/Dockerfile",
+        "augment-extensions/domain-rules/docker/examples/dockerignore.example",
+        "augment-extensions/domain-rules/docker/examples/README.md",
+        "augment-extensions/domain-rules/docker/examples/compose.yaml",
+        "augment-extensions/domain-rules/docker/examples/compose.dev.yaml",
+        "tests/docker-module.test.ts",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -9264,7 +9297,8 @@
           "bd-gvb6",
           "bd-4jju",
           "bd-36ge",
-          "bd-d1s2"
+          "bd-d1s2",
+          "bd-pnp9"
         ]
       },
       "priority": "medium"
@@ -9296,7 +9330,8 @@
           "bd-4jju",
           "bd-36ge",
           "bd-wsjw",
-          "bd-d1s2"
+          "bd-d1s2",
+          "bd-pnp9"
         ]
       },
       "priority": "high"
@@ -9335,7 +9370,8 @@
           "bd-2875",
           "bd-4jju",
           "bd-wsjw",
-          "bd-d1s2"
+          "bd-d1s2",
+          "bd-pnp9"
         ]
       },
       "priority": "high"
@@ -11337,7 +11373,8 @@
         "bd-vhe3",
         "bd-owd6",
         "bd-lvjw",
-        "bd-m0po"
+        "bd-m0po",
+        "bd-pnp9"
       ],
       "governedBy": [
         "terminal-manager",
@@ -11362,7 +11399,8 @@
         "coding-standards/vue",
         "coding-standards/nextjs",
         "add-nodejs-coding-standards",
-        "ci-release-validation"
+        "ci-release-validation",
+        "domain-rules/docker"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -12418,7 +12456,8 @@
         "bd-m0po",
         "bd-2xyf",
         "bd-8aex",
-        "bd-kigl"
+        "bd-kigl",
+        "bd-pnp9"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13158,7 +13197,8 @@
         "bd-m0po",
         "bd-2xyf",
         "bd-8aex",
-        "bd-kigl"
+        "bd-kigl",
+        "bd-pnp9"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14090,7 +14130,8 @@
         "bd-lvjw",
         "bd-u969",
         "bd-ffxx",
-        "bd-c9hu"
+        "bd-c9hu",
+        "bd-pnp9"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14120,7 +14161,8 @@
         "coding-standards/lua",
         "coding-standards/vue",
         "coding-standards/nextjs",
-        "add-nodejs-coding-standards"
+        "add-nodejs-coding-standards",
+        "domain-rules/docker"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -14171,7 +14213,8 @@
         "bd-lvjw",
         "bd-u969",
         "bd-ffxx",
-        "bd-c9hu"
+        "bd-c9hu",
+        "bd-pnp9"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -14199,7 +14242,8 @@
         "coding-standards/lua",
         "coding-standards/vue",
         "coding-standards/nextjs",
-        "add-nodejs-coding-standards"
+        "add-nodejs-coding-standards",
+        "domain-rules/docker"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -27722,6 +27766,182 @@
         "no-em-dash.md",
         "augment-extensions-workflow.md",
         "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/module.json": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/metadata.json": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/README.md": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/CHANGELOG.md": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/rules/01-baselines-and-dockerfiles.md": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/rules/02-build-context-cache-and-reproducibility.md": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/rules/03-image-trust-and-build-security.md": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/rules/04-process-runtime-and-health.md": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/rules/05-compose-configuration-and-state.md": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/rules/06-validation-and-operations.md": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/examples/Dockerfile": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/examples/dockerignore.example": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/examples/README.md": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/examples/compose.yaml": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/examples/compose.dev.yaml": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "tests/docker-module.test.ts": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
       ]
     }
   }

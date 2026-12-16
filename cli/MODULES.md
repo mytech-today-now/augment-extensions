@@ -975,6 +975,24 @@ augx link domain-rules/design/color/themes/solarized-light
 augx link domain-rules/design/color/themes/tokyo-night
 ```
 
+### Docker and Compose Guidance
+- **Module**: `domain-rules/docker`
+- **Version**: 1.0.0
+- **Character Count**: ~34,653
+- **Description**: Project-agnostic guidance for Dockerfiles, image builds, runtime security, process lifecycle, and Docker Compose, scoped to the consuming project's configured versions and platform.
+- **Contents**:
+  - 01 baselines and dockerfiles
+  - 02 build context cache and reproducibility
+  - 03 image trust and build security
+  - 04 process runtime and health
+  - 05 compose configuration and state
+  - 06 validation and operations
+
+**Usage**:
+```bash
+augx link domain-rules/docker
+```
+
 ### Marketing Standards
 - **Module**: `domain-rules/marketing`
 - **Version**: 1.0.0
@@ -1368,10 +1386,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 77
+- **Total Modules**: 78
 - **Coding Standards**: 41
-- **Domain Rules**: 26
+- **Domain Rules**: 27
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,152,193
+- **Total Character Count**: ~5,186,846

@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "name": "terraform-standards",
+  "displayName": "Terraform Coding Standards",
+  "description": "Provider-neutral Terraform and HCL guidance for module design, versions, state and secrets, reviewed plans, safe refactoring, testing, and operations.",
+  "type": "coding-standards",
+  "tags": [
+    "terraform",
+    "hashicorp terraform",
+    "terraform-standards",
+    "terraform standards",
+    "hcl",
+    "hashicorp configuration language",
+    "terraform configuration language",
+    "infrastructure as code",
+    "terraform modules",
+    "terraform providers",
+    "terraform state",
+    "terraform testing",
+    "iac"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 43340,
+  "lastUpdated": "2026-12-16",
+  "files": {
+    "rules": [
+      "01-hcl-and-module-organization.md",
+      "02-versions-providers-and-modules.md",
+      "03-inputs-outputs-and-dependencies.md",
+      "04-state-secrets-and-environments.md",
+      "05-plan-review-and-safe-refactoring.md",
+      "06-validation-testing-and-operations.md"
+    ],
+    "examples": [
+      "README.md",
+      "module-interface/main.tf",
+      "module-interface/variables.tf",
+      "module-interface/outputs.tf",
+      "module-interface/example.tfvars"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "sources.md"
+    ]
+  }
+}

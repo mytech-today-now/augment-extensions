@@ -98,6 +98,13 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Scope**: Cross-language Google Cloud guidance for resource hierarchy, IAM, workload identity, API reliability, data protection, resilience, infrastructure changes, observability, and cost.
 - **Contents**: Six focused rules and static Terraform examples for scoped project IAM and private Cloud Storage. Google Cloud remains a platform capability with no programming-language mapping. GCS is a search alias, not a separate Storage-only module.
 
+### [Terraform Coding Standards](./terraform/spec.md)
+- **Module**: `augment-extensions/coding-standards/terraform/`
+- **Canonical ID**: `coding-standards/terraform`
+- **Version**: 1.0.0
+- **Scope**: Provider-neutral HCL and Terraform guidance for configuration, dependencies, state, safe change review, refactoring, testing, and operations.
+- **Contents**: Six focused rules, reviewed HashiCorp references, and static provider-free examples. Terraform is not a cloud provider or application programming language.
+
 ### [Apache Cordova Coding Standards](./cordova/spec.md)
 - **Module**: `augment-extensions/coding-standards/cordova/`
 - **Version**: 1.0.0

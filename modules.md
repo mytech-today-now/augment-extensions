@@ -505,6 +505,22 @@ augx gui
 
 Search SQL or a dialect name in the terminal manager. Linking this module supplies static language guidance and does not require or connect to a database.
 
+### Terraform Coding Standards
+- **Module**: `coding-standards/terraform`
+- **Version**: 1.0.0
+- **Character Count**: 43,340
+- **Description**: Provider-neutral Terraform and HCL guidance for module design, versions, state and secrets, reviewed plans, safe refactoring, testing, and operations.
+- **Contents**: Six focused rules, dated HashiCorp references, synchronized manifests, and static provider-free examples. Terraform is not a cloud provider or application programming language.
+
+Search Terraform, HashiCorp Terraform, HCL, or terraform-standards in `augx gui`. Automatic context recognizes .tf, .tfvars, .tf.json, and .tfvars.json paths when this module is linked. Ordinary JSON files do not identify Terraform. Browsing examples does not execute Terraform or contact a provider.
+
+**Usage**:
+
+```sh
+augx link coding-standards/terraform
+augx show coding-standards/terraform README.md
+```
+
 ### React Patterns
 - **Module**: `coding-standards/react`
 - **Version**: 1.0.0

@@ -11,6 +11,7 @@ const rustId = 'coding-standards/rust';
 const awsId = 'coding-standards/aws';
 const azureId = 'coding-standards/azure';
 const googleCloudId = 'coding-standards/google-cloud';
+const terraformId = 'coding-standards/terraform';
 const cordovaId = 'coding-standards/cordova';
 const sqlId = 'coding-standards/sql';
 const aiDevelopmentId = 'domain-rules/ai-development';
@@ -30,11 +31,11 @@ const rId = 'coding-standards/r';
 const luaId = 'coding-standards/lua';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
-  'coding-standards/django', 'coding-standards/fortran', fsharpId, 'coding-standards/go', googleCloudId,
+  'coding-standards/django', 'coding-standards/fortran', fsharpId, 'coding-standards/go', googleCloudId, terraformId,
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
   'coding-standards/js', 'coding-standards/nodejs', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', rId, 'coding-standards/react',
@@ -136,7 +137,7 @@ async function verify(consumer, packageRoot) {
   });
   const listed = check('recent canonical additions packaged and discoverable', () => JSON.parse(command(['list', '--json']).stdout));
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
-  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], [kotlinId, kotlinId], ['Kotlin', kotlinId], ['KOTLIN', kotlinId], ['Kotlin Coding Standards', kotlinId], ['kotlin-standards', kotlinId], ['kotlin-lang', kotlinId], ['kotlin-language', kotlinId], ['kotlin-coroutines', kotlinId], ['kotlin-jvm', kotlinId], ['kotlin-android', kotlinId], ['kotlin-multiplatform', kotlinId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
+  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], [kotlinId, kotlinId], ['Kotlin', kotlinId], ['KOTLIN', kotlinId], ['Kotlin Coding Standards', kotlinId], ['kotlin-standards', kotlinId], ['kotlin-lang', kotlinId], ['kotlin-language', kotlinId], ['kotlin-coroutines', kotlinId], ['kotlin-jvm', kotlinId], ['kotlin-android', kotlinId], ['kotlin-multiplatform', kotlinId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Terraform', terraformId], ['HashiCorp Terraform', terraformId], ['HCL', terraformId], ['terraform-standards', terraformId], ['coding-standards/terraform', terraformId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
   }
   for (const query of ['Docker', 'DOCKER', 'Dockerfile', 'Containerfile', 'containers', 'Docker Compose', 'docker-compose', 'compose.yaml', 'compose.yml']) {
@@ -610,6 +611,45 @@ async function verify(consumer, packageRoot) {
     assert(command(['show', googleCloudId, 'rules/02-authentication-and-api-reliability.md', '--format', 'text']).stdout.includes('Application Default Credentials'));
     assert(command(['show', googleCloudId, 'examples/iam/project-log-writer.tf', '--format', 'text']).stdout.includes('roles/logging.logWriter'));
     assert(command(['show', googleCloudId, 'examples/storage/private-object-ingest.tf', '--format', 'text']).stdout.includes('public_access_prevention'));
+  });
+  for (const query of ['Terraform', 'HashiCorp Terraform', 'HCL', 'terraform-standards', 'coding-standards/terraform']) {
+    check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(terraformId)));
+  }
+  check('installed Terraform metadata, static assets, and exact recursive count survive packaging', () => {
+    const terraform = discoverModules().find(module => module.fullName === terraformId);
+    assert(terraform, 'Packaged Terraform module is missing');
+    const manifest = JSON.parse(fs.readFileSync(path.join(terraform.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(terraform.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'terraform-standards');
+    assert.strictEqual(manifest.displayName, 'Terraform Coding Standards');
+    assert.strictEqual(manifest.type, 'coding-standards');
+    assert.strictEqual(manifest.language, undefined);
+    assert.strictEqual(manifest.augment.language, undefined);
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(terraform.path), manifest.augment.characterCount);
+    const packagedFiles = listModuleFiles(terraform.path).sort();
+    assert.deepStrictEqual(manifest.files.slice().sort(), packagedFiles, 'Packaged Terraform manifest inventory is incomplete');
+    for (const file of manifest.files) assert(fs.statSync(path.join(terraform.path, file)).isFile(), `Unshipped Terraform file: ${file}`);
+    const assets = getGuiModuleAssets(terraform);
+    const declaredBrowseAssets = manifest.files.filter(file => file === 'README.md'
+      || /^(rules|examples|templates|schemas|scripts)\//.test(file)
+      || file === 'runtime/contracts.d.ts').sort();
+    assert.deepStrictEqual(assets, declaredBrowseAssets, 'Packaged Terraform GUI assets differ from its full manifest inventory');
+    for (const asset of ['README.md', 'rules/01-hcl-and-module-organization.md',
+      'rules/06-validation-testing-and-operations.md', 'examples/README.md',
+      'examples/module-interface/main.tf', 'examples/module-interface/example.tfvars']) {
+      assert(assets.includes(asset), `Missing packaged Terraform GUI asset ${asset}`);
+    }
+    assert(command(['validate', terraformId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', terraformId, 'README.md', '--format', 'text']).stdout.includes('# Terraform Coding Standards'));
+    assert(command(['show', terraformId, 'rules/04-state-secrets-and-environments.md', '--format', 'text']).stdout.includes('Assign state ownership'));
+    assert(command(['show', terraformId, 'examples/module-interface/main.tf', '--format', 'text']).stdout.includes('required_version'));
   });
   for (const query of [
     'ai-development', 'AI Development', 'RAG', 'retrieval-augmented-generation',
@@ -2047,6 +2087,42 @@ async function verify(consumer, packageRoot) {
       assert(logs.join('\n').includes(text), `Missing installed Google Cloud GUI text: ${text}`);
     }
   });
+  const terraformConfigBeforeGui = fs.readFileSync(config, 'utf8');
+  const modulesBeforeTerraformGui = read().modules;
+  const terraformWasLinked = modulesBeforeTerraformGui.some(record => record.name === terraformId);
+  if (terraformWasLinked) command(['unlink', terraformId]);
+  const unrelatedLinksBeforeTerraformGui = read().modules;
+  const terraformModule = discoverModules().find(module => module.fullName === terraformId);
+  assert(terraformModule, 'Packaged Terraform module is unavailable to GUI browsing');
+  const terraformAssets = getGuiModuleAssets(terraformModule);
+  const terraformGuiLogStart = logs.length;
+  await session([
+    { action: 'search' }, { searchTerm: 'Terraform' }, { linkNow: false }, { viewDetails: false },
+    { action: 'search' }, { searchTerm: 'HashiCorp Terraform' }, { linkNow: false }, { viewDetails: false },
+    { action: 'search' }, { searchTerm: 'terraform-standards' }, { linkNow: false }, { viewDetails: false },
+    { action: 'search' }, { searchTerm: 'HCL' }, { linkNow: false }, { viewDetails: true }, { moduleId: terraformId },
+    ...terraformAssets.map(asset => ({ asset })),
+    { asset: 'manage' }, { selectedModules: [terraformId] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [terraformId] }, { confirm: true },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed Terraform GUI searches aliases, browses every static asset, and safely preserves project links', () => {
+    const output = logs.slice(terraformGuiLogStart).join('\n');
+    assert.deepStrictEqual(read().modules, unrelatedLinksBeforeTerraformGui);
+    assert(read().settings.custom);
+    for (const text of ['Manifest name: terraform-standards', 'Linked version: 1.0.0', 'Linked version: (not linked)',
+      '# Terraform Coding Standards', 'Assign state ownership', 'required_version', 'service_name = "sample-service"', 'Cancelled.']) {
+      assert(output.includes(text), `Missing installed Terraform GUI content: ${text}`);
+    }
+    assert(!fs.existsSync(path.join(consumer, '.terraform')));
+    assertDependenciesUnchanged();
+  });
+  fs.writeFileSync(config, terraformConfigBeforeGui);
+  check('installed Terraform GUI fixture restores its exact starting configuration for following checks', () => {
+    assert.strictEqual(fs.readFileSync(config, 'utf8'), terraformConfigBeforeGui);
+  });
   command(['link', googleCloudId]);
   check('installed Google Cloud CLI link and linked listing preserve unrelated records', () => {
     assert.strictEqual(read().modules.filter(record => record.name === googleCloudId).length, 1);
@@ -2068,6 +2144,7 @@ async function verify(consumer, packageRoot) {
   });
   command(['link', awsId]);
   command(['link', googleCloudId]);
+  command(['link', terraformId]);
   const { refreshContextForHost } = require(path.join(packageRoot, 'cli/dist/lib/context-refresh.js'));
   const automaticContextCases = [
     ['coding-standards/cpp', 'Review src/engine.cpp resource ownership.'],
@@ -2088,10 +2165,15 @@ async function verify(consumer, packageRoot) {
     [awsId, 'Review AWS IAM role permissions and SDK retry behavior.'],
     [googleCloudId, 'Review Google Cloud project IAM and workload identity federation.'],
     ['coding-standards/spring', 'Review Spring Boot transaction tests.'],
-    ['coding-standards/swift', 'Review src/Actor.swift concurrency isolation.']
+    ['coding-standards/swift', 'Review src/Actor.swift concurrency isolation.'],
+    [terraformId, 'Review infra/main.tf'],
+    [terraformId, 'Review infra/staging.tfvars'],
+    [terraformId, 'Review infra/main.tf.json'],
+    [terraformId, 'Review infra/staging.tfvars.json'],
+    [terraformId, 'Review the HCL module interface.']
   ];
-  for (const [id, prompt] of automaticContextCases) {
-    const sessionId = `installed-${id}`;
+  for (const [id, prompt, suffix] of automaticContextCases) {
+    const sessionId = `installed-${id}-${suffix || prompt.replace(/[^a-z0-9]+/gi, '-')}`;
     const refreshOptions = { stateDirectory: path.join(consumer, '.context-refresh-state'), maxChars: 250000 };
     const selected = refreshContextForHost('codex', {
       session_id: sessionId, cwd: consumer, hook_event_name: 'UserPromptSubmit', prompt
@@ -2102,6 +2184,13 @@ async function verify(consumer, packageRoot) {
     }, refreshOptions);
     check(`installed automatic context restores ${id} after compaction`, () => assert(restored.modules.some(module => module.id === id), `Compaction context omitted ${id}`));
   }
+  const genericJsonContext = refreshContextForHost('codex', {
+    session_id: 'installed-generic-json-without-terraform', cwd: consumer,
+    hook_event_name: 'UserPromptSubmit', prompt: 'Review infra/config.json'
+  }, { stateDirectory: path.join(consumer, '.context-refresh-state'), maxChars: 250000 });
+  check('installed generic JSON paths do not select Terraform automatically', () => {
+    assert(!genericJsonContext.modules.some(module => module.id === terraformId));
+  });
   assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');
   console.log(JSON.stringify({ node: process.version, consumer, checks }));
 }

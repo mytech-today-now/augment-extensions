@@ -723,6 +723,24 @@ augx link coding-standards/sql
 augx link coding-standards/swift
 ```
 
+### Terraform Coding Standards
+- **Module**: `coding-standards/terraform`
+- **Version**: 1.0.0
+- **Character Count**: ~43,340
+- **Description**: Provider-neutral Terraform and HCL guidance for module design, versions, state and secrets, reviewed plans, safe refactoring, testing, and operations.
+- **Contents**:
+  - 01 hcl and module organization
+  - 02 versions providers and modules
+  - 03 inputs outputs and dependencies
+  - 04 state secrets and environments
+  - 05 plan review and safe refactoring
+  - 06 validation testing and operations
+
+**Usage**:
+```bash
+augx link coding-standards/terraform
+```
+
 ### TypeScript Standards
 - **Module**: `coding-standards/typescript`
 - **Version**: 2.1.0
@@ -1407,10 +1425,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 79
-- **Coding Standards**: 41
+- **Total Modules**: 80
+- **Coding Standards**: 42
 - **Domain Rules**: 28
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,227,849
+- **Total Character Count**: ~5,271,189

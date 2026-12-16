@@ -141,6 +141,7 @@ const EXTENSION_TERMS: Record<string, string[]> = {
   '.js': ['javascript'], '.jsx': ['javascript', 'react'], '.lua': ['lua'], '.md': ['markdown'],
   '.php': ['php'], '.py': ['python'], '.q': ['q'], '.scss': ['css'], '.sh': ['bash'],
   '.r': ['r-language', 'base-r', 'r-programming'], '.rs': ['rust'], '.sql': ['sql', 'database'], '.swift': ['swift'], '.ts': ['typescript'], '.tsx': ['typescript', 'react'],
+  '.tf': ['terraform', 'hcl'], '.tfvars': ['terraform', 'hcl'],
   '.vue': ['javascript', 'vue'], '.yaml': ['yaml'], '.yml': ['yaml'],
 };
 
@@ -174,8 +175,12 @@ function promptTerms(prompt: string): Set<string> {
 
   const paths = prompt.match(/(?:[A-Za-z]:)?(?:[\\/]|[A-Za-z0-9_.@+-]+[\\/])+[A-Za-z0-9_.@+-]+(?:\.[A-Za-z0-9]+)?/g) ?? [];
   for (const filePath of paths) {
+    const normalizedPath = filePath.toLowerCase();
+    const terraformJsonSuffix = normalizedPath.endsWith('.tf.json') || normalizedPath.endsWith('.tfvars.json');
     const extension = path.extname(filePath);
-    const termsForExtension = extension === '.C' ? ['cpp'] : EXTENSION_TERMS[extension.toLowerCase()];
+    const termsForExtension = terraformJsonSuffix
+      ? ['terraform', 'hcl']
+      : extension === '.C' ? ['cpp'] : EXTENSION_TERMS[extension.toLowerCase()];
     for (const term of termsForExtension ?? []) terms.add(term);
   }
   return terms;

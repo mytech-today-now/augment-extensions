@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-16T18:02:12Z",
+  "lastUpdated": "2026-12-16T20:31:27Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -3325,6 +3325,55 @@
         "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/design.md",
         "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/tasks.md",
         "openspec/specs/lifecycle-backup-restoration/spec.md"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/terraform": {
+      "path": "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-tflq"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/commands/__tests__/terraform-module.integration.test.ts",
+        "tests/automatic-module-context.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/specs/coding-standards/terraform/spec.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/specs/automatic-module-context/spec.md",
+        "augment-extensions/coding-standards/terraform/module.json",
+        "augment-extensions/coding-standards/terraform/metadata.json",
+        "augment-extensions/coding-standards/terraform/README.md",
+        "augment-extensions/coding-standards/terraform/CHANGELOG.md",
+        "augment-extensions/coding-standards/terraform/sources.md",
+        "augment-extensions/coding-standards/terraform/rules/01-hcl-and-module-organization.md",
+        "augment-extensions/coding-standards/terraform/rules/02-versions-providers-and-modules.md",
+        "augment-extensions/coding-standards/terraform/rules/03-inputs-outputs-and-dependencies.md",
+        "augment-extensions/coding-standards/terraform/rules/04-state-secrets-and-environments.md",
+        "augment-extensions/coding-standards/terraform/rules/05-plan-review-and-safe-refactoring.md",
+        "augment-extensions/coding-standards/terraform/rules/06-validation-testing-and-operations.md",
+        "augment-extensions/coding-standards/terraform/examples/README.md",
+        "augment-extensions/coding-standards/terraform/examples/module-interface/main.tf",
+        "augment-extensions/coding-standards/terraform/examples/module-interface/variables.tf",
+        "augment-extensions/coding-standards/terraform/examples/module-interface/outputs.tf",
+        "augment-extensions/coding-standards/terraform/examples/module-interface/example.tfvars",
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/specs/coding-standards/terraform/spec.md"
       ],
       "dependencies": []
     }
@@ -9262,6 +9311,55 @@
         "scripts/verify-gui-package.cjs",
         ".augment/coordination.json",
         ".beads/issues.jsonl"
+      ],
+      "dependencies": []
+    },
+    "bd-tflq": {
+      "title": "Implement Terraform coding standards module",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/terraform"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/commands/__tests__/terraform-module.integration.test.ts",
+        "tests/automatic-module-context.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/specs/coding-standards/terraform/spec.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/specs/automatic-module-context/spec.md",
+        "augment-extensions/coding-standards/terraform/module.json",
+        "augment-extensions/coding-standards/terraform/metadata.json",
+        "augment-extensions/coding-standards/terraform/README.md",
+        "augment-extensions/coding-standards/terraform/CHANGELOG.md",
+        "augment-extensions/coding-standards/terraform/sources.md",
+        "augment-extensions/coding-standards/terraform/rules/01-hcl-and-module-organization.md",
+        "augment-extensions/coding-standards/terraform/rules/02-versions-providers-and-modules.md",
+        "augment-extensions/coding-standards/terraform/rules/03-inputs-outputs-and-dependencies.md",
+        "augment-extensions/coding-standards/terraform/rules/04-state-secrets-and-environments.md",
+        "augment-extensions/coding-standards/terraform/rules/05-plan-review-and-safe-refactoring.md",
+        "augment-extensions/coding-standards/terraform/rules/06-validation-testing-and-operations.md",
+        "augment-extensions/coding-standards/terraform/examples/README.md",
+        "augment-extensions/coding-standards/terraform/examples/module-interface/main.tf",
+        "augment-extensions/coding-standards/terraform/examples/module-interface/variables.tf",
+        "augment-extensions/coding-standards/terraform/examples/module-interface/outputs.tf",
+        "augment-extensions/coding-standards/terraform/examples/module-interface/example.tfvars",
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/specs/coding-standards/terraform/spec.md"
       ],
       "dependencies": []
     }

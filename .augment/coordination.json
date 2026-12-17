@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-16T20:31:27Z",
+  "lastUpdated": "2026-12-17T03:43:31.191Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -256,7 +256,8 @@
         "bd-vkik",
         "bd-vhe3",
         "bd-owd6",
-        "bd-dhqc"
+        "bd-dhqc",
+        "bd-6oiq"
       ],
       "relatedRules": [
         "module-development.md",
@@ -524,7 +525,35 @@
         "openspec/specs/coding-standards/nextjs/spec.md",
         "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/terminal-manager/spec.md",
         "tests/unit/commands/module-management.test.ts",
-        "tests/unit/utils/extensions-config.test.ts"
+        "tests/unit/utils/extensions-config.test.ts",
+        "cli/src/commands/__tests__/graphql-module.integration.test.ts",
+        "openspec/specs/coding-standards/graphql/spec.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/specs/coding-standards/graphql/spec.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/specs/terminal-manager/spec.md",
+        "augment-extensions/coding-standards/graphql/CHANGELOG.md",
+        "augment-extensions/coding-standards/graphql/README.md",
+        "augment-extensions/coding-standards/graphql/VERSION",
+        "augment-extensions/coding-standards/graphql/examples/README.md",
+        "augment-extensions/coding-standards/graphql/examples/operations.graphql",
+        "augment-extensions/coding-standards/graphql/examples/resolver-boundaries.ts",
+        "augment-extensions/coding-standards/graphql/examples/schema.graphql",
+        "augment-extensions/coding-standards/graphql/examples/testing-matrix.md",
+        "augment-extensions/coding-standards/graphql/metadata.json",
+        "augment-extensions/coding-standards/graphql/module.json",
+        "augment-extensions/coding-standards/graphql/rules/01-schema-and-type-system.md",
+        "augment-extensions/coding-standards/graphql/rules/02-operations-and-input-contracts.md",
+        "augment-extensions/coding-standards/graphql/rules/03-pagination-filtering-and-sorting.md",
+        "augment-extensions/coding-standards/graphql/rules/04-resolvers-context-and-data-access.md",
+        "augment-extensions/coding-standards/graphql/rules/05-errors-and-null-propagation.md",
+        "augment-extensions/coding-standards/graphql/rules/06-execution-limits-and-security.md",
+        "augment-extensions/coding-standards/graphql/rules/07-compatibility-and-schema-evolution.md",
+        "augment-extensions/coding-standards/graphql/rules/08-http-subscriptions-and-transports.md",
+        "augment-extensions/coding-standards/graphql/rules/09-testing-and-observability.md",
+        "augment-extensions/coding-standards/graphql/sources.md"
       ],
       "dependencies": []
     },
@@ -3374,6 +3403,59 @@
         "augment-extensions/coding-standards/terraform/examples/module-interface/example.tfvars",
         "openspec/specs/automatic-module-context/spec.md",
         "openspec/specs/coding-standards/terraform/spec.md"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/graphql": {
+      "path": "openspec/specs/coding-standards/graphql/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-6oiq"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/graphql-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/graphql/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/specs/coding-standards/graphql/spec.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/specs/terminal-manager/spec.md",
+        "augment-extensions/coding-standards/graphql/CHANGELOG.md",
+        "augment-extensions/coding-standards/graphql/README.md",
+        "augment-extensions/coding-standards/graphql/VERSION",
+        "augment-extensions/coding-standards/graphql/examples/README.md",
+        "augment-extensions/coding-standards/graphql/examples/operations.graphql",
+        "augment-extensions/coding-standards/graphql/examples/resolver-boundaries.ts",
+        "augment-extensions/coding-standards/graphql/examples/schema.graphql",
+        "augment-extensions/coding-standards/graphql/examples/testing-matrix.md",
+        "augment-extensions/coding-standards/graphql/metadata.json",
+        "augment-extensions/coding-standards/graphql/module.json",
+        "augment-extensions/coding-standards/graphql/rules/01-schema-and-type-system.md",
+        "augment-extensions/coding-standards/graphql/rules/02-operations-and-input-contracts.md",
+        "augment-extensions/coding-standards/graphql/rules/03-pagination-filtering-and-sorting.md",
+        "augment-extensions/coding-standards/graphql/rules/04-resolvers-context-and-data-access.md",
+        "augment-extensions/coding-standards/graphql/rules/05-errors-and-null-propagation.md",
+        "augment-extensions/coding-standards/graphql/rules/06-execution-limits-and-security.md",
+        "augment-extensions/coding-standards/graphql/rules/07-compatibility-and-schema-evolution.md",
+        "augment-extensions/coding-standards/graphql/rules/08-http-subscriptions-and-transports.md",
+        "augment-extensions/coding-standards/graphql/rules/09-testing-and-observability.md",
+        "augment-extensions/coding-standards/graphql/sources.md"
       ],
       "dependencies": []
     }
@@ -9362,6 +9444,60 @@
         "openspec/specs/coding-standards/terraform/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-6oiq": {
+      "title": "Implement GraphQL coding standards module",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/graphql",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/graphql-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/graphql/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/specs/coding-standards/graphql/spec.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/specs/terminal-manager/spec.md",
+        "augment-extensions/coding-standards/graphql/CHANGELOG.md",
+        "augment-extensions/coding-standards/graphql/README.md",
+        "augment-extensions/coding-standards/graphql/VERSION",
+        "augment-extensions/coding-standards/graphql/examples/README.md",
+        "augment-extensions/coding-standards/graphql/examples/operations.graphql",
+        "augment-extensions/coding-standards/graphql/examples/resolver-boundaries.ts",
+        "augment-extensions/coding-standards/graphql/examples/schema.graphql",
+        "augment-extensions/coding-standards/graphql/examples/testing-matrix.md",
+        "augment-extensions/coding-standards/graphql/metadata.json",
+        "augment-extensions/coding-standards/graphql/module.json",
+        "augment-extensions/coding-standards/graphql/rules/01-schema-and-type-system.md",
+        "augment-extensions/coding-standards/graphql/rules/02-operations-and-input-contracts.md",
+        "augment-extensions/coding-standards/graphql/rules/03-pagination-filtering-and-sorting.md",
+        "augment-extensions/coding-standards/graphql/rules/04-resolvers-context-and-data-access.md",
+        "augment-extensions/coding-standards/graphql/rules/05-errors-and-null-propagation.md",
+        "augment-extensions/coding-standards/graphql/rules/06-execution-limits-and-security.md",
+        "augment-extensions/coding-standards/graphql/rules/07-compatibility-and-schema-evolution.md",
+        "augment-extensions/coding-standards/graphql/rules/08-http-subscriptions-and-transports.md",
+        "augment-extensions/coding-standards/graphql/rules/09-testing-and-observability.md",
+        "augment-extensions/coding-standards/graphql/sources.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -11153,7 +11289,8 @@
         "bd-vkik",
         "bd-vhe3",
         "bd-owd6",
-        "bd-lvjw"
+        "bd-lvjw",
+        "bd-6oiq"
       ],
       "governedBy": [
         "terminal-manager",
@@ -11172,13 +11309,16 @@
         "coding-standards/kotlin",
         "coding-standards/vue",
         "coding-standards/nextjs",
-        "add-nodejs-coding-standards"
+        "add-nodejs-coding-standards",
+        "coding-standards/graphql"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "character-count-management.md"
       ]
     },
     "cli/src/commands/__tests__/gui-repo-filtering.test.ts": {
@@ -11508,7 +11648,8 @@
         "bd-lvjw",
         "bd-m0po",
         "bd-pnp9",
-        "bd-uowc"
+        "bd-uowc",
+        "bd-6oiq"
       ],
       "governedBy": [
         "terminal-manager",
@@ -11535,11 +11676,15 @@
         "add-nodejs-coding-standards",
         "ci-release-validation",
         "domain-rules/docker",
-        "domain-rules/kubernetes"
+        "domain-rules/kubernetes",
+        "coding-standards/graphql"
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "tests/decision-bridge.test.ts": {
@@ -12593,7 +12738,8 @@
         "bd-8aex",
         "bd-kigl",
         "bd-pnp9",
-        "bd-uowc"
+        "bd-uowc",
+        "bd-6oiq"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12666,12 +12812,14 @@
         "issue-20-export-ignore-validation",
         "mcp-stdio-environment-isolation",
         "lifecycle-backup-restoration",
-        "domain-rules/kubernetes"
+        "domain-rules/kubernetes",
+        "coding-standards/graphql"
       ],
       "rulesApplied": [
         "character-count-management.md",
         "coordination-system.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "module-development.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -13337,7 +13485,8 @@
         "bd-8aex",
         "bd-kigl",
         "bd-pnp9",
-        "bd-uowc"
+        "bd-uowc",
+        "bd-6oiq"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13402,11 +13551,14 @@
         "issue-20-export-ignore-validation",
         "mcp-stdio-environment-isolation",
         "lifecycle-backup-restoration",
-        "domain-rules/kubernetes"
+        "domain-rules/kubernetes",
+        "coding-standards/graphql"
       ],
       "rulesApplied": [
         "coordination-system.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "module-development.md",
+        "character-count-management.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -13467,7 +13619,8 @@
         "bd-u969",
         "bd-c9hu",
         "bd-4stf",
-        "bd-8aex"
+        "bd-8aex",
+        "bd-6oiq"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -13496,14 +13649,16 @@
         "coding-standards/assembly",
         "require-secure-remote-mcp-http",
         "add-nodejs-coding-standards",
-        "beads-init-readiness"
+        "beads-init-readiness",
+        "coding-standards/graphql"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
         "coordination-system.md",
-        "module-development.md"
+        "module-development.md",
+        "character-count-management.md"
       ]
     },
     "augment-extensions/visual-design/metadata.json": {
@@ -14273,7 +14428,8 @@
         "bd-ffxx",
         "bd-c9hu",
         "bd-pnp9",
-        "bd-uowc"
+        "bd-uowc",
+        "bd-6oiq"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14305,13 +14461,16 @@
         "coding-standards/nextjs",
         "add-nodejs-coding-standards",
         "domain-rules/docker",
-        "domain-rules/kubernetes"
+        "domain-rules/kubernetes",
+        "coding-standards/graphql"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "module-development.md"
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "cli/MODULES.md": {
@@ -14358,7 +14517,8 @@
         "bd-ffxx",
         "bd-c9hu",
         "bd-pnp9",
-        "bd-uowc"
+        "bd-uowc",
+        "bd-6oiq"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -14388,13 +14548,16 @@
         "coding-standards/nextjs",
         "add-nodejs-coding-standards",
         "domain-rules/docker",
-        "domain-rules/kubernetes"
+        "domain-rules/kubernetes",
+        "coding-standards/graphql"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "module-development.md"
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/workflows/agent-engineering/examples/contracts.cjs": {
@@ -14890,7 +15053,8 @@
         "bd-u969",
         "bd-ffxx",
         "bd-c9hu",
-        "bd-uowc"
+        "bd-uowc",
+        "bd-6oiq"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -14909,7 +15073,8 @@
         "coding-standards/lua",
         "coding-standards/vue",
         "coding-standards/nextjs",
-        "domain-rules/kubernetes"
+        "domain-rules/kubernetes",
+        "coding-standards/graphql"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -15819,7 +15984,8 @@
         "bd-vkik",
         "bd-vhe3",
         "bd-owd6",
-        "bd-lvjw"
+        "bd-lvjw",
+        "bd-6oiq"
       ],
       "governedBy": [
         "terminal-manager",
@@ -15841,13 +16007,16 @@
         "coding-standards/lua",
         "coding-standards/vue",
         "coding-standards/nextjs",
-        "add-nodejs-coding-standards"
+        "add-nodejs-coding-standards",
+        "coding-standards/graphql"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "character-count-management.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -28259,6 +28428,432 @@
       ],
       "rulesApplied": [
         "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/__tests__/graphql-module.integration.test.ts": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/graphql/spec.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/design.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/proposal.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/tasks.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/specs/coding-standards/graphql/spec.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/CHANGELOG.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/README.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/VERSION": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/examples/README.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/examples/operations.graphql": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/examples/resolver-boundaries.ts": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/examples/schema.graphql": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/examples/testing-matrix.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/metadata.json": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/module.json": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/rules/01-schema-and-type-system.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/rules/02-operations-and-input-contracts.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/rules/03-pagination-filtering-and-sorting.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/rules/04-resolvers-context-and-data-access.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/rules/05-errors-and-null-propagation.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/rules/06-execution-limits-and-security.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/rules/07-compatibility-and-schema-evolution.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/rules/08-http-subscriptions-and-transports.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/rules/09-testing-and-observability.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/sources.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     }
   }

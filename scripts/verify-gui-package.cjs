@@ -11,6 +11,7 @@ const rustId = 'coding-standards/rust';
 const awsId = 'coding-standards/aws';
 const azureId = 'coding-standards/azure';
 const googleCloudId = 'coding-standards/google-cloud';
+const graphqlId = 'coding-standards/graphql';
 const terraformId = 'coding-standards/terraform';
 const cordovaId = 'coding-standards/cordova';
 const sqlId = 'coding-standards/sql';
@@ -31,7 +32,7 @@ const rId = 'coding-standards/r';
 const luaId = 'coding-standards/lua';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -39,7 +40,7 @@ const requestedCodingStandards = [
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
   'coding-standards/js', 'coding-standards/nodejs', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', rId, 'coding-standards/react',
-  rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, vueId, nextjsId, assemblyId
+  rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, vueId, nextjsId, assemblyId, graphqlId
 ];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
@@ -69,6 +70,10 @@ function listModuleFiles(root, current = root) {
     if (entry.isDirectory()) return listModuleFiles(root, entryPath);
     return [path.relative(root, entryPath).split(path.sep).join('/')];
   });
+}
+
+function compactText(value) {
+  return value.replace(/[\s·]+/g, '');
 }
 
 function resolveNpmCli() {
@@ -137,9 +142,18 @@ async function verify(consumer, packageRoot) {
   });
   const listed = check('recent canonical additions packaged and discoverable', () => JSON.parse(command(['list', '--json']).stdout));
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
-  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], [kotlinId, kotlinId], ['Kotlin', kotlinId], ['KOTLIN', kotlinId], ['Kotlin Coding Standards', kotlinId], ['kotlin-standards', kotlinId], ['kotlin-lang', kotlinId], ['kotlin-language', kotlinId], ['kotlin-coroutines', kotlinId], ['kotlin-jvm', kotlinId], ['kotlin-android', kotlinId], ['kotlin-multiplatform', kotlinId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Terraform', terraformId], ['HashiCorp Terraform', terraformId], ['HCL', terraformId], ['terraform-standards', terraformId], ['coding-standards/terraform', terraformId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
+  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], [kotlinId, kotlinId], ['Kotlin', kotlinId], ['KOTLIN', kotlinId], ['Kotlin Coding Standards', kotlinId], ['kotlin-standards', kotlinId], ['kotlin-lang', kotlinId], ['kotlin-language', kotlinId], ['kotlin-coroutines', kotlinId], ['kotlin-jvm', kotlinId], ['kotlin-android', kotlinId], ['kotlin-multiplatform', kotlinId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Terraform', terraformId], ['HashiCorp Terraform', terraformId], ['HCL', terraformId], ['terraform-standards', terraformId], ['coding-standards/terraform', terraformId], ['GraphQL', graphqlId], ['graphql-standards', graphqlId], ['GraphQL schema', graphqlId], ['SDL', graphqlId], ['gql', graphqlId], [graphqlId, graphqlId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
   }
+  check('GraphQL aliases resolve once and remain distinct from API design guidance', () => {
+    for (const query of ['GraphQL', 'graphql-standards', 'GraphQL schema', 'SDL', 'gql', graphqlId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${graphqlId}`), `Packaged GraphQL search missed ${query}`);
+      assert.strictEqual(result.split(`Module: ${graphqlId}`).length - 1, 1, `Packaged GraphQL search returned duplicates for ${query}`);
+    }
+    assert(command(['search', 'GraphQL']).stdout.includes('Module: domain-rules/api-design'));
+    assert(!command(['search', 'unlisted-graphql-alias']).stdout.includes(`Module: ${graphqlId}`));
+  });
   for (const query of ['Docker', 'DOCKER', 'Dockerfile', 'Containerfile', 'containers', 'Docker Compose', 'docker-compose', 'compose.yaml', 'compose.yml']) {
     check(`search ${query}`, () => {
       const output = command(['search', query]).stdout;
@@ -860,6 +874,39 @@ async function verify(consumer, packageRoot) {
       assert(!command(['search', query]).stdout.includes(`Module: ${vueId}`), `Vue appeared in unrelated search ${query}`);
     }
   });
+  check('installed GraphQL metadata, complete inventory, static assets, exact count, aliases, and CLI validation survive packaging', () => {
+    const graphql = discoverModules().find(module => module.fullName === graphqlId);
+    assert(graphql, 'Packaged GraphQL standards module is missing');
+    const manifest = JSON.parse(fs.readFileSync(path.join(graphql.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(graphql.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'graphql-standards');
+    assert.strictEqual(manifest.displayName, 'GraphQL Coding Standards');
+    assert.strictEqual(manifest.language, undefined);
+    assert.strictEqual(manifest.augment.language, undefined);
+    assert.strictEqual(manifest.augment.autoLoad, false);
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.deepStrictEqual(manifest.installation.dependencies, []);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(graphql.path), manifest.augment.characterCount);
+    assert.deepStrictEqual(listModuleFiles(graphql.path).sort(), manifest.files.slice().sort());
+    for (const file of manifest.files) assert(fs.statSync(path.join(graphql.path, file)).isFile(), `Unshipped GraphQL file: ${file}`);
+    const assets = getGuiModuleAssets(graphql);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets, 'Packaged GraphQL GUI assets differ from its declared static assets');
+    for (const asset of ['README.md', 'rules/01-schema-and-type-system.md', 'rules/04-resolvers-context-and-data-access.md',
+      'rules/09-testing-and-observability.md', 'examples/README.md', 'examples/operations.graphql',
+      'examples/resolver-boundaries.ts', 'examples/schema.graphql', 'examples/testing-matrix.md']) {
+      assert(assets.includes(asset), `Missing packaged GraphQL GUI asset ${asset}`);
+    }
+    assert(command(['validate', graphqlId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', graphqlId, 'README.md', '--format', 'text']).stdout.includes('# GraphQL Coding Standards'));
+    assert(command(['show', graphqlId, 'rules/05-errors-and-null-propagation.md', '--format', 'text']).stdout.includes('request errors and execution errors'));
+    assert(command(['show', graphqlId, 'examples/schema.graphql', '--format', 'text']).stdout.includes('scalar DateTime'));
+  });
   check('installed Node.js identity, runtime policy, exact assets, aliases, and CLI validation survive packaging', () => {
     const matches = discoverModules().filter(module => module.fullName === nodejsId);
     assert.strictEqual(matches.length, 1, 'Packaged Node.js module must be discovered exactly once');
@@ -1126,6 +1173,42 @@ async function verify(consumer, packageRoot) {
     }
     assert.deepStrictEqual(read(), vueBeforeGui, 'Vue GUI flow did not restore the original project config');
     assert.deepStrictEqual(read().modules, vueBeforeGui.modules);
+    assert.strictEqual(read().settings.custom, true);
+    assertDependenciesUnchanged();
+  });
+  const packagedGraphql = discoverModules().find(module => module.fullName === graphqlId);
+  assert(packagedGraphql, 'Packaged GraphQL module disappeared before GUI browsing');
+  const packagedGraphqlAssets = getGuiModuleAssets(packagedGraphql);
+  const graphqlBeforeGui = read();
+  const graphqlGuiLogStart = logs.length;
+  await session([
+    { action: 'search' }, { searchTerm: 'gql' }, { linkNow: false }, { viewDetails: true }, { moduleId: graphqlId },
+    { asset: 'README.md' }, { asset: 'rules/04-resolvers-context-and-data-access.md' },
+    { asset: 'examples/README.md' }, { asset: 'examples/schema.graphql' }, { asset: 'back' },
+    { action: 'search' }, { searchTerm: 'GraphQL' }, { linkNow: true },
+    { selectedModules: [graphqlId] }, { confirm: false },
+    { action: 'search' }, { searchTerm: 'graphql-standards' }, { linkNow: true },
+    { selectedModules: [graphqlId] }, { confirm: true },
+    { action: 'browse-modules' }, { moduleId: graphqlId }, { asset: 'manage' }, { selectedModules: [graphqlId] },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'manage' }, { selectedModules: [] }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI searches, browses static GraphQL assets, cancels, links, repeats, and unlinks safely', () => {
+    const graphqlGuiOutput = logs.slice(graphqlGuiLogStart).join('\n');
+    assert(packagedGraphqlAssets.includes('README.md'));
+    assert(packagedGraphqlAssets.includes('examples/README.md'));
+    for (const asset of ['README.md', 'rules/04-resolvers-context-and-data-access.md', 'examples/README.md', 'examples/schema.graphql']) {
+      const content = fs.readFileSync(path.join(packagedGraphql.path, asset), 'utf8').trim();
+      assert(content.length > 0, `Empty packaged GraphQL GUI asset ${asset}`);
+      assert(compactText(graphqlGuiOutput).includes(compactText(content).slice(0, 100)), `GUI did not display GraphQL asset ${asset}`);
+    }
+    for (const text of ['ID: ' + graphqlId, 'Manifest name: graphql-standards', '# GraphQL Coding Standards',
+      'Linked version: 1.0.0', 'Linked version: (not linked)', 'No changes made.', 'Cancelled.']) {
+      assert(graphqlGuiOutput.includes(text), `Installed GUI did not show ${text}`);
+    }
+    assert.deepStrictEqual(read(), graphqlBeforeGui, 'GraphQL GUI flow did not restore the original project config');
+    assert.deepStrictEqual(read().modules, graphqlBeforeGui.modules);
     assert.strictEqual(read().settings.custom, true);
     assertDependenciesUnchanged();
   });

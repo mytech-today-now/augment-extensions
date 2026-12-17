@@ -1,0 +1,54 @@
+query Projects(
+  $first: Int! = 20
+  $after: String
+  $filter: ProjectFilter
+  $includeOwner: Boolean! = true
+) {
+  projects(first: $first, after: $after, filter: $filter) {
+    edges {
+      cursor
+      node {
+        ...ProjectSummary
+        owner @include(if: $includeOwner) {
+          id
+          name
+        }
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+
+fragment ProjectSummary on Project {
+  id
+  name
+  status
+  updatedAt
+}
+
+mutation UpdateProject($input: UpdateProjectInput!) {
+  updateProject(input: $input) {
+    project {
+      id
+      name
+      description
+    }
+    userErrors {
+      field
+      code
+      message
+    }
+  }
+}
+
+subscription ProjectUpdated($id: ID!) {
+  projectUpdated(id: $id) {
+    id
+    name
+    status
+    updatedAt
+  }
+}

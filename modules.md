@@ -345,6 +345,21 @@ augx link coding-standards/google-cloud
 augx show coding-standards/google-cloud README.md
 ```
 
+### GraphQL Coding Standards
+- **Module**: `coding-standards/graphql`
+- **Version**: 1.0.0
+- **Character Count**: 45,788
+- **Description**: Framework-neutral guidance for GraphQL SDL and operation contracts, resolver and request-context boundaries, input coercion, null propagation, execution controls, compatibility, transports, testing, and observability.
+- **Contents**: Nine focused rules, dated primary references, and static schema, operation, resolver-boundary, and testing examples. No server framework, runtime dependency, parser, or automatic context mapping is required.
+
+Search GraphQL, graphql-standards, GraphQL schema, SDL, or gql in `augx gui`.
+
+**Usage**:
+```sh
+augx link coding-standards/graphql
+augx show coding-standards/graphql README.md
+```
+
 ### Apache Cordova Coding Standards
 - **Module**: `coding-standards/cordova`
 - **Version**: 1.0.0

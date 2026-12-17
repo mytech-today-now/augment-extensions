@@ -98,6 +98,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Scope**: Cross-language Google Cloud guidance for resource hierarchy, IAM, workload identity, API reliability, data protection, resilience, infrastructure changes, observability, and cost.
 - **Contents**: Six focused rules and static Terraform examples for scoped project IAM and private Cloud Storage. Google Cloud remains a platform capability with no programming-language mapping. GCS is a search alias, not a separate Storage-only module.
 
+### [GraphQL Coding Standards](./graphql/spec.md)
+- **Module**: `augment-extensions/coding-standards/graphql/`
+- **Canonical ID**: `coding-standards/graphql`
+- **Version**: 1.0.0
+- **Scope**: Framework-neutral GraphQL guidance for SDL, operation and input contracts, resolver and request-context boundaries, errors and null propagation, execution safety, compatibility, transport distinctions, testing, and observability.
+- **Compatibility**: The consuming server, GraphQL implementation, schema composition model, transport, and runtime remain authoritative. The module distinguishes core specification requirements from recommendations and transport-specific behavior.
+- **Examples**: Static SDL, operation, resolver-boundary, and testing examples. No GraphQL runtime or parser is required.
+
 ### [Terraform Coding Standards](./terraform/spec.md)
 - **Module**: `augment-extensions/coding-standards/terraform/`
 - **Canonical ID**: `coding-standards/terraform`

@@ -292,6 +292,27 @@ augx link coding-standards/go
 augx link coding-standards/google-cloud
 ```
 
+### GraphQL Coding Standards
+- **Module**: `coding-standards/graphql`
+- **Version**: 1.0.0
+- **Character Count**: ~45,788
+- **Description**: Project-agnostic GraphQL guidance for SDL, operations, resolvers, authorization, execution safety, schema evolution, transports, testing, and observability.
+- **Contents**:
+  - 01 schema and type system
+  - 02 operations and input contracts
+  - 03 pagination filtering and sorting
+  - 04 resolvers context and data access
+  - 05 errors and null propagation
+  - 06 execution limits and security
+  - 07 compatibility and schema evolution
+  - 08 http subscriptions and transports
+  - 09 testing and observability
+
+**Usage**:
+```bash
+augx link coding-standards/graphql
+```
+
 ### HTML Standards
 - **Module**: `coding-standards/html`
 - **Version**: 1.0.0
@@ -1425,10 +1446,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 80
-- **Coding Standards**: 42
+- **Total Modules**: 81
+- **Coding Standards**: 43
 - **Domain Rules**: 28
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,271,189
+- **Total Character Count**: ~5,316,977

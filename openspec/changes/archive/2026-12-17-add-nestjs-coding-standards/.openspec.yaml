@@ -1,0 +1,5 @@
+schema: spec-driven
+created: 2026-12-17
+goal: Provide accurate NestJS-specific guidance and prove source and installed
+  discovery, static browsing, linking, cancellation, and unlink behavior without
+  specialized GUI code or consumer-version assumptions.

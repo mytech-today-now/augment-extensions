@@ -56,6 +56,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Compatibility**: Targets standard Lua 5.4 and 5.5; examples use their common Lua 5.4-compatible subset. LuaJIT 2.1 is a separate optional track, and Luau is outside scope.
 - **Examples**: Dependency-free Lua examples for a validated catalog, command-line file counting, and cooperative coroutines, with exact local commands.
 
+### [NestJS Coding Standards](./nestjs/spec.md)
+- **Module**: `augment-extensions/coding-standards/nestjs/`
+- **Canonical ID**: `coding-standards/nestjs`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic NestJS guidance for feature modules, dependency injection, request boundaries, validation, authorization, security, persistence, lifecycle, testing, and operations.
+- **Compatibility**: The consuming project's supported NestJS, TypeScript, Node.js, package manager, HTTP adapter, deployment, and test stack remain authoritative. Optional ecosystem packages are conditional.
+- **Examples**: Static Orders feature module, controller, provider, runtime DTO, repository token, bootstrap configuration, and optional end-to-end test.
+
 ### [Next.js Coding Standards](./nextjs/spec.md)
 - **Module**: `augment-extensions/coding-standards/nextjs/`
 - **Canonical ID**: `coding-standards/nextjs`

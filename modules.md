@@ -200,6 +200,24 @@ augx show coding-standards/lua README.md
 
 See the [Lua module guide](augment-extensions/coding-standards/lua/README.md) for exact prerequisites and commands. Linking supplies static guidance and does not install or run a Lua runtime.
 
+### NestJS Coding Standards
+- **Module**: `coding-standards/nestjs`
+- **Version**: 1.0.0
+- **Character Count**: 46,530
+- **Description**: Project-agnostic NestJS guidance for modules, dependency injection, request pipelines, validation, security, persistence boundaries, lifecycle, testing, and operations.
+- **Contents**: Seven focused rules, synchronized manifests, official NestJS references checked on 2026-12-17, and a static Orders feature with an optional end-to-end test.
+- **Compatibility**: The consuming project's supported NestJS, TypeScript, Node.js, package manager, HTTP adapter, deployment, and test stack remain authoritative. Optional integrations are not module dependencies.
+
+**Usage**:
+```sh
+augx search NestJS
+augx show coding-standards/nestjs
+augx link coding-standards/nestjs
+augx gui
+```
+
+Search NestJS, Nest.js, nest-js, or nestjs-standards. Node.js and Next.js remain separate results. The examples are static and require no NestJS installation to browse.
+
 ### Next.js Coding Standards
 - **Module**: `coding-standards/nextjs`
 - **Version**: 1.0.0
@@ -1474,11 +1492,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 77
-- **Coding Standards**: 41
-- **Domain Rules**: 26
+- **Total Modules**: 82
+- **Coding Standards**: 44
+- **Domain Rules**: 28
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~7,125,637
+- **Total Character Count**: ~7,169,068

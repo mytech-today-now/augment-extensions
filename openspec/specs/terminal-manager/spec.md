@@ -59,14 +59,14 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 
 #### Scenario: Browse all discovered coding standards
 
-- **GIVEN** the installed Augx package contains valid manifests for the 42 canonical modules listed in the search scenario
+- **GIVEN** the installed Augx package contains valid manifests for the 43 canonical modules listed in the search scenario
 - **WHEN** a user opens `Browse Coding Standards & Tools`
 - **THEN** the category list contains each canonical module for browsing and linking
 
 #### Scenario: Search and link every requested coding standard
 
-- **GIVEN** the installed Augx package contains all 42 requested module manifests
-- The canonical IDs are `coding-standards/angular`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/nodejs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/swift`, `coding-standards/typescript`, and `coding-standards/vue`.
+- **GIVEN** the installed Augx package contains all 43 requested module manifests
+- The canonical IDs are `coding-standards/angular`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/nodejs`, `coding-standards/nestjs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/swift`, `coding-standards/typescript`, and `coding-standards/vue`.
 - **WHEN** a user searches for each canonical module ID and selects it for linking
 - **THEN** each module is linked under its canonical ID exactly once and unrelated existing links remain intact
 
@@ -146,6 +146,14 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 - **THEN** `coding-standards/graphql` is shown once with its manifest metadata and declared README, rules, and examples
 - **AND** `domain-rules/api-design` remains a separate module
 - **AND** the existing generic GUI browse and link flow is used
+
+#### Scenario: Search distinguishes NestJS from Node.js and Next.js
+
+- **GIVEN** the NestJS, Node.js, and Next.js manifests are available
+- **WHEN** a user searches for `NestJS`, `Nest.js`, `nestjs-standards`, or `coding-standards/nestjs` and opens the result
+- **THEN** `coding-standards/nestjs` appears exactly once with its manifest metadata and declared README, rules, and examples
+- **AND** the Node.js and Next.js modules remain separate choices
+- **AND** the existing generic GUI browse, link, and unlink flow is used
 
 ### Requirement: Node.js standards use the canonical GUI module flow
 

@@ -1,0 +1,62 @@
+{
+  "version": "1.0.0",
+  "name": "nestjs-standards",
+  "displayName": "NestJS Coding Standards",
+  "description": "Project-agnostic NestJS guidance for modules, dependency injection, request pipelines, validation, security, persistence boundaries, lifecycle, testing, and operations.",
+  "type": "coding-standards",
+  "framework": "nestjs",
+  "tags": [
+    "nestjs",
+    "nest.js",
+    "nest-js",
+    "nestjs-standards",
+    "nestjs-framework",
+    "nest-js-framework",
+    "nestjs-di",
+    "nestjs-testing",
+    "coding-standards"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "consumerBaselinePolicy": "This module imposes no NestJS, TypeScript, Node.js, package-manager, HTTP-adapter, or deployment baseline. Follow the consuming project's supported versions and constraints.",
+    "optionalEcosystemTools": "Validation, configuration, authentication, persistence, upload, health, and test packages are conditional project choices and are not module dependencies.",
+    "exampleBaseline": "Static TypeScript examples use decorator-based Nest modules, runtime DTO classes, and relative imports. Adapt imports and optional packages to the consumer's compiler, module system, adapter, and test stack.",
+    "documentationChecked": "2026-12-17"
+  },
+  "characterCount": 46530,
+  "lastUpdated": "2026-12-17",
+  "files": {
+    "rules": [
+      "01-project-baselines-and-feature-structure.md",
+      "02-modules-dependency-injection-and-lifecycle.md",
+      "03-controllers-validation-and-request-pipeline.md",
+      "04-errors-responses-and-serialization.md",
+      "05-security-configuration-and-files.md",
+      "06-persistence-async-and-shutdown.md",
+      "07-testing-health-observability-and-performance.md"
+    ],
+    "examples": [
+      "README.md",
+      "app.module.ts",
+      "main.ts",
+      "orders/create-order.dto.ts",
+      "orders/in-memory-orders.repository.ts",
+      "orders/order.ts",
+      "orders/orders.controller.ts",
+      "orders/orders.e2e-spec.ts",
+      "orders/orders.module.ts",
+      "orders/orders.repository.ts",
+      "orders/orders.service.ts"
+    ],
+    "documentation": [
+      "CHANGELOG.md",
+      "README.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "metadata.json",
+      "module.json"
+    ]
+  }
+}

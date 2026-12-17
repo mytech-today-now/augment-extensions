@@ -434,6 +434,25 @@ augx link coding-standards/kotlin
 augx link coding-standards/lua
 ```
 
+### NestJS Coding Standards
+- **Module**: `coding-standards/nestjs`
+- **Version**: 1.0.0
+- **Character Count**: ~46,530
+- **Description**: Project-agnostic NestJS guidance for modules, dependency injection, request pipelines, validation, security, persistence boundaries, lifecycle, testing, and operations.
+- **Contents**:
+  - 01 project baselines and feature structure
+  - 02 modules dependency injection and lifecycle
+  - 03 controllers validation and request pipeline
+  - 04 errors responses and serialization
+  - 05 security configuration and files
+  - 06 persistence async and shutdown
+  - 07 testing health observability and performance
+
+**Usage**:
+```bash
+augx link coding-standards/nestjs
+```
+
 ### Next.js Coding Standards
 - **Module**: `coding-standards/nextjs`
 - **Version**: 1.0.0
@@ -1446,10 +1465,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 81
-- **Coding Standards**: 43
+- **Total Modules**: 82
+- **Coding Standards**: 44
 - **Domain Rules**: 28
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,316,977
+- **Total Character Count**: ~5,363,507

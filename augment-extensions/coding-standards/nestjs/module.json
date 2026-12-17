@@ -1,0 +1,62 @@
+{
+  "name": "nestjs-standards",
+  "version": "1.0.0",
+  "displayName": "NestJS Coding Standards",
+  "description": "Project-agnostic NestJS guidance for modules, dependency injection, request pipelines, validation, security, persistence boundaries, lifecycle, testing, and operations.",
+  "type": "coding-standards",
+  "framework": "nestjs",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "nestjs",
+    "nest.js",
+    "nest-js",
+    "nestjs-standards",
+    "nestjs-framework",
+    "nest-js-framework",
+    "nestjs-di",
+    "nestjs-testing",
+    "coding-standards"
+  ],
+  "dependencies": [],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "examples/README.md",
+    "examples/app.module.ts",
+    "examples/main.ts",
+    "examples/orders/create-order.dto.ts",
+    "examples/orders/in-memory-orders.repository.ts",
+    "examples/orders/order.ts",
+    "examples/orders/orders.controller.ts",
+    "examples/orders/orders.e2e-spec.ts",
+    "examples/orders/orders.module.ts",
+    "examples/orders/orders.repository.ts",
+    "examples/orders/orders.service.ts",
+    "metadata.json",
+    "module.json",
+    "rules/01-project-baselines-and-feature-structure.md",
+    "rules/02-modules-dependency-injection-and-lifecycle.md",
+    "rules/03-controllers-validation-and-request-pipeline.md",
+    "rules/04-errors-responses-and-serialization.md",
+    "rules/05-security-configuration-and-files.md",
+    "rules/06-persistence-async-and-shutdown.md",
+    "rules/07-testing-health-observability-and-performance.md",
+    "sources.md"
+  ],
+  "compatibility": {
+    "consumerBaselinePolicy": "This module imposes no NestJS, TypeScript, Node.js, package-manager, HTTP-adapter, or deployment baseline. Follow the consuming project's supported versions and constraints.",
+    "optionalEcosystemTools": "Validation, configuration, authentication, persistence, upload, health, and test packages are conditional project choices and are not module dependencies.",
+    "exampleBaseline": "Static TypeScript examples use decorator-based Nest modules, runtime DTO classes, and relative imports. Adapt imports and optional packages to the consumer's compiler, module system, adapter, and test stack.",
+    "documentationChecked": "2026-12-17"
+  },
+  "augment": {
+    "minVersion": "1.0.0",
+    "characterCount": 46530,
+    "priority": "high",
+    "category": "coding-standards",
+    "framework": "nestjs",
+    "autoLoad": false
+  }
+}

@@ -30,14 +30,15 @@ const kotlinId = 'coding-standards/kotlin';
 const assemblyId = 'coding-standards/assembly';
 const rId = 'coding-standards/r';
 const luaId = 'coding-standards/lua';
+const nestjsId = 'coding-standards/nestjs';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
   'coding-standards/django', 'coding-standards/fortran', fsharpId, 'coding-standards/go', googleCloudId, terraformId,
-  'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
+  'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest', nestjsId,
   'coding-standards/js', 'coding-standards/nodejs', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', rId, 'coding-standards/react',
   rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, vueId, nextjsId, assemblyId, graphqlId
@@ -142,7 +143,7 @@ async function verify(consumer, packageRoot) {
   });
   const listed = check('recent canonical additions packaged and discoverable', () => JSON.parse(command(['list', '--json']).stdout));
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
-  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], [kotlinId, kotlinId], ['Kotlin', kotlinId], ['KOTLIN', kotlinId], ['Kotlin Coding Standards', kotlinId], ['kotlin-standards', kotlinId], ['kotlin-lang', kotlinId], ['kotlin-language', kotlinId], ['kotlin-coroutines', kotlinId], ['kotlin-jvm', kotlinId], ['kotlin-android', kotlinId], ['kotlin-multiplatform', kotlinId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Terraform', terraformId], ['HashiCorp Terraform', terraformId], ['HCL', terraformId], ['terraform-standards', terraformId], ['coding-standards/terraform', terraformId], ['GraphQL', graphqlId], ['graphql-standards', graphqlId], ['GraphQL schema', graphqlId], ['SDL', graphqlId], ['gql', graphqlId], [graphqlId, graphqlId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
+  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], [kotlinId, kotlinId], ['Kotlin', kotlinId], ['KOTLIN', kotlinId], ['Kotlin Coding Standards', kotlinId], ['kotlin-standards', kotlinId], ['kotlin-lang', kotlinId], ['kotlin-language', kotlinId], ['kotlin-coroutines', kotlinId], ['kotlin-jvm', kotlinId], ['kotlin-android', kotlinId], ['kotlin-multiplatform', kotlinId], ['NestJS', nestjsId], ['Nest.js', nestjsId], ['nest-js', nestjsId], ['nestjs-standards', nestjsId], [nestjsId, nestjsId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Terraform', terraformId], ['HashiCorp Terraform', terraformId], ['HCL', terraformId], ['terraform-standards', terraformId], ['coding-standards/terraform', terraformId], ['GraphQL', graphqlId], ['graphql-standards', graphqlId], ['GraphQL schema', graphqlId], ['SDL', graphqlId], ['gql', graphqlId], [graphqlId, graphqlId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
   }
   check('GraphQL aliases resolve once and remain distinct from API design guidance', () => {
@@ -153,6 +154,16 @@ async function verify(consumer, packageRoot) {
     }
     assert(command(['search', 'GraphQL']).stdout.includes('Module: domain-rules/api-design'));
     assert(!command(['search', 'unlisted-graphql-alias']).stdout.includes(`Module: ${graphqlId}`));
+  });
+  check('NestJS aliases resolve once and remain distinct from Node.js and Next.js', () => {
+    for (const query of ['NestJS', 'Nest.js', 'nest-js', 'nestjs-standards', nestjsId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${nestjsId}`), `Packaged NestJS search missed ${query}`);
+      assert.strictEqual(result.split(`Module: ${nestjsId}`).length - 1, 1, `Packaged NestJS search duplicated ${query}`);
+      assert(!result.includes(`Module: ${nodejsId}`), `NestJS search unexpectedly matched Node.js for ${query}`);
+      assert(!result.includes(`Module: ${nextjsId}`), `NestJS search unexpectedly matched Next.js for ${query}`);
+    }
+    assert(!command(['search', 'unlisted-nest-alias']).stdout.includes(`Module: ${nestjsId}`));
   });
   for (const query of ['Docker', 'DOCKER', 'Dockerfile', 'Containerfile', 'containers', 'Docker Compose', 'docker-compose', 'compose.yaml', 'compose.yml']) {
     check(`search ${query}`, () => {
@@ -1441,6 +1452,116 @@ async function verify(consumer, packageRoot) {
   command(['unlink', kubernetesId]);
   check('installed Kubernetes GUI and CLI unlink repeatedly and preserve original sibling configuration', () => {
     assert.deepStrictEqual(read(), kubernetesBeforeGui);
+    assertDependenciesUnchanged();
+  });
+  const packagedNestjs = discoverModules().find(module => module.fullName === nestjsId);
+  const nestjsBeforeGui = read();
+  check('installed NestJS metadata, complete assets, exact count, validation, and CLI discovery survive packaging', () => {
+    assert(packagedNestjs, 'Packaged NestJS module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedNestjs.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(packagedNestjs.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    const actualFiles = listModuleFiles(packagedNestjs.path).sort();
+    assert.strictEqual(manifest.name, 'nestjs-standards');
+    assert.strictEqual(manifest.displayName, 'NestJS Coding Standards');
+    assert.strictEqual(manifest.type, 'coding-standards');
+    assert.strictEqual(manifest.framework, 'nestjs');
+    assert.strictEqual(manifest.augment.category, 'coding-standards');
+    assert.strictEqual(manifest.augment.framework, 'nestjs');
+    assert.strictEqual(manifest.augment.autoLoad, false);
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.deepStrictEqual(manifest.compatibility, metadata.compatibility);
+    for (const key of ['name', 'version', 'displayName', 'description', 'type', 'framework', 'tags', 'dependencies']) {
+      assert.deepStrictEqual(metadata[key], manifest[key], `NestJS metadata differs for ${key}`);
+    }
+    assert.deepStrictEqual([...manifest.files].sort(), actualFiles, 'Packaged NestJS inventory differs from its manifest');
+    assert.deepStrictEqual(metadata.files.rules.map(file => `rules/${file}`).sort(),
+      manifest.files.filter(file => file.startsWith('rules/')).sort());
+    assert.deepStrictEqual(metadata.files.examples.map(file => `examples/${file}`).sort(),
+      manifest.files.filter(file => file.startsWith('examples/')).sort());
+    assert.deepStrictEqual([...metadata.files.documentation].sort(), ['CHANGELOG.md', 'README.md', 'VERSION', 'sources.md'].sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(packagedNestjs.path), manifest.augment.characterCount);
+    assert(manifest.augment.characterCount < 50000, 'NestJS module exceeds the module character limit');
+    assert.strictEqual(fs.readFileSync(path.join(packagedNestjs.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    assert.match(fs.readFileSync(path.join(packagedNestjs.path, 'sources.md'), 'utf8'), /checked 2026-12-17/i);
+    for (const file of manifest.files) assert(fs.statSync(path.join(packagedNestjs.path, file)).isFile(), `Missing packaged NestJS file: ${file}`);
+    const assets = getGuiModuleAssets(packagedNestjs);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    assert(command(['validate', nestjsId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', nestjsId, 'README.md', '--format', 'text']).stdout.includes('# NestJS Coding Standards'));
+    assert(command(['show', nestjsId, 'examples/orders/orders.service.ts', '--format', 'text']).stdout.includes('class OrdersService'));
+    const curatedCatalog = fs.readFileSync(path.join(packageRoot, 'modules.md'), 'utf8');
+    assert.strictEqual(curatedCatalog.split(`- **Module**: \`${nestjsId}\``).length - 1, 1);
+    assert(!nestjsBeforeGui.modules.some(record => record.name === nestjsId), 'NestJS was linked before GUI selection');
+    assertDependenciesUnchanged();
+  });
+  const packagedNestjsAssets = getGuiModuleAssets(packagedNestjs);
+  const nestjsGuiLogStart = logs.length;
+  let nestjsChoiceCount = 0;
+  await session([
+    { action: 'search' }, { searchTerm: 'Nest.js' }, { linkNow: false }, { viewDetails: true },
+    { moduleId: nestjsId },
+    ...packagedNestjsAssets.map(asset => ({ asset })),
+    { asset: 'manage' }, { selectedModules: [nestjsId] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const selector = questions.find(question => question.name === 'moduleId');
+    if (selector) nestjsChoiceCount = selector.choices.filter(choice => choice.value === nestjsId).length;
+  });
+  check('installed GUI searches NestJS, reads every static asset, and links while preserving sibling configuration', () => {
+    const output = logs.slice(nestjsGuiLogStart).join('\n');
+    assert.strictEqual(nestjsChoiceCount, 1, 'NestJS is not a unique installed GUI result');
+    for (const asset of packagedNestjsAssets) {
+      const content = fs.readFileSync(path.join(packagedNestjs.path, asset), 'utf8').trim();
+      assert(content.length > 0, `Empty packaged NestJS GUI asset ${asset}`);
+      assert(output.includes(content.slice(0, Math.min(content.length, 100))), `GUI did not display NestJS asset ${asset}`);
+    }
+    for (const text of ['ID: ' + nestjsId, 'Manifest name: nestjs-standards', '# NestJS Coding Standards',
+      '# Modules, Dependency Injection, and Lifecycle', 'class OrdersService']) {
+      assert(output.includes(text), `Installed NestJS GUI did not show ${text}`);
+    }
+    assert.strictEqual(read().modules.filter(record => record.name === nestjsId).length, 1);
+    for (const existing of nestjsBeforeGui.modules) {
+      assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing,
+        `NestJS GUI changed sibling module ${existing.name}`);
+    }
+    assert.deepStrictEqual(read().settings, nestjsBeforeGui.settings);
+    assert.deepStrictEqual(read().custom, nestjsBeforeGui.custom);
+    assertDependenciesUnchanged();
+  });
+  const nestjsAfterLink = read();
+  await session([
+    { action: 'search' }, { searchTerm: 'nestjs-standards' }, { linkNow: true },
+    { selectedModules: [nestjsId] }, { action: 'exit' }
+  ]);
+  check('installed GUI repeated NestJS linking remains singular and preserves siblings', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === nestjsId).length, 1);
+    for (const existing of nestjsBeforeGui.modules) {
+      assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing);
+    }
+    assert.deepStrictEqual(read().settings, nestjsBeforeGui.settings);
+    assertDependenciesUnchanged();
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: nestjsId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: false }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI cancellation keeps the NestJS link and siblings unchanged', () => {
+    assert.deepStrictEqual(read(), nestjsAfterLink);
+    assertDependenciesUnchanged();
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: nestjsId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  command(['link', nestjsId]);
+  command(['link', nestjsId]);
+  command(['unlink', nestjsId]);
+  command(['unlink', nestjsId]);
+  check('installed GUI and repeated CLI link operations restore original NestJS consumer configuration', () => {
+    assert.deepStrictEqual(read(), nestjsBeforeGui);
     assertDependenciesUnchanged();
   });
   const packagedKotlin = discoverModules().find(module => module.fullName === kotlinId);

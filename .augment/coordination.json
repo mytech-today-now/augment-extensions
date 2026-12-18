@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-17T21:07:26.238Z",
+  "lastUpdated": "2026-12-18T19:24:12.791Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -952,7 +952,8 @@
       "status": "active",
       "relatedTasks": [
         "bd-5gim",
-        "bd-2xyf"
+        "bd-2xyf",
+        "bd-ucb8"
       ],
       "relatedRules": [
         "coordination-system.md",
@@ -9888,6 +9889,23 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-ucb8": {
+      "title": "The cross-platform export golden suite fails on the current package version",
+      "status": "closed",
+      "relatedSpecs": [
+        "cross-platform/export-configuration"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "cli/src/commands/export.ts",
+        "tests/export-e2e.test.ts"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -13433,7 +13451,8 @@
       "modifiedBy": [
         "bd-xjmp",
         "bd-m9fh",
-        "bd-2xyf"
+        "bd-2xyf",
+        "bd-ucb8"
       ],
       "governedBy": [
         "cross-platform/export-command",
@@ -28279,7 +28298,8 @@
     "tests/export-e2e.test.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-2xyf"
+        "bd-2xyf",
+        "bd-ucb8"
       ],
       "governedBy": [
         "cross-platform/export-configuration"

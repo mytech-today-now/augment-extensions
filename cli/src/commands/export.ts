@@ -52,8 +52,9 @@ export interface ExportOptions {
  * Determine the augx CLI version from the package.json shipped with the
  * binary. The path mirrors the resolution used in `cli/src/cli.ts`.
  */
-function readAugxVersion(): string {
-  const pkgPath = path.join(__dirname, '..', '..', '..', 'package.json');
+export function readAugxVersion(
+  pkgPath = path.join(__dirname, '..', '..', '..', 'package.json')
+): string {
   const raw = fs.readFileSync(pkgPath, 'utf-8').replace(/^\uFEFF/, '');
   return JSON.parse(raw).version as string;
 }

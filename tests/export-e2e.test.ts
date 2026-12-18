@@ -26,6 +26,8 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import type { ResolvedModule } from '@cli/adapters/types';
+import { allAdapters } from '@cli/adapters';
+import { DEFAULT_EXPORT_IGNORE } from '@cli/types/coordination-export';
 
 const resolverMocks = vi.hoisted(() => ({
   modules: [] as ResolvedModule[],
@@ -47,8 +49,8 @@ vi.mock('@cli/lib/module-resolver', async () => {
   };
 });
 
-import { exportCommand } from '@cli/commands/export';
-import { EXIT } from '@cli/lib/export-runner';
+import { exportCommand, readAugxVersion } from '@cli/commands/export';
+import { aggregate, buildExportMeta, EXIT } from '@cli/lib/export-runner';
 
 const FIXED_TIMESTAMP = '2026-05-25T12:00:00Z';
 
@@ -58,6 +60,52 @@ const GOLDENS_DIR = path.resolve(
   'cross-platform-e2e',
   'goldens'
 );
+const PACKAGE_JSON_PATH = path.resolve(__dirname, '..', 'package.json');
+const AUGX_VERSION_LINE = /^<!-- augx-version: ([^\r\n]+) -->$/m;
+const NORMALIZED_AUGX_VERSION_LINE = '<!-- augx-version: <package.json> -->';
+
+function readBannerVersion(content: string, source: string): string {
+  const match = content.match(AUGX_VERSION_LINE);
+  if (!match) {
+    throw new Error(`${source} is missing its augx-version banner line`);
+  }
+  return match[1];
+}
+
+function replaceBannerVersion(content: string, version: string): string {
+  if (!AUGX_VERSION_LINE.test(content)) {
+    throw new Error('Expected export content to contain an augx-version banner line');
+  }
+  return content.replace(AUGX_VERSION_LINE, `<!-- augx-version: ${version} -->`);
+}
+
+function normalizeBannerVersion(content: string): string {
+  return content.replace(AUGX_VERSION_LINE, NORMALIZED_AUGX_VERSION_LINE);
+}
+
+function versionOnlyDriftMessage(
+  actual: string,
+  golden: string,
+  goldenPath: string,
+  packageVersion: string
+): string | undefined {
+  const normalizedActual = normalizeLineEndings(actual);
+  const normalizedGolden = normalizeLineEndings(golden);
+  if (
+    normalizedActual === normalizedGolden ||
+    normalizeBannerVersion(normalizedActual) !==
+      normalizeBannerVersion(normalizedGolden)
+  ) {
+    return undefined;
+  }
+
+  const goldenVersion = readBannerVersion(golden, goldenPath);
+  return `Only the augx-version banner differs in ${path.basename(goldenPath)} (golden: ${goldenVersion}, package.json: ${packageVersion}). Regenerate the export goldens with npx vitest run tests/export-e2e.test.ts -u.`;
+}
+
+function normalizeLineEndings(content: string): string {
+  return content.replace(/\r\n/g, '\n');
+}
 
 /** TypeScript-standards module body. Stable on purpose so source-hash is pinned. */
 const TS_RULE_BODY = `# TypeScript Standards
@@ -170,13 +218,32 @@ describe('augx export --target all (I1, end-to-end)', () => {
       firstSnapshot[t.tool] = fs.readFileSync(abs, 'utf-8');
     }
 
-    // Compare each captured file against its committed golden. Vitest
-    // creates the golden on first run; regenerate via `vitest -u` after
-    // bumping `package.json#version` or changing adapter output.
+    // The package.json version is the source for the generated banner. The
+    // goldens intentionally pin that version, so report version-only drift
+    // with an actionable message while keeping the complete golden match.
+    const packageVersion = (
+      JSON.parse(fs.readFileSync(PACKAGE_JSON_PATH, 'utf-8')) as { version: string }
+    ).version;
     for (const t of TARGETS) {
-      await expect(firstSnapshot[t.tool]).toMatchFileSnapshot(
-        path.join(GOLDENS_DIR, t.goldenName)
+      const goldenPath = path.join(GOLDENS_DIR, t.goldenName);
+      const actual = firstSnapshot[t.tool];
+      const golden = fs.readFileSync(goldenPath, 'utf-8');
+      const actualVersion = readBannerVersion(actual, t.tool);
+
+      expect(
+        actualVersion,
+        `${t.tool} augx-version must come from the root package.json`
+      ).toBe(packageVersion);
+
+      const driftMessage = versionOnlyDriftMessage(
+        actual,
+        golden,
+        goldenPath,
+        packageVersion
       );
+      expect(driftMessage, driftMessage ?? `${t.goldenName} must match its export`).toBeUndefined();
+
+      await expect(actual).toMatchFileSnapshot(goldenPath);
     }
 
     // Second export against the unchanged fixture: drift = equivalent,
@@ -191,6 +258,67 @@ describe('augx export --target all (I1, end-to-end)', () => {
         `${t.relPath} must be byte-identical on idempotent re-export`
       ).toBe(firstSnapshot[t.tool]);
     }
+  });
+
+  it('uses an isolated package.json version in every target banner and golden', async () => {
+    const isolatedVersion = '91.0.0';
+    const isolatedPackagePath = path.join(tmp, 'package.json');
+    fs.writeFileSync(
+      isolatedPackagePath,
+      JSON.stringify({ version: isolatedVersion }),
+      'utf-8'
+    );
+    const isolatedPackageVersion = readAugxVersion(isolatedPackagePath);
+    const meta = buildExportMeta({
+      modules: resolverMocks.modules,
+      ignorePatterns: [...DEFAULT_EXPORT_IGNORE],
+      augxVersion: isolatedPackageVersion,
+      now: () => FIXED_TIMESTAMP,
+    });
+    const adapters = allAdapters();
+
+    for (const t of TARGETS) {
+      const adapter = adapters.find(({ id }) => id === t.tool);
+      expect(adapter, `missing adapter for ${t.tool}`).toBeDefined();
+      const actual = aggregate(adapter!, meta, resolverMocks.modules);
+      const goldenPath = path.join(GOLDENS_DIR, t.goldenName);
+      const expected = replaceBannerVersion(
+        fs.readFileSync(goldenPath, 'utf-8'),
+        isolatedPackageVersion
+      );
+
+      expect(readBannerVersion(actual, t.tool)).toBe(isolatedVersion);
+      expect(
+        actual,
+        `${t.tool} output should match its golden except for the package version`
+      ).toBe(normalizeLineEndings(expected));
+    }
+  });
+
+  it('explains version-only golden drift and keeps content drift strict', () => {
+    const goldenPath = path.join(GOLDENS_DIR, 'CLAUDE.md');
+    const golden = fs.readFileSync(goldenPath, 'utf-8');
+    const packageVersion = readAugxVersion();
+    const staleVersion = packageVersion === '3.10.5' ? '3.10.6' : '3.10.5';
+    const actual = replaceBannerVersion(golden, packageVersion);
+    const staleGolden = replaceBannerVersion(golden, staleVersion);
+
+    const message = versionOnlyDriftMessage(
+      actual,
+      staleGolden,
+      goldenPath,
+      packageVersion
+    );
+    expect(message).toContain('Only the augx-version banner differs');
+    expect(message).toContain('Regenerate the export goldens');
+
+    const contentDrift = staleGolden.replace(
+      '# TypeScript Standards',
+      '# Changed module content'
+    );
+    expect(
+      versionOnlyDriftMessage(actual, contentDrift, goldenPath, packageVersion)
+    ).toBeUndefined();
   });
 
   it.each([

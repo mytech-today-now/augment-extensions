@@ -1,0 +1,113 @@
+"""
+An RFC 3339 date-time value. A service must define consistent input parsing,
+output serialization, and invalid-value behavior for this custom scalar.
+"""
+scalar DateTime @specifiedBy(url: "https://www.rfc-editor.org/rfc/rfc3339")
+
+"""
+An object that can be referenced by a stable identifier.
+"""
+interface Node {
+  id: ID!
+}
+
+enum ProjectStatus {
+  ACTIVE
+  PAUSED
+  ARCHIVED
+}
+
+"""
+A person visible to the current caller.
+"""
+type User implements Node {
+  id: ID!
+  name: String!
+}
+
+"""
+A project with a stable identifier and an explicitly nullable description.
+"""
+type Project implements Node {
+  id: ID!
+  name: String!
+  description: String
+  status: ProjectStatus!
+  updatedAt: DateTime!
+  owner: User!
+}
+
+union ProjectSearchResult = Project | User
+
+type ProjectEdge {
+  node: Project!
+  cursor: String!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+}
+
+type ProjectConnection {
+  edges: [ProjectEdge!]!
+  pageInfo: PageInfo!
+}
+
+input ProjectFilter {
+  status: ProjectStatus
+  search: String
+}
+
+"""
+Fields omitted from an update are unchanged. A nullable field explicitly set
+to null is a request to clear that field, if the service permits it.
+"""
+input UpdateProjectInput {
+  id: ID!
+  name: String
+  description: String
+}
+
+enum UserErrorCode {
+  INVALID_NAME
+  PROJECT_NOT_FOUND
+  CHANGE_NOT_ALLOWED
+}
+
+type UserError {
+  field: [String!]
+  message: String!
+  code: UserErrorCode!
+}
+
+type UpdateProjectPayload {
+  project: Project
+  userErrors: [UserError!]!
+}
+
+type Query {
+  project(id: ID!): Project
+  projects(
+    first: Int = 20
+    after: String
+    filter: ProjectFilter
+  ): ProjectConnection!
+  searchProjects(query: String!): [ProjectSearchResult!]!
+}
+
+type Mutation {
+  updateProject(input: UpdateProjectInput!): UpdateProjectPayload!
+}
+
+type Subscription {
+  projectUpdated(id: ID!): Project
+}
+
+schema {
+  query: Query
+  mutation: Mutation
+  subscription: Subscription
+}

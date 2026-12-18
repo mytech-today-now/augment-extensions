@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0",
+  "name": "graphql-standards",
+  "displayName": "GraphQL Coding Standards",
+  "description": "Project-agnostic GraphQL guidance for SDL, operations, resolvers, authorization, execution safety, schema evolution, transports, testing, and observability.",
+  "type": "coding-standards",
+  "tags": [
+    "graphql",
+    "graphql-standards",
+    "graphql standards",
+    "graphql schema",
+    "graphql server",
+    "graphql sdl",
+    "sdl",
+    "gql",
+    "resolvers",
+    "graphql security",
+    "graphql pagination",
+    "graphql subscriptions"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 45788,
+  "lastUpdated": "2026-12-16",
+  "files": {
+    "rules": [
+      "01-schema-and-type-system.md",
+      "02-operations-and-input-contracts.md",
+      "03-pagination-filtering-and-sorting.md",
+      "04-resolvers-context-and-data-access.md",
+      "05-errors-and-null-propagation.md",
+      "06-execution-limits-and-security.md",
+      "07-compatibility-and-schema-evolution.md",
+      "08-http-subscriptions-and-transports.md",
+      "09-testing-and-observability.md"
+    ],
+    "examples": [
+      "README.md",
+      "operations.graphql",
+      "resolver-boundaries.ts",
+      "schema.graphql",
+      "testing-matrix.md"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "sources.md"
+    ]
+  }
+}

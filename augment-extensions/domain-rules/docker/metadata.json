@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "name": "docker",
+  "displayName": "Docker and Compose Guidance",
+  "description": "Project-agnostic guidance for Dockerfiles, image builds, runtime security, process lifecycle, and Docker Compose, scoped to the consuming project's configured versions and platform.",
+  "type": "domain-rules",
+  "tags": [
+    "docker",
+    "dockerfile",
+    "docker file",
+    "containerfile",
+    "container file",
+    "containers",
+    "containerization",
+    "docker compose",
+    "docker-compose",
+    "compose",
+    "compose.yaml",
+    "compose.yml",
+    "buildkit",
+    ".dockerignore",
+    "oci image"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 34653,
+  "lastUpdated": "2026-12-16",
+  "files": {
+    "rules": [
+      "01-baselines-and-dockerfiles.md",
+      "02-build-context-cache-and-reproducibility.md",
+      "03-image-trust-and-build-security.md",
+      "04-process-runtime-and-health.md",
+      "05-compose-configuration-and-state.md",
+      "06-validation-and-operations.md"
+    ],
+    "examples": [
+      "Dockerfile",
+      "README.md",
+      "compose.dev.yaml",
+      "compose.yaml",
+      "dockerignore.example"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md"
+    ]
+  }
+}

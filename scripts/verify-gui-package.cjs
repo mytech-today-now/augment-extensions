@@ -11,9 +11,13 @@ const rustId = 'coding-standards/rust';
 const awsId = 'coding-standards/aws';
 const azureId = 'coding-standards/azure';
 const googleCloudId = 'coding-standards/google-cloud';
+const graphqlId = 'coding-standards/graphql';
+const terraformId = 'coding-standards/terraform';
 const cordovaId = 'coding-standards/cordova';
 const sqlId = 'coding-standards/sql';
 const aiDevelopmentId = 'domain-rules/ai-development';
+const dockerId = 'domain-rules/docker';
+const kubernetesId = 'domain-rules/kubernetes';
 const pythonId = 'coding-standards/python';
 const pythonMlAiId = 'coding-standards/python-ml-ai';
 const angularId = 'coding-standards/angular';
@@ -26,17 +30,18 @@ const kotlinId = 'coding-standards/kotlin';
 const assemblyId = 'coding-standards/assembly';
 const rId = 'coding-standards/r';
 const luaId = 'coding-standards/lua';
+const nestjsId = 'coding-standards/nestjs';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, cordovaId, aiDevelopmentId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
-  'coding-standards/django', 'coding-standards/fortran', fsharpId, 'coding-standards/go', googleCloudId,
-  'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest',
+  'coding-standards/django', 'coding-standards/fortran', fsharpId, 'coding-standards/go', googleCloudId, terraformId,
+  'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest', nestjsId,
   'coding-standards/js', 'coding-standards/nodejs', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', rId, 'coding-standards/react',
-  rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, vueId, nextjsId, assemblyId
+  rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, vueId, nextjsId, assemblyId, graphqlId
 ];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
@@ -66,6 +71,10 @@ function listModuleFiles(root, current = root) {
     if (entry.isDirectory()) return listModuleFiles(root, entryPath);
     return [path.relative(root, entryPath).split(path.sep).join('/')];
   });
+}
+
+function compactText(value) {
+  return value.replace(/[\s·]+/g, '');
 }
 
 function resolveNpmCli() {
@@ -134,8 +143,41 @@ async function verify(consumer, packageRoot) {
   });
   const listed = check('recent canonical additions packaged and discoverable', () => JSON.parse(command(['list', '--json']).stdout));
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
-  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], [kotlinId, kotlinId], ['Kotlin', kotlinId], ['KOTLIN', kotlinId], ['Kotlin Coding Standards', kotlinId], ['kotlin-standards', kotlinId], ['kotlin-lang', kotlinId], ['kotlin-language', kotlinId], ['kotlin-coroutines', kotlinId], ['kotlin-jvm', kotlinId], ['kotlin-android', kotlinId], ['kotlin-multiplatform', kotlinId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
+  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], [kotlinId, kotlinId], ['Kotlin', kotlinId], ['KOTLIN', kotlinId], ['Kotlin Coding Standards', kotlinId], ['kotlin-standards', kotlinId], ['kotlin-lang', kotlinId], ['kotlin-language', kotlinId], ['kotlin-coroutines', kotlinId], ['kotlin-jvm', kotlinId], ['kotlin-android', kotlinId], ['kotlin-multiplatform', kotlinId], ['NestJS', nestjsId], ['Nest.js', nestjsId], ['nest-js', nestjsId], ['nestjs-standards', nestjsId], [nestjsId, nestjsId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Terraform', terraformId], ['HashiCorp Terraform', terraformId], ['HCL', terraformId], ['terraform-standards', terraformId], ['coding-standards/terraform', terraformId], ['GraphQL', graphqlId], ['graphql-standards', graphqlId], ['GraphQL schema', graphqlId], ['SDL', graphqlId], ['gql', graphqlId], [graphqlId, graphqlId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
+  }
+  check('GraphQL aliases resolve once and remain distinct from API design guidance', () => {
+    for (const query of ['GraphQL', 'graphql-standards', 'GraphQL schema', 'SDL', 'gql', graphqlId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${graphqlId}`), `Packaged GraphQL search missed ${query}`);
+      assert.strictEqual(result.split(`Module: ${graphqlId}`).length - 1, 1, `Packaged GraphQL search returned duplicates for ${query}`);
+    }
+    assert(command(['search', 'GraphQL']).stdout.includes('Module: domain-rules/api-design'));
+    assert(!command(['search', 'unlisted-graphql-alias']).stdout.includes(`Module: ${graphqlId}`));
+  });
+  check('NestJS aliases resolve once and remain distinct from Node.js and Next.js', () => {
+    for (const query of ['NestJS', 'Nest.js', 'nest-js', 'nestjs-standards', nestjsId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${nestjsId}`), `Packaged NestJS search missed ${query}`);
+      assert.strictEqual(result.split(`Module: ${nestjsId}`).length - 1, 1, `Packaged NestJS search duplicated ${query}`);
+      assert(!result.includes(`Module: ${nodejsId}`), `NestJS search unexpectedly matched Node.js for ${query}`);
+      assert(!result.includes(`Module: ${nextjsId}`), `NestJS search unexpectedly matched Next.js for ${query}`);
+    }
+    assert(!command(['search', 'unlisted-nest-alias']).stdout.includes(`Module: ${nestjsId}`));
+  });
+  for (const query of ['Docker', 'DOCKER', 'Dockerfile', 'Containerfile', 'containers', 'Docker Compose', 'docker-compose', 'compose.yaml', 'compose.yml']) {
+    check(`search ${query}`, () => {
+      const output = command(['search', query]).stdout;
+      assert(output.includes(`Module: ${dockerId}`), `Packaged Docker search missed ${query}`);
+      assert.strictEqual(output.split(`Module: ${dockerId}`).length - 1, 1, `Packaged Docker search returned duplicates for ${query}`);
+    });
+  }
+  for (const query of ['Kubernetes', 'KUBERNETES', 'k8s', 'K8', 'kubectl', 'kubernetes yaml', 'Deployment', 'NetworkPolicy', 'Helm', 'Kustomize', 'RBAC']) {
+    check(`search ${query}`, () => {
+      const output = command(['search', query]).stdout;
+      assert(output.includes(`Module: ${kubernetesId}`), `Packaged Kubernetes search missed ${query}`);
+      assert.strictEqual(output.split(`Module: ${kubernetesId}`).length - 1, 1, `Packaged Kubernetes search returned duplicates for ${query}`);
+    });
   }
   check('F# search aliases remain independent from C#, Q#, and Fortran', () => {
     for (const query of ['F#', 'fsharp', 'F sharp', 'f-sharp']) {
@@ -595,6 +637,45 @@ async function verify(consumer, packageRoot) {
     assert(command(['show', googleCloudId, 'examples/iam/project-log-writer.tf', '--format', 'text']).stdout.includes('roles/logging.logWriter'));
     assert(command(['show', googleCloudId, 'examples/storage/private-object-ingest.tf', '--format', 'text']).stdout.includes('public_access_prevention'));
   });
+  for (const query of ['Terraform', 'HashiCorp Terraform', 'HCL', 'terraform-standards', 'coding-standards/terraform']) {
+    check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(terraformId)));
+  }
+  check('installed Terraform metadata, static assets, and exact recursive count survive packaging', () => {
+    const terraform = discoverModules().find(module => module.fullName === terraformId);
+    assert(terraform, 'Packaged Terraform module is missing');
+    const manifest = JSON.parse(fs.readFileSync(path.join(terraform.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(terraform.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'terraform-standards');
+    assert.strictEqual(manifest.displayName, 'Terraform Coding Standards');
+    assert.strictEqual(manifest.type, 'coding-standards');
+    assert.strictEqual(manifest.language, undefined);
+    assert.strictEqual(manifest.augment.language, undefined);
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(terraform.path), manifest.augment.characterCount);
+    const packagedFiles = listModuleFiles(terraform.path).sort();
+    assert.deepStrictEqual(manifest.files.slice().sort(), packagedFiles, 'Packaged Terraform manifest inventory is incomplete');
+    for (const file of manifest.files) assert(fs.statSync(path.join(terraform.path, file)).isFile(), `Unshipped Terraform file: ${file}`);
+    const assets = getGuiModuleAssets(terraform);
+    const declaredBrowseAssets = manifest.files.filter(file => file === 'README.md'
+      || /^(rules|examples|templates|schemas|scripts)\//.test(file)
+      || file === 'runtime/contracts.d.ts').sort();
+    assert.deepStrictEqual(assets, declaredBrowseAssets, 'Packaged Terraform GUI assets differ from its full manifest inventory');
+    for (const asset of ['README.md', 'rules/01-hcl-and-module-organization.md',
+      'rules/06-validation-testing-and-operations.md', 'examples/README.md',
+      'examples/module-interface/main.tf', 'examples/module-interface/example.tfvars']) {
+      assert(assets.includes(asset), `Missing packaged Terraform GUI asset ${asset}`);
+    }
+    assert(command(['validate', terraformId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', terraformId, 'README.md', '--format', 'text']).stdout.includes('# Terraform Coding Standards'));
+    assert(command(['show', terraformId, 'rules/04-state-secrets-and-environments.md', '--format', 'text']).stdout.includes('Assign state ownership'));
+    assert(command(['show', terraformId, 'examples/module-interface/main.tf', '--format', 'text']).stdout.includes('required_version'));
+  });
   for (const query of [
     'ai-development', 'AI Development', 'RAG', 'retrieval-augmented-generation',
     'HuggingFace', 'hugging face', 'Transformers', 'embeddings', 'vector-store', 'LLM',
@@ -803,6 +884,39 @@ async function verify(consumer, packageRoot) {
     for (const query of ['JavaScript', 'TypeScript', 'React', 'Angular']) {
       assert(!command(['search', query]).stdout.includes(`Module: ${vueId}`), `Vue appeared in unrelated search ${query}`);
     }
+  });
+  check('installed GraphQL metadata, complete inventory, static assets, exact count, aliases, and CLI validation survive packaging', () => {
+    const graphql = discoverModules().find(module => module.fullName === graphqlId);
+    assert(graphql, 'Packaged GraphQL standards module is missing');
+    const manifest = JSON.parse(fs.readFileSync(path.join(graphql.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(graphql.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'graphql-standards');
+    assert.strictEqual(manifest.displayName, 'GraphQL Coding Standards');
+    assert.strictEqual(manifest.language, undefined);
+    assert.strictEqual(manifest.augment.language, undefined);
+    assert.strictEqual(manifest.augment.autoLoad, false);
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.deepStrictEqual(manifest.installation.dependencies, []);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(graphql.path), manifest.augment.characterCount);
+    assert.deepStrictEqual(listModuleFiles(graphql.path).sort(), manifest.files.slice().sort());
+    for (const file of manifest.files) assert(fs.statSync(path.join(graphql.path, file)).isFile(), `Unshipped GraphQL file: ${file}`);
+    const assets = getGuiModuleAssets(graphql);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets, 'Packaged GraphQL GUI assets differ from its declared static assets');
+    for (const asset of ['README.md', 'rules/01-schema-and-type-system.md', 'rules/04-resolvers-context-and-data-access.md',
+      'rules/09-testing-and-observability.md', 'examples/README.md', 'examples/operations.graphql',
+      'examples/resolver-boundaries.ts', 'examples/schema.graphql', 'examples/testing-matrix.md']) {
+      assert(assets.includes(asset), `Missing packaged GraphQL GUI asset ${asset}`);
+    }
+    assert(command(['validate', graphqlId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', graphqlId, 'README.md', '--format', 'text']).stdout.includes('# GraphQL Coding Standards'));
+    assert(command(['show', graphqlId, 'rules/05-errors-and-null-propagation.md', '--format', 'text']).stdout.includes('request errors and execution errors'));
+    assert(command(['show', graphqlId, 'examples/schema.graphql', '--format', 'text']).stdout.includes('scalar DateTime'));
   });
   check('installed Node.js identity, runtime policy, exact assets, aliases, and CLI validation survive packaging', () => {
     const matches = discoverModules().filter(module => module.fullName === nodejsId);
@@ -1073,6 +1187,42 @@ async function verify(consumer, packageRoot) {
     assert.strictEqual(read().settings.custom, true);
     assertDependenciesUnchanged();
   });
+  const packagedGraphql = discoverModules().find(module => module.fullName === graphqlId);
+  assert(packagedGraphql, 'Packaged GraphQL module disappeared before GUI browsing');
+  const packagedGraphqlAssets = getGuiModuleAssets(packagedGraphql);
+  const graphqlBeforeGui = read();
+  const graphqlGuiLogStart = logs.length;
+  await session([
+    { action: 'search' }, { searchTerm: 'gql' }, { linkNow: false }, { viewDetails: true }, { moduleId: graphqlId },
+    { asset: 'README.md' }, { asset: 'rules/04-resolvers-context-and-data-access.md' },
+    { asset: 'examples/README.md' }, { asset: 'examples/schema.graphql' }, { asset: 'back' },
+    { action: 'search' }, { searchTerm: 'GraphQL' }, { linkNow: true },
+    { selectedModules: [graphqlId] }, { confirm: false },
+    { action: 'search' }, { searchTerm: 'graphql-standards' }, { linkNow: true },
+    { selectedModules: [graphqlId] }, { confirm: true },
+    { action: 'browse-modules' }, { moduleId: graphqlId }, { asset: 'manage' }, { selectedModules: [graphqlId] },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'manage' }, { selectedModules: [] }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI searches, browses static GraphQL assets, cancels, links, repeats, and unlinks safely', () => {
+    const graphqlGuiOutput = logs.slice(graphqlGuiLogStart).join('\n');
+    assert(packagedGraphqlAssets.includes('README.md'));
+    assert(packagedGraphqlAssets.includes('examples/README.md'));
+    for (const asset of ['README.md', 'rules/04-resolvers-context-and-data-access.md', 'examples/README.md', 'examples/schema.graphql']) {
+      const content = fs.readFileSync(path.join(packagedGraphql.path, asset), 'utf8').trim();
+      assert(content.length > 0, `Empty packaged GraphQL GUI asset ${asset}`);
+      assert(compactText(graphqlGuiOutput).includes(compactText(content).slice(0, 100)), `GUI did not display GraphQL asset ${asset}`);
+    }
+    for (const text of ['ID: ' + graphqlId, 'Manifest name: graphql-standards', '# GraphQL Coding Standards',
+      'Linked version: 1.0.0', 'Linked version: (not linked)', 'No changes made.', 'Cancelled.']) {
+      assert(graphqlGuiOutput.includes(text), `Installed GUI did not show ${text}`);
+    }
+    assert.deepStrictEqual(read(), graphqlBeforeGui, 'GraphQL GUI flow did not restore the original project config');
+    assert.deepStrictEqual(read().modules, graphqlBeforeGui.modules);
+    assert.strictEqual(read().settings.custom, true);
+    assertDependenciesUnchanged();
+  });
   const packagedNextjs = discoverModules().find(module => module.fullName === nextjsId);
   assert(packagedNextjs, 'Packaged Next.js module disappeared before GUI browsing');
   const packagedNextjsAssets = getGuiModuleAssets(packagedNextjs);
@@ -1106,6 +1256,312 @@ async function verify(consumer, packageRoot) {
     assert.deepStrictEqual(read(), nextjsBeforeGui, 'Next.js GUI flow did not restore the original project config');
     assert.deepStrictEqual(read().modules, nextjsBeforeGui.modules);
     assert.strictEqual(read().settings.custom, true);
+    assertDependenciesUnchanged();
+  });
+  const packagedDocker = discoverModules().find(module => module.fullName === dockerId);
+  const dockerBeforeGui = read();
+  check('installed Docker module metadata, complete assets, exact count, validation, and CLI discovery survive packaging', () => {
+    assert(packagedDocker, 'Packaged Docker module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedDocker.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(packagedDocker.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    const actualFiles = listModuleFiles(packagedDocker.path).sort();
+    assert.strictEqual(manifest.name, 'docker');
+    assert.strictEqual(manifest.displayName, 'Docker and Compose Guidance');
+    assert.strictEqual(manifest.type, 'domain-rules');
+    assert.strictEqual(manifest.augment.autoLoad, false);
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual([...manifest.files].sort(), actualFiles, 'Packaged Docker inventory differs from its manifest');
+    assert.deepStrictEqual([...metadata.files.rules].sort(), [...packagedDocker.rules].sort());
+    assert.deepStrictEqual([...metadata.files.examples].sort(), [...packagedDocker.examples].sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(packagedDocker.path), manifest.augment.characterCount);
+    assert(manifest.augment.characterCount < 50000, 'Docker module exceeds the module character limit');
+    for (const file of manifest.files) assert(fs.statSync(path.join(packagedDocker.path, file)).isFile(), `Missing packaged Docker file: ${file}`);
+    const assets = getGuiModuleAssets(packagedDocker);
+    for (const asset of ['README.md', 'rules/01-baselines-and-dockerfiles.md', 'rules/05-compose-configuration-and-state.md',
+      'examples/README.md', 'examples/Dockerfile', 'examples/dockerignore.example', 'examples/compose.yaml']) {
+      assert(assets.includes(asset), `Packaged Docker GUI does not expose ${asset}`);
+    }
+    assert(command(['validate', dockerId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', dockerId, 'README.md', '--format', 'text']).stdout.includes('# Docker and Compose Guidance'));
+    assert(command(['show', dockerId, 'examples/Dockerfile', '--format', 'text']).stdout.includes('ENTRYPOINT ["node", "dist/server.js"]'));
+    const curatedCatalog = fs.readFileSync(path.join(packageRoot, 'modules.md'), 'utf8');
+    assert.strictEqual(curatedCatalog.split(`- **Module**: \`${dockerId}\``).length - 1, 1);
+    assert(!dockerBeforeGui.modules.some(record => record.name === dockerId), 'Docker was linked before GUI selection');
+    assertDependenciesUnchanged();
+  });
+  const dockerGuiLogStart = logs.length;
+  let dockerChoiceCount = 0;
+  await session([
+    { action: 'search' }, { searchTerm: 'Containerfile' }, { linkNow: false }, { viewDetails: true },
+    { moduleId: dockerId }, { asset: 'README.md' }, { asset: 'rules/03-image-trust-and-build-security.md' },
+    { asset: 'examples/Dockerfile' }, { asset: 'examples/dockerignore.example' }, { asset: 'examples/compose.yaml' },
+    { asset: 'manage' }, { selectedModules: [dockerId] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const selector = questions.find(question => question.name === 'selectedModules');
+    if (selector) dockerChoiceCount = selector.choices.filter(choice => choice.value === dockerId).length;
+  });
+  check('installed GUI searches, browses, selects, and links Docker while preserving sibling configuration', () => {
+    const output = logs.slice(dockerGuiLogStart).join('\n');
+    assert.strictEqual(dockerChoiceCount, 1, 'Docker is not a unique installed GUI selection');
+    for (const text of ['ID: ' + dockerId, '# Docker and Compose Guidance', '# Image Trust and Build Security',
+      'ENTRYPOINT ["node", "dist/server.js"]', '**/node_modules', 'service_healthy']) {
+      assert(output.includes(text), `Installed Docker GUI did not show ${text}`);
+    }
+    assert.strictEqual(read().modules.filter(record => record.name === dockerId).length, 1);
+    for (const existing of dockerBeforeGui.modules) {
+      assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing,
+        `Docker GUI changed sibling module ${existing.name}`);
+    }
+    assert.deepStrictEqual(read().settings, dockerBeforeGui.settings);
+    assertDependenciesUnchanged();
+  });
+  const dockerAfterLink = read();
+  await session([
+    { action: 'search' }, { searchTerm: 'docker-compose' }, { linkNow: true },
+    { selectedModules: [dockerId] }, { action: 'exit' }
+  ]);
+  check('installed GUI repeated Docker linking remains singular and preserves sibling modules', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === dockerId).length, 1);
+    for (const existing of dockerBeforeGui.modules) {
+      assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing);
+    }
+    assert.strictEqual(read().settings.custom, true);
+    assertDependenciesUnchanged();
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: dockerId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: false }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI cancellation leaves the Docker link and siblings unchanged', () => {
+    assert.deepStrictEqual(read(), dockerAfterLink);
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: dockerId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  command(['unlink', dockerId]);
+  command(['unlink', dockerId]);
+  check('installed GUI unlinks Docker and repeated unlink keeps original sibling configuration', () => {
+    assert.deepStrictEqual(read(), dockerBeforeGui);
+    assertDependenciesUnchanged();
+  });
+  const packagedKubernetes = discoverModules().find(module => module.fullName === kubernetesId);
+  const kubernetesBeforeGui = read();
+  check('installed Kubernetes module metadata, complete assets, exact count, validation, and CLI discovery survive packaging', () => {
+    assert(packagedKubernetes, 'Packaged Kubernetes module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedKubernetes.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(packagedKubernetes.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    const actualFiles = listModuleFiles(packagedKubernetes.path).sort();
+    assert.strictEqual(manifest.name, 'kubernetes');
+    assert.strictEqual(manifest.displayName, 'Kubernetes Guidance');
+    assert.strictEqual(manifest.type, 'domain-rules');
+    assert.strictEqual(manifest.augment.category, 'domain-rules');
+    assert.strictEqual(manifest.augment.autoLoad, false);
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual([...manifest.files].sort(), actualFiles, 'Packaged Kubernetes inventory differs from its manifest');
+    assert.deepStrictEqual([...metadata.files.rules].sort(), [...packagedKubernetes.rules].sort());
+    assert.deepStrictEqual([...metadata.files.examples].sort(), [...packagedKubernetes.examples].sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(packagedKubernetes.path), manifest.augment.characterCount);
+    assert(manifest.augment.characterCount < 50000, 'Kubernetes module exceeds the module character limit');
+    for (const file of manifest.files) assert(fs.statSync(path.join(packagedKubernetes.path, file)).isFile(), `Missing packaged Kubernetes file: ${file}`);
+    const assets = getGuiModuleAssets(packagedKubernetes);
+    for (const asset of ['README.md', 'rules/01-api-and-manifest-baselines.md',
+      'rules/09-validation-observability-and-operations.md', 'examples/README.md',
+      'examples/application.yaml', 'examples/network-policy.yaml']) {
+      assert(assets.includes(asset), `Packaged Kubernetes GUI does not expose ${asset}`);
+    }
+    assert(command(['validate', kubernetesId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', kubernetesId, 'README.md', '--format', 'text']).stdout.includes('# Kubernetes Guidance'));
+    assert(command(['show', kubernetesId, 'examples/application.yaml', '--format', 'text']).stdout.includes('PodDisruptionBudget'));
+    const curatedCatalog = fs.readFileSync(path.join(packageRoot, 'modules.md'), 'utf8');
+    assert.strictEqual(curatedCatalog.split(`- **Module**: \`${kubernetesId}\``).length - 1, 1);
+    assert(!kubernetesBeforeGui.modules.some(record => record.name === kubernetesId), 'Kubernetes was linked before GUI selection');
+    assertDependenciesUnchanged();
+  });
+  const kubernetesGuiLogStart = logs.length;
+  let kubernetesChoiceCount = 0;
+  await session([
+    { action: 'search' }, { searchTerm: 'k8s' }, { linkNow: false }, { viewDetails: true },
+    { moduleId: kubernetesId }, { asset: 'README.md' }, { asset: 'rules/02-workload-controllers-and-rollouts.md' },
+    { asset: 'rules/09-validation-observability-and-operations.md' }, { asset: 'examples/README.md' },
+    { asset: 'examples/application.yaml' }, { asset: 'examples/network-policy.yaml' },
+    { asset: 'manage' }, { selectedModules: [kubernetesId] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const selector = questions.find(question => question.name === 'selectedModules');
+    if (selector) kubernetesChoiceCount = selector.choices.filter(choice => choice.value === kubernetesId).length;
+  });
+  check('installed GUI searches and browses Kubernetes assets, then links without changing sibling configuration', () => {
+    const output = logs.slice(kubernetesGuiLogStart).join('\n');
+    assert.strictEqual(kubernetesChoiceCount, 1, 'Kubernetes is not a unique installed GUI selection');
+    for (const text of ['ID: ' + kubernetesId, '# Kubernetes Guidance', '# Workload Controllers and Rollouts',
+      '# Validation, Observability, and Operations', '# Kubernetes guidance examples', 'PodDisruptionBudget', 'NetworkPolicy']) {
+      assert(output.includes(text), `Installed Kubernetes GUI did not show ${text}`);
+    }
+    assert.strictEqual(read().modules.filter(record => record.name === kubernetesId).length, 1);
+    for (const existing of kubernetesBeforeGui.modules) {
+      assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing,
+        `Kubernetes GUI changed sibling module ${existing.name}`);
+    }
+    assert.deepStrictEqual(read().settings, kubernetesBeforeGui.settings);
+    assertDependenciesUnchanged();
+  });
+  const kubernetesAfterLink = read();
+  await session([
+    { action: 'search' }, { searchTerm: 'Kubernetes' }, { linkNow: true },
+    { selectedModules: [kubernetesId] }, { action: 'exit' }
+  ]);
+  check('installed GUI repeated Kubernetes linking remains singular and preserves siblings', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === kubernetesId).length, 1);
+    for (const existing of kubernetesBeforeGui.modules) {
+      assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing);
+    }
+    assert.deepStrictEqual(read().settings, kubernetesBeforeGui.settings);
+    assertDependenciesUnchanged();
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: kubernetesId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: false }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI cancellation keeps the Kubernetes link and siblings unchanged', () => {
+    assert.deepStrictEqual(read(), kubernetesAfterLink);
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: kubernetesId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  command(['link', kubernetesId]);
+  command(['link', kubernetesId]);
+  command(['unlink', kubernetesId]);
+  command(['unlink', kubernetesId]);
+  check('installed Kubernetes GUI and CLI unlink repeatedly and preserve original sibling configuration', () => {
+    assert.deepStrictEqual(read(), kubernetesBeforeGui);
+    assertDependenciesUnchanged();
+  });
+  const packagedNestjs = discoverModules().find(module => module.fullName === nestjsId);
+  const nestjsBeforeGui = read();
+  check('installed NestJS metadata, complete assets, exact count, validation, and CLI discovery survive packaging', () => {
+    assert(packagedNestjs, 'Packaged NestJS module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedNestjs.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(packagedNestjs.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    const actualFiles = listModuleFiles(packagedNestjs.path).sort();
+    assert.strictEqual(manifest.name, 'nestjs-standards');
+    assert.strictEqual(manifest.displayName, 'NestJS Coding Standards');
+    assert.strictEqual(manifest.type, 'coding-standards');
+    assert.strictEqual(manifest.framework, 'nestjs');
+    assert.strictEqual(manifest.augment.category, 'coding-standards');
+    assert.strictEqual(manifest.augment.framework, 'nestjs');
+    assert.strictEqual(manifest.augment.autoLoad, false);
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.deepStrictEqual(manifest.compatibility, metadata.compatibility);
+    for (const key of ['name', 'version', 'displayName', 'description', 'type', 'framework', 'tags', 'dependencies']) {
+      assert.deepStrictEqual(metadata[key], manifest[key], `NestJS metadata differs for ${key}`);
+    }
+    assert.deepStrictEqual([...manifest.files].sort(), actualFiles, 'Packaged NestJS inventory differs from its manifest');
+    assert.deepStrictEqual(metadata.files.rules.map(file => `rules/${file}`).sort(),
+      manifest.files.filter(file => file.startsWith('rules/')).sort());
+    assert.deepStrictEqual(metadata.files.examples.map(file => `examples/${file}`).sort(),
+      manifest.files.filter(file => file.startsWith('examples/')).sort());
+    assert.deepStrictEqual([...metadata.files.documentation].sort(), ['CHANGELOG.md', 'README.md', 'VERSION', 'sources.md'].sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(packagedNestjs.path), manifest.augment.characterCount);
+    assert(manifest.augment.characterCount < 50000, 'NestJS module exceeds the module character limit');
+    assert.strictEqual(fs.readFileSync(path.join(packagedNestjs.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    assert.match(fs.readFileSync(path.join(packagedNestjs.path, 'sources.md'), 'utf8'), /checked 2026-12-17/i);
+    for (const file of manifest.files) assert(fs.statSync(path.join(packagedNestjs.path, file)).isFile(), `Missing packaged NestJS file: ${file}`);
+    const assets = getGuiModuleAssets(packagedNestjs);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    assert(command(['validate', nestjsId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', nestjsId, 'README.md', '--format', 'text']).stdout.includes('# NestJS Coding Standards'));
+    assert(command(['show', nestjsId, 'examples/orders/orders.service.ts', '--format', 'text']).stdout.includes('class OrdersService'));
+    const curatedCatalog = fs.readFileSync(path.join(packageRoot, 'modules.md'), 'utf8');
+    assert.strictEqual(curatedCatalog.split(`- **Module**: \`${nestjsId}\``).length - 1, 1);
+    assert(!nestjsBeforeGui.modules.some(record => record.name === nestjsId), 'NestJS was linked before GUI selection');
+    assertDependenciesUnchanged();
+  });
+  const packagedNestjsAssets = getGuiModuleAssets(packagedNestjs);
+  const nestjsGuiLogStart = logs.length;
+  let nestjsChoiceCount = 0;
+  await session([
+    { action: 'search' }, { searchTerm: 'Nest.js' }, { linkNow: false }, { viewDetails: true },
+    { moduleId: nestjsId },
+    ...packagedNestjsAssets.map(asset => ({ asset })),
+    { asset: 'manage' }, { selectedModules: [nestjsId] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const selector = questions.find(question => question.name === 'moduleId');
+    if (selector) nestjsChoiceCount = selector.choices.filter(choice => choice.value === nestjsId).length;
+  });
+  check('installed GUI searches NestJS, reads every static asset, and links while preserving sibling configuration', () => {
+    const output = logs.slice(nestjsGuiLogStart).join('\n');
+    assert.strictEqual(nestjsChoiceCount, 1, 'NestJS is not a unique installed GUI result');
+    for (const asset of packagedNestjsAssets) {
+      const content = fs.readFileSync(path.join(packagedNestjs.path, asset), 'utf8').trim();
+      assert(content.length > 0, `Empty packaged NestJS GUI asset ${asset}`);
+      assert(output.includes(content.slice(0, Math.min(content.length, 100))), `GUI did not display NestJS asset ${asset}`);
+    }
+    for (const text of ['ID: ' + nestjsId, 'Manifest name: nestjs-standards', '# NestJS Coding Standards',
+      '# Modules, Dependency Injection, and Lifecycle', 'class OrdersService']) {
+      assert(output.includes(text), `Installed NestJS GUI did not show ${text}`);
+    }
+    assert.strictEqual(read().modules.filter(record => record.name === nestjsId).length, 1);
+    for (const existing of nestjsBeforeGui.modules) {
+      assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing,
+        `NestJS GUI changed sibling module ${existing.name}`);
+    }
+    assert.deepStrictEqual(read().settings, nestjsBeforeGui.settings);
+    assert.deepStrictEqual(read().custom, nestjsBeforeGui.custom);
+    assertDependenciesUnchanged();
+  });
+  const nestjsAfterLink = read();
+  await session([
+    { action: 'search' }, { searchTerm: 'nestjs-standards' }, { linkNow: true },
+    { selectedModules: [nestjsId] }, { action: 'exit' }
+  ]);
+  check('installed GUI repeated NestJS linking remains singular and preserves siblings', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === nestjsId).length, 1);
+    for (const existing of nestjsBeforeGui.modules) {
+      assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing);
+    }
+    assert.deepStrictEqual(read().settings, nestjsBeforeGui.settings);
+    assertDependenciesUnchanged();
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: nestjsId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: false }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI cancellation keeps the NestJS link and siblings unchanged', () => {
+    assert.deepStrictEqual(read(), nestjsAfterLink);
+    assertDependenciesUnchanged();
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: nestjsId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  command(['link', nestjsId]);
+  command(['link', nestjsId]);
+  command(['unlink', nestjsId]);
+  command(['unlink', nestjsId]);
+  check('installed GUI and repeated CLI link operations restore original NestJS consumer configuration', () => {
+    assert.deepStrictEqual(read(), nestjsBeforeGui);
     assertDependenciesUnchanged();
   });
   const packagedKotlin = discoverModules().find(module => module.fullName === kotlinId);
@@ -1835,6 +2291,42 @@ async function verify(consumer, packageRoot) {
       assert(logs.join('\n').includes(text), `Missing installed Google Cloud GUI text: ${text}`);
     }
   });
+  const terraformConfigBeforeGui = fs.readFileSync(config, 'utf8');
+  const modulesBeforeTerraformGui = read().modules;
+  const terraformWasLinked = modulesBeforeTerraformGui.some(record => record.name === terraformId);
+  if (terraformWasLinked) command(['unlink', terraformId]);
+  const unrelatedLinksBeforeTerraformGui = read().modules;
+  const terraformModule = discoverModules().find(module => module.fullName === terraformId);
+  assert(terraformModule, 'Packaged Terraform module is unavailable to GUI browsing');
+  const terraformAssets = getGuiModuleAssets(terraformModule);
+  const terraformGuiLogStart = logs.length;
+  await session([
+    { action: 'search' }, { searchTerm: 'Terraform' }, { linkNow: false }, { viewDetails: false },
+    { action: 'search' }, { searchTerm: 'HashiCorp Terraform' }, { linkNow: false }, { viewDetails: false },
+    { action: 'search' }, { searchTerm: 'terraform-standards' }, { linkNow: false }, { viewDetails: false },
+    { action: 'search' }, { searchTerm: 'HCL' }, { linkNow: false }, { viewDetails: true }, { moduleId: terraformId },
+    ...terraformAssets.map(asset => ({ asset })),
+    { asset: 'manage' }, { selectedModules: [terraformId] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [terraformId] }, { confirm: true },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed Terraform GUI searches aliases, browses every static asset, and safely preserves project links', () => {
+    const output = logs.slice(terraformGuiLogStart).join('\n');
+    assert.deepStrictEqual(read().modules, unrelatedLinksBeforeTerraformGui);
+    assert(read().settings.custom);
+    for (const text of ['Manifest name: terraform-standards', 'Linked version: 1.0.0', 'Linked version: (not linked)',
+      '# Terraform Coding Standards', 'Assign state ownership', 'required_version', 'service_name = "sample-service"', 'Cancelled.']) {
+      assert(output.includes(text), `Missing installed Terraform GUI content: ${text}`);
+    }
+    assert(!fs.existsSync(path.join(consumer, '.terraform')));
+    assertDependenciesUnchanged();
+  });
+  fs.writeFileSync(config, terraformConfigBeforeGui);
+  check('installed Terraform GUI fixture restores its exact starting configuration for following checks', () => {
+    assert.strictEqual(fs.readFileSync(config, 'utf8'), terraformConfigBeforeGui);
+  });
   command(['link', googleCloudId]);
   check('installed Google Cloud CLI link and linked listing preserve unrelated records', () => {
     assert.strictEqual(read().modules.filter(record => record.name === googleCloudId).length, 1);
@@ -1856,6 +2348,7 @@ async function verify(consumer, packageRoot) {
   });
   command(['link', awsId]);
   command(['link', googleCloudId]);
+  command(['link', terraformId]);
   const { refreshContextForHost } = require(path.join(packageRoot, 'cli/dist/lib/context-refresh.js'));
   const automaticContextCases = [
     ['coding-standards/cpp', 'Review src/engine.cpp resource ownership.'],
@@ -1876,10 +2369,15 @@ async function verify(consumer, packageRoot) {
     [awsId, 'Review AWS IAM role permissions and SDK retry behavior.'],
     [googleCloudId, 'Review Google Cloud project IAM and workload identity federation.'],
     ['coding-standards/spring', 'Review Spring Boot transaction tests.'],
-    ['coding-standards/swift', 'Review src/Actor.swift concurrency isolation.']
+    ['coding-standards/swift', 'Review src/Actor.swift concurrency isolation.'],
+    [terraformId, 'Review infra/main.tf'],
+    [terraformId, 'Review infra/staging.tfvars'],
+    [terraformId, 'Review infra/main.tf.json'],
+    [terraformId, 'Review infra/staging.tfvars.json'],
+    [terraformId, 'Review the HCL module interface.']
   ];
-  for (const [id, prompt] of automaticContextCases) {
-    const sessionId = `installed-${id}`;
+  for (const [id, prompt, suffix] of automaticContextCases) {
+    const sessionId = `installed-${id}-${suffix || prompt.replace(/[^a-z0-9]+/gi, '-')}`;
     const refreshOptions = { stateDirectory: path.join(consumer, '.context-refresh-state'), maxChars: 250000 };
     const selected = refreshContextForHost('codex', {
       session_id: sessionId, cwd: consumer, hook_event_name: 'UserPromptSubmit', prompt
@@ -1890,6 +2388,13 @@ async function verify(consumer, packageRoot) {
     }, refreshOptions);
     check(`installed automatic context restores ${id} after compaction`, () => assert(restored.modules.some(module => module.id === id), `Compaction context omitted ${id}`));
   }
+  const genericJsonContext = refreshContextForHost('codex', {
+    session_id: 'installed-generic-json-without-terraform', cwd: consumer,
+    hook_event_name: 'UserPromptSubmit', prompt: 'Review infra/config.json'
+  }, { stateDirectory: path.join(consumer, '.context-refresh-state'), maxChars: 250000 });
+  check('installed generic JSON paths do not select Terraform automatically', () => {
+    assert(!genericJsonContext.modules.some(module => module.id === terraformId));
+  });
   assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');
   console.log(JSON.stringify({ node: process.version, consumer, checks }));
 }

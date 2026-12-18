@@ -1,0 +1,18 @@
+services:
+  app:
+    build:
+      target: build
+    entrypoint: ["npm"]
+    command: ["run", "dev"]
+    environment:
+      NODE_ENV: development
+    volumes:
+      - type: bind
+        source: .
+        target: /app
+      - type: volume
+        source: app_node_modules
+        target: /app/node_modules
+
+volumes:
+  app_node_modules:

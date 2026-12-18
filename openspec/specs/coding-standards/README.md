@@ -56,6 +56,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Compatibility**: Targets standard Lua 5.4 and 5.5; examples use their common Lua 5.4-compatible subset. LuaJIT 2.1 is a separate optional track, and Luau is outside scope.
 - **Examples**: Dependency-free Lua examples for a validated catalog, command-line file counting, and cooperative coroutines, with exact local commands.
 
+### [NestJS Coding Standards](./nestjs/spec.md)
+- **Module**: `augment-extensions/coding-standards/nestjs/`
+- **Canonical ID**: `coding-standards/nestjs`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic NestJS guidance for feature modules, dependency injection, request boundaries, validation, authorization, security, persistence, lifecycle, testing, and operations.
+- **Compatibility**: The consuming project's supported NestJS, TypeScript, Node.js, package manager, HTTP adapter, deployment, and test stack remain authoritative. Optional ecosystem packages are conditional.
+- **Examples**: Static Orders feature module, controller, provider, runtime DTO, repository token, bootstrap configuration, and optional end-to-end test.
+
 ### [Next.js Coding Standards](./nextjs/spec.md)
 - **Module**: `augment-extensions/coding-standards/nextjs/`
 - **Canonical ID**: `coding-standards/nextjs`
@@ -97,6 +105,21 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Version**: 1.0.0
 - **Scope**: Cross-language Google Cloud guidance for resource hierarchy, IAM, workload identity, API reliability, data protection, resilience, infrastructure changes, observability, and cost.
 - **Contents**: Six focused rules and static Terraform examples for scoped project IAM and private Cloud Storage. Google Cloud remains a platform capability with no programming-language mapping. GCS is a search alias, not a separate Storage-only module.
+
+### [GraphQL Coding Standards](./graphql/spec.md)
+- **Module**: `augment-extensions/coding-standards/graphql/`
+- **Canonical ID**: `coding-standards/graphql`
+- **Version**: 1.0.0
+- **Scope**: Framework-neutral GraphQL guidance for SDL, operation and input contracts, resolver and request-context boundaries, errors and null propagation, execution safety, compatibility, transport distinctions, testing, and observability.
+- **Compatibility**: The consuming server, GraphQL implementation, schema composition model, transport, and runtime remain authoritative. The module distinguishes core specification requirements from recommendations and transport-specific behavior.
+- **Examples**: Static SDL, operation, resolver-boundary, and testing examples. No GraphQL runtime or parser is required.
+
+### [Terraform Coding Standards](./terraform/spec.md)
+- **Module**: `augment-extensions/coding-standards/terraform/`
+- **Canonical ID**: `coding-standards/terraform`
+- **Version**: 1.0.0
+- **Scope**: Provider-neutral HCL and Terraform guidance for configuration, dependencies, state, safe change review, refactoring, testing, and operations.
+- **Contents**: Six focused rules, reviewed HashiCorp references, and static provider-free examples. Terraform is not a cloud provider or application programming language.
 
 ### [Apache Cordova Coding Standards](./cordova/spec.md)
 - **Module**: `augment-extensions/coding-standards/cordova/`

@@ -292,6 +292,27 @@ augx link coding-standards/go
 augx link coding-standards/google-cloud
 ```
 
+### GraphQL Coding Standards
+- **Module**: `coding-standards/graphql`
+- **Version**: 1.0.0
+- **Character Count**: ~45,788
+- **Description**: Project-agnostic GraphQL guidance for SDL, operations, resolvers, authorization, execution safety, schema evolution, transports, testing, and observability.
+- **Contents**:
+  - 01 schema and type system
+  - 02 operations and input contracts
+  - 03 pagination filtering and sorting
+  - 04 resolvers context and data access
+  - 05 errors and null propagation
+  - 06 execution limits and security
+  - 07 compatibility and schema evolution
+  - 08 http subscriptions and transports
+  - 09 testing and observability
+
+**Usage**:
+```bash
+augx link coding-standards/graphql
+```
+
 ### HTML Standards
 - **Module**: `coding-standards/html`
 - **Version**: 1.0.0
@@ -411,6 +432,25 @@ augx link coding-standards/kotlin
 **Usage**:
 ```bash
 augx link coding-standards/lua
+```
+
+### NestJS Coding Standards
+- **Module**: `coding-standards/nestjs`
+- **Version**: 1.0.0
+- **Character Count**: ~46,530
+- **Description**: Project-agnostic NestJS guidance for modules, dependency injection, request pipelines, validation, security, persistence boundaries, lifecycle, testing, and operations.
+- **Contents**:
+  - 01 project baselines and feature structure
+  - 02 modules dependency injection and lifecycle
+  - 03 controllers validation and request pipeline
+  - 04 errors responses and serialization
+  - 05 security configuration and files
+  - 06 persistence async and shutdown
+  - 07 testing health observability and performance
+
+**Usage**:
+```bash
+augx link coding-standards/nestjs
 ```
 
 ### Next.js Coding Standards
@@ -723,6 +763,24 @@ augx link coding-standards/sql
 augx link coding-standards/swift
 ```
 
+### Terraform Coding Standards
+- **Module**: `coding-standards/terraform`
+- **Version**: 1.0.0
+- **Character Count**: ~43,340
+- **Description**: Provider-neutral Terraform and HCL guidance for module design, versions, state and secrets, reviewed plans, safe refactoring, testing, and operations.
+- **Contents**:
+  - 01 hcl and module organization
+  - 02 versions providers and modules
+  - 03 inputs outputs and dependencies
+  - 04 state secrets and environments
+  - 05 plan review and safe refactoring
+  - 06 validation testing and operations
+
+**Usage**:
+```bash
+augx link coding-standards/terraform
+```
+
 ### TypeScript Standards
 - **Module**: `coding-standards/typescript`
 - **Version**: 2.1.0
@@ -973,6 +1031,45 @@ augx link domain-rules/design/color/themes/solarized-light
 **Usage**:
 ```bash
 augx link domain-rules/design/color/themes/tokyo-night
+```
+
+### Docker and Compose Guidance
+- **Module**: `domain-rules/docker`
+- **Version**: 1.0.0
+- **Character Count**: ~34,653
+- **Description**: Project-agnostic guidance for Dockerfiles, image builds, runtime security, process lifecycle, and Docker Compose, scoped to the consuming project's configured versions and platform.
+- **Contents**:
+  - 01 baselines and dockerfiles
+  - 02 build context cache and reproducibility
+  - 03 image trust and build security
+  - 04 process runtime and health
+  - 05 compose configuration and state
+  - 06 validation and operations
+
+**Usage**:
+```bash
+augx link domain-rules/docker
+```
+
+### Kubernetes Guidance
+- **Module**: `domain-rules/kubernetes`
+- **Version**: 1.0.0
+- **Character Count**: ~41,003
+- **Description**: Project-agnostic guidance for Kubernetes APIs, workloads, networking, security, storage, validation, and operations, scoped to the consuming project's cluster versions and policies.
+- **Contents**:
+  - 01 api and manifest baselines
+  - 02 workload controllers and rollouts
+  - 03 health resources and disruptions
+  - 04 scheduling and scaling
+  - 05 services and networking
+  - 06 identity configuration and secrets
+  - 07 workload security and image trust
+  - 08 storage
+  - 09 validation observability and operations
+
+**Usage**:
+```bash
+augx link domain-rules/kubernetes
 ```
 
 ### Marketing Standards
@@ -1368,10 +1465,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 77
-- **Coding Standards**: 41
-- **Domain Rules**: 26
+- **Total Modules**: 82
+- **Coding Standards**: 44
+- **Domain Rules**: 28
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,152,193
+- **Total Character Count**: ~5,363,507

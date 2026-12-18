@@ -1,0 +1,54 @@
+{
+  "name": "docker",
+  "version": "1.0.0",
+  "displayName": "Docker and Compose Guidance",
+  "description": "Project-agnostic guidance for Dockerfiles, image builds, runtime security, process lifecycle, and Docker Compose, scoped to the consuming project's configured versions and platform.",
+  "type": "domain-rules",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "docker",
+    "dockerfile",
+    "docker file",
+    "containerfile",
+    "container file",
+    "containers",
+    "containerization",
+    "docker compose",
+    "docker-compose",
+    "compose",
+    "compose.yaml",
+    "compose.yml",
+    "buildkit",
+    ".dockerignore",
+    "oci image"
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "examples/Dockerfile",
+    "examples/README.md",
+    "examples/compose.dev.yaml",
+    "examples/compose.yaml",
+    "examples/dockerignore.example",
+    "metadata.json",
+    "module.json",
+    "rules/01-baselines-and-dockerfiles.md",
+    "rules/02-build-context-cache-and-reproducibility.md",
+    "rules/03-image-trust-and-build-security.md",
+    "rules/04-process-runtime-and-health.md",
+    "rules/05-compose-configuration-and-state.md",
+    "rules/06-validation-and-operations.md"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 34653,
+    "priority": "high",
+    "category": "domain-rules",
+    "autoLoad": false
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  }
+}

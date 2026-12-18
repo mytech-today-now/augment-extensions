@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "name": "kubernetes",
+  "displayName": "Kubernetes Guidance",
+  "description": "Project-agnostic guidance for Kubernetes APIs, workloads, networking, security, storage, validation, and operations, scoped to the consuming project's cluster versions and policies.",
+  "type": "domain-rules",
+  "tags": [
+    "kubernetes",
+    "k8s",
+    "k8",
+    "kube",
+    "kubectl",
+    "kubernetes manifests",
+    "kubernetes yaml",
+    "deployment",
+    "deployments",
+    "pods",
+    "workloads",
+    "services",
+    "service discovery",
+    "networkpolicy",
+    "network policy",
+    "ingress",
+    "gateway api",
+    "helm",
+    "helm charts",
+    "kustomize",
+    "configmap",
+    "secret",
+    "rbac",
+    "persistent volumes",
+    "probes",
+    "readiness probe",
+    "liveness probe",
+    "pod security",
+    "container orchestration"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 41003,
+  "lastUpdated": "2026-12-16",
+  "files": {
+    "rules": [
+      "01-api-and-manifest-baselines.md",
+      "02-workload-controllers-and-rollouts.md",
+      "03-health-resources-and-disruptions.md",
+      "04-scheduling-and-scaling.md",
+      "05-services-and-networking.md",
+      "06-identity-configuration-and-secrets.md",
+      "07-workload-security-and-image-trust.md",
+      "08-storage.md",
+      "09-validation-observability-and-operations.md"
+    ],
+    "examples": [
+      "README.md",
+      "application.yaml",
+      "network-policy.yaml"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "graphql-standards",
+  "version": "1.0.0",
+  "displayName": "GraphQL Coding Standards",
+  "description": "Project-agnostic GraphQL guidance for SDL, operations, resolvers, authorization, execution safety, schema evolution, transports, testing, and observability.",
+  "type": "coding-standards",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "graphql",
+    "graphql-standards",
+    "graphql standards",
+    "graphql schema",
+    "graphql server",
+    "graphql sdl",
+    "sdl",
+    "gql",
+    "resolvers",
+    "graphql security",
+    "graphql pagination",
+    "graphql subscriptions"
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "examples/README.md",
+    "examples/operations.graphql",
+    "examples/resolver-boundaries.ts",
+    "examples/schema.graphql",
+    "examples/testing-matrix.md",
+    "metadata.json",
+    "module.json",
+    "rules/01-schema-and-type-system.md",
+    "rules/02-operations-and-input-contracts.md",
+    "rules/03-pagination-filtering-and-sorting.md",
+    "rules/04-resolvers-context-and-data-access.md",
+    "rules/05-errors-and-null-propagation.md",
+    "rules/06-execution-limits-and-security.md",
+    "rules/07-compatibility-and-schema-evolution.md",
+    "rules/08-http-subscriptions-and-transports.md",
+    "rules/09-testing-and-observability.md",
+    "sources.md"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "augment": {
+    "characterCount": 45788,
+    "priority": "high",
+    "category": "coding-standards",
+    "autoLoad": false
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  }
+}

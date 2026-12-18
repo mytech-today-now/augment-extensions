@@ -200,6 +200,24 @@ augx show coding-standards/lua README.md
 
 See the [Lua module guide](augment-extensions/coding-standards/lua/README.md) for exact prerequisites and commands. Linking supplies static guidance and does not install or run a Lua runtime.
 
+### NestJS Coding Standards
+- **Module**: `coding-standards/nestjs`
+- **Version**: 1.0.0
+- **Character Count**: 46,530
+- **Description**: Project-agnostic NestJS guidance for modules, dependency injection, request pipelines, validation, security, persistence boundaries, lifecycle, testing, and operations.
+- **Contents**: Seven focused rules, synchronized manifests, official NestJS references checked on 2026-12-17, and a static Orders feature with an optional end-to-end test.
+- **Compatibility**: The consuming project's supported NestJS, TypeScript, Node.js, package manager, HTTP adapter, deployment, and test stack remain authoritative. Optional integrations are not module dependencies.
+
+**Usage**:
+```sh
+augx search NestJS
+augx show coding-standards/nestjs
+augx link coding-standards/nestjs
+augx gui
+```
+
+Search NestJS, Nest.js, nest-js, or nestjs-standards. Node.js and Next.js remain separate results. The examples are static and require no NestJS installation to browse.
+
 ### Next.js Coding Standards
 - **Module**: `coding-standards/nextjs`
 - **Version**: 1.0.0
@@ -343,6 +361,21 @@ Search Google Cloud, Google Cloud Services, GCP, or GCS in `augx gui`. GCS is a 
 ```sh
 augx link coding-standards/google-cloud
 augx show coding-standards/google-cloud README.md
+```
+
+### GraphQL Coding Standards
+- **Module**: `coding-standards/graphql`
+- **Version**: 1.0.0
+- **Character Count**: 45,788
+- **Description**: Framework-neutral guidance for GraphQL SDL and operation contracts, resolver and request-context boundaries, input coercion, null propagation, execution controls, compatibility, transports, testing, and observability.
+- **Contents**: Nine focused rules, dated primary references, and static schema, operation, resolver-boundary, and testing examples. No server framework, runtime dependency, parser, or automatic context mapping is required.
+
+Search GraphQL, graphql-standards, GraphQL schema, SDL, or gql in `augx gui`.
+
+**Usage**:
+```sh
+augx link coding-standards/graphql
+augx show coding-standards/graphql README.md
 ```
 
 ### Apache Cordova Coding Standards
@@ -504,6 +537,22 @@ augx gui
 ```
 
 Search SQL or a dialect name in the terminal manager. Linking this module supplies static language guidance and does not require or connect to a database.
+
+### Terraform Coding Standards
+- **Module**: `coding-standards/terraform`
+- **Version**: 1.0.0
+- **Character Count**: 43,340
+- **Description**: Provider-neutral Terraform and HCL guidance for module design, versions, state and secrets, reviewed plans, safe refactoring, testing, and operations.
+- **Contents**: Six focused rules, dated HashiCorp references, synchronized manifests, and static provider-free examples. Terraform is not a cloud provider or application programming language.
+
+Search Terraform, HashiCorp Terraform, HCL, or terraform-standards in `augx gui`. Automatic context recognizes .tf, .tfvars, .tf.json, and .tfvars.json paths when this module is linked. Ordinary JSON files do not identify Terraform. Browsing examples does not execute Terraform or contact a provider.
+
+**Usage**:
+
+```sh
+augx link coding-standards/terraform
+augx show coding-standards/terraform README.md
+```
 
 ### React Patterns
 - **Module**: `coding-standards/react`
@@ -934,6 +983,46 @@ See the [AI Development guide](augment-extensions/domain-rules/ai-development/RE
 ```bash
 augx link domain-rules/database
 ```
+
+### Docker and Compose Guidance
+- **Module**: `domain-rules/docker`
+- **Version**: 1.0.0
+- **Character Count**: ~34,653
+- **Description**: Project-agnostic Dockerfile, image build, runtime security, process lifecycle, and Docker Compose guidance scoped to the consuming project's configured versions and platform.
+- **Contents**:
+  - Six focused rules for Dockerfile baselines, context and cache, image trust, runtime behavior, Compose state, validation, and operations
+  - Static Dockerfile, dockerignore, Compose, and development override examples
+  - Current official Docker documentation references and explicit daemon, registry, and platform limits
+
+**Usage**:
+```bash
+augx search Dockerfile
+augx show domain-rules/docker
+augx link domain-rules/docker
+augx gui
+```
+
+See the [Docker and Compose guide](augment-extensions/domain-rules/docker/README.md) for supported version boundaries and example prerequisites.
+
+### Kubernetes Guidance
+- **Module**: `domain-rules/kubernetes`
+- **Version**: 1.0.0
+- **Character Count**: ~41,003
+- **Description**: Project-agnostic guidance for Kubernetes APIs, workloads, networking, security, storage, validation, and operations, scoped to the consuming project's cluster versions and policies.
+- **Contents**:
+  - Nine focused rules for API and manifest baselines, controllers, rollouts, probes, resources, scheduling, scaling, networking, identity, security, storage, validation, and operations
+  - Static YAML examples for a Deployment, Service, service account, disruption budget, and NetworkPolicy
+  - Dated official Kubernetes, Helm, and Kustomize references with explicit cluster and tool boundaries
+
+**Usage**:
+```bash
+augx search Kubernetes
+augx show domain-rules/kubernetes
+augx link domain-rules/kubernetes
+augx gui
+```
+
+See the [Kubernetes guidance](augment-extensions/domain-rules/kubernetes/README.md) for version scope, examples, and validation limits.
 
 ### Model Context Protocol (MCP) Guidelines
 - **Module**: `domain-rules/mcp`
@@ -1403,11 +1492,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 76
-- **Coding Standards**: 41
-- **Domain Rules**: 25
+- **Total Modules**: 82
+- **Coding Standards**: 44
+- **Domain Rules**: 28
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~7,090,984
+- **Total Character Count**: ~7,169,068

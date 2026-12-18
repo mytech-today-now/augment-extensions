@@ -1,0 +1,53 @@
+{
+  "name": "terraform-standards",
+  "version": "1.0.0",
+  "displayName": "Terraform Coding Standards",
+  "description": "Provider-neutral Terraform and HCL guidance for module design, versions, state and secrets, reviewed plans, safe refactoring, testing, and operations.",
+  "type": "coding-standards",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "terraform",
+    "hashicorp terraform",
+    "terraform-standards",
+    "terraform standards",
+    "hcl",
+    "hashicorp configuration language",
+    "terraform configuration language",
+    "infrastructure as code",
+    "terraform modules",
+    "terraform providers",
+    "terraform state",
+    "terraform testing",
+    "iac"
+  ],
+  "files": [
+    "module.json",
+    "metadata.json",
+    "README.md",
+    "CHANGELOG.md",
+    "sources.md",
+    "rules/01-hcl-and-module-organization.md",
+    "rules/02-versions-providers-and-modules.md",
+    "rules/03-inputs-outputs-and-dependencies.md",
+    "rules/04-state-secrets-and-environments.md",
+    "rules/05-plan-review-and-safe-refactoring.md",
+    "rules/06-validation-testing-and-operations.md",
+    "examples/README.md",
+    "examples/module-interface/main.tf",
+    "examples/module-interface/variables.tf",
+    "examples/module-interface/outputs.tf",
+    "examples/module-interface/example.tfvars"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 43340,
+    "priority": "high",
+    "category": "coding-standards",
+    "autoLoad": false
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  }
+}

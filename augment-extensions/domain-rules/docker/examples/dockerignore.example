@@ -1,0 +1,11 @@
+.git
+.github
+node_modules
+**/node_modules
+coverage
+dist
+tmp*
+.env
+.env.*
+!.env.example
+secrets/

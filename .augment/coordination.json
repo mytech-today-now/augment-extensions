@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-15T05:34:24.700Z",
+  "lastUpdated": "2026-12-17T21:07:26.238Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -256,7 +256,9 @@
         "bd-vkik",
         "bd-vhe3",
         "bd-owd6",
-        "bd-dhqc"
+        "bd-dhqc",
+        "bd-6oiq",
+        "bd-gqmx"
       ],
       "relatedRules": [
         "module-development.md",
@@ -524,7 +526,68 @@
         "openspec/specs/coding-standards/nextjs/spec.md",
         "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/terminal-manager/spec.md",
         "tests/unit/commands/module-management.test.ts",
-        "tests/unit/utils/extensions-config.test.ts"
+        "tests/unit/utils/extensions-config.test.ts",
+        "cli/src/commands/__tests__/graphql-module.integration.test.ts",
+        "openspec/specs/coding-standards/graphql/spec.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/specs/coding-standards/graphql/spec.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/specs/terminal-manager/spec.md",
+        "augment-extensions/coding-standards/graphql/CHANGELOG.md",
+        "augment-extensions/coding-standards/graphql/README.md",
+        "augment-extensions/coding-standards/graphql/VERSION",
+        "augment-extensions/coding-standards/graphql/examples/README.md",
+        "augment-extensions/coding-standards/graphql/examples/operations.graphql",
+        "augment-extensions/coding-standards/graphql/examples/resolver-boundaries.ts",
+        "augment-extensions/coding-standards/graphql/examples/schema.graphql",
+        "augment-extensions/coding-standards/graphql/examples/testing-matrix.md",
+        "augment-extensions/coding-standards/graphql/metadata.json",
+        "augment-extensions/coding-standards/graphql/module.json",
+        "augment-extensions/coding-standards/graphql/rules/01-schema-and-type-system.md",
+        "augment-extensions/coding-standards/graphql/rules/02-operations-and-input-contracts.md",
+        "augment-extensions/coding-standards/graphql/rules/03-pagination-filtering-and-sorting.md",
+        "augment-extensions/coding-standards/graphql/rules/04-resolvers-context-and-data-access.md",
+        "augment-extensions/coding-standards/graphql/rules/05-errors-and-null-propagation.md",
+        "augment-extensions/coding-standards/graphql/rules/06-execution-limits-and-security.md",
+        "augment-extensions/coding-standards/graphql/rules/07-compatibility-and-schema-evolution.md",
+        "augment-extensions/coding-standards/graphql/rules/08-http-subscriptions-and-transports.md",
+        "augment-extensions/coding-standards/graphql/rules/09-testing-and-observability.md",
+        "augment-extensions/coding-standards/graphql/sources.md",
+        "cli/src/commands/__tests__/nestjs-module.integration.test.ts",
+        "openspec/specs/coding-standards/nestjs/spec.md",
+        "augment-extensions/coding-standards/nestjs/CHANGELOG.md",
+        "augment-extensions/coding-standards/nestjs/README.md",
+        "augment-extensions/coding-standards/nestjs/VERSION",
+        "augment-extensions/coding-standards/nestjs/examples/README.md",
+        "augment-extensions/coding-standards/nestjs/examples/app.module.ts",
+        "augment-extensions/coding-standards/nestjs/examples/main.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/create-order.dto.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/in-memory-orders.repository.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/order.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.controller.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.e2e-spec.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.module.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.repository.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.service.ts",
+        "augment-extensions/coding-standards/nestjs/metadata.json",
+        "augment-extensions/coding-standards/nestjs/module.json",
+        "augment-extensions/coding-standards/nestjs/rules/01-project-baselines-and-feature-structure.md",
+        "augment-extensions/coding-standards/nestjs/rules/02-modules-dependency-injection-and-lifecycle.md",
+        "augment-extensions/coding-standards/nestjs/rules/03-controllers-validation-and-request-pipeline.md",
+        "augment-extensions/coding-standards/nestjs/rules/04-errors-responses-and-serialization.md",
+        "augment-extensions/coding-standards/nestjs/rules/05-security-configuration-and-files.md",
+        "augment-extensions/coding-standards/nestjs/rules/06-persistence-async-and-shutdown.md",
+        "augment-extensions/coding-standards/nestjs/rules/07-testing-health-observability-and-performance.md",
+        "augment-extensions/coding-standards/nestjs/sources.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/specs/coding-standards/nestjs/spec.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/specs/terminal-manager/spec.md"
       ],
       "dependencies": []
     },
@@ -3325,6 +3388,166 @@
         "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/design.md",
         "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/tasks.md",
         "openspec/specs/lifecycle-backup-restoration/spec.md"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/terraform": {
+      "path": "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-tflq"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/commands/__tests__/terraform-module.integration.test.ts",
+        "tests/automatic-module-context.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/specs/coding-standards/terraform/spec.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/specs/automatic-module-context/spec.md",
+        "augment-extensions/coding-standards/terraform/module.json",
+        "augment-extensions/coding-standards/terraform/metadata.json",
+        "augment-extensions/coding-standards/terraform/README.md",
+        "augment-extensions/coding-standards/terraform/CHANGELOG.md",
+        "augment-extensions/coding-standards/terraform/sources.md",
+        "augment-extensions/coding-standards/terraform/rules/01-hcl-and-module-organization.md",
+        "augment-extensions/coding-standards/terraform/rules/02-versions-providers-and-modules.md",
+        "augment-extensions/coding-standards/terraform/rules/03-inputs-outputs-and-dependencies.md",
+        "augment-extensions/coding-standards/terraform/rules/04-state-secrets-and-environments.md",
+        "augment-extensions/coding-standards/terraform/rules/05-plan-review-and-safe-refactoring.md",
+        "augment-extensions/coding-standards/terraform/rules/06-validation-testing-and-operations.md",
+        "augment-extensions/coding-standards/terraform/examples/README.md",
+        "augment-extensions/coding-standards/terraform/examples/module-interface/main.tf",
+        "augment-extensions/coding-standards/terraform/examples/module-interface/variables.tf",
+        "augment-extensions/coding-standards/terraform/examples/module-interface/outputs.tf",
+        "augment-extensions/coding-standards/terraform/examples/module-interface/example.tfvars",
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/specs/coding-standards/terraform/spec.md"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/graphql": {
+      "path": "openspec/specs/coding-standards/graphql/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-6oiq"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/graphql-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/graphql/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/specs/coding-standards/graphql/spec.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/specs/terminal-manager/spec.md",
+        "augment-extensions/coding-standards/graphql/CHANGELOG.md",
+        "augment-extensions/coding-standards/graphql/README.md",
+        "augment-extensions/coding-standards/graphql/VERSION",
+        "augment-extensions/coding-standards/graphql/examples/README.md",
+        "augment-extensions/coding-standards/graphql/examples/operations.graphql",
+        "augment-extensions/coding-standards/graphql/examples/resolver-boundaries.ts",
+        "augment-extensions/coding-standards/graphql/examples/schema.graphql",
+        "augment-extensions/coding-standards/graphql/examples/testing-matrix.md",
+        "augment-extensions/coding-standards/graphql/metadata.json",
+        "augment-extensions/coding-standards/graphql/module.json",
+        "augment-extensions/coding-standards/graphql/rules/01-schema-and-type-system.md",
+        "augment-extensions/coding-standards/graphql/rules/02-operations-and-input-contracts.md",
+        "augment-extensions/coding-standards/graphql/rules/03-pagination-filtering-and-sorting.md",
+        "augment-extensions/coding-standards/graphql/rules/04-resolvers-context-and-data-access.md",
+        "augment-extensions/coding-standards/graphql/rules/05-errors-and-null-propagation.md",
+        "augment-extensions/coding-standards/graphql/rules/06-execution-limits-and-security.md",
+        "augment-extensions/coding-standards/graphql/rules/07-compatibility-and-schema-evolution.md",
+        "augment-extensions/coding-standards/graphql/rules/08-http-subscriptions-and-transports.md",
+        "augment-extensions/coding-standards/graphql/rules/09-testing-and-observability.md",
+        "augment-extensions/coding-standards/graphql/sources.md"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/nestjs": {
+      "path": "openspec/specs/coding-standards/nestjs/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-gqmx"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/nestjs-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/nestjs/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "augment-extensions/coding-standards/nestjs/CHANGELOG.md",
+        "augment-extensions/coding-standards/nestjs/README.md",
+        "augment-extensions/coding-standards/nestjs/VERSION",
+        "augment-extensions/coding-standards/nestjs/examples/README.md",
+        "augment-extensions/coding-standards/nestjs/examples/app.module.ts",
+        "augment-extensions/coding-standards/nestjs/examples/main.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/create-order.dto.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/in-memory-orders.repository.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/order.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.controller.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.e2e-spec.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.module.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.repository.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.service.ts",
+        "augment-extensions/coding-standards/nestjs/metadata.json",
+        "augment-extensions/coding-standards/nestjs/module.json",
+        "augment-extensions/coding-standards/nestjs/rules/01-project-baselines-and-feature-structure.md",
+        "augment-extensions/coding-standards/nestjs/rules/02-modules-dependency-injection-and-lifecycle.md",
+        "augment-extensions/coding-standards/nestjs/rules/03-controllers-validation-and-request-pipeline.md",
+        "augment-extensions/coding-standards/nestjs/rules/04-errors-responses-and-serialization.md",
+        "augment-extensions/coding-standards/nestjs/rules/05-security-configuration-and-files.md",
+        "augment-extensions/coding-standards/nestjs/rules/06-persistence-async-and-shutdown.md",
+        "augment-extensions/coding-standards/nestjs/rules/07-testing-health-observability-and-performance.md",
+        "augment-extensions/coding-standards/nestjs/sources.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/specs/coding-standards/nestjs/spec.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/specs/terminal-manager/spec.md"
       ],
       "dependencies": []
     }
@@ -9196,6 +9419,237 @@
         "tests/fixtures/cross-platform-e2e/goldens/windsurfrules"
       ],
       "dependencies": []
+    },
+    "bd-pnp9": {
+      "title": "Implement Docker container guidance module",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/domain-rules/docker/module.json",
+        "augment-extensions/domain-rules/docker/metadata.json",
+        "augment-extensions/domain-rules/docker/README.md",
+        "augment-extensions/domain-rules/docker/CHANGELOG.md",
+        "augment-extensions/domain-rules/docker/rules/01-baselines-and-dockerfiles.md",
+        "augment-extensions/domain-rules/docker/rules/02-build-context-cache-and-reproducibility.md",
+        "augment-extensions/domain-rules/docker/rules/03-image-trust-and-build-security.md",
+        "augment-extensions/domain-rules/docker/rules/04-process-runtime-and-health.md",
+        "augment-extensions/domain-rules/docker/rules/05-compose-configuration-and-state.md",
+        "augment-extensions/domain-rules/docker/rules/06-validation-and-operations.md",
+        "augment-extensions/domain-rules/docker/examples/Dockerfile",
+        "augment-extensions/domain-rules/docker/examples/dockerignore.example",
+        "augment-extensions/domain-rules/docker/examples/README.md",
+        "augment-extensions/domain-rules/docker/examples/compose.yaml",
+        "augment-extensions/domain-rules/docker/examples/compose.dev.yaml",
+        "tests/docker-module.test.ts",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
+    },
+    "bd-uowc": {
+      "title": "Implement Kubernetes guidance module",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".gitattributes",
+        "augment-extensions/domain-rules/kubernetes/module.json",
+        "augment-extensions/domain-rules/kubernetes/metadata.json",
+        "augment-extensions/domain-rules/kubernetes/README.md",
+        "augment-extensions/domain-rules/kubernetes/CHANGELOG.md",
+        "augment-extensions/domain-rules/kubernetes/rules/01-api-and-manifest-baselines.md",
+        "augment-extensions/domain-rules/kubernetes/rules/02-workload-controllers-and-rollouts.md",
+        "augment-extensions/domain-rules/kubernetes/rules/03-health-resources-and-disruptions.md",
+        "augment-extensions/domain-rules/kubernetes/rules/04-scheduling-and-scaling.md",
+        "augment-extensions/domain-rules/kubernetes/rules/05-services-and-networking.md",
+        "augment-extensions/domain-rules/kubernetes/rules/06-identity-configuration-and-secrets.md",
+        "augment-extensions/domain-rules/kubernetes/rules/07-workload-security-and-image-trust.md",
+        "augment-extensions/domain-rules/kubernetes/rules/08-storage.md",
+        "augment-extensions/domain-rules/kubernetes/rules/09-validation-observability-and-operations.md",
+        "augment-extensions/domain-rules/kubernetes/examples/README.md",
+        "augment-extensions/domain-rules/kubernetes/examples/application.yaml",
+        "augment-extensions/domain-rules/kubernetes/examples/network-policy.yaml",
+        "tests/kubernetes-module.test.ts",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
+    },
+    "bd-tflq": {
+      "title": "Implement Terraform coding standards module",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/terraform"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/lib/context-refresh.ts",
+        "cli/src/commands/__tests__/terraform-module.integration.test.ts",
+        "tests/automatic-module-context.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/specs/coding-standards/terraform/spec.md",
+        "openspec/changes/archive/2026-12-16-add-terraform-coding-standards/specs/automatic-module-context/spec.md",
+        "augment-extensions/coding-standards/terraform/module.json",
+        "augment-extensions/coding-standards/terraform/metadata.json",
+        "augment-extensions/coding-standards/terraform/README.md",
+        "augment-extensions/coding-standards/terraform/CHANGELOG.md",
+        "augment-extensions/coding-standards/terraform/sources.md",
+        "augment-extensions/coding-standards/terraform/rules/01-hcl-and-module-organization.md",
+        "augment-extensions/coding-standards/terraform/rules/02-versions-providers-and-modules.md",
+        "augment-extensions/coding-standards/terraform/rules/03-inputs-outputs-and-dependencies.md",
+        "augment-extensions/coding-standards/terraform/rules/04-state-secrets-and-environments.md",
+        "augment-extensions/coding-standards/terraform/rules/05-plan-review-and-safe-refactoring.md",
+        "augment-extensions/coding-standards/terraform/rules/06-validation-testing-and-operations.md",
+        "augment-extensions/coding-standards/terraform/examples/README.md",
+        "augment-extensions/coding-standards/terraform/examples/module-interface/main.tf",
+        "augment-extensions/coding-standards/terraform/examples/module-interface/variables.tf",
+        "augment-extensions/coding-standards/terraform/examples/module-interface/outputs.tf",
+        "augment-extensions/coding-standards/terraform/examples/module-interface/example.tfvars",
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/specs/coding-standards/terraform/spec.md"
+      ],
+      "dependencies": []
+    },
+    "bd-6oiq": {
+      "title": "Implement GraphQL coding standards module",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/graphql",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/graphql-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/graphql/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/specs/coding-standards/graphql/spec.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/specs/terminal-manager/spec.md",
+        "augment-extensions/coding-standards/graphql/CHANGELOG.md",
+        "augment-extensions/coding-standards/graphql/README.md",
+        "augment-extensions/coding-standards/graphql/VERSION",
+        "augment-extensions/coding-standards/graphql/examples/README.md",
+        "augment-extensions/coding-standards/graphql/examples/operations.graphql",
+        "augment-extensions/coding-standards/graphql/examples/resolver-boundaries.ts",
+        "augment-extensions/coding-standards/graphql/examples/schema.graphql",
+        "augment-extensions/coding-standards/graphql/examples/testing-matrix.md",
+        "augment-extensions/coding-standards/graphql/metadata.json",
+        "augment-extensions/coding-standards/graphql/module.json",
+        "augment-extensions/coding-standards/graphql/rules/01-schema-and-type-system.md",
+        "augment-extensions/coding-standards/graphql/rules/02-operations-and-input-contracts.md",
+        "augment-extensions/coding-standards/graphql/rules/03-pagination-filtering-and-sorting.md",
+        "augment-extensions/coding-standards/graphql/rules/04-resolvers-context-and-data-access.md",
+        "augment-extensions/coding-standards/graphql/rules/05-errors-and-null-propagation.md",
+        "augment-extensions/coding-standards/graphql/rules/06-execution-limits-and-security.md",
+        "augment-extensions/coding-standards/graphql/rules/07-compatibility-and-schema-evolution.md",
+        "augment-extensions/coding-standards/graphql/rules/08-http-subscriptions-and-transports.md",
+        "augment-extensions/coding-standards/graphql/rules/09-testing-and-observability.md",
+        "augment-extensions/coding-standards/graphql/sources.md"
+      ],
+      "dependencies": []
+    },
+    "bd-gqmx": {
+      "title": "Implement NestJS coding standards module and GUI integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/nestjs",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/nestjs-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/nestjs/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "augment-extensions/coding-standards/nestjs/CHANGELOG.md",
+        "augment-extensions/coding-standards/nestjs/README.md",
+        "augment-extensions/coding-standards/nestjs/VERSION",
+        "augment-extensions/coding-standards/nestjs/examples/README.md",
+        "augment-extensions/coding-standards/nestjs/examples/app.module.ts",
+        "augment-extensions/coding-standards/nestjs/examples/main.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/create-order.dto.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/in-memory-orders.repository.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/order.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.controller.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.e2e-spec.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.module.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.repository.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.service.ts",
+        "augment-extensions/coding-standards/nestjs/metadata.json",
+        "augment-extensions/coding-standards/nestjs/module.json",
+        "augment-extensions/coding-standards/nestjs/rules/01-project-baselines-and-feature-structure.md",
+        "augment-extensions/coding-standards/nestjs/rules/02-modules-dependency-injection-and-lifecycle.md",
+        "augment-extensions/coding-standards/nestjs/rules/03-controllers-validation-and-request-pipeline.md",
+        "augment-extensions/coding-standards/nestjs/rules/04-errors-responses-and-serialization.md",
+        "augment-extensions/coding-standards/nestjs/rules/05-security-configuration-and-files.md",
+        "augment-extensions/coding-standards/nestjs/rules/06-persistence-async-and-shutdown.md",
+        "augment-extensions/coding-standards/nestjs/rules/07-testing-health-observability-and-performance.md",
+        "augment-extensions/coding-standards/nestjs/sources.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/specs/coding-standards/nestjs/spec.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/specs/terminal-manager/spec.md"
+      ],
+      "dependencies": [],
+      "lastUpdated": "2026-12-17T21:07:26.238Z"
     }
   },
   "rules": {
@@ -9213,7 +9667,8 @@
           "coding-standards/azure",
           "coding-standards/google-cloud",
           "coding-standards/cordova",
-          "coding-standards/r"
+          "coding-standards/r",
+          "coding-standards/nestjs"
         ],
         "tasks": [
           "bd-k0z6",
@@ -9221,7 +9676,8 @@
           "bd-xjv0",
           "bd-gvb6",
           "bd-4jju",
-          "bd-36ge"
+          "bd-36ge",
+          "bd-gqmx"
         ]
       },
       "priority": "high"
@@ -9255,7 +9711,8 @@
           "coding-standards/google-cloud",
           "coding-standards/cordova",
           "coding-standards/r",
-          "mcp-process-lifecycle"
+          "mcp-process-lifecycle",
+          "coding-standards/nestjs"
         ],
         "tasks": [
           "bd-k0z6",
@@ -9264,7 +9721,9 @@
           "bd-gvb6",
           "bd-4jju",
           "bd-36ge",
-          "bd-d1s2"
+          "bd-d1s2",
+          "bd-pnp9",
+          "bd-gqmx"
         ]
       },
       "priority": "medium"
@@ -9285,7 +9744,8 @@
           "coding-standards/google-cloud",
           "coding-standards/cordova",
           "coding-standards/r",
-          "mcp-process-lifecycle"
+          "mcp-process-lifecycle",
+          "coding-standards/nestjs"
         ],
         "tasks": [
           "bd-k0z6",
@@ -9296,7 +9756,9 @@
           "bd-4jju",
           "bd-36ge",
           "bd-wsjw",
-          "bd-d1s2"
+          "bd-d1s2",
+          "bd-pnp9",
+          "bd-gqmx"
         ]
       },
       "priority": "high"
@@ -9329,13 +9791,16 @@
           "coding-standards/r",
           "terminal-manager",
           "automatic-module-context",
-          "mcp-process-lifecycle"
+          "mcp-process-lifecycle",
+          "coding-standards/nestjs"
         ],
         "tasks": [
           "bd-2875",
           "bd-4jju",
           "bd-wsjw",
-          "bd-d1s2"
+          "bd-d1s2",
+          "bd-pnp9",
+          "bd-gqmx"
         ]
       },
       "priority": "high"
@@ -10984,7 +11449,9 @@
         "bd-vkik",
         "bd-vhe3",
         "bd-owd6",
-        "bd-lvjw"
+        "bd-lvjw",
+        "bd-6oiq",
+        "bd-gqmx"
       ],
       "governedBy": [
         "terminal-manager",
@@ -11003,13 +11470,16 @@
         "coding-standards/kotlin",
         "coding-standards/vue",
         "coding-standards/nextjs",
-        "add-nodejs-coding-standards"
+        "add-nodejs-coding-standards",
+        "coding-standards/graphql"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "character-count-management.md"
       ]
     },
     "cli/src/commands/__tests__/gui-repo-filtering.test.ts": {
@@ -11337,7 +11807,11 @@
         "bd-vhe3",
         "bd-owd6",
         "bd-lvjw",
-        "bd-m0po"
+        "bd-m0po",
+        "bd-pnp9",
+        "bd-uowc",
+        "bd-6oiq",
+        "bd-gqmx"
       ],
       "governedBy": [
         "terminal-manager",
@@ -11362,11 +11836,18 @@
         "coding-standards/vue",
         "coding-standards/nextjs",
         "add-nodejs-coding-standards",
-        "ci-release-validation"
+        "ci-release-validation",
+        "domain-rules/docker",
+        "domain-rules/kubernetes",
+        "coding-standards/graphql",
+        "coding-standards/nestjs"
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "tests/decision-bridge.test.ts": {
@@ -12418,7 +12899,11 @@
         "bd-m0po",
         "bd-2xyf",
         "bd-8aex",
-        "bd-kigl"
+        "bd-kigl",
+        "bd-pnp9",
+        "bd-uowc",
+        "bd-6oiq",
+        "bd-gqmx"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12490,11 +12975,16 @@
         "coordination-watch",
         "issue-20-export-ignore-validation",
         "mcp-stdio-environment-isolation",
-        "lifecycle-backup-restoration"
+        "lifecycle-backup-restoration",
+        "domain-rules/kubernetes",
+        "coding-standards/graphql",
+        "coding-standards/nestjs"
       ],
       "rulesApplied": [
         "character-count-management.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "no-em-dash.md",
+        "module-development.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -13158,7 +13648,11 @@
         "bd-m0po",
         "bd-2xyf",
         "bd-8aex",
-        "bd-kigl"
+        "bd-kigl",
+        "bd-pnp9",
+        "bd-uowc",
+        "bd-6oiq",
+        "bd-gqmx"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13222,10 +13716,16 @@
         "coordination-watch",
         "issue-20-export-ignore-validation",
         "mcp-stdio-environment-isolation",
-        "lifecycle-backup-restoration"
+        "lifecycle-backup-restoration",
+        "domain-rules/kubernetes",
+        "coding-standards/graphql",
+        "coding-standards/nestjs"
       ],
       "rulesApplied": [
-        "coordination-system.md"
+        "coordination-system.md",
+        "no-em-dash.md",
+        "module-development.md",
+        "character-count-management.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -13286,7 +13786,9 @@
         "bd-u969",
         "bd-c9hu",
         "bd-4stf",
-        "bd-8aex"
+        "bd-8aex",
+        "bd-6oiq",
+        "bd-gqmx"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -13315,14 +13817,17 @@
         "coding-standards/assembly",
         "require-secure-remote-mcp-http",
         "add-nodejs-coding-standards",
-        "beads-init-readiness"
+        "beads-init-readiness",
+        "coding-standards/graphql",
+        "coding-standards/nestjs"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
         "coordination-system.md",
-        "module-development.md"
+        "module-development.md",
+        "character-count-management.md"
       ]
     },
     "augment-extensions/visual-design/metadata.json": {
@@ -14090,7 +14595,11 @@
         "bd-lvjw",
         "bd-u969",
         "bd-ffxx",
-        "bd-c9hu"
+        "bd-c9hu",
+        "bd-pnp9",
+        "bd-uowc",
+        "bd-6oiq",
+        "bd-gqmx"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14120,13 +14629,19 @@
         "coding-standards/lua",
         "coding-standards/vue",
         "coding-standards/nextjs",
-        "add-nodejs-coding-standards"
+        "add-nodejs-coding-standards",
+        "domain-rules/docker",
+        "domain-rules/kubernetes",
+        "coding-standards/graphql",
+        "coding-standards/nestjs"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "module-development.md"
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "cli/MODULES.md": {
@@ -14171,7 +14686,11 @@
         "bd-lvjw",
         "bd-u969",
         "bd-ffxx",
-        "bd-c9hu"
+        "bd-c9hu",
+        "bd-pnp9",
+        "bd-uowc",
+        "bd-6oiq",
+        "bd-gqmx"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -14199,13 +14718,19 @@
         "coding-standards/lua",
         "coding-standards/vue",
         "coding-standards/nextjs",
-        "add-nodejs-coding-standards"
+        "add-nodejs-coding-standards",
+        "domain-rules/docker",
+        "domain-rules/kubernetes",
+        "coding-standards/graphql",
+        "coding-standards/nestjs"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "module-development.md"
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/workflows/agent-engineering/examples/contracts.cjs": {
@@ -14700,7 +15225,10 @@
         "bd-owd6",
         "bd-u969",
         "bd-ffxx",
-        "bd-c9hu"
+        "bd-c9hu",
+        "bd-uowc",
+        "bd-6oiq",
+        "bd-gqmx"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -14718,7 +15246,10 @@
         "coding-standards/r",
         "coding-standards/lua",
         "coding-standards/vue",
-        "coding-standards/nextjs"
+        "coding-standards/nextjs",
+        "domain-rules/kubernetes",
+        "coding-standards/graphql",
+        "coding-standards/nestjs"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -15628,7 +16159,9 @@
         "bd-vkik",
         "bd-vhe3",
         "bd-owd6",
-        "bd-lvjw"
+        "bd-lvjw",
+        "bd-6oiq",
+        "bd-gqmx"
       ],
       "governedBy": [
         "terminal-manager",
@@ -15650,13 +16183,17 @@
         "coding-standards/lua",
         "coding-standards/vue",
         "coding-standards/nextjs",
-        "add-nodejs-coding-standards"
+        "add-nodejs-coding-standards",
+        "coding-standards/graphql",
+        "coding-standards/nestjs"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "character-count-management.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -27721,6 +28258,1279 @@
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/module.json": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/metadata.json": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/README.md": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/CHANGELOG.md": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/rules/01-baselines-and-dockerfiles.md": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/rules/02-build-context-cache-and-reproducibility.md": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/rules/03-image-trust-and-build-security.md": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/rules/04-process-runtime-and-health.md": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/rules/05-compose-configuration-and-state.md": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/rules/06-validation-and-operations.md": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/examples/Dockerfile": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/examples/dockerignore.example": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/examples/README.md": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/examples/compose.yaml": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/docker/examples/compose.dev.yaml": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "tests/docker-module.test.ts": {
+      "createdBy": "bd-pnp9",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/docker"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/module.json": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/metadata.json": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/README.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/CHANGELOG.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/rules/01-api-and-manifest-baselines.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/rules/02-workload-controllers-and-rollouts.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/rules/03-health-resources-and-disruptions.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/rules/04-scheduling-and-scaling.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/rules/05-services-and-networking.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/rules/06-identity-configuration-and-secrets.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/rules/07-workload-security-and-image-trust.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/rules/08-storage.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/rules/09-validation-observability-and-operations.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/examples/README.md": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/examples/application.yaml": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/kubernetes/examples/network-policy.yaml": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "tests/kubernetes-module.test.ts": {
+      "createdBy": "bd-uowc",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/kubernetes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/__tests__/graphql-module.integration.test.ts": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/graphql/spec.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/design.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/proposal.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/tasks.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/specs/coding-standards/graphql/spec.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/CHANGELOG.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/README.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/VERSION": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/examples/README.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/examples/operations.graphql": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/examples/resolver-boundaries.ts": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/examples/schema.graphql": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/examples/testing-matrix.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/metadata.json": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/module.json": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/rules/01-schema-and-type-system.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/rules/02-operations-and-input-contracts.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/rules/03-pagination-filtering-and-sorting.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/rules/04-resolvers-context-and-data-access.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/rules/05-errors-and-null-propagation.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/rules/06-execution-limits-and-security.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/rules/07-compatibility-and-schema-evolution.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/rules/08-http-subscriptions-and-transports.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/rules/09-testing-and-observability.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/graphql/sources.md": {
+      "createdBy": "bd-6oiq",
+      "modifiedBy": [
+        "bd-6oiq"
+      ],
+      "governedBy": [
+        "coding-standards/graphql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/nestjs-module.integration.test.ts": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/nestjs/spec.md": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/CHANGELOG.md": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/README.md": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/VERSION": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/examples/README.md": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/examples/app.module.ts": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/examples/main.ts": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/examples/orders/create-order.dto.ts": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/examples/orders/in-memory-orders.repository.ts": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/examples/orders/order.ts": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/examples/orders/orders.controller.ts": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/examples/orders/orders.e2e-spec.ts": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/examples/orders/orders.module.ts": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/examples/orders/orders.repository.ts": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/examples/orders/orders.service.ts": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/metadata.json": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/module.json": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/rules/01-project-baselines-and-feature-structure.md": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/rules/02-modules-dependency-injection-and-lifecycle.md": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/rules/03-controllers-validation-and-request-pipeline.md": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/rules/04-errors-responses-and-serialization.md": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/rules/05-security-configuration-and-files.md": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/rules/06-persistence-async-and-shutdown.md": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/rules/07-testing-health-observability-and-performance.md": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/nestjs/sources.md": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/README.md": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/design.md": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/proposal.md": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/tasks.md": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/specs/coding-standards/nestjs/spec.md": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "coding-standards/nestjs"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-gqmx",
+      "modifiedBy": [
+        "bd-gqmx"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     }

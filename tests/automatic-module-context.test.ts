@@ -175,6 +175,22 @@ describe('automatic linked module rule refresh', () => {
     expect(_contextRefreshInternals.promptTerms('src/lib.rst').has('rust')).toBe(false);
   });
 
+  it.each(['.tf', '.TF', '.tfvars', '.TFVARS', '.tf.json', '.TF.JSON', '.tfvars.json', '.TFVARS.JSON'])(
+    'recognizes Terraform and HCL suffix %s', (extension) => {
+      const terms = _contextRefreshInternals.promptTerms(`infra/main${extension}`);
+      expect(terms.has('terraform')).toBe(true);
+      expect(terms.has('hcl')).toBe(true);
+    },
+  );
+
+  it('does not infer Terraform from generic JSON or lookalike suffixes', () => {
+    for (const filePath of ['infra/config.json', 'infra/main.tf.json.bak', 'infra/vars.tfvars.json.txt']) {
+      const terms = _contextRefreshInternals.promptTerms(filePath);
+      expect(terms.has('terraform')).toBe(false);
+      expect(terms.has('hcl')).toBe(false);
+    }
+  });
+
   it('selects Vue for SFC files while preserving JavaScript and TypeScript suffix behavior', () => {
     const root = temporaryRoot('vue-suffix');
     const vue = makeModule(root, 'coding-standards/vue', '1.0.0', {
@@ -255,6 +271,33 @@ describe('automatic linked module rule refresh', () => {
 
     expect(result.modules.map((item) => item.id)).toContain('coding-standards/aws');
     expect(result.additionalContext).toContain('Account Boundaries and Identity');
+  });
+
+  it('selects linked provider-neutral Terraform guidance for exact Terraform suffixes and explicit HCL requests', () => {
+    const root = temporaryRoot('terraform-metadata');
+    const terraform = discoverModules().find((module) => module.fullName === 'coding-standards/terraform');
+    expect(terraform).toBeDefined();
+    manifest(root, [{ name: terraform!.fullName, version: terraform!.metadata.version }]);
+    const options = optionsFor(root, [terraform!]);
+
+    for (const [sessionId, prompt] of [
+      ['terraform-tf', 'Review infra/main.tf'],
+      ['terraform-tfvars', 'Review infra/production.tfvars'],
+      ['terraform-tf-json', 'Review infra/main.tf.json'],
+      ['terraform-tfvars-json', 'Review infra/production.tfvars.json'],
+      ['terraform-uppercase-json', 'Review infra/MAIN.TFVARS.JSON'],
+      ['terraform-explicit-hcl', 'Review the HCL module interface'],
+      ['terraform-explicit-name', 'Review the Terraform module interface'],
+    ]) {
+      const result = refreshContextForHost('codex', hookInput(root, sessionId, 'UserPromptSubmit', prompt), options);
+      expect(result.modules.map((module) => module.id)).toContain('coding-standards/terraform');
+      expect(result.additionalContext).toContain('### coding-standards/terraform');
+    }
+
+    const genericJson = refreshContextForHost('codex', hookInput(
+      root, 'terraform-generic-json', 'UserPromptSubmit', 'Review infra/config.json',
+    ), options);
+    expect(genericJson.modules.map((module) => module.id)).not.toContain('coding-standards/terraform');
   });
 
   it('uses nested augment.language metadata to select a linked module', () => {

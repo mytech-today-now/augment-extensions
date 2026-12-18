@@ -3582,8 +3582,8 @@
       "dependencies": []
     },
     "domain-rules/postgresql": {
-      "path": "openspec/changes/add-postgresql-domain-guidance/proposal.md",
-      "status": "active",
+      "path": "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/proposal.md",
+      "status": "archived",
       "relatedTasks": [
         "bd-qd32"
       ],
@@ -3620,12 +3620,14 @@
         "cli/MODULES.md",
         "cli/src/commands/__tests__/postgresql-module.integration.test.ts",
         "modules.md",
-        "openspec/changes/add-postgresql-domain-guidance/.openspec.yaml",
-        "openspec/changes/add-postgresql-domain-guidance/design.md",
-        "openspec/changes/add-postgresql-domain-guidance/proposal.md",
-        "openspec/changes/add-postgresql-domain-guidance/specs/domain-rules/postgresql/spec.md",
-        "openspec/changes/add-postgresql-domain-guidance/tasks.md",
-        "scripts/verify-gui-package.cjs"
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/.openspec.yaml",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/design.md",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/proposal.md",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/specs/domain-rules/postgresql/spec.md",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/tasks.md",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/domain-rules/postgresql/spec.md",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/README.md"
       ],
       "dependencies": []
     },
@@ -9549,7 +9551,8 @@
         "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
         "tests/fixtures/cross-platform-e2e/goldens/windsurfrules"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "status": "closed"
     },
     "bd-pnp9": {
       "title": "Implement Docker container guidance module",
@@ -9821,12 +9824,14 @@
         "cli/MODULES.md",
         "cli/src/commands/__tests__/postgresql-module.integration.test.ts",
         "modules.md",
-        "openspec/changes/add-postgresql-domain-guidance/.openspec.yaml",
-        "openspec/changes/add-postgresql-domain-guidance/design.md",
-        "openspec/changes/add-postgresql-domain-guidance/proposal.md",
-        "openspec/changes/add-postgresql-domain-guidance/specs/domain-rules/postgresql/spec.md",
-        "openspec/changes/add-postgresql-domain-guidance/tasks.md",
-        "scripts/verify-gui-package.cjs"
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/.openspec.yaml",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/design.md",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/proposal.md",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/specs/domain-rules/postgresql/spec.md",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/tasks.md",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/domain-rules/postgresql/spec.md",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/README.md"
       ],
       "dependencies": []
     },
@@ -30105,81 +30110,6 @@
         "coordination-system.md"
       ]
     },
-    "openspec/changes/add-postgresql-domain-guidance/.openspec.yaml": {
-      "createdBy": "bd-qd32",
-      "modifiedBy": [
-        "bd-qd32"
-      ],
-      "governedBy": [
-        "domain-rules/postgresql"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "character-count-management.md",
-        "no-em-dash.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/add-postgresql-domain-guidance/design.md": {
-      "createdBy": "bd-qd32",
-      "modifiedBy": [
-        "bd-qd32"
-      ],
-      "governedBy": [
-        "domain-rules/postgresql"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "character-count-management.md",
-        "no-em-dash.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/add-postgresql-domain-guidance/proposal.md": {
-      "createdBy": "bd-qd32",
-      "modifiedBy": [
-        "bd-qd32"
-      ],
-      "governedBy": [
-        "domain-rules/postgresql"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "character-count-management.md",
-        "no-em-dash.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/add-postgresql-domain-guidance/specs/domain-rules/postgresql/spec.md": {
-      "createdBy": "bd-qd32",
-      "modifiedBy": [
-        "bd-qd32"
-      ],
-      "governedBy": [
-        "domain-rules/postgresql"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "character-count-management.md",
-        "no-em-dash.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/add-postgresql-domain-guidance/tasks.md": {
-      "createdBy": "bd-qd32",
-      "modifiedBy": [
-        "bd-qd32"
-      ],
-      "governedBy": [
-        "domain-rules/postgresql"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "character-count-management.md",
-        "no-em-dash.md",
-        "coordination-system.md"
-      ]
-    },
     "augment-extensions/domain-rules/redis/CHANGELOG.md": {
       "createdBy": "bd-iglf",
       "modifiedBy": [
@@ -30613,6 +30543,108 @@
       "rulesApplied": [
         "module-development.md",
         "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/.openspec.yaml": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/design.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/proposal.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/specs/domain-rules/postgresql/spec.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/tasks.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/domain-rules/postgresql/spec.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/README.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
         "no-em-dash.md",
         "coordination-system.md"
       ]

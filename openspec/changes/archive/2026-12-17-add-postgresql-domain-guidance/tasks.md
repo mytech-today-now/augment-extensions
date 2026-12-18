@@ -14,4 +14,4 @@
 ## 3. Verify and finalize
 
 - [x] 3.1 Run focused module validation, source CLI/GUI tests, catalog check, build, strict OpenSpec validation, and installed-package verification; record exact results and any skipped checks.
-- [ ] 3.2 Sync the completed capability specification and archive the OpenSpec change; verify the archived artifacts and final coordination status.
+- [x] 3.2 Sync the completed capability specification and archive the OpenSpec change; verify the archived artifacts and final coordination status.

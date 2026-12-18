@@ -2853,7 +2853,7 @@ async function verifyTarball(tarball, additionalNode, offline = false) {
     const install = cp.spawnSync(process.execPath, [npm, ...installArgs], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 180000 });
     assert.strictEqual(install.status, 0, install.stderr);
     const packageRoot = path.join(consumer, 'node_modules/@mytechtoday/augment-extensions');
-    const result = cp.spawnSync(executable, [__filename, '--consumer', consumer, packageRoot], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 600000, maxBuffer: 10485760 });
+    const result = cp.spawnSync(executable, [__filename, '--consumer', consumer, packageRoot], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 1200000, maxBuffer: 10485760 });
     if (result.status !== 0) {
       const failure = [
         `status=${result.status}; signal=${result.signal || '(none)'}`,

@@ -39,6 +39,7 @@ import {
 import type { ExportBlock } from '../types/coordination-export';
 
 const COORDINATION_PATH = path.join('.augment', 'coordination.json');
+const COORDINATION_DISPLAY_PATH = '.augment/coordination.json';
 
 export interface ExportOptions {
   target?: string;
@@ -65,16 +66,58 @@ export function readAugxVersion(
  */
 function readExportBlock(projectRoot: string): ExportBlock | undefined {
   const fp = path.join(projectRoot, COORDINATION_PATH);
-  if (!fs.existsSync(fp)) {
-    return undefined;
-  }
   try {
-    const parsed = JSON.parse(fs.readFileSync(fp, 'utf-8').replace(/^\uFEFF/, ''));
-    const block = (parsed as { export?: unknown }).export;
-    return (block && typeof block === 'object') ? (block as ExportBlock) : undefined;
+    fs.lstatSync(fp);
+  } catch (err) {
+    if (
+      err !== null &&
+      typeof err === 'object' &&
+      'code' in err &&
+      (err as NodeJS.ErrnoException).code === 'ENOENT'
+    ) {
+      return undefined;
+    }
+    throw new Error(
+      `Could not access ${COORDINATION_DISPLAY_PATH}. Check file permissions and rerun export.`
+    );
+  }
+
+  let raw: string;
+  try {
+    raw = fs.readFileSync(fp, 'utf-8').replace(/^\uFEFF/, '');
   } catch {
+    throw new Error(
+      `Could not read ${COORDINATION_DISPLAY_PATH}. Check file permissions and rerun export.`
+    );
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    throw new Error(
+      `${COORDINATION_DISPLAY_PATH} is not valid JSON. Fix its syntax and rerun export.`
+    );
+  }
+
+  if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error(
+      `${COORDINATION_DISPLAY_PATH} must contain a JSON object. Fix its structure and rerun export.`
+    );
+  }
+
+  if (!Object.prototype.hasOwnProperty.call(parsed, 'export')) {
     return undefined;
   }
+
+  const block = (parsed as { export?: unknown }).export;
+  if (block === null || typeof block !== 'object' || Array.isArray(block)) {
+    throw new Error(
+      `${COORDINATION_DISPLAY_PATH} "export" must be a JSON object. Fix its structure and rerun export.`
+    );
+  }
+
+  return block as ExportBlock;
 }
 
 /**
@@ -182,11 +225,12 @@ interface ExportTargetPlan {
  */
 export async function exportCommand(options: ExportOptions): Promise<number> {
   const projectRoot = resolveExtensionsProjectRoot();
-  const exportBlock = readExportBlock(projectRoot);
 
+  let exportBlock: ExportBlock | undefined;
   let configuredIgnore: string[] | undefined;
   let adapters: ToolAdapter[] | null;
   try {
+    exportBlock = readExportBlock(projectRoot);
     configuredIgnore = validateExportIgnore(exportBlock?.ignore);
     adapters = pickAdapters(options, exportBlock);
   } catch (err) {

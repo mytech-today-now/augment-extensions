@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-18
+goal: Ensure custom export exclusions cannot be silently lost when coordination
+  configuration is unreadable or malformed.

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-18T19:24:12.791Z",
+  "lastUpdated": "2026-12-18T20:04:58.973Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -953,7 +953,8 @@
       "relatedTasks": [
         "bd-5gim",
         "bd-2xyf",
-        "bd-ucb8"
+        "bd-ucb8",
+        "bd-u8wn"
       ],
       "relatedRules": [
         "coordination-system.md",
@@ -978,7 +979,14 @@
         "openspec/changes/issue-20-export-ignore-validation/proposal.md",
         "openspec/changes/issue-20-export-ignore-validation/specs/cross-platform/export-configuration/spec.md",
         "openspec/changes/issue-20-export-ignore-validation/design.md",
-        "openspec/changes/issue-20-export-ignore-validation/tasks.md"
+        "openspec/changes/issue-20-export-ignore-validation/tasks.md",
+        "tests/export-preflight.test.ts",
+        "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/.openspec.yaml",
+        "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/README.md",
+        "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/proposal.md",
+        "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/specs/cross-platform/export-configuration/spec.md",
+        "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/design.md",
+        "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/tasks.md"
       ],
       "dependencies": [
         "cross-platform/coordination-export-block"
@@ -3682,6 +3690,32 @@
         "openspec/specs/domain-rules/redis/spec.md",
         "openspec/specs/terminal-manager/spec.md",
         "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "issue-02-malformed-export-config": {
+      "path": "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-u8wn"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/export.ts",
+        "tests/export-e2e.test.ts",
+        "tests/export-preflight.test.ts",
+        "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/.openspec.yaml",
+        "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/README.md",
+        "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/proposal.md",
+        "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/specs/cross-platform/export-configuration/spec.md",
+        "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/design.md",
+        "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/tasks.md"
       ],
       "dependencies": []
     }
@@ -9906,6 +9940,33 @@
         "tests/export-e2e.test.ts"
       ],
       "dependencies": []
+    },
+    "bd-u8wn": {
+      "title": "Malformed coordination JSON silently drops custom export exclusions",
+      "status": "closed",
+      "relatedSpecs": [
+        "issue-02-malformed-export-config",
+        "cross-platform/export-configuration"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/export.ts",
+        "tests/export-e2e.test.ts",
+        "tests/export-preflight.test.ts",
+        "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/.openspec.yaml",
+        "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/README.md",
+        "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/proposal.md",
+        "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/specs/cross-platform/export-configuration/spec.md",
+        "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/design.md",
+        "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/tasks.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -13175,7 +13236,8 @@
         "bd-6oiq",
         "bd-qd32",
         "bd-gqmx",
-        "bd-iglf"
+        "bd-iglf",
+        "bd-u8wn"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13452,7 +13514,8 @@
         "bd-xjmp",
         "bd-m9fh",
         "bd-2xyf",
-        "bd-ucb8"
+        "bd-ucb8",
+        "bd-u8wn"
       ],
       "governedBy": [
         "cross-platform/export-command",
@@ -13929,7 +13992,8 @@
         "bd-6oiq",
         "bd-qd32",
         "bd-gqmx",
-        "bd-iglf"
+        "bd-iglf",
+        "bd-u8wn"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -27167,11 +27231,13 @@
     "tests/export-preflight.test.ts": {
       "createdBy": "bd-xjmp",
       "modifiedBy": [
-        "bd-m9fh"
+        "bd-m9fh",
+        "bd-u8wn"
       ],
       "governedBy": [
         "cross-platform/export-command",
-        "cross-platform/export-write-safety"
+        "cross-platform/export-write-safety",
+        "cross-platform/export-configuration"
       ],
       "rulesApplied": [
         "no-em-dash.md"
@@ -28299,7 +28365,8 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-2xyf",
-        "bd-ucb8"
+        "bd-ucb8",
+        "bd-u8wn"
       ],
       "governedBy": [
         "cross-platform/export-configuration"
@@ -30666,6 +30733,79 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/.openspec.yaml": {
+      "createdBy": "bd-u8wn",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-configuration"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/README.md": {
+      "createdBy": "bd-u8wn",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-configuration"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/proposal.md": {
+      "createdBy": "bd-u8wn",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-configuration"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/specs/cross-platform/export-configuration/spec.md": {
+      "createdBy": "bd-u8wn",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-configuration"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/design.md": {
+      "createdBy": "bd-u8wn",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-configuration"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/tasks.md": {
+      "createdBy": "bd-u8wn",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-configuration"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
         "coordination-system.md"
       ]
     }

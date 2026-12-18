@@ -39,12 +39,23 @@ vi.mock('@cli/lib/module-resolver', async () => {
   const actual = await vi.importActual<typeof import('@cli/lib/module-resolver')>(
     '@cli/lib/module-resolver'
   );
+  const glob = await vi.importActual<typeof import('@cli/utils/glob-match')>(
+    '@cli/utils/glob-match'
+  );
   return {
     ...actual,
     resolveLinkedModules: (_projectRoot: string, ignorePatterns: readonly string[]) => {
       resolverMocks.calls += 1;
       resolverMocks.ignorePatterns = [...ignorePatterns];
-      return resolverMocks.modules;
+      const isIgnored = (relativePath: string) =>
+        ignorePatterns.some((pattern) =>
+          glob.matchesGlob(relativePath, pattern, { dot: true })
+        );
+      return resolverMocks.modules.map((module) => ({
+        ...module,
+        rulesFiles: module.rulesFiles.filter((file) => !isIgnored(file.relativePath)),
+        examplesFiles: module.examplesFiles.filter((file) => !isIgnored(file.relativePath)),
+      }));
     },
   };
 });
@@ -394,6 +405,80 @@ describe('augx export --target all (I1, end-to-end)', () => {
     expect(fs.readFileSync(output, 'utf-8')).toBe(absentIgnoreOutput);
   });
 
+  it('keeps default exclusions when the coordination file is absent', async () => {
+    resolverMocks.modules = [
+      {
+        ...makeModule('coding-standards/optional-config', 'rules/main.md', 'VISIBLE_RULE'),
+        examplesFiles: [
+          { relativePath: 'examples/default-exclusion.md', content: 'DEFAULT_EXCLUSION_SENTINEL' },
+        ],
+      },
+    ];
+
+    expect(await exportCommand({ target: 'claude-code' })).toBe(EXIT.OK);
+
+    const output = fs.readFileSync(path.join(tmp, 'CLAUDE.md'), 'utf-8');
+    expect(resolverMocks.ignorePatterns).toEqual(['**/examples/**']);
+    expect(output).toContain('VISIBLE_RULE');
+    expect(output).not.toContain('DEFAULT_EXCLUSION_SENTINEL');
+  });
+
+  it('keeps default exclusions when a valid coordination file omits the export block', async () => {
+    fs.writeFileSync(
+      path.join(tmp, '.augment', 'coordination.json'),
+      JSON.stringify({ version: '1.0.0' }),
+      'utf-8'
+    );
+    resolverMocks.modules = [
+      {
+        ...makeModule('coding-standards/optional-config', 'rules/main.md', 'VISIBLE_RULE'),
+        examplesFiles: [
+          { relativePath: 'examples/default-exclusion.md', content: 'DEFAULT_EXCLUSION_SENTINEL' },
+        ],
+      },
+    ];
+
+    expect(await exportCommand({ target: 'claude-code' })).toBe(EXIT.OK);
+
+    const output = fs.readFileSync(path.join(tmp, 'CLAUDE.md'), 'utf-8');
+    expect(resolverMocks.ignorePatterns).toEqual(['**/examples/**']);
+    expect(output).toContain('VISIBLE_RULE');
+    expect(output).not.toContain('DEFAULT_EXCLUSION_SENTINEL');
+  });
+
+  it.each([
+    ['single target', 'claude-code', ['CLAUDE.md']],
+    ['all targets', 'all', TARGETS.map(({ relPath }) => relPath)],
+  ])('applies valid custom exclusions to %s output', async (_name, target, relPaths) => {
+    const patterns = ['rules/private/**'];
+    fs.writeFileSync(
+      path.join(tmp, '.augment', 'coordination.json'),
+      JSON.stringify({ export: { ignore: patterns } }),
+      'utf-8'
+    );
+    resolverMocks.modules = [
+      {
+        ...makeModule('coding-standards/custom-ignore', 'rules/main.md', 'VISIBLE_RULE_SENTINEL'),
+        rulesFiles: [
+          { relativePath: 'rules/main.md', content: 'VISIBLE_RULE_SENTINEL' },
+          {
+            relativePath: 'rules/private/custom-ignore-sentinel.md',
+            content: 'CUSTOM_IGNORE_SENTINEL',
+          },
+        ],
+      },
+    ];
+
+    expect(await exportCommand({ target })).toBe(EXIT.OK);
+    expect(resolverMocks.ignorePatterns).toEqual(patterns);
+
+    for (const relPath of relPaths) {
+      const content = fs.readFileSync(path.join(tmp, relPath), 'utf-8');
+      expect(content).toContain('VISIBLE_RULE_SENTINEL');
+      expect(content).not.toContain('CUSTOM_IGNORE_SENTINEL');
+    }
+  });
+
   it('passes valid configured ignore patterns to the resolver unchanged', async () => {
     const patterns = ['rules/**/*.md', '**/generated/**'];
     fs.writeFileSync(
@@ -441,6 +526,113 @@ describe('augx export --target all (I1, end-to-end)', () => {
       expect(fs.readFileSync(output, 'utf-8')).toBe(priorOutput);
       expect(fs.existsSync(path.join(tmp, '.cursor', 'rules', 'augx.mdc'))).toBe(false);
       expect(fs.existsSync(path.join(tmp, '.github', 'copilot-instructions.md'))).toBe(false);
+    } finally {
+      errorSpy.mockRestore();
+    }
+  });
+
+  it('rejects malformed JSON and preserves explicit output bytes before module resolution', async () => {
+    const coordinationPath = path.join(tmp, '.augment', 'coordination.json');
+    fs.writeFileSync(
+      coordinationPath,
+      JSON.stringify({ export: { ignore: ['rules/private/**'] } }),
+      'utf-8'
+    );
+    fs.writeFileSync(
+      coordinationPath,
+      '{"export":{"ignore":["rules/private/**"]},"secret":"PRIVATE_CONFIG_SENTINEL"',
+      'utf-8'
+    );
+    resolverMocks.modules = [
+      {
+        ...makeModule('coding-standards/malformed-config', 'rules/main.md', 'VISIBLE_RULE_SENTINEL'),
+        rulesFiles: [
+          { relativePath: 'rules/main.md', content: 'VISIBLE_RULE_SENTINEL' },
+          {
+            relativePath: 'rules/private/custom-ignore-sentinel.md',
+            content: 'CUSTOM_IGNORE_SENTINEL',
+          },
+        ],
+      },
+    ];
+
+    const output = path.join(tmp, 'preserved', 'custom.md');
+    fs.mkdirSync(path.dirname(output), { recursive: true });
+    const priorBytes = Buffer.from('existing user-owned output\r\n', 'utf-8');
+    fs.writeFileSync(output, priorBytes);
+    resolverMocks.calls = 0;
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    try {
+      const result = await exportCommand({
+        target: 'claude-code',
+        output,
+        force: true,
+      });
+      const diagnostic = errorSpy.mock.calls.flat().map(String).join('\n');
+
+      expect(result).toBe(EXIT.USAGE);
+      expect(diagnostic).toContain('.augment/coordination.json');
+      expect(diagnostic).toMatch(/valid JSON|syntax/i);
+      expect(diagnostic).toContain('rerun');
+      expect(diagnostic).not.toContain('PRIVATE_CONFIG_SENTINEL');
+      expect(resolverMocks.calls).toBe(0);
+      expect(fs.readFileSync(output)).toEqual(priorBytes);
+      expect(fs.existsSync(path.join(tmp, 'CLAUDE.md'))).toBe(false);
+    } finally {
+      errorSpy.mockRestore();
+    }
+  });
+
+  it('rejects malformed JSON for --target all before any adapter writes', async () => {
+    const coordinationPath = path.join(tmp, '.augment', 'coordination.json');
+    fs.writeFileSync(
+      coordinationPath,
+      JSON.stringify({ export: { ignore: ['rules/private/**'] } }),
+      'utf-8'
+    );
+    fs.writeFileSync(coordinationPath, '{"export":{"ignore":[', 'utf-8');
+    resolverMocks.calls = 0;
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    try {
+      const result = await exportCommand({ target: 'all', force: true });
+      const diagnostic = errorSpy.mock.calls.flat().map(String).join('\n');
+
+      expect(result).toBe(EXIT.USAGE);
+      expect(diagnostic).toContain('.augment/coordination.json');
+      expect(resolverMocks.calls).toBe(0);
+      for (const { relPath } of TARGETS) {
+        expect(fs.existsSync(path.join(tmp, relPath))).toBe(false);
+      }
+    } finally {
+      errorSpy.mockRestore();
+    }
+  });
+
+  it.each([
+    ['array root', '[]'],
+    ['null export block', '{"export":null}'],
+    ['array export block', '{"export":[]}'],
+  ])('rejects structurally invalid coordination configuration (%s)', async (_case, config) => {
+    fs.writeFileSync(path.join(tmp, '.augment', 'coordination.json'), config, 'utf-8');
+    const output = path.join(tmp, 'preserved', 'rules.md');
+    fs.mkdirSync(path.dirname(output), { recursive: true });
+    const priorBytes = Buffer.from('existing user-owned output\n', 'utf-8');
+    fs.writeFileSync(output, priorBytes);
+    resolverMocks.calls = 0;
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    try {
+      const result = await exportCommand({ target: 'claude-code', output, force: true });
+      const diagnostic = errorSpy.mock.calls.flat().map(String).join('\n');
+
+      expect(result).toBe(EXIT.USAGE);
+      expect(diagnostic).toContain('.augment/coordination.json');
+      expect(diagnostic).toContain('object');
+      expect(diagnostic).not.toContain(config);
+      expect(resolverMocks.calls).toBe(0);
+      expect(fs.readFileSync(output)).toEqual(priorBytes);
     } finally {
       errorSpy.mockRestore();
     }

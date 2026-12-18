@@ -4,7 +4,7 @@ import * as os from 'os';
 import * as path from 'path';
 import type { ResolvedModule } from '@cli/adapters/types';
 
-const resolverState = vi.hoisted(() => ({ modules: [] as ResolvedModule[] }));
+const resolverState = vi.hoisted(() => ({ modules: [] as ResolvedModule[], calls: 0 }));
 const fsState = vi.hoisted(() => ({
   failReadPath: null as string | null,
   failWritePath: null as string | null,
@@ -17,7 +17,10 @@ vi.mock('@cli/lib/module-resolver', async () => {
   );
   return {
     ...actual,
-    resolveLinkedModules: () => resolverState.modules,
+    resolveLinkedModules: () => {
+      resolverState.calls += 1;
+      return resolverState.modules;
+    },
   };
 });
 
@@ -92,6 +95,7 @@ describe('augx export target preflight and partial-write reporting', () => {
     fsState.failReadPath = null;
     fsState.failWritePath = null;
     fsState.writePaths.length = 0;
+    resolverState.calls = 0;
     tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-export-preflight-'));
     fs.mkdirSync(path.join(tmp, '.augment'), { recursive: true });
     fs.writeFileSync(
@@ -200,6 +204,42 @@ describe('augx export target preflight and partial-write reporting', () => {
       expect(paths.slice(1).map(fileHash)).toEqual(afterRemovalHashes);
       expect(afterDiagnostic).toContain(paths[1]);
       expect(afterDiagnostic).not.toContain('PRIVATE_TEST_READ_DETAIL');
+    } finally {
+      fsState.failReadPath = null;
+      errorSpy.mockRestore();
+    }
+  });
+
+  it('rejects unreadable coordination configuration before resolution or output writes', async () => {
+    const coordinationPath = path.join(tmp, '.augment', 'coordination.json');
+    fs.writeFileSync(
+      coordinationPath,
+      JSON.stringify({ export: { ignore: ['rules/private/**'] } }),
+      'utf-8'
+    );
+    const paths = targetPaths();
+    const priorBytes = paths.map((filePath, index) => {
+      fs.mkdirSync(path.dirname(filePath), { recursive: true });
+      const bytes = Buffer.from(`existing output ${index}\r\n`, 'utf-8');
+      fs.writeFileSync(filePath, bytes);
+      return bytes;
+    });
+    fsState.writePaths.length = 0;
+    resolverState.calls = 0;
+    fsState.failReadPath = coordinationPath;
+
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const result = await exportCommand({ target: 'all', force: true });
+      const afterDiagnostic = diagnostic(errorSpy);
+
+      expect(result).toBe(EXIT.USAGE);
+      expect(afterDiagnostic).toContain('.augment/coordination.json');
+      expect(afterDiagnostic).toMatch(/read|access|permission/i);
+      expect(afterDiagnostic).not.toContain('PRIVATE_TEST_READ_DETAIL');
+      expect(resolverState.calls).toBe(0);
+      expect(fsState.writePaths).toEqual([]);
+      expect(paths.map((filePath) => fs.readFileSync(filePath))).toEqual(priorBytes);
     } finally {
       fsState.failReadPath = null;
       errorSpy.mockRestore();

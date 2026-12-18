@@ -1116,6 +1116,27 @@ augx link domain-rules/marketing
 augx link domain-rules/mcp
 ```
 
+### PostgreSQL Guidance
+- **Module**: `domain-rules/postgresql`
+- **Version**: 1.0.0
+- **Character Count**: ~48,858
+- **Description**: Project-agnostic PostgreSQL guidance for version-aware schema design, security, concurrency, query planning, migrations, connections, recovery, and operations.
+- **Contents**:
+  - 01 versioned schema and types
+  - 02 roles privileges and row security
+  - 03 transactions mvcc and locking
+  - 04 query plans indexes and vacuum
+  - 05 connections and failure handling
+  - 06 migrations and compatibility
+  - 07 backup replication and recovery
+  - 08 json search partitioning and extensions
+  - 09 monitoring testing and diagnostics
+
+**Usage**:
+```bash
+augx link domain-rules/postgresql
+```
+
 ### Pricing Standards
 - **Module**: `domain-rules/pricing`
 - **Version**: 1.0.0
@@ -1137,6 +1158,27 @@ augx link domain-rules/mcp
 **Usage**:
 ```bash
 augx link domain-rules/pricing
+```
+
+### Redis Guidance
+- **Module**: `domain-rules/redis`
+- **Version**: 1.0.0
+- **Character Count**: ~49,919
+- **Description**: Project-agnostic Redis Open Source guidance for data modeling, expiry, atomicity, clients, security, persistence, topology, and operations.
+- **Contents**:
+  - 01 version scope types and keys
+  - 02 expiration cache and eviction
+  - 03 atomicity transactions and retries
+  - 04 clients connections and timeouts
+  - 05 security and access control
+  - 06 persistence backups and recovery
+  - 07 topology replication and clustering
+  - 08 application patterns and delivery
+  - 09 performance observability and testing
+
+**Usage**:
+```bash
+augx link domain-rules/redis
 ```
 
 ### Sales Standards
@@ -1465,10 +1507,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 82
+- **Total Modules**: 84
 - **Coding Standards**: 44
-- **Domain Rules**: 28
+- **Domain Rules**: 30
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,363,507
+- **Total Character Count**: ~5,462,284

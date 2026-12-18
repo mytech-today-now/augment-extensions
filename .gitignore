@@ -13,6 +13,8 @@ pnpm-debug.log*
 dist/
 build/
 *.tsbuildinfo
+# npm pack archives generated in the repository root
+*.tgz
 
 # =============================================================================
 # IDE / editor

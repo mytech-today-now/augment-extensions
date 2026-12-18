@@ -1,0 +1,64 @@
+{
+  "name": "postgresql",
+  "version": "1.0.0",
+  "displayName": "PostgreSQL Guidance",
+  "description": "Project-agnostic PostgreSQL guidance for version-aware schema design, security, concurrency, query planning, migrations, connections, recovery, and operations.",
+  "type": "domain-rules",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "postgresql",
+    "postgres",
+    "pgsql",
+    "postgresql guidance",
+    "postgres database",
+    "postgresql database",
+    "postgres security",
+    "postgresql schema",
+    "postgresql migrations",
+    "postgres query performance",
+    "postgresql indexes",
+    "postgresql jsonb",
+    "postgres full text search",
+    "postgres row level security",
+    "postgres mvcc",
+    "postgres vacuum",
+    "postgres wal",
+    "database operations"
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "examples/README.md",
+    "examples/query-and-planning.sql",
+    "examples/rollout-checklist.md",
+    "examples/schema-and-security.sql",
+    "metadata.json",
+    "module.json",
+    "rules/01-versioned-schema-and-types.md",
+    "rules/02-roles-privileges-and-row-security.md",
+    "rules/03-transactions-mvcc-and-locking.md",
+    "rules/04-query-plans-indexes-and-vacuum.md",
+    "rules/05-connections-and-failure-handling.md",
+    "rules/06-migrations-and-compatibility.md",
+    "rules/07-backup-replication-and-recovery.md",
+    "rules/08-json-search-partitioning-and-extensions.md",
+    "rules/09-monitoring-testing-and-diagnostics.md",
+    "sources.md"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "augment": {
+    "characterCount": 48858,
+    "priority": "high",
+    "category": "domain-rules",
+    "autoLoad": false
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  }
+}

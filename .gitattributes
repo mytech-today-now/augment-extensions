@@ -32,5 +32,7 @@ augment-extensions/domain-rules/sales/** text eol=lf
 augment-extensions/domain-rules/pricing/** text eol=lf
 augment-extensions/domain-rules/marketing/** text eol=lf
 augment-extensions/domain-rules/kubernetes/** text eol=lf
+augment-extensions/domain-rules/postgresql/** text eol=lf
+augment-extensions/domain-rules/redis/** text eol=lf
 skills/**/*.md text eol=lf
 augment-extensions/coding-standards/terraform/** text eol=lf

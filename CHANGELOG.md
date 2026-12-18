@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.6] - 2026-12-17
+
+### Added
+
+- Add Docker, Kubernetes, PostgreSQL, and Redis domain-rules modules with version-aware guidance and static examples.
+- Add provider-neutral Terraform, GraphQL, and NestJS coding-standards modules with rules, examples, metadata, and source references.
+- Extend CLI catalogs and GUI discovery, browsing, and linking for the new modules.
+
+### Changed
+
+- Match `.tf`, `.tfvars`, `.tf.json`, and `.tfvars.json` paths to Terraform guidance without treating ordinary JSON files as Terraform.
+- Expand packed-consumer GUI verification and module integration coverage for the new standards and domain guidance.
+
+### Repository-only
+
+- Add Terraform, GraphQL, and NestJS implementation prompts and OpenSpec design/task records. These resources are not included in the npm package.
+
 ## [3.10.5] - 2026-12-14
 
 ### Added

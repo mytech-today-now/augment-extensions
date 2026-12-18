@@ -1,0 +1,61 @@
+{
+  "name": "redis",
+  "version": "1.0.0",
+  "displayName": "Redis Guidance",
+  "description": "Project-agnostic Redis Open Source guidance for data modeling, expiry, atomicity, clients, security, persistence, topology, and operations.",
+  "type": "domain-rules",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "redis",
+    "redis guidance",
+    "redis open source",
+    "redis database",
+    "redis cache",
+    "redis-cache",
+    "redis streams",
+    "redis cluster",
+    "redis sentinel",
+    "redis acl",
+    "redis transactions",
+    "redis memory",
+    "key-value database"
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "examples/README.md",
+    "examples/messaging/stream-consumer-group.redis",
+    "examples/patterns/cache-aside.redis",
+    "examples/patterns/fixed-window-rate-limit.lua",
+    "examples/review/data-lifecycle-checklist.md",
+    "examples/security/least-privilege.acl",
+    "metadata.json",
+    "module.json",
+    "rules/01-version-scope-types-and-keys.md",
+    "rules/02-expiration-cache-and-eviction.md",
+    "rules/03-atomicity-transactions-and-retries.md",
+    "rules/04-clients-connections-and-timeouts.md",
+    "rules/05-security-and-access-control.md",
+    "rules/06-persistence-backups-and-recovery.md",
+    "rules/07-topology-replication-and-clustering.md",
+    "rules/08-application-patterns-and-delivery.md",
+    "rules/09-performance-observability-and-testing.md",
+    "sources.md"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "augment": {
+    "characterCount": 49919,
+    "priority": "high",
+    "category": "domain-rules",
+    "autoLoad": false
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  }
+}

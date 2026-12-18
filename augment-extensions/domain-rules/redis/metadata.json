@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "name": "redis",
+  "displayName": "Redis Guidance",
+  "description": "Project-agnostic Redis Open Source guidance for data modeling, expiry, atomicity, clients, security, persistence, topology, and operations.",
+  "type": "domain-rules",
+  "tags": [
+    "redis",
+    "redis guidance",
+    "redis open source",
+    "redis database",
+    "redis cache",
+    "redis-cache",
+    "redis streams",
+    "redis cluster",
+    "redis sentinel",
+    "redis acl",
+    "redis transactions",
+    "redis memory",
+    "key-value database"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 49919,
+  "lastUpdated": "2026-12-17",
+  "files": {
+    "rules": [
+      "01-version-scope-types-and-keys.md",
+      "02-expiration-cache-and-eviction.md",
+      "03-atomicity-transactions-and-retries.md",
+      "04-clients-connections-and-timeouts.md",
+      "05-security-and-access-control.md",
+      "06-persistence-backups-and-recovery.md",
+      "07-topology-replication-and-clustering.md",
+      "08-application-patterns-and-delivery.md",
+      "09-performance-observability-and-testing.md"
+    ],
+    "examples": [
+      "README.md",
+      "messaging/stream-consumer-group.redis",
+      "patterns/cache-aside.redis",
+      "patterns/fixed-window-rate-limit.lua",
+      "review/data-lifecycle-checklist.md",
+      "security/least-privilege.acl"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "sources.md"
+    ]
+  }
+}

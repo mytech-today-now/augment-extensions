@@ -2,11 +2,11 @@
 
 **Reusable, versioned AI coding guidance for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot.**
 
-[![Version](https://img.shields.io/badge/version-3.10.5-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.10.6-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
-[Quickstart](#quickstart) · [Module catalog](./modules.md) · [CLI reference](#cli-reference) · [FAQ](./docs/FAQ.md) · [Latest release](./CHANGELOG.md#3105---2026-12-14) · [Contributing](./CONTRIBUTING.md) · [Support](https://github.com/mytech-today-now/augment-extensions/issues)
+[Quickstart](#quickstart) · [Module catalog](./modules.md) · [CLI reference](#cli-reference) · [FAQ](./docs/FAQ.md) · [Release notes](./CHANGELOG.md#3106---2026-12-17) · [Contributing](./CONTRIBUTING.md) · [Support](https://github.com/mytech-today-now/augment-extensions/issues)
 
 Augment Extensions is for developers and teams who want to keep project guidance in one source across supported AI coding tools. It combines a library of versioned coding standards, domain rules, workflows, and examples with the `augx` CLI.
 
@@ -14,18 +14,18 @@ Use `augx` to find modules, link them into projects, mirror individual modules i
 
 Four module categories exist:
 
-- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, Next.js, Node.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, Terraform, TypeScript, Vue.
-- **domain-rules** - subject-matter guidance independent of language. Currently shipped: AI Development, API Design, Database, Design (color), MCP, Marketing Standards, Pricing Standards, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
+- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Node.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, Terraform, TypeScript, Vue.
+- **domain-rules** - subject-matter guidance independent of language. Currently shipped: AI Development, API Design, Database, Design (color), Docker, Kubernetes, MCP, Marketing Standards, PostgreSQL, Pricing Standards, Redis, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
 - **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.
 
 Augx automatically refreshes relevant linked module guidance in Codex, Claude Code, local Copilot sessions, Gemini CLI, and Muse Code.
 
-Current version: **3.10.5**. This release strengthens MCP process isolation, export validation, lifecycle restore boundaries, mirror unlink safety, and cross-platform release checks, while aligning release planning with the latest published npm source. See the [3.10.5 release notes](CHANGELOG.md#3105---2026-12-14).
+Current version: **3.10.6**. This release adds Docker, Kubernetes, PostgreSQL, and Redis domain guidance; Terraform, GraphQL, and NestJS coding standards; and stronger module discovery and package verification. Version 3.10.6 is not yet published to npm. See the [3.10.6 release notes](CHANGELOG.md#3106---2026-12-17).
 
-[Latest release](./CHANGELOG.md#3105---2026-12-14)
+[Latest release](./CHANGELOG.md#3106---2026-12-17)
 
-npm's latest package, [**3.10.4**](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.4), was published from source commit [073ae1c](https://github.com/mytech-today-now/augment-extensions/commit/073ae1c924d243255cd70a129f3cc71581521b3f). This README summarizes later changes in [Changes Since npm v3.10.4](#changes-since-npm-v3104). Version 3.10.5 is not published to npm. See [Changes Since npm v3.10.3](#changes-since-npm-v3103), [Changes Through npm v3.10.3](#changes-through-npm-v3103), [Changes Through npm v3.10.2](#changes-through-npm-v3102), [Changes Through npm v3.10.1](#changes-through-npm-v3101), [What's New in 3.10.0](#whats-new-in-3100), and [Changes Through npm v3.9.0](#changes-through-npm-v390) for earlier release history.
+npm's latest package, [**3.10.5**](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.5), was published from source commit [d6137fa](https://github.com/mytech-today-now/augment-extensions/commit/d6137faae127331f00c0c521f91e4a30234510eb). This README summarizes later changes in [Changes Since npm v3.10.5](#changes-since-npm-v3105). Version 3.10.6 is not yet published to npm. See [Changes Since npm v3.10.4](#changes-since-npm-v3104), [Changes Since npm v3.10.3](#changes-since-npm-v3103), [Changes Through npm v3.10.3](#changes-through-npm-v3103), [Changes Through npm v3.10.2](#changes-through-npm-v3102), [Changes Through npm v3.10.1](#changes-through-npm-v3101), [What's New in 3.10.0](#whats-new-in-3100), and [Changes Through npm v3.9.0](#changes-through-npm-v390) for earlier release history.
 
 The main-branch workflow compares the latest stable GitHub Release source with npm's latest published `gitHead`, then plans one validated release candidate for the full unreleased main range. Documentation-only and report-only commits in that range are included. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).
 
@@ -36,6 +36,7 @@ The main-branch workflow compares the latest stable GitHub Release source with n
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
+- [Changes Since npm v3.10.5](#changes-since-npm-v3105)
 - [Changes Since npm v3.10.4](#changes-since-npm-v3104)
 - [Changes Since npm v3.10.3](#changes-since-npm-v3103)
 - [Changes Through npm v3.10.3](#changes-through-npm-v3103)
@@ -214,6 +215,26 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 ```
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
+
+## Changes Since npm v3.10.5
+
+The latest published npm package is [3.10.5](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.5), built from source commit [d6137fa](https://github.com/mytech-today-now/augment-extensions/commit/d6137faae127331f00c0c521f91e4a30234510eb). The following summarizes changes after that published source. Repository-only prompts and OpenSpec records are identified separately because they are not shipped in the npm package.
+
+### New coding standards and domain guidance
+
+- Add Docker and Kubernetes domain-rules modules with deployment, security, networking, operations, and validation guidance plus static examples.
+- Add provider-neutral Terraform, GraphQL, and NestJS coding-standards modules with rules, examples, metadata, and source references.
+- Add PostgreSQL and Redis domain-rules modules with version-aware guidance, examples, and operational boundaries.
+
+### Module discovery and package verification
+
+- Extend CLI catalogs and GUI discovery, browsing, and linking coverage for the new modules.
+- Match `.tf`, `.tfvars`, `.tf.json`, and `.tfvars.json` paths to Terraform guidance without treating ordinary JSON files as Terraform.
+- Expand the packed-consumer GUI verifier and module integration coverage for the added standards and domain rules.
+
+### Repository-only prompts and specifications
+
+- Add Terraform, GraphQL, and NestJS implementation prompts and OpenSpec design/task records. These repository resources are excluded from the npm package.
 
 ## Changes Since npm v3.10.4
 
@@ -519,8 +540,8 @@ A module is a directory under `augment-extensions/` with a `module.json` manifes
 
 Four module categories exist:
 
-- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, Terraform, TypeScript, Vue.
-- **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), MCP, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
+- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, Terraform, TypeScript, Vue.
+- **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), Docker, Kubernetes, MCP, PostgreSQL, Redis, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
 - **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.
 
@@ -1490,13 +1511,13 @@ The curated root index is `modules.md`. The generated CLI catalog is `cli/MODULE
 
 ### coding-standards
 
-`aws`, `azure`, `bash`, `c`, `cordova`, `cpp`, `csharp`, `css`, `django`, `fortran`, `go`, `google-cloud`, `html`, `html-css-js`, `java`, `jest`, `js`, `nextjs`, `perl`, `php`, `playwright`, `powershell`, `python`, `python-ml-ai`, `q`, `react`, `rust`, `spring`, `sql`, `swift`, `terraform`, `typescript`, `vue`.
+`aws`, `azure`, `bash`, `c`, `cordova`, `cpp`, `csharp`, `css`, `django`, `fortran`, `go`, `google-cloud`, `graphql`, `html`, `html-css-js`, `java`, `jest`, `js`, `nestjs`, `nextjs`, `perl`, `php`, `playwright`, `powershell`, `python`, `python-ml-ai`, `q`, `react`, `rust`, `spring`, `sql`, `swift`, `terraform`, `typescript`, `vue`.
 
 The [Playwright Testing Standards](augment-extensions/coding-standards/playwright/README.md) module covers TypeScript and JavaScript browser/API tests, selectors, fixtures, authentication, browser projects, CI and debugging, with runnable local examples. Link `coding-standards/playwright` or find it in `augx gui` by searching `playwright`, `e2e`, or `web-first-assertions`.
 
 ### domain-rules
 
-`ai-development`, `api-design`, `database`, `design`, `marketing`, `mcp`, `sales`, `security`, `seo-sales-marketing`, `software-architecture`, `wordpress`, `wordpress-plugin`, plus the sibling `visual-design/` tree of vendor and domain palettes with its Provider Hub web-page style catalog.
+`ai-development`, `api-design`, `database`, `design`, `docker`, `kubernetes`, `marketing`, `mcp`, `postgresql`, `pricing`, `redis`, `sales`, `security`, `seo-sales-marketing`, `software-architecture`, `wordpress`, `wordpress-plugin`, plus the sibling `visual-design/` tree of vendor and domain palettes with its Provider Hub web-page style catalog.
 
 ### workflows
 

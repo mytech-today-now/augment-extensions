@@ -1,0 +1,12 @@
+# STATIC EXAMPLE. SET changes Redis state. Use only an approved disposable server.
+# All keys and values below are fictional teaching data.
+
+SET demo:catalog:item:42 '{"schema":1,"name":"sample item"}' EX 120
+
+# Read the cached value and remaining TTL.
+GET demo:catalog:item:42
+TTL demo:catalog:item:42
+
+# Replacing a value is another state change. Confirm the deployed version's
+# expiry semantics and set an explicit TTL when that is the intended policy.
+SET demo:catalog:item:42 '{"schema":1,"name":"updated sample"}' EX 120

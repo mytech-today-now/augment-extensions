@@ -18,6 +18,8 @@ const sqlId = 'coding-standards/sql';
 const aiDevelopmentId = 'domain-rules/ai-development';
 const dockerId = 'domain-rules/docker';
 const kubernetesId = 'domain-rules/kubernetes';
+const postgresqlId = 'domain-rules/postgresql';
+const redisId = 'domain-rules/redis';
 const pythonId = 'coding-standards/python';
 const pythonMlAiId = 'coding-standards/python-ml-ai';
 const angularId = 'coding-standards/angular';
@@ -33,7 +35,7 @@ const luaId = 'coding-standards/lua';
 const nestjsId = 'coding-standards/nestjs';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, postgresqlId, redisId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -143,7 +145,7 @@ async function verify(consumer, packageRoot) {
   });
   const listed = check('recent canonical additions packaged and discoverable', () => JSON.parse(command(['list', '--json']).stdout));
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
-  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], [kotlinId, kotlinId], ['Kotlin', kotlinId], ['KOTLIN', kotlinId], ['Kotlin Coding Standards', kotlinId], ['kotlin-standards', kotlinId], ['kotlin-lang', kotlinId], ['kotlin-language', kotlinId], ['kotlin-coroutines', kotlinId], ['kotlin-jvm', kotlinId], ['kotlin-android', kotlinId], ['kotlin-multiplatform', kotlinId], ['NestJS', nestjsId], ['Nest.js', nestjsId], ['nest-js', nestjsId], ['nestjs-standards', nestjsId], [nestjsId, nestjsId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Terraform', terraformId], ['HashiCorp Terraform', terraformId], ['HCL', terraformId], ['terraform-standards', terraformId], ['coding-standards/terraform', terraformId], ['GraphQL', graphqlId], ['graphql-standards', graphqlId], ['GraphQL schema', graphqlId], ['SDL', graphqlId], ['gql', graphqlId], [graphqlId, graphqlId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
+  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], [kotlinId, kotlinId], ['Kotlin', kotlinId], ['KOTLIN', kotlinId], ['Kotlin Coding Standards', kotlinId], ['kotlin-standards', kotlinId], ['kotlin-lang', kotlinId], ['kotlin-language', kotlinId], ['kotlin-coroutines', kotlinId], ['kotlin-jvm', kotlinId], ['kotlin-android', kotlinId], ['kotlin-multiplatform', kotlinId], ['NestJS', nestjsId], ['Nest.js', nestjsId], ['nest-js', nestjsId], ['nestjs-standards', nestjsId], [nestjsId, nestjsId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Terraform', terraformId], ['HashiCorp Terraform', terraformId], ['HCL', terraformId], ['terraform-standards', terraformId], ['coding-standards/terraform', terraformId], ['GraphQL', graphqlId], ['graphql-standards', graphqlId], ['GraphQL schema', graphqlId], ['SDL', graphqlId], ['gql', graphqlId], [graphqlId, graphqlId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['Postgres', postgresqlId], ['pgsql', postgresqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
   }
   check('GraphQL aliases resolve once and remain distinct from API design guidance', () => {
@@ -154,6 +156,18 @@ async function verify(consumer, packageRoot) {
     }
     assert(command(['search', 'GraphQL']).stdout.includes('Module: domain-rules/api-design'));
     assert(!command(['search', 'unlisted-graphql-alias']).stdout.includes(`Module: ${graphqlId}`));
+  });
+  check('PostgreSQL aliases resolve once and remain distinct from SQL coding standards', () => {
+    for (const query of ['PostgreSQL', 'POSTGRESQL', 'Postgres', 'POSTGRES', 'pgsql', postgresqlId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${postgresqlId}`), `Packaged PostgreSQL search missed ${query}`);
+      assert.strictEqual(result.split(`Module: ${postgresqlId}`).length - 1, 1, `Packaged PostgreSQL search duplicated ${query}`);
+      if (['postgresql', 'postgres'].includes(query.toLowerCase())) {
+        assert(result.includes(`Module: ${sqlId}`), `PostgreSQL search lost existing SQL standards for ${query}`);
+        assert.strictEqual(result.split(`Module: ${sqlId}`).length - 1, 1, `SQL standards search duplicated ${query}`);
+      }
+    }
+    assert(!command(['search', 'unlisted-postgresql-alias']).stdout.includes(`Module: ${postgresqlId}`));
   });
   check('NestJS aliases resolve once and remain distinct from Node.js and Next.js', () => {
     for (const query of ['NestJS', 'Nest.js', 'nest-js', 'nestjs-standards', nestjsId]) {
@@ -1454,6 +1468,178 @@ async function verify(consumer, packageRoot) {
     assert.deepStrictEqual(read(), kubernetesBeforeGui);
     assertDependenciesUnchanged();
   });
+  const packagedPostgresql = discoverModules().find(module => module.fullName === postgresqlId);
+  const postgresqlBeforeGui = read();
+  check('installed PostgreSQL module metadata, complete assets, exact count, validation, and CLI discovery survive packaging', () => {
+    assert(packagedPostgresql, 'Packaged PostgreSQL module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedPostgresql.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(packagedPostgresql.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    const actualFiles = listModuleFiles(packagedPostgresql.path).sort();
+    assert.strictEqual(manifest.name, 'postgresql');
+    assert.strictEqual(manifest.displayName, 'PostgreSQL Guidance');
+    assert.strictEqual(manifest.type, 'domain-rules');
+    assert.strictEqual(manifest.augment.category, 'domain-rules');
+    assert.strictEqual(manifest.augment.autoLoad, false);
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.deepStrictEqual(manifest.compatibility, metadata.compatibility);
+    for (const key of ['name', 'version', 'displayName', 'description', 'type', 'tags', 'dependencies']) {
+      assert.deepStrictEqual(metadata[key], manifest[key], `PostgreSQL metadata differs for ${key}`);
+    }
+    assert.deepStrictEqual([...manifest.files].sort(), actualFiles, 'Packaged PostgreSQL inventory differs from its manifest');
+    assert.deepStrictEqual([...metadata.files.rules].sort(), [...packagedPostgresql.rules].sort());
+    assert.deepStrictEqual([...metadata.files.examples].sort(), [...packagedPostgresql.examples].sort());
+    assert.deepStrictEqual([...metadata.files.documentation].sort(), ['CHANGELOG.md', 'README.md', 'sources.md'].sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(packagedPostgresql.path), manifest.augment.characterCount);
+    assert(manifest.augment.characterCount < 50000, 'PostgreSQL module exceeds the module character limit');
+    assert.strictEqual(fs.readFileSync(path.join(packagedPostgresql.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    assert(fs.readFileSync(path.join(packagedPostgresql.path, 'sources.md'), 'utf8').includes('checked on 2026-12-17'));
+    for (const file of manifest.files) assert(fs.statSync(path.join(packagedPostgresql.path, file)).isFile(), `Missing packaged PostgreSQL file: ${file}`);
+    const assets = getGuiModuleAssets(packagedPostgresql);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    assert(command(['validate', postgresqlId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', postgresqlId, 'README.md', '--format', 'text']).stdout.includes('# PostgreSQL Guidance'));
+    assert(command(['show', postgresqlId, 'examples/query-and-planning.sql', '--format', 'text']).stdout.includes('EXPLAIN (COSTS, VERBOSE)'));
+    const curatedCatalog = fs.readFileSync(path.join(packageRoot, 'modules.md'), 'utf8');
+    assert.strictEqual(curatedCatalog.split(`- **Module**: \`${postgresqlId}\``).length - 1, 1);
+    assert(!postgresqlBeforeGui.modules.some(record => record.name === postgresqlId), 'PostgreSQL was linked before GUI selection');
+    assertDependenciesUnchanged();
+  });
+  const postgresqlGuiLogStart = logs.length;
+  let postgresqlChoiceCount = 0;
+  await session([
+    { action: 'search' }, { searchTerm: 'pgsql' }, { linkNow: false }, { viewDetails: true },
+    { moduleId: postgresqlId },
+    ...getGuiModuleAssets(packagedPostgresql).map(asset => ({ asset })),
+    { asset: 'manage' }, { selectedModules: [postgresqlId] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const selector = questions.find(question => question.name === 'moduleId');
+    if (selector) postgresqlChoiceCount = selector.choices.filter(choice => choice.value === postgresqlId).length;
+  });
+  check('installed GUI searches PostgreSQL, reads every static asset, and links while preserving sibling configuration', () => {
+    const output = logs.slice(postgresqlGuiLogStart).join('\n');
+    assert.strictEqual(postgresqlChoiceCount, 1, 'PostgreSQL is not a unique installed GUI result');
+    for (const asset of getGuiModuleAssets(packagedPostgresql)) {
+      const content = fs.readFileSync(path.join(packagedPostgresql.path, asset), 'utf8').trim();
+      assert(content.length > 0, `Empty packaged PostgreSQL GUI asset ${asset}`);
+      assert(output.includes(content.slice(0, Math.min(content.length, 100))), `GUI did not display PostgreSQL asset ${asset}`);
+    }
+    for (const text of ['ID: ' + postgresqlId, 'Manifest name: postgresql', '# PostgreSQL Guidance', 'serialization failures']) {
+      assert(output.includes(text), `Installed PostgreSQL GUI did not show ${text}`);
+    }
+    assert.strictEqual(read().modules.filter(record => record.name === postgresqlId).length, 1);
+    for (const existing of postgresqlBeforeGui.modules) {
+      assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing,
+        `PostgreSQL GUI changed sibling module ${existing.name}`);
+    }
+    assert.deepStrictEqual(read().settings, postgresqlBeforeGui.settings);
+    assert.deepStrictEqual(read().custom, postgresqlBeforeGui.custom);
+    assertDependenciesUnchanged();
+  });
+  const postgresqlAfterLink = read();
+  await session([
+    { action: 'browse-modules' }, { moduleId: postgresqlId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: false }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed PostgreSQL GUI cancellation and unlink preserve original configuration', () => {
+    assert.deepStrictEqual(postgresqlAfterLink.modules.filter(record => record.name === postgresqlId).length, 1);
+    assert.deepStrictEqual(read(), postgresqlBeforeGui);
+    assertDependenciesUnchanged();
+  });
+  const packagedRedis = discoverModules().find(module => module.fullName === redisId);
+  const redisBeforeGui = read();
+  check('installed Redis module metadata, nested assets, exact count, validation, search aliases, and package inventory survive', () => {
+    assert(packagedRedis, 'Packaged Redis module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedRedis.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(packagedRedis.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    const actualFiles = listModuleFiles(packagedRedis.path).sort();
+    assert.strictEqual(manifest.name, 'redis');
+    assert.strictEqual(manifest.displayName, 'Redis Guidance');
+    assert.strictEqual(manifest.type, 'domain-rules');
+    assert.strictEqual(manifest.augment.category, 'domain-rules');
+    assert.strictEqual(manifest.augment.autoLoad, false);
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.deepStrictEqual(manifest.compatibility, metadata.compatibility);
+    for (const key of ['name', 'version', 'displayName', 'description', 'type', 'tags', 'dependencies']) {
+      assert.deepStrictEqual(metadata[key], manifest[key], `Redis metadata differs for ${key}`);
+    }
+    assert.deepStrictEqual([...manifest.files].sort(), actualFiles, 'Packaged Redis inventory differs from its manifest');
+    assert.deepStrictEqual([...metadata.files.rules].sort(), listModuleFiles(path.join(packagedRedis.path, 'rules')).sort());
+    assert.deepStrictEqual([...metadata.files.examples].sort(), listModuleFiles(path.join(packagedRedis.path, 'examples')).sort());
+    assert.deepStrictEqual([...metadata.files.documentation].sort(), ['CHANGELOG.md', 'README.md', 'sources.md'].sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(packagedRedis.path), manifest.augment.characterCount);
+    assert(manifest.augment.characterCount < 50000, 'Redis module exceeds the module character limit');
+    assert.strictEqual(fs.readFileSync(path.join(packagedRedis.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    assert(fs.readFileSync(path.join(packagedRedis.path, 'sources.md'), 'utf8').includes('Checked on 2026-12-17'));
+    for (const file of manifest.files) assert(fs.statSync(path.join(packagedRedis.path, file)).isFile(), `Missing packaged Redis file: ${file}`);
+    const assets = getGuiModuleAssets(packagedRedis);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    assert(command(['validate', redisId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', redisId, 'README.md', '--format', 'text']).stdout.includes('# Redis Guidance'));
+    assert(command(['show', redisId, 'examples/patterns/fixed-window-rate-limit.lua', '--format', 'text']).stdout.includes('redis.call("INCR"'));
+    for (const query of ['Redis', 'redis-cache', 'Redis Open Source', 'redis streams', 'redis acl', redisId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${redisId}`), `Packaged CLI search missed Redis for ${query}`);
+      assert.strictEqual(result.split(`Module: ${redisId}`).length - 1, 1, `Packaged CLI duplicated Redis for ${query}`);
+    }
+    assert(!command(['search', 'unlisted-redis-alias']).stdout.includes(`Module: ${redisId}`));
+    const curatedCatalog = fs.readFileSync(path.join(packageRoot, 'modules.md'), 'utf8');
+    assert.strictEqual(curatedCatalog.split(`- **Module**: \`${redisId}\``).length - 1, 1);
+    assert(!redisBeforeGui.modules.some(record => record.name === redisId), 'Redis was linked before GUI selection');
+    assertDependenciesUnchanged();
+  });
+  const packagedRedisAssets = getGuiModuleAssets(packagedRedis);
+  const redisGuiLogStart = logs.length;
+  let redisChoiceCount = 0;
+  await session([
+    { action: 'search' }, { searchTerm: 'redis-cache' }, { linkNow: false }, { viewDetails: true },
+    { moduleId: redisId },
+    ...packagedRedisAssets.map(asset => ({ asset })),
+    { asset: 'manage' }, { selectedModules: [redisId] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const selector = questions.find(question => question.name === 'moduleId');
+    if (selector) redisChoiceCount = selector.choices.filter(choice => choice.value === redisId).length;
+  });
+  check('installed GUI searches Redis, reads every nested static asset, and links while preserving sibling configuration', () => {
+    const output = logs.slice(redisGuiLogStart).join('\n');
+    assert.strictEqual(redisChoiceCount, 1, 'Redis is not a unique installed GUI result');
+    for (const asset of packagedRedisAssets) {
+      const content = fs.readFileSync(path.join(packagedRedis.path, asset), 'utf8').trim();
+      assert(content.length > 0, `Empty packaged Redis GUI asset ${asset}`);
+      assert(output.includes(content.slice(0, Math.min(content.length, 100))), `GUI did not display Redis asset ${asset}`);
+    }
+    for (const text of ['ID: ' + redisId, 'Manifest name: redis', '# Redis Guidance', 'Redis Open Source']) {
+      assert(output.includes(text), `Installed Redis GUI did not show ${text}`);
+    }
+    assert.strictEqual(read().modules.filter(record => record.name === redisId).length, 1);
+    for (const existing of redisBeforeGui.modules) {
+      assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing,
+        `Redis GUI changed sibling module ${existing.name}`);
+    }
+    assert.deepStrictEqual(read().settings, redisBeforeGui.settings);
+    assert.deepStrictEqual(read().custom, redisBeforeGui.custom);
+    assertDependenciesUnchanged();
+  });
+  const redisAfterLink = read();
+  await session([
+    { action: 'browse-modules' }, { moduleId: redisId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: false }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'manage' },
+    { selectedModules: [] }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed Redis GUI cancellation, unlink, repeat unlink, and sibling preservation pass', () => {
+    assert.strictEqual(redisAfterLink.modules.filter(record => record.name === redisId).length, 1);
+    assert.deepStrictEqual(read(), redisBeforeGui);
+    assertDependenciesUnchanged();
+  });
   const packagedNestjs = discoverModules().find(module => module.fullName === nestjsId);
   const nestjsBeforeGui = read();
   check('installed NestJS metadata, complete assets, exact count, validation, and CLI discovery survive packaging', () => {
@@ -2667,7 +2853,7 @@ async function verifyTarball(tarball, additionalNode, offline = false) {
     const install = cp.spawnSync(process.execPath, [npm, ...installArgs], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 180000 });
     assert.strictEqual(install.status, 0, install.stderr);
     const packageRoot = path.join(consumer, 'node_modules/@mytechtoday/augment-extensions');
-    const result = cp.spawnSync(executable, [__filename, '--consumer', consumer, packageRoot], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 600000, maxBuffer: 10485760 });
+    const result = cp.spawnSync(executable, [__filename, '--consumer', consumer, packageRoot], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 1200000, maxBuffer: 10485760 });
     if (result.status !== 0) {
       const failure = [
         `status=${result.status}; signal=${result.signal || '(none)'}`,

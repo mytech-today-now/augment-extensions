@@ -1,0 +1,5 @@
+# STATIC EXAMPLE. Loading or applying this line changes ACL configuration.
+# Review with the Redis administrator and use only an approved disposable server.
+# The password text is a placeholder, not a credential.
+
+user demo-reader on >REPLACE_WITH_SECRET_FROM_APPROVED_SECRET_STORE ~demo:catalog:* +get +mget

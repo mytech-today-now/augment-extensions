@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "name": "postgresql",
+  "displayName": "PostgreSQL Guidance",
+  "description": "Project-agnostic PostgreSQL guidance for version-aware schema design, security, concurrency, query planning, migrations, connections, recovery, and operations.",
+  "type": "domain-rules",
+  "tags": [
+    "postgresql",
+    "postgres",
+    "pgsql",
+    "postgresql guidance",
+    "postgres database",
+    "postgresql database",
+    "postgres security",
+    "postgresql schema",
+    "postgresql migrations",
+    "postgres query performance",
+    "postgresql indexes",
+    "postgresql jsonb",
+    "postgres full text search",
+    "postgres row level security",
+    "postgres mvcc",
+    "postgres vacuum",
+    "postgres wal",
+    "database operations"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 48858,
+  "lastUpdated": "2026-12-17",
+  "files": {
+    "rules": [
+      "01-versioned-schema-and-types.md",
+      "02-roles-privileges-and-row-security.md",
+      "03-transactions-mvcc-and-locking.md",
+      "04-query-plans-indexes-and-vacuum.md",
+      "05-connections-and-failure-handling.md",
+      "06-migrations-and-compatibility.md",
+      "07-backup-replication-and-recovery.md",
+      "08-json-search-partitioning-and-extensions.md",
+      "09-monitoring-testing-and-diagnostics.md"
+    ],
+    "examples": [
+      "README.md",
+      "query-and-planning.sql",
+      "rollout-checklist.md",
+      "schema-and-security.sql"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "sources.md"
+    ]
+  }
+}

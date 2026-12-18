@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-17
+goal: Provide project-agnostic PostgreSQL guidance that complements SQL
+  standards and broad database guidance.

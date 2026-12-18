@@ -984,6 +984,48 @@ See the [AI Development guide](augment-extensions/domain-rules/ai-development/RE
 augx link domain-rules/database
 ```
 
+### PostgreSQL Guidance
+- **Module**: `domain-rules/postgresql`
+- **Version**: 1.0.0
+- **Character Count**: ~48,858
+- **Description**: Project-agnostic PostgreSQL guidance for version-aware schema design, security, concurrency, query planning, migrations, connections, recovery, and operations.
+- **Contents**:
+  - Nine focused rules for PostgreSQL types, roles and row security, MVCC and locking, query plans and vacuum, connection behavior, migrations, recovery, PostgreSQL features, and diagnostics
+  - Static SQL and rollout examples with fictional identifiers and explicit operational cautions
+  - Official PostgreSQL references checked 2026-12-17, with version-aware adoption guidance
+
+**Usage**:
+```bash
+augx search PostgreSQL
+augx search Postgres
+augx show domain-rules/postgresql
+augx link domain-rules/postgresql
+augx gui
+```
+
+See the [PostgreSQL guidance](augment-extensions/domain-rules/postgresql/README.md) for scope, examples, and version limits.
+
+### Redis Guidance
+- **Module**: `domain-rules/redis`
+- **Version**: 1.0.0
+- **Character Count**: ~49,919
+- **Description**: Project-agnostic Redis Open Source guidance for data modeling, expiry, atomicity, clients, security, persistence, topology, and operations.
+- **Contents**:
+  - Nine focused rules for key design, TTLs, eviction, concurrency, client behavior, security, persistence, topology, common patterns, and observability
+  - Nested static command, Lua, and ACL examples using fictional data with explicit state-change warnings
+  - Official Redis references checked 2026-12-17, with product, version, and topology limits
+
+**Usage**:
+```bash
+augx search Redis
+augx search redis-cache
+augx show domain-rules/redis
+augx link domain-rules/redis
+augx gui
+```
+
+See the [Redis guidance](augment-extensions/domain-rules/redis/README.md) for scope, examples, and version limits.
+
 ### Docker and Compose Guidance
 - **Module**: `domain-rules/docker`
 - **Version**: 1.0.0
@@ -1492,11 +1534,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 82
+- **Total Modules**: 83
 - **Coding Standards**: 44
-- **Domain Rules**: 28
+- **Domain Rules**: 29
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~7,169,068
+- **Total Character Count**: ~7,217,926

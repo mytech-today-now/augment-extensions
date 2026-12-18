@@ -1,0 +1,18 @@
+# STATIC EXAMPLE. XADD, XGROUP CREATE, and XACK change Redis state.
+# Use only an approved disposable server and fictional messages.
+
+# Add a synthetic event to the example stream.
+XADD demo:orders * order_id example-42 event created
+
+# Create a group at the beginning of the stream if it does not exist.
+XGROUP CREATE demo:orders demo-workers 0 MKSTREAM
+
+# Read new entries as a named consumer. Handle each entry idempotently.
+XREADGROUP GROUP demo-workers worker-1 COUNT 10 STREAMS demo:orders >
+
+# Acknowledge an entry only after successful processing. Replace the ID with
+# the ID returned by the read performed in the approved disposable instance.
+XACK demo:orders demo-workers 1740000000000-0
+
+# Inspect pending work before designing reclaim and duplicate handling.
+XPENDING demo:orders demo-workers

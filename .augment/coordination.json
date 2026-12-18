@@ -258,7 +258,8 @@
         "bd-owd6",
         "bd-dhqc",
         "bd-6oiq",
-        "bd-gqmx"
+        "bd-gqmx",
+        "bd-iglf"
       ],
       "relatedRules": [
         "module-development.md",
@@ -271,6 +272,7 @@
         ".beads/issues.jsonl",
         ".gitattributes",
         "README.md",
+        "ai-prompts/R.md",
         "ai-prompts/angular.md",
         "ai-prompts/kotlin.md",
         "augment-extensions/coding-standards/angular/CHANGELOG.md",
@@ -311,6 +313,89 @@
         "augment-extensions/coding-standards/csharp/rules/reliability-and-security.md",
         "augment-extensions/coding-standards/csharp/rules/resources-and-errors.md",
         "augment-extensions/coding-standards/csharp/rules/testing-and-tooling.md",
+        "augment-extensions/coding-standards/graphql/CHANGELOG.md",
+        "augment-extensions/coding-standards/graphql/README.md",
+        "augment-extensions/coding-standards/graphql/VERSION",
+        "augment-extensions/coding-standards/graphql/examples/README.md",
+        "augment-extensions/coding-standards/graphql/examples/operations.graphql",
+        "augment-extensions/coding-standards/graphql/examples/resolver-boundaries.ts",
+        "augment-extensions/coding-standards/graphql/examples/schema.graphql",
+        "augment-extensions/coding-standards/graphql/examples/testing-matrix.md",
+        "augment-extensions/coding-standards/graphql/metadata.json",
+        "augment-extensions/coding-standards/graphql/module.json",
+        "augment-extensions/coding-standards/graphql/rules/01-schema-and-type-system.md",
+        "augment-extensions/coding-standards/graphql/rules/02-operations-and-input-contracts.md",
+        "augment-extensions/coding-standards/graphql/rules/03-pagination-filtering-and-sorting.md",
+        "augment-extensions/coding-standards/graphql/rules/04-resolvers-context-and-data-access.md",
+        "augment-extensions/coding-standards/graphql/rules/05-errors-and-null-propagation.md",
+        "augment-extensions/coding-standards/graphql/rules/06-execution-limits-and-security.md",
+        "augment-extensions/coding-standards/graphql/rules/07-compatibility-and-schema-evolution.md",
+        "augment-extensions/coding-standards/graphql/rules/08-http-subscriptions-and-transports.md",
+        "augment-extensions/coding-standards/graphql/rules/09-testing-and-observability.md",
+        "augment-extensions/coding-standards/graphql/sources.md",
+        "augment-extensions/coding-standards/kotlin/CHANGELOG.md",
+        "augment-extensions/coding-standards/kotlin/README.md",
+        "augment-extensions/coding-standards/kotlin/VERSION",
+        "augment-extensions/coding-standards/kotlin/examples/ExhaustiveState.kt",
+        "augment-extensions/coding-standards/kotlin/examples/JvmResourceHandling.kt",
+        "augment-extensions/coding-standards/kotlin/examples/README.md",
+        "augment-extensions/coding-standards/kotlin/examples/ScopedAggregation.kt",
+        "augment-extensions/coding-standards/kotlin/examples/ValidatedQuantity.kt",
+        "augment-extensions/coding-standards/kotlin/metadata.json",
+        "augment-extensions/coding-standards/kotlin/module.json",
+        "augment-extensions/coding-standards/kotlin/rules/01-project-baselines-and-structure.md",
+        "augment-extensions/coding-standards/kotlin/rules/02-types-nullability-and-apis.md",
+        "augment-extensions/coding-standards/kotlin/rules/03-data-modeling-collections-and-functions.md",
+        "augment-extensions/coding-standards/kotlin/rules/04-errors-and-resource-ownership.md",
+        "augment-extensions/coding-standards/kotlin/rules/05-concurrency-coroutines-and-flow.md",
+        "augment-extensions/coding-standards/kotlin/rules/06-testing-security-and-performance.md",
+        "augment-extensions/coding-standards/kotlin/rules/07-platform-boundaries-and-interop.md",
+        "augment-extensions/coding-standards/kotlin/sources.md",
+        "augment-extensions/coding-standards/nestjs/CHANGELOG.md",
+        "augment-extensions/coding-standards/nestjs/README.md",
+        "augment-extensions/coding-standards/nestjs/VERSION",
+        "augment-extensions/coding-standards/nestjs/examples/README.md",
+        "augment-extensions/coding-standards/nestjs/examples/app.module.ts",
+        "augment-extensions/coding-standards/nestjs/examples/main.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/create-order.dto.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/in-memory-orders.repository.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/order.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.controller.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.e2e-spec.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.module.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.repository.ts",
+        "augment-extensions/coding-standards/nestjs/examples/orders/orders.service.ts",
+        "augment-extensions/coding-standards/nestjs/metadata.json",
+        "augment-extensions/coding-standards/nestjs/module.json",
+        "augment-extensions/coding-standards/nestjs/rules/01-project-baselines-and-feature-structure.md",
+        "augment-extensions/coding-standards/nestjs/rules/02-modules-dependency-injection-and-lifecycle.md",
+        "augment-extensions/coding-standards/nestjs/rules/03-controllers-validation-and-request-pipeline.md",
+        "augment-extensions/coding-standards/nestjs/rules/04-errors-responses-and-serialization.md",
+        "augment-extensions/coding-standards/nestjs/rules/05-security-configuration-and-files.md",
+        "augment-extensions/coding-standards/nestjs/rules/06-persistence-async-and-shutdown.md",
+        "augment-extensions/coding-standards/nestjs/rules/07-testing-health-observability-and-performance.md",
+        "augment-extensions/coding-standards/nestjs/sources.md",
+        "augment-extensions/coding-standards/nextjs/CHANGELOG.md",
+        "augment-extensions/coding-standards/nextjs/README.md",
+        "augment-extensions/coding-standards/nextjs/VERSION",
+        "augment-extensions/coding-standards/nextjs/examples/README.md",
+        "augment-extensions/coding-standards/nextjs/examples/bounded-filter.tsx",
+        "augment-extensions/coding-standards/nextjs/examples/error.tsx",
+        "augment-extensions/coding-standards/nextjs/examples/loading.tsx",
+        "augment-extensions/coding-standards/nextjs/examples/server-page.tsx",
+        "augment-extensions/coding-standards/nextjs/examples/validated-route.ts",
+        "augment-extensions/coding-standards/nextjs/metadata.json",
+        "augment-extensions/coding-standards/nextjs/module.json",
+        "augment-extensions/coding-standards/nextjs/rules/01-project-baselines-and-routers.md",
+        "augment-extensions/coding-standards/nextjs/rules/02-server-client-and-serialization.md",
+        "augment-extensions/coding-standards/nextjs/rules/03-rendering-data-and-caching.md",
+        "augment-extensions/coding-standards/nextjs/rules/04-routes-actions-and-errors.md",
+        "augment-extensions/coding-standards/nextjs/rules/05-security-and-trust-boundaries.md",
+        "augment-extensions/coding-standards/nextjs/rules/06-routing-metadata-and-states.md",
+        "augment-extensions/coding-standards/nextjs/rules/07-accessibility-and-forms.md",
+        "augment-extensions/coding-standards/nextjs/rules/08-assets-and-performance.md",
+        "augment-extensions/coding-standards/nextjs/rules/09-testing-and-maintenance.md",
+        "augment-extensions/coding-standards/nextjs/sources.md",
         "augment-extensions/coding-standards/perl/CHANGELOG.md",
         "augment-extensions/coding-standards/perl/README.md",
         "augment-extensions/coding-standards/perl/examples/README.md",
@@ -334,6 +419,27 @@
         "augment-extensions/coding-standards/python-ml-ai/rules/05-llm-inference-and-retrieval.md",
         "augment-extensions/coding-standards/python-ml-ai/rules/06-testing-serving-and-monitoring.md",
         "augment-extensions/coding-standards/python-ml-ai/rules/07-security-privacy-and-supply-chain.md",
+        "augment-extensions/coding-standards/r/CHANGELOG.md",
+        "augment-extensions/coding-standards/r/README.md",
+        "augment-extensions/coding-standards/r/VERSION",
+        "augment-extensions/coding-standards/r/examples/README.md",
+        "augment-extensions/coding-standards/r/examples/conditions_and_connections.R",
+        "augment-extensions/coding-standards/r/examples/function_contracts.R",
+        "augment-extensions/coding-standards/r/examples/profile_measurement.R",
+        "augment-extensions/coding-standards/r/examples/reproducible_resampling.R",
+        "augment-extensions/coding-standards/r/examples/validated_import.R",
+        "augment-extensions/coding-standards/r/examples/validated_transform.R",
+        "augment-extensions/coding-standards/r/metadata.json",
+        "augment-extensions/coding-standards/r/module.json",
+        "augment-extensions/coding-standards/r/rules/01-baseline-and-organization.md",
+        "augment-extensions/coding-standards/r/rules/02-data-types-and-transformations.md",
+        "augment-extensions/coding-standards/r/rules/03-functions-scoping-and-side-effects.md",
+        "augment-extensions/coding-standards/r/rules/04-control-flow-iteration-and-performance.md",
+        "augment-extensions/coding-standards/r/rules/05-errors-conditions-and-resources.md",
+        "augment-extensions/coding-standards/r/rules/06-packages-documentation-and-dependencies.md",
+        "augment-extensions/coding-standards/r/rules/07-testing-reproducibility-and-data-import.md",
+        "augment-extensions/coding-standards/r/rules/08-security-and-performance.md",
+        "augment-extensions/coding-standards/r/sources.md",
         "augment-extensions/domain-rules/ai-development/CHANGELOG.md",
         "augment-extensions/domain-rules/ai-development/README.md",
         "augment-extensions/domain-rules/ai-development/examples/README.md",
@@ -353,6 +459,27 @@
         "augment-extensions/domain-rules/ai-development/rules/06-inference-serving-and-evaluation.md",
         "augment-extensions/domain-rules/ai-development/rules/07-security-privacy-and-reliability.md",
         "augment-extensions/domain-rules/ai-development/rules/08-project-organization-testing-and-observability.md",
+        "augment-extensions/domain-rules/redis/CHANGELOG.md",
+        "augment-extensions/domain-rules/redis/README.md",
+        "augment-extensions/domain-rules/redis/VERSION",
+        "augment-extensions/domain-rules/redis/examples/README.md",
+        "augment-extensions/domain-rules/redis/examples/messaging/stream-consumer-group.redis",
+        "augment-extensions/domain-rules/redis/examples/patterns/cache-aside.redis",
+        "augment-extensions/domain-rules/redis/examples/patterns/fixed-window-rate-limit.lua",
+        "augment-extensions/domain-rules/redis/examples/review/data-lifecycle-checklist.md",
+        "augment-extensions/domain-rules/redis/examples/security/least-privilege.acl",
+        "augment-extensions/domain-rules/redis/metadata.json",
+        "augment-extensions/domain-rules/redis/module.json",
+        "augment-extensions/domain-rules/redis/rules/01-version-scope-types-and-keys.md",
+        "augment-extensions/domain-rules/redis/rules/02-expiration-cache-and-eviction.md",
+        "augment-extensions/domain-rules/redis/rules/03-atomicity-transactions-and-retries.md",
+        "augment-extensions/domain-rules/redis/rules/04-clients-connections-and-timeouts.md",
+        "augment-extensions/domain-rules/redis/rules/05-security-and-access-control.md",
+        "augment-extensions/domain-rules/redis/rules/06-persistence-backups-and-recovery.md",
+        "augment-extensions/domain-rules/redis/rules/07-topology-replication-and-clustering.md",
+        "augment-extensions/domain-rules/redis/rules/08-application-patterns-and-delivery.md",
+        "augment-extensions/domain-rules/redis/rules/09-performance-observability-and-testing.md",
+        "augment-extensions/domain-rules/redis/sources.md",
         "augment-extensions/workflows/cross-platform/README.md",
         "augment-extensions/workflows/cross-platform/examples/end-to-end-session.md",
         "augment-extensions/workflows/cross-platform/module.json",
@@ -362,14 +489,24 @@
         "cli/MODULES.md",
         "cli/docs/GUI_ARCHITECTURE.md",
         "cli/docs/GUI_CONFIGURATION.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
         "cli/src/cli.ts",
         "cli/src/commands/__tests__/ai-development-module.integration.test.ts",
         "cli/src/commands/__tests__/angular-module.integration.test.ts",
+        "cli/src/commands/__tests__/assembly-module.integration.test.ts",
+        "cli/src/commands/__tests__/dart-module.integration.test.ts",
         "cli/src/commands/__tests__/fsharp-module.integration.test.ts",
+        "cli/src/commands/__tests__/graphql-module.integration.test.ts",
         "cli/src/commands/__tests__/gui-repo-filtering.test.ts",
         "cli/src/commands/__tests__/gui.test.ts",
+        "cli/src/commands/__tests__/kotlin-module.integration.test.ts",
+        "cli/src/commands/__tests__/lua-module.integration.test.ts",
+        "cli/src/commands/__tests__/nestjs-module.integration.test.ts",
+        "cli/src/commands/__tests__/nextjs-module.integration.test.ts",
         "cli/src/commands/__tests__/playwright-module.integration.test.ts",
         "cli/src/commands/__tests__/python-ml-ai-module.integration.test.ts",
+        "cli/src/commands/__tests__/r-module.integration.test.ts",
+        "cli/src/commands/__tests__/redis-module.integration.test.ts",
         "cli/src/commands/__tests__/ruby-module.integration.test.ts",
         "cli/src/commands/decision.ts",
         "cli/src/commands/gui-decision.ts",
@@ -377,6 +514,7 @@
         "cli/src/commands/gui.ts",
         "cli/src/commands/link.ts",
         "cli/src/commands/search.ts",
+        "cli/src/commands/show.ts",
         "cli/src/commands/unlink.ts",
         "cli/src/lib/context-refresh.ts",
         "cli/src/types/gui.ts",
@@ -409,20 +547,6 @@
         "openspec/changes/archive/2026-12-08-add-angular-coding-standards/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-08-add-angular-coding-standards/tasks.md",
         "openspec/changes/archive/2026-12-08-add-ruby-coding-standards/specs/terminal-manager/spec.md",
-        "openspec/specs/coding-standards/README.md",
-        "openspec/specs/coding-standards/angular/spec.md",
-        "openspec/specs/coding-standards/python-ml-ai/spec.md",
-        "openspec/specs/terminal-manager/spec.md",
-        "package.json",
-        "scripts/verify-gui-package.cjs",
-        "tests/csharp-module.test.ts",
-        "tests/decision-bridge.test.ts",
-        "tests/gui-decision.test.ts",
-        "tests/gui-integration.test.ts",
-        "tests/unit/commands/update.test.ts",
-        "vitest.config.ts",
-        "cli/src/__tests__/utils/module-system.test.ts",
-        "cli/src/commands/__tests__/dart-module.integration.test.ts",
         "openspec/changes/archive/2026-12-09-add-dart-coding-standards/.openspec.yaml",
         "openspec/changes/archive/2026-12-09-add-dart-coding-standards/README.md",
         "openspec/changes/archive/2026-12-09-add-dart-coding-standards/design.md",
@@ -430,31 +554,13 @@
         "openspec/changes/archive/2026-12-09-add-dart-coding-standards/specs/coding-standards/dart/spec.md",
         "openspec/changes/archive/2026-12-09-add-dart-coding-standards/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-09-add-dart-coding-standards/tasks.md",
-        "ai-prompts/R.md",
-        "augment-extensions/coding-standards/r/CHANGELOG.md",
-        "augment-extensions/coding-standards/r/README.md",
-        "augment-extensions/coding-standards/r/VERSION",
-        "augment-extensions/coding-standards/r/examples/README.md",
-        "augment-extensions/coding-standards/r/examples/conditions_and_connections.R",
-        "augment-extensions/coding-standards/r/examples/function_contracts.R",
-        "augment-extensions/coding-standards/r/examples/profile_measurement.R",
-        "augment-extensions/coding-standards/r/examples/reproducible_resampling.R",
-        "augment-extensions/coding-standards/r/examples/validated_import.R",
-        "augment-extensions/coding-standards/r/examples/validated_transform.R",
-        "augment-extensions/coding-standards/r/metadata.json",
-        "augment-extensions/coding-standards/r/module.json",
-        "augment-extensions/coding-standards/r/rules/01-baseline-and-organization.md",
-        "augment-extensions/coding-standards/r/rules/02-data-types-and-transformations.md",
-        "augment-extensions/coding-standards/r/rules/03-functions-scoping-and-side-effects.md",
-        "augment-extensions/coding-standards/r/rules/04-control-flow-iteration-and-performance.md",
-        "augment-extensions/coding-standards/r/rules/05-errors-conditions-and-resources.md",
-        "augment-extensions/coding-standards/r/rules/06-packages-documentation-and-dependencies.md",
-        "augment-extensions/coding-standards/r/rules/07-testing-reproducibility-and-data-import.md",
-        "augment-extensions/coding-standards/r/rules/08-security-and-performance.md",
-        "augment-extensions/coding-standards/r/sources.md",
-        "cli/src/commands/__tests__/r-module.integration.test.ts",
-        "cli/src/commands/show.ts",
-        "tests/automatic-module-context.test.ts",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/specs/coding-standards/kotlin/spec.md",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-09-add-r-coding-standards/.openspec.yaml",
         "openspec/changes/archive/2026-12-09-add-r-coding-standards/README.md",
         "openspec/changes/archive/2026-12-09-add-r-coding-standards/design.md",
@@ -463,131 +569,55 @@
         "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/coding-standards/r/spec.md",
         "openspec/changes/archive/2026-12-09-add-r-coding-standards/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-09-add-r-coding-standards/tasks.md",
-        "openspec/specs/automatic-module-context/spec.md",
-        "openspec/specs/coding-standards/r/spec.md",
-        "augment-extensions/coding-standards/kotlin/CHANGELOG.md",
-        "augment-extensions/coding-standards/kotlin/README.md",
-        "augment-extensions/coding-standards/kotlin/VERSION",
-        "augment-extensions/coding-standards/kotlin/examples/ExhaustiveState.kt",
-        "augment-extensions/coding-standards/kotlin/examples/JvmResourceHandling.kt",
-        "augment-extensions/coding-standards/kotlin/examples/README.md",
-        "augment-extensions/coding-standards/kotlin/examples/ScopedAggregation.kt",
-        "augment-extensions/coding-standards/kotlin/examples/ValidatedQuantity.kt",
-        "augment-extensions/coding-standards/kotlin/metadata.json",
-        "augment-extensions/coding-standards/kotlin/module.json",
-        "augment-extensions/coding-standards/kotlin/rules/01-project-baselines-and-structure.md",
-        "augment-extensions/coding-standards/kotlin/rules/02-types-nullability-and-apis.md",
-        "augment-extensions/coding-standards/kotlin/rules/03-data-modeling-collections-and-functions.md",
-        "augment-extensions/coding-standards/kotlin/rules/04-errors-and-resource-ownership.md",
-        "augment-extensions/coding-standards/kotlin/rules/05-concurrency-coroutines-and-flow.md",
-        "augment-extensions/coding-standards/kotlin/rules/06-testing-security-and-performance.md",
-        "augment-extensions/coding-standards/kotlin/rules/07-platform-boundaries-and-interop.md",
-        "augment-extensions/coding-standards/kotlin/sources.md",
-        "cli/src/commands/__tests__/kotlin-module.integration.test.ts",
-        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/design.md",
-        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/proposal.md",
-        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/specs/coding-standards/kotlin/spec.md",
-        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/specs/terminal-manager/spec.md",
-        "openspec/changes/archive/2026-12-09-add-kotlin-coding-standards/tasks.md",
-        "openspec/specs/coding-standards/kotlin/spec.md",
-        "cli/src/commands/__tests__/assembly-module.integration.test.ts",
-        "cli/src/commands/__tests__/lua-module.integration.test.ts",
-        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/specs/terminal-manager/spec.md",
-        "openspec/changes/archive/2026-12-09-add-lua-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-10-add-vue-coding-standards/.openspec.yaml",
-        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/proposal.md",
         "openspec/changes/archive/2026-12-10-add-vue-coding-standards/design.md",
-        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/proposal.md",
         "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/automatic-module-context/spec.md",
         "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/coding-standards/vue/spec.md",
         "openspec/changes/archive/2026-12-10-add-vue-coding-standards/specs/terminal-manager/spec.md",
-        "augment-extensions/coding-standards/nextjs/CHANGELOG.md",
-        "augment-extensions/coding-standards/nextjs/README.md",
-        "augment-extensions/coding-standards/nextjs/VERSION",
-        "augment-extensions/coding-standards/nextjs/examples/README.md",
-        "augment-extensions/coding-standards/nextjs/examples/bounded-filter.tsx",
-        "augment-extensions/coding-standards/nextjs/examples/error.tsx",
-        "augment-extensions/coding-standards/nextjs/examples/loading.tsx",
-        "augment-extensions/coding-standards/nextjs/examples/server-page.tsx",
-        "augment-extensions/coding-standards/nextjs/examples/validated-route.ts",
-        "augment-extensions/coding-standards/nextjs/metadata.json",
-        "augment-extensions/coding-standards/nextjs/module.json",
-        "augment-extensions/coding-standards/nextjs/rules/01-project-baselines-and-routers.md",
-        "augment-extensions/coding-standards/nextjs/rules/02-server-client-and-serialization.md",
-        "augment-extensions/coding-standards/nextjs/rules/03-rendering-data-and-caching.md",
-        "augment-extensions/coding-standards/nextjs/rules/04-routes-actions-and-errors.md",
-        "augment-extensions/coding-standards/nextjs/rules/05-security-and-trust-boundaries.md",
-        "augment-extensions/coding-standards/nextjs/rules/06-routing-metadata-and-states.md",
-        "augment-extensions/coding-standards/nextjs/rules/07-accessibility-and-forms.md",
-        "augment-extensions/coding-standards/nextjs/rules/08-assets-and-performance.md",
-        "augment-extensions/coding-standards/nextjs/rules/09-testing-and-maintenance.md",
-        "augment-extensions/coding-standards/nextjs/sources.md",
-        "cli/src/commands/__tests__/nextjs-module.integration.test.ts",
-        "openspec/specs/coding-standards/nextjs/spec.md",
-        "openspec/changes/archive/2026-12-10-add-nextjs-coding-standards/specs/terminal-manager/spec.md",
-        "tests/unit/commands/module-management.test.ts",
-        "tests/unit/utils/extensions-config.test.ts",
-        "cli/src/commands/__tests__/graphql-module.integration.test.ts",
-        "openspec/specs/coding-standards/graphql/spec.md",
+        "openspec/changes/archive/2026-12-10-add-vue-coding-standards/tasks.md",
         "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/.openspec.yaml",
         "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/design.md",
         "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/proposal.md",
-        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/tasks.md",
         "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/specs/coding-standards/graphql/spec.md",
         "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/specs/terminal-manager/spec.md",
-        "augment-extensions/coding-standards/graphql/CHANGELOG.md",
-        "augment-extensions/coding-standards/graphql/README.md",
-        "augment-extensions/coding-standards/graphql/VERSION",
-        "augment-extensions/coding-standards/graphql/examples/README.md",
-        "augment-extensions/coding-standards/graphql/examples/operations.graphql",
-        "augment-extensions/coding-standards/graphql/examples/resolver-boundaries.ts",
-        "augment-extensions/coding-standards/graphql/examples/schema.graphql",
-        "augment-extensions/coding-standards/graphql/examples/testing-matrix.md",
-        "augment-extensions/coding-standards/graphql/metadata.json",
-        "augment-extensions/coding-standards/graphql/module.json",
-        "augment-extensions/coding-standards/graphql/rules/01-schema-and-type-system.md",
-        "augment-extensions/coding-standards/graphql/rules/02-operations-and-input-contracts.md",
-        "augment-extensions/coding-standards/graphql/rules/03-pagination-filtering-and-sorting.md",
-        "augment-extensions/coding-standards/graphql/rules/04-resolvers-context-and-data-access.md",
-        "augment-extensions/coding-standards/graphql/rules/05-errors-and-null-propagation.md",
-        "augment-extensions/coding-standards/graphql/rules/06-execution-limits-and-security.md",
-        "augment-extensions/coding-standards/graphql/rules/07-compatibility-and-schema-evolution.md",
-        "augment-extensions/coding-standards/graphql/rules/08-http-subscriptions-and-transports.md",
-        "augment-extensions/coding-standards/graphql/rules/09-testing-and-observability.md",
-        "augment-extensions/coding-standards/graphql/sources.md",
-        "cli/src/commands/__tests__/nestjs-module.integration.test.ts",
-        "openspec/specs/coding-standards/nestjs/spec.md",
-        "augment-extensions/coding-standards/nestjs/CHANGELOG.md",
-        "augment-extensions/coding-standards/nestjs/README.md",
-        "augment-extensions/coding-standards/nestjs/VERSION",
-        "augment-extensions/coding-standards/nestjs/examples/README.md",
-        "augment-extensions/coding-standards/nestjs/examples/app.module.ts",
-        "augment-extensions/coding-standards/nestjs/examples/main.ts",
-        "augment-extensions/coding-standards/nestjs/examples/orders/create-order.dto.ts",
-        "augment-extensions/coding-standards/nestjs/examples/orders/in-memory-orders.repository.ts",
-        "augment-extensions/coding-standards/nestjs/examples/orders/order.ts",
-        "augment-extensions/coding-standards/nestjs/examples/orders/orders.controller.ts",
-        "augment-extensions/coding-standards/nestjs/examples/orders/orders.e2e-spec.ts",
-        "augment-extensions/coding-standards/nestjs/examples/orders/orders.module.ts",
-        "augment-extensions/coding-standards/nestjs/examples/orders/orders.repository.ts",
-        "augment-extensions/coding-standards/nestjs/examples/orders/orders.service.ts",
-        "augment-extensions/coding-standards/nestjs/metadata.json",
-        "augment-extensions/coding-standards/nestjs/module.json",
-        "augment-extensions/coding-standards/nestjs/rules/01-project-baselines-and-feature-structure.md",
-        "augment-extensions/coding-standards/nestjs/rules/02-modules-dependency-injection-and-lifecycle.md",
-        "augment-extensions/coding-standards/nestjs/rules/03-controllers-validation-and-request-pipeline.md",
-        "augment-extensions/coding-standards/nestjs/rules/04-errors-responses-and-serialization.md",
-        "augment-extensions/coding-standards/nestjs/rules/05-security-configuration-and-files.md",
-        "augment-extensions/coding-standards/nestjs/rules/06-persistence-async-and-shutdown.md",
-        "augment-extensions/coding-standards/nestjs/rules/07-testing-health-observability-and-performance.md",
-        "augment-extensions/coding-standards/nestjs/sources.md",
+        "openspec/changes/archive/2026-12-16-add-graphql-coding-standards/tasks.md",
         "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/.openspec.yaml",
         "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/README.md",
         "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/design.md",
         "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/proposal.md",
-        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/tasks.md",
         "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/specs/coding-standards/nestjs/spec.md",
-        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/specs/terminal-manager/spec.md"
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/.openspec.yaml",
+        "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/design.md",
+        "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/proposal.md",
+        "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/specs/domain-rules/redis/spec.md",
+        "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/tasks.md",
+        "openspec/specs/automatic-module-context/spec.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/angular/spec.md",
+        "openspec/specs/coding-standards/graphql/spec.md",
+        "openspec/specs/coding-standards/kotlin/spec.md",
+        "openspec/specs/coding-standards/nestjs/spec.md",
+        "openspec/specs/coding-standards/nextjs/spec.md",
+        "openspec/specs/coding-standards/python-ml-ai/spec.md",
+        "openspec/specs/coding-standards/r/spec.md",
+        "openspec/specs/domain-rules/redis/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "package.json",
+        "scripts/verify-gui-package.cjs",
+        "tests/automatic-module-context.test.ts",
+        "tests/csharp-module.test.ts",
+        "tests/decision-bridge.test.ts",
+        "tests/gui-decision.test.ts",
+        "tests/gui-integration.test.ts",
+        "tests/unit/commands/module-management.test.ts",
+        "tests/unit/commands/update.test.ts",
+        "tests/unit/utils/extensions-config.test.ts",
+        "vitest.config.ts"
       ],
       "dependencies": []
     },
@@ -3548,6 +3578,109 @@
         "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/tasks.md",
         "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/specs/coding-standards/nestjs/spec.md",
         "openspec/changes/archive/2026-12-17-add-nestjs-coding-standards/specs/terminal-manager/spec.md"
+      ],
+      "dependencies": []
+    },
+    "domain-rules/postgresql": {
+      "path": "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-qd32"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/domain-rules/postgresql/CHANGELOG.md",
+        "augment-extensions/domain-rules/postgresql/README.md",
+        "augment-extensions/domain-rules/postgresql/VERSION",
+        "augment-extensions/domain-rules/postgresql/examples/README.md",
+        "augment-extensions/domain-rules/postgresql/examples/query-and-planning.sql",
+        "augment-extensions/domain-rules/postgresql/examples/rollout-checklist.md",
+        "augment-extensions/domain-rules/postgresql/examples/schema-and-security.sql",
+        "augment-extensions/domain-rules/postgresql/metadata.json",
+        "augment-extensions/domain-rules/postgresql/module.json",
+        "augment-extensions/domain-rules/postgresql/rules/01-versioned-schema-and-types.md",
+        "augment-extensions/domain-rules/postgresql/rules/02-roles-privileges-and-row-security.md",
+        "augment-extensions/domain-rules/postgresql/rules/03-transactions-mvcc-and-locking.md",
+        "augment-extensions/domain-rules/postgresql/rules/04-query-plans-indexes-and-vacuum.md",
+        "augment-extensions/domain-rules/postgresql/rules/05-connections-and-failure-handling.md",
+        "augment-extensions/domain-rules/postgresql/rules/06-migrations-and-compatibility.md",
+        "augment-extensions/domain-rules/postgresql/rules/07-backup-replication-and-recovery.md",
+        "augment-extensions/domain-rules/postgresql/rules/08-json-search-partitioning-and-extensions.md",
+        "augment-extensions/domain-rules/postgresql/rules/09-monitoring-testing-and-diagnostics.md",
+        "augment-extensions/domain-rules/postgresql/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/postgresql-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/.openspec.yaml",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/design.md",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/proposal.md",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/specs/domain-rules/postgresql/spec.md",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/tasks.md",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/domain-rules/postgresql/spec.md",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/README.md"
+      ],
+      "dependencies": []
+    },
+    "domain-rules/redis": {
+      "path": "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-iglf"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/domain-rules/redis/CHANGELOG.md",
+        "augment-extensions/domain-rules/redis/README.md",
+        "augment-extensions/domain-rules/redis/VERSION",
+        "augment-extensions/domain-rules/redis/examples/README.md",
+        "augment-extensions/domain-rules/redis/examples/messaging/stream-consumer-group.redis",
+        "augment-extensions/domain-rules/redis/examples/patterns/cache-aside.redis",
+        "augment-extensions/domain-rules/redis/examples/patterns/fixed-window-rate-limit.lua",
+        "augment-extensions/domain-rules/redis/examples/review/data-lifecycle-checklist.md",
+        "augment-extensions/domain-rules/redis/examples/security/least-privilege.acl",
+        "augment-extensions/domain-rules/redis/metadata.json",
+        "augment-extensions/domain-rules/redis/module.json",
+        "augment-extensions/domain-rules/redis/rules/01-version-scope-types-and-keys.md",
+        "augment-extensions/domain-rules/redis/rules/02-expiration-cache-and-eviction.md",
+        "augment-extensions/domain-rules/redis/rules/03-atomicity-transactions-and-retries.md",
+        "augment-extensions/domain-rules/redis/rules/04-clients-connections-and-timeouts.md",
+        "augment-extensions/domain-rules/redis/rules/05-security-and-access-control.md",
+        "augment-extensions/domain-rules/redis/rules/06-persistence-backups-and-recovery.md",
+        "augment-extensions/domain-rules/redis/rules/07-topology-replication-and-clustering.md",
+        "augment-extensions/domain-rules/redis/rules/08-application-patterns-and-delivery.md",
+        "augment-extensions/domain-rules/redis/rules/09-performance-observability-and-testing.md",
+        "augment-extensions/domain-rules/redis/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/redis-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/.openspec.yaml",
+        "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/design.md",
+        "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/proposal.md",
+        "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/specs/domain-rules/redis/spec.md",
+        "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/tasks.md",
+        "openspec/specs/domain-rules/redis/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
     }
@@ -9418,7 +9551,8 @@
         "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
         "tests/fixtures/cross-platform-e2e/goldens/windsurfrules"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "status": "closed"
     },
     "bd-pnp9": {
       "title": "Implement Docker container guidance module",
@@ -9650,6 +9784,110 @@
       ],
       "dependencies": [],
       "lastUpdated": "2026-12-17T21:07:26.238Z"
+    },
+    "bd-qd32": {
+      "title": "Implement PostgreSQL domain guidance module",
+      "status": "closed",
+      "relatedSpecs": [
+        "domain-rules/postgresql"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/domain-rules/postgresql/CHANGELOG.md",
+        "augment-extensions/domain-rules/postgresql/README.md",
+        "augment-extensions/domain-rules/postgresql/VERSION",
+        "augment-extensions/domain-rules/postgresql/examples/README.md",
+        "augment-extensions/domain-rules/postgresql/examples/query-and-planning.sql",
+        "augment-extensions/domain-rules/postgresql/examples/rollout-checklist.md",
+        "augment-extensions/domain-rules/postgresql/examples/schema-and-security.sql",
+        "augment-extensions/domain-rules/postgresql/metadata.json",
+        "augment-extensions/domain-rules/postgresql/module.json",
+        "augment-extensions/domain-rules/postgresql/rules/01-versioned-schema-and-types.md",
+        "augment-extensions/domain-rules/postgresql/rules/02-roles-privileges-and-row-security.md",
+        "augment-extensions/domain-rules/postgresql/rules/03-transactions-mvcc-and-locking.md",
+        "augment-extensions/domain-rules/postgresql/rules/04-query-plans-indexes-and-vacuum.md",
+        "augment-extensions/domain-rules/postgresql/rules/05-connections-and-failure-handling.md",
+        "augment-extensions/domain-rules/postgresql/rules/06-migrations-and-compatibility.md",
+        "augment-extensions/domain-rules/postgresql/rules/07-backup-replication-and-recovery.md",
+        "augment-extensions/domain-rules/postgresql/rules/08-json-search-partitioning-and-extensions.md",
+        "augment-extensions/domain-rules/postgresql/rules/09-monitoring-testing-and-diagnostics.md",
+        "augment-extensions/domain-rules/postgresql/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/postgresql-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/.openspec.yaml",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/design.md",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/proposal.md",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/specs/domain-rules/postgresql/spec.md",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/tasks.md",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/domain-rules/postgresql/spec.md",
+        "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/README.md"
+      ],
+      "dependencies": []
+    },
+    "bd-iglf": {
+      "title": "Implement Redis domain guidance module and GUI integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "domain-rules/redis",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/domain-rules/redis/CHANGELOG.md",
+        "augment-extensions/domain-rules/redis/README.md",
+        "augment-extensions/domain-rules/redis/VERSION",
+        "augment-extensions/domain-rules/redis/examples/README.md",
+        "augment-extensions/domain-rules/redis/examples/messaging/stream-consumer-group.redis",
+        "augment-extensions/domain-rules/redis/examples/patterns/cache-aside.redis",
+        "augment-extensions/domain-rules/redis/examples/patterns/fixed-window-rate-limit.lua",
+        "augment-extensions/domain-rules/redis/examples/review/data-lifecycle-checklist.md",
+        "augment-extensions/domain-rules/redis/examples/security/least-privilege.acl",
+        "augment-extensions/domain-rules/redis/metadata.json",
+        "augment-extensions/domain-rules/redis/module.json",
+        "augment-extensions/domain-rules/redis/rules/01-version-scope-types-and-keys.md",
+        "augment-extensions/domain-rules/redis/rules/02-expiration-cache-and-eviction.md",
+        "augment-extensions/domain-rules/redis/rules/03-atomicity-transactions-and-retries.md",
+        "augment-extensions/domain-rules/redis/rules/04-clients-connections-and-timeouts.md",
+        "augment-extensions/domain-rules/redis/rules/05-security-and-access-control.md",
+        "augment-extensions/domain-rules/redis/rules/06-persistence-backups-and-recovery.md",
+        "augment-extensions/domain-rules/redis/rules/07-topology-replication-and-clustering.md",
+        "augment-extensions/domain-rules/redis/rules/08-application-patterns-and-delivery.md",
+        "augment-extensions/domain-rules/redis/rules/09-performance-observability-and-testing.md",
+        "augment-extensions/domain-rules/redis/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/redis-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/.openspec.yaml",
+        "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/design.md",
+        "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/proposal.md",
+        "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/specs/domain-rules/redis/spec.md",
+        "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/tasks.md",
+        "openspec/specs/domain-rules/redis/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -9668,6 +9906,7 @@
           "coding-standards/google-cloud",
           "coding-standards/cordova",
           "coding-standards/r",
+          "domain-rules/postgresql",
           "coding-standards/nestjs"
         ],
         "tasks": [
@@ -9677,6 +9916,7 @@
           "bd-gvb6",
           "bd-4jju",
           "bd-36ge",
+          "bd-qd32",
           "bd-gqmx"
         ]
       },
@@ -9712,6 +9952,7 @@
           "coding-standards/cordova",
           "coding-standards/r",
           "mcp-process-lifecycle",
+          "domain-rules/postgresql",
           "coding-standards/nestjs"
         ],
         "tasks": [
@@ -9723,6 +9964,7 @@
           "bd-36ge",
           "bd-d1s2",
           "bd-pnp9",
+          "bd-qd32",
           "bd-gqmx"
         ]
       },
@@ -9745,6 +9987,7 @@
           "coding-standards/cordova",
           "coding-standards/r",
           "mcp-process-lifecycle",
+          "domain-rules/postgresql",
           "coding-standards/nestjs"
         ],
         "tasks": [
@@ -9758,6 +10001,7 @@
           "bd-wsjw",
           "bd-d1s2",
           "bd-pnp9",
+          "bd-qd32",
           "bd-gqmx"
         ]
       },
@@ -9792,6 +10036,7 @@
           "terminal-manager",
           "automatic-module-context",
           "mcp-process-lifecycle",
+          "domain-rules/postgresql",
           "coding-standards/nestjs"
         ],
         "tasks": [
@@ -9800,6 +10045,7 @@
           "bd-wsjw",
           "bd-d1s2",
           "bd-pnp9",
+          "bd-qd32",
           "bd-gqmx"
         ]
       },
@@ -11451,7 +11697,8 @@
         "bd-owd6",
         "bd-lvjw",
         "bd-6oiq",
-        "bd-gqmx"
+        "bd-gqmx",
+        "bd-iglf"
       ],
       "governedBy": [
         "terminal-manager",
@@ -11471,7 +11718,8 @@
         "coding-standards/vue",
         "coding-standards/nextjs",
         "add-nodejs-coding-standards",
-        "coding-standards/graphql"
+        "coding-standards/graphql",
+        "domain-rules/redis"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -11811,7 +12059,9 @@
         "bd-pnp9",
         "bd-uowc",
         "bd-6oiq",
-        "bd-gqmx"
+        "bd-qd32",
+        "bd-gqmx",
+        "bd-iglf"
       ],
       "governedBy": [
         "terminal-manager",
@@ -11840,7 +12090,9 @@
         "domain-rules/docker",
         "domain-rules/kubernetes",
         "coding-standards/graphql",
-        "coding-standards/nestjs"
+        "domain-rules/postgresql",
+        "coding-standards/nestjs",
+        "domain-rules/redis"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -12903,7 +13155,9 @@
         "bd-pnp9",
         "bd-uowc",
         "bd-6oiq",
-        "bd-gqmx"
+        "bd-qd32",
+        "bd-gqmx",
+        "bd-iglf"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -12978,7 +13232,9 @@
         "lifecycle-backup-restoration",
         "domain-rules/kubernetes",
         "coding-standards/graphql",
-        "coding-standards/nestjs"
+        "domain-rules/postgresql",
+        "coding-standards/nestjs",
+        "domain-rules/redis"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -13652,7 +13908,9 @@
         "bd-pnp9",
         "bd-uowc",
         "bd-6oiq",
-        "bd-gqmx"
+        "bd-qd32",
+        "bd-gqmx",
+        "bd-iglf"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13719,7 +13977,9 @@
         "lifecycle-backup-restoration",
         "domain-rules/kubernetes",
         "coding-standards/graphql",
-        "coding-standards/nestjs"
+        "domain-rules/postgresql",
+        "coding-standards/nestjs",
+        "domain-rules/redis"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -13788,7 +14048,9 @@
         "bd-4stf",
         "bd-8aex",
         "bd-6oiq",
-        "bd-gqmx"
+        "bd-qd32",
+        "bd-gqmx",
+        "bd-iglf"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -13819,7 +14081,9 @@
         "add-nodejs-coding-standards",
         "beads-init-readiness",
         "coding-standards/graphql",
-        "coding-standards/nestjs"
+        "domain-rules/postgresql",
+        "coding-standards/nestjs",
+        "domain-rules/redis"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -14599,7 +14863,9 @@
         "bd-pnp9",
         "bd-uowc",
         "bd-6oiq",
-        "bd-gqmx"
+        "bd-qd32",
+        "bd-gqmx",
+        "bd-iglf"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14633,7 +14899,9 @@
         "domain-rules/docker",
         "domain-rules/kubernetes",
         "coding-standards/graphql",
-        "coding-standards/nestjs"
+        "domain-rules/postgresql",
+        "coding-standards/nestjs",
+        "domain-rules/redis"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -14690,7 +14958,9 @@
         "bd-pnp9",
         "bd-uowc",
         "bd-6oiq",
-        "bd-gqmx"
+        "bd-qd32",
+        "bd-gqmx",
+        "bd-iglf"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -14722,7 +14992,9 @@
         "domain-rules/docker",
         "domain-rules/kubernetes",
         "coding-standards/graphql",
-        "coding-standards/nestjs"
+        "domain-rules/postgresql",
+        "coding-standards/nestjs",
+        "domain-rules/redis"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -15228,7 +15500,9 @@
         "bd-c9hu",
         "bd-uowc",
         "bd-6oiq",
-        "bd-gqmx"
+        "bd-qd32",
+        "bd-gqmx",
+        "bd-iglf"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -15249,7 +15523,9 @@
         "coding-standards/nextjs",
         "domain-rules/kubernetes",
         "coding-standards/graphql",
-        "coding-standards/nestjs"
+        "domain-rules/postgresql",
+        "coding-standards/nestjs",
+        "domain-rules/redis"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -29530,6 +29806,845 @@
       "rulesApplied": [
         "module-development.md",
         "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/CHANGELOG.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/README.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/VERSION": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/examples/README.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/examples/query-and-planning.sql": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/examples/rollout-checklist.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/examples/schema-and-security.sql": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/metadata.json": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/module.json": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/rules/01-versioned-schema-and-types.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/rules/02-roles-privileges-and-row-security.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/rules/03-transactions-mvcc-and-locking.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/rules/04-query-plans-indexes-and-vacuum.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/rules/05-connections-and-failure-handling.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/rules/06-migrations-and-compatibility.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/rules/07-backup-replication-and-recovery.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/rules/08-json-search-partitioning-and-extensions.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/rules/09-monitoring-testing-and-diagnostics.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/postgresql/sources.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/postgresql-module.integration.test.ts": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/CHANGELOG.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/README.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/VERSION": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/examples/README.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/examples/messaging/stream-consumer-group.redis": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/examples/patterns/cache-aside.redis": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/examples/patterns/fixed-window-rate-limit.lua": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/examples/review/data-lifecycle-checklist.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/examples/security/least-privilege.acl": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/metadata.json": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/module.json": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/rules/01-version-scope-types-and-keys.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/rules/02-expiration-cache-and-eviction.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/rules/03-atomicity-transactions-and-retries.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/rules/04-clients-connections-and-timeouts.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/rules/05-security-and-access-control.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/rules/06-persistence-backups-and-recovery.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/rules/07-topology-replication-and-clustering.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/rules/08-application-patterns-and-delivery.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/rules/09-performance-observability-and-testing.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/redis/sources.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/redis-module.integration.test.ts": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/.openspec.yaml": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/design.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/proposal.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/specs/domain-rules/redis/spec.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/tasks.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/domain-rules/redis/spec.md": {
+      "createdBy": "bd-iglf",
+      "modifiedBy": [
+        "bd-iglf"
+      ],
+      "governedBy": [
+        "domain-rules/redis"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/.openspec.yaml": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/design.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/proposal.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/specs/domain-rules/postgresql/spec.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/tasks.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/domain-rules/postgresql/spec.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [
+        "bd-qd32"
+      ],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-17-add-postgresql-domain-guidance/README.md": {
+      "createdBy": "bd-qd32",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/postgresql"
+      ],
+      "rulesApplied": [
+        "module-development.md",
         "no-em-dash.md",
         "coordination-system.md"
       ]

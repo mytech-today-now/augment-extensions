@@ -1,6 +1,8 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import * as fs from 'fs';
 import { existsSync, readdirSync, symlinkSync, truncateSync } from 'fs';
 import { mkdir, readFile, rename, writeFile } from 'fs/promises';
+import * as path from 'path';
 import { join } from 'path';
 import { TestEnvironment } from '../../helpers/test-env';
 import {
@@ -16,6 +18,32 @@ import {
   restoreLifecycleBackup,
 } from '@cli/utils/lifecycle';
 import { DEFAULT_ZIP_CREATE_LIMITS, checksumFile, createZipArchiveFromEntries } from '@cli/utils/zip-archive';
+
+const lifecycleFsTestHooks = vi.hoisted(() => ({
+  afterMkdir: null as null | ((pathValue: string) => void),
+  afterOpendir: null as null | ((pathValue: string) => void),
+}));
+
+vi.mock('fs', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('fs')>();
+  const actualPromises = actual.promises;
+  return {
+    ...actual,
+    promises: {
+      ...actualPromises,
+      opendir: async (...args: Parameters<typeof actualPromises.opendir>) => {
+        const directory = await actualPromises.opendir(...args);
+        lifecycleFsTestHooks.afterOpendir?.(String(args[0]));
+        return directory;
+      },
+    },
+    mkdirSync: (...args: Parameters<typeof actual.mkdirSync>) => {
+      const result = actual.mkdirSync(...args);
+      lifecycleFsTestHooks.afterMkdir?.(String(args[0]));
+      return result;
+    },
+  };
+});
 
 function makeValidArtifact(projectRoot: string, overrides: Record<string, unknown> = {}): Record<string, unknown> {
   const now = new Date().toISOString();
@@ -154,6 +182,237 @@ describe('lifecycle utilities', () => {
     expect(archive.checksum).toBe(checksumFile(archive.path));
     expect(restored.extracted).toBe(1);
     expect(await readFile(join(restoreDir, 'ai-prompts', 'notes', 'prompt.md'), 'utf-8')).toBe(promptContents);
+  });
+
+  it('creates missing lifecycle roots for backups and archives and keeps backup restore compatible', async () => {
+    const project = await testEnv.createProject({ name: 'missing-lifecycle-roots-project', withAugmentDir: false });
+    const sourceConfigPath = join(project.path, '.vscode', 'extensions.json');
+    const sourceConfig = '{"recommendations":["example.extension"]}\n';
+    await mkdir(join(project.path, '.vscode'), { recursive: true });
+    await writeFile(sourceConfigPath, sourceConfig, 'utf-8');
+    await mkdir(join(project.path, 'ai-prompts'), { recursive: true });
+    await writeFile(join(project.path, 'ai-prompts', 'prompt.md'), '# Prompt\n', 'utf-8');
+
+    const backup = createLifecycleBackup(project.path, 'missing lifecycle roots test');
+    const manifest = JSON.parse(await readFile(join(backup.path, 'manifest.json'), 'utf-8'));
+    const archive = await createAiPromptsArchive(project.path, 'missing lifecycle roots test');
+
+    expect(existsSync(getLifecycleBackupRoot(project.path))).toBe(true);
+    expect(existsSync(getLifecycleArchiveRoot(project.path))).toBe(true);
+    expect(manifest.path).toBe(backup.id);
+    expect(manifest.files[0].path).toBe(join('.vscode', 'extensions.json'));
+    expect(manifest.files[0].checksum).toBe(checksumFile(join(backup.path, '.vscode', 'extensions.json')));
+    expect(archive.checksum).toBe(checksumFile(archive.path));
+
+    await writeFile(sourceConfigPath, '{"recommendations":[]}\n', 'utf-8');
+    await restoreLifecycleBackup(project.path, backup);
+    expect(await readFile(sourceConfigPath, 'utf-8')).toBe(sourceConfig);
+  });
+
+  it.each(['backup', 'archive'] as const)(
+    'rejects an escaping .augment link before %s output',
+    async (operation, context) => {
+      const project = await testEnv.createProject({
+        name: `escaping-augment-${operation}-project`,
+        withAugmentDir: false,
+      });
+      const externalRoot = join(testEnv.tempDir, `external-augment-${operation}`);
+      const sentinelPath = join(externalRoot, 'sentinel.txt');
+      const sentinelContents = Buffer.from('external target remains unchanged');
+      await mkdir(externalRoot, { recursive: true });
+      await writeFile(sentinelPath, sentinelContents);
+      if (operation === 'archive') {
+        await mkdir(join(project.path, 'ai-prompts'), { recursive: true });
+        await writeFile(join(project.path, 'ai-prompts', 'prompt.md'), '# Prompt\n', 'utf-8');
+      }
+
+      try {
+        symlinkSync(externalRoot, project.augmentDir, process.platform === 'win32' ? 'junction' : 'dir');
+      } catch {
+        context.skip('The current platform does not permit creating the required directory link.');
+        return;
+      }
+
+      if (operation === 'backup') {
+        expect(() => createLifecycleBackup(project.path, 'escaping augment root test')).toThrow(project.augmentDir);
+      } else {
+        await expect(createAiPromptsArchive(project.path, 'escaping augment root test')).rejects.toThrow(
+          project.augmentDir
+        );
+      }
+
+      expect((await readFile(sentinelPath)).equals(sentinelContents)).toBe(true);
+      expect(readdirSync(externalRoot)).toEqual(['sentinel.txt']);
+    }
+  );
+
+  it.each(['backups', 'archives'] as const)(
+    'rejects an escaping lifecycle/%s link without external output',
+    async (outputName, context) => {
+      const project = await testEnv.createProject({ name: `escaping-lifecycle-${outputName}-project` });
+      const externalRoot = join(testEnv.tempDir, `external-lifecycle-${outputName}`);
+      const sentinelPath = join(externalRoot, 'sentinel.txt');
+      const sentinelContents = Buffer.from('external lifecycle target remains unchanged');
+      await mkdir(externalRoot, { recursive: true });
+      await writeFile(sentinelPath, sentinelContents);
+      await mkdir(join(project.augmentDir, 'lifecycle'), { recursive: true });
+      const outputRoot = join(project.augmentDir, 'lifecycle', outputName);
+
+      try {
+        symlinkSync(externalRoot, outputRoot, process.platform === 'win32' ? 'junction' : 'dir');
+      } catch {
+        context.skip('The current platform does not permit creating the required directory link.');
+        return;
+      }
+
+      if (outputName === 'backups') {
+        expect(() => createLifecycleBackup(project.path, 'escaping backup root test')).toThrow(outputRoot);
+      } else {
+        await mkdir(join(project.path, 'ai-prompts'), { recursive: true });
+        await writeFile(join(project.path, 'ai-prompts', 'prompt.md'), '# Prompt\n', 'utf-8');
+        await expect(createAiPromptsArchive(project.path, 'escaping archive root test')).rejects.toThrow(outputRoot);
+      }
+
+      expect((await readFile(sentinelPath)).equals(sentinelContents)).toBe(true);
+      expect(readdirSync(externalRoot)).toEqual(['sentinel.txt']);
+    }
+  );
+
+  it.each(['backups', 'archives'] as const)(
+    'rejects a dangling lifecycle/%s link without creating its target',
+    async (outputName, context) => {
+      const project = await testEnv.createProject({ name: `dangling-lifecycle-${outputName}-project` });
+      const missingTarget = join(testEnv.tempDir, `missing-lifecycle-${outputName}`);
+      await mkdir(join(project.augmentDir, 'lifecycle'), { recursive: true });
+      const outputRoot = join(project.augmentDir, 'lifecycle', outputName);
+
+      try {
+        symlinkSync(missingTarget, outputRoot, process.platform === 'win32' ? 'junction' : 'dir');
+      } catch {
+        context.skip('The current platform does not permit creating the required dangling directory link.');
+        return;
+      }
+
+      if (outputName === 'backups') {
+        expect(() => createLifecycleBackup(project.path, 'dangling backup root test')).toThrow(outputRoot);
+      } else {
+        await mkdir(join(project.path, 'ai-prompts'), { recursive: true });
+        await writeFile(join(project.path, 'ai-prompts', 'prompt.md'), '# Prompt\n', 'utf-8');
+        await expect(createAiPromptsArchive(project.path, 'dangling archive root test')).rejects.toThrow(outputRoot);
+      }
+
+      expect(existsSync(missingTarget)).toBe(false);
+    }
+  );
+
+  it('fails closed when a lifecycle output ancestor is not an accessible directory', async () => {
+    const project = await testEnv.createProject({ name: 'non-directory-lifecycle-root-project' });
+    const lifecyclePath = join(project.augmentDir, 'lifecycle');
+    await writeFile(lifecyclePath, 'not a directory', 'utf-8');
+
+    expect(() => createLifecycleBackup(project.path, 'inaccessible lifecycle root test')).toThrow(lifecyclePath);
+    expect(await readFile(lifecyclePath, 'utf-8')).toBe('not a directory');
+  });
+
+  it('revalidates the backup root after preflight and before copying files', async (context) => {
+    const project = await testEnv.createProject({ name: 'retargeted-backup-root-project' });
+    const externalRoot = join(testEnv.tempDir, 'retargeted-external-backup-root');
+    const externalSentinel = join(externalRoot, 'sentinel.txt');
+    const sentinelContents = Buffer.from('external target remains unchanged');
+    const backupRoot = getLifecycleBackupRoot(project.path);
+    const retainedBackupRoot = `${backupRoot}-retained`;
+    const probeLink = join(project.path, 'link-permission-probe');
+    const linkType = process.platform === 'win32' ? 'junction' : 'dir';
+    await mkdir(externalRoot, { recursive: true });
+    await writeFile(externalSentinel, sentinelContents);
+
+    try {
+      symlinkSync(externalRoot, probeLink, linkType);
+      fs.rmSync(probeLink, { recursive: true, force: true });
+    } catch {
+      context.skip('The current platform does not permit creating the required directory link.');
+      return;
+    }
+
+    let retargeted = false;
+    lifecycleFsTestHooks.afterMkdir = (targetPath) => {
+      const resolvedTargetPath = path.resolve(targetPath);
+      if (!retargeted && path.dirname(resolvedTargetPath) === path.resolve(backupRoot)) {
+        fs.renameSync(backupRoot, retainedBackupRoot);
+        symlinkSync(externalRoot, backupRoot, linkType);
+        retargeted = true;
+      }
+    };
+
+    try {
+      expect(() => createLifecycleBackup(project.path, 'retargeted backup root test')).toThrow(backupRoot);
+      expect(retargeted).toBe(true);
+      expect((await readFile(externalSentinel)).equals(sentinelContents)).toBe(true);
+      expect(readdirSync(externalRoot)).toEqual(['sentinel.txt']);
+      const retainedBackupIds = readdirSync(retainedBackupRoot);
+      expect(retainedBackupIds).toHaveLength(1);
+      expect(existsSync(join(retainedBackupRoot, retainedBackupIds[0], 'manifest.json'))).toBe(false);
+    } finally {
+      lifecycleFsTestHooks.afterMkdir = null;
+      if (fs.existsSync(backupRoot)) {
+        fs.rmSync(backupRoot, { recursive: true, force: true });
+      }
+      if (fs.existsSync(retainedBackupRoot)) {
+        fs.renameSync(retainedBackupRoot, backupRoot);
+      }
+    }
+  });
+
+  it('revalidates the archive root after preflight and before temporary output', async (context) => {
+    const project = await testEnv.createProject({ name: 'retargeted-archive-root-project' });
+    const promptsDir = join(project.path, 'ai-prompts');
+    const externalRoot = join(testEnv.tempDir, 'retargeted-external-archive-root');
+    const externalSentinel = join(externalRoot, 'sentinel.txt');
+    const sentinelContents = Buffer.from('external archive target remains unchanged');
+    const archiveRoot = getLifecycleArchiveRoot(project.path);
+    const retainedArchiveRoot = `${archiveRoot}-retained`;
+    const probeLink = join(project.path, 'archive-link-permission-probe');
+    const linkType = process.platform === 'win32' ? 'junction' : 'dir';
+    await mkdir(promptsDir, { recursive: true });
+    await writeFile(join(promptsDir, 'prompt.md'), '# Prompt\n', 'utf-8');
+    await mkdir(archiveRoot, { recursive: true });
+    await mkdir(externalRoot, { recursive: true });
+    await writeFile(externalSentinel, sentinelContents);
+
+    try {
+      symlinkSync(externalRoot, probeLink, linkType);
+      fs.rmSync(probeLink, { recursive: true, force: true });
+    } catch {
+      context.skip('The current platform does not permit creating the required directory link.');
+      return;
+    }
+
+    let retargeted = false;
+    lifecycleFsTestHooks.afterOpendir = (readPath) => {
+      if (!retargeted && path.resolve(readPath) === path.resolve(promptsDir)) {
+        fs.renameSync(archiveRoot, retainedArchiveRoot);
+        symlinkSync(externalRoot, archiveRoot, linkType);
+        retargeted = true;
+      }
+    };
+
+    try {
+      await expect(createAiPromptsArchive(project.path, 'retargeted archive root test')).rejects.toThrow(
+        archiveRoot
+      );
+      expect(retargeted).toBe(true);
+      expect((await readFile(externalSentinel)).equals(sentinelContents)).toBe(true);
+      expect(readdirSync(externalRoot)).toEqual(['sentinel.txt']);
+      expect(readdirSync(retainedArchiveRoot)).toEqual([]);
+    } finally {
+      lifecycleFsTestHooks.afterOpendir = null;
+      if (fs.existsSync(archiveRoot)) {
+        fs.rmSync(archiveRoot, { recursive: true, force: true });
+      }
+      if (fs.existsSync(retainedArchiveRoot)) {
+        fs.renameSync(retainedArchiveRoot, archiveRoot);
+      }
+    }
   });
 
   it('reports safe creation limits and preserves existing lifecycle archives', async () => {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-18T20:04:58.973Z",
+  "lastUpdated": "2026-12-18T20:25:02.678Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -3716,6 +3716,35 @@
         "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/specs/cross-platform/export-configuration/spec.md",
         "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/design.md",
         "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/tasks.md"
+      ],
+      "dependencies": []
+    },
+    "issue-03-lifecycle-output-confinement": {
+      "path": "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-scel"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "security-performance.md",
+        "testing.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/lifecycle.ts",
+        "cli/src/utils/zip-archive.ts",
+        "tests/unit/utils/lifecycle.test.ts",
+        "openspec/specs/lifecycle-archive/spec.md",
+        "openspec/specs/lifecycle-backup-restoration/spec.md",
+        "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/.openspec.yaml",
+        "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/README.md",
+        "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/proposal.md",
+        "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/design.md",
+        "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/tasks.md",
+        "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/specs/lifecycle-backup-restoration/spec.md",
+        "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/specs/lifecycle-archive/spec.md"
       ],
       "dependencies": []
     }
@@ -9967,6 +9996,37 @@
         "openspec/changes/archive/2026-12-18-issue-02-malformed-export-config/tasks.md"
       ],
       "dependencies": []
+    },
+    "bd-scel": {
+      "title": "Lifecycle backup and archive creation can follow a symlinked project output root",
+      "status": "closed",
+      "relatedSpecs": [
+        "issue-03-lifecycle-output-confinement",
+        "lifecycle-backup-restoration",
+        "lifecycle-archive"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "security-performance.md",
+        "testing.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/lifecycle.ts",
+        "cli/src/utils/zip-archive.ts",
+        "tests/unit/utils/lifecycle.test.ts",
+        "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/proposal.md",
+        "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/design.md",
+        "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/tasks.md",
+        "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/specs/lifecycle-backup-restoration/spec.md",
+        "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/specs/lifecycle-archive/spec.md",
+        "openspec/specs/lifecycle-archive/spec.md",
+        "openspec/specs/lifecycle-backup-restoration/spec.md",
+        "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/.openspec.yaml",
+        "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/README.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -13237,7 +13297,8 @@
         "bd-qd32",
         "bd-gqmx",
         "bd-iglf",
-        "bd-u8wn"
+        "bd-u8wn",
+        "bd-scel"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13310,17 +13371,17 @@
         "issue-20-export-ignore-validation",
         "mcp-stdio-environment-isolation",
         "lifecycle-backup-restoration",
-        "domain-rules/kubernetes",
+        "coding-standards/terraform",
         "coding-standards/graphql",
-        "domain-rules/postgresql",
         "coding-standards/nestjs",
-        "domain-rules/redis"
+        "domain-rules/postgresql",
+        "domain-rules/redis",
+        "issue-02-malformed-export-config",
+        "issue-03-lifecycle-output-confinement"
       ],
       "rulesApplied": [
         "character-count-management.md",
-        "coordination-system.md",
-        "no-em-dash.md",
-        "module-development.md"
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -13993,7 +14054,8 @@
         "bd-qd32",
         "bd-gqmx",
         "bd-iglf",
-        "bd-u8wn"
+        "bd-u8wn",
+        "bd-scel"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14058,17 +14120,16 @@
         "issue-20-export-ignore-validation",
         "mcp-stdio-environment-isolation",
         "lifecycle-backup-restoration",
-        "domain-rules/kubernetes",
+        "coding-standards/terraform",
         "coding-standards/graphql",
-        "domain-rules/postgresql",
         "coding-standards/nestjs",
-        "domain-rules/redis"
+        "domain-rules/postgresql",
+        "domain-rules/redis",
+        "issue-02-malformed-export-config",
+        "issue-03-lifecycle-output-confinement"
       ],
       "rulesApplied": [
-        "coordination-system.md",
-        "no-em-dash.md",
-        "module-development.md",
-        "character-count-management.md"
+        "coordination-system.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -17906,14 +17967,19 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-jj5h",
-        "bd-a984"
+        "bd-a984",
+        "bd-scel"
       ],
       "governedBy": [
-        "archive-restoration"
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "archive-restoration",
+        "lifecycle-archive",
+        "issue-03-lifecycle-output-confinement"
       ],
       "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
       ]
     },
     "cli/src/utils/lifecycle.ts": {
@@ -17923,7 +17989,8 @@
         "bd-26au",
         "bd-l83a",
         "bd-a984",
-        "bd-kigl"
+        "bd-kigl",
+        "bd-scel"
       ],
       "governedBy": [
         "rename-modules-folder",
@@ -17931,7 +17998,8 @@
         "archive-restoration",
         "extensions-config-persistence",
         "lifecycle-archive",
-        "lifecycle-backup-restoration"
+        "lifecycle-backup-restoration",
+        "issue-03-lifecycle-output-confinement"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -17958,12 +18026,14 @@
         "bd-jj5h",
         "bd-l83a",
         "bd-a984",
-        "bd-kigl"
+        "bd-kigl",
+        "bd-scel"
       ],
       "governedBy": [
         "archive-restoration",
         "lifecycle-archive",
-        "lifecycle-backup-restoration"
+        "lifecycle-backup-restoration",
+        "issue-03-lifecycle-output-confinement"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -27143,14 +27213,19 @@
     "openspec/specs/lifecycle-archive/spec.md": {
       "createdBy": "bd-l83a",
       "modifiedBy": [
-        "bd-a984"
+        "bd-a984",
+        "bd-scel"
       ],
       "governedBy": [
-        "lifecycle-archive"
+        "harmonize-workflows",
+        "lifecycle-archive",
+        "issue-03-lifecycle-output-confinement"
       ],
       "rulesApplied": [
+        "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "module-development.md"
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     },
     "tests/unit/commands/lifecycle.test.ts": {
@@ -28612,10 +28687,13 @@
     },
     "openspec/specs/lifecycle-backup-restoration/spec.md": {
       "createdBy": "bd-kigl",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-scel"
+      ],
       "governedBy": [
         "harmonize-workflows",
-        "lifecycle-backup-restoration"
+        "lifecycle-backup-restoration",
+        "issue-03-lifecycle-output-confinement"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -30801,6 +30879,102 @@
       "modifiedBy": [],
       "governedBy": [
         "cross-platform/export-configuration"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/proposal.md": {
+      "modifiedBy": [
+        "bd-scel"
+      ],
+      "governedBy": [
+        "issue-03-lifecycle-output-confinement"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-scel"
+    },
+    "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/design.md": {
+      "modifiedBy": [
+        "bd-scel"
+      ],
+      "governedBy": [
+        "issue-03-lifecycle-output-confinement"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-scel"
+    },
+    "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/tasks.md": {
+      "modifiedBy": [
+        "bd-scel"
+      ],
+      "governedBy": [
+        "issue-03-lifecycle-output-confinement"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-scel"
+    },
+    "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/specs/lifecycle-backup-restoration/spec.md": {
+      "modifiedBy": [
+        "bd-scel"
+      ],
+      "governedBy": [
+        "issue-03-lifecycle-output-confinement"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-scel"
+    },
+    "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/specs/lifecycle-archive/spec.md": {
+      "modifiedBy": [
+        "bd-scel"
+      ],
+      "governedBy": [
+        "issue-03-lifecycle-output-confinement"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-scel"
+    },
+    "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/.openspec.yaml": {
+      "createdBy": "bd-scel",
+      "modifiedBy": [],
+      "governedBy": [
+        "issue-03-lifecycle-output-confinement"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/README.md": {
+      "createdBy": "bd-scel",
+      "modifiedBy": [],
+      "governedBy": [
+        "issue-03-lifecycle-output-confinement"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",

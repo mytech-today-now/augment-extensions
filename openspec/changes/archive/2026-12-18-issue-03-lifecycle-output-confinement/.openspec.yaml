@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-18
+goal: Reject symlinked or junctioned lifecycle output ancestors before external
+  writes while preserving ordinary in-project creation and restore.

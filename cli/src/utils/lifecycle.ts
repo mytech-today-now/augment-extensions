@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import semver from 'semver';
-import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync, renameSync, rmSync, realpathSync, lstatSync } from 'fs';
+import { constants as fsConstants, readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync, renameSync, rmSync, realpathSync, lstatSync, unlinkSync, openSync, closeSync } from 'fs';
 import { createHash, randomUUID } from 'crypto';
 import { discoverModules, compareSemanticVersions, findModule } from './module-system';
 import {
@@ -97,6 +97,16 @@ export class LifecycleBackupError extends Error {
   }
 }
 
+class LifecycleOutputPathError extends Error {
+  constructor(pathValue: string) {
+    super(
+      `Refusing lifecycle output through an unsafe path: ${pathValue}. ` +
+        'Replace linked or inaccessible output components with regular in-project directories and retry.'
+    );
+    this.name = 'LifecycleOutputPathError';
+  }
+}
+
 export interface LifecycleArtifactInspection {
   exists: boolean;
   valid: boolean;
@@ -136,12 +146,154 @@ export function getLifecycleReportRoot(projectRoot: string): string {
   return path.join(lifecycleRoot(projectRoot), LIFECYCLE_REPORT_DIR);
 }
 
-function ensureLifecycleDirectories(projectRoot: string): void {
-  mkdirSync(path.join(projectRoot, '.augment'), { recursive: true });
-  mkdirSync(lifecycleRoot(projectRoot), { recursive: true });
-  mkdirSync(getLifecycleBackupRoot(projectRoot), { recursive: true });
-  mkdirSync(getLifecycleArchiveRoot(projectRoot), { recursive: true });
-  mkdirSync(getLifecycleReportRoot(projectRoot), { recursive: true });
+interface LifecycleOutputRoots {
+  projectRoot: string;
+  displayProjectRoot: string;
+  augmentRoot: string;
+  lifecycleRoot: string;
+  backupRoot: string;
+  archiveRoot: string;
+  reportRoot: string;
+}
+
+function validateLifecycleOutputPath(
+  projectRoot: string,
+  displayProjectRoot: string,
+  relativePath: string,
+  expectedType: 'file' | 'directory',
+  allowMissing: boolean
+): string {
+  const targetPath = path.resolve(projectRoot, relativePath);
+  if (!isStrictlyWithinPath(projectRoot, targetPath)) {
+    throw new LifecycleOutputPathError(path.join(displayProjectRoot, relativePath));
+  }
+
+  const segments = path.relative(projectRoot, targetPath).split(path.sep).filter(Boolean);
+  let currentPath = projectRoot;
+  for (let index = 0; index < segments.length; index += 1) {
+    currentPath = path.join(currentPath, segments[index]);
+    const isTarget = index === segments.length - 1;
+    let stats: ReturnType<typeof lstatSync>;
+    try {
+      stats = lstatSync(currentPath);
+    } catch (error) {
+      if (allowMissing && isMissingPathError(error)) {
+        return targetPath;
+      }
+      throw new LifecycleOutputPathError(path.join(displayProjectRoot, relativePath));
+    }
+
+    if (
+      stats.isSymbolicLink() ||
+      (isTarget
+        ? expectedType === 'directory'
+          ? !stats.isDirectory()
+          : !stats.isFile()
+        : !stats.isDirectory())
+    ) {
+      throw new LifecycleOutputPathError(path.join(displayProjectRoot, relativePath));
+    }
+
+    try {
+      const resolvedPath = realpathSync(currentPath);
+      if (!isStrictlyWithinPath(projectRoot, resolvedPath)) {
+        throw new Error('Lifecycle output path escapes the project');
+      }
+      currentPath = resolvedPath;
+    } catch {
+      throw new LifecycleOutputPathError(path.join(displayProjectRoot, relativePath));
+    }
+  }
+
+  return targetPath;
+}
+
+function resolveLifecycleOutputRoots(projectRoot: string): LifecycleOutputRoots {
+  const displayProjectRoot = path.resolve(projectRoot);
+  let resolvedProjectRoot: string;
+  try {
+    resolvedProjectRoot = realpathSync(projectRoot);
+    if (!fs.statSync(resolvedProjectRoot).isDirectory()) {
+      throw new Error('Selected project root is not a directory');
+    }
+  } catch {
+    throw new LifecycleOutputPathError(displayProjectRoot);
+  }
+
+  const roots: LifecycleOutputRoots = {
+    projectRoot: resolvedProjectRoot,
+    displayProjectRoot,
+    augmentRoot: path.join(resolvedProjectRoot, '.augment'),
+    lifecycleRoot: path.join(resolvedProjectRoot, '.augment', LIFECYCLE_ROOT_DIR),
+    backupRoot: path.join(resolvedProjectRoot, '.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_BACKUP_DIR),
+    archiveRoot: path.join(resolvedProjectRoot, '.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_ARCHIVE_DIR),
+    reportRoot: path.join(resolvedProjectRoot, '.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_REPORT_DIR),
+  };
+
+  for (const relativePath of [
+    '.augment',
+    path.join('.augment', LIFECYCLE_ROOT_DIR),
+    path.join('.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_BACKUP_DIR),
+    path.join('.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_ARCHIVE_DIR),
+    path.join('.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_REPORT_DIR),
+  ]) {
+    validateLifecycleOutputPath(resolvedProjectRoot, displayProjectRoot, relativePath, 'directory', true);
+  }
+  validateLifecycleOutputPath(
+    resolvedProjectRoot,
+    displayProjectRoot,
+    path.join('.augment', LIFECYCLE_ARTIFACT_FILE),
+    'file',
+    true
+  );
+
+  return roots;
+}
+
+function ensureLifecycleDirectory(roots: LifecycleOutputRoots, relativePath: string): string {
+  const segments = relativePath.split(path.sep).filter(Boolean);
+  let currentRelativePath = '';
+  let currentPath = roots.projectRoot;
+  for (const segment of segments) {
+    currentRelativePath = currentRelativePath ? path.join(currentRelativePath, segment) : segment;
+    currentPath = path.join(currentPath, segment);
+    validateLifecycleOutputPath(
+      roots.projectRoot,
+      roots.displayProjectRoot,
+      currentRelativePath,
+      'directory',
+      true
+    );
+    try {
+      mkdirSync(currentPath);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'EEXIST') {
+        throw new LifecycleOutputPathError(path.join(roots.displayProjectRoot, currentRelativePath));
+      }
+    }
+    validateLifecycleOutputPath(
+      roots.projectRoot,
+      roots.displayProjectRoot,
+      currentRelativePath,
+      'directory',
+      false
+    );
+  }
+  return currentPath;
+}
+
+function ensureLifecycleDirectories(projectRoot: string): LifecycleOutputRoots {
+  const roots = resolveLifecycleOutputRoots(projectRoot);
+  for (const relativePath of [
+    '.augment',
+    path.join('.augment', LIFECYCLE_ROOT_DIR),
+    path.join('.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_BACKUP_DIR),
+    path.join('.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_ARCHIVE_DIR),
+    path.join('.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_REPORT_DIR),
+  ]) {
+    ensureLifecycleDirectory(roots, relativePath);
+  }
+  return roots;
 }
 
 function stableClone<T>(value: T): T {
@@ -156,10 +308,38 @@ function safeReadJson(filePath: string): any | null {
   }
 }
 
-function writeJsonAtomic(filePath: string, data: unknown): void {
-  const tempPath = `${filePath}.tmp`;
-  writeFileSync(tempPath, `${JSON.stringify(data, null, 2)}\n`, 'utf-8');
-  renameSync(tempPath, filePath);
+function writeJsonAtomic(filePath: string, data: unknown, validateOutput?: () => void): void {
+  const tempPath = `${filePath}.${randomUUID()}.tmp`;
+  let tempCreated = false;
+  let tempDescriptor: number | undefined;
+  try {
+    validateOutput?.();
+    tempDescriptor = openSync(tempPath, 'wx');
+    tempCreated = true;
+    writeFileSync(tempDescriptor, `${JSON.stringify(data, null, 2)}\n`, 'utf-8');
+    closeSync(tempDescriptor);
+    tempDescriptor = undefined;
+    validateOutput?.();
+    renameSync(tempPath, filePath);
+    tempCreated = false;
+  } catch (error) {
+    if (tempDescriptor !== undefined) {
+      try {
+        closeSync(tempDescriptor);
+      } catch {
+        // Preserve the original filesystem error.
+      }
+    }
+    if (tempCreated) {
+      try {
+        validateOutput?.();
+        unlinkSync(tempPath);
+      } catch {
+        // Leave an untrusted-path temporary file alone if the output root changed.
+      }
+    }
+    throw error;
+  }
 }
 
 function normalizeLinkedModuleRecord(entry: unknown): LinkedModuleRecord {
@@ -1313,8 +1493,16 @@ export function writeLifecycleArtifact(
   artifact: LifecycleArtifact,
   options: { allowOverwriteInvalidArtifact?: boolean } = {}
 ): LifecycleArtifact {
-  ensureLifecycleDirectories(projectRoot);
-  const artifactPath = getLifecycleArtifactPath(projectRoot);
+  const roots = ensureLifecycleDirectories(projectRoot);
+  const artifactRelativePath = path.join('.augment', LIFECYCLE_ARTIFACT_FILE);
+  const artifactPath = path.join(roots.augmentRoot, LIFECYCLE_ARTIFACT_FILE);
+  validateLifecycleOutputPath(
+    roots.projectRoot,
+    roots.displayProjectRoot,
+    artifactRelativePath,
+    'file',
+    true
+  );
   if (existsSync(artifactPath) && !options.allowOverwriteInvalidArtifact) {
     const inspection = inspectLifecycleArtifact(projectRoot);
     if (inspection.exists && !inspection.valid) {
@@ -1323,7 +1511,15 @@ export function writeLifecycleArtifact(
       );
     }
   }
-  writeJsonAtomic(artifactPath, artifact);
+  writeJsonAtomic(artifactPath, artifact, () => {
+    validateLifecycleOutputPath(
+      roots.projectRoot,
+      roots.displayProjectRoot,
+      artifactRelativePath,
+      'file',
+      true
+    );
+  });
   return artifact;
 }
 
@@ -1410,10 +1606,29 @@ export function createLifecycleBackup(
   projectRoot: string,
   reason: string
 ): LifecycleBackup {
-  ensureLifecycleDirectories(projectRoot);
+  const roots = ensureLifecycleDirectories(projectRoot);
   const backupId = nowIso().replace(/[:.]/g, '-');
-  const backupDir = path.join(getLifecycleBackupRoot(projectRoot), backupId);
-  mkdirSync(backupDir, { recursive: true });
+  const backupRelativePath = path.join('.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_BACKUP_DIR, backupId);
+  const backupDir = path.join(roots.backupRoot, backupId);
+  validateLifecycleOutputPath(
+    roots.projectRoot,
+    roots.displayProjectRoot,
+    backupRelativePath,
+    'directory',
+    true
+  );
+  try {
+    mkdirSync(backupDir);
+  } catch {
+    throw new LifecycleOutputPathError(path.join(roots.displayProjectRoot, backupRelativePath));
+  }
+  validateLifecycleOutputPath(
+    roots.projectRoot,
+    roots.displayProjectRoot,
+    backupRelativePath,
+    'directory',
+    false
+  );
 
   const files: LifecycleBackupFile[] = [];
   const candidates = [
@@ -1424,14 +1639,37 @@ export function createLifecycleBackup(
   ];
 
   for (const relativePath of candidates) {
-    const sourcePath = path.join(projectRoot, relativePath);
+    const sourcePath = path.join(roots.projectRoot, relativePath);
     if (!existsSync(sourcePath)) {
       continue;
     }
 
     const targetPath = path.join(backupDir, relativePath);
-    mkdirSync(path.dirname(targetPath), { recursive: true });
-    copyFileSync(sourcePath, targetPath);
+    const targetDirectoryRelativePath = path.relative(roots.projectRoot, path.dirname(targetPath));
+    ensureLifecycleDirectory(roots, targetDirectoryRelativePath);
+    const targetRelativePath = path.relative(roots.projectRoot, targetPath);
+    validateLifecycleOutputPath(
+      roots.projectRoot,
+      roots.displayProjectRoot,
+      path.join('.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_BACKUP_DIR),
+      'directory',
+      false
+    );
+    validateLifecycleOutputPath(
+      roots.projectRoot,
+      roots.displayProjectRoot,
+      targetRelativePath,
+      'file',
+      true
+    );
+    copyFileSync(sourcePath, targetPath, fsConstants.COPYFILE_EXCL);
+    validateLifecycleOutputPath(
+      roots.projectRoot,
+      roots.displayProjectRoot,
+      targetRelativePath,
+      'file',
+      false
+    );
     files.push({
       path: relativePath,
       checksum: checksumFile(targetPath),
@@ -1447,7 +1685,30 @@ export function createLifecycleBackup(
     files,
   };
 
-  writeJsonAtomic(path.join(backupDir, 'manifest.json'), { ...backup, path: backupId });
+  const manifestRelativePath = path.join(backupRelativePath, 'manifest.json');
+  writeJsonAtomic(path.join(backupDir, 'manifest.json'), { ...backup, path: backupId }, () => {
+    validateLifecycleOutputPath(
+      roots.projectRoot,
+      roots.displayProjectRoot,
+      path.join('.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_BACKUP_DIR),
+      'directory',
+      false
+    );
+    validateLifecycleOutputPath(
+      roots.projectRoot,
+      roots.displayProjectRoot,
+      backupRelativePath,
+      'directory',
+      false
+    );
+    validateLifecycleOutputPath(
+      roots.projectRoot,
+      roots.displayProjectRoot,
+      manifestRelativePath,
+      'file',
+      true
+    );
+  });
   return backup;
 }
 
@@ -1696,14 +1957,51 @@ export async function createAiPromptsArchive(
   reason: string
 ): Promise<LifecycleArchive> {
   const resolvedPromptsDir = resolveAiPromptsArchiveSource(projectRoot);
+  let roots: LifecycleOutputRoots;
+  try {
+    roots = resolveLifecycleOutputRoots(projectRoot);
+  } catch (error) {
+    if (error instanceof LifecycleOutputPathError) {
+      throw new LifecycleArchiveError(error.message);
+    }
+    throw error;
+  }
   const archiveId = nowIso().replace(/[:.]/g, '-');
-  const archivePath = path.join(getLifecycleArchiveRoot(projectRoot), `${archiveId}.zip`);
+  const archiveRelativePath = path.join('.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_ARCHIVE_DIR, `${archiveId}.zip`);
+  const archivePath = path.join(roots.archiveRoot, `${archiveId}.zip`);
   let archiveResult: ZipArchiveResult;
   try {
     archiveResult = await createZipArchiveFromDirectory(resolvedPromptsDir, archivePath, {
       rootFolder: AI_PROMPTS_DIR,
+      createOutputDirectory: false,
+      prepareOutputDirectory: () => {
+        const preparedRoots = ensureLifecycleDirectories(projectRoot);
+        if (!sameNormalizedPath(preparedRoots.projectRoot, roots.projectRoot)) {
+          throw new LifecycleOutputPathError(roots.displayProjectRoot);
+        }
+        roots = preparedRoots;
+      },
+      validateOutputDirectory: () => {
+        validateLifecycleOutputPath(
+          roots.projectRoot,
+          roots.displayProjectRoot,
+          path.join('.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_ARCHIVE_DIR),
+          'directory',
+          false
+        );
+        validateLifecycleOutputPath(
+          roots.projectRoot,
+          roots.displayProjectRoot,
+          archiveRelativePath,
+          'file',
+          true
+        );
+      },
     });
   } catch (error) {
+    if (error instanceof LifecycleOutputPathError) {
+      throw new LifecycleArchiveError(error.message);
+    }
     if (error instanceof ZipArchiveCreationLimitError) {
       throw new LifecycleArchiveError(
         `Could not create the ai-prompts archive from ${path.join(projectRoot, AI_PROMPTS_DIR)} because it exceeds ` +
@@ -1896,12 +2194,30 @@ export function writeLifecycleReportFile(
   snapshot: LifecycleSnapshot,
   outputPath?: string
 ): string {
-  ensureLifecycleDirectories(projectRoot);
+  const roots = ensureLifecycleDirectories(projectRoot);
   const reportId = nowIso().replace(/[:.]/g, '-');
   const reportPath = outputPath
     ? path.resolve(projectRoot, outputPath)
-    : path.join(getLifecycleReportRoot(projectRoot), `${reportId}.json`);
-  writeJsonAtomic(reportPath, exportLifecycleReport(snapshot));
+    : path.join(roots.reportRoot, `${reportId}.json`);
+  const reportRelativePath = path.join('.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_REPORT_DIR, `${reportId}.json`);
+  writeJsonAtomic(reportPath, exportLifecycleReport(snapshot), outputPath
+    ? undefined
+    : () => {
+        validateLifecycleOutputPath(
+          roots.projectRoot,
+          roots.displayProjectRoot,
+          path.join('.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_REPORT_DIR),
+          'directory',
+          false
+        );
+        validateLifecycleOutputPath(
+          roots.projectRoot,
+          roots.displayProjectRoot,
+          reportRelativePath,
+          'file',
+          true
+        );
+      });
   return reportPath;
 }
 

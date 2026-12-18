@@ -14,6 +14,12 @@ export interface ZipArchiveEntry {
 
 export interface ZipArchiveOptions {
   rootFolder?: string;
+  /** Prepare the output directory after source preflight and before archive output begins. */
+  prepareOutputDirectory?: () => void | Promise<void>;
+  /** Validate the output directory immediately before creating or publishing archive files. */
+  validateOutputDirectory?: () => void;
+  /** Skip recursive output-directory creation when a caller has already created it safely. */
+  createOutputDirectory?: boolean;
 }
 
 export interface ZipArchiveCreateLimits {
@@ -456,7 +462,8 @@ async function writeArchiveEntry(
   archiveWriter: ZipArchiveByteWriter,
   centralWriter: ZipArchiveByteWriter,
   totalBytes: ArchiveByteCounter,
-  compressedTempPath: string
+  compressedTempPath: string,
+  validateOutputDirectory?: () => void
 ): Promise<void> {
   const fileName = Buffer.from(entry.normalizedPath, 'utf8');
   const modified = toDosDateTime(entry.modifiedAt ?? new Date());
@@ -467,6 +474,7 @@ async function writeArchiveEntry(
   const crcCounter = createEntryCrcCounter(totalBytes);
   let compressedStream: Writable | undefined;
   try {
+    validateOutputDirectory?.();
     compressedStream = createArchiveFileStream(compressedTempPath);
     const compressedWriter = new ZipArchiveByteWriter(compressedStream);
     await pipeline(
@@ -513,7 +521,12 @@ async function writeArchiveEntry(
     await removeTemporaryFile(compressedTempPath);
   } finally {
     await discardWritable(compressedStream);
-    await removeTemporaryFile(compressedTempPath).catch(() => undefined);
+    try {
+      validateOutputDirectory?.();
+      await removeTemporaryFile(compressedTempPath);
+    } catch {
+      // Do not clean up through a destination whose path became unsafe.
+    }
   }
 }
 
@@ -538,7 +551,8 @@ function createArchiveFileStream(filePath: string): Writable {
 
 async function writeZipArchive(
   entries: readonly InternalArchiveEntry[],
-  outputPath: string
+  outputPath: string,
+  options: Pick<ZipArchiveOptions, 'prepareOutputDirectory' | 'validateOutputDirectory' | 'createOutputDirectory'> = {}
 ): Promise<ZipArchiveResult> {
   if (entries.length === 0) {
     throw new Error('Cannot create an archive with no entries');
@@ -557,9 +571,16 @@ async function writeZipArchive(
   let centralStream: Writable | undefined;
   let published = false;
 
-  await fs.promises.mkdir(outputDirectory, { recursive: true });
+  await options.prepareOutputDirectory?.();
+  options.validateOutputDirectory?.();
+  if (options.createOutputDirectory !== false) {
+    await fs.promises.mkdir(outputDirectory, { recursive: true });
+  }
+  options.validateOutputDirectory?.();
   try {
+    options.validateOutputDirectory?.();
     archiveStream = createArchiveFileStream(archiveTempPath);
+    options.validateOutputDirectory?.();
     centralStream = createArchiveFileStream(centralTempPath);
     const archiveWriter = new ZipArchiveByteWriter(
       archiveStream,
@@ -570,7 +591,14 @@ async function writeZipArchive(
     const totalBytes: ArchiveByteCounter = { total: 0 };
 
     for (const entry of entries) {
-      await writeArchiveEntry(entry, archiveWriter, centralWriter, totalBytes, compressedTempPath);
+      await writeArchiveEntry(
+        entry,
+        archiveWriter,
+        centralWriter,
+        totalBytes,
+        compressedTempPath,
+        options.validateOutputDirectory
+      );
     }
 
     await finishWritable(centralStream);
@@ -593,7 +621,9 @@ async function writeZipArchive(
 
     await finishWritable(archiveStream);
     const checksum = archiveHash.digest('hex');
+    options.validateOutputDirectory?.();
     await removeTemporaryFile(centralTempPath);
+    options.validateOutputDirectory?.();
     await fs.promises.rename(archiveTempPath, outputPath);
     published = true;
 
@@ -606,17 +636,27 @@ async function writeZipArchive(
     await discardWritable(archiveStream);
     await discardWritable(centralStream);
     if (!published) {
-      await removeTemporaryFile(archiveTempPath).catch(() => undefined);
+      try {
+        options.validateOutputDirectory?.();
+        await removeTemporaryFile(archiveTempPath);
+      } catch {
+        // Do not clean up through a destination whose path became unsafe.
+      }
     }
-    await removeTemporaryFile(centralTempPath).catch(() => undefined);
-    await removeTemporaryFile(compressedTempPath).catch(() => undefined);
+    try {
+      options.validateOutputDirectory?.();
+      await removeTemporaryFile(centralTempPath);
+      await removeTemporaryFile(compressedTempPath);
+    } catch {
+      // Do not clean up through a destination whose path became unsafe.
+    }
   }
 }
 
 export async function createZipArchiveFromEntries(
   entries: readonly ZipArchiveEntry[],
   outputPath: string,
-  _options: ZipArchiveOptions = {}
+  options: ZipArchiveOptions = {}
 ): Promise<ZipArchiveResult> {
   if (entries.length === 0) {
     throw new Error('Cannot create an archive with no entries');
@@ -649,7 +689,7 @@ export async function createZipArchiveFromEntries(
     };
   });
 
-  return writeZipArchive(normalizedEntries, outputPath);
+  return writeZipArchive(normalizedEntries, outputPath, options);
 }
 
 export async function createZipArchiveFromDirectory(
@@ -663,7 +703,7 @@ export async function createZipArchiveFromDirectory(
 
   const rootFolder = options.rootFolder ?? path.basename(path.resolve(sourceDir));
   const entries = await readArchiveEntries(sourceDir, rootFolder);
-  return writeZipArchive(entries, outputPath);
+  return writeZipArchive(entries, outputPath, options);
 }
 
 function resolveZipExtractLimits(override: Partial<ZipExtractLimits> = {}): ZipExtractLimits {

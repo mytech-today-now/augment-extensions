@@ -7,6 +7,7 @@ import { discoverModules, compareSemanticVersions, findModule } from './module-s
 import {
   loadExtensionsConfig,
   withExtensionsConfigTransaction,
+  writeExtensionsConfigContentsAtomically,
   type ExtensionsConfig,
   type LinkedModuleRecord
 } from './extensions-config';
@@ -35,6 +36,7 @@ import {
 const LIFECYCLE_SCHEMA_VERSION = 1;
 const LIFECYCLE_ROOT_DIR = 'lifecycle';
 const LIFECYCLE_BACKUP_DIR = 'backups';
+const LIFECYCLE_RESTORE_RECOVERY_DIR = 'restore-recovery';
 const LIFECYCLE_ARCHIVE_DIR = 'archives';
 const LIFECYCLE_REPORT_DIR = 'reports';
 const LIFECYCLE_ARTIFACT_FILE = 'lifecycle.json';
@@ -94,6 +96,37 @@ export class LifecycleBackupError extends Error {
       `Lifecycle backup ${outcome}: ${field}. Inspect .augment/lifecycle/backups and retain a verified backup for manual recovery into a new directory.`
     );
     this.name = 'LifecycleBackupError';
+  }
+}
+
+export class LifecycleBackupPartialRecoveryError extends Error {
+  readonly recoveryPath: string;
+  readonly affectedPaths: string[];
+
+  constructor(recoveryPath: string, affectedPaths: string[]) {
+    super(
+      `Lifecycle backup restore failed with partial recovery for ${affectedPaths.join(', ')}. ` +
+        `Durable pre-restore files are retained at ${recoveryPath}. Inspect that recovery directory and manually recover its files.`
+    );
+    this.name = 'LifecycleBackupPartialRecoveryError';
+    this.recoveryPath = recoveryPath;
+    this.affectedPaths = affectedPaths;
+  }
+}
+
+export class LifecycleBackupRecoveryCleanupError extends Error {
+  readonly recoveryPath: string;
+
+  constructor(
+    recoveryPath: string,
+    outcome: 'failed but returned all targets to their pre-restore state' | 'committed all backup files'
+  ) {
+    super(
+      `Lifecycle backup restore ${outcome}, but recovery files could not be removed: ${recoveryPath}. ` +
+        'Inspect and remove that exact recovery directory after confirming the project state.'
+    );
+    this.name = 'LifecycleBackupRecoveryCleanupError';
+    this.recoveryPath = recoveryPath;
   }
 }
 
@@ -771,6 +804,24 @@ interface StagedLifecycleBackupFile extends LifecycleBackupFile {
   targetPath: string;
   contents: Buffer;
   mode: number;
+}
+
+interface LifecycleRecoveryEntry {
+  path: string;
+  field: string;
+  targetPath: string;
+  exists: boolean;
+  mode?: number;
+  size?: number;
+  checksum?: string;
+  recoveryFilePath?: string;
+  recoveryFileRelativePath?: string;
+}
+
+interface LifecycleRecoveryMaterial {
+  relativeDirectoryPath: string;
+  createdRecoveryRoot: boolean;
+  entries: LifecycleRecoveryEntry[];
 }
 
 function isStrictlyWithinPath(rootPath: string, candidatePath: string): boolean {
@@ -1846,22 +1897,348 @@ function writeStagedLifecycleFile(
   }
 }
 
+function writeDurableRecoveryFile(filePath: string, contents: Buffer): void {
+  let descriptor: number | undefined;
+  try {
+    descriptor = openSync(filePath, 'wx', 0o600);
+    writeFileSync(descriptor, contents);
+    fs.fsyncSync(descriptor);
+  } catch (error) {
+    if (descriptor !== undefined) {
+      try {
+        closeSync(descriptor);
+      } catch {
+        // Keep the original recovery-write failure.
+      }
+    }
+    throw error;
+  }
+  closeSync(descriptor!);
+}
+
+function syncLifecycleRecoveryDirectories(projectRoot: string, recoveryDirectory: string): void {
+  // Node cannot reliably open directories for flushing on Windows. Recovery file
+  // contents are still fsynced there; supported platforms also flush directory entries.
+  if (process.platform === 'win32') return;
+
+  let currentPath = recoveryDirectory;
+  while (currentPath === projectRoot || isStrictlyWithinPath(projectRoot, currentPath)) {
+    const descriptor = openSync(currentPath, fsConstants.O_RDONLY);
+    try {
+      fs.fsyncSync(descriptor);
+    } finally {
+      closeSync(descriptor);
+    }
+    if (currentPath === projectRoot) return;
+    currentPath = path.dirname(currentPath);
+  }
+  throw new Error('Lifecycle recovery directory escaped the project root');
+}
+
+function removeLifecycleRecoveryDirectory(
+  roots: LifecycleOutputRoots,
+  relativeDirectoryPath: string
+): void {
+  const directoryPath = path.join(roots.projectRoot, relativeDirectoryPath);
+  validateLifecycleOutputPath(
+    roots.projectRoot,
+    roots.displayProjectRoot,
+    relativeDirectoryPath,
+    'directory',
+    true
+  );
+  let stats: ReturnType<typeof lstatSync>;
+  try {
+    stats = lstatSync(directoryPath);
+  } catch (error) {
+    if (isMissingPathError(error)) return;
+    throw error;
+  }
+  if (stats.isSymbolicLink() || !stats.isDirectory()) {
+    throw new LifecycleOutputPathError(path.join(roots.displayProjectRoot, relativeDirectoryPath));
+  }
+  rmSync(directoryPath, { recursive: true });
+}
+
+function removeEmptyLifecycleRecoveryRoot(roots: LifecycleOutputRoots, wasCreated: boolean): void {
+  if (!wasCreated) return;
+  const relativePath = path.join('.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_RESTORE_RECOVERY_DIR);
+  const rootPath = path.join(roots.projectRoot, relativePath);
+  try {
+    validateLifecycleOutputPath(roots.projectRoot, roots.displayProjectRoot, relativePath, 'directory', true);
+    const stats = lstatSync(rootPath);
+    if (stats.isSymbolicLink() || !stats.isDirectory()) {
+      return;
+    }
+    fs.rmdirSync(rootPath);
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (isMissingPathError(error) || code === 'ENOTEMPTY' || code === 'EEXIST') return;
+    // The operation directory has already been removed; leaving an empty parent is harmless.
+  }
+}
+
+function removeLifecycleRecoveryMaterial(
+  roots: LifecycleOutputRoots,
+  recovery: LifecycleRecoveryMaterial
+): void {
+  removeLifecycleRecoveryDirectory(roots, recovery.relativeDirectoryPath);
+  removeEmptyLifecycleRecoveryRoot(roots, recovery.createdRecoveryRoot);
+}
+
+function createLifecycleRecoveryMaterial(
+  roots: LifecycleOutputRoots,
+  stagedFiles: StagedLifecycleBackupFile[]
+): LifecycleRecoveryMaterial {
+  const recoveryRootRelativePath = path.join('.augment', LIFECYCLE_ROOT_DIR, LIFECYCLE_RESTORE_RECOVERY_DIR);
+  let createdRecoveryRoot = false;
+  let operationDirectoryCreated = false;
+  const relativeDirectoryPath = path.join(recoveryRootRelativePath, randomUUID());
+  const directoryPath = path.join(roots.projectRoot, relativeDirectoryPath);
+
+  try {
+    try {
+      lstatSync(path.join(roots.projectRoot, recoveryRootRelativePath));
+    } catch (error) {
+      if (isMissingPathError(error)) createdRecoveryRoot = true;
+      else throw error;
+    }
+    ensureLifecycleDirectory(roots, recoveryRootRelativePath);
+    validateLifecycleOutputPath(
+      roots.projectRoot,
+      roots.displayProjectRoot,
+      relativeDirectoryPath,
+      'directory',
+      true
+    );
+    mkdirSync(directoryPath);
+    operationDirectoryCreated = true;
+    validateLifecycleOutputPath(
+      roots.projectRoot,
+      roots.displayProjectRoot,
+      relativeDirectoryPath,
+      'directory',
+      false
+    );
+
+    const entries: LifecycleRecoveryEntry[] = [];
+    for (const [index, file] of stagedFiles.entries()) {
+      const field = `files[${index}].path`;
+      const targetPath = validatePathComponents(roots.projectRoot, file.path, field, true);
+      let targetStats: ReturnType<typeof lstatSync>;
+      try {
+        targetStats = lstatSync(targetPath);
+      } catch (error) {
+        if (isMissingPathError(error)) {
+          entries.push({ path: file.path, field, targetPath, exists: false });
+          continue;
+        }
+        throw new LifecycleBackupError(field, 'restore failed for validated file');
+      }
+      if (targetStats.isSymbolicLink() || !targetStats.isFile()) {
+        throw new LifecycleBackupError(field);
+      }
+
+      let contents: Buffer;
+      try {
+        contents = readFileSync(targetPath);
+      } catch {
+        throw new LifecycleBackupError(field, 'restore failed for validated file');
+      }
+      const recoveryFileRelativePath = path.join(relativeDirectoryPath, `${index}.bin`);
+      const recoveryFilePath = path.join(roots.projectRoot, recoveryFileRelativePath);
+      validateLifecycleOutputPath(
+        roots.projectRoot,
+        roots.displayProjectRoot,
+        recoveryFileRelativePath,
+        'file',
+        true
+      );
+      writeDurableRecoveryFile(recoveryFilePath, contents);
+      validateLifecycleOutputPath(
+        roots.projectRoot,
+        roots.displayProjectRoot,
+        recoveryFileRelativePath,
+        'file',
+        false
+      );
+      entries.push({
+        path: file.path,
+        field,
+        targetPath,
+        exists: true,
+        mode: targetStats.mode & 0o777,
+        size: contents.length,
+        checksum: createHash('sha256').update(contents).digest('hex'),
+        recoveryFilePath,
+        recoveryFileRelativePath,
+      });
+    }
+
+    const manifestPathRelative = path.join(relativeDirectoryPath, 'manifest.json');
+    const manifestPath = path.join(roots.projectRoot, manifestPathRelative);
+    const manifest = {
+      schemaVersion: 1,
+      createdAt: nowIso(),
+      files: entries.map((entry) => ({
+        path: entry.path,
+        exists: entry.exists,
+        ...(entry.exists
+          ? {
+              mode: entry.mode,
+              size: entry.size,
+              checksum: entry.checksum,
+              recoveryFile: entry.recoveryFileRelativePath,
+            }
+          : {}),
+      })),
+    };
+    validateLifecycleOutputPath(
+      roots.projectRoot,
+      roots.displayProjectRoot,
+      manifestPathRelative,
+      'file',
+      true
+    );
+    writeDurableRecoveryFile(manifestPath, Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`));
+    validateLifecycleOutputPath(
+      roots.projectRoot,
+      roots.displayProjectRoot,
+      manifestPathRelative,
+      'file',
+      false
+    );
+    syncLifecycleRecoveryDirectories(roots.projectRoot, directoryPath);
+    return { relativeDirectoryPath, createdRecoveryRoot, entries };
+  } catch (error) {
+    if (operationDirectoryCreated) {
+      try {
+        removeLifecycleRecoveryDirectory(roots, relativeDirectoryPath);
+      } catch {
+        // Do not mutate project targets if recovery preparation was incomplete.
+      }
+    }
+    try {
+      removeEmptyLifecycleRecoveryRoot(roots, createdRecoveryRoot);
+    } catch {
+      // Preserve the preparation error; no project target has been changed.
+    }
+    if (error instanceof LifecycleBackupError || error instanceof LifecycleOutputPathError) throw error;
+    throw new LifecycleBackupError('pre-restore recovery material', 'restore failed for validated file');
+  }
+}
+
+function restoreLifecycleRecoveryEntry(
+  roots: LifecycleOutputRoots,
+  entry: LifecycleRecoveryEntry
+): void {
+  const targetPath = validatePathComponents(roots.projectRoot, entry.path, entry.field, true);
+  if (!entry.exists) {
+    let targetStats: ReturnType<typeof lstatSync>;
+    try {
+      targetStats = lstatSync(targetPath);
+    } catch (error) {
+      if (isMissingPathError(error)) return;
+      throw error;
+    }
+    if (targetStats.isSymbolicLink() || !targetStats.isFile()) {
+      throw new LifecycleBackupError(entry.field);
+    }
+    unlinkSync(targetPath);
+    return;
+  }
+
+  const recoveryFileRelativePath = entry.recoveryFileRelativePath!;
+  validateLifecycleOutputPath(
+    roots.projectRoot,
+    roots.displayProjectRoot,
+    recoveryFileRelativePath,
+    'file',
+    false
+  );
+  const recoveryStats = lstatSync(entry.recoveryFilePath!);
+  if (recoveryStats.isSymbolicLink() || !recoveryStats.isFile()) {
+    throw new LifecycleBackupError(entry.field);
+  }
+  const contents = readFileSync(entry.recoveryFilePath!);
+  const checksum = createHash('sha256').update(contents).digest('hex');
+  if (contents.length !== entry.size || checksum !== entry.checksum) {
+    throw new LifecycleBackupError(entry.field);
+  }
+
+  if (entry.path === AUGMENT_CONFIG_PATH) {
+    validatePathComponents(roots.projectRoot, entry.path, entry.field, true);
+    writeExtensionsConfigContentsAtomically(entry.targetPath, contents.toString('utf-8'), entry.mode);
+    return;
+  }
+
+  writeStagedLifecycleFile(
+    {
+      path: entry.path,
+      targetPath,
+      contents,
+      mode: entry.mode!,
+      size: entry.size!,
+      checksum: entry.checksum!,
+    },
+    roots.projectRoot,
+    entry.field
+  );
+}
+
 export function restoreLifecycleBackup(
   projectRoot: string,
   backup: LifecycleBackup
 ): LifecycleBackup {
   const staged = stageLifecycleBackup(projectRoot, backup);
   return withExtensionsConfigTransaction(staged.roots.projectRoot, (transaction) => {
-    for (const [index, file] of staged.files.entries()) {
-      const field = `files[${index}].path`;
-      validatePathComponents(staged.roots.projectRoot, file.path, field, true);
-      if (file.path === AUGMENT_CONFIG_PATH) {
-        transaction.replaceContents(file.contents.toString('utf-8'));
-      } else {
-        writeStagedLifecycleFile(file, staged.roots.projectRoot, field);
+    const recoveryRoots = resolveLifecycleOutputRoots(staged.roots.projectRoot);
+    const recovery = createLifecycleRecoveryMaterial(recoveryRoots, staged.files);
+    const committedEntries: LifecycleRecoveryEntry[] = [];
+    let failedIndex = 0;
+    try {
+      for (const [index, file] of staged.files.entries()) {
+        failedIndex = index;
+        const field = `files[${index}].path`;
+        validatePathComponents(staged.roots.projectRoot, file.path, field, true);
+        if (file.path === AUGMENT_CONFIG_PATH) {
+          transaction.replaceContents(file.contents.toString('utf-8'));
+        } else {
+          writeStagedLifecycleFile(file, staged.roots.projectRoot, field);
+        }
+        committedEntries.push(recovery.entries[index]);
       }
+    } catch {
+      const compensationFailures: string[] = [];
+      for (const entry of committedEntries.slice().reverse()) {
+        try {
+          restoreLifecycleRecoveryEntry(recoveryRoots, entry);
+        } catch {
+          compensationFailures.push(entry.path);
+        }
+      }
+      if (compensationFailures.length > 0) {
+        throw new LifecycleBackupPartialRecoveryError(
+          recovery.relativeDirectoryPath,
+          compensationFailures
+        );
+      }
+      try {
+        removeLifecycleRecoveryMaterial(recoveryRoots, recovery);
+      } catch {
+        throw new LifecycleBackupRecoveryCleanupError(
+          recovery.relativeDirectoryPath,
+          'failed but returned all targets to their pre-restore state'
+        );
+      }
+      throw new LifecycleBackupError(`files[${failedIndex}].path`, 'restore failed for validated file');
     }
 
+    try {
+      removeLifecycleRecoveryMaterial(recoveryRoots, recovery);
+    } catch {
+      throw new LifecycleBackupRecoveryCleanupError(recovery.relativeDirectoryPath, 'committed all backup files');
+    }
     return staged.backup;
   });
 }

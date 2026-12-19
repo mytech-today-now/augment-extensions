@@ -1,0 +1,5 @@
+schema: spec-driven
+created: 2026-12-18
+goal: Ensure a failed multi-file restore returns every target to its exact
+  pre-restore bytes and modes, or reports partial recovery while retaining
+  durable recovery copies.

@@ -16,12 +16,16 @@ import {
   getLatestLifecycleBackup,
   loadLifecycleArtifact,
   restoreLifecycleBackup,
+  LifecycleBackupPartialRecoveryError,
 } from '@cli/utils/lifecycle';
 import { DEFAULT_ZIP_CREATE_LIMITS, checksumFile, createZipArchiveFromEntries } from '@cli/utils/zip-archive';
 
 const lifecycleFsTestHooks = vi.hoisted(() => ({
   afterMkdir: null as null | ((pathValue: string) => void),
   afterOpendir: null as null | ((pathValue: string) => void),
+  beforeRename: null as null | ((sourcePath: string, destinationPath: string) => void),
+  beforeChmod: null as null | ((pathValue: string) => void),
+  beforeFsync: null as null | (() => void),
 }));
 
 vi.mock('fs', async (importOriginal) => {
@@ -42,8 +46,114 @@ vi.mock('fs', async (importOriginal) => {
       lifecycleFsTestHooks.afterMkdir?.(String(args[0]));
       return result;
     },
+    renameSync: (...args: Parameters<typeof actual.renameSync>) => {
+      lifecycleFsTestHooks.beforeRename?.(String(args[0]), String(args[1]));
+      return actual.renameSync(...args);
+    },
+    chmodSync: (...args: Parameters<typeof actual.chmodSync>) => {
+      lifecycleFsTestHooks.beforeChmod?.(String(args[0]));
+      return actual.chmodSync(...args);
+    },
+    fsyncSync: (...args: Parameters<typeof actual.fsyncSync>) => {
+      lifecycleFsTestHooks.beforeFsync?.();
+      return actual.fsyncSync(...args);
+    },
   };
 });
+
+type LifecycleTargetSnapshot = {
+  path: string;
+  exists: boolean;
+  contents?: Buffer;
+  mode?: number;
+};
+
+function snapshotLifecycleTargets(targetPaths: string[]): LifecycleTargetSnapshot[] {
+  return targetPaths.map((targetPath) => {
+    try {
+      const stats = fs.lstatSync(targetPath);
+      return {
+        path: targetPath,
+        exists: true,
+        contents: fs.readFileSync(targetPath),
+        mode: stats.mode & 0o777,
+      };
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+        return { path: targetPath, exists: false };
+      }
+      throw error;
+    }
+  });
+}
+
+function expectLifecycleTargetsMatch(snapshots: LifecycleTargetSnapshot[]): void {
+  for (const snapshot of snapshots) {
+    let stats: ReturnType<typeof fs.lstatSync> | undefined;
+    try {
+      stats = fs.lstatSync(snapshot.path);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+    }
+
+    expect(Boolean(stats), `${snapshot.path} existence`).toBe(snapshot.exists);
+    if (!snapshot.exists) continue;
+    expect(stats!.isFile(), `${snapshot.path} file type`).toBe(true);
+    expect(fs.readFileSync(snapshot.path).equals(snapshot.contents!), `${snapshot.path} contents`).toBe(true);
+    expect(stats!.mode & 0o777, `${snapshot.path} mode`).toBe(snapshot.mode);
+  }
+}
+
+async function createMultiFileRestoreFixture(project: Awaited<ReturnType<TestEnvironment['createProject']>>) {
+  const targetPaths = [
+    project.configPath,
+    join(project.path, '.augment', 'lifecycle.json'),
+    join(project.path, '.augment', 'COMMAND_HELP.md'),
+    join(project.path, '.vscode', 'extensions.json'),
+  ];
+  await mkdir(join(project.path, '.vscode'), { recursive: true });
+
+  for (const [index, targetPath] of targetPaths.entries()) {
+    const backupContents = index === 0
+      ? Buffer.from(JSON.stringify({ version: '1.0.0', modules: [], source: 'backup' }, null, 2))
+      : Buffer.from(`backup version ${index}: ${path.relative(project.path, targetPath)}\n`);
+    await writeFile(targetPath, backupContents);
+    fs.chmodSync(targetPath, [0o640, 0o600, 0o644, 0o600][index]);
+  }
+
+  const backup = createLifecycleBackup(project.path, 'multi-file restore transaction test');
+  for (const [index, targetPath] of targetPaths.entries()) {
+    const currentContents = index === 0
+      ? Buffer.from(JSON.stringify({ version: '1.0.0', modules: [], source: 'pre-restore' }, null, 2))
+      : Buffer.from(`pre-restore version ${index}: ${path.relative(project.path, targetPath)}\n`);
+    await writeFile(targetPath, currentContents);
+    fs.chmodSync(targetPath, [0o660, 0o640, 0o600, 0o644][index]);
+  }
+
+  const backupSnapshots = targetPaths.map((targetPath) => {
+    const backupFilePath = join(backup.path, path.relative(project.path, targetPath));
+    const stats = fs.lstatSync(backupFilePath);
+    return {
+      path: targetPath,
+      exists: true,
+      contents: fs.readFileSync(backupFilePath),
+      mode: stats.mode & 0o777,
+    };
+  });
+  const beforeRestore = snapshotLifecycleTargets(targetPaths);
+  const restoredSnapshots = backupSnapshots.map((snapshot, index) => ({
+    ...snapshot,
+    // The extensions-config transaction keeps the current config mode on success.
+    mode: index === 0 ? beforeRestore[0].mode : snapshot.mode,
+  }));
+
+  return {
+    backup,
+    targetPaths,
+    beforeRestore,
+    restoredSnapshots,
+  };
+}
 
 function makeValidArtifact(projectRoot: string, overrides: Record<string, unknown> = {}): Record<string, unknown> {
   const now = new Date().toISOString();
@@ -84,11 +194,17 @@ describe('lifecycle utilities', () => {
 
   beforeEach(async () => {
     originalCwd = process.cwd();
+    lifecycleFsTestHooks.beforeRename = null;
+    lifecycleFsTestHooks.beforeChmod = null;
+    lifecycleFsTestHooks.beforeFsync = null;
     testEnv = new TestEnvironment();
     await testEnv.setup();
   });
 
   afterEach(async () => {
+    lifecycleFsTestHooks.beforeRename = null;
+    lifecycleFsTestHooks.beforeChmod = null;
+    lifecycleFsTestHooks.beforeFsync = null;
     process.chdir(originalCwd);
     await testEnv.cleanup();
   });
@@ -578,6 +694,185 @@ describe('lifecycle utilities', () => {
     expect(loadLifecycleArtifact(project.path)).not.toBeNull();
   });
 
+  it('compensates when the second replacement fails', async () => {
+    const project = await testEnv.createProject({ name: 'backup-middle-write-failure-project' });
+    const { backup, targetPaths, beforeRestore } = await createMultiFileRestoreFixture(project);
+    const failedTarget = targetPaths[1];
+    const attemptedTargets: string[] = [];
+
+    lifecycleFsTestHooks.beforeRename = (_sourcePath, destinationPath) => {
+      if (targetPaths.includes(destinationPath)) attemptedTargets.push(destinationPath);
+      if (destinationPath === failedTarget) throw new Error('Injected second replacement failure');
+    };
+
+    try {
+      expect(() => restoreLifecycleBackup(project.path, backup)).toThrow();
+      expect(attemptedTargets).toEqual([targetPaths[0], failedTarget, targetPaths[0]]);
+      expectLifecycleTargetsMatch(beforeRestore);
+      expect(existsSync(join(project.path, '.augment', 'lifecycle', 'restore-recovery'))).toBe(false);
+    } finally {
+      lifecycleFsTestHooks.beforeRename = null;
+    }
+  });
+
+  it.each([
+    { label: 'first', index: 0 },
+    { label: 'middle', index: 2 },
+    { label: 'last', index: 3 },
+  ])('restores exact bytes and modes when the $label replacement fails', async ({ index: failureIndex }) => {
+    const project = await testEnv.createProject({ name: `backup-write-failure-${failureIndex}-project` });
+    const { backup, targetPaths, beforeRestore } = await createMultiFileRestoreFixture(project);
+    const failedTarget = targetPaths[failureIndex];
+    lifecycleFsTestHooks.beforeRename = (_sourcePath, destinationPath) => {
+      if (destinationPath === failedTarget) throw new Error(`Injected replacement ${failureIndex} failure`);
+    };
+
+    try {
+      expect(() => restoreLifecycleBackup(project.path, backup)).toThrow();
+      expectLifecycleTargetsMatch(beforeRestore);
+      expect(existsSync(join(project.path, '.augment', 'lifecycle', 'restore-recovery'))).toBe(false);
+    } finally {
+      lifecycleFsTestHooks.beforeRename = null;
+    }
+  });
+
+  it('compensates an earlier config write after a later permission failure', async () => {
+    const project = await testEnv.createProject({ name: 'backup-permission-failure-project' });
+    const { backup, targetPaths, beforeRestore } = await createMultiFileRestoreFixture(project);
+    const failedTemporaryPath = '.lifecycle.json.restore-';
+    lifecycleFsTestHooks.beforeChmod = (pathValue) => {
+      if (pathValue.includes(failedTemporaryPath)) {
+        throw Object.assign(new Error('Injected permission denial'), { code: 'EACCES' });
+      }
+    };
+
+    try {
+      expect(() => restoreLifecycleBackup(project.path, backup)).toThrow();
+      expectLifecycleTargetsMatch(beforeRestore);
+      expect(existsSync(join(project.path, '.augment', 'lifecycle', 'restore-recovery'))).toBe(false);
+    } finally {
+      lifecycleFsTestHooks.beforeChmod = null;
+    }
+  });
+
+  it('leaves targets unchanged when recovery material cannot be flushed', async () => {
+    const project = await testEnv.createProject({ name: 'backup-recovery-flush-failure-project' });
+    const { backup, beforeRestore } = await createMultiFileRestoreFixture(project);
+    let fsyncCalls = 0;
+    lifecycleFsTestHooks.beforeFsync = () => {
+      fsyncCalls += 1;
+      if (fsyncCalls === 2) {
+        throw Object.assign(new Error('Injected recovery flush failure'), { code: 'EIO' });
+      }
+    };
+
+    try {
+      expect(() => restoreLifecycleBackup(project.path, backup)).toThrow('pre-restore recovery material');
+      expectLifecycleTargetsMatch(beforeRestore);
+      expect(existsSync(join(project.path, '.augment', 'lifecycle', 'restore-recovery'))).toBe(false);
+    } finally {
+      lifecycleFsTestHooks.beforeFsync = null;
+    }
+  });
+
+  it('retains recovery files and identifies partial recovery when compensation fails', async () => {
+    const project = await testEnv.createProject({ name: 'backup-compensation-failure-project' });
+    const { backup, targetPaths, beforeRestore } = await createMultiFileRestoreFixture(project);
+    const failedCommitTarget = targetPaths[1];
+    let configRenameAttempts = 0;
+    lifecycleFsTestHooks.beforeRename = (_sourcePath, destinationPath) => {
+      if (destinationPath === failedCommitTarget) throw new Error('Injected commit failure');
+      if (destinationPath === targetPaths[0]) {
+        configRenameAttempts += 1;
+        if (configRenameAttempts === 2) throw new Error('Injected compensation failure');
+      }
+    };
+
+    let failure: unknown;
+    try {
+      restoreLifecycleBackup(project.path, backup);
+    } catch (error) {
+      failure = error;
+    } finally {
+      lifecycleFsTestHooks.beforeRename = null;
+    }
+
+    expect(failure).toBeInstanceOf(LifecycleBackupPartialRecoveryError);
+    expect((failure as Error).message).toContain('partial recovery');
+    const partialRecovery = failure as LifecycleBackupPartialRecoveryError;
+    expect(partialRecovery.affectedPaths).toEqual([path.relative(project.path, targetPaths[0])]);
+    expect(partialRecovery.recoveryPath).toContain(path.join('.augment', 'lifecycle', 'restore-recovery'));
+
+    const recoveryDirectory = join(project.path, partialRecovery.recoveryPath);
+    const recoveryManifest = JSON.parse(await readFile(join(recoveryDirectory, 'manifest.json'), 'utf-8'));
+    expect(recoveryManifest.files).toHaveLength(targetPaths.length);
+    for (const entry of recoveryManifest.files) {
+      if (!entry.exists) continue;
+      const recoveryFilePath = join(project.path, entry.recoveryFile);
+      expect(existsSync(recoveryFilePath)).toBe(true);
+      const original = beforeRestore.find((snapshot) => path.relative(project.path, snapshot.path) === entry.path);
+      expect(original).toBeDefined();
+      expect((await readFile(recoveryFilePath)).equals(original!.contents!)).toBe(true);
+      expect(entry.mode).toBe(original!.mode);
+    }
+    expect((await readFile(targetPaths[0])).equals(beforeRestore[0].contents!)).toBe(false);
+  });
+
+  it('restores a missing target and removes temporary recovery files after success', async () => {
+    const project = await testEnv.createProject({ name: 'backup-missing-target-project' });
+    const { backup, targetPaths, restoredSnapshots } = await createMultiFileRestoreFixture(project);
+    fs.unlinkSync(targetPaths[2]);
+
+    await restoreLifecycleBackup(project.path, backup);
+
+    expectLifecycleTargetsMatch(restoredSnapshots);
+    expect(existsSync(join(project.path, '.augment', 'lifecycle', 'restore-recovery'))).toBe(false);
+  });
+
+  it('removes a target that was absent before a later replacement fails', async () => {
+    const project = await testEnv.createProject({ name: 'backup-missing-target-compensation-project' });
+    const { backup, targetPaths } = await createMultiFileRestoreFixture(project);
+    fs.unlinkSync(targetPaths[1]);
+    const beforeRestore = snapshotLifecycleTargets(targetPaths);
+    const failedTarget = targetPaths[2];
+    lifecycleFsTestHooks.beforeRename = (_sourcePath, destinationPath) => {
+      if (destinationPath === failedTarget) throw new Error('Injected failure after restoring an absent target');
+    };
+
+    try {
+      expect(() => restoreLifecycleBackup(project.path, backup)).toThrow();
+      expectLifecycleTargetsMatch(beforeRestore);
+      expect(existsSync(join(project.path, '.augment', 'lifecycle', 'restore-recovery'))).toBe(false);
+    } finally {
+      lifecycleFsTestHooks.beforeRename = null;
+    }
+  });
+
+  it('restores multiple files with their backup modes and cleans recovery material', async () => {
+    const project = await testEnv.createProject({ name: 'backup-multi-file-success-project' });
+    const { backup, restoredSnapshots } = await createMultiFileRestoreFixture(project);
+
+    await restoreLifecycleBackup(project.path, backup);
+
+    expectLifecycleTargetsMatch(restoredSnapshots);
+    expect(existsSync(join(project.path, '.augment', 'lifecycle', 'restore-recovery'))).toBe(false);
+  });
+
+  it('rejects a later checksum mismatch before creating recovery files or changing targets', async () => {
+    const project = await testEnv.createProject({ name: 'backup-last-checksum-failure-project' });
+    const { backup, targetPaths, beforeRestore } = await createMultiFileRestoreFixture(project);
+    const manifestPath = join(backup.path, 'manifest.json');
+    const manifest = JSON.parse(await readFile(manifestPath, 'utf-8'));
+    manifest.files[manifest.files.length - 1].checksum = 'f'.repeat(64);
+    await writeFile(manifestPath, JSON.stringify(manifest, null, 2), 'utf-8');
+    const selected = getLatestLifecycleBackup(project.path);
+    if (!selected) throw new Error('Expected the test backup to be selected');
+
+    expect(() => restoreLifecycleBackup(project.path, selected)).toThrow('files[3].checksum');
+    expectLifecycleTargetsMatch(beforeRestore);
+    expect(existsSync(join(project.path, '.augment', 'lifecycle', 'restore-recovery'))).toBe(false);
+  });
+
   it('restores a legacy backup whose absolute path exactly matches its directory', async () => {
     const project = await testEnv.createProject({ name: 'legacy-backup-path-project' });
     const backup = createLifecycleBackup(project.path, 'legacy path compatibility test');
@@ -681,6 +976,7 @@ describe('lifecycle utilities', () => {
     expect(readdirSync(externalRoot)).toEqual(['sentinel.txt']);
     expect(readdirSync(testEnv.tempDir).sort()).toEqual(outsideEntriesBefore);
     expect(existsSync(destinationLink)).toBe(true);
+    expect(existsSync(join(project.path, '.augment', 'lifecycle', 'restore-recovery'))).toBe(false);
   });
 
   it('rejects a destination junction before restoring an earlier valid entry', async (context) => {

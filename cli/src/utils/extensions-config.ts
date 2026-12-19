@@ -440,19 +440,25 @@ export async function withExtensionsConfigTransactionAsync<T>(
  * Callers that mutate a loaded manifest must pass its unknown keys through;
  * explicit initialization overwrite is the intentional reset path.
  */
-export function writeExtensionsConfigContentsAtomically(configPath: string, contents: string): void {
+export function writeExtensionsConfigContentsAtomically(
+  configPath: string,
+  contents: string,
+  modeOverride?: number
+): void {
   const configDir = path.dirname(configPath);
   fs.mkdirSync(configDir, { recursive: true });
 
-  let mode = 0o666;
-  let preserveExistingMode = false;
+  let mode = modeOverride === undefined ? 0o666 : modeOverride & 0o777;
+  let preserveExistingMode = modeOverride !== undefined;
   try {
     const existing = fs.lstatSync(configPath);
     if (existing.isSymbolicLink() || !existing.isFile()) {
       throw new Error('linked-module config is not a regular file');
     }
-    mode = existing.mode & 0o777;
-    preserveExistingMode = true;
+    if (modeOverride === undefined) {
+      mode = existing.mode & 0o777;
+      preserveExistingMode = true;
+    }
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
   }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-19T00:26:43.450Z",
+  "lastUpdated": "2026-12-19T00:45:14.103Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -3817,6 +3817,33 @@
         "openspec/specs/domain-rules/seo/spec.md",
         "openspec/specs/terminal-manager/spec.md",
         "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "issue-04-lifecycle-backup-restore-transaction": {
+      "path": "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-qftj"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/lifecycle.ts",
+        "cli/src/utils/extensions-config.ts",
+        "tests/unit/utils/lifecycle.test.ts",
+        "openspec/specs/lifecycle-backup-restoration/spec.md",
+        "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/.openspec.yaml",
+        "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/README.md",
+        "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/proposal.md",
+        "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/design.md",
+        "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/tasks.md",
+        "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/specs/lifecycle-backup-restoration/spec.md"
       ],
       "dependencies": []
     }
@@ -10151,6 +10178,34 @@
       ],
       "dependencies": [],
       "lastUpdated": "2026-12-19T00:26:43.447Z"
+    },
+    "bd-qftj": {
+      "title": "Lifecycle backup restore can leave a mixed project after a later file write fails",
+      "status": "closed",
+      "relatedSpecs": [
+        "issue-04-lifecycle-backup-restore-transaction",
+        "lifecycle-backup-restoration"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/utils/lifecycle.ts",
+        "cli/src/utils/extensions-config.ts",
+        "tests/unit/utils/lifecycle.test.ts",
+        "openspec/specs/lifecycle-backup-restoration/spec.md",
+        "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/.openspec.yaml",
+        "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/README.md",
+        "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/proposal.md",
+        "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/design.md",
+        "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/tasks.md",
+        "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/specs/lifecycle-backup-restoration/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -11592,12 +11647,15 @@
         "bd-m83j",
         "bd-dhqc",
         "bd-teir",
-        "bd-26au"
+        "bd-26au",
+        "bd-qftj"
       ],
       "governedBy": [
         "terminal-manager",
         "cross-platform/mirror-unlink",
-        "extensions-config-persistence"
+        "extensions-config-persistence",
+        "issue-04-lifecycle-backup-restore-transaction",
+        "lifecycle-backup-restoration"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -13425,7 +13483,8 @@
         "bd-iglf",
         "bd-u8wn",
         "bd-scel",
-        "bd-o0bm"
+        "bd-o0bm",
+        "bd-qftj"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13504,7 +13563,8 @@
         "domain-rules/postgresql",
         "domain-rules/redis",
         "issue-02-malformed-export-config",
-        "issue-03-lifecycle-output-confinement"
+        "issue-03-lifecycle-output-confinement",
+        "issue-04-lifecycle-backup-restore-transaction"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -14185,7 +14245,8 @@
         "bd-iglf",
         "bd-u8wn",
         "bd-scel",
-        "bd-o0bm"
+        "bd-o0bm",
+        "bd-qftj"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14256,7 +14317,8 @@
         "domain-rules/postgresql",
         "domain-rules/redis",
         "issue-02-malformed-export-config",
-        "issue-03-lifecycle-output-confinement"
+        "issue-03-lifecycle-output-confinement",
+        "issue-04-lifecycle-backup-restore-transaction"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -18131,7 +18193,8 @@
         "bd-l83a",
         "bd-a984",
         "bd-kigl",
-        "bd-scel"
+        "bd-scel",
+        "bd-qftj"
       ],
       "governedBy": [
         "rename-modules-folder",
@@ -18140,11 +18203,14 @@
         "extensions-config-persistence",
         "lifecycle-archive",
         "lifecycle-backup-restoration",
-        "issue-03-lifecycle-output-confinement"
+        "issue-03-lifecycle-output-confinement",
+        "issue-04-lifecycle-backup-restore-transaction"
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "coordination-system.md",
+        "module-development.md"
       ]
     },
     "tests/unit/utils/zip-archive.test.ts": {
@@ -18168,17 +18234,21 @@
         "bd-l83a",
         "bd-a984",
         "bd-kigl",
-        "bd-scel"
+        "bd-scel",
+        "bd-qftj"
       ],
       "governedBy": [
         "archive-restoration",
         "lifecycle-archive",
         "lifecycle-backup-restoration",
-        "issue-03-lifecycle-output-confinement"
+        "issue-03-lifecycle-output-confinement",
+        "issue-04-lifecycle-backup-restore-transaction"
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "coordination-system.md",
+        "module-development.md"
       ]
     },
     "openspec/changes/archive/2026-12-01-archive-restore-budgets/proposal.md": {
@@ -28830,18 +28900,21 @@
     "openspec/specs/lifecycle-backup-restoration/spec.md": {
       "createdBy": "bd-kigl",
       "modifiedBy": [
-        "bd-scel"
+        "bd-scel",
+        "bd-qftj"
       ],
       "governedBy": [
         "harmonize-workflows",
         "lifecycle-backup-restoration",
-        "issue-03-lifecycle-output-confinement"
+        "issue-03-lifecycle-output-confinement",
+        "issue-04-lifecycle-backup-restore-transaction"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md"
       ]
     },
     "augment-extensions/domain-rules/docker/module.json": {
@@ -31498,6 +31571,96 @@
         "character-count-management.md",
         "no-em-dash.md",
         "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/.openspec.yaml": {
+      "createdBy": "bd-qftj",
+      "modifiedBy": [
+        "bd-qftj"
+      ],
+      "governedBy": [
+        "issue-04-lifecycle-backup-restore-transaction",
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/README.md": {
+      "createdBy": "bd-qftj",
+      "modifiedBy": [
+        "bd-qftj"
+      ],
+      "governedBy": [
+        "issue-04-lifecycle-backup-restore-transaction",
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/proposal.md": {
+      "createdBy": "bd-qftj",
+      "modifiedBy": [
+        "bd-qftj"
+      ],
+      "governedBy": [
+        "issue-04-lifecycle-backup-restore-transaction",
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/design.md": {
+      "createdBy": "bd-qftj",
+      "modifiedBy": [
+        "bd-qftj"
+      ],
+      "governedBy": [
+        "issue-04-lifecycle-backup-restore-transaction",
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/tasks.md": {
+      "createdBy": "bd-qftj",
+      "modifiedBy": [
+        "bd-qftj"
+      ],
+      "governedBy": [
+        "issue-04-lifecycle-backup-restore-transaction",
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/specs/lifecycle-backup-restoration/spec.md": {
+      "createdBy": "bd-qftj",
+      "modifiedBy": [
+        "bd-qftj"
+      ],
+      "governedBy": [
+        "issue-04-lifecycle-backup-restore-transaction",
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
       ]
     }
   }

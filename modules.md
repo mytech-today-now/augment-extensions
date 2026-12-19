@@ -427,6 +427,23 @@ augx show coding-standards/dart README.md
 augx link coding-standards/dart
 ```
 
+### Scala Coding Standards
+- **Module**: `coding-standards/scala`
+- **Version**: 1.0.0
+- **Character Count**: ~43,969
+- **Description**: Project-agnostic Scala guidance for version baselines, type-safe APIs, collections, errors, resources, concurrency, testing, security, and maintenance.
+- **Compatibility**: Covers Scala 2.13 and Scala 3. The consuming project's pinned compiler, build, runtime, and supported matrix remain authoritative; the examples label version-specific syntax.
+- **Contents**: Seven rules, dated official references, a shared Scala 2.13-compatible example, and a separate Scala 3 example.
+
+Search `Scala`, `scala-standards`, `Scala 2.13`, or `Scala 3` in `augx gui`. Browsing is static and does not install a compiler or execute examples.
+
+**Usage**:
+```sh
+augx search Scala
+augx show coding-standards/scala README.md
+augx link coding-standards/scala
+```
+
 ### Fortran Coding Standards
 - **Module**: `coding-standards/fortran`
 - **Version**: 1.0.0

@@ -728,6 +728,25 @@ augx link coding-standards/ruby
 augx link coding-standards/rust
 ```
 
+### Scala Coding Standards
+- **Module**: `coding-standards/scala`
+- **Version**: 1.0.0
+- **Character Count**: ~43,969
+- **Description**: Project-agnostic Scala guidance for version baselines, type-safe APIs, collections, errors, concurrency, testing, security, and maintenance.
+- **Contents**:
+  - 01 project baselines and style
+  - 02 types domain modeling and apis
+  - 03 collections state and performance
+  - 04 errors options and resources
+  - 05 concurrency and asynchronous work
+  - 06 testing dependencies and security
+  - 07 scala 213 and scala 3
+
+**Usage**:
+```bash
+augx link coding-standards/scala
+```
+
 ### Spring Framework and Spring Boot Standards
 - **Module**: `coding-standards/spring`
 - **Version**: 1.0.0
@@ -1546,10 +1565,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 86
-- **Coding Standards**: 45
+- **Total Modules**: 87
+- **Coding Standards**: 46
 - **Domain Rules**: 31
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,531,055
+- **Total Character Count**: ~5,575,024

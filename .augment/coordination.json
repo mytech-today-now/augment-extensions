@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-19T05:52:34.676Z",
+  "lastUpdated": "2026-12-19T19:19:58Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -261,7 +261,8 @@
         "bd-gqmx",
         "bd-iglf",
         "bd-o0bm",
-        "bd-obfl"
+        "bd-obfl",
+        "bd-zrc1"
       ],
       "relatedRules": [
         "module-development.md",
@@ -667,7 +668,31 @@
         "openspec/changes/archive/2026-12-18-add-lean-coding-standards/proposal.md",
         "openspec/changes/archive/2026-12-18-add-lean-coding-standards/specs/coding-standards/lean/spec.md",
         "openspec/changes/archive/2026-12-18-add-lean-coding-standards/specs/terminal-manager/spec.md",
-        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/tasks.md"
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/tasks.md",
+        "cli/src/commands/__tests__/scala-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/specs/coding-standards/scala/spec.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/specs/terminal-manager/spec.md",
+        "augment-extensions/coding-standards/scala/module.json",
+        "augment-extensions/coding-standards/scala/metadata.json",
+        "augment-extensions/coding-standards/scala/VERSION",
+        "augment-extensions/coding-standards/scala/README.md",
+        "augment-extensions/coding-standards/scala/CHANGELOG.md",
+        "augment-extensions/coding-standards/scala/sources.md",
+        "augment-extensions/coding-standards/scala/rules/01-project-baselines-and-style.md",
+        "augment-extensions/coding-standards/scala/rules/02-types-domain-modeling-and-apis.md",
+        "augment-extensions/coding-standards/scala/rules/03-collections-state-and-performance.md",
+        "augment-extensions/coding-standards/scala/rules/04-errors-options-and-resources.md",
+        "augment-extensions/coding-standards/scala/rules/05-concurrency-and-asynchronous-work.md",
+        "augment-extensions/coding-standards/scala/rules/06-testing-dependencies-and-security.md",
+        "augment-extensions/coding-standards/scala/rules/07-scala-213-and-scala-3.md",
+        "augment-extensions/coding-standards/scala/examples/README.md",
+        "augment-extensions/coding-standards/scala/examples/shared/ValidatedQuantity.scala",
+        "augment-extensions/coding-standards/scala/examples/scala-3/AccountAndDelivery.scala",
+        "openspec/specs/coding-standards/scala/spec.md"
       ],
       "dependencies": []
     },
@@ -3946,6 +3971,57 @@
         "openspec/changes/archive/2026-12-18-add-lean-coding-standards/specs/coding-standards/lean/spec.md",
         "openspec/changes/archive/2026-12-18-add-lean-coding-standards/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-18-add-lean-coding-standards/tasks.md"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/scala": {
+      "path": "openspec/specs/coding-standards/scala/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-zrc1"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/scala-module.integration.test.ts",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/utils/module-system.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/specs/coding-standards/scala/spec.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/specs/terminal-manager/spec.md",
+        "augment-extensions/coding-standards/scala/module.json",
+        "augment-extensions/coding-standards/scala/metadata.json",
+        "augment-extensions/coding-standards/scala/VERSION",
+        "augment-extensions/coding-standards/scala/README.md",
+        "augment-extensions/coding-standards/scala/CHANGELOG.md",
+        "augment-extensions/coding-standards/scala/sources.md",
+        "augment-extensions/coding-standards/scala/rules/01-project-baselines-and-style.md",
+        "augment-extensions/coding-standards/scala/rules/02-types-domain-modeling-and-apis.md",
+        "augment-extensions/coding-standards/scala/rules/03-collections-state-and-performance.md",
+        "augment-extensions/coding-standards/scala/rules/04-errors-options-and-resources.md",
+        "augment-extensions/coding-standards/scala/rules/05-concurrency-and-asynchronous-work.md",
+        "augment-extensions/coding-standards/scala/rules/06-testing-dependencies-and-security.md",
+        "augment-extensions/coding-standards/scala/rules/07-scala-213-and-scala-3.md",
+        "augment-extensions/coding-standards/scala/examples/README.md",
+        "augment-extensions/coding-standards/scala/examples/shared/ValidatedQuantity.scala",
+        "augment-extensions/coding-standards/scala/examples/scala-3/AccountAndDelivery.scala",
+        "openspec/specs/coding-standards/scala/spec.md"
       ],
       "dependencies": []
     }
@@ -10389,6 +10465,58 @@
         "openspec/changes/archive/2026-12-18-add-lean-coding-standards/tasks.md"
       ],
       "dependencies": []
+    },
+    "bd-zrc1": {
+      "title": "Add Scala coding standards module and verify GUI lifecycle",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/scala-module.integration.test.ts",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/utils/module-system.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/specs/coding-standards/scala/spec.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/specs/terminal-manager/spec.md",
+        "augment-extensions/coding-standards/scala/module.json",
+        "augment-extensions/coding-standards/scala/metadata.json",
+        "augment-extensions/coding-standards/scala/VERSION",
+        "augment-extensions/coding-standards/scala/README.md",
+        "augment-extensions/coding-standards/scala/CHANGELOG.md",
+        "augment-extensions/coding-standards/scala/sources.md",
+        "augment-extensions/coding-standards/scala/rules/01-project-baselines-and-style.md",
+        "augment-extensions/coding-standards/scala/rules/02-types-domain-modeling-and-apis.md",
+        "augment-extensions/coding-standards/scala/rules/03-collections-state-and-performance.md",
+        "augment-extensions/coding-standards/scala/rules/04-errors-options-and-resources.md",
+        "augment-extensions/coding-standards/scala/rules/05-concurrency-and-asynchronous-work.md",
+        "augment-extensions/coding-standards/scala/rules/06-testing-dependencies-and-security.md",
+        "augment-extensions/coding-standards/scala/rules/07-scala-213-and-scala-3.md",
+        "augment-extensions/coding-standards/scala/examples/README.md",
+        "augment-extensions/coding-standards/scala/examples/shared/ValidatedQuantity.scala",
+        "augment-extensions/coding-standards/scala/examples/scala-3/AccountAndDelivery.scala",
+        "openspec/specs/coding-standards/scala/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -12204,7 +12332,8 @@
         "bd-gqmx",
         "bd-iglf",
         "bd-o0bm",
-        "bd-obfl"
+        "bd-obfl",
+        "bd-zrc1"
       ],
       "governedBy": [
         "terminal-manager",
@@ -12226,7 +12355,8 @@
         "add-nodejs-coding-standards",
         "coding-standards/graphql",
         "domain-rules/redis",
-        "coding-standards/lean"
+        "coding-standards/lean",
+        "coding-standards/scala"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -12443,7 +12573,8 @@
         "bd-4jju",
         "bd-vkik",
         "bd-vhe3",
-        "bd-owd6"
+        "bd-owd6",
+        "bd-zrc1"
       ],
       "governedBy": [
         "terminal-manager",
@@ -12456,7 +12587,8 @@
         "coding-standards/r",
         "coding-standards/lua",
         "coding-standards/vue",
-        "coding-standards/nextjs"
+        "coding-standards/nextjs",
+        "coding-standards/scala"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12570,7 +12702,8 @@
         "bd-gqmx",
         "bd-iglf",
         "bd-o0bm",
-        "bd-obfl"
+        "bd-obfl",
+        "bd-zrc1"
       ],
       "governedBy": [
         "terminal-manager",
@@ -12602,7 +12735,8 @@
         "domain-rules/postgresql",
         "coding-standards/nestjs",
         "domain-rules/redis",
-        "coding-standards/lean"
+        "coding-standards/lean",
+        "coding-standards/scala"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -13675,7 +13809,8 @@
         "bd-o0bm",
         "bd-qftj",
         "bd-2w67",
-        "bd-obfl"
+        "bd-obfl",
+        "bd-zrc1"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13757,7 +13892,8 @@
         "issue-03-lifecycle-output-confinement",
         "issue-04-lifecycle-backup-restore-transaction",
         "issue-05-ai-prompts-restore-protection",
-        "coding-standards/lean"
+        "coding-standards/lean",
+        "coding-standards/scala"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -14441,7 +14577,8 @@
         "bd-o0bm",
         "bd-qftj",
         "bd-2w67",
-        "bd-obfl"
+        "bd-obfl",
+        "bd-zrc1"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14515,7 +14652,8 @@
         "issue-03-lifecycle-output-confinement",
         "issue-04-lifecycle-backup-restore-transaction",
         "issue-05-ai-prompts-restore-protection",
-        "coding-standards/lean"
+        "coding-standards/lean",
+        "coding-standards/scala"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -14587,7 +14725,8 @@
         "bd-qd32",
         "bd-gqmx",
         "bd-iglf",
-        "bd-o0bm"
+        "bd-o0bm",
+        "bd-zrc1"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -14621,7 +14760,8 @@
         "domain-rules/postgresql",
         "coding-standards/nestjs",
         "domain-rules/redis",
-        "domain-rules/seo"
+        "domain-rules/seo",
+        "coding-standards/scala"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -15405,7 +15545,8 @@
         "bd-gqmx",
         "bd-iglf",
         "bd-o0bm",
-        "bd-obfl"
+        "bd-obfl",
+        "bd-zrc1"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -15443,7 +15584,8 @@
         "coding-standards/nestjs",
         "domain-rules/redis",
         "domain-rules/seo",
-        "coding-standards/lean"
+        "coding-standards/lean",
+        "coding-standards/scala"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -15504,7 +15646,8 @@
         "bd-gqmx",
         "bd-iglf",
         "bd-o0bm",
-        "bd-obfl"
+        "bd-obfl",
+        "bd-zrc1"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -15540,7 +15683,8 @@
         "coding-standards/nestjs",
         "domain-rules/redis",
         "domain-rules/seo",
-        "coding-standards/lean"
+        "coding-standards/lean",
+        "coding-standards/scala"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -16050,7 +16194,8 @@
         "bd-gqmx",
         "bd-iglf",
         "bd-o0bm",
-        "bd-obfl"
+        "bd-obfl",
+        "bd-zrc1"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -16075,7 +16220,8 @@
         "coding-standards/nestjs",
         "domain-rules/redis",
         "domain-rules/seo",
-        "coding-standards/lean"
+        "coding-standards/lean",
+        "coding-standards/scala"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -16988,7 +17134,8 @@
         "bd-lvjw",
         "bd-6oiq",
         "bd-gqmx",
-        "bd-obfl"
+        "bd-obfl",
+        "bd-zrc1"
       ],
       "governedBy": [
         "terminal-manager",
@@ -17013,7 +17160,8 @@
         "add-nodejs-coding-standards",
         "coding-standards/graphql",
         "coding-standards/nestjs",
-        "coding-standards/lean"
+        "coding-standards/lean",
+        "coding-standards/scala"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -23776,7 +23924,8 @@
         "bd-vkik",
         "bd-vhe3",
         "bd-owd6",
-        "bd-o0bm"
+        "bd-o0bm",
+        "bd-zrc1"
       ],
       "governedBy": [
         "coding-standards/ruby",
@@ -23786,7 +23935,8 @@
         "automatic-module-context",
         "coding-standards/lua",
         "coding-standards/vue",
-        "coding-standards/nextjs"
+        "coding-standards/nextjs",
+        "coding-standards/scala"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -32245,6 +32395,318 @@
       "createdBy": "bd-obfl",
       "governedBy": [
         "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/scala-module.integration.test.ts": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-scala-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-scala-coding-standards/proposal.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-scala-coding-standards/design.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-scala-coding-standards/tasks.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-scala-coding-standards/specs/coding-standards/scala/spec.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-scala-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/scala/module.json": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/scala/metadata.json": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/scala/VERSION": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/scala/README.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/scala/CHANGELOG.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/scala/sources.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/scala/rules/01-project-baselines-and-style.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/scala/rules/02-types-domain-modeling-and-apis.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/scala/rules/03-collections-state-and-performance.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/scala/rules/04-errors-options-and-resources.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/scala/rules/05-concurrency-and-asynchronous-work.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/scala/rules/06-testing-dependencies-and-security.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/scala/rules/07-scala-213-and-scala-3.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/scala/examples/README.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/scala/examples/shared/ValidatedQuantity.scala": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/scala/examples/scala-3/AccountAndDelivery.scala": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/scala/spec.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
         "terminal-manager"
       ],
       "rulesApplied": [

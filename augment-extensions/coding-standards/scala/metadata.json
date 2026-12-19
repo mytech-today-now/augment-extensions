@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "name": "scala-standards",
+  "displayName": "Scala Coding Standards",
+  "description": "Project-agnostic Scala guidance for version baselines, type-safe APIs, collections, errors, concurrency, testing, security, and maintenance.",
+  "type": "coding-standards",
+  "language": "scala",
+  "tags": [
+    "scala",
+    "scala-standards",
+    "scala-lang",
+    "scala-language",
+    "scala-2",
+    "scala-2.13",
+    "scala 2.13",
+    "scala2",
+    "scala2.13",
+    "scala-3",
+    "scala 3",
+    "scala3",
+    "jvm",
+    "functional-programming",
+    "type-safety",
+    "api-design",
+    "collections",
+    "concurrency",
+    "testing",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "compilerBaseline": "No minimum is imposed. Follow the consuming project's pinned Scala compiler, build, runtime, supported versions, and CI matrix. The examples demonstrate Scala 2.13.18 and Scala 3.9.0 LTS syntax.",
+    "platforms": "Examples use Scala language and standard-library features on the JVM. Scala.js, Scala Native, and other project targets must follow their own configured toolchains and dependency support.",
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 43969,
+  "lastUpdated": "2026-12-19",
+  "files": {
+    "rules": [
+      "01-project-baselines-and-style.md",
+      "02-types-domain-modeling-and-apis.md",
+      "03-collections-state-and-performance.md",
+      "04-errors-options-and-resources.md",
+      "05-concurrency-and-asynchronous-work.md",
+      "06-testing-dependencies-and-security.md",
+      "07-scala-213-and-scala-3.md"
+    ],
+    "examples": [
+      "README.md",
+      "shared/ValidatedQuantity.scala",
+      "scala-3/AccountAndDelivery.scala"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "module.json",
+      "metadata.json"
+    ]
+  }
+}

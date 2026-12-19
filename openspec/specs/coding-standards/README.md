@@ -48,6 +48,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Compatibility**: The consuming project's compiler, language/API versions, target, dependencies, and platform support remain authoritative. Android, Kotlin/JVM, and Kotlin Multiplatform guidance is conditional.
 - **Examples**: Dependency-free common and JVM examples plus a `kotlinx.coroutines` example with explicit prerequisites and commands.
 
+### [Scala Coding Standards](./scala/spec.md)
+- **Module**: `augment-extensions/coding-standards/scala/`
+- **Canonical ID**: `coding-standards/scala`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic Scala language guidance for baselines, type-safe APIs, collections, errors, resources, asynchronous work, testing, security, and maintenance.
+- **Compatibility**: Covers Scala 2.13 and Scala 3. The consumer's pinned compiler, build, runtime, supported versions, and targets remain authoritative; the examples are labeled by version line.
+- **Examples**: A shared Scala 2.13-compatible domain example and a separate Scala 3 enum and opaque type example.
+
 ### [Lua Coding Standards](./lua/spec.md)
 - **Module**: `augment-extensions/coding-standards/lua/`
 - **Canonical ID**: `coding-standards/lua`

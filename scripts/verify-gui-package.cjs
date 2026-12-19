@@ -29,6 +29,7 @@ const nodejsId = 'coding-standards/nodejs';
 const nextjsId = 'coding-standards/nextjs';
 const rubyId = 'coding-standards/ruby';
 const dartId = 'coding-standards/dart';
+const scalaId = 'coding-standards/scala';
 const kotlinId = 'coding-standards/kotlin';
 const assemblyId = 'coding-standards/assembly';
 const rId = 'coding-standards/r';
@@ -38,10 +39,10 @@ const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
 const leanId = 'coding-standards/lean';
 const qsharpId = 'coding-standards/q';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId, leanId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, scalaId, kotlinId, rId, fsharpId, luaId, leanId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
-  cordovaId, dartId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
+  cordovaId, dartId, scalaId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
   'coding-standards/django', 'coding-standards/fortran', fsharpId, 'coding-standards/go', googleCloudId, terraformId,
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest', nestjsId,
   'coding-standards/js', 'coding-standards/nodejs', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
@@ -299,6 +300,40 @@ async function verify(consumer, packageRoot) {
     }
     assert(!command(['search', 'Flutter']).stdout.includes('Module: ' + dartId));
   });
+  const scalaModule = discoverModules().find(module => module.fullName === scalaId);
+  check('installed Scala metadata, complete inventory, static assets, search, and validation survive packaging', () => {
+    assert(scalaModule, 'Packaged Scala coding standards module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(scalaModule.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(scalaModule.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'scala-standards');
+    assert.strictEqual(manifest.displayName, 'Scala Coding Standards');
+    assert.strictEqual(manifest.language, 'scala');
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.strictEqual(metadata.language, 'scala');
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(metadata.compatibility, { ...manifest.compatibility, augmentMinVersion: '1.0.0' });
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(scalaModule.path).sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(scalaModule.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(scalaModule.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    for (const file of manifest.files) assert(fs.statSync(path.join(scalaModule.path, file)).isFile(), 'Unshipped Scala file: ' + file);
+    assert.deepStrictEqual(getGuiModuleAssets(scalaModule), manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort());
+    assert(command(['validate', scalaId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', scalaId, 'README.md', '--format', 'text']).stdout.includes('# Scala Coding Standards'));
+    assert(command(['show', scalaId, 'rules/07-scala-213-and-scala-3.md', '--format', 'text']).stdout.includes('Scala 2.13'));
+    assert(command(['show', scalaId, 'examples/scala-3/AccountAndDelivery.scala', '--format', 'text']).stdout.includes('enum DeliveryState'));
+    for (const query of ['Scala', 'scala-standards', 'Scala 2.13', 'Scala 3', scalaId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + scalaId), 'Packaged Scala search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + scalaId).length - 1, 1, 'Scala search returned duplicate modules for ' + query);
+    }
+  });
+  const scalaAssets = getGuiModuleAssets(scalaModule);
   const kotlinModule = discoverModules().find(module => module.fullName === kotlinId);
   check('installed Kotlin metadata, complete inventory, static assets, and validation survive packaging', () => {
     assert(kotlinModule, 'Packaged Kotlin coding standards module was not discovered');
@@ -1161,6 +1196,44 @@ async function verify(consumer, packageRoot) {
       assert.deepStrictEqual(errors, [], `Installed manager diagnostics: ${errors.join('\n')}`);
     } finally { console.log = originalLog; console.error = originalError; }
   };
+  const scalaBeforeGui = read().modules;
+  const scalaGuiLogStart = logs.length;
+  await session([
+    { action: 'browse-coding-standards' }, { moduleId: scalaId },
+    ...scalaAssets.map(asset => ({ asset })), { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI browses every declared Scala README, rule, and example as static content', () => {
+    const rendered = logs.slice(scalaGuiLogStart).join('\n');
+    assert(rendered.includes('Manifest name: scala-standards'));
+    assert(rendered.includes('# Scala Coding Standards'));
+    assert(rendered.includes('enum DeliveryState'));
+    assert.deepStrictEqual(read().modules, scalaBeforeGui);
+  });
+  await session([
+    { action: 'search' }, { searchTerm: 'Scala' }, { linkNow: true },
+    { selectedModules: [scalaId] }, { confirm: true }, { action: 'exit' }
+  ]);
+  check('installed GUI searches and links Scala exactly once while preserving prior links', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === scalaId).length, 1);
+    for (const existing of scalaBeforeGui) assert(read().modules.some(record => record.name === existing.name), `Existing link was lost: ${existing.name}`);
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: scalaId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI unlinks Scala without changing prior links', () => {
+    assert.deepStrictEqual(read().modules, scalaBeforeGui);
+  });
+  command(['link', scalaId]);
+  command(['link', scalaId]);
+  check('repeated installed Scala CLI linking remains exact-once', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === scalaId).length, 1);
+  });
+  command(['unlink', scalaId]);
+  command(['unlink', scalaId]);
+  check('repeated installed Scala CLI unlink restores prior project state', () => {
+    assert.deepStrictEqual(read().modules, scalaBeforeGui);
+  });
   let browsedCodingStandardIds = [];
   await session([
     { action: 'browse-coding-standards' }, { moduleId: 'coding-standards/perl' },

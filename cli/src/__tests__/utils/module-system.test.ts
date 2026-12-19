@@ -339,6 +339,32 @@ describe('validateProjectAgnostic', () => {
     );
   });
 
+  it('allows exact official Scala and sbt documentation hosts but warns about unknown and lookalike hosts', () => {
+    withModuleFixture(
+      {
+        'docs/sources.md': [
+          'https://www.scala-lang.org/download/',
+          'https://docs.scala-lang.org/scala3/reference/',
+          'https://scala-lang.org/api/3.9.0/scala/Option.html',
+          'https://www.scala-sbt.org/1.x/docs/Testing.html',
+          'https://unrecognized.example/project/'
+        ].join('\n'),
+        'docs/lookalike.md': 'https://docs.scala-lang.org.attacker.example/reference/\n'
+      },
+      modulePath => {
+        const result = validateProjectAgnostic(modulePath);
+
+        expect(result.valid).toBe(true);
+        expect(result.errors).toEqual([]);
+        expect(result.warnings).toHaveLength(2);
+        expect(result.warnings).toEqual(expect.arrayContaining([
+          'Potential project-specific URL in sources.md: https://unrecognized.example',
+          'Potential project-specific URL in lookalike.md: https://docs.scala-lang.org.attacker.example'
+        ]));
+      }
+    );
+  });
+
   it('does not scan generated or binary files', () => {
     withModuleFixture(
       {

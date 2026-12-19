@@ -1,0 +1,60 @@
+{
+  "name": "seo",
+  "version": "1.0.0",
+  "displayName": "SEO Guidance",
+  "description": "Project-agnostic guidance for useful search content, crawlability, indexing, canonicalization, structured data, rendering, and evidence-based SEO verification.",
+  "type": "domain-rules",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "seo",
+    "search engine optimization",
+    "search visibility",
+    "technical seo",
+    "on-page seo",
+    "crawlability",
+    "indexability",
+    "search intent",
+    "canonical urls",
+    "robots.txt",
+    "sitemaps",
+    "structured data",
+    "search console",
+    "local seo",
+    "international seo"
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "examples/README.md",
+    "examples/search-review.md",
+    "examples/structured-data/article.html",
+    "examples/technical-launch-checklist.md",
+    "metadata.json",
+    "module.json",
+    "rules/01-workflow-and-scope.md",
+    "rules/02-content-and-search-intent.md",
+    "rules/03-crawl-discovery-and-indexing.md",
+    "rules/04-urls-canonicalization-and-status.md",
+    "rules/05-structured-data-and-result-appearance.md",
+    "rules/06-rendering-performance-and-accessibility.md",
+    "rules/07-local-and-regional-search.md",
+    "rules/08-measurement-and-reporting.md",
+    "sources.md"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "augment": {
+    "characterCount": 36901,
+    "priority": "high",
+    "category": "domain-rules",
+    "autoLoad": false
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  }
+}

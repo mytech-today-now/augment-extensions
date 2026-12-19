@@ -1106,12 +1106,32 @@ augx link domain-rules/mcp
 augx link domain-rules/security
 ```
 
+### SEO Guidance
+- **Module**: `domain-rules/seo`
+- **Version**: 1.0.0
+- **Character Count**: ~36,901
+- **Description**: Project-agnostic guidance for useful search content, crawlability, indexing, canonicalization, structured data, rendering, and evidence-based SEO verification.
+- **Contents**:
+  - Eight focused rules for scope, intent, crawl and index controls, canonical URLs, structured data, rendering, local and regional search, and measurement
+  - Three static examples with fictional values and reserved `.invalid` URLs
+  - Official Google Search Central references checked 2026-12-18, with explicit platform limits and no outcome guarantees
+
+**Usage**:
+```bash
+augx search SEO
+augx show domain-rules/seo
+augx link domain-rules/seo
+augx gui
+```
+
+See the [SEO Guidance module](augment-extensions/domain-rules/seo/README.md) for scope, examples, and source update policy.
+
 ### SEO, Sales, and Marketing Content Standards
 - **Module**: `domain-rules/seo-sales-marketing`
 - **Version**: 1.0.0
 - **Character Count**: ~288,256
 - **Description**: Comprehensive marketing and sales content standards for AI-driven content creation including SEO optimization, social media marketing, email campaigns, PPC advertising, content marketing, and direct sales
-- **Status**: Legacy combined module. For new work, use Marketing Standards for marketing guidance and Sales Standards for sales guidance.
+- **Status**: Legacy combined module. For current SEO guidance use SEO Guidance; for new marketing or sales work use Marketing Standards or Sales Standards.
 - **Contents**:
   - Universal marketing standards (audience targeting, messaging frameworks, metrics)
   - Brand consistency (voice, colors, logos, typography)

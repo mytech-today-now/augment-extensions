@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-18T20:25:02.678Z",
+  "lastUpdated": "2026-12-19T00:26:43.450Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -259,7 +259,8 @@
         "bd-dhqc",
         "bd-6oiq",
         "bd-gqmx",
-        "bd-iglf"
+        "bd-iglf",
+        "bd-o0bm"
       ],
       "relatedRules": [
         "module-development.md",
@@ -480,6 +481,24 @@
         "augment-extensions/domain-rules/redis/rules/08-application-patterns-and-delivery.md",
         "augment-extensions/domain-rules/redis/rules/09-performance-observability-and-testing.md",
         "augment-extensions/domain-rules/redis/sources.md",
+        "augment-extensions/domain-rules/seo/CHANGELOG.md",
+        "augment-extensions/domain-rules/seo/README.md",
+        "augment-extensions/domain-rules/seo/VERSION",
+        "augment-extensions/domain-rules/seo/examples/README.md",
+        "augment-extensions/domain-rules/seo/examples/search-review.md",
+        "augment-extensions/domain-rules/seo/examples/structured-data/article.html",
+        "augment-extensions/domain-rules/seo/examples/technical-launch-checklist.md",
+        "augment-extensions/domain-rules/seo/metadata.json",
+        "augment-extensions/domain-rules/seo/module.json",
+        "augment-extensions/domain-rules/seo/rules/01-workflow-and-scope.md",
+        "augment-extensions/domain-rules/seo/rules/02-content-and-search-intent.md",
+        "augment-extensions/domain-rules/seo/rules/03-crawl-discovery-and-indexing.md",
+        "augment-extensions/domain-rules/seo/rules/04-urls-canonicalization-and-status.md",
+        "augment-extensions/domain-rules/seo/rules/05-structured-data-and-result-appearance.md",
+        "augment-extensions/domain-rules/seo/rules/06-rendering-performance-and-accessibility.md",
+        "augment-extensions/domain-rules/seo/rules/07-local-and-regional-search.md",
+        "augment-extensions/domain-rules/seo/rules/08-measurement-and-reporting.md",
+        "augment-extensions/domain-rules/seo/sources.md",
         "augment-extensions/workflows/cross-platform/README.md",
         "augment-extensions/workflows/cross-platform/examples/end-to-end-session.md",
         "augment-extensions/workflows/cross-platform/module.json",
@@ -596,6 +615,12 @@
         "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/specs/domain-rules/redis/spec.md",
         "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/tasks.md",
+        "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/.openspec.yaml",
+        "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/design.md",
+        "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/proposal.md",
+        "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/specs/domain-rules/seo/spec.md",
+        "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/tasks.md",
         "openspec/specs/automatic-module-context/spec.md",
         "openspec/specs/coding-standards/README.md",
         "openspec/specs/coding-standards/angular/spec.md",
@@ -606,6 +631,7 @@
         "openspec/specs/coding-standards/python-ml-ai/spec.md",
         "openspec/specs/coding-standards/r/spec.md",
         "openspec/specs/domain-rules/redis/spec.md",
+        "openspec/specs/domain-rules/seo/spec.md",
         "openspec/specs/terminal-manager/spec.md",
         "package.json",
         "scripts/verify-gui-package.cjs",
@@ -745,7 +771,6 @@
         "module-development.md"
       ],
       "affectedFiles": [
-        "augment-extensions/**/*",
         "augment-extensions/**/*",
         "cli/src/**/*.ts",
         "package.json",
@@ -2041,9 +2066,6 @@
         "openspec/changes/node16-cli-runtime-coverage/tasks.md",
         "openspec/changes/node16-cli-runtime-coverage/.openspec.yaml",
         "cli/src/utils/__tests__/mcp-integration.test.ts",
-        "scripts/release-automation.cjs",
-        "cli/src/utils/__tests__/release-automation.test.ts",
-        "docs/GITHUB_RELEASE_AUTOMATION.md",
         "openspec/changes/archive/2026-12-14-npm-baseline-batched-release/.openspec.yaml",
         "openspec/changes/archive/2026-12-14-npm-baseline-batched-release/proposal.md",
         "openspec/changes/archive/2026-12-14-npm-baseline-batched-release/design.md",
@@ -3745,6 +3767,56 @@
         "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/tasks.md",
         "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/specs/lifecycle-backup-restoration/spec.md",
         "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/specs/lifecycle-archive/spec.md"
+      ],
+      "dependencies": []
+    },
+    "domain-rules/seo": {
+      "path": "openspec/specs/domain-rules/seo/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-o0bm"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/domain-rules/seo/CHANGELOG.md",
+        "augment-extensions/domain-rules/seo/README.md",
+        "augment-extensions/domain-rules/seo/VERSION",
+        "augment-extensions/domain-rules/seo/examples/README.md",
+        "augment-extensions/domain-rules/seo/examples/search-review.md",
+        "augment-extensions/domain-rules/seo/examples/structured-data/article.html",
+        "augment-extensions/domain-rules/seo/examples/technical-launch-checklist.md",
+        "augment-extensions/domain-rules/seo/metadata.json",
+        "augment-extensions/domain-rules/seo/module.json",
+        "augment-extensions/domain-rules/seo/rules/01-workflow-and-scope.md",
+        "augment-extensions/domain-rules/seo/rules/02-content-and-search-intent.md",
+        "augment-extensions/domain-rules/seo/rules/03-crawl-discovery-and-indexing.md",
+        "augment-extensions/domain-rules/seo/rules/04-urls-canonicalization-and-status.md",
+        "augment-extensions/domain-rules/seo/rules/05-structured-data-and-result-appearance.md",
+        "augment-extensions/domain-rules/seo/rules/06-rendering-performance-and-accessibility.md",
+        "augment-extensions/domain-rules/seo/rules/07-local-and-regional-search.md",
+        "augment-extensions/domain-rules/seo/rules/08-measurement-and-reporting.md",
+        "augment-extensions/domain-rules/seo/sources.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/.openspec.yaml",
+        "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/design.md",
+        "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/proposal.md",
+        "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/specs/domain-rules/seo/spec.md",
+        "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/tasks.md",
+        "openspec/specs/domain-rules/seo/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
     }
@@ -10027,6 +10099,58 @@
         "openspec/changes/archive/2026-12-18-issue-03-lifecycle-output-confinement/README.md"
       ],
       "dependencies": []
+    },
+    "bd-o0bm": {
+      "title": "Add standalone SEO domain guidance and GUI integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "domain-rules/seo",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/domain-rules/seo/CHANGELOG.md",
+        "augment-extensions/domain-rules/seo/README.md",
+        "augment-extensions/domain-rules/seo/VERSION",
+        "augment-extensions/domain-rules/seo/examples/README.md",
+        "augment-extensions/domain-rules/seo/examples/search-review.md",
+        "augment-extensions/domain-rules/seo/examples/structured-data/article.html",
+        "augment-extensions/domain-rules/seo/examples/technical-launch-checklist.md",
+        "augment-extensions/domain-rules/seo/metadata.json",
+        "augment-extensions/domain-rules/seo/module.json",
+        "augment-extensions/domain-rules/seo/rules/01-workflow-and-scope.md",
+        "augment-extensions/domain-rules/seo/rules/02-content-and-search-intent.md",
+        "augment-extensions/domain-rules/seo/rules/03-crawl-discovery-and-indexing.md",
+        "augment-extensions/domain-rules/seo/rules/04-urls-canonicalization-and-status.md",
+        "augment-extensions/domain-rules/seo/rules/05-structured-data-and-result-appearance.md",
+        "augment-extensions/domain-rules/seo/rules/06-rendering-performance-and-accessibility.md",
+        "augment-extensions/domain-rules/seo/rules/07-local-and-regional-search.md",
+        "augment-extensions/domain-rules/seo/rules/08-measurement-and-reporting.md",
+        "augment-extensions/domain-rules/seo/sources.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/.openspec.yaml",
+        "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/design.md",
+        "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/proposal.md",
+        "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/specs/domain-rules/seo/spec.md",
+        "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/tasks.md",
+        "openspec/specs/domain-rules/seo/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": [],
+      "lastUpdated": "2026-12-19T00:26:43.447Z"
     }
   },
   "rules": {
@@ -11837,7 +11961,8 @@
         "bd-lvjw",
         "bd-6oiq",
         "bd-gqmx",
-        "bd-iglf"
+        "bd-iglf",
+        "bd-o0bm"
       ],
       "governedBy": [
         "terminal-manager",
@@ -12200,7 +12325,8 @@
         "bd-6oiq",
         "bd-qd32",
         "bd-gqmx",
-        "bd-iglf"
+        "bd-iglf",
+        "bd-o0bm"
       ],
       "governedBy": [
         "terminal-manager",
@@ -13298,7 +13424,8 @@
         "bd-gqmx",
         "bd-iglf",
         "bd-u8wn",
-        "bd-scel"
+        "bd-scel",
+        "bd-o0bm"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13381,7 +13508,9 @@
       ],
       "rulesApplied": [
         "character-count-management.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -14055,7 +14184,8 @@
         "bd-gqmx",
         "bd-iglf",
         "bd-u8wn",
-        "bd-scel"
+        "bd-scel",
+        "bd-o0bm"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14129,7 +14259,10 @@
         "issue-03-lifecycle-output-confinement"
       ],
       "rulesApplied": [
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -14194,7 +14327,8 @@
         "bd-6oiq",
         "bd-qd32",
         "bd-gqmx",
-        "bd-iglf"
+        "bd-iglf",
+        "bd-o0bm"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -14227,7 +14361,8 @@
         "coding-standards/graphql",
         "domain-rules/postgresql",
         "coding-standards/nestjs",
-        "domain-rules/redis"
+        "domain-rules/redis",
+        "domain-rules/seo"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -15009,7 +15144,8 @@
         "bd-6oiq",
         "bd-qd32",
         "bd-gqmx",
-        "bd-iglf"
+        "bd-iglf",
+        "bd-o0bm"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -15045,7 +15181,8 @@
         "coding-standards/graphql",
         "domain-rules/postgresql",
         "coding-standards/nestjs",
-        "domain-rules/redis"
+        "domain-rules/redis",
+        "domain-rules/seo"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -15104,7 +15241,8 @@
         "bd-6oiq",
         "bd-qd32",
         "bd-gqmx",
-        "bd-iglf"
+        "bd-iglf",
+        "bd-o0bm"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -15138,7 +15276,8 @@
         "coding-standards/graphql",
         "domain-rules/postgresql",
         "coding-standards/nestjs",
-        "domain-rules/redis"
+        "domain-rules/redis",
+        "domain-rules/seo"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -15646,7 +15785,8 @@
         "bd-6oiq",
         "bd-qd32",
         "bd-gqmx",
-        "bd-iglf"
+        "bd-iglf",
+        "bd-o0bm"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -15669,7 +15809,8 @@
         "coding-standards/graphql",
         "domain-rules/postgresql",
         "coding-standards/nestjs",
-        "domain-rules/redis"
+        "domain-rules/redis",
+        "domain-rules/seo"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -23351,7 +23492,8 @@
         "bd-4jju",
         "bd-vkik",
         "bd-vhe3",
-        "bd-owd6"
+        "bd-owd6",
+        "bd-o0bm"
       ],
       "governedBy": [
         "coding-standards/ruby",
@@ -30980,6 +31122,381 @@
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/seo/CHANGELOG.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/seo/README.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/seo/VERSION": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/seo/examples/README.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/seo/examples/search-review.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/seo/examples/structured-data/article.html": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/seo/examples/technical-launch-checklist.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/seo/metadata.json": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/seo/module.json": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/seo/rules/01-workflow-and-scope.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/seo/rules/02-content-and-search-intent.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/seo/rules/03-crawl-discovery-and-indexing.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/seo/rules/04-urls-canonicalization-and-status.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/seo/rules/05-structured-data-and-result-appearance.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/seo/rules/06-rendering-performance-and-accessibility.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/seo/rules/07-local-and-regional-search.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/seo/rules/08-measurement-and-reporting.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/seo/sources.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/.openspec.yaml": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/design.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/proposal.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/specs/domain-rules/seo/spec.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/tasks.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/domain-rules/seo/spec.md": {
+      "createdBy": "bd-o0bm",
+      "modifiedBy": [
+        "bd-o0bm"
+      ],
+      "governedBy": [
+        "domain-rules/seo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     }

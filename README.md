@@ -15,7 +15,7 @@ Use `augx` to find modules, link them into projects, mirror individual modules i
 Four module categories exist:
 
 - **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Node.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, Terraform, TypeScript, Vue.
-- **domain-rules** - subject-matter guidance independent of language. Currently shipped: AI Development, API Design, Database, Design (color), Docker, Kubernetes, MCP, Marketing Standards, PostgreSQL, Pricing Standards, Redis, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
+- **domain-rules** - subject-matter guidance independent of language. Currently shipped: AI Development, API Design, Database, Design (color), Docker, Kubernetes, MCP, Marketing Standards, PostgreSQL, Pricing Standards, Redis, Sales Standards, Security, SEO Guidance, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
 - **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.
 
@@ -388,6 +388,7 @@ This cumulative overview covers the main user-facing changes included in the npm
 - [**Ruby Coding Standards**](augment-extensions/coding-standards/ruby/README.md) cover Ruby conventions, objects, modules, errors, tests, security, and dependency management.
 - [**SQL Coding Standards**](augment-extensions/coding-standards/sql/README.md) cover dialect-aware queries, parameter binding, schema changes, performance, transactions, and testing.
 - [**AI Development**](augment-extensions/domain-rules/ai-development/README.md) covers cross-language RAG and Hugging Face workflows, including embeddings, tuning, inference, evaluation, and safe AI systems.
+- [**SEO Guidance**](augment-extensions/domain-rules/seo/README.md) covers search intent, useful content, crawl and index controls, canonicalization, structured data, rendering, local or regional considerations, and evidence-based verification. Search-platform behavior is dated and should be checked against the target engine's current official documentation.
 - [**Sales Standards**](augment-extensions/domain-rules/sales/README.md) covers sales-only discovery, qualification, solution fit, objections, negotiation, proposals, closing, account management, CRM operations, and forecasting. Marketing guidance is out of scope.
 - [**Marketing Standards**](augment-extensions/domain-rules/marketing/README.md) covers brand positioning, SEO, content, social and email marketing, paid media, conversion optimization, measurement, and compliance.
 
@@ -1517,7 +1518,7 @@ The [Playwright Testing Standards](augment-extensions/coding-standards/playwrigh
 
 ### domain-rules
 
-`ai-development`, `api-design`, `database`, `design`, `docker`, `kubernetes`, `marketing`, `mcp`, `postgresql`, `pricing`, `redis`, `sales`, `security`, `seo-sales-marketing`, `software-architecture`, `wordpress`, `wordpress-plugin`, plus the sibling `visual-design/` tree of vendor and domain palettes with its Provider Hub web-page style catalog.
+`ai-development`, `api-design`, `database`, `design`, `docker`, `kubernetes`, `marketing`, `mcp`, `postgresql`, `pricing`, `redis`, `sales`, `security`, `seo`, `seo-sales-marketing`, `software-architecture`, `wordpress`, `wordpress-plugin`, plus the sibling `visual-design/` tree of vendor and domain palettes with its Provider Hub web-page style catalog.
 
 ### workflows
 

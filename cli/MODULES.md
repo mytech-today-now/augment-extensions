@@ -1222,6 +1222,26 @@ augx link domain-rules/sales
 augx link domain-rules/security
 ```
 
+### SEO Guidance
+- **Module**: `domain-rules/seo`
+- **Version**: 1.0.0
+- **Character Count**: ~36,901
+- **Description**: Project-agnostic guidance for useful search content, crawlability, indexing, canonicalization, structured data, rendering, and evidence-based SEO verification.
+- **Contents**:
+  - 01 workflow and scope
+  - 02 content and search intent
+  - 03 crawl discovery and indexing
+  - 04 urls canonicalization and status
+  - 05 structured data and result appearance
+  - 06 rendering performance and accessibility
+  - 07 local and regional search
+  - 08 measurement and reporting
+
+**Usage**:
+```bash
+augx link domain-rules/seo
+```
+
 ### SEO, Sales, and Marketing Content Standards
 - **Module**: `domain-rules/seo-sales-marketing`
 - **Version**: 1.0.0
@@ -1507,10 +1527,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 84
+- **Total Modules**: 85
 - **Coding Standards**: 44
-- **Domain Rules**: 30
+- **Domain Rules**: 31
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,462,284
+- **Total Character Count**: ~5,499,185

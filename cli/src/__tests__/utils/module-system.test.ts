@@ -2,7 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
-import { validateProjectAgnostic } from '../../utils/module-system';
+import { loadModule, validateModuleStructure, validateProjectAgnostic } from '../../utils/module-system';
 
 const MODULE_METADATA = {
   name: 'test-module',
@@ -38,6 +38,56 @@ function withModuleFixture<T>(
     fs.rmSync(modulePath, { recursive: true, force: true });
   }
 }
+
+function withBareModuleDirectory<T>(fn: (modulePath: string) => T): T {
+  const modulePath = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-module-metadata-'));
+  fs.mkdirSync(path.join(modulePath, 'rules'), { recursive: true });
+  fs.writeFileSync(path.join(modulePath, 'README.md'), '# Fixture module\n');
+
+  try {
+    return fn(modulePath);
+  } finally {
+    fs.rmSync(modulePath, { recursive: true, force: true });
+  }
+}
+
+describe('module metadata validation and loading', () => {
+  it('rejects malformed JSON and keeps it out of module loading', () => {
+    withBareModuleDirectory(modulePath => {
+      fs.writeFileSync(path.join(modulePath, 'module.json'), '{ invalid json');
+
+      const result = validateModuleStructure(modulePath);
+
+      expect(result.valid).toBe(false);
+      expect(result.errors[0]).toMatch(/^Invalid JSON in module\.json:/);
+      expect(loadModule(modulePath)).toBeNull();
+    });
+  });
+
+  it('reports a missing manifest and does not load the incomplete module', () => {
+    withBareModuleDirectory(modulePath => {
+      const result = validateModuleStructure(modulePath);
+
+      expect(result.valid).toBe(false);
+      expect(result.errors).toContain('Missing required file: module.json');
+      expect(loadModule(modulePath)).toBeNull();
+    });
+  });
+
+  it('rejects metadata fields that do not match the module schema', () => {
+    withBareModuleDirectory(modulePath => {
+      fs.writeFileSync(path.join(modulePath, 'module.json'), JSON.stringify({
+        ...MODULE_METADATA,
+        tags: 'seo'
+      }));
+
+      const result = validateModuleStructure(modulePath);
+
+      expect(result.valid).toBe(false);
+      expect(result.errors).toContain('tags must be an array');
+    });
+  });
+});
 
 describe('validateProjectAgnostic', () => {
   it.each([

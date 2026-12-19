@@ -1,0 +1,53 @@
+{
+  "version": "1.0.0",
+  "name": "seo",
+  "displayName": "SEO Guidance",
+  "description": "Project-agnostic guidance for useful search content, crawlability, indexing, canonicalization, structured data, rendering, and evidence-based SEO verification.",
+  "type": "domain-rules",
+  "tags": [
+    "seo",
+    "search engine optimization",
+    "search visibility",
+    "technical seo",
+    "on-page seo",
+    "crawlability",
+    "indexability",
+    "search intent",
+    "canonical urls",
+    "robots.txt",
+    "sitemaps",
+    "structured data",
+    "search console",
+    "local seo",
+    "international seo"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 36901,
+  "lastUpdated": "2026-12-18",
+  "files": {
+    "rules": [
+      "01-workflow-and-scope.md",
+      "02-content-and-search-intent.md",
+      "03-crawl-discovery-and-indexing.md",
+      "04-urls-canonicalization-and-status.md",
+      "05-structured-data-and-result-appearance.md",
+      "06-rendering-performance-and-accessibility.md",
+      "07-local-and-regional-search.md",
+      "08-measurement-and-reporting.md"
+    ],
+    "examples": [
+      "README.md",
+      "search-review.md",
+      "technical-launch-checklist.md",
+      "structured-data/article.html"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "sources.md"
+    ]
+  }
+}

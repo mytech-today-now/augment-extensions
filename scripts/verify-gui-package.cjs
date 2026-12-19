@@ -20,6 +20,7 @@ const dockerId = 'domain-rules/docker';
 const kubernetesId = 'domain-rules/kubernetes';
 const postgresqlId = 'domain-rules/postgresql';
 const redisId = 'domain-rules/redis';
+const seoId = 'domain-rules/seo';
 const pythonId = 'coding-standards/python';
 const pythonMlAiId = 'coding-standards/python-ml-ai';
 const angularId = 'coding-standards/angular';
@@ -35,7 +36,7 @@ const luaId = 'coding-standards/lua';
 const nestjsId = 'coding-standards/nestjs';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, postgresqlId, redisId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -1638,6 +1639,98 @@ async function verify(consumer, packageRoot) {
   check('installed Redis GUI cancellation, unlink, repeat unlink, and sibling preservation pass', () => {
     assert.strictEqual(redisAfterLink.modules.filter(record => record.name === redisId).length, 1);
     assert.deepStrictEqual(read(), redisBeforeGui);
+    assertDependenciesUnchanged();
+  });
+  const packagedSeo = discoverModules().find(module => module.fullName === seoId);
+  const seoBeforeGui = read();
+  check('installed SEO module metadata, complete assets, exact count, validation, and CLI discovery survive packaging', () => {
+    assert(packagedSeo, 'Packaged SEO module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedSeo.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(packagedSeo.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    const actualFiles = listModuleFiles(packagedSeo.path).sort();
+    assert.strictEqual(manifest.name, 'seo');
+    assert.strictEqual(manifest.displayName, 'SEO Guidance');
+    assert.strictEqual(manifest.type, 'domain-rules');
+    assert.strictEqual(manifest.augment.category, 'domain-rules');
+    assert.strictEqual(manifest.augment.autoLoad, false);
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.deepStrictEqual(manifest.compatibility, metadata.compatibility);
+    for (const key of ['name', 'version', 'displayName', 'description', 'type', 'tags', 'dependencies']) {
+      assert.deepStrictEqual(metadata[key], manifest[key], `SEO metadata differs for ${key}`);
+    }
+    assert.deepStrictEqual([...manifest.files].sort(), actualFiles, 'Packaged SEO inventory differs from its manifest');
+    assert.deepStrictEqual([...metadata.files.rules].sort(), listModuleFiles(path.join(packagedSeo.path, 'rules')).sort());
+    assert.deepStrictEqual([...metadata.files.examples].sort(), listModuleFiles(path.join(packagedSeo.path, 'examples')).sort());
+    assert.deepStrictEqual([...metadata.files.documentation].sort(), ['CHANGELOG.md', 'README.md', 'sources.md'].sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(packagedSeo.path), manifest.augment.characterCount);
+    assert(manifest.augment.characterCount < 50000, 'SEO module exceeds the module character limit');
+    assert.strictEqual(fs.readFileSync(path.join(packagedSeo.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    assert(fs.readFileSync(path.join(packagedSeo.path, 'sources.md'), 'utf8').includes('2026-12-18'));
+    for (const file of manifest.files) assert(fs.statSync(path.join(packagedSeo.path, file)).isFile(), `Missing packaged SEO file: ${file}`);
+    const assets = getGuiModuleAssets(packagedSeo);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    assert(command(['validate', seoId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', seoId, 'README.md', '--format', 'text']).stdout.includes('# SEO Guidance'));
+    assert(command(['show', seoId, 'examples/structured-data/article.html', '--format', 'text']).stdout.includes('"@type": "Article"'));
+    for (const query of ['SEO', 'crawlability', seoId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${seoId}`), `Packaged CLI search missed SEO for ${query}`);
+      const seoRows = result.split(/\r?\n/).filter(line => line.trim() === `Module: ${seoId}`);
+      assert.strictEqual(seoRows.length, 1, `Packaged CLI duplicated SEO for ${query}`);
+    }
+    const seoSearch = command(['search', 'SEO']).stdout;
+    assert(seoSearch.includes('Module: domain-rules/marketing'), 'SEO search omitted the focused marketing module');
+    assert(seoSearch.includes('Module: domain-rules/seo-sales-marketing'), 'SEO search omitted the legacy combined module');
+    const curatedCatalog = fs.readFileSync(path.join(packageRoot, 'modules.md'), 'utf8');
+    assert.strictEqual(curatedCatalog.split(`- **Module**: \`${seoId}\``).length - 1, 1);
+    assert(!seoBeforeGui.modules.some(record => record.name === seoId), 'SEO was linked before GUI selection');
+    assertDependenciesUnchanged();
+  });
+  const packagedSeoAssets = getGuiModuleAssets(packagedSeo);
+  const seoGuiLogStart = logs.length;
+  let seoChoiceCount = 0;
+  await session([
+    { action: 'search' }, { searchTerm: 'SEO' }, { linkNow: false }, { viewDetails: true },
+    { moduleId: seoId },
+    ...packagedSeoAssets.map(asset => ({ asset })),
+    { asset: 'manage' }, { selectedModules: [seoId] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const selector = questions.find(question => question.name === 'moduleId');
+    if (selector) seoChoiceCount = selector.choices.filter(choice => choice.value === seoId).length;
+  });
+  check('installed GUI searches SEO, reads every static asset, and links while preserving sibling configuration', () => {
+    const output = logs.slice(seoGuiLogStart).join('\n');
+    assert.strictEqual(seoChoiceCount, 1, 'SEO is not a unique installed GUI result');
+    for (const asset of packagedSeoAssets) {
+      const content = fs.readFileSync(path.join(packagedSeo.path, asset), 'utf8').trim();
+      assert(content.length > 0, `Empty packaged SEO GUI asset ${asset}`);
+      assert(output.includes(content.slice(0, Math.min(content.length, 100))), `GUI did not display SEO asset ${asset}`);
+    }
+    for (const text of ['ID: ' + seoId, 'Manifest name: seo', '# SEO Guidance', '# Content and Search Intent']) {
+      assert(output.includes(text), `Installed SEO GUI did not show ${text}`);
+    }
+    assert.strictEqual(read().modules.filter(record => record.name === seoId).length, 1);
+    for (const existing of seoBeforeGui.modules) {
+      assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing,
+        `SEO GUI changed sibling module ${existing.name}`);
+    }
+    assert.deepStrictEqual(read().settings, seoBeforeGui.settings);
+    assert.deepStrictEqual(read().custom, seoBeforeGui.custom);
+    assertDependenciesUnchanged();
+  });
+  const seoAfterLink = read();
+  await session([
+    { action: 'browse-modules' }, { moduleId: seoId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: false }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed SEO GUI cancellation and unlink preserve original configuration', () => {
+    assert.strictEqual(seoAfterLink.modules.filter(record => record.name === seoId).length, 1);
+    assert.deepStrictEqual(read(), seoBeforeGui);
     assertDependenciesUnchanged();
   });
   const packagedNestjs = discoverModules().find(module => module.fullName === nestjsId);

@@ -16,6 +16,7 @@ import {
   createLifecycleSnapshotFromArtifact,
   exportLifecycleReport,
   getLatestLifecycleBackup,
+  inspectAiPromptsArchiveRestore,
   LifecycleArchiveError,
   LifecycleBackupError,
   listSafeFixes,
@@ -31,6 +32,7 @@ import type {
   LifecycleIssue,
   LifecycleSnapshot,
 } from '../types/lifecycle';
+import type { ZipExtractConflict } from '../utils/zip-archive';
 
 interface LifecycleCommandOptions {
   json?: boolean;
@@ -145,10 +147,73 @@ async function chooseFixes(
   return Array.isArray(fixes) ? orderedFixes(fixes as LifecycleFixId[]) : [];
 }
 
+interface AiPromptsRestoreApproval {
+  proceed: boolean;
+  force: boolean;
+  conflicts: ZipExtractConflict[];
+}
+
+async function prepareAiPromptsRestore(
+  snapshot: LifecycleSnapshot,
+  fixes: LifecycleFixId[],
+  options: LifecycleCommandOptions,
+  promptApi: InteractivePrompt | null
+): Promise<AiPromptsRestoreApproval | undefined> {
+  if (!fixes.includes('restore-ai-prompts-directory')) {
+    return undefined;
+  }
+
+  const archives = snapshot.artifact?.archives ?? [];
+  const archive = archives[archives.length - 1];
+  if (!archive) {
+    throw new LifecycleArchiveError('No retained ai-prompts archive is available.');
+  }
+
+  const plan = await inspectAiPromptsArchiveRestore(archive.path, projectRoot());
+  const conflicts = plan.conflicts;
+  const blocked = conflicts.filter((conflict) => !conflict.replaceable);
+  if (options.dryRun) {
+    return { proceed: true, force: false, conflicts };
+  }
+  if (blocked.length > 0) {
+    throw new LifecycleArchiveError(
+      `Cannot restore ai-prompts because these destination paths cannot be replaced safely: ` +
+        blocked.map((conflict) => `${conflict.path} (${conflict.reason})`).join(', ')
+    );
+  }
+  if (conflicts.length === 0 || options.force) {
+    return { proceed: true, force: options.force === true, conflicts };
+  }
+  if (!promptApi) {
+    throw new LifecycleArchiveError(
+      `ai-prompts restore found conflicts at ${conflicts.map((conflict) => conflict.path).join(', ')}. ` +
+        'Run the repair interactively or pass --force to create a verified pre-restore archive and replace them.'
+    );
+  }
+
+  const conflictList = conflicts.map((conflict) => `  - ${conflict.path}`).join('\n');
+  const { confirm } = await promptApi.prompt<{ confirm?: boolean }>([
+    {
+      type: 'confirm',
+      name: 'confirm',
+      message:
+        `Replace ${conflicts.length} existing ai-prompts file(s)? A verified pre-restore archive will be created first.\n` +
+        conflictList,
+      default: false,
+    },
+  ]);
+  if (!confirm) {
+    console.log(chalk.yellow('ai-prompts restore cancelled; no project files were changed.'));
+    return { proceed: false, force: false, conflicts };
+  }
+  return { proceed: true, force: true, conflicts };
+}
+
 async function applyRepairFix(
   fix: LifecycleFixId,
   snapshot: LifecycleSnapshot,
-  options: LifecycleCommandOptions
+  options: LifecycleCommandOptions,
+  restoreApproval?: AiPromptsRestoreApproval
 ): Promise<LifecycleArchive | undefined> {
   const root = projectRoot();
 
@@ -195,8 +260,11 @@ async function applyRepairFix(
       if (!archive) {
         throw new Error('No retained ai-prompts archive is available.');
       }
-      await restoreAiPromptsArchive(archive.path, root);
-      return undefined;
+      const restored = await restoreAiPromptsArchive(archive.path, root, {
+        force: restoreApproval?.force ?? false,
+        expectedConflicts: restoreApproval?.conflicts,
+      });
+      return restored.preRestoreArchive;
     }
     case 'reinstall-core-rules': {
       const results = await Promise.all([
@@ -237,6 +305,7 @@ function finalizeLifecycleSnapshot(
   artifactOptions: {
     backup?: ReturnType<typeof createLifecycleBackup>;
     archive?: LifecycleArchive;
+    archives?: LifecycleArchive[];
     status?: LifecycleSnapshot['status'];
     operationName?: 'repair' | 'rollback' | 'self-remove';
   } = {}
@@ -247,6 +316,7 @@ function finalizeLifecycleSnapshot(
     status: artifactOptions.status,
     backup: artifactOptions.backup,
     archive: artifactOptions.archive,
+    archives: artifactOptions.archives,
     operation: {
       name: artifactOptions.operationName ?? 'repair',
       status: 'succeeded',
@@ -293,37 +363,58 @@ async function runStatus(options: LifecycleCommandOptions): Promise<void> {
 }
 
 async function runRepair(options: LifecycleCommandOptions, promptApi: InteractivePrompt | null): Promise<void> {
-  const snapshot = buildLifecycleSnapshot(projectRoot());
+  let snapshot = buildLifecycleSnapshot(projectRoot(), { persist: false });
   const fixes = await chooseFixes(snapshot, options, promptApi);
 
   if (fixes.length === 0) {
+    if (!options.dryRun) {
+      buildLifecycleSnapshot(projectRoot());
+    }
     if (!options.json) {
       console.log(chalk.gray('No safe fixes are available. Use augx lifecycle report for details.'));
     }
     return;
   }
 
+  const restoreApproval = await prepareAiPromptsRestore(snapshot, fixes, options, promptApi);
+
   if (options.dryRun) {
     console.log(chalk.blue('\nDry run repair plan\n'));
     for (const fix of fixes) {
       console.log(chalk.gray(`  - ${fix}`));
     }
+    if (restoreApproval) {
+      if (restoreApproval.conflicts.length === 0) {
+        console.log(chalk.gray('  ai-prompts conflicts: none'));
+      } else {
+        console.log(chalk.gray('  ai-prompts conflicts:'));
+        for (const conflict of restoreApproval.conflicts) {
+          const state = conflict.replaceable ? 'replaceable' : 'blocked';
+          console.log(chalk.gray(`    - ${conflict.path} (${state}: ${conflict.reason})`));
+        }
+      }
+    }
     return;
   }
 
+  if (restoreApproval && !restoreApproval.proceed) {
+    return;
+  }
+
+  snapshot = buildLifecycleSnapshot(projectRoot());
   const backup = createLifecycleBackup(projectRoot(), 'lifecycle repair');
-  let archive: LifecycleArchive | undefined;
+  const archives: LifecycleArchive[] = [];
 
   for (const fix of fixes) {
-    const createdArchive = await applyRepairFix(fix, snapshot, options);
+    const createdArchive = await applyRepairFix(fix, snapshot, options, restoreApproval);
     if (createdArchive) {
-      archive = createdArchive;
+      archives.push(createdArchive);
     }
   }
 
   const updatedSnapshot = finalizeLifecycleSnapshot(snapshot, {
     backup,
-    archive,
+    archives,
     operationName: 'repair',
   });
 

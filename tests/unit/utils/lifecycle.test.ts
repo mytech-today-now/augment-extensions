@@ -7,6 +7,7 @@ import { join } from 'path';
 import { TestEnvironment } from '../../helpers/test-env';
 import {
   buildLifecycleSnapshot,
+  inspectAiPromptsArchiveRestore,
   restoreAiPromptsArchive,
   createAiPromptsArchive,
   createLifecycleBackup,
@@ -18,7 +19,12 @@ import {
   restoreLifecycleBackup,
   LifecycleBackupPartialRecoveryError,
 } from '@cli/utils/lifecycle';
-import { DEFAULT_ZIP_CREATE_LIMITS, checksumFile, createZipArchiveFromEntries } from '@cli/utils/zip-archive';
+import {
+  DEFAULT_ZIP_CREATE_LIMITS,
+  checksumFile,
+  createZipArchiveFromEntries,
+  extractZipArchiveSafely,
+} from '@cli/utils/zip-archive';
 
 const lifecycleFsTestHooks = vi.hoisted(() => ({
   afterMkdir: null as null | ((pathValue: string) => void),
@@ -619,6 +625,173 @@ describe('lifecycle utilities', () => {
     expect(await readFile(receiptPath, 'utf-8')).toBe(receipt);
   });
 
+  it('refuses prompt collisions by default without creating a recovery archive', async () => {
+    const project = await testEnv.createProject({ name: 'archive-restore-default-conflict-project' });
+    const archivePath = join(getLifecycleArchiveRoot(project.path), 'older.zip');
+    const archivedBytes = Buffer.from('older prompt bytes\n');
+    const currentBytes = Buffer.from('newer user prompt bytes\n');
+    await mkdir(join(project.path, 'ai-prompts'), { recursive: true });
+    await writeFile(join(project.path, 'ai-prompts', 'current.md'), currentBytes);
+    await createZipArchiveFromEntries(
+      [{ relativePath: 'ai-prompts/current.md', data: archivedBytes }],
+      archivePath
+    );
+
+    await expect(restoreAiPromptsArchive(archivePath, project.path)).rejects.toThrow(
+      'Refusing to overwrite existing ai-prompts files without confirmation or --force'
+    );
+
+    expect(await readFile(join(project.path, 'ai-prompts', 'current.md'))).toEqual(currentBytes);
+    expect(readdirSync(getLifecycleArchiveRoot(project.path))).toEqual(['older.zip']);
+  });
+
+  it('creates a verified pre-restore archive and preserves unrelated prompt files byte-for-byte', async () => {
+    const project = await testEnv.createProject({ name: 'archive-restore-recoverable-project' });
+    const archivePath = join(getLifecycleArchiveRoot(project.path), 'older-nested.zip');
+    const archivedBytes = Buffer.from([0, 10, 13, 128, 255]);
+    const archiveOnlyBytes = Buffer.from('# Archived additional prompt\r\n');
+    const newerBytes = Buffer.from([255, 128, 13, 10, 0]);
+    const customOnlyBytes = Buffer.from('locally authored prompt absent from archive\n');
+    const privateBytes = Buffer.from('unrelated nested prompt bytes\0');
+    await mkdir(join(project.path, 'ai-prompts', 'notes'), { recursive: true });
+    await mkdir(join(project.path, 'ai-prompts', 'private', 'work'), { recursive: true });
+    await writeFile(join(project.path, 'ai-prompts', 'notes', 'current.md'), newerBytes);
+    await writeFile(join(project.path, 'ai-prompts', 'notes', 'custom-only.md'), customOnlyBytes);
+    await writeFile(join(project.path, 'ai-prompts', 'private', 'work', 'keep.bin'), privateBytes);
+    await createZipArchiveFromEntries([
+      { relativePath: 'ai-prompts/notes/current.md', data: archivedBytes },
+      { relativePath: 'ai-prompts/notes/archive-only.md', data: archiveOnlyBytes },
+    ], archivePath);
+
+    const plan = await inspectAiPromptsArchiveRestore(archivePath, project.path);
+    expect(plan.conflicts).toEqual([
+      { path: 'ai-prompts/notes/current.md', reason: 'an existing file will be replaced', replaceable: true },
+    ]);
+    const restored = await restoreAiPromptsArchive(archivePath, project.path, {
+      force: true,
+      expectedConflicts: plan.conflicts,
+    });
+
+    expect(await readFile(join(project.path, 'ai-prompts', 'notes', 'current.md'))).toEqual(archivedBytes);
+    expect(await readFile(join(project.path, 'ai-prompts', 'notes', 'archive-only.md'))).toEqual(archiveOnlyBytes);
+    expect(await readFile(join(project.path, 'ai-prompts', 'notes', 'custom-only.md'))).toEqual(customOnlyBytes);
+    expect(await readFile(join(project.path, 'ai-prompts', 'private', 'work', 'keep.bin'))).toEqual(privateBytes);
+    expect(restored.preRestoreArchive).toBeDefined();
+
+    const recoveryArchive = restored.preRestoreArchive!;
+    expect(checksumFile(recoveryArchive.path)).toBe(recoveryArchive.checksum);
+    const recoveryDirectory = join(testEnv.tempDir, 'verified-pre-restore-recovery');
+    await mkdir(recoveryDirectory, { recursive: true });
+    await extractZipArchiveSafely(recoveryArchive.path, recoveryDirectory);
+    expect(await readFile(join(recoveryDirectory, 'ai-prompts', 'notes', 'current.md'))).toEqual(newerBytes);
+    expect(await readFile(join(recoveryDirectory, 'ai-prompts', 'notes', 'custom-only.md'))).toEqual(customOnlyBytes);
+    expect(await readFile(join(recoveryDirectory, 'ai-prompts', 'private', 'work', 'keep.bin'))).toEqual(privateBytes);
+  });
+
+  it('retains a recoverable pre-restore archive when prompt commit fails', async () => {
+    const project = await testEnv.createProject({ name: 'archive-restore-commit-failure-project' });
+    const archivePath = join(getLifecycleArchiveRoot(project.path), 'failing-restore.zip');
+    const firstBefore = Buffer.from('first current bytes\n');
+    const secondBefore = Buffer.from('second current bytes\n');
+    const unrelatedBefore = Buffer.from('unrelated prompt bytes\n');
+    const firstTarget = join(project.path, 'ai-prompts', 'first.md');
+    const secondTarget = join(project.path, 'ai-prompts', 'second.md');
+    await mkdir(join(project.path, 'ai-prompts'), { recursive: true });
+    await writeFile(firstTarget, firstBefore);
+    await writeFile(secondTarget, secondBefore);
+    await writeFile(join(project.path, 'ai-prompts', 'unrelated.md'), unrelatedBefore);
+    await createZipArchiveFromEntries([
+      { relativePath: 'ai-prompts/first.md', data: Buffer.from('restored first\n') },
+      { relativePath: 'ai-prompts/second.md', data: Buffer.from('restored second\n') },
+    ], archivePath);
+    const plan = await inspectAiPromptsArchiveRestore(archivePath, project.path);
+    let injected = false;
+    lifecycleFsTestHooks.beforeRename = (sourcePath, destinationPath) => {
+      if (
+        !injected &&
+        destinationPath === secondTarget &&
+        sourcePath.includes(`${path.sep}files${path.sep}ai-prompts${path.sep}second.md`)
+      ) {
+        injected = true;
+        throw new Error('injected lifecycle restore commit failure');
+      }
+    };
+
+    let failure: unknown;
+    try {
+      await restoreAiPromptsArchive(archivePath, project.path, {
+        force: true,
+        expectedConflicts: plan.conflicts,
+      });
+    } catch (error) {
+      failure = error;
+    } finally {
+      lifecycleFsTestHooks.beforeRename = null;
+    }
+
+    expect(injected).toBe(true);
+    expect(failure).toBeInstanceOf(Error);
+    const message = (failure as Error).message;
+    expect(message).toContain('Archive restore failed during commit: injected lifecycle restore commit failure');
+    const recoveryMatch = message.match(/Pre-restore ai-prompts archive retained at (.+) \(SHA-256 ([a-f0-9]{64})\)\./);
+    expect(recoveryMatch).not.toBeNull();
+    const recoveryArchivePath = recoveryMatch![1];
+    expect(checksumFile(recoveryArchivePath)).toBe(recoveryMatch![2]);
+
+    expect(await readFile(firstTarget)).toEqual(firstBefore);
+    expect(await readFile(secondTarget)).toEqual(secondBefore);
+    expect(await readFile(join(project.path, 'ai-prompts', 'unrelated.md'))).toEqual(unrelatedBefore);
+    const recoveryDirectory = join(testEnv.tempDir, 'failed-restore-recovery');
+    await mkdir(recoveryDirectory, { recursive: true });
+    await extractZipArchiveSafely(recoveryArchivePath, recoveryDirectory);
+    expect(await readFile(join(recoveryDirectory, 'ai-prompts', 'first.md'))).toEqual(firstBefore);
+    expect(await readFile(join(recoveryDirectory, 'ai-prompts', 'second.md'))).toEqual(secondBefore);
+    expect(await readFile(join(recoveryDirectory, 'ai-prompts', 'unrelated.md'))).toEqual(unrelatedBefore);
+  });
+
+  it('stops before commit when prompt bytes change after the recovery archive is created', async () => {
+    const project = await testEnv.createProject({ name: 'archive-restore-concurrent-edit-project' });
+    const archivePath = join(getLifecycleArchiveRoot(project.path), 'concurrent-edit.zip');
+    const target = join(project.path, 'ai-prompts', 'current.md');
+    const originalBytes = Buffer.from('content captured by recovery archive\n');
+    const concurrentBytes = Buffer.from('new edit during staged restore\n');
+    await mkdir(join(project.path, 'ai-prompts'), { recursive: true });
+    await writeFile(target, originalBytes);
+    await createZipArchiveFromEntries(
+      [{ relativePath: 'ai-prompts/current.md', data: Buffer.from('older archive bytes\n') }],
+      archivePath
+    );
+    const plan = await inspectAiPromptsArchiveRestore(archivePath, project.path);
+    let injected = false;
+    lifecycleFsTestHooks.afterMkdir = (pathValue) => {
+      if (!injected && pathValue.includes(`${path.sep}files${path.sep}ai-prompts`)) {
+        injected = true;
+        fs.writeFileSync(target, concurrentBytes);
+      }
+    };
+
+    let failure: unknown;
+    try {
+      await restoreAiPromptsArchive(archivePath, project.path, {
+        force: true,
+        expectedConflicts: plan.conflicts,
+      });
+    } catch (error) {
+      failure = error;
+    } finally {
+      lifecycleFsTestHooks.afterMkdir = null;
+    }
+
+    expect(injected).toBe(true);
+    expect(failure).toBeInstanceOf(Error);
+    const message = (failure as Error).message;
+    expect(message).toContain('ai-prompts changed after its pre-restore archive was created');
+    expect(await readFile(target)).toEqual(concurrentBytes);
+    const recoveryMatch = message.match(/Pre-restore ai-prompts archive retained at (.+) \(SHA-256 ([a-f0-9]{64})\)\./);
+    expect(recoveryMatch).not.toBeNull();
+    expect(checksumFile(recoveryMatch![1])).toBe(recoveryMatch![2]);
+  });
+
   it('preserves lifecycle receipts and existing prompts when archive metadata exceeds safe limits', async () => {
     const project = await testEnv.createProject({ name: 'rejected-archive-restore-project' });
     const archivePath = join(project.path, '.augment', 'lifecycle', 'archives', 'rejected.zip');
@@ -644,7 +817,7 @@ describe('lifecycle utilities', () => {
     await mkdir(join(project.path, 'ai-prompts'), { recursive: true });
     await writeFile(join(project.path, 'ai-prompts', 'current.md'), 'existing prompts');
 
-    await expect(restoreAiPromptsArchive(archivePath, project.path)).rejects.toThrow(
+    await expect(restoreAiPromptsArchive(archivePath, project.path, { force: true })).rejects.toThrow(
       'Archive exceeds safe restore limits; existing files were preserved.\n' +
         'The retained archive is available for selective manual recovery into a new directory.'
     );

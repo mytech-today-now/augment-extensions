@@ -1,11 +1,55 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { existsSync, readdirSync, symlinkSync, truncateSync } from 'fs';
+import { existsSync, readFileSync, readdirSync, symlinkSync, truncateSync } from 'fs';
 import { mkdir, readFile, writeFile } from 'fs/promises';
 import { join } from 'path';
 import { TestEnvironment } from '../../helpers/test-env';
 import { lifecycleCommand } from '@cli/commands/lifecycle';
-import { createLifecycleBackup, getLifecycleArchiveRoot } from '@cli/utils/lifecycle';
+import {
+  createLifecycleBackup,
+  getLifecycleArchiveRoot,
+  getLifecycleBackupRoot,
+  refreshLifecycleArtifact,
+} from '@cli/utils/lifecycle';
 import { DEFAULT_ZIP_CREATE_LIMITS } from '@cli/utils/zip-archive';
+import { checksumFile, createZipArchiveFromEntries, extractZipArchiveSafely } from '@cli/utils/zip-archive';
+
+async function createPromptRestoreFixture(testEnv: TestEnvironment, name: string) {
+  const project = await testEnv.createProject({ name });
+  const currentPromptPath = join(project.path, 'ai-prompts', 'notes', 'current.md');
+  const unrelatedPromptPath = join(project.path, 'ai-prompts', 'private', 'keep.md');
+  const currentBytes = Buffer.from('newer current prompt\n');
+  const unrelatedBytes = Buffer.from('unrelated custom prompt\0bytes\n');
+  const archivedBytes = Buffer.from('older archived prompt\n');
+  await mkdir(join(project.path, 'ai-prompts', 'notes'), { recursive: true });
+  await mkdir(join(project.path, 'ai-prompts', 'private'), { recursive: true });
+  await writeFile(currentPromptPath, currentBytes);
+  await writeFile(unrelatedPromptPath, unrelatedBytes);
+
+  const archivePath = join(getLifecycleArchiveRoot(project.path), 'retained-older.zip');
+  const created = await createZipArchiveFromEntries(
+    [{ relativePath: 'ai-prompts/notes/current.md', data: archivedBytes }],
+    archivePath
+  );
+  refreshLifecycleArtifact(project.path, {
+    archive: {
+      id: 'retained-older',
+      createdAt: new Date().toISOString(),
+      path: created.path,
+      checksum: created.checksum,
+      source: 'isolated command fixture',
+    },
+  });
+
+  return {
+    project,
+    currentPromptPath,
+    unrelatedPromptPath,
+    currentBytes,
+    unrelatedBytes,
+    archivedBytes,
+    archivePath,
+  };
+}
 
 describe('lifecycle command archive diagnostics', () => {
   let testEnv: TestEnvironment;
@@ -24,6 +68,110 @@ describe('lifecycle command archive diagnostics', () => {
     process.exitCode = originalExitCode ?? 0;
     vi.restoreAllMocks();
     await testEnv.cleanup();
+  });
+
+  it('shows every prompt collision in dry-run without creating lifecycle outputs', async () => {
+    const fixture = await createPromptRestoreFixture(testEnv, 'archive-command-dry-run-project');
+    const artifactPath = join(fixture.project.path, '.augment', 'lifecycle.json');
+    const artifactBefore = await readFile(artifactPath);
+    const archiveBefore = await readFile(fixture.archivePath);
+    process.chdir(fixture.project.path);
+    const output = vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    await lifecycleCommand('repair', { fix: 'restore-ai-prompts-directory', dryRun: true }, null);
+
+    const outputText = output.mock.calls.flat().map(String).join('\n');
+    expect(outputText).toContain('ai-prompts conflicts:');
+    expect(outputText).toContain('ai-prompts/notes/current.md');
+    expect(outputText).toContain('replaceable');
+    expect(await readFile(fixture.currentPromptPath)).toEqual(fixture.currentBytes);
+    expect((await readFile(artifactPath)).equals(artifactBefore)).toBe(true);
+    expect((await readFile(fixture.archivePath)).equals(archiveBefore)).toBe(true);
+    expect(readdirSync(getLifecycleBackupRoot(fixture.project.path))).toEqual([]);
+    expect(readdirSync(getLifecycleArchiveRoot(fixture.project.path))).toEqual(['retained-older.zip']);
+  });
+
+  it('requires explicit force for noninteractive prompt replacement', async () => {
+    const fixture = await createPromptRestoreFixture(testEnv, 'archive-command-noninteractive-project');
+    const artifactPath = join(fixture.project.path, '.augment', 'lifecycle.json');
+    const artifactBefore = await readFile(artifactPath);
+    process.chdir(fixture.project.path);
+    const diagnostic = vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+
+    await lifecycleCommand('repair', { fix: 'restore-ai-prompts-directory' }, null);
+
+    expect(process.exitCode).toBe(1);
+    expect(String(diagnostic.mock.calls[0]?.[0])).toContain('--force');
+    expect(String(diagnostic.mock.calls[0]?.[0])).toContain('ai-prompts/notes/current.md');
+    expect(await readFile(fixture.currentPromptPath)).toEqual(fixture.currentBytes);
+    expect((await readFile(artifactPath)).equals(artifactBefore)).toBe(true);
+    expect(readdirSync(getLifecycleBackupRoot(fixture.project.path))).toEqual([]);
+    expect(readdirSync(getLifecycleArchiveRoot(fixture.project.path))).toEqual(['retained-older.zip']);
+  });
+
+  it('writes nothing when the operator declines prompt replacement', async () => {
+    const fixture = await createPromptRestoreFixture(testEnv, 'archive-command-declined-project');
+    const artifactPath = join(fixture.project.path, '.augment', 'lifecycle.json');
+    const artifactBefore = await readFile(artifactPath);
+    const archiveBefore = await readFile(fixture.archivePath);
+    process.chdir(fixture.project.path);
+    const output = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const prompt = vi.fn(async () => ({ confirm: false }));
+
+    await lifecycleCommand('repair', { fix: 'restore-ai-prompts-directory' }, { prompt });
+
+    expect(prompt).toHaveBeenCalledTimes(1);
+    expect(String(output.mock.calls.flat().map(String).join('\n'))).toContain('no project files were changed');
+    expect(await readFile(fixture.currentPromptPath)).toEqual(fixture.currentBytes);
+    expect(await readFile(fixture.unrelatedPromptPath)).toEqual(fixture.unrelatedBytes);
+    expect((await readFile(artifactPath)).equals(artifactBefore)).toBe(true);
+    expect((await readFile(fixture.archivePath)).equals(archiveBefore)).toBe(true);
+    expect(readdirSync(getLifecycleBackupRoot(fixture.project.path))).toEqual([]);
+    expect(readdirSync(getLifecycleArchiveRoot(fixture.project.path))).toEqual(['retained-older.zip']);
+  });
+
+  it('requires a verified recovery archive before a forced repair replacement', async () => {
+    const fixture = await createPromptRestoreFixture(testEnv, 'archive-command-forced-project');
+    process.chdir(fixture.project.path);
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+
+    await lifecycleCommand('repair', { fix: 'restore-ai-prompts-directory', force: true }, null);
+
+    expect(await readFile(fixture.currentPromptPath)).toEqual(fixture.archivedBytes);
+    expect(await readFile(fixture.unrelatedPromptPath)).toEqual(fixture.unrelatedBytes);
+    const artifact = JSON.parse(await readFile(join(fixture.project.path, '.augment', 'lifecycle.json'), 'utf-8'));
+    const recoveryArchive = artifact.archives.find((entry: { source?: string }) =>
+      entry.source === 'pre-restore lifecycle recovery'
+    );
+    expect(recoveryArchive).toBeDefined();
+    expect(checksumFile(recoveryArchive.path)).toBe(recoveryArchive.checksum);
+
+    const recoveryDirectory = join(testEnv.tempDir, 'forced-restore-recovery');
+    await mkdir(recoveryDirectory, { recursive: true });
+    await extractZipArchiveSafely(recoveryArchive.path, recoveryDirectory);
+    expect(await readFile(join(recoveryDirectory, 'ai-prompts', 'notes', 'current.md'))).toEqual(fixture.currentBytes);
+    expect(await readFile(join(recoveryDirectory, 'ai-prompts', 'private', 'keep.md'))).toEqual(fixture.unrelatedBytes);
+    expect(readFileSync(join(getLifecycleBackupRoot(fixture.project.path), readdirSync(getLifecycleBackupRoot(fixture.project.path))[0], 'manifest.json'), 'utf-8'))
+      .not.toContain('ai-prompts');
+  });
+
+  it('accepts an explicit interactive confirmation before replacing prompt files', async () => {
+    const fixture = await createPromptRestoreFixture(testEnv, 'archive-command-confirmed-project');
+    process.chdir(fixture.project.path);
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    const prompt = vi.fn(async () => ({ confirm: true }));
+
+    await lifecycleCommand('repair', { fix: 'restore-ai-prompts-directory' }, { prompt });
+
+    expect(prompt).toHaveBeenCalledTimes(1);
+    expect(await readFile(fixture.currentPromptPath)).toEqual(fixture.archivedBytes);
+    expect(await readFile(fixture.unrelatedPromptPath)).toEqual(fixture.unrelatedBytes);
+    const artifact = JSON.parse(await readFile(join(fixture.project.path, '.augment', 'lifecycle.json'), 'utf-8'));
+    expect(artifact.archives.some((entry: { source?: string }) => entry.source === 'pre-restore lifecycle recovery')).toBe(true);
   });
 
   it('reports a root link refusal without external targets or an exception stack', async () => {

@@ -26,10 +26,13 @@ import {
   type LifecycleStatus,
 } from '../types/lifecycle';
 import {
+  DEFAULT_ZIP_CREATE_LIMITS,
   checksumFile,
   createZipArchiveFromDirectory,
   extractZipArchiveSafely,
   ZipArchiveCreationLimitError,
+  type ZipExtractConflict,
+  type ZipExtractResult,
   type ZipArchiveResult,
 } from './zip-archive';
 
@@ -1581,6 +1584,7 @@ export function refreshLifecycleArtifact(
     operation?: Partial<LifecycleOperation> & { name?: LifecycleOperationName };
     backup?: LifecycleBackup;
     archive?: LifecycleArchive;
+    archives?: LifecycleArchive[];
     issues?: LifecycleIssue[];
     notes?: string[];
     allowOverwriteInvalidArtifact?: boolean;
@@ -1609,8 +1613,10 @@ export function refreshLifecycleArtifact(
     backups.push(options.backup);
   }
 
-  if (options.archive && !archives.some((item) => item.id === options.archive!.id)) {
-    archives.push(options.archive);
+  for (const archive of [options.archive, ...(options.archives ?? [])]) {
+    if (archive && !archives.some((item) => item.id === archive.id)) {
+      archives.push(archive);
+    }
   }
 
   const artifact: LifecycleArtifact = {
@@ -2401,23 +2407,207 @@ export async function createAiPromptsArchive(
   };
 }
 
-export async function restoreAiPromptsArchive(
+async function streamFileChecksum(filePath: string): Promise<string> {
+  const hash = createHash('sha256');
+  for await (const chunk of fs.createReadStream(filePath)) {
+    hash.update(chunk as Buffer);
+  }
+  return hash.digest('hex');
+}
+
+async function fingerprintAiPromptsTree(projectRoot: string): Promise<string> {
+  const promptsRoot = path.join(projectRoot, AI_PROMPTS_DIR);
+  let rootStat: ReturnType<typeof lstatSync>;
+  try {
+    rootStat = lstatSync(promptsRoot);
+  } catch (error) {
+    if (isMissingPathError(error)) {
+      return '[]';
+    }
+    throw new LifecycleArchiveError(`Could not inspect the current ai-prompts directory: ${promptsRoot}.`);
+  }
+
+  if (rootStat.isSymbolicLink() || !rootStat.isDirectory()) {
+    throw new LifecycleArchiveError(
+      `Refusing to verify ai-prompts through an unsafe source path: ${promptsRoot}. ` +
+        'Replace it with a regular in-project directory and retry.'
+    );
+  }
+
+  const entries: Array<{
+    path: string;
+    type: 'directory' | 'file';
+    mode: number;
+    size?: number;
+    absolutePath?: string;
+  }> = [];
+  let fileCount = 0;
+  let totalBytes = 0;
+  const visit = async (directoryPath: string, relativeDirectory: string): Promise<void> => {
+    const names = fs.readdirSync(directoryPath).sort((left, right) => left.localeCompare(right));
+    for (const name of names) {
+      const entryPath = path.join(directoryPath, name);
+      const relativePath = relativeDirectory ? `${relativeDirectory}/${name}` : name;
+      const stat = lstatSync(entryPath);
+      if (stat.isSymbolicLink()) {
+        throw new LifecycleArchiveError(
+          `Refusing to verify ai-prompts through a nested symbolic link: ${path.join(promptsRoot, relativePath)}.`
+        );
+      }
+      if (stat.isDirectory()) {
+        entries.push({ path: relativePath, type: 'directory', mode: stat.mode & 0o777 });
+        await visit(entryPath, relativePath);
+      } else if (stat.isFile()) {
+        if (
+          fileCount >= DEFAULT_ZIP_CREATE_LIMITS.maxEntries ||
+          stat.size > DEFAULT_ZIP_CREATE_LIMITS.maxFileBytes ||
+          stat.size > DEFAULT_ZIP_CREATE_LIMITS.maxTotalBytes - totalBytes
+        ) {
+          throw new LifecycleArchiveError(
+            `Cannot preserve the current ai-prompts tree because it exceeds safe archive limits ` +
+              `(10,000 files, 64 MiB per file, and 512 MiB total). No prompt files were changed.`
+          );
+        }
+        fileCount += 1;
+        totalBytes += stat.size;
+        entries.push({
+          path: relativePath,
+          type: 'file',
+          mode: stat.mode & 0o777,
+          size: stat.size,
+          absolutePath: entryPath,
+        });
+      } else {
+        throw new LifecycleArchiveError(
+          `Refusing to verify ai-prompts because it contains a non-regular entry: ${path.join(promptsRoot, relativePath)}.`
+        );
+      }
+    }
+  };
+
+  await visit(promptsRoot, '');
+  const fingerprintEntries: Array<Record<string, string | number>> = [];
+  for (const entry of entries) {
+    if (entry.type === 'directory') {
+      fingerprintEntries.push({ path: entry.path, type: entry.type, mode: entry.mode });
+      continue;
+    }
+    fingerprintEntries.push({
+      path: entry.path,
+      type: entry.type,
+      mode: entry.mode,
+      size: entry.size ?? 0,
+      checksum: await streamFileChecksum(entry.absolutePath!),
+    });
+  }
+  return JSON.stringify(fingerprintEntries);
+}
+
+function sameArchiveConflicts(
+  expected: readonly ZipExtractConflict[],
+  actual: readonly ZipExtractConflict[]
+): boolean {
+  const normalize = (conflicts: readonly ZipExtractConflict[]): string => JSON.stringify(
+    conflicts
+      .map((conflict) => ({ path: conflict.path, reason: conflict.reason, replaceable: conflict.replaceable }))
+      .sort((left, right) => left.path.localeCompare(right.path))
+  );
+  return normalize(expected) === normalize(actual);
+}
+
+function lifecycleArchiveRestoreFailure(error: unknown, backup?: LifecycleArchive): LifecycleArchiveError {
+  let message = error instanceof Error ? error.message : String(error);
+  if (
+    message.startsWith('Archive exceeds safe restore limits; existing files were preserved.') &&
+    !message.includes('The retained archive is available for selective manual recovery')
+  ) {
+    message += '\nThe retained archive is available for selective manual recovery into a new directory.';
+  }
+  if (backup) {
+    message += `\nPre-restore ai-prompts archive retained at ${backup.path} (SHA-256 ${backup.checksum}).`;
+  }
+  return new LifecycleArchiveError(message);
+}
+
+export async function inspectAiPromptsArchiveRestore(
   zipPath: string,
   destinationDir: string
-): Promise<{ extracted: number; directories: number }> {
+): Promise<ZipExtractResult & { conflicts: ZipExtractConflict[] }> {
   try {
-    // Lifecycle recovery uses the extractor's conservative defaults.
-    return await extractZipArchiveSafely(zipPath, destinationDir, { force: true });
+    const plan = await extractZipArchiveSafely(zipPath, destinationDir, { dryRun: true });
+    return { ...plan, conflicts: plan.conflicts ?? [] };
   } catch (error) {
-    if (
-      error instanceof Error &&
-      error.message.startsWith('Archive exceeds safe restore limits; existing files were preserved.')
-    ) {
-      throw new Error(
-        `${error.message}\nThe retained archive is available for selective manual recovery into a new directory.`
+    throw lifecycleArchiveRestoreFailure(error);
+  }
+}
+
+export async function restoreAiPromptsArchive(
+  zipPath: string,
+  destinationDir: string,
+  options: {
+    force?: boolean;
+    expectedConflicts?: readonly ZipExtractConflict[];
+  } = {}
+): Promise<ZipExtractResult & { preRestoreArchive?: LifecycleArchive }> {
+  let preRestoreArchive: LifecycleArchive | undefined;
+  let originalTreeFingerprint: string | undefined;
+  try {
+    let expectedConflicts = options.expectedConflicts;
+    if (expectedConflicts === undefined) {
+      expectedConflicts = (await inspectAiPromptsArchiveRestore(zipPath, destinationDir)).conflicts;
+    }
+
+    if (expectedConflicts?.some((conflict) => !conflict.replaceable)) {
+      const blockedPaths = expectedConflicts
+        .filter((conflict) => !conflict.replaceable)
+        .map((conflict) => `${conflict.path} (${conflict.reason})`);
+      throw new LifecycleArchiveError(
+        `Cannot restore ai-prompts because destination paths cannot be replaced safely: ${blockedPaths.join(', ')}.`
       );
     }
-    throw error;
+    if (!options.force && expectedConflicts?.length) {
+      throw new LifecycleArchiveError(
+        `Refusing to overwrite existing ai-prompts files without confirmation or --force: ` +
+          `${expectedConflicts.map((conflict) => conflict.path).join(', ')}.`
+      );
+    }
+
+    if (options.force && expectedConflicts?.length) {
+      originalTreeFingerprint = await fingerprintAiPromptsTree(destinationDir);
+      preRestoreArchive = await createAiPromptsArchive(destinationDir, 'pre-restore lifecycle recovery');
+      if (checksumFile(preRestoreArchive.path) !== preRestoreArchive.checksum) {
+        throw new LifecycleArchiveError(
+          `Could not verify the pre-restore ai-prompts archive at ${preRestoreArchive.path}; no prompt files were changed.`
+        );
+      }
+      if (await fingerprintAiPromptsTree(destinationDir) !== originalTreeFingerprint) {
+        throw new LifecycleArchiveError(
+          `ai-prompts changed while its pre-restore archive was being created; no prompt files were changed.`
+        );
+      }
+    }
+
+    const result = await extractZipArchiveSafely(zipPath, destinationDir, {
+      force: options.force === true,
+      beforeCommit: async ({ conflicts }) => {
+        if (expectedConflicts && !sameArchiveConflicts(expectedConflicts, conflicts)) {
+          throw new LifecycleArchiveError(
+            'ai-prompts destination conflicts changed after confirmation; no archive files were committed.'
+          );
+        }
+        if (
+          originalTreeFingerprint !== undefined &&
+          await fingerprintAiPromptsTree(destinationDir) !== originalTreeFingerprint
+        ) {
+          throw new LifecycleArchiveError(
+            'ai-prompts changed after its pre-restore archive was created; no archive files were committed.'
+          );
+        }
+      },
+    });
+    return { ...result, ...(preRestoreArchive ? { preRestoreArchive } : {}) };
+  } catch (error) {
+    throw lifecycleArchiveRestoreFailure(error, preRestoreArchive);
   }
 }
 
@@ -2522,7 +2712,10 @@ export function detectLifecycleIssues(projectRoot: string): LifecycleIssue[] {
   return collectLifecycleIssues(projectRoot, inspectLifecycleArtifact(projectRoot));
 }
 
-export function buildLifecycleSnapshot(projectRoot: string): LifecycleSnapshot {
+export function buildLifecycleSnapshot(
+  projectRoot: string,
+  options: { persist?: boolean } = {}
+): LifecycleSnapshot {
   const inspection = inspectLifecycleArtifact(projectRoot);
   const issues = collectLifecycleIssues(projectRoot, inspection);
   const status = deriveLifecycleStatus(projectRoot, inspection.artifact, issues);
@@ -2530,6 +2723,13 @@ export function buildLifecycleSnapshot(projectRoot: string): LifecycleSnapshot {
   let artifact: LifecycleArtifact;
   if (inspection.exists && !inspection.valid) {
     artifact = createDiagnosticArtifact(projectRoot, inspection, status, issues);
+  } else if (options.persist === false && inspection.artifact) {
+    artifact = {
+      ...inspection.artifact,
+      status,
+      extensionsConfig: snapshotExtensionsConfig(projectRoot, inspection.artifact),
+      issues,
+    };
   } else {
     artifact = refreshLifecycleArtifact(projectRoot, {
       status,

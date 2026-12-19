@@ -38,7 +38,19 @@ export interface ZipArchiveResult {
 
 export interface ZipExtractOptions {
   force?: boolean;
+  dryRun?: boolean;
   limits?: Partial<ZipExtractLimits>;
+  beforeCommit?: (plan: ZipExtractPlan) => void | Promise<void>;
+}
+
+export interface ZipExtractConflict {
+  path: string;
+  reason: string;
+  replaceable: boolean;
+}
+
+export interface ZipExtractPlan {
+  conflicts: ZipExtractConflict[];
 }
 
 export interface ZipExtractLimits {
@@ -52,6 +64,7 @@ export interface ZipExtractLimits {
 export interface ZipExtractResult {
   extracted: number;
   directories: number;
+  conflicts?: ZipExtractConflict[];
 }
 
 /** Default bounds for archive restore input, entry count, and expanded output. */
@@ -108,8 +121,8 @@ export class ZipArchiveCreationLimitError extends Error {
 }
 
 type ExistingFilePlan =
-  | { exists: false }
-  | { exists: true; device: number; inode: number };
+  | { exists: false; conflict?: ZipExtractConflict }
+  | { exists: true; device: number; inode: number; conflict?: ZipExtractConflict };
 
 interface StagedFilePlan {
   relativePath: string;
@@ -763,7 +776,8 @@ function preflightDestinationPath(
   destinationRoot: string,
   targetPath: string,
   entryType: 'File' | 'Directory',
-  force: boolean
+  force: boolean,
+  dryRun: boolean
 ): ExistingFilePlan {
   ensureContainedPath(destinationRoot, targetPath);
   ensureNoSymlinkAncestors(destinationRoot, path.dirname(targetPath));
@@ -779,6 +793,8 @@ function preflightDestinationPath(
 
   const relative = path.relative(destinationRoot, targetPath);
   const segments = relative.split(path.sep).filter(Boolean);
+  const conflictPath = (candidate: string): string =>
+    path.relative(destinationRoot, candidate).split(path.sep).join('/');
   let current = destinationRoot;
   for (let index = 0; index < segments.length; index++) {
     current = path.join(current, segments[index]);
@@ -794,6 +810,16 @@ function preflightDestinationPath(
 
     if (!isTarget) {
       if (!stat.isDirectory()) {
+        if (dryRun) {
+          return {
+            exists: false,
+            conflict: {
+              path: conflictPath(current),
+              reason: 'an existing file blocks an archive path beneath it',
+              replaceable: false,
+            },
+          };
+        }
         throw new ArchiveValidationError(`Destination path ancestor is not a directory: ${current}`);
       }
       continue;
@@ -801,21 +827,60 @@ function preflightDestinationPath(
 
     if (entryType === 'Directory') {
       if (!stat.isDirectory()) {
+        if (dryRun) {
+          return {
+            exists: false,
+            conflict: {
+              path: conflictPath(current),
+              reason: 'the archive needs a directory where a file already exists',
+              replaceable: false,
+            },
+          };
+        }
         throw new ArchiveValidationError(`Archive directory conflicts with an existing file: ${current}`);
       }
       return { exists: false };
     }
 
     if (stat.isDirectory()) {
+      if (dryRun) {
+        return {
+          exists: false,
+          conflict: {
+            path: conflictPath(current),
+            reason: 'the archive needs a file where a directory already exists',
+            replaceable: false,
+          },
+        };
+      }
       throw new ArchiveValidationError(`Archive file conflicts with an existing directory: ${current}`);
     }
     if (!stat.isFile()) {
+      if (dryRun) {
+        return {
+          exists: false,
+          conflict: {
+            path: conflictPath(current),
+            reason: 'the destination is not a regular file',
+            replaceable: false,
+          },
+        };
+      }
       throw new ArchiveValidationError(`Refusing to overwrite a non-file destination: ${current}`);
     }
-    if (!force) {
+    if (!force && !dryRun) {
       throw new ArchiveValidationError(`Refusing to overwrite existing file without force: ${current}`);
     }
-    return { exists: true, device: stat.dev, inode: stat.ino };
+    return {
+      exists: true,
+      device: stat.dev,
+      inode: stat.ino,
+      conflict: {
+        path: conflictPath(current),
+        reason: 'an existing file will be replaced',
+        replaceable: true,
+      },
+    };
   }
 
   return { exists: false };
@@ -1048,6 +1113,7 @@ export async function extractZipArchiveSafely(
 
   let extracted = 0;
   let directories = 0;
+  const conflictsByPath = new Map<string, ZipExtractConflict>();
 
   try {
     const existingParent = findExistingDirectory(path.dirname(destinationRoot));
@@ -1098,7 +1164,16 @@ export async function extractZipArchiveSafely(
 
       registerArchivePath(normalized, entry.type, pathKinds, plannedDirectories);
       const targetPath = path.resolve(destinationRoot, normalized);
-      const existing = preflightDestinationPath(destinationRoot, targetPath, entry.type, options.force === true);
+      const existing = preflightDestinationPath(
+        destinationRoot,
+        targetPath,
+        entry.type,
+        options.force === true,
+        options.dryRun === true
+      );
+      if (existing.conflict) {
+        conflictsByPath.set(existing.conflict.path, existing.conflict);
+      }
 
       const vars = entry.vars as unzipper.Entry['vars'] & { uncompressedSize?: number };
       const declaredExpandedBytes = vars.uncompressedSize;
@@ -1158,48 +1233,56 @@ export async function extractZipArchiveSafely(
       throw inputPipelineError;
     }
 
-    phase = 'commit';
-    ensureDestinationRoot(destinationRoot, createdDirectories);
-    const orderedDirectories = Array.from(plannedDirectories).sort((a, b) => {
-      const depth = a.split('/').length - b.split('/').length;
-      return depth === 0 ? a.localeCompare(b) : depth;
-    });
-    for (const relativeDirectory of orderedDirectories) {
-      const directoryPath = path.resolve(destinationRoot, relativeDirectory);
-      ensureContainedPath(destinationRoot, directoryPath);
-      ensureDestinationSubdirectory(destinationRoot, directoryPath, createdDirectories);
-    }
+    const conflicts = Array.from(conflictsByPath.values()).sort((left, right) => left.path.localeCompare(right.path));
+    if (options.dryRun) {
+      result = { extracted, directories, conflicts };
+    } else {
+      phase = 'before commit';
+      await options.beforeCommit?.({ conflicts });
 
-    for (const [index, file] of stagedFiles.entries()) {
-      ensureContainedPath(destinationRoot, file.targetPath);
-      ensureNoSymlinkAncestors(destinationRoot, path.dirname(file.targetPath));
-      const current = lstatIfPresent(file.targetPath);
-      if (file.existing.exists) {
-        if (!sameFileIdentity(current, { device: file.existing.device, inode: file.existing.inode })) {
+      phase = 'commit';
+      ensureDestinationRoot(destinationRoot, createdDirectories);
+      const orderedDirectories = Array.from(plannedDirectories).sort((a, b) => {
+        const depth = a.split('/').length - b.split('/').length;
+        return depth === 0 ? a.localeCompare(b) : depth;
+      });
+      for (const relativeDirectory of orderedDirectories) {
+        const directoryPath = path.resolve(destinationRoot, relativeDirectory);
+        ensureContainedPath(destinationRoot, directoryPath);
+        ensureDestinationSubdirectory(destinationRoot, directoryPath, createdDirectories);
+      }
+
+      for (const [index, file] of stagedFiles.entries()) {
+        ensureContainedPath(destinationRoot, file.targetPath);
+        ensureNoSymlinkAncestors(destinationRoot, path.dirname(file.targetPath));
+        const current = lstatIfPresent(file.targetPath);
+        if (file.existing.exists) {
+          if (!sameFileIdentity(current, { device: file.existing.device, inode: file.existing.inode })) {
+            throw new ArchiveValidationError(`Destination changed after archive restore preflight: ${file.targetPath}`);
+          }
+          const backupPath = path.join(stagingRoot, 'backups', String(index));
+          fs.mkdirSync(path.dirname(backupPath), { recursive: true });
+          fs.renameSync(file.targetPath, backupPath);
+          replacedFiles.push({
+            targetPath: file.targetPath,
+            backupPath,
+            identity: { device: file.existing.device, inode: file.existing.inode },
+          });
+        } else if (current) {
           throw new ArchiveValidationError(`Destination changed after archive restore preflight: ${file.targetPath}`);
         }
-        const backupPath = path.join(stagingRoot, 'backups', String(index));
-        fs.mkdirSync(path.dirname(backupPath), { recursive: true });
-        fs.renameSync(file.targetPath, backupPath);
-        replacedFiles.push({
-          targetPath: file.targetPath,
-          backupPath,
-          identity: { device: file.existing.device, inode: file.existing.inode },
-        });
-      } else if (current) {
-        throw new ArchiveValidationError(`Destination changed after archive restore preflight: ${file.targetPath}`);
+
+        const stagedStat = fs.lstatSync(file.stagedPath);
+        if (!stagedStat.isFile() || stagedStat.size !== file.expandedBytes) {
+          throw new ArchiveValidationError(`Staged archive output changed before commit: ${file.relativePath}`);
+        }
+        const identity = { device: stagedStat.dev, inode: stagedStat.ino };
+        fs.renameSync(file.stagedPath, file.targetPath);
+        installedFiles.push({ targetPath: file.targetPath, identity });
       }
 
-      const stagedStat = fs.lstatSync(file.stagedPath);
-      if (!stagedStat.isFile() || stagedStat.size !== file.expandedBytes) {
-        throw new ArchiveValidationError(`Staged archive output changed before commit: ${file.relativePath}`);
-      }
-      const identity = { device: stagedStat.dev, inode: stagedStat.ino };
-      fs.renameSync(file.stagedPath, file.targetPath);
-      installedFiles.push({ targetPath: file.targetPath, identity });
+      result = { extracted, directories };
     }
-
-    result = { extracted, directories };
   } catch (error) {
     if (phase === 'commit') {
       const rollbackErrors = rollbackCommit();

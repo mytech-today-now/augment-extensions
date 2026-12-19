@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-19T00:45:14.103Z",
+  "lastUpdated": "2026-12-19T01:16:10.089Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -3844,6 +3844,37 @@
         "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/design.md",
         "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/tasks.md",
         "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/specs/lifecycle-backup-restoration/spec.md"
+      ],
+      "dependencies": []
+    },
+    "issue-05-ai-prompts-restore-protection": {
+      "path": "openspec/changes/archive/2026-12-18-issue-05-ai-prompts-restore-protection/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-2w67"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/lifecycle.ts",
+        "cli/src/utils/lifecycle.ts",
+        "cli/src/utils/zip-archive.ts",
+        "cli/src/cli.ts",
+        "docs/LIFECYCLE.md",
+        "tests/unit/commands/lifecycle.test.ts",
+        "tests/unit/utils/lifecycle.test.ts",
+        "tests/unit/utils/zip-archive.test.ts",
+        "openspec/specs/lifecycle-archive/spec.md",
+        "openspec/changes/archive/2026-12-18-issue-05-ai-prompts-restore-protection/.openspec.yaml",
+        "openspec/changes/archive/2026-12-18-issue-05-ai-prompts-restore-protection/proposal.md",
+        "openspec/changes/archive/2026-12-18-issue-05-ai-prompts-restore-protection/design.md",
+        "openspec/changes/archive/2026-12-18-issue-05-ai-prompts-restore-protection/tasks.md",
+        "openspec/changes/archive/2026-12-18-issue-05-ai-prompts-restore-protection/specs/lifecycle-archive/spec.md"
       ],
       "dependencies": []
     }
@@ -10206,6 +10237,39 @@
         "openspec/changes/archive/2026-12-18-issue-04-lifecycle-backup-restore-transaction/specs/lifecycle-backup-restoration/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-2w67": {
+      "title": "Protect current ai-prompts content during lifecycle archive restore",
+      "status": "closed",
+      "relatedSpecs": [
+        "issue-05-ai-prompts-restore-protection",
+        "lifecycle-archive"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/lifecycle.ts",
+        "cli/src/utils/lifecycle.ts",
+        "cli/src/utils/zip-archive.ts",
+        "cli/src/cli.ts",
+        "docs/LIFECYCLE.md",
+        "tests/unit/commands/lifecycle.test.ts",
+        "tests/unit/utils/lifecycle.test.ts",
+        "tests/unit/utils/zip-archive.test.ts",
+        "openspec/specs/lifecycle-archive/spec.md",
+        "openspec/changes/archive/2026-12-18-issue-05-ai-prompts-restore-protection/.openspec.yaml",
+        "openspec/changes/archive/2026-12-18-issue-05-ai-prompts-restore-protection/proposal.md",
+        "openspec/changes/archive/2026-12-18-issue-05-ai-prompts-restore-protection/design.md",
+        "openspec/changes/archive/2026-12-18-issue-05-ai-prompts-restore-protection/tasks.md",
+        "openspec/changes/archive/2026-12-18-issue-05-ai-prompts-restore-protection/specs/lifecycle-archive/spec.md"
+      ],
+      "dependencies": [],
+      "priority": "high"
     }
   },
   "rules": {
@@ -13030,7 +13094,8 @@
         "bd-wsjw",
         "bd-wemn",
         "bd-4stf",
-        "bd-8aex"
+        "bd-8aex",
+        "bd-2w67"
       ],
       "governedBy": [
         "workflows/decision-layer",
@@ -13044,7 +13109,8 @@
         "module-update-aggregate-outcome",
         "mcp-config-integrity",
         "beads-init-readiness",
-        "cross-platform/mirror-hook"
+        "cross-platform/mirror-hook",
+        "issue-05-ai-prompts-restore-protection"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -13484,7 +13550,8 @@
         "bd-u8wn",
         "bd-scel",
         "bd-o0bm",
-        "bd-qftj"
+        "bd-qftj",
+        "bd-2w67"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13564,7 +13631,8 @@
         "domain-rules/redis",
         "issue-02-malformed-export-config",
         "issue-03-lifecycle-output-confinement",
-        "issue-04-lifecycle-backup-restore-transaction"
+        "issue-04-lifecycle-backup-restore-transaction",
+        "issue-05-ai-prompts-restore-protection"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -14246,7 +14314,8 @@
         "bd-u8wn",
         "bd-scel",
         "bd-o0bm",
-        "bd-qftj"
+        "bd-qftj",
+        "bd-2w67"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14318,7 +14387,8 @@
         "domain-rules/redis",
         "issue-02-malformed-export-config",
         "issue-03-lifecycle-output-confinement",
-        "issue-04-lifecycle-backup-restore-transaction"
+        "issue-04-lifecycle-backup-restore-transaction",
+        "issue-05-ai-prompts-restore-protection"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -18171,14 +18241,16 @@
       "modifiedBy": [
         "bd-jj5h",
         "bd-a984",
-        "bd-scel"
+        "bd-scel",
+        "bd-2w67"
       ],
       "governedBy": [
         "rename-modules-folder",
         "augment-extensions/spec",
         "archive-restoration",
         "lifecycle-archive",
-        "issue-03-lifecycle-output-confinement"
+        "issue-03-lifecycle-output-confinement",
+        "issue-05-ai-prompts-restore-protection"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -18194,7 +18266,8 @@
         "bd-a984",
         "bd-kigl",
         "bd-scel",
-        "bd-qftj"
+        "bd-qftj",
+        "bd-2w67"
       ],
       "governedBy": [
         "rename-modules-folder",
@@ -18204,7 +18277,8 @@
         "lifecycle-archive",
         "lifecycle-backup-restoration",
         "issue-03-lifecycle-output-confinement",
-        "issue-04-lifecycle-backup-restore-transaction"
+        "issue-04-lifecycle-backup-restore-transaction",
+        "issue-05-ai-prompts-restore-protection"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -18217,10 +18291,12 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-jj5h",
-        "bd-a984"
+        "bd-a984",
+        "bd-2w67"
       ],
       "governedBy": [
-        "archive-restoration"
+        "archive-restoration",
+        "issue-05-ai-prompts-restore-protection"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -18235,14 +18311,16 @@
         "bd-a984",
         "bd-kigl",
         "bd-scel",
-        "bd-qftj"
+        "bd-qftj",
+        "bd-2w67"
       ],
       "governedBy": [
         "archive-restoration",
         "lifecycle-archive",
         "lifecycle-backup-restoration",
         "issue-03-lifecycle-output-confinement",
-        "issue-04-lifecycle-backup-restore-transaction"
+        "issue-04-lifecycle-backup-restore-transaction",
+        "issue-05-ai-prompts-restore-protection"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -27042,14 +27120,16 @@
         "bd-26au",
         "bd-l83a",
         "bd-a984",
-        "bd-kigl"
+        "bd-kigl",
+        "bd-2w67"
       ],
       "governedBy": [
         "rename-modules-folder",
         "augment-extensions/spec",
         "extensions-config-persistence",
         "lifecycle-archive",
-        "lifecycle-backup-restoration"
+        "lifecycle-backup-restoration",
+        "issue-05-ai-prompts-restore-protection"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -27426,12 +27506,14 @@
       "createdBy": "bd-l83a",
       "modifiedBy": [
         "bd-a984",
-        "bd-scel"
+        "bd-scel",
+        "bd-2w67"
       ],
       "governedBy": [
         "harmonize-workflows",
         "lifecycle-archive",
-        "issue-03-lifecycle-output-confinement"
+        "issue-03-lifecycle-output-confinement",
+        "issue-05-ai-prompts-restore-protection"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -27444,11 +27526,13 @@
       "createdBy": "bd-l83a",
       "modifiedBy": [
         "bd-a984",
-        "bd-kigl"
+        "bd-kigl",
+        "bd-2w67"
       ],
       "governedBy": [
         "lifecycle-archive",
-        "lifecycle-backup-restoration"
+        "lifecycle-backup-restoration",
+        "issue-05-ai-prompts-restore-protection"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -27813,9 +27897,12 @@
     "docs/LIFECYCLE.md": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-a984"
+        "bd-a984",
+        "bd-2w67"
       ],
-      "governedBy": [],
+      "governedBy": [
+        "issue-05-ai-prompts-restore-protection"
+      ],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md"
@@ -31656,6 +31743,76 @@
       "governedBy": [
         "issue-04-lifecycle-backup-restore-transaction",
         "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/issue-05-ai-prompts-restore-protection/.openspec.yaml": {
+      "createdBy": "bd-2w67",
+      "modifiedBy": [
+        "bd-2w67"
+      ],
+      "governedBy": [
+        "issue-05-ai-prompts-restore-protection"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/issue-05-ai-prompts-restore-protection/proposal.md": {
+      "createdBy": "bd-2w67",
+      "modifiedBy": [
+        "bd-2w67"
+      ],
+      "governedBy": [
+        "issue-05-ai-prompts-restore-protection"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/issue-05-ai-prompts-restore-protection/design.md": {
+      "createdBy": "bd-2w67",
+      "modifiedBy": [
+        "bd-2w67"
+      ],
+      "governedBy": [
+        "issue-05-ai-prompts-restore-protection"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/issue-05-ai-prompts-restore-protection/tasks.md": {
+      "createdBy": "bd-2w67",
+      "modifiedBy": [
+        "bd-2w67"
+      ],
+      "governedBy": [
+        "issue-05-ai-prompts-restore-protection"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/issue-05-ai-prompts-restore-protection/specs/lifecycle-archive/spec.md": {
+      "createdBy": "bd-2w67",
+      "modifiedBy": [
+        "bd-2w67"
+      ],
+      "governedBy": [
+        "issue-05-ai-prompts-restore-protection"
       ],
       "rulesApplied": [
         "coordination-system.md",

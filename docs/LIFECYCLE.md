@@ -82,15 +82,18 @@ The repair flow can apply these safe fixes when they are relevant:
 - `rebuild-ai-prompts-archive`
 - `refresh-artifact`
 
+When `restore-ai-prompts-directory` is selected, `augx lifecycle repair --dry-run` lists every conflicting prompt path without changing project files. Replacing existing files requires interactive confirmation, or `--force` in noninteractive use. Before replacement, repair creates and checksums a timestamped archive of the current `ai-prompts` tree. Files not present in the selected archive remain untouched. Structural file/directory conflicts are reported and cannot be forced.
+
 ## Recovery Flow
 
 Recommended recovery sequence:
 
 1. Run `augx lifecycle status`.
 2. Export a report with `augx lifecycle report`.
-3. Use `augx lifecycle repair --all-safe` or choose specific fixes.
-4. If repair fails, run `augx lifecycle rollback`.
-5. If uninstall is desired, run `augx lifecycle uninstall`.
+3. Preview prompt restoration conflicts with `augx lifecycle repair --fix restore-ai-prompts-directory --dry-run`.
+4. Run repair interactively to confirm replacement, or pass `--force` for noninteractive replacement.
+5. If repair fails, run `augx lifecycle rollback`.
+6. If uninstall is desired, run `augx lifecycle uninstall`.
 
 ## Security Notes
 

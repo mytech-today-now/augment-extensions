@@ -480,6 +480,67 @@ describe('zip archive utilities', () => {
     expect(readFileSync(join(destination, 'current.txt'), 'utf-8')).toBe('restored');
   });
 
+  it('lists replaceable and blocking conflicts in a no-write dry run', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'augx-zip-dry-run-'));
+    tempRoots.push(root);
+    const archivePath = await createArchive(root, 'conflicts.zip', [
+      { relativePath: 'first.txt', data: Buffer.from('archive first') },
+      { relativePath: 'blocked', data: Buffer.from('archive blocked') },
+      { relativePath: 'nested/child.txt', data: Buffer.from('archive nested') },
+    ]);
+    const destination = join(root, 'destination');
+    mkdirSync(destination);
+    writeFileSync(join(destination, 'first.txt'), 'existing first');
+    mkdirSync(join(destination, 'blocked'));
+    writeFileSync(join(destination, 'blocked', 'keep.txt'), 'keep blocked child');
+    writeFileSync(join(destination, 'nested'), 'existing nested file');
+    const initialFirst = readFileSync(join(destination, 'first.txt'));
+    const initialBlockedChild = readFileSync(join(destination, 'blocked', 'keep.txt'));
+    const initialNested = readFileSync(join(destination, 'nested'));
+
+    const result = await extractZipArchiveSafely(archivePath, destination, { dryRun: true });
+
+    expect(result.conflicts).toEqual([
+      { path: 'blocked', reason: 'the archive needs a file where a directory already exists', replaceable: false },
+      { path: 'first.txt', reason: 'an existing file will be replaced', replaceable: true },
+      { path: 'nested', reason: 'an existing file blocks an archive path beneath it', replaceable: false },
+    ]);
+    expect(readFileSync(join(destination, 'first.txt'))).toEqual(initialFirst);
+    expect(readFileSync(join(destination, 'blocked', 'keep.txt'))).toEqual(initialBlockedChild);
+    expect(readFileSync(join(destination, 'nested'))).toEqual(initialNested);
+    expect(existsSync(join(destination, 'nested', 'child.txt'))).toBe(false);
+    expect(readdirSync(root).some((name) => name.startsWith('.augx-archive-restore-'))).toBe(false);
+  });
+
+  it('runs the pre-commit guard before replacing any destination file', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'augx-zip-pre-commit-'));
+    tempRoots.push(root);
+    const archivePath = await createArchive(root, 'pre-commit.zip', [
+      { relativePath: 'current.txt', data: Buffer.from('archive bytes') },
+    ]);
+    const destination = join(root, 'destination');
+    mkdirSync(destination);
+    const target = join(destination, 'current.txt');
+    writeFileSync(target, 'initial bytes');
+    const currentEdit = Buffer.from('concurrent user edit');
+    let receivedConflicts: unknown;
+
+    await expect(extractZipArchiveSafely(archivePath, destination, {
+      force: true,
+      beforeCommit: ({ conflicts }) => {
+        receivedConflicts = conflicts;
+        writeFileSync(target, currentEdit);
+        throw new Error('destination fingerprint changed');
+      },
+    })).rejects.toThrow('Archive restore failed during before commit: destination fingerprint changed');
+
+    expect(receivedConflicts).toEqual([
+      { path: 'current.txt', reason: 'an existing file will be replaced', replaceable: true },
+    ]);
+    expect(readFileSync(target)).toEqual(currentEdit);
+    expect(readdirSync(root).some((name) => name.startsWith('.augx-archive-restore-'))).toBe(false);
+  });
+
   it('rejects traversal paths before destination writes', async () => {
     const root = mkdtempSync(join(tmpdir(), 'augx-zip-traversal-'));
     tempRoots.push(root);

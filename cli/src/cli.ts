@@ -283,7 +283,7 @@ program
   .description('Inspect, repair, rollback, report, or uninstall the project lifecycle state')
   .option('--json', 'Output as JSON')
   .option('--dry-run', 'Preview lifecycle mutations without applying them')
-  .option('--force', 'Skip confirmation prompts for destructive actions')
+  .option('--force', 'Skip destructive-action prompts, including ai-prompts archive conflicts')
   .option('--fix <ids>', 'Apply one or more safe fixes, comma-separated')
   .option('--all-safe', 'Apply every safe fix that the diagnostics report')
   .option('--report <path>', 'Write a diagnostic report to the given path')

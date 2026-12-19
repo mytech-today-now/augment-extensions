@@ -414,6 +414,25 @@ augx link coding-standards/js
 augx link coding-standards/kotlin
 ```
 
+### Lean Coding Standards
+- **Module**: `coding-standards/lean`
+- **Version**: 1.0.0
+- **Character Count**: ~31,870
+- **Description**: Project-agnostic Lean 4 guidance for toolchains, Lake projects, declarations, proofs, elaboration, recursion, testing, and soundness, with optional Mathlib-specific practices.
+- **Contents**:
+  - 01 toolchain lake and organization
+  - 02 declarations types and namespaces
+  - 03 proof structure rewriting and simp
+  - 04 elaboration instances notation and extensions
+  - 05 recursion performance and library reuse
+  - 06 testing formatting and diagnostics
+  - 07 trust soundness and placeholders
+
+**Usage**:
+```bash
+augx link coding-standards/lean
+```
+
 ### Lua Coding Standards
 - **Module**: `coding-standards/lua`
 - **Version**: 1.0.0
@@ -1527,10 +1546,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 85
-- **Coding Standards**: 44
+- **Total Modules**: 86
+- **Coding Standards**: 45
 - **Domain Rules**: 31
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,499,185
+- **Total Character Count**: ~5,531,055

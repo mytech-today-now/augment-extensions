@@ -1,0 +1,6 @@
+name = "lean-standards-example"
+version = "1.0.0"
+defaultTargets = ["LeanStandards"]
+
+[[lean_lib]]
+name = "LeanStandards"

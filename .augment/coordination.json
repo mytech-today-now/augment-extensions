@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-19T01:16:10.089Z",
+  "lastUpdated": "2026-12-19T05:52:34.676Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -260,7 +260,8 @@
         "bd-6oiq",
         "bd-gqmx",
         "bd-iglf",
-        "bd-o0bm"
+        "bd-o0bm",
+        "bd-obfl"
       ],
       "relatedRules": [
         "module-development.md",
@@ -643,7 +644,30 @@
         "tests/unit/commands/module-management.test.ts",
         "tests/unit/commands/update.test.ts",
         "tests/unit/utils/extensions-config.test.ts",
-        "vitest.config.ts"
+        "vitest.config.ts",
+        "augment-extensions/coding-standards/lean/module.json",
+        "augment-extensions/coding-standards/lean/metadata.json",
+        "augment-extensions/coding-standards/lean/README.md",
+        "augment-extensions/coding-standards/lean/CHANGELOG.md",
+        "augment-extensions/coding-standards/lean/rules/01-toolchain-lake-and-organization.md",
+        "augment-extensions/coding-standards/lean/rules/02-declarations-types-and-namespaces.md",
+        "augment-extensions/coding-standards/lean/rules/03-proof-structure-rewriting-and-simp.md",
+        "augment-extensions/coding-standards/lean/rules/04-elaboration-instances-notation-and-extensions.md",
+        "augment-extensions/coding-standards/lean/rules/05-recursion-performance-and-library-reuse.md",
+        "augment-extensions/coding-standards/lean/rules/06-testing-formatting-and-diagnostics.md",
+        "augment-extensions/coding-standards/lean/rules/07-trust-soundness-and-placeholders.md",
+        "augment-extensions/coding-standards/lean/examples/README.md",
+        "augment-extensions/coding-standards/lean/examples/lean-toolchain",
+        "augment-extensions/coding-standards/lean/examples/lakefile.toml",
+        "augment-extensions/coding-standards/lean/examples/LeanStandards.lean",
+        "cli/src/commands/__tests__/lean-module.integration.test.ts",
+        "openspec/specs/coding-standards/lean/spec.md",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/specs/coding-standards/lean/spec.md",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/tasks.md"
       ],
       "dependencies": []
     },
@@ -3875,6 +3899,53 @@
         "openspec/changes/archive/2026-12-18-issue-05-ai-prompts-restore-protection/design.md",
         "openspec/changes/archive/2026-12-18-issue-05-ai-prompts-restore-protection/tasks.md",
         "openspec/changes/archive/2026-12-18-issue-05-ai-prompts-restore-protection/specs/lifecycle-archive/spec.md"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/lean": {
+      "path": "openspec/specs/coding-standards/lean/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-obfl"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "augment-extensions/coding-standards/lean/module.json",
+        "augment-extensions/coding-standards/lean/metadata.json",
+        "augment-extensions/coding-standards/lean/README.md",
+        "augment-extensions/coding-standards/lean/CHANGELOG.md",
+        "augment-extensions/coding-standards/lean/rules/01-toolchain-lake-and-organization.md",
+        "augment-extensions/coding-standards/lean/rules/02-declarations-types-and-namespaces.md",
+        "augment-extensions/coding-standards/lean/rules/03-proof-structure-rewriting-and-simp.md",
+        "augment-extensions/coding-standards/lean/rules/04-elaboration-instances-notation-and-extensions.md",
+        "augment-extensions/coding-standards/lean/rules/05-recursion-performance-and-library-reuse.md",
+        "augment-extensions/coding-standards/lean/rules/06-testing-formatting-and-diagnostics.md",
+        "augment-extensions/coding-standards/lean/rules/07-trust-soundness-and-placeholders.md",
+        "augment-extensions/coding-standards/lean/examples/README.md",
+        "augment-extensions/coding-standards/lean/examples/lean-toolchain",
+        "augment-extensions/coding-standards/lean/examples/lakefile.toml",
+        "augment-extensions/coding-standards/lean/examples/LeanStandards.lean",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/lean-module.integration.test.ts",
+        "modules.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/lean/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/specs/coding-standards/lean/spec.md",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/tasks.md"
       ],
       "dependencies": []
     }
@@ -10270,6 +10341,54 @@
       ],
       "dependencies": [],
       "priority": "high"
+    },
+    "bd-obfl": {
+      "title": "Add Lean coding standards and verify packaged GUI flow",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "augment-extensions/coding-standards/lean/module.json",
+        "augment-extensions/coding-standards/lean/metadata.json",
+        "augment-extensions/coding-standards/lean/README.md",
+        "augment-extensions/coding-standards/lean/CHANGELOG.md",
+        "augment-extensions/coding-standards/lean/rules/01-toolchain-lake-and-organization.md",
+        "augment-extensions/coding-standards/lean/rules/02-declarations-types-and-namespaces.md",
+        "augment-extensions/coding-standards/lean/rules/03-proof-structure-rewriting-and-simp.md",
+        "augment-extensions/coding-standards/lean/rules/04-elaboration-instances-notation-and-extensions.md",
+        "augment-extensions/coding-standards/lean/rules/05-recursion-performance-and-library-reuse.md",
+        "augment-extensions/coding-standards/lean/rules/06-testing-formatting-and-diagnostics.md",
+        "augment-extensions/coding-standards/lean/rules/07-trust-soundness-and-placeholders.md",
+        "augment-extensions/coding-standards/lean/examples/README.md",
+        "augment-extensions/coding-standards/lean/examples/lean-toolchain",
+        "augment-extensions/coding-standards/lean/examples/lakefile.toml",
+        "augment-extensions/coding-standards/lean/examples/LeanStandards.lean",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/lean-module.integration.test.ts",
+        "modules.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/lean/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/specs/coding-standards/lean/spec.md",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/tasks.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -12084,7 +12203,8 @@
         "bd-6oiq",
         "bd-gqmx",
         "bd-iglf",
-        "bd-o0bm"
+        "bd-o0bm",
+        "bd-obfl"
       ],
       "governedBy": [
         "terminal-manager",
@@ -12105,7 +12225,8 @@
         "coding-standards/nextjs",
         "add-nodejs-coding-standards",
         "coding-standards/graphql",
-        "domain-rules/redis"
+        "domain-rules/redis",
+        "coding-standards/lean"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -12448,7 +12569,8 @@
         "bd-qd32",
         "bd-gqmx",
         "bd-iglf",
-        "bd-o0bm"
+        "bd-o0bm",
+        "bd-obfl"
       ],
       "governedBy": [
         "terminal-manager",
@@ -12479,7 +12601,8 @@
         "coding-standards/graphql",
         "domain-rules/postgresql",
         "coding-standards/nestjs",
-        "domain-rules/redis"
+        "domain-rules/redis",
+        "coding-standards/lean"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -13551,7 +13674,8 @@
         "bd-scel",
         "bd-o0bm",
         "bd-qftj",
-        "bd-2w67"
+        "bd-2w67",
+        "bd-obfl"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13632,7 +13756,8 @@
         "issue-02-malformed-export-config",
         "issue-03-lifecycle-output-confinement",
         "issue-04-lifecycle-backup-restore-transaction",
-        "issue-05-ai-prompts-restore-protection"
+        "issue-05-ai-prompts-restore-protection",
+        "coding-standards/lean"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -14315,7 +14440,8 @@
         "bd-scel",
         "bd-o0bm",
         "bd-qftj",
-        "bd-2w67"
+        "bd-2w67",
+        "bd-obfl"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14388,7 +14514,8 @@
         "issue-02-malformed-export-config",
         "issue-03-lifecycle-output-confinement",
         "issue-04-lifecycle-backup-restore-transaction",
-        "issue-05-ai-prompts-restore-protection"
+        "issue-05-ai-prompts-restore-protection",
+        "coding-standards/lean"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -15277,7 +15404,8 @@
         "bd-qd32",
         "bd-gqmx",
         "bd-iglf",
-        "bd-o0bm"
+        "bd-o0bm",
+        "bd-obfl"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -15314,7 +15442,8 @@
         "domain-rules/postgresql",
         "coding-standards/nestjs",
         "domain-rules/redis",
-        "domain-rules/seo"
+        "domain-rules/seo",
+        "coding-standards/lean"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -15374,7 +15503,8 @@
         "bd-qd32",
         "bd-gqmx",
         "bd-iglf",
-        "bd-o0bm"
+        "bd-o0bm",
+        "bd-obfl"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -15409,7 +15539,8 @@
         "domain-rules/postgresql",
         "coding-standards/nestjs",
         "domain-rules/redis",
-        "domain-rules/seo"
+        "domain-rules/seo",
+        "coding-standards/lean"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -15918,7 +16049,8 @@
         "bd-qd32",
         "bd-gqmx",
         "bd-iglf",
-        "bd-o0bm"
+        "bd-o0bm",
+        "bd-obfl"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -15942,7 +16074,8 @@
         "domain-rules/postgresql",
         "coding-standards/nestjs",
         "domain-rules/redis",
-        "domain-rules/seo"
+        "domain-rules/seo",
+        "coding-standards/lean"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -16854,7 +16987,8 @@
         "bd-owd6",
         "bd-lvjw",
         "bd-6oiq",
-        "bd-gqmx"
+        "bd-gqmx",
+        "bd-obfl"
       ],
       "governedBy": [
         "terminal-manager",
@@ -16878,7 +17012,8 @@
         "coding-standards/nextjs",
         "add-nodejs-coding-standards",
         "coding-standards/graphql",
-        "coding-standards/nestjs"
+        "coding-standards/nestjs",
+        "coding-standards/lean"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -31818,6 +31953,305 @@
         "coordination-system.md",
         "module-development.md",
         "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lean/module.json": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lean/metadata.json": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lean/README.md": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lean/CHANGELOG.md": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lean/rules/01-toolchain-lake-and-organization.md": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lean/rules/02-declarations-types-and-namespaces.md": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lean/rules/03-proof-structure-rewriting-and-simp.md": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lean/rules/04-elaboration-instances-notation-and-extensions.md": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lean/rules/05-recursion-performance-and-library-reuse.md": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lean/rules/06-testing-formatting-and-diagnostics.md": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lean/rules/07-trust-soundness-and-placeholders.md": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lean/examples/README.md": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lean/examples/lean-toolchain": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lean/examples/lakefile.toml": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/lean/examples/LeanStandards.lean": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/lean-module.integration.test.ts": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/lean/spec.md": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-add-lean-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-add-lean-coding-standards/design.md": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-add-lean-coding-standards/proposal.md": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-add-lean-coding-standards/specs/coding-standards/lean/spec.md": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-add-lean-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-18-add-lean-coding-standards/tasks.md": {
+      "createdBy": "bd-obfl",
+      "governedBy": [
+        "coding-standards/lean",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     }
   }

@@ -1,0 +1,51 @@
+{
+  "name": "lean-standards",
+  "version": "1.0.0",
+  "displayName": "Lean Coding Standards",
+  "description": "Project-agnostic Lean 4 guidance for toolchains, Lake projects, declarations, proofs, elaboration, recursion, testing, and soundness, with optional Mathlib-specific practices.",
+  "type": "coding-standards",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "language": "lean",
+  "tags": [
+    "lean",
+    "lean 4",
+    "lean4",
+    "lean-4",
+    "lean-standards",
+    "theorem-prover",
+    "proof-assistant",
+    "formal-proof",
+    "formal-verification",
+    "formalization",
+    "dependent-types",
+    "type-theory",
+    "lake",
+    "mathlib",
+    "coding-standards"
+  ],
+  "files": [
+    "module.json",
+    "metadata.json",
+    "README.md",
+    "CHANGELOG.md",
+    "rules/01-toolchain-lake-and-organization.md",
+    "rules/02-declarations-types-and-namespaces.md",
+    "rules/03-proof-structure-rewriting-and-simp.md",
+    "rules/04-elaboration-instances-notation-and-extensions.md",
+    "rules/05-recursion-performance-and-library-reuse.md",
+    "rules/06-testing-formatting-and-diagnostics.md",
+    "rules/07-trust-soundness-and-placeholders.md",
+    "examples/README.md",
+    "examples/lean-toolchain",
+    "examples/lakefile.toml",
+    "examples/LeanStandards.lean"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 31870,
+    "priority": "high",
+    "category": "coding-standards",
+    "language": "lean"
+  }
+}

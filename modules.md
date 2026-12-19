@@ -200,6 +200,23 @@ augx show coding-standards/lua README.md
 
 See the [Lua module guide](augment-extensions/coding-standards/lua/README.md) for exact prerequisites and commands. Linking supplies static guidance and does not install or run a Lua runtime.
 
+### Lean Coding Standards
+- **Module**: `coding-standards/lean`
+- **Version**: 1.0.0
+- **Character Count**: 31,870
+- **Description**: Project-agnostic Lean 4 guidance for toolchains, Lake projects, declarations, proofs, elaboration, recursion, testing, and soundness, with optional Mathlib-specific practices.
+- **Contents**: Seven focused rules, synchronized metadata, current Lean and Mathlib references, and a dependency-free Lake example pinned to Lean 4.37.1.
+- **Compatibility**: The consumer's selected Lean toolchain and dependencies remain authoritative. Mathlib-specific practices are clearly separated; linking does not install Lean, Lake, or Mathlib.
+
+**Usage**:
+```sh
+augx search Lean 4
+augx link coding-standards/lean
+augx show coding-standards/lean README.md
+```
+
+See the [Lean module guide](augment-extensions/coding-standards/lean/README.md) for exact prerequisites and commands. The example uses the standalone Lean toolchain and does not depend on Mathlib.
+
 ### NestJS Coding Standards
 - **Module**: `coding-standards/nestjs`
 - **Version**: 1.0.0
@@ -1554,11 +1571,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 83
-- **Coding Standards**: 44
+- **Total Modules**: 84
+- **Coding Standards**: 45
 - **Domain Rules**: 29
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~7,217,926
+- **Total Character Count**: ~7,249,796

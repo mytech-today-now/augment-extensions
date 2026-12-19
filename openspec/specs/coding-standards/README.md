@@ -56,6 +56,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Compatibility**: Targets standard Lua 5.4 and 5.5; examples use their common Lua 5.4-compatible subset. LuaJIT 2.1 is a separate optional track, and Luau is outside scope.
 - **Examples**: Dependency-free Lua examples for a validated catalog, command-line file counting, and cooperative coroutines, with exact local commands.
 
+### [Lean Coding Standards](./lean/spec.md)
+- **Module**: `augment-extensions/coding-standards/lean/`
+- **Canonical ID**: `coding-standards/lean`
+- **Version**: 1.0.0
+- **Scope**: Lean 4 language guidance for project baselines, declarations, proof construction, elaboration, recursion, testing, and trust boundaries.
+- **Compatibility**: The consuming project's Lean toolchain and dependencies remain authoritative. Mathlib-specific recommendations are identified separately from Lean language guidance.
+- **Examples**: Dependency-free Lake library pinned to Lean 4.37.1, using core Lean with no Mathlib dependency.
+
 ### [NestJS Coding Standards](./nestjs/spec.md)
 - **Module**: `augment-extensions/coding-standards/nestjs/`
 - **Canonical ID**: `coding-standards/nestjs`

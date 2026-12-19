@@ -37,3 +37,4 @@ augment-extensions/domain-rules/redis/** text eol=lf
 augment-extensions/domain-rules/seo/** text eol=lf
 skills/**/*.md text eol=lf
 augment-extensions/coding-standards/terraform/** text eol=lf
+augment-extensions/coding-standards/lean/** text eol=lf

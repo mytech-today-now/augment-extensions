@@ -36,14 +36,16 @@ const luaId = 'coding-standards/lua';
 const nestjsId = 'coding-standards/nestjs';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId];
+const leanId = 'coding-standards/lean';
+const qsharpId = 'coding-standards/q';
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, kotlinId, rId, fsharpId, luaId, leanId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
   'coding-standards/django', 'coding-standards/fortran', fsharpId, 'coding-standards/go', googleCloudId, terraformId,
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest', nestjsId,
   'coding-standards/js', 'coding-standards/nodejs', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
-  powershellId, pythonId, pythonMlAiId, 'coding-standards/q', rId, 'coding-standards/react',
+  powershellId, pythonId, pythonMlAiId, 'coding-standards/q', leanId, rId, 'coding-standards/react',
   rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, vueId, nextjsId, assemblyId, graphqlId
 ];
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
@@ -146,7 +148,7 @@ async function verify(consumer, packageRoot) {
   });
   const listed = check('recent canonical additions packaged and discoverable', () => JSON.parse(command(['list', '--json']).stdout));
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
-  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], [kotlinId, kotlinId], ['Kotlin', kotlinId], ['KOTLIN', kotlinId], ['Kotlin Coding Standards', kotlinId], ['kotlin-standards', kotlinId], ['kotlin-lang', kotlinId], ['kotlin-language', kotlinId], ['kotlin-coroutines', kotlinId], ['kotlin-jvm', kotlinId], ['kotlin-android', kotlinId], ['kotlin-multiplatform', kotlinId], ['NestJS', nestjsId], ['Nest.js', nestjsId], ['nest-js', nestjsId], ['nestjs-standards', nestjsId], [nestjsId, nestjsId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Terraform', terraformId], ['HashiCorp Terraform', terraformId], ['HCL', terraformId], ['terraform-standards', terraformId], ['coding-standards/terraform', terraformId], ['GraphQL', graphqlId], ['graphql-standards', graphqlId], ['GraphQL schema', graphqlId], ['SDL', graphqlId], ['gql', graphqlId], [graphqlId, graphqlId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['Postgres', postgresqlId], ['pgsql', postgresqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
+  for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], ['Lean', leanId], ['Lean 4', leanId], ['lean4', leanId], ['lean-standards', leanId], [leanId, leanId], [kotlinId, kotlinId], ['Kotlin', kotlinId], ['KOTLIN', kotlinId], ['Kotlin Coding Standards', kotlinId], ['kotlin-standards', kotlinId], ['kotlin-lang', kotlinId], ['kotlin-language', kotlinId], ['kotlin-coroutines', kotlinId], ['kotlin-jvm', kotlinId], ['kotlin-android', kotlinId], ['kotlin-multiplatform', kotlinId], ['NestJS', nestjsId], ['Nest.js', nestjsId], ['nest-js', nestjsId], ['nestjs-standards', nestjsId], [nestjsId, nestjsId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Terraform', terraformId], ['HashiCorp Terraform', terraformId], ['HCL', terraformId], ['terraform-standards', terraformId], ['coding-standards/terraform', terraformId], ['GraphQL', graphqlId], ['graphql-standards', graphqlId], ['GraphQL schema', graphqlId], ['SDL', graphqlId], ['gql', graphqlId], [graphqlId, graphqlId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['Postgres', postgresqlId], ['pgsql', postgresqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
   }
   check('GraphQL aliases resolve once and remain distinct from API design guidance', () => {
@@ -202,6 +204,17 @@ async function verify(consumer, packageRoot) {
         assert(!result.includes(`Module: ${unrelated}`), `Search ${query} returned unrelated ${unrelated}`);
       }
     }
+  });
+  check('Lean search aliases remain independent from Q#', () => {
+    for (const query of ['Lean', 'Lean 4', 'lean4', 'lean-standards', leanId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${leanId}`), `Search omitted ${leanId} for ${query}`);
+      assert.strictEqual(result.split(`Module: ${leanId}`).length - 1, 1, `Search ${query} returned Lean more than once`);
+      assert(!result.includes(`Module: ${qsharpId}`), `Search ${query} returned Q#`);
+    }
+    const qsharp = command(['search', 'Q#']).stdout;
+    assert(qsharp.includes(`Module: ${qsharpId}`), 'Q# search lost the existing module');
+    assert(!qsharp.includes(`Module: ${leanId}`), 'Q# search unexpectedly matched Lean');
   });
   check('Kotlin search stays separate from Java and Spring', () => {
     for (const query of ['Kotlin', 'kotlin-standards', 'kotlin-lang', 'kotlin-language']) {
@@ -457,6 +470,41 @@ async function verify(consumer, packageRoot) {
     assert(command(['validate', fsharpId]).stdout.includes('Character count matches declaration'));
     assert(command(['show', fsharpId, 'README.md', '--format', 'text']).stdout.includes('# F# Coding Standards'));
     assert(command(['show', fsharpId, 'examples/Program.fs', '--format', 'text']).stdout.includes('let countWordsAsync'));
+  });
+  const leanModule = discoverModules().find(module => module.fullName === leanId);
+  check('packaged Lean manifest, complete inventory, static example, and exact count survive installation', () => {
+    assert(leanModule, 'Packaged Lean standards module is missing');
+    const manifest = JSON.parse(fs.readFileSync(path.join(leanModule.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(leanModule.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    const actualFiles = [];
+    const collectFiles = directory => {
+      for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+        const entryPath = path.join(directory, entry.name);
+        if (entry.isDirectory()) collectFiles(entryPath);
+        else if (entry.isFile()) actualFiles.push(path.relative(leanModule.path, entryPath).split(path.sep).join('/'));
+      }
+    };
+    collectFiles(leanModule.path);
+    assert.strictEqual(manifest.name, 'lean-standards');
+    assert.strictEqual(manifest.language, 'lean');
+    assert.deepStrictEqual(manifest.tags.filter(tag => ['lean', 'lean 4', 'lean4', 'lean-4', 'lean-standards'].includes(tag)),
+      ['lean', 'lean 4', 'lean4', 'lean-4', 'lean-standards']);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.language, manifest.language);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual([...manifest.files].sort(), actualFiles.sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(leanModule.path), manifest.augment.characterCount);
+    const assets = getGuiModuleAssets(leanModule);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    const example = fs.readFileSync(path.join(leanModule.path, 'examples/LeanStandards.lean'), 'utf8');
+    assert(!/\b(sorry|admit)\b/.test(example), 'Lean example contains an unfinished proof placeholder');
+    assert(fs.readFileSync(path.join(leanModule.path, 'examples/lean-toolchain'), 'utf8').trim() === 'leanprover/lean4:v4.37.1');
+    assert(command(['validate', leanId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', leanId, 'README.md', '--format', 'text']).stdout.includes('# Lean Coding Standards'));
+    assert(command(['show', leanId, 'examples/LeanStandards.lean', '--format', 'text']).stdout.includes('def sumTo'));
   });
   check('installed manager exposes every packaged module and every declared browse asset', () => {
     const packageIds = discoverModuleIds(path.join(packageRoot, 'augment-extensions'));
@@ -2256,6 +2304,51 @@ async function verify(consumer, packageRoot) {
   command(['unlink', fsharpId]);
   check('installed F# CLI repeated unlink preserves unrelated records', () => {
     assert.deepStrictEqual(read().modules, unrelatedLinksBeforeFsharpGui);
+    assert(read().settings.custom);
+  });
+  if (read().modules.some(record => record.name === leanId)) command(['unlink', leanId]);
+  const unrelatedLinksBeforeLeanGui = read().modules;
+  const packagedLean = discoverModules().find(module => module.fullName === leanId);
+  const packagedLeanAssets = getGuiModuleAssets(packagedLean);
+  const leanGuiLogStart = logs.length;
+  await session([
+    { action: 'search' }, { searchTerm: 'Lean 4' }, { linkNow: true },
+    { selectedModules: [leanId] }, { confirm: false },
+    { action: 'search' }, { searchTerm: 'lean-standards' }, { linkNow: true },
+    { selectedModules: [leanId] }, { confirm: true },
+    { action: 'browse-coding-standards' }, { moduleId: leanId },
+    { asset: 'README.md' }, { asset: 'rules/07-trust-soundness-and-placeholders.md' },
+    { asset: 'examples/README.md' }, { asset: 'examples/LeanStandards.lean' },
+    { asset: 'back' },
+    { action: 'browse-modules' }, { moduleId: leanId },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed Lean GUI search, cancel, coding-standards browse, static assets, link, and unlink preserve state', () => {
+    assert.deepStrictEqual(read().modules, unrelatedLinksBeforeLeanGui);
+    assert(packagedLeanAssets.includes('README.md'));
+    assert(packagedLeanAssets.includes('rules/07-trust-soundness-and-placeholders.md'));
+    assert(packagedLeanAssets.includes('examples/README.md'));
+    assert(packagedLeanAssets.includes('examples/LeanStandards.lean'));
+    const leanGuiOutput = logs.slice(leanGuiLogStart).join('\n');
+    for (const text of ['Manifest name: lean-standards', 'Linked version: 1.0.0', '# Lean Coding Standards',
+      '# Trust, soundness, and placeholders', 'leanprover/lean4:v4.37.1', 'def sumTo']) {
+      assert(leanGuiOutput.includes(text), `Missing installed Lean GUI text: ${text}`);
+    }
+    assert(read().settings.custom);
+    assertDependenciesUnchanged();
+  });
+  command(['link', leanId]);
+  command(['link', leanId]);
+  check('installed Lean CLI linking is idempotent and independently listed', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === leanId).length, 1);
+    assert(command(['list', '--linked', '--json']).stdout.includes(leanId));
+  });
+  command(['unlink', leanId]);
+  command(['unlink', leanId]);
+  check('installed Lean CLI repeated unlink preserves unrelated records', () => {
+    assert.deepStrictEqual(read().modules, unrelatedLinksBeforeLeanGui);
     assert(read().settings.custom);
   });
   command(['link', expected[6]]);

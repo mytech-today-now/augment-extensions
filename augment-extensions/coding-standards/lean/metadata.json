@@ -1,0 +1,51 @@
+{
+  "version": "1.0.0",
+  "name": "lean-standards",
+  "displayName": "Lean Coding Standards",
+  "description": "Project-agnostic Lean 4 guidance for toolchains, Lake projects, declarations, proofs, elaboration, recursion, testing, and soundness, with optional Mathlib-specific practices.",
+  "type": "coding-standards",
+  "language": "lean",
+  "tags": [
+    "lean",
+    "lean 4",
+    "lean4",
+    "lean-4",
+    "lean-standards",
+    "theorem-prover",
+    "proof-assistant",
+    "formal-proof",
+    "formal-verification",
+    "formalization",
+    "dependent-types",
+    "type-theory",
+    "lake",
+    "mathlib",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 31870,
+  "lastUpdated": "2026-12-18",
+  "files": {
+    "rules": [
+      "01-toolchain-lake-and-organization.md",
+      "02-declarations-types-and-namespaces.md",
+      "03-proof-structure-rewriting-and-simp.md",
+      "04-elaboration-instances-notation-and-extensions.md",
+      "05-recursion-performance-and-library-reuse.md",
+      "06-testing-formatting-and-diagnostics.md",
+      "07-trust-soundness-and-placeholders.md"
+    ],
+    "examples": [
+      "README.md",
+      "lean-toolchain",
+      "lakefile.toml",
+      "LeanStandards.lean"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md"
+    ]
+  }
+}

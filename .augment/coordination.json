@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-19T19:19:58Z",
+  "lastUpdated": "2026-12-20T00:30:43.711Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -262,7 +262,8 @@
         "bd-iglf",
         "bd-o0bm",
         "bd-obfl",
-        "bd-zrc1"
+        "bd-zrc1",
+        "bd-vtpr"
       ],
       "relatedRules": [
         "module-development.md",
@@ -692,7 +693,33 @@
         "augment-extensions/coding-standards/scala/examples/README.md",
         "augment-extensions/coding-standards/scala/examples/shared/ValidatedQuantity.scala",
         "augment-extensions/coding-standards/scala/examples/scala-3/AccountAndDelivery.scala",
-        "openspec/specs/coding-standards/scala/spec.md"
+        "openspec/specs/coding-standards/scala/spec.md",
+        "augment-extensions/coding-standards/svelte/CHANGELOG.md",
+        "augment-extensions/coding-standards/svelte/README.md",
+        "augment-extensions/coding-standards/svelte/VERSION",
+        "augment-extensions/coding-standards/svelte/examples/QuantityField.svelte",
+        "augment-extensions/coding-standards/svelte/examples/README.md",
+        "augment-extensions/coding-standards/svelte/examples/ResultList.svelte",
+        "augment-extensions/coding-standards/svelte/examples/SearchPanel.svelte",
+        "augment-extensions/coding-standards/svelte/metadata.json",
+        "augment-extensions/coding-standards/svelte/module.json",
+        "augment-extensions/coding-standards/svelte/rules/01-project-baselines-and-component-boundaries.md",
+        "augment-extensions/coding-standards/svelte/rules/02-component-contracts-and-composition.md",
+        "augment-extensions/coding-standards/svelte/rules/03-reactivity-runes-and-stores.md",
+        "augment-extensions/coding-standards/svelte/rules/04-state-lifecycle-and-async-flows.md",
+        "augment-extensions/coding-standards/svelte/rules/05-accessibility-and-interaction.md",
+        "augment-extensions/coding-standards/svelte/rules/06-security-boundaries.md",
+        "augment-extensions/coding-standards/svelte/rules/07-rendering-ssr-and-performance.md",
+        "augment-extensions/coding-standards/svelte/rules/08-testing-and-maintenance.md",
+        "augment-extensions/coding-standards/svelte/sources.md",
+        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/specs/coding-standards/svelte/spec.md",
+        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/tasks.md",
+        "cli/src/commands/__tests__/svelte-module.integration.test.ts",
+        "openspec/specs/coding-standards/svelte/spec.md"
       ],
       "dependencies": []
     },
@@ -4022,6 +4049,58 @@
         "augment-extensions/coding-standards/scala/examples/shared/ValidatedQuantity.scala",
         "augment-extensions/coding-standards/scala/examples/scala-3/AccountAndDelivery.scala",
         "openspec/specs/coding-standards/scala/spec.md"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/svelte": {
+      "path": "openspec/specs/coding-standards/svelte/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-vtpr"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/coding-standards/svelte/CHANGELOG.md",
+        "augment-extensions/coding-standards/svelte/README.md",
+        "augment-extensions/coding-standards/svelte/VERSION",
+        "augment-extensions/coding-standards/svelte/examples/QuantityField.svelte",
+        "augment-extensions/coding-standards/svelte/examples/README.md",
+        "augment-extensions/coding-standards/svelte/examples/ResultList.svelte",
+        "augment-extensions/coding-standards/svelte/examples/SearchPanel.svelte",
+        "augment-extensions/coding-standards/svelte/metadata.json",
+        "augment-extensions/coding-standards/svelte/module.json",
+        "augment-extensions/coding-standards/svelte/rules/01-project-baselines-and-component-boundaries.md",
+        "augment-extensions/coding-standards/svelte/rules/02-component-contracts-and-composition.md",
+        "augment-extensions/coding-standards/svelte/rules/03-reactivity-runes-and-stores.md",
+        "augment-extensions/coding-standards/svelte/rules/04-state-lifecycle-and-async-flows.md",
+        "augment-extensions/coding-standards/svelte/rules/05-accessibility-and-interaction.md",
+        "augment-extensions/coding-standards/svelte/rules/06-security-boundaries.md",
+        "augment-extensions/coding-standards/svelte/rules/07-rendering-ssr-and-performance.md",
+        "augment-extensions/coding-standards/svelte/rules/08-testing-and-maintenance.md",
+        "augment-extensions/coding-standards/svelte/sources.md",
+        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/specs/coding-standards/svelte/spec.md",
+        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/tasks.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/svelte-module.integration.test.ts",
+        "cli/src/commands/gui-module-manager.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/svelte/spec.md"
       ],
       "dependencies": []
     }
@@ -10517,6 +10596,59 @@
         "openspec/specs/coding-standards/scala/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-vtpr": {
+      "title": "Add Svelte coding standards module and verify GUI package lifecycle",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/svelte",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/coding-standards/svelte/CHANGELOG.md",
+        "augment-extensions/coding-standards/svelte/README.md",
+        "augment-extensions/coding-standards/svelte/VERSION",
+        "augment-extensions/coding-standards/svelte/examples/QuantityField.svelte",
+        "augment-extensions/coding-standards/svelte/examples/README.md",
+        "augment-extensions/coding-standards/svelte/examples/ResultList.svelte",
+        "augment-extensions/coding-standards/svelte/examples/SearchPanel.svelte",
+        "augment-extensions/coding-standards/svelte/metadata.json",
+        "augment-extensions/coding-standards/svelte/module.json",
+        "augment-extensions/coding-standards/svelte/rules/01-project-baselines-and-component-boundaries.md",
+        "augment-extensions/coding-standards/svelte/rules/02-component-contracts-and-composition.md",
+        "augment-extensions/coding-standards/svelte/rules/03-reactivity-runes-and-stores.md",
+        "augment-extensions/coding-standards/svelte/rules/04-state-lifecycle-and-async-flows.md",
+        "augment-extensions/coding-standards/svelte/rules/05-accessibility-and-interaction.md",
+        "augment-extensions/coding-standards/svelte/rules/06-security-boundaries.md",
+        "augment-extensions/coding-standards/svelte/rules/07-rendering-ssr-and-performance.md",
+        "augment-extensions/coding-standards/svelte/rules/08-testing-and-maintenance.md",
+        "augment-extensions/coding-standards/svelte/sources.md",
+        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/specs/coding-standards/svelte/spec.md",
+        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/tasks.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/svelte-module.integration.test.ts",
+        "cli/src/commands/gui-module-manager.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/svelte/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -12333,7 +12465,8 @@
         "bd-iglf",
         "bd-o0bm",
         "bd-obfl",
-        "bd-zrc1"
+        "bd-zrc1",
+        "bd-vtpr"
       ],
       "governedBy": [
         "terminal-manager",
@@ -12356,7 +12489,8 @@
         "coding-standards/graphql",
         "domain-rules/redis",
         "coding-standards/lean",
-        "coding-standards/scala"
+        "coding-standards/scala",
+        "coding-standards/svelte"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -12462,12 +12596,14 @@
         "bd-ilua",
         "bd-l5wr",
         "bd-333f",
-        "bd-w3s0"
+        "bd-w3s0",
+        "bd-vtpr"
       ],
       "governedBy": [
         "terminal-manager",
         "cli-version",
-        "expose-all-coding-standards-in-gui"
+        "expose-all-coding-standards-in-gui",
+        "coding-standards/svelte"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12574,7 +12710,8 @@
         "bd-vkik",
         "bd-vhe3",
         "bd-owd6",
-        "bd-zrc1"
+        "bd-zrc1",
+        "bd-vtpr"
       ],
       "governedBy": [
         "terminal-manager",
@@ -12588,7 +12725,8 @@
         "coding-standards/lua",
         "coding-standards/vue",
         "coding-standards/nextjs",
-        "coding-standards/scala"
+        "coding-standards/scala",
+        "coding-standards/svelte"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12703,7 +12841,8 @@
         "bd-iglf",
         "bd-o0bm",
         "bd-obfl",
-        "bd-zrc1"
+        "bd-zrc1",
+        "bd-vtpr"
       ],
       "governedBy": [
         "terminal-manager",
@@ -12736,7 +12875,8 @@
         "coding-standards/nestjs",
         "domain-rules/redis",
         "coding-standards/lean",
-        "coding-standards/scala"
+        "coding-standards/scala",
+        "coding-standards/svelte"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -13810,7 +13950,8 @@
         "bd-qftj",
         "bd-2w67",
         "bd-obfl",
-        "bd-zrc1"
+        "bd-zrc1",
+        "bd-vtpr"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -13893,7 +14034,8 @@
         "issue-04-lifecycle-backup-restore-transaction",
         "issue-05-ai-prompts-restore-protection",
         "coding-standards/lean",
-        "coding-standards/scala"
+        "coding-standards/scala",
+        "coding-standards/svelte"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -14578,7 +14720,8 @@
         "bd-qftj",
         "bd-2w67",
         "bd-obfl",
-        "bd-zrc1"
+        "bd-zrc1",
+        "bd-vtpr"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14653,7 +14796,8 @@
         "issue-04-lifecycle-backup-restore-transaction",
         "issue-05-ai-prompts-restore-protection",
         "coding-standards/lean",
-        "coding-standards/scala"
+        "coding-standards/scala",
+        "coding-standards/svelte"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -15546,7 +15690,8 @@
         "bd-iglf",
         "bd-o0bm",
         "bd-obfl",
-        "bd-zrc1"
+        "bd-zrc1",
+        "bd-vtpr"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -15585,7 +15730,8 @@
         "domain-rules/redis",
         "domain-rules/seo",
         "coding-standards/lean",
-        "coding-standards/scala"
+        "coding-standards/scala",
+        "coding-standards/svelte"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -15647,7 +15793,8 @@
         "bd-iglf",
         "bd-o0bm",
         "bd-obfl",
-        "bd-zrc1"
+        "bd-zrc1",
+        "bd-vtpr"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -15684,7 +15831,8 @@
         "domain-rules/redis",
         "domain-rules/seo",
         "coding-standards/lean",
-        "coding-standards/scala"
+        "coding-standards/scala",
+        "coding-standards/svelte"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -16195,7 +16343,8 @@
         "bd-iglf",
         "bd-o0bm",
         "bd-obfl",
-        "bd-zrc1"
+        "bd-zrc1",
+        "bd-vtpr"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -16221,7 +16370,8 @@
         "domain-rules/redis",
         "domain-rules/seo",
         "coding-standards/lean",
-        "coding-standards/scala"
+        "coding-standards/scala",
+        "coding-standards/svelte"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -17135,7 +17285,8 @@
         "bd-6oiq",
         "bd-gqmx",
         "bd-obfl",
-        "bd-zrc1"
+        "bd-zrc1",
+        "bd-vtpr"
       ],
       "governedBy": [
         "terminal-manager",
@@ -17161,7 +17312,8 @@
         "coding-standards/graphql",
         "coding-standards/nestjs",
         "coding-standards/lean",
-        "coding-standards/scala"
+        "coding-standards/scala",
+        "coding-standards/svelte"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -32708,6 +32860,354 @@
       "governedBy": [
         "coding-standards/scala",
         "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/svelte/CHANGELOG.md": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/svelte/README.md": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/svelte/VERSION": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/svelte/examples/QuantityField.svelte": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/svelte/examples/README.md": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/svelte/examples/ResultList.svelte": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/svelte/examples/SearchPanel.svelte": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/svelte/metadata.json": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/svelte/module.json": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/svelte/rules/01-project-baselines-and-component-boundaries.md": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/svelte/rules/02-component-contracts-and-composition.md": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/svelte/rules/03-reactivity-runes-and-stores.md": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/svelte/rules/04-state-lifecycle-and-async-flows.md": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/svelte/rules/05-accessibility-and-interaction.md": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/svelte/rules/06-security-boundaries.md": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/svelte/rules/07-rendering-ssr-and-performance.md": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/svelte/rules/08-testing-and-maintenance.md": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/svelte/sources.md": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/design.md": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/proposal.md": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/specs/coding-standards/svelte/spec.md": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/tasks.md": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/svelte",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/svelte-module.integration.test.ts": {
+      "modifiedBy": [
+        "bd-vtpr"
+      ],
+      "governedBy": [
+        "coding-standards/svelte",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/svelte/spec.md": {
+      "createdBy": "bd-vtpr",
+      "modifiedBy": [
+        "bd-vtpr"
+      ],
+      "governedBy": [
+        "coding-standards/svelte"
       ],
       "rulesApplied": [
         "module-development.md",

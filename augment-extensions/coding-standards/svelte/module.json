@@ -1,0 +1,59 @@
+{
+  "name": "svelte-standards",
+  "version": "1.0.0",
+  "displayName": "Svelte Coding Standards",
+  "description": "Project-agnostic Svelte component guidance for compiler-aware components, runes, accessibility, security, rendering, and testing.",
+  "type": "coding-standards",
+  "framework": "svelte",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "svelte",
+    "svelte-standards",
+    "svelte-framework",
+    "svelte-components",
+    "svelte-5",
+    "svelte5",
+    "svelte-runes",
+    "coding-standards"
+  ],
+  "guiAssets": [
+    "sources.md"
+  ],
+  "dependencies": [],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "examples/QuantityField.svelte",
+    "examples/README.md",
+    "examples/ResultList.svelte",
+    "examples/SearchPanel.svelte",
+    "metadata.json",
+    "module.json",
+    "rules/01-project-baselines-and-component-boundaries.md",
+    "rules/02-component-contracts-and-composition.md",
+    "rules/03-reactivity-runes-and-stores.md",
+    "rules/04-state-lifecycle-and-async-flows.md",
+    "rules/05-accessibility-and-interaction.md",
+    "rules/06-security-boundaries.md",
+    "rules/07-rendering-ssr-and-performance.md",
+    "rules/08-testing-and-maintenance.md",
+    "sources.md"
+  ],
+  "compatibility": {
+    "consumerBaselinePolicy": "No consumer version is imposed. Follow the project's configured Svelte, compiler, TypeScript, runtime, build, and test versions.",
+    "exampleBaseline": "Svelte 5 component syntax with TypeScript as supported by the consuming project's selected compiler and toolchain.",
+    "optionalEcosystemTools": "SvelteKit, routers, state libraries, form libraries, UI kits, and test or build tools are conditional and are not module dependencies.",
+    "validation": "In a configured consumer project, run its Svelte-aware check, followed by its build and tests.",
+    "documentationChecked": "2026-12-19"
+  },
+  "augment": {
+    "minVersion": "1.0.0",
+    "characterCount": 45027,
+    "priority": "high",
+    "category": "coding-standards",
+    "framework": "svelte",
+    "autoLoad": false
+  }
+}

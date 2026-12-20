@@ -59,14 +59,14 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 
 #### Scenario: Browse all discovered coding standards
 
-- **GIVEN** the installed Augx package contains valid manifests for the 45 canonical modules listed in the search scenario
+- **GIVEN** the installed Augx package contains valid manifests for the 46 canonical modules listed in the search scenario
 - **WHEN** a user opens `Browse Coding Standards & Tools`
 - **THEN** the category list contains each canonical module for browsing and linking
 
 #### Scenario: Search and link every requested coding standard
 
-- **GIVEN** the installed Augx package contains all 45 requested module manifests
-- The canonical IDs are `coding-standards/angular`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/lean`, `coding-standards/nodejs`, `coding-standards/nestjs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/swift`, `coding-standards/typescript`, and `coding-standards/vue`.
+- **GIVEN** the installed Augx package contains all 46 requested module manifests
+- The canonical IDs are `coding-standards/angular`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/lean`, `coding-standards/nodejs`, `coding-standards/nestjs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`, `coding-standards/swift`, `coding-standards/typescript`, and `coding-standards/vue`.
 - **WHEN** a user searches for each canonical module ID and selects it for linking
 - **THEN** each module is linked under its canonical ID exactly once and unrelated existing links remain intact
 
@@ -103,6 +103,20 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 - **WHEN** a user searches for `Dart`, `dart-standards`, `dart-sdk`, or another Dart-specific tag
 - **THEN** the Dart module is returned exactly once under `coding-standards/dart`
 - **AND** unrelated languages and framework modules are not merged into the Dart result
+
+#### Scenario: Search distinguishes Svelte from framework and language choices
+
+- **GIVEN** Svelte, JavaScript, TypeScript, and React manifests are available
+- **WHEN** a user searches for Svelte, svelte-standards, svelte-framework, svelte-components, svelte-runes, or coding-standards/svelte
+- **THEN** the Svelte module is returned exactly once under coding-standards/svelte
+- **AND** a SvelteKit-only query and JavaScript, TypeScript, and React searches do not select the Svelte module
+
+#### Scenario: Browse Svelte source documentation as static text
+
+- **GIVEN** a user opens Svelte module details in the GUI
+- **WHEN** the user selects README.md, a rule, sources.md, or an example
+- **THEN** the selected file is displayed as text without being executed
+
 
 #### Scenario: Search distinguishes R from unrelated standards
 
@@ -170,6 +184,30 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 - **THEN** the single Scala result is `coding-standards/scala`, with Scala 2.13 and Scala 3 kept as version tracks within that module
 - **AND** Java and Kotlin remain separate coding-standards choices
 - **AND** the user can browse, link, and unlink Scala through the generic GUI flow
+
+### Requirement: Svelte is distinct and browseable in the module manager
+
+The installed module manager SHALL discover the canonical coding-standards/svelte manifest once, return it for its unambiguous Svelte aliases, and keep unrelated JavaScript, TypeScript, React, and SvelteKit choices distinct. Svelte detail browsing SHALL expose README.md, rules, sources.md, and examples as static text. GUI link and unlink operations SHALL preserve existing module records and project settings.
+
+#### Scenario: Search Svelte terms
+
+- **GIVEN** the Svelte standards module is available
+- **WHEN** a user searches for Svelte, svelte-standards, svelte-framework, svelte-components, svelte-runes, or coding-standards/svelte
+- **THEN** the result contains coding-standards/svelte exactly once with the manifest description and version
+- **AND** a SvelteKit-only query and unrelated language or framework searches do not select the Svelte module
+
+#### Scenario: Browse Svelte source as static content
+
+- **GIVEN** a user opens Svelte module details
+- **WHEN** the user selects README.md, a rule, sources.md, or an example
+- **THEN** the manager displays the file contents and does not execute the selected source
+
+#### Scenario: Link and unlink Svelte through the GUI
+
+- **GIVEN** a project has unrelated linked modules, version pins, and settings
+- **WHEN** a user links Svelte and later unlinks it through the module manager
+- **THEN** the Svelte link is present exactly once while linked
+- **AND** unlinking restores the original unrelated module records and settings
 
 ### Requirement: Node.js standards use the canonical GUI module flow
 

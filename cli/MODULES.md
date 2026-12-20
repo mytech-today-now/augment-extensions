@@ -784,6 +784,26 @@ augx link coding-standards/spring
 augx link coding-standards/sql
 ```
 
+### Svelte Coding Standards
+- **Module**: `coding-standards/svelte`
+- **Version**: 1.0.0
+- **Character Count**: ~45,027
+- **Description**: Project-agnostic Svelte component guidance for compiler-aware components, runes, accessibility, security, rendering, and testing.
+- **Contents**:
+  - 01 project baselines and component boundaries
+  - 02 component contracts and composition
+  - 03 reactivity runes and stores
+  - 04 state lifecycle and async flows
+  - 05 accessibility and interaction
+  - 06 security boundaries
+  - 07 rendering ssr and performance
+  - 08 testing and maintenance
+
+**Usage**:
+```bash
+augx link coding-standards/svelte
+```
+
 ### Swift Coding Standards
 - **Module**: `coding-standards/swift`
 - **Version**: 1.0.0
@@ -1565,10 +1585,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 87
-- **Coding Standards**: 46
+- **Total Modules**: 88
+- **Coding Standards**: 47
 - **Domain Rules**: 31
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,575,024
+- **Total Character Count**: ~5620051

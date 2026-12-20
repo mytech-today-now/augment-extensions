@@ -14,6 +14,7 @@ export interface ModuleMetadata {
   language?: string;
   keywords?: string[];
   tags?: string[];
+  guiAssets?: string[];
   augment?: {
     characterCount?: number;
     priority?: 'high' | 'medium' | 'low';
@@ -187,6 +188,20 @@ export function validateModuleMetadata(metadata: any): ValidationResult {
   // Validate tags format (must be array if present)
   if (metadata.tags !== undefined && !Array.isArray(metadata.tags)) {
     errors.push('tags must be an array');
+  } else if (Array.isArray(metadata.tags)) {
+    const normalizedTags = new Set<string>();
+    metadata.tags.forEach((tag: unknown, index: number) => {
+      if (typeof tag !== 'string' || !tag.trim()) {
+        errors.push('tags[' + index + '] must be a non-empty string');
+        return;
+      }
+
+      const normalizedTag = tag.trim().toLowerCase();
+      if (normalizedTags.has(normalizedTag)) {
+        errors.push('tags must not contain duplicates: ' + tag);
+      }
+      normalizedTags.add(normalizedTag);
+    });
   }
 
   // Validate dependencies format (must be array if present)
@@ -209,6 +224,26 @@ export function validateModuleMetadata(metadata: any): ValidationResult {
         const segments = file.replace(/\\/g, '/').split('/');
         if (path.isAbsolute(file) || path.win32.isAbsolute(file) || segments.includes('..')) {
           errors.push(`files[${index}] must stay within the module: ${file}`);
+        }
+      });
+    }
+  }
+
+  if (metadata.guiAssets !== undefined) {
+    if (!Array.isArray(metadata.guiAssets)) {
+      errors.push('guiAssets must be an array');
+    } else {
+      metadata.guiAssets.forEach((file: unknown, index: number) => {
+        if (typeof file !== 'string' || file.trim().length === 0) {
+          errors.push(`guiAssets[${index}] must be a non-empty relative path`);
+          return;
+        }
+
+        const segments = file.replace(/\\/g, '/').split('/');
+        if (path.isAbsolute(file) || path.win32.isAbsolute(file) || segments.includes('..')) {
+          errors.push(`guiAssets[${index}] must stay within the module: ${file}`);
+        } else if (!Array.isArray(metadata.files) || !metadata.files.includes(file)) {
+          errors.push(`guiAssets[${index}] must be declared in files: ${file}`);
         }
       });
     }
@@ -1344,7 +1379,7 @@ export function validateProjectAgnostic(modulePath: string): ValidationResult {
   ];
 
   const urlPatterns = [
-      /https?:\/\/(?!(?:github\.com|npmjs\.com|pypi\.org|crates\.io|pub\.dev|dart\.dev|api\.dart\.dev|www\.scala-lang\.org|scala-lang\.org|docs\.scala-lang\.org|www\.scala-sbt\.org|scala-sbt\.org|docs\.djangoproject\.com|angular\.dev|vuejs\.org|www\.w3\.org|w3\.org|www\.ruby-lang\.org|docs\.ruby-lang\.org|ruby-lang\.org|guides\.rubygems\.org|rubygems\.org|bundler\.io|docs\.rubocop\.org|rubystyle\.guide|sorbet\.org|cran\.r-project\.org|style\.tidyverse\.org|kotlinlang\.org|developer\.android\.com|cheatsheetseries\.owasp\.org|www\.nasm\.us|nasm\.us|www\.intel\.com|intel\.com|www\.amd\.com|amd\.com|gitlab\.com|www\.lua\.org|luajit\.org|luau\.org|nextjs\.org|react\.dev)(?::\d+)?(?:[/?#]|$))[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,  // URLs (excluding common registries and official language documentation)
+      /https?:\/\/(?!(?:github\.com|npmjs\.com|pypi\.org|crates\.io|pub\.dev|dart\.dev|api\.dart\.dev|www\.scala-lang\.org|scala-lang\.org|docs\.scala-lang\.org|www\.scala-sbt\.org|scala-sbt\.org|docs\.djangoproject\.com|angular\.dev|svelte\.dev|vuejs\.org|www\.w3\.org|w3\.org|www\.ruby-lang\.org|docs\.ruby-lang\.org|ruby-lang\.org|guides\.rubygems\.org|rubygems\.org|bundler\.io|docs\.rubocop\.org|rubystyle\.guide|sorbet\.org|cran\.r-project\.org|style\.tidyverse.org|kotlinlang\.org|developer\.android\.com|cheatsheetseries\.owasp\.org|www\.nasm\.us|nasm\.us|www\.intel\.com|intel\.com|www\.amd\.com|amd\.com|gitlab\.com|www\.lua\.org|luajit\.org|luau\.org|nextjs\.org|react\.dev)(?::\d+)?(?:[/?#]|$))[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,  // URLs (excluding common registries and official language documentation)
   ];
 
   function scanFile(filePath: string) {

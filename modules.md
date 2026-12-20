@@ -427,6 +427,23 @@ augx show coding-standards/dart README.md
 augx link coding-standards/dart
 ```
 
+### Svelte Coding Standards
+- **Module**: `coding-standards/svelte`
+- **Version**: 1.0.0
+- **Character Count**: ~45,027
+- **Description**: Project-agnostic Svelte component guidance for compiler-aware components, runes, accessibility, security, rendering, and testing.
+- **Compatibility**: No consumer version is imposed. Static examples use Svelte 5 syntax. SvelteKit and other ecosystem packages remain optional.
+- **Contents**: Eight focused rules, official Svelte, OWASP, and W3C sources, and complete static examples for typed component APIs and accessible asynchronous search.
+
+Search Svelte, svelte-standards, svelte-framework, svelte-components, or svelte-runes in augx gui. The module remains separate from JavaScript, TypeScript, React, and SvelteKit choices.
+
+**Usage**:
+```sh
+augx search Svelte
+augx show coding-standards/svelte README.md
+augx link coding-standards/svelte
+```
+
 ### Scala Coding Standards
 - **Module**: `coding-standards/scala`
 - **Version**: 1.0.0
@@ -1588,11 +1605,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 84
-- **Coding Standards**: 45
-- **Domain Rules**: 29
+- **Total Modules**: 88
+- **Coding Standards**: 47
+- **Domain Rules**: 31
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~7,249,796
+- **Total Character Count**: ~5620051

@@ -48,6 +48,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Compatibility**: The consuming project's compiler, language/API versions, target, dependencies, and platform support remain authoritative. Android, Kotlin/JVM, and Kotlin Multiplatform guidance is conditional.
 - **Examples**: Dependency-free common and JVM examples plus a `kotlinx.coroutines` example with explicit prerequisites and commands.
 
+### [Svelte Coding Standards](./svelte/spec.md)
+- **Module**: augment-extensions/coding-standards/svelte/
+- **Canonical ID**: coding-standards/svelte
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic Svelte component guidance for component contracts, Svelte 5 reactivity, accessibility, security, SSR, and maintenance.
+- **Compatibility**: No consumer version is imposed. Static examples use Svelte 5 syntax; SvelteKit and other ecosystem tools are optional.
+- **Examples**: Static component contracts and accessible asynchronous search using local sample data.
+
 ### [Scala Coding Standards](./scala/spec.md)
 - **Module**: `augment-extensions/coding-standards/scala/`
 - **Canonical ID**: `coding-standards/scala`

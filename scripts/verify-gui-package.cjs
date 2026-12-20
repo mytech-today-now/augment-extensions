@@ -29,6 +29,7 @@ const nodejsId = 'coding-standards/nodejs';
 const nextjsId = 'coding-standards/nextjs';
 const rubyId = 'coding-standards/ruby';
 const dartId = 'coding-standards/dart';
+const svelteId = 'coding-standards/svelte';
 const scalaId = 'coding-standards/scala';
 const kotlinId = 'coding-standards/kotlin';
 const assemblyId = 'coding-standards/assembly';
@@ -39,10 +40,10 @@ const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
 const leanId = 'coding-standards/lean';
 const qsharpId = 'coding-standards/q';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, scalaId, kotlinId, rId, fsharpId, luaId, leanId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
-  cordovaId, dartId, scalaId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
+  cordovaId, dartId, svelteId, scalaId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
   'coding-standards/django', 'coding-standards/fortran', fsharpId, 'coding-standards/go', googleCloudId, terraformId,
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest', nestjsId,
   'coding-standards/js', 'coding-standards/nodejs', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
@@ -300,6 +301,51 @@ async function verify(consumer, packageRoot) {
     }
     assert(!command(['search', 'Flutter']).stdout.includes('Module: ' + dartId));
   });
+  const svelteModule = discoverModules().find(module => module.fullName === svelteId);
+  check('installed Svelte metadata, complete inventory, static assets, search separation, and validation survive packaging', () => {
+    assert(svelteModule, 'Packaged Svelte coding standards module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(svelteModule.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(svelteModule.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'svelte-standards');
+    assert.strictEqual(manifest.displayName, 'Svelte Coding Standards');
+    assert.strictEqual(manifest.framework, 'svelte');
+    assert.strictEqual(manifest.language, undefined);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.strictEqual(metadata.framework, 'svelte');
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(metadata.guiAssets, manifest.guiAssets);
+    assert.deepStrictEqual(metadata.compatibility, manifest.compatibility);
+    assert.deepStrictEqual(manifest.guiAssets, ['sources.md']);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(svelteModule.path).sort());
+    assert.strictEqual(new Set(manifest.files).size, manifest.files.length);
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(svelteModule.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(svelteModule.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    for (const file of manifest.files) assert(fs.statSync(path.join(svelteModule.path, file)).isFile(), 'Unshipped Svelte file: ' + file);
+    const assets = getGuiModuleAssets(svelteModule);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || file === 'sources.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    assert(command(['validate', svelteId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', svelteId, 'README.md', '--format', 'text']).stdout.includes('# Svelte Coding Standards'));
+    assert(command(['show', svelteId, 'rules/03-reactivity-runes-and-stores.md', '--format', 'text']).stdout.includes('$derived'));
+    assert(command(['show', svelteId, 'sources.md', '--format', 'text']).stdout.includes('Svelte 5 migration guide'));
+    assert(command(['show', svelteId, 'examples/SearchPanel.svelte', '--format', 'text']).stdout.includes('onsubmit={submitSearch}'));
+    for (const query of ['Svelte', 'svelte-standards', 'svelte-framework', 'svelte-components', 'svelte-runes', svelteId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + svelteId), 'Packaged Svelte search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + svelteId).length - 1, 1, 'Svelte search returned duplicate modules for ' + query);
+    }
+    for (const query of ['SvelteKit', 'JavaScript', 'TypeScript', 'React']) {
+      assert(!command(['search', query]).stdout.includes('Module: ' + svelteId), 'Unrelated search selected Svelte for ' + query);
+    }
+    assert.strictEqual(discoverModules().filter(module => module.fullName === svelteId).length, 1);
+  });
+  const svelteAssets = getGuiModuleAssets(svelteModule);
   const scalaModule = discoverModules().find(module => module.fullName === scalaId);
   check('installed Scala metadata, complete inventory, static assets, search, and validation survive packaging', () => {
     assert(scalaModule, 'Packaged Scala coding standards module was not discovered');
@@ -1196,6 +1242,50 @@ async function verify(consumer, packageRoot) {
       assert.deepStrictEqual(errors, [], `Installed manager diagnostics: ${errors.join('\n')}`);
     } finally { console.log = originalLog; console.error = originalError; }
   };
+  const svelteBeforeGui = read();
+  const svelteGuiLogStart = logs.length;
+  await session([
+    { action: 'browse-coding-standards' }, { moduleId: svelteId },
+    ...svelteAssets.map(asset => ({ asset })), { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI browses every Svelte README, rule, source, and example as static content', () => {
+    const rendered = logs.slice(svelteGuiLogStart).join(String.fromCharCode(10));
+    assert(rendered.includes('Manifest name: svelte-standards'));
+    assert(rendered.includes('Available version: 1.0.0'));
+    assert(rendered.includes('Characters: ' + svelteModule.metadata.augment.characterCount));
+    assert(rendered.includes('# Svelte Coding Standards'));
+    assert(rendered.includes('# Sources'));
+    assert(rendered.includes('# Reactivity, runes, and stores'));
+    assert(rendered.includes('<form onsubmit={submitSearch}>'));
+    assert(rendered.includes('Cancel search'));
+    assert.deepStrictEqual(read(), svelteBeforeGui);
+  });
+  await session([
+    { action: 'search' }, { searchTerm: 'svelte-framework' }, { linkNow: true },
+    { selectedModules: [svelteId] }, { confirm: true }, { action: 'exit' }
+  ]);
+  check('installed GUI searches and links Svelte exactly once while preserving prior project configuration', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === svelteId).length, 1);
+    for (const existing of svelteBeforeGui.modules) assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing);
+    assert.deepStrictEqual(read().settings, svelteBeforeGui.settings);
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: svelteId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI unlinks Svelte without changing prior project configuration', () => {
+    assert.deepStrictEqual(read(), svelteBeforeGui);
+  });
+  command(['link', svelteId]);
+  command(['link', svelteId]);
+  check('repeated installed Svelte CLI linking remains exact-once', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === svelteId).length, 1);
+  });
+  command(['unlink', svelteId]);
+  command(['unlink', svelteId]);
+  check('repeated installed Svelte CLI unlink restores prior project state', () => {
+    assert.deepStrictEqual(read(), svelteBeforeGui);
+  });
   const scalaBeforeGui = read().modules;
   const scalaGuiLogStart = logs.length;
   await session([

@@ -1,0 +1,58 @@
+{
+  "version": "1.0.0",
+  "name": "mongodb",
+  "displayName": "MongoDB Guidance",
+  "description": "Project-agnostic MongoDB Server guidance for BSON modeling, schema validation, queries, indexes, concurrency, security, migrations, topology, recovery, and operations.",
+  "type": "domain-rules",
+  "tags": [
+    "mongodb",
+    "mongo",
+    "mongo db",
+    "mongodb server",
+    "mongodb atlas",
+    "mongosh",
+    "bson",
+    "mongodb bson",
+    "mongodb schema validation",
+    "mongodb queries",
+    "mongodb aggregation",
+    "mongodb indexes",
+    "mongodb transactions",
+    "mongodb security",
+    "mongodb drivers",
+    "mongodb replication",
+    "mongodb sharding",
+    "mongodb backup",
+    "mongodb recovery"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 45837,
+  "lastUpdated": "2026-12-19",
+  "files": {
+    "rules": [
+      "01-version-scope-bson-and-document-design.md",
+      "02-schema-validation-and-compatible-changes.md",
+      "03-queries-aggregation-indexes-and-plans.md",
+      "04-atomicity-transactions-concerns-and-retries.md",
+      "05-security-drivers-and-connections.md",
+      "06-replication-sharding-and-topology.md",
+      "07-backups-recovery-and-migration.md",
+      "08-monitoring-diagnostics-and-testing.md"
+    ],
+    "examples": [
+      "README.md",
+      "migration-and-recovery-checklist.md",
+      "query-and-index.js",
+      "schema-validation.js",
+      "transaction-session.js"
+    ],
+    "documentation": [
+      "CHANGELOG.md",
+      "README.md",
+      "sources.md"
+    ]
+  }
+}

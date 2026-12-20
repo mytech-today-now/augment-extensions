@@ -1035,6 +1035,27 @@ See the [AI Development guide](augment-extensions/domain-rules/ai-development/RE
 augx link domain-rules/database
 ```
 
+### MongoDB Guidance
+- **Module**: `domain-rules/mongodb`
+- **Version**: 1.0.0
+- **Character Count**: ~45,837
+- **Description**: Project-agnostic MongoDB Server guidance for BSON modeling, schema validation, queries, indexes, concurrency, security, migrations, topology, recovery, and operations.
+- **Contents**:
+  - Eight focused rules for BSON and document design, validators, queries, indexes, transactions, concerns, security, topology, backup, recovery, and diagnostics
+  - Static mongosh-style examples and migration checklists with fictional identifiers and explicit state-change cautions
+  - Official MongoDB Server and Atlas references checked 2026-12-19, with separate compatibility boundaries for other products
+
+**Usage**:
+```bash
+augx search MongoDB
+augx search mongosh
+augx show domain-rules/mongodb
+augx link domain-rules/mongodb
+augx gui
+```
+
+See the [MongoDB guidance](augment-extensions/domain-rules/mongodb/README.md) for scope, examples, references, and validation limits.
+
 ### PostgreSQL Guidance
 - **Module**: `domain-rules/postgresql`
 - **Version**: 1.0.0
@@ -1605,11 +1626,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 88
+- **Total Modules**: 89
 - **Coding Standards**: 47
-- **Domain Rules**: 31
+- **Domain Rules**: 32
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~5620051
+- **Total Character Count**: ~5665888

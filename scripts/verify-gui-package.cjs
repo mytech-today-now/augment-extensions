@@ -20,6 +20,7 @@ const dockerId = 'domain-rules/docker';
 const kubernetesId = 'domain-rules/kubernetes';
 const postgresqlId = 'domain-rules/postgresql';
 const redisId = 'domain-rules/redis';
+const mongodbId = 'domain-rules/mongodb';
 const seoId = 'domain-rules/seo';
 const pythonId = 'coding-standards/python';
 const pythonMlAiId = 'coding-standards/python-ml-ai';
@@ -40,7 +41,7 @@ const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
 const leanId = 'coding-standards/lean';
 const qsharpId = 'coding-standards/q';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, svelteId, scalaId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -173,6 +174,18 @@ async function verify(consumer, packageRoot) {
       }
     }
     assert(!command(['search', 'unlisted-postgresql-alias']).stdout.includes(`Module: ${postgresqlId}`));
+  });
+  check('MongoDB aliases resolve once and remain distinct from broad database guidance', () => {
+    for (const query of ['MongoDB', 'MONGODB', 'Mongo', 'Mongo DB', 'mongosh', 'BSON', 'MongoDB Atlas', mongodbId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${mongodbId}`), `Packaged MongoDB search missed ${query}`);
+      assert.strictEqual(result.split(`Module: ${mongodbId}`).length - 1, 1, `Packaged MongoDB search returned duplicates for ${query}`);
+      assert(!result.includes(`Module: domain-rules/database`), `MongoDB search unexpectedly merged broad database guidance for ${query}`);
+    }
+    const broadDatabase = command(['search', 'database']).stdout;
+    assert(broadDatabase.includes('Module: domain-rules/database'));
+    assert(!broadDatabase.includes(`Module: ${mongodbId}`), 'Broad database search unexpectedly matched MongoDB guidance');
+    assert(!command(['search', 'unlisted-mongodb-alias']).stdout.includes(`Module: ${mongodbId}`));
   });
   check('NestJS aliases resolve once and remain distinct from Node.js and Next.js', () => {
     for (const query of ['NestJS', 'Nest.js', 'nest-js', 'nestjs-standards', nestjsId]) {
@@ -1850,6 +1863,95 @@ async function verify(consumer, packageRoot) {
   check('installed Redis GUI cancellation, unlink, repeat unlink, and sibling preservation pass', () => {
     assert.strictEqual(redisAfterLink.modules.filter(record => record.name === redisId).length, 1);
     assert.deepStrictEqual(read(), redisBeforeGui);
+    assertDependenciesUnchanged();
+  });
+  const packagedMongodb = discoverModules().find(module => module.fullName === mongodbId);
+  const mongodbBeforeGui = read();
+  check('installed MongoDB metadata, full inventory, static assets, count, validation, and catalog survive packaging', () => {
+    assert(packagedMongodb, 'Packaged MongoDB module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedMongodb.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(packagedMongodb.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    const actualFiles = listModuleFiles(packagedMongodb.path).sort();
+    assert.strictEqual(manifest.name, 'mongodb');
+    assert.strictEqual(manifest.displayName, 'MongoDB Guidance');
+    assert.strictEqual(manifest.type, 'domain-rules');
+    assert.strictEqual(manifest.augment.category, 'domain-rules');
+    assert.strictEqual(manifest.augment.autoLoad, false);
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.deepStrictEqual(manifest.compatibility, metadata.compatibility);
+    for (const key of ['name', 'version', 'displayName', 'description', 'type', 'tags', 'dependencies']) {
+      assert.deepStrictEqual(metadata[key], manifest[key], `MongoDB metadata differs for ${key}`);
+    }
+    assert.deepStrictEqual([...manifest.files].sort(), actualFiles, 'Packaged MongoDB inventory differs from its manifest');
+    assert.deepStrictEqual([...metadata.files.rules].sort(), listModuleFiles(path.join(packagedMongodb.path, 'rules')).sort());
+    assert.deepStrictEqual([...metadata.files.examples].sort(), listModuleFiles(path.join(packagedMongodb.path, 'examples')).sort());
+    assert.deepStrictEqual([...metadata.files.documentation].sort(), ['CHANGELOG.md', 'README.md', 'sources.md'].sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(packagedMongodb.path), manifest.augment.characterCount);
+    assert(manifest.augment.characterCount < 50000, 'MongoDB module exceeds the module character limit');
+    assert.strictEqual(fs.readFileSync(path.join(packagedMongodb.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    assert(fs.readFileSync(path.join(packagedMongodb.path, 'sources.md'), 'utf8').includes('Checked on 2026-12-19'));
+    for (const file of manifest.files) assert(fs.statSync(path.join(packagedMongodb.path, file)).isFile(), `Missing packaged MongoDB file: ${file}`);
+    const assets = getGuiModuleAssets(packagedMongodb);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    assert(command(['validate', mongodbId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', mongodbId, 'README.md', '--format', 'text']).stdout.includes('# MongoDB Guidance'));
+    assert(command(['show', mongodbId, 'rules/04-atomicity-transactions-concerns-and-retries.md', '--format', 'text']).stdout.includes('unknown'));
+    assert(command(['show', mongodbId, 'examples/query-and-index.js', '--format', 'text']).stdout.includes('executionStats'));
+    const curatedCatalog = fs.readFileSync(path.join(packageRoot, 'modules.md'), 'utf8');
+    assert.strictEqual(curatedCatalog.split(`- **Module**: \`${mongodbId}\``).length - 1, 1);
+    assert(!mongodbBeforeGui.modules.some(record => record.name === mongodbId), 'MongoDB was linked before GUI selection');
+    assertDependenciesUnchanged();
+  });
+  const packagedMongodbAssets = getGuiModuleAssets(packagedMongodb);
+  const mongodbGuiLogStart = logs.length;
+  let mongodbChoiceCount = 0;
+  await session([
+    { action: 'search' }, { searchTerm: 'mongosh' }, { linkNow: false }, { viewDetails: true },
+    { moduleId: mongodbId },
+    ...packagedMongodbAssets.map(asset => ({ asset })),
+    { asset: 'manage' }, { selectedModules: [mongodbId] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const selector = questions.find(question => question.name === 'moduleId');
+    if (selector) mongodbChoiceCount = selector.choices.filter(choice => choice.value === mongodbId).length;
+  });
+  check('installed GUI searches MongoDB, reads every static asset, and links without changing sibling configuration', () => {
+    const output = logs.slice(mongodbGuiLogStart).join('\n');
+    assert.strictEqual(mongodbChoiceCount, 1, 'MongoDB is not a unique installed GUI result');
+    for (const asset of packagedMongodbAssets) {
+      const content = fs.readFileSync(path.join(packagedMongodb.path, asset), 'utf8').trim();
+      assert(content.length > 0, `Empty packaged MongoDB GUI asset ${asset}`);
+      assert(output.includes(content.slice(0, Math.min(content.length, 100))), `GUI did not display MongoDB asset ${asset}`);
+    }
+    for (const text of ['ID: ' + mongodbId, 'Manifest name: mongodb', '# MongoDB Guidance', 'Server 9.0']) {
+      assert(output.includes(text), `Installed MongoDB GUI did not show ${text}`);
+    }
+    assert.strictEqual(read().modules.filter(record => record.name === mongodbId).length, 1);
+    for (const existing of mongodbBeforeGui.modules) {
+      assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing,
+        `MongoDB GUI changed sibling module ${existing.name}`);
+    }
+    assert.deepStrictEqual(read().settings, mongodbBeforeGui.settings);
+    assert.deepStrictEqual(read().custom, mongodbBeforeGui.custom);
+    assertDependenciesUnchanged();
+  });
+  const mongodbAfterLink = read();
+  await session([
+    { action: 'browse-modules' }, { moduleId: mongodbId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: false }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'manage' },
+    { selectedModules: [] }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  command(['link', mongodbId]);
+  command(['link', mongodbId]);
+  command(['unlink', mongodbId]);
+  command(['unlink', mongodbId]);
+  check('installed MongoDB GUI cancellation and confirmed unlink restore the exact prior project state', () => {
+    assert.strictEqual(mongodbAfterLink.modules.filter(record => record.name === mongodbId).length, 1);
+    assert.deepStrictEqual(read(), mongodbBeforeGui);
     assertDependenciesUnchanged();
   });
   const packagedSeo = discoverModules().find(module => module.fullName === seoId);

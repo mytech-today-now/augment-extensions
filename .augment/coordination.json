@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-20T00:30:43.711Z",
+  "lastUpdated": "2026-12-20T05:17:25.033Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -263,7 +263,8 @@
         "bd-o0bm",
         "bd-obfl",
         "bd-zrc1",
-        "bd-vtpr"
+        "bd-vtpr",
+        "bd-e7uq"
       ],
       "relatedRules": [
         "module-development.md",
@@ -4101,6 +4102,57 @@
         "openspec/specs/terminal-manager/spec.md",
         "scripts/verify-gui-package.cjs",
         "openspec/specs/coding-standards/svelte/spec.md"
+      ],
+      "dependencies": []
+    },
+    "domain-rules/mongodb": {
+      "path": "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-e7uq"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "augment-extensions/domain-rules/mongodb/CHANGELOG.md",
+        "augment-extensions/domain-rules/mongodb/README.md",
+        "augment-extensions/domain-rules/mongodb/VERSION",
+        "augment-extensions/domain-rules/mongodb/examples/README.md",
+        "augment-extensions/domain-rules/mongodb/examples/migration-and-recovery-checklist.md",
+        "augment-extensions/domain-rules/mongodb/examples/query-and-index.js",
+        "augment-extensions/domain-rules/mongodb/examples/schema-validation.js",
+        "augment-extensions/domain-rules/mongodb/examples/transaction-session.js",
+        "augment-extensions/domain-rules/mongodb/metadata.json",
+        "augment-extensions/domain-rules/mongodb/module.json",
+        "augment-extensions/domain-rules/mongodb/rules/01-version-scope-bson-and-document-design.md",
+        "augment-extensions/domain-rules/mongodb/rules/02-schema-validation-and-compatible-changes.md",
+        "augment-extensions/domain-rules/mongodb/rules/03-queries-aggregation-indexes-and-plans.md",
+        "augment-extensions/domain-rules/mongodb/rules/04-atomicity-transactions-concerns-and-retries.md",
+        "augment-extensions/domain-rules/mongodb/rules/05-security-drivers-and-connections.md",
+        "augment-extensions/domain-rules/mongodb/rules/06-replication-sharding-and-topology.md",
+        "augment-extensions/domain-rules/mongodb/rules/07-backups-recovery-and-migration.md",
+        "augment-extensions/domain-rules/mongodb/rules/08-monitoring-diagnostics-and-testing.md",
+        "augment-extensions/domain-rules/mongodb/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/mongodb-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/.openspec.yaml",
+        "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/design.md",
+        "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/proposal.md",
+        "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/specs/domain-rules/mongodb/spec.md",
+        "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/tasks.md",
+        "openspec/specs/domain-rules/mongodb/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
     }
@@ -10649,6 +10701,59 @@
         "openspec/specs/coding-standards/svelte/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-e7uq": {
+      "title": "Add MongoDB domain-rules module and GUI integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "domain-rules/mongodb",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "augment-extensions/domain-rules/mongodb/CHANGELOG.md",
+        "augment-extensions/domain-rules/mongodb/README.md",
+        "augment-extensions/domain-rules/mongodb/VERSION",
+        "augment-extensions/domain-rules/mongodb/examples/README.md",
+        "augment-extensions/domain-rules/mongodb/examples/migration-and-recovery-checklist.md",
+        "augment-extensions/domain-rules/mongodb/examples/query-and-index.js",
+        "augment-extensions/domain-rules/mongodb/examples/schema-validation.js",
+        "augment-extensions/domain-rules/mongodb/examples/transaction-session.js",
+        "augment-extensions/domain-rules/mongodb/metadata.json",
+        "augment-extensions/domain-rules/mongodb/module.json",
+        "augment-extensions/domain-rules/mongodb/rules/01-version-scope-bson-and-document-design.md",
+        "augment-extensions/domain-rules/mongodb/rules/02-schema-validation-and-compatible-changes.md",
+        "augment-extensions/domain-rules/mongodb/rules/03-queries-aggregation-indexes-and-plans.md",
+        "augment-extensions/domain-rules/mongodb/rules/04-atomicity-transactions-concerns-and-retries.md",
+        "augment-extensions/domain-rules/mongodb/rules/05-security-drivers-and-connections.md",
+        "augment-extensions/domain-rules/mongodb/rules/06-replication-sharding-and-topology.md",
+        "augment-extensions/domain-rules/mongodb/rules/07-backups-recovery-and-migration.md",
+        "augment-extensions/domain-rules/mongodb/rules/08-monitoring-diagnostics-and-testing.md",
+        "augment-extensions/domain-rules/mongodb/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/mongodb-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/.openspec.yaml",
+        "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/design.md",
+        "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/proposal.md",
+        "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/specs/domain-rules/mongodb/spec.md",
+        "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/tasks.md",
+        "openspec/specs/domain-rules/mongodb/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": [],
+      "lastUpdated": "2026-12-20T05:17:25.033Z"
     }
   },
   "rules": {
@@ -12466,7 +12571,8 @@
         "bd-o0bm",
         "bd-obfl",
         "bd-zrc1",
-        "bd-vtpr"
+        "bd-vtpr",
+        "bd-e7uq"
       ],
       "governedBy": [
         "terminal-manager",
@@ -12490,7 +12596,8 @@
         "domain-rules/redis",
         "coding-standards/lean",
         "coding-standards/scala",
-        "coding-standards/svelte"
+        "coding-standards/svelte",
+        "domain-rules/mongodb"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -12711,7 +12818,8 @@
         "bd-vhe3",
         "bd-owd6",
         "bd-zrc1",
-        "bd-vtpr"
+        "bd-vtpr",
+        "bd-e7uq"
       ],
       "governedBy": [
         "terminal-manager",
@@ -12726,7 +12834,8 @@
         "coding-standards/vue",
         "coding-standards/nextjs",
         "coding-standards/scala",
-        "coding-standards/svelte"
+        "coding-standards/svelte",
+        "domain-rules/mongodb"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12842,7 +12951,8 @@
         "bd-o0bm",
         "bd-obfl",
         "bd-zrc1",
-        "bd-vtpr"
+        "bd-vtpr",
+        "bd-e7uq"
       ],
       "governedBy": [
         "terminal-manager",
@@ -12876,7 +12986,8 @@
         "domain-rules/redis",
         "coding-standards/lean",
         "coding-standards/scala",
-        "coding-standards/svelte"
+        "coding-standards/svelte",
+        "domain-rules/mongodb"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -13951,7 +14062,8 @@
         "bd-2w67",
         "bd-obfl",
         "bd-zrc1",
-        "bd-vtpr"
+        "bd-vtpr",
+        "bd-e7uq"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14035,7 +14147,8 @@
         "issue-05-ai-prompts-restore-protection",
         "coding-standards/lean",
         "coding-standards/scala",
-        "coding-standards/svelte"
+        "coding-standards/svelte",
+        "domain-rules/mongodb"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -14721,7 +14834,8 @@
         "bd-2w67",
         "bd-obfl",
         "bd-zrc1",
-        "bd-vtpr"
+        "bd-vtpr",
+        "bd-e7uq"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14797,7 +14911,8 @@
         "issue-05-ai-prompts-restore-protection",
         "coding-standards/lean",
         "coding-standards/scala",
-        "coding-standards/svelte"
+        "coding-standards/svelte",
+        "domain-rules/mongodb"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -15691,7 +15806,8 @@
         "bd-o0bm",
         "bd-obfl",
         "bd-zrc1",
-        "bd-vtpr"
+        "bd-vtpr",
+        "bd-e7uq"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -15731,7 +15847,8 @@
         "domain-rules/seo",
         "coding-standards/lean",
         "coding-standards/scala",
-        "coding-standards/svelte"
+        "coding-standards/svelte",
+        "domain-rules/mongodb"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -15794,7 +15911,8 @@
         "bd-o0bm",
         "bd-obfl",
         "bd-zrc1",
-        "bd-vtpr"
+        "bd-vtpr",
+        "bd-e7uq"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -15832,7 +15950,8 @@
         "domain-rules/seo",
         "coding-standards/lean",
         "coding-standards/scala",
-        "coding-standards/svelte"
+        "coding-standards/svelte",
+        "domain-rules/mongodb"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -16344,7 +16463,8 @@
         "bd-o0bm",
         "bd-obfl",
         "bd-zrc1",
-        "bd-vtpr"
+        "bd-vtpr",
+        "bd-e7uq"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -16371,7 +16491,8 @@
         "domain-rules/seo",
         "coding-standards/lean",
         "coding-standards/scala",
-        "coding-standards/svelte"
+        "coding-standards/svelte",
+        "domain-rules/mongodb"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -33208,6 +33329,364 @@
       ],
       "governedBy": [
         "coding-standards/svelte"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/CHANGELOG.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/README.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/VERSION": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/examples/README.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/examples/migration-and-recovery-checklist.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/examples/query-and-index.js": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/examples/schema-validation.js": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/examples/transaction-session.js": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/metadata.json": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/module.json": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/rules/01-version-scope-bson-and-document-design.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/rules/02-schema-validation-and-compatible-changes.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/rules/03-queries-aggregation-indexes-and-plans.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/rules/04-atomicity-transactions-concerns-and-retries.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/rules/05-security-drivers-and-connections.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/rules/06-replication-sharding-and-topology.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/rules/07-backups-recovery-and-migration.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/rules/08-monitoring-diagnostics-and-testing.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/mongodb/sources.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/mongodb-module.integration.test.ts": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/.openspec.yaml": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/design.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/proposal.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/specs/domain-rules/mongodb/spec.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/tasks.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/domain-rules/mongodb/spec.md": {
+      "createdBy": "bd-e7uq",
+      "modifiedBy": [],
+      "governedBy": [
+        "domain-rules/mongodb"
       ],
       "rulesApplied": [
         "module-development.md",

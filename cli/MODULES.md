@@ -1174,6 +1174,26 @@ augx link domain-rules/marketing
 augx link domain-rules/mcp
 ```
 
+### MongoDB Guidance
+- **Module**: `domain-rules/mongodb`
+- **Version**: 1.0.0
+- **Character Count**: ~45,837
+- **Description**: Project-agnostic MongoDB Server guidance for BSON modeling, schema validation, queries, indexes, concurrency, security, migrations, topology, recovery, and operations.
+- **Contents**:
+  - 01 version scope bson and document design
+  - 02 schema validation and compatible changes
+  - 03 queries aggregation indexes and plans
+  - 04 atomicity transactions concerns and retries
+  - 05 security drivers and connections
+  - 06 replication sharding and topology
+  - 07 backups recovery and migration
+  - 08 monitoring diagnostics and testing
+
+**Usage**:
+```bash
+augx link domain-rules/mongodb
+```
+
 ### PostgreSQL Guidance
 - **Module**: `domain-rules/postgresql`
 - **Version**: 1.0.0
@@ -1585,10 +1605,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 88
+- **Total Modules**: 89
 - **Coding Standards**: 47
-- **Domain Rules**: 31
+- **Domain Rules**: 32
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5620051
+- **Total Character Count**: ~5665888

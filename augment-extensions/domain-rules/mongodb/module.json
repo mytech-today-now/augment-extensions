@@ -1,0 +1,65 @@
+{
+  "name": "mongodb",
+  "version": "1.0.0",
+  "displayName": "MongoDB Guidance",
+  "description": "Project-agnostic MongoDB Server guidance for BSON modeling, schema validation, queries, indexes, concurrency, security, migrations, topology, recovery, and operations.",
+  "type": "domain-rules",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "mongodb",
+    "mongo",
+    "mongo db",
+    "mongodb server",
+    "mongodb atlas",
+    "mongosh",
+    "bson",
+    "mongodb bson",
+    "mongodb schema validation",
+    "mongodb queries",
+    "mongodb aggregation",
+    "mongodb indexes",
+    "mongodb transactions",
+    "mongodb security",
+    "mongodb drivers",
+    "mongodb replication",
+    "mongodb sharding",
+    "mongodb backup",
+    "mongodb recovery"
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "examples/README.md",
+    "examples/migration-and-recovery-checklist.md",
+    "examples/query-and-index.js",
+    "examples/schema-validation.js",
+    "examples/transaction-session.js",
+    "metadata.json",
+    "module.json",
+    "rules/01-version-scope-bson-and-document-design.md",
+    "rules/02-schema-validation-and-compatible-changes.md",
+    "rules/03-queries-aggregation-indexes-and-plans.md",
+    "rules/04-atomicity-transactions-concerns-and-retries.md",
+    "rules/05-security-drivers-and-connections.md",
+    "rules/06-replication-sharding-and-topology.md",
+    "rules/07-backups-recovery-and-migration.md",
+    "rules/08-monitoring-diagnostics-and-testing.md",
+    "sources.md"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "augment": {
+    "characterCount": 45837,
+    "priority": "high",
+    "category": "domain-rules",
+    "autoLoad": false
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  }
+}

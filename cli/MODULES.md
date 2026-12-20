@@ -313,6 +313,25 @@ augx link coding-standards/google-cloud
 augx link coding-standards/graphql
 ```
 
+### Haskell Coding Standards
+- **Module**: `coding-standards/haskell`
+- **Version**: 1.0.0
+- **Character Count**: ~39,370
+- **Description**: Project-agnostic Haskell guidance for compiler baselines, type-driven APIs, laziness, errors, effects, concurrency, testing, packaging, and maintenance.
+- **Contents**:
+  - 01 project baselines and organization
+  - 02 types and api design
+  - 03 purity collections and performance
+  - 04 errors io and resource lifetimes
+  - 05 concurrency and cancellation
+  - 06 testing and verification
+  - 07 packaging security and maintenance
+
+**Usage**:
+```bash
+augx link coding-standards/haskell
+```
+
 ### HTML Standards
 - **Module**: `coding-standards/html`
 - **Version**: 1.0.0
@@ -1605,10 +1624,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 89
-- **Coding Standards**: 47
+- **Total Modules**: 90
+- **Coding Standards**: 48
 - **Domain Rules**: 32
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5665888
+- **Total Character Count**: ~5,705,258

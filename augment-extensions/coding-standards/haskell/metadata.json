@@ -1,0 +1,64 @@
+{
+  "version": "1.0.0",
+  "name": "haskell-standards",
+  "displayName": "Haskell Coding Standards",
+  "description": "Project-agnostic Haskell guidance for compiler baselines, type-driven APIs, laziness, errors, effects, concurrency, testing, packaging, and maintenance.",
+  "type": "coding-standards",
+  "language": "haskell",
+  "tags": [
+    "haskell",
+    "haskell-standards",
+    "haskell-language",
+    "haskell 2010",
+    "haskell-2010",
+    "haskell2010",
+    "ghc",
+    "cabal",
+    "functional-programming",
+    "type-safety",
+    "pure-functions",
+    "laziness",
+    "effects",
+    "concurrency",
+    "stm",
+    "testing",
+    "security",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "compilerBaseline": "No fixed GHC minimum. The examples use Haskell 2010 syntax and declare base >=4.12 && <5 in their Cabal component. Follow the consuming project's compiler, language edition, extensions, package constraints, supported targets, and CI matrix.",
+    "platforms": "The example package uses portable Haskell and base APIs. Application platform support remains defined by the consuming project's compiler, dependencies, and target configuration.",
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 39370,
+  "lastUpdated": "2026-12-20",
+  "files": {
+    "rules": [
+      "01-project-baselines-and-organization.md",
+      "02-types-and-api-design.md",
+      "03-purity-collections-and-performance.md",
+      "04-errors-io-and-resource-lifetimes.md",
+      "05-concurrency-and-cancellation.md",
+      "06-testing-and-verification.md",
+      "07-packaging-security-and-maintenance.md"
+    ],
+    "examples": [
+      "README.md",
+      "cabal.project",
+      "quantity-cli.cabal",
+      "app/Main.hs",
+      "src/Quantity.hs",
+      "test/Main.hs"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "module.json",
+      "metadata.json"
+    ]
+  }
+}

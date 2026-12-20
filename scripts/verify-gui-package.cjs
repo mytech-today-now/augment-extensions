@@ -41,6 +41,7 @@ const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
 const leanId = 'coding-standards/lean';
 const qsharpId = 'coding-standards/q';
+const haskellId = 'coding-standards/haskell';
 const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
@@ -51,6 +52,8 @@ const requestedCodingStandards = [
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', leanId, rId, 'coding-standards/react',
   rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, vueId, nextjsId, assemblyId, graphqlId
 ];
+expected.push(haskellId);
+requestedCodingStandards.push(haskellId);
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
 function check(name, callback) { const value = callback(); checks.push(name); return value; }
@@ -393,6 +396,41 @@ async function verify(consumer, packageRoot) {
     }
   });
   const scalaAssets = getGuiModuleAssets(scalaModule);
+  const haskellModule = discoverModules().find(module => module.fullName === haskellId);
+  check('installed Haskell metadata, complete inventory, static assets, search, and validation survive packaging', () => {
+    assert(haskellModule, 'Packaged Haskell coding standards module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(haskellModule.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(haskellModule.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'haskell-standards');
+    assert.strictEqual(manifest.displayName, 'Haskell Coding Standards');
+    assert.strictEqual(manifest.language, 'haskell');
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.strictEqual(metadata.language, 'haskell');
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(metadata.compatibility, { ...manifest.compatibility, augmentMinVersion: '1.0.0' });
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(haskellModule.path).sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(haskellModule.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(haskellModule.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    for (const file of manifest.files) assert(fs.statSync(path.join(haskellModule.path, file)).isFile(), 'Unshipped Haskell file: ' + file);
+    assert.deepStrictEqual(getGuiModuleAssets(haskellModule), manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort());
+    assert(command(['validate', haskellId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', haskellId, 'README.md', '--format', 'text']).stdout.includes('# Haskell Coding Standards'));
+    assert(command(['show', haskellId, 'rules/04-errors-io-and-resource-lifetimes.md', '--format', 'text']).stdout.includes('Either e a'));
+    assert(command(['show', haskellId, 'examples/src/Quantity.hs', '--format', 'text']).stdout.includes('mkQuantity'));
+    for (const query of ['Haskell', 'haskell-standards', 'Haskell 2010', 'GHC', 'Cabal', haskellId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + haskellId), 'Packaged Haskell search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + haskellId).length - 1, 1, 'Haskell search returned duplicate modules for ' + query);
+    }
+    assert.strictEqual(discoverModules().filter(module => module.fullName === haskellId).length, 1);
+  });
+  const haskellAssets = getGuiModuleAssets(haskellModule);
   const kotlinModule = discoverModules().find(module => module.fullName === kotlinId);
   check('installed Kotlin metadata, complete inventory, static assets, and validation survive packaging', () => {
     assert(kotlinModule, 'Packaged Kotlin coding standards module was not discovered');
@@ -1336,6 +1374,57 @@ async function verify(consumer, packageRoot) {
   command(['unlink', scalaId]);
   check('repeated installed Scala CLI unlink restores prior project state', () => {
     assert.deepStrictEqual(read().modules, scalaBeforeGui);
+  });
+  const haskellBeforeGui = read();
+  const haskellGuiLogStart = logs.length;
+  await session([
+    { action: 'browse-coding-standards' }, { moduleId: haskellId },
+    ...haskellAssets.map(asset => ({ asset })), { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI browses every declared Haskell README, rule, and example as static content', () => {
+    const rendered = logs.slice(haskellGuiLogStart).join('\n');
+    assert(rendered.includes('Manifest name: haskell-standards'));
+    assert(rendered.includes('# Haskell Coding Standards'));
+    assert(rendered.includes('module Quantity'));
+    assert(rendered.includes('cabal.project'));
+    assert.deepStrictEqual(read(), haskellBeforeGui);
+  });
+  let haskellSearchChoice = false;
+  await session([
+    { action: 'search' }, { searchTerm: 'Haskell' }, { linkNow: true },
+    { selectedModules: [haskellId] }, { confirm: false }, { action: 'exit' }
+  ], questions => {
+    const checkbox = questions.find(question => question.name === 'selectedModules');
+    if (checkbox) haskellSearchChoice = checkbox.choices.some(choice => choice.value === haskellId);
+  });
+  check('installed Haskell GUI search offers its canonical choice and cancellation writes nothing', () => {
+    assert(haskellSearchChoice);
+    assert.deepStrictEqual(read(), haskellBeforeGui);
+  });
+  await session([
+    { action: 'search' }, { searchTerm: haskellId }, { linkNow: true },
+    { selectedModules: [haskellId] }, { confirm: true }, { action: 'exit' }
+  ]);
+  check('installed GUI searches and links Haskell exactly once while preserving prior links', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === haskellId).length, 1);
+    for (const existing of haskellBeforeGui.modules) assert(read().modules.some(record => record.name === existing.name), `Existing link was lost: ${existing.name}`);
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: haskellId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI unlinks Haskell without changing prior project configuration', () => {
+    assert.deepStrictEqual(read(), haskellBeforeGui);
+  });
+  command(['link', haskellId]);
+  command(['link', haskellId]);
+  check('repeated installed Haskell CLI linking remains exact-once', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === haskellId).length, 1);
+  });
+  command(['unlink', haskellId]);
+  command(['unlink', haskellId]);
+  check('repeated installed Haskell CLI unlink restores prior project state', () => {
+    assert.deepStrictEqual(read(), haskellBeforeGui);
   });
   let browsedCodingStandardIds = [];
   await session([

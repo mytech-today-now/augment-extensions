@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-20T05:17:25.033Z",
+  "lastUpdated": "2026-12-20T07:05:00.000Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -264,7 +264,8 @@
         "bd-obfl",
         "bd-zrc1",
         "bd-vtpr",
-        "bd-e7uq"
+        "bd-e7uq",
+        "bd-mq37"
       ],
       "relatedRules": [
         "module-development.md",
@@ -720,7 +721,35 @@
         "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/tasks.md",
         "cli/src/commands/__tests__/svelte-module.integration.test.ts",
-        "openspec/specs/coding-standards/svelte/spec.md"
+        "openspec/specs/coding-standards/svelte/spec.md",
+        "augment-extensions/coding-standards/haskell/CHANGELOG.md",
+        "augment-extensions/coding-standards/haskell/README.md",
+        "augment-extensions/coding-standards/haskell/VERSION",
+        "augment-extensions/coding-standards/haskell/examples/README.md",
+        "augment-extensions/coding-standards/haskell/examples/app/Main.hs",
+        "augment-extensions/coding-standards/haskell/examples/cabal.project",
+        "augment-extensions/coding-standards/haskell/examples/quantity-cli.cabal",
+        "augment-extensions/coding-standards/haskell/examples/src/Quantity.hs",
+        "augment-extensions/coding-standards/haskell/examples/test/Main.hs",
+        "augment-extensions/coding-standards/haskell/metadata.json",
+        "augment-extensions/coding-standards/haskell/module.json",
+        "augment-extensions/coding-standards/haskell/rules/01-project-baselines-and-organization.md",
+        "augment-extensions/coding-standards/haskell/rules/02-types-and-api-design.md",
+        "augment-extensions/coding-standards/haskell/rules/03-purity-collections-and-performance.md",
+        "augment-extensions/coding-standards/haskell/rules/04-errors-io-and-resource-lifetimes.md",
+        "augment-extensions/coding-standards/haskell/rules/05-concurrency-and-cancellation.md",
+        "augment-extensions/coding-standards/haskell/rules/06-testing-and-verification.md",
+        "augment-extensions/coding-standards/haskell/rules/07-packaging-security-and-maintenance.md",
+        "augment-extensions/coding-standards/haskell/sources.md",
+        "cli/src/commands/__tests__/haskell-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/specs/coding-standards/haskell/spec.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/haskell/spec.md"
       ],
       "dependencies": []
     },
@@ -4151,6 +4180,61 @@
         "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/tasks.md",
         "openspec/specs/domain-rules/mongodb/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/haskell": {
+      "path": "openspec/specs/coding-standards/haskell/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-mq37"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/coding-standards/haskell/CHANGELOG.md",
+        "augment-extensions/coding-standards/haskell/README.md",
+        "augment-extensions/coding-standards/haskell/VERSION",
+        "augment-extensions/coding-standards/haskell/examples/README.md",
+        "augment-extensions/coding-standards/haskell/examples/app/Main.hs",
+        "augment-extensions/coding-standards/haskell/examples/cabal.project",
+        "augment-extensions/coding-standards/haskell/examples/quantity-cli.cabal",
+        "augment-extensions/coding-standards/haskell/examples/src/Quantity.hs",
+        "augment-extensions/coding-standards/haskell/examples/test/Main.hs",
+        "augment-extensions/coding-standards/haskell/metadata.json",
+        "augment-extensions/coding-standards/haskell/module.json",
+        "augment-extensions/coding-standards/haskell/rules/01-project-baselines-and-organization.md",
+        "augment-extensions/coding-standards/haskell/rules/02-types-and-api-design.md",
+        "augment-extensions/coding-standards/haskell/rules/03-purity-collections-and-performance.md",
+        "augment-extensions/coding-standards/haskell/rules/04-errors-io-and-resource-lifetimes.md",
+        "augment-extensions/coding-standards/haskell/rules/05-concurrency-and-cancellation.md",
+        "augment-extensions/coding-standards/haskell/rules/06-testing-and-verification.md",
+        "augment-extensions/coding-standards/haskell/rules/07-packaging-security-and-maintenance.md",
+        "augment-extensions/coding-standards/haskell/sources.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/haskell-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/specs/coding-standards/haskell/spec.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/haskell/spec.md",
         "openspec/specs/terminal-manager/spec.md",
         "scripts/verify-gui-package.cjs"
       ],
@@ -10754,6 +10838,63 @@
       ],
       "dependencies": [],
       "lastUpdated": "2026-12-20T05:17:25.033Z"
+    },
+    "bd-mq37": {
+      "title": "Add Haskell coding standards module and verify GUI package lifecycle",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/haskell",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/coding-standards/haskell/CHANGELOG.md",
+        "augment-extensions/coding-standards/haskell/README.md",
+        "augment-extensions/coding-standards/haskell/VERSION",
+        "augment-extensions/coding-standards/haskell/examples/README.md",
+        "augment-extensions/coding-standards/haskell/examples/app/Main.hs",
+        "augment-extensions/coding-standards/haskell/examples/cabal.project",
+        "augment-extensions/coding-standards/haskell/examples/quantity-cli.cabal",
+        "augment-extensions/coding-standards/haskell/examples/src/Quantity.hs",
+        "augment-extensions/coding-standards/haskell/examples/test/Main.hs",
+        "augment-extensions/coding-standards/haskell/metadata.json",
+        "augment-extensions/coding-standards/haskell/module.json",
+        "augment-extensions/coding-standards/haskell/rules/01-project-baselines-and-organization.md",
+        "augment-extensions/coding-standards/haskell/rules/02-types-and-api-design.md",
+        "augment-extensions/coding-standards/haskell/rules/03-purity-collections-and-performance.md",
+        "augment-extensions/coding-standards/haskell/rules/04-errors-io-and-resource-lifetimes.md",
+        "augment-extensions/coding-standards/haskell/rules/05-concurrency-and-cancellation.md",
+        "augment-extensions/coding-standards/haskell/rules/06-testing-and-verification.md",
+        "augment-extensions/coding-standards/haskell/rules/07-packaging-security-and-maintenance.md",
+        "augment-extensions/coding-standards/haskell/sources.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/haskell-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/specs/coding-standards/haskell/spec.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/haskell/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": [],
+      "lastUpdated": "2026-12-20T07:05:00.000Z"
     }
   },
   "rules": {
@@ -12572,7 +12713,8 @@
         "bd-obfl",
         "bd-zrc1",
         "bd-vtpr",
-        "bd-e7uq"
+        "bd-e7uq",
+        "bd-mq37"
       ],
       "governedBy": [
         "terminal-manager",
@@ -12597,7 +12739,8 @@
         "coding-standards/lean",
         "coding-standards/scala",
         "coding-standards/svelte",
-        "domain-rules/mongodb"
+        "domain-rules/mongodb",
+        "coding-standards/haskell"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -12819,7 +12962,8 @@
         "bd-owd6",
         "bd-zrc1",
         "bd-vtpr",
-        "bd-e7uq"
+        "bd-e7uq",
+        "bd-mq37"
       ],
       "governedBy": [
         "terminal-manager",
@@ -12835,7 +12979,8 @@
         "coding-standards/nextjs",
         "coding-standards/scala",
         "coding-standards/svelte",
-        "domain-rules/mongodb"
+        "domain-rules/mongodb",
+        "coding-standards/haskell"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -12952,7 +13097,8 @@
         "bd-obfl",
         "bd-zrc1",
         "bd-vtpr",
-        "bd-e7uq"
+        "bd-e7uq",
+        "bd-mq37"
       ],
       "governedBy": [
         "terminal-manager",
@@ -12987,7 +13133,8 @@
         "coding-standards/lean",
         "coding-standards/scala",
         "coding-standards/svelte",
-        "domain-rules/mongodb"
+        "domain-rules/mongodb",
+        "coding-standards/haskell"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -14063,7 +14210,8 @@
         "bd-obfl",
         "bd-zrc1",
         "bd-vtpr",
-        "bd-e7uq"
+        "bd-e7uq",
+        "bd-mq37"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14148,7 +14296,8 @@
         "coding-standards/lean",
         "coding-standards/scala",
         "coding-standards/svelte",
-        "domain-rules/mongodb"
+        "domain-rules/mongodb",
+        "coding-standards/haskell"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -14835,7 +14984,8 @@
         "bd-obfl",
         "bd-zrc1",
         "bd-vtpr",
-        "bd-e7uq"
+        "bd-e7uq",
+        "bd-mq37"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14912,7 +15062,8 @@
         "coding-standards/lean",
         "coding-standards/scala",
         "coding-standards/svelte",
-        "domain-rules/mongodb"
+        "domain-rules/mongodb",
+        "coding-standards/haskell"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -14985,7 +15136,8 @@
         "bd-gqmx",
         "bd-iglf",
         "bd-o0bm",
-        "bd-zrc1"
+        "bd-zrc1",
+        "bd-mq37"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -15020,7 +15172,8 @@
         "coding-standards/nestjs",
         "domain-rules/redis",
         "domain-rules/seo",
-        "coding-standards/scala"
+        "coding-standards/scala",
+        "coding-standards/haskell"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -15807,7 +15960,8 @@
         "bd-obfl",
         "bd-zrc1",
         "bd-vtpr",
-        "bd-e7uq"
+        "bd-e7uq",
+        "bd-mq37"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -15848,7 +16002,8 @@
         "coding-standards/lean",
         "coding-standards/scala",
         "coding-standards/svelte",
-        "domain-rules/mongodb"
+        "domain-rules/mongodb",
+        "coding-standards/haskell"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -15912,7 +16067,8 @@
         "bd-obfl",
         "bd-zrc1",
         "bd-vtpr",
-        "bd-e7uq"
+        "bd-e7uq",
+        "bd-mq37"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -15951,7 +16107,8 @@
         "coding-standards/lean",
         "coding-standards/scala",
         "coding-standards/svelte",
-        "domain-rules/mongodb"
+        "domain-rules/mongodb",
+        "coding-standards/haskell"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -16464,7 +16621,8 @@
         "bd-obfl",
         "bd-zrc1",
         "bd-vtpr",
-        "bd-e7uq"
+        "bd-e7uq",
+        "bd-mq37"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -16492,7 +16650,8 @@
         "coding-standards/lean",
         "coding-standards/scala",
         "coding-standards/svelte",
-        "domain-rules/mongodb"
+        "domain-rules/mongodb",
+        "coding-standards/haskell"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -17407,7 +17566,8 @@
         "bd-gqmx",
         "bd-obfl",
         "bd-zrc1",
-        "bd-vtpr"
+        "bd-vtpr",
+        "bd-mq37"
       ],
       "governedBy": [
         "terminal-manager",
@@ -17434,7 +17594,8 @@
         "coding-standards/nestjs",
         "coding-standards/lean",
         "coding-standards/scala",
-        "coding-standards/svelte"
+        "coding-standards/svelte",
+        "coding-standards/haskell"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -24198,7 +24359,8 @@
         "bd-vhe3",
         "bd-owd6",
         "bd-o0bm",
-        "bd-zrc1"
+        "bd-zrc1",
+        "bd-mq37"
       ],
       "governedBy": [
         "coding-standards/ruby",
@@ -24209,7 +24371,8 @@
         "coding-standards/lua",
         "coding-standards/vue",
         "coding-standards/nextjs",
-        "coding-standards/scala"
+        "coding-standards/scala",
+        "coding-standards/haskell"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -33687,6 +33850,370 @@
       "modifiedBy": [],
       "governedBy": [
         "domain-rules/mongodb"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/CHANGELOG.md": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/README.md": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/VERSION": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/examples/README.md": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/examples/app/Main.hs": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/examples/cabal.project": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/examples/quantity-cli.cabal": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/examples/src/Quantity.hs": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/examples/test/Main.hs": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/metadata.json": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/module.json": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/rules/01-project-baselines-and-organization.md": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/rules/02-types-and-api-design.md": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/rules/03-purity-collections-and-performance.md": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/rules/04-errors-io-and-resource-lifetimes.md": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/rules/05-concurrency-and-cancellation.md": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/rules/06-testing-and-verification.md": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/rules/07-packaging-security-and-maintenance.md": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/haskell/sources.md": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/haskell-module.integration.test.ts": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/README.md": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/design.md": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/proposal.md": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/specs/coding-standards/haskell/spec.md": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/tasks.md": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/haskell/spec.md": {
+      "createdBy": "bd-mq37",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/haskell"
       ],
       "rulesApplied": [
         "module-development.md",

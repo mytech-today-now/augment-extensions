@@ -395,6 +395,23 @@ augx link coding-standards/graphql
 augx show coding-standards/graphql README.md
 ```
 
+### Haskell Coding Standards
+- **Module**: `coding-standards/haskell`
+- **Version**: 1.0.0
+- **Character Count**: ~39,370
+- **Description**: Project-agnostic Haskell guidance for compiler baselines, type-driven APIs, laziness, errors, effects, concurrency, testing, packaging, and maintenance.
+- **Compatibility**: The example package uses Haskell 2010 syntax. The consuming project's compiler, language settings, package constraints, targets, and CI remain authoritative.
+- **Contents**: Seven focused rules, official Haskell, GHC, Cabal, and Haddock references, and a static Cabal example package.
+
+Search `Haskell`, `Haskell 2010`, or `haskell-standards` in `augx gui`. Browsing displays static files and does not compile or execute examples.
+
+**Usage**:
+```sh
+augx search Haskell
+augx show coding-standards/haskell README.md
+augx link coding-standards/haskell
+```
+
 ### Apache Cordova Coding Standards
 - **Module**: `coding-standards/cordova`
 - **Version**: 1.0.0

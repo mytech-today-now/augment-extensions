@@ -1,0 +1,30 @@
+cabal-version: 2.4
+name: quantity-cli
+version: 0.1.0.0
+synopsis: Small validated quantity command-line example
+description: A minimal example of a domain type, IO boundary, and test suite.
+category: Example
+license: BSD-3-Clause
+build-type: Simple
+
+library
+  exposed-modules: Quantity
+  hs-source-dirs: src
+  build-depends: base >= 4.12 && < 5
+  default-language: Haskell2010
+  ghc-options: -Wall
+
+executable quantity-cli
+  main-is: Main.hs
+  hs-source-dirs: app
+  build-depends: base >= 4.12 && < 5, quantity-cli
+  default-language: Haskell2010
+  ghc-options: -Wall
+
+test-suite quantity-cli-test
+  type: exitcode-stdio-1.0
+  main-is: Main.hs
+  hs-source-dirs: test
+  build-depends: base >= 4.12 && < 5, quantity-cli
+  default-language: Haskell2010
+  ghc-options: -Wall

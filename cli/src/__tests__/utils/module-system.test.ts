@@ -365,6 +365,37 @@ describe('validateProjectAgnostic', () => {
     );
   });
 
+  it('scans Haskell and Cabal sources, allows exact official documentation hosts, and warns about unknown and lookalike hosts', () => {
+    withModuleFixture(
+      {
+        'examples/Source.hs': [
+          '-- Official references: https://www.haskell.org/onlinereport/haskell2010/',
+          '-- Compiler guide: https://downloads.haskell.org/ghc/9.14.2/docs/users_guide/',
+          '-- Package guide: https://cabal.readthedocs.io/en/stable/',
+          '-- Haddock guide: https://haskell-haddock.readthedocs.io/latest/',
+          'module Source where',
+          'source = "https://www.haskell.org.attacker.example/private"'
+        ].join('\n'),
+        'examples/Literate.lhs': '> module Literate where\n> location = "/home/alice/project"\n',
+        'examples/Library.cabal': 'name: sample\ndescription: https://unknown.example/docs\n',
+        'examples/cabal.project': 'packages: .\n-- https://downloads.haskell.org.attacker.example/ghc/\n'
+      },
+      modulePath => {
+        const result = validateProjectAgnostic(modulePath);
+
+        expect(result.valid).toBe(true);
+        expect(result.errors).toEqual([]);
+        expect(result.warnings).toEqual(expect.arrayContaining([
+          'Potential project-specific URL in Source.hs: https://www.haskell.org.attacker.example',
+          'Potential hardcoded path in Literate.lhs: /home/alice/',
+          'Potential project-specific URL in Library.cabal: https://unknown.example',
+          'Potential project-specific URL in cabal.project: https://downloads.haskell.org.attacker.example'
+        ]));
+        expect(result.warnings).toHaveLength(4);
+      }
+    );
+  });
+
   it('does not scan generated or binary files', () => {
     withModuleFixture(
       {

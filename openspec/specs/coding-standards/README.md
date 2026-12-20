@@ -40,6 +40,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Compatibility**: Uses a Dart 3.0 baseline. The consuming project's declared SDK, language version, runtime, dependencies, and platform targets remain authoritative.
 - **Examples**: Dependency-free Dart SDK examples for records and patterns, JSON validation, stream cleanup, and native isolate work.
 
+### [Haskell Coding Standards](./haskell/spec.md)
+- **Module**: `augment-extensions/coding-standards/haskell/`
+- **Canonical ID**: `coding-standards/haskell`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic Haskell guidance for compiler baselines, types and API design, purity, laziness, errors, IO, resources, concurrency, testing, packaging, and security.
+- **Compatibility**: No fixed GHC minimum. The examples use Haskell 2010 syntax and declare a sample `base` bound; the consuming project's compiler and package configuration remain authoritative.
+- **Examples**: A small Cabal package with an abstract validated quantity type, a command-line IO boundary, and dependency-free tests.
+
 ### [Kotlin Coding Standards](./kotlin/spec.md)
 - **Module**: `augment-extensions/coding-standards/kotlin/`
 - **Canonical ID**: `coding-standards/kotlin`

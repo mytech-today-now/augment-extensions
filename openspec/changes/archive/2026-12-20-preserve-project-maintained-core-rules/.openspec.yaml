@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-20
+goal: Reinstall only missing or verified generated core rules by default;
+  require explicit approval for edited rules and preserve exact recovery bytes.

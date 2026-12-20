@@ -8,6 +8,7 @@ import * as fsSync from 'fs';
 import * as path from 'path';
 import {
   installCharacterCountRule,
+  installEmDashRule,
   InstallRulesError
 } from '@cli/utils/install-rules';
 
@@ -46,6 +47,7 @@ describe('Install Rules', () => {
   const mockAugmentDir = path.join(mockTargetDir, '.augment');
   const mockRulesDir = path.join(mockAugmentDir, 'rules');
   const mockRulePath = path.join(mockRulesDir, 'character-count-management.md');
+  const mockEmDashRulePath = path.join(mockRulesDir, 'no-em-dash.md');
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -168,6 +170,66 @@ type: "always_apply"
 
       expect(result.success).toBe(true);
       expect(fs.mkdir).toHaveBeenCalled();
+    });
+  });
+
+  describe('installEmDashRule', () => {
+    it('preserves differing content by default when skipIfExists is enabled', async () => {
+      const privateContent = 'project-maintained rule text';
+      mockFsSync.existsSync.mockReturnValue(true);
+      mockFs.readFile.mockResolvedValue(privateContent);
+
+      const result = await installEmDashRule({
+        targetDir: mockTargetDir,
+        skipIfExists: true,
+        verbose: false
+      });
+
+      expect(result.success).toBe(true);
+      expect(result.skipped).toBe(true);
+      expect(fs.writeFile).not.toHaveBeenCalled();
+    });
+
+    it('replaces differing content only when force is explicit', async () => {
+      mockFsSync.existsSync.mockReturnValue(true);
+      mockFs.readFile.mockResolvedValue('custom rule content');
+      mockFs.copyFile.mockResolvedValue(undefined);
+      mockFs.unlink.mockResolvedValue(undefined);
+
+      const result = await installEmDashRule({
+        targetDir: mockTargetDir,
+        force: true,
+        verbose: false
+      });
+
+      expect(result.success).toBe(true);
+      expect(result.updated).toBe(true);
+      expect(fs.writeFile).toHaveBeenCalledWith(
+        mockEmDashRulePath,
+        expect.stringContaining('No Em-Dash'),
+        'utf-8'
+      );
+    });
+
+    it('returns a safe failure without echoing existing rule text', async () => {
+      const privateContent = 'SENSITIVE_PROJECT_RULE_BODY';
+      const permissionError = Object.assign(new Error('Permission denied'), { code: 'EACCES' });
+      mockFsSync.existsSync.mockReturnValue(true);
+      mockFs.readFile.mockResolvedValue(privateContent);
+      mockFs.copyFile.mockResolvedValue(undefined);
+      mockFs.writeFile.mockRejectedValue(permissionError);
+      mockFs.unlink.mockResolvedValue(undefined);
+
+      const result = await installEmDashRule({
+        targetDir: mockTargetDir,
+        force: true,
+        verbose: false
+      });
+
+      expect(result.success).toBe(false);
+      expect(result.errorType).toBe('PERMISSION_DENIED');
+      expect(JSON.stringify(result)).not.toContain(privateContent);
+      expect(result.error).toContain(mockEmDashRulePath);
     });
   });
 });

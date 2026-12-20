@@ -482,7 +482,8 @@ describe('CLI Command Parsing', () => {
         .command('lifecycle [action]')
         .option('--json', 'Output as JSON')
         .option('--dry-run', 'Preview lifecycle mutations without applying them')
-        .option('--force', 'Skip confirmation prompts for destructive actions')
+        .option('--force', 'Skip other destructive-action prompts; edited core rules still require --force-core-rules')
+        .option('--force-core-rules', 'Replace edited core rules for an explicitly selected reinstall-core-rules fix')
         .option('--fix <ids>', 'Apply one or more safe fixes, comma-separated')
         .option('--all-safe', 'Apply every safe fix that the diagnostics report')
         .option('--report <path>', 'Write a diagnostic report to the given path')
@@ -505,7 +506,8 @@ describe('CLI Command Parsing', () => {
         .command('lifecycle [action]')
         .option('--json', 'Output as JSON')
         .option('--dry-run', 'Preview lifecycle mutations without applying them')
-        .option('--force', 'Skip confirmation prompts for destructive actions')
+        .option('--force', 'Skip other destructive-action prompts; edited core rules still require --force-core-rules')
+        .option('--force-core-rules', 'Replace edited core rules for an explicitly selected reinstall-core-rules fix')
         .option('--fix <ids>', 'Apply one or more safe fixes, comma-separated')
         .option('--all-safe', 'Apply every safe fix that the diagnostics report')
         .option('--report <path>', 'Write a diagnostic report to the given path')
@@ -520,6 +522,24 @@ describe('CLI Command Parsing', () => {
       expect(mockAction.mock.calls[0][1].json).toBe(true);
       expect(mockAction.mock.calls[0][1].dryRun).toBe(true);
       expect(mockAction.mock.calls[0][1].report).toBe('report.json');
+    });
+
+    it('parses the scoped core-rule replacement flag', () => {
+      const mockAction = jest.fn();
+      program
+        .command('lifecycle [action]')
+        .option('--fix <ids>', 'Apply one or more safe fixes, comma-separated')
+        .option('--force-core-rules', 'Replace edited core rules for an explicitly selected reinstall-core-rules fix')
+        .action(mockAction);
+
+      program.parse(['node', 'augx', 'lifecycle', 'repair', '--fix', 'reinstall-core-rules', '--force-core-rules']);
+
+      expect(mockAction).toHaveBeenCalled();
+      expect(mockAction.mock.calls[0][0]).toBe('repair');
+      expect(mockAction.mock.calls[0][1]).toMatchObject({
+        fix: 'reinstall-core-rules',
+        forceCoreRules: true,
+      });
     });
   });
 

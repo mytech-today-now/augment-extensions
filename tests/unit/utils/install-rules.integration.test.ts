@@ -8,7 +8,12 @@ import * as fs from 'fs/promises';
 import * as fsSync from 'fs';
 import * as path from 'path';
 import * as os from 'os';
-import { installCharacterCountRule } from '@cli/utils/install-rules';
+import {
+  CORE_RULE_RELATIVE_PATHS,
+  inspectCoreRuleFiles,
+  installCharacterCountRule,
+  installEmDashRule,
+} from '@cli/utils/install-rules';
 
 // Mock chalk to avoid ESM issues
 vi.mock('chalk', () => ({
@@ -175,6 +180,48 @@ describe('Install Rules Integration Tests', () => {
       // Verify directory was created recursively
       const rulePath = path.join(nonExistentDir, '.augment', 'rules', 'character-count-management.md');
       expect(fsSync.existsSync(rulePath)).toBe(true);
+    });
+  });
+
+  describe('Core Rule Inspection', () => {
+    it('classifies missing, generated, and byte-edited rules without returning their contents', async () => {
+      const rulesDir = path.join(tempDir, '.augment', 'rules');
+      await fs.mkdir(rulesDir, { recursive: true });
+
+      const missing = await inspectCoreRuleFiles(tempDir);
+      expect(missing.map(({ path: rulePath, state }) => [rulePath, state])).toEqual([
+        [CORE_RULE_RELATIVE_PATHS[0], 'missing'],
+        [CORE_RULE_RELATIVE_PATHS[1], 'missing'],
+      ]);
+
+      expect((await installCharacterCountRule({ targetDir: tempDir })).success).toBe(true);
+      expect((await installEmDashRule({ targetDir: tempDir })).success).toBe(true);
+      const generated = await inspectCoreRuleFiles(tempDir);
+      expect(generated.map(({ state }) => state)).toEqual(['unchanged', 'unchanged']);
+
+      const characterRulePath = path.join(tempDir, ...CORE_RULE_RELATIVE_PATHS[0].split('/'));
+      const editedBytes = Buffer.concat([await fs.readFile(characterRulePath), Buffer.from('private local edit\n')]);
+      await fs.writeFile(characterRulePath, editedBytes);
+
+      const inspected = await inspectCoreRuleFiles(tempDir);
+      expect(inspected.map(({ state }) => state)).toEqual(['modified', 'unchanged']);
+      expect(inspected[0].size).toBe(editedBytes.length);
+      expect(inspected[0].checksum).toMatch(/^[a-f0-9]{64}$/);
+      expect(JSON.stringify(inspected)).not.toContain('private local edit');
+    });
+
+    it('treats trailing-byte edits as modified and skipIfExists preserves them', async () => {
+      const initial = await installCharacterCountRule({ targetDir: tempDir });
+      expect(initial.success).toBe(true);
+      const characterRulePath = path.join(tempDir, ...CORE_RULE_RELATIVE_PATHS[0].split('/'));
+      const editedBytes = Buffer.concat([await fs.readFile(characterRulePath), Buffer.from(' ')]);
+      await fs.writeFile(characterRulePath, editedBytes);
+
+      expect((await inspectCoreRuleFiles(tempDir))[0].state).toBe('modified');
+      const skipped = await installCharacterCountRule({ targetDir: tempDir, skipIfExists: true });
+      expect(skipped.success).toBe(true);
+      expect(skipped.skipped).toBe(true);
+      expect((await fs.readFile(characterRulePath)).equals(editedBytes)).toBe(true);
     });
   });
 });

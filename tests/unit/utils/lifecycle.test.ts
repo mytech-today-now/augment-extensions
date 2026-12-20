@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as fs from 'fs';
+import { createHash } from 'crypto';
 import { existsSync, readdirSync, symlinkSync, truncateSync } from 'fs';
 import { mkdir, readFile, rename, writeFile } from 'fs/promises';
 import * as path from 'path';
@@ -865,6 +866,53 @@ describe('lifecycle utilities', () => {
     expect(restoredConfig.modules).toEqual(snapshot.artifact.extensionsConfig.modules);
     expect(restoredArtifact).toContain('"schemaVersion": 1');
     expect(loadLifecycleArtifact(project.path)).not.toBeNull();
+  });
+
+  it('backs up and restores only the exact core rule paths byte-for-byte', async () => {
+    const project = await testEnv.createProject({ name: 'backup-core-rules-project' });
+    const rulesDir = join(project.path, '.augment', 'rules');
+    const characterRulePath = join(rulesDir, 'character-count-management.md');
+    const emDashRulePath = join(rulesDir, 'no-em-dash.md');
+    const unrelatedRulePath = join(rulesDir, 'project-local-rule.md');
+    const characterBefore = Buffer.from([0x00, 0xff, 0x2d, 0x0a, 0x31]);
+    const emDashBefore = Buffer.from('project-specific no-em-dash edit\n');
+    const unrelatedBefore = Buffer.from('keep this unrelated rule\n');
+    await mkdir(rulesDir, { recursive: true });
+    await writeFile(characterRulePath, characterBefore);
+    await writeFile(emDashRulePath, emDashBefore);
+    await writeFile(unrelatedRulePath, unrelatedBefore);
+
+    const backup = createLifecycleBackup(project.path, 'core rule repair test');
+    const manifest = JSON.parse(await readFile(join(backup.path, 'manifest.json'), 'utf-8'));
+    const backedUpRulePaths = backup.files
+      .map((file) => file.path.replace(/\\/g, '/'))
+      .filter((filePath) => filePath.startsWith('.augment/rules/'))
+      .sort();
+    expect(backedUpRulePaths).toEqual([
+      '.augment/rules/character-count-management.md',
+      '.augment/rules/no-em-dash.md',
+    ]);
+    for (const [filePath, contents] of [
+      ['.augment/rules/character-count-management.md', characterBefore],
+      ['.augment/rules/no-em-dash.md', emDashBefore],
+    ] as const) {
+      const entry = manifest.files.find((file: { path: string }) => file.path.replace(/\\/g, '/') === filePath);
+      expect(entry.size).toBe(contents.length);
+      expect(entry.checksum).toBe(createHash('sha256').update(contents).digest('hex'));
+      expect((await readFile(join(backup.path, filePath))).equals(contents)).toBe(true);
+    }
+
+    await writeFile(characterRulePath, Buffer.from('replacement character rule\n'));
+    await writeFile(emDashRulePath, Buffer.from('replacement em dash rule\n'));
+    await writeFile(unrelatedRulePath, Buffer.from('unrelated rule changed after backup\n'));
+
+    const selectedBackup = getLatestLifecycleBackup(project.path);
+    if (!selectedBackup) throw new Error('Expected the core rule backup to be selected');
+    await restoreLifecycleBackup(project.path, selectedBackup);
+
+    expect((await readFile(characterRulePath)).equals(characterBefore)).toBe(true);
+    expect((await readFile(emDashRulePath)).equals(emDashBefore)).toBe(true);
+    expect((await readFile(unrelatedRulePath)).toString('utf-8')).toBe('unrelated rule changed after backup\n');
   });
 
   it('compensates when the second replacement fails', async () => {

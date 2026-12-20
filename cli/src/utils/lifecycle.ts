@@ -46,6 +46,10 @@ const LIFECYCLE_ARTIFACT_FILE = 'lifecycle.json';
 const AI_PROMPTS_DIR = 'ai-prompts';
 const COMMAND_HELP_PATH = path.join('.augment', 'COMMAND_HELP.md');
 const AUGMENT_RULES_DIR = path.join('.augment', 'rules');
+const CORE_RULE_BACKUP_PATHS = [
+  path.join(AUGMENT_RULES_DIR, 'character-count-management.md'),
+  path.join(AUGMENT_RULES_DIR, 'no-em-dash.md'),
+];
 const AUGMENT_CONFIG_PATH = path.join('.augment', 'extensions.json');
 const VERSION_FILE_PATH = path.join('package.json');
 const LIFECYCLE_APPLICATION_NAME = 'augment-extensions';
@@ -90,6 +94,13 @@ export class LifecycleArchiveError extends Error {
   constructor(message: string) {
     super(message);
     this.name = 'LifecycleArchiveError';
+  }
+}
+
+export class LifecycleRepairError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'LifecycleRepairError';
   }
 }
 
@@ -1693,6 +1704,7 @@ export function createLifecycleBackup(
     path.join('.augment', LIFECYCLE_ARTIFACT_FILE),
     COMMAND_HELP_PATH,
     path.join('.vscode', 'extensions.json'),
+    ...CORE_RULE_BACKUP_PATHS,
   ];
 
   for (const relativePath of candidates) {
@@ -1870,6 +1882,28 @@ function stageLifecycleBackup(projectRoot: string, backupValue: unknown): {
   });
 
   return { backup, roots, files };
+}
+
+export function validateLifecycleBackup(
+  projectRoot: string,
+  backupValue: unknown,
+  requiredPaths: readonly string[] = []
+): LifecycleBackup {
+  const staged = stageLifecycleBackup(projectRoot, backupValue);
+  const validatedPaths = new Set(staged.files.map((file) => path.normalize(file.path)));
+
+  for (const [index, requiredPath] of requiredPaths.entries()) {
+    const normalizedPath = normalizeBackupFilePath(
+      requiredPath,
+      staged.roots.projectRoot,
+      `requiredPaths[${index}]`
+    );
+    if (!validatedPaths.has(path.normalize(normalizedPath))) {
+      throw new LifecycleBackupError(`requiredPaths[${index}]`);
+    }
+  }
+
+  return staged.backup;
 }
 
 function writeStagedLifecycleFile(
@@ -2194,9 +2228,25 @@ function restoreLifecycleRecoveryEntry(
 
 export function restoreLifecycleBackup(
   projectRoot: string,
-  backup: LifecycleBackup
+  backup: LifecycleBackup,
+  options: { paths?: readonly string[] } = {}
 ): LifecycleBackup {
-  const staged = stageLifecycleBackup(projectRoot, backup);
+  const stagedAll = stageLifecycleBackup(projectRoot, backup);
+  const staged = options.paths
+    ? {
+        ...stagedAll,
+        files: options.paths.map((requestedPath, index) => {
+          const normalizedPath = normalizeBackupFilePath(
+            requestedPath,
+            stagedAll.roots.projectRoot,
+            `paths[${index}]`
+          );
+          const match = stagedAll.files.find((file) => path.normalize(file.path) === path.normalize(normalizedPath));
+          if (!match) throw new LifecycleBackupError(`paths[${index}]`);
+          return match;
+        }),
+      }
+    : stagedAll;
   return withExtensionsConfigTransaction(staged.roots.projectRoot, (transaction) => {
     const recoveryRoots = resolveLifecycleOutputRoots(staged.roots.projectRoot);
     const recovery = createLifecycleRecoveryMaterial(recoveryRoots, staged.files);
@@ -2723,13 +2773,38 @@ export function buildLifecycleSnapshot(
   let artifact: LifecycleArtifact;
   if (inspection.exists && !inspection.valid) {
     artifact = createDiagnosticArtifact(projectRoot, inspection, status, issues);
-  } else if (options.persist === false && inspection.artifact) {
-    artifact = {
-      ...inspection.artifact,
-      status,
-      extensionsConfig: snapshotExtensionsConfig(projectRoot, inspection.artifact),
-      issues,
-    };
+  } else if (options.persist === false) {
+    if (inspection.artifact) {
+      artifact = {
+        ...inspection.artifact,
+        status,
+        extensionsConfig: snapshotExtensionsConfig(projectRoot, inspection.artifact),
+        issues,
+      };
+    } else {
+      const now = nowIso();
+      artifact = {
+        schemaVersion: LIFECYCLE_SCHEMA_VERSION,
+        application: {
+          name: LIFECYCLE_APPLICATION_NAME,
+          version: readPackageVersion(),
+        },
+        projectRoot: path.resolve(projectRoot),
+        status,
+        createdAt: now,
+        updatedAt: now,
+        lastOperation: {
+          name: 'diagnose',
+          status: 'succeeded',
+          startedAt: now,
+          finishedAt: now,
+        },
+        extensionsConfig: snapshotExtensionsConfig(projectRoot),
+        backups: [],
+        archives: [],
+        issues,
+      };
+    }
   } else {
     artifact = refreshLifecycleArtifact(projectRoot, {
       status,

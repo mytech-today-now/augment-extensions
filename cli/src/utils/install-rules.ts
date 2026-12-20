@@ -1,6 +1,7 @@
 import * as fs from 'fs/promises';
 import * as fsSync from 'fs';
 import * as path from 'path';
+import { createHash } from 'crypto';
 import chalk from 'chalk';
 
 /**
@@ -100,6 +101,62 @@ This rule applies to **all** AI-generated output in this project:
 - Commit messages
 - Any other text
 `;
+
+export const CORE_RULE_RELATIVE_PATHS = [
+  '.augment/rules/character-count-management.md',
+  '.augment/rules/no-em-dash.md',
+] as const;
+
+export interface CoreRuleFileInspection {
+  path: typeof CORE_RULE_RELATIVE_PATHS[number];
+  state: 'missing' | 'unchanged' | 'modified';
+  size: number | null;
+  checksum: string | null;
+}
+
+const CORE_RULE_FILES = [
+  { path: CORE_RULE_RELATIVE_PATHS[0], content: CHARACTER_COUNT_RULE_CONTENT },
+  { path: CORE_RULE_RELATIVE_PATHS[1], content: NO_EM_DASH_RULE_CONTENT },
+] as const;
+
+/** Inspect the two generated core rules without returning or printing their contents. */
+export async function inspectCoreRuleFiles(targetDir: string): Promise<CoreRuleFileInspection[]> {
+  const inspections: CoreRuleFileInspection[] = [];
+
+  for (const rule of CORE_RULE_FILES) {
+    const rulePath = path.join(targetDir, ...rule.path.split('/'));
+    let stats: fsSync.Stats;
+    try {
+      stats = fsSync.lstatSync(rulePath);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+        inspections.push({ path: rule.path, state: 'missing', size: null, checksum: null });
+        continue;
+      }
+      throw new InstallRulesError(`Could not inspect core rule at ${rule.path}`, 'UNKNOWN', error as Error);
+    }
+
+    if (!stats.isFile() || stats.isSymbolicLink()) {
+      throw new InstallRulesError(`Refusing to inspect non-regular core rule at ${rule.path}`, 'CONFLICT');
+    }
+
+    let existingBytes: Buffer;
+    try {
+      existingBytes = await fs.readFile(rulePath);
+    } catch (error) {
+      throw new InstallRulesError(`Could not inspect core rule at ${rule.path}`, 'UNKNOWN', error as Error);
+    }
+
+    inspections.push({
+      path: rule.path,
+      state: existingBytes.equals(Buffer.from(rule.content, 'utf-8')) ? 'unchanged' : 'modified',
+      size: existingBytes.length,
+      checksum: createHash('sha256').update(existingBytes).digest('hex'),
+    });
+  }
+
+  return inspections;
+}
 
 /**
  * ASCII-only-in-code rule content.
@@ -327,6 +384,8 @@ async function writeFileSafe(
 ): Promise<void> {
   const backupPath = `${filePath}.backup`;
   let backupCreated = false;
+  let writeStarted = false;
+  let cleanupFailed = false;
 
   try {
     // Create backup if file exists
@@ -339,6 +398,7 @@ async function writeFileSafe(
     }
 
     // Write the file
+    writeStarted = true;
     await fs.writeFile(filePath, content, 'utf-8');
 
     // Remove backup on success
@@ -359,26 +419,33 @@ async function writeFileSafe(
           console.log(chalk.yellow('Rolled back changes from backup'));
         }
       } catch (rollbackError) {
+        cleanupFailed = true;
         console.error(chalk.red('Failed to rollback changes'), rollbackError);
+      }
+    } else if (writeStarted && fsSync.existsSync(filePath)) {
+      try {
+        await fs.unlink(filePath);
+      } catch {
+        cleanupFailed = true;
       }
     }
 
     // Throw appropriate error
     if (error.code === 'EACCES' || error.code === 'EPERM') {
       throw new InstallRulesError(
-        `Permission denied: Cannot write to ${filePath}`,
+        `Permission denied: Cannot write to ${filePath}${cleanupFailed ? '; recovery cleanup also failed' : ''}`,
         'PERMISSION_DENIED',
         error
       );
     } else if (error.code === 'ENOSPC') {
       throw new InstallRulesError(
-        `Disk full: Cannot write to ${filePath}`,
+        `Disk full: Cannot write to ${filePath}${cleanupFailed ? '; recovery cleanup also failed' : ''}`,
         'DISK_FULL',
         error
       );
     } else {
       throw new InstallRulesError(
-        `Failed to write file ${filePath}: ${error.message}`,
+        `Failed to write file ${filePath}: ${error.message}${cleanupFailed ? '; recovery cleanup also failed' : ''}`,
         'UNKNOWN',
         error
       );
@@ -434,7 +501,7 @@ export async function installCharacterCountRule(
       const existingContent = await fs.readFile(rulePath, 'utf-8');
 
       // Check if content is identical
-      if (existingContent.trim() === CHARACTER_COUNT_RULE_CONTENT.trim()) {
+      if (existingContent === CHARACTER_COUNT_RULE_CONTENT) {
         if (verbose) {
           console.log(chalk.gray('ℹ Character count rule is up to date'));
         }
@@ -615,7 +682,7 @@ export async function installEmDashRule(
     if (ruleExists) {
       const existingContent = await fs.readFile(rulePath, 'utf-8');
 
-      if (existingContent.trim() === NO_EM_DASH_RULE_CONTENT.trim()) {
+      if (existingContent === NO_EM_DASH_RULE_CONTENT) {
         if (verbose) {
           console.log(chalk.gray('i No-em-dash rule is up to date'));
         }

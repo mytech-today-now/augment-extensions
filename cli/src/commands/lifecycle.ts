@@ -6,7 +6,14 @@ import {
   resolveExtensionsProjectRoot,
   withExtensionsConfigTransaction
 } from '../utils/extensions-config';
-import { installCharacterCountRule, installEmDashRule } from '../utils/install-rules';
+import {
+  inspectCoreRuleFiles,
+  installCharacterCountRule,
+  installEmDashRule,
+  InstallRulesError,
+  type CoreRuleFileInspection,
+  type InstallRulesResult,
+} from '../utils/install-rules';
 import { extractCommandHelp } from '../utils/extractCommandHelp';
 import { selfRemoveCommand } from './self-remove';
 import {
@@ -19,15 +26,18 @@ import {
   inspectAiPromptsArchiveRestore,
   LifecycleArchiveError,
   LifecycleBackupError,
+  LifecycleRepairError,
   listSafeFixes,
   refreshLifecycleArtifact,
   restoreAiPromptsArchive,
   restoreExtensionsConfigFromArtifact,
   restoreLifecycleBackup,
+  validateLifecycleBackup,
   writeLifecycleReportFile,
 } from '../utils/lifecycle';
 import type {
   LifecycleArchive,
+  LifecycleBackup,
   LifecycleFixId,
   LifecycleIssue,
   LifecycleSnapshot,
@@ -38,6 +48,7 @@ interface LifecycleCommandOptions {
   json?: boolean;
   dryRun?: boolean;
   force?: boolean;
+  forceCoreRules?: boolean;
   fix?: string;
   allSafe?: boolean;
   report?: string;
@@ -153,6 +164,13 @@ interface AiPromptsRestoreApproval {
   conflicts: ZipExtractConflict[];
 }
 
+interface CoreRuleRepairPlan {
+  inspection: CoreRuleFileInspection[];
+  modifiedPaths: string[];
+  proceed: boolean;
+  outcome?: 'confirmation-required' | 'cancelled';
+}
+
 async function prepareAiPromptsRestore(
   snapshot: LifecycleSnapshot,
   fixes: LifecycleFixId[],
@@ -209,11 +227,160 @@ async function prepareAiPromptsRestore(
   return { proceed: true, force: true, conflicts };
 }
 
+async function prepareCoreRuleRepair(
+  fixes: LifecycleFixId[],
+  options: LifecycleCommandOptions,
+  promptApi: InteractivePrompt | null
+): Promise<CoreRuleRepairPlan | undefined> {
+  if (!fixes.includes('reinstall-core-rules')) return undefined;
+
+  const inspection = await inspectCoreRuleFiles(projectRoot());
+  const modifiedPaths = inspection
+    .filter((file) => file.state === 'modified')
+    .map((file) => file.path);
+  const plan: CoreRuleRepairPlan = { inspection, modifiedPaths, proceed: true };
+
+  if (modifiedPaths.length === 0 || options.dryRun || options.forceCoreRules) return plan;
+  if (options.json || !promptApi) {
+    return { ...plan, proceed: false, outcome: 'confirmation-required' };
+  }
+
+  const conflictList = modifiedPaths.map((filePath) => `  - ${filePath}`).join('\n');
+  const { confirm } = await promptApi.prompt<{ confirm?: boolean }>([
+    {
+      type: 'confirm',
+      name: 'confirm',
+      message:
+        `Replace ${modifiedPaths.length} edited core rule file(s)? A verified lifecycle backup will be created first.\n` +
+        `${conflictList}\nRule contents are not displayed.`,
+      default: false,
+    },
+  ]);
+
+  return confirm
+    ? plan
+    : { ...plan, proceed: false, outcome: 'cancelled' };
+}
+
+function sameCoreRuleInspection(
+  before: CoreRuleFileInspection[],
+  after: CoreRuleFileInspection[]
+): boolean {
+  return before.length === after.length && before.every((file) => {
+    const current = after.find((candidate) => candidate.path === file.path);
+    return current?.state === file.state && current?.size === file.size && current?.checksum === file.checksum;
+  });
+}
+
+async function validateCoreRuleRecoveryBackup(
+  root: string,
+  backup: LifecycleBackup,
+  plan: CoreRuleRepairPlan
+): Promise<void> {
+  const currentInspection = await inspectCoreRuleFiles(root);
+  const backupPath = path.relative(root, backup.path);
+  if (!sameCoreRuleInspection(plan.inspection, currentInspection)) {
+    throw new LifecycleRepairError(
+      `A core rule changed during confirmation. No core rule was replaced. Review the files and retry; the lifecycle backup is at ${backupPath}.`
+    );
+  }
+
+  const existingPaths = plan.inspection
+    .filter((file) => file.state !== 'missing')
+    .map((file) => path.join(...file.path.split('/')));
+  const validatedBackup = validateLifecycleBackup(root, backup, existingPaths);
+
+  for (const inspection of plan.inspection) {
+    if (inspection.state === 'missing') continue;
+    const relativePath = path.join(...inspection.path.split('/'));
+    const entry = validatedBackup.files.find((file) => path.normalize(file.path) === path.normalize(relativePath));
+    if (!entry || entry.size !== inspection.size || entry.checksum !== inspection.checksum) {
+      throw new LifecycleRepairError(
+        `The lifecycle backup does not match the inspected core rule at ${inspection.path}. No core rule was replaced; inspect ${backupPath} and retry.`
+      );
+    }
+  }
+}
+
+async function compensateCoreRuleInstallFailure(
+  root: string,
+  backup: LifecycleBackup,
+  plan: CoreRuleRepairPlan,
+  attemptedPaths: Set<string>
+): Promise<string[]> {
+  const failures: string[] = [];
+  const previouslyExistingAttemptedPaths = plan.inspection
+    .filter((file) => file.state !== 'missing' && attemptedPaths.has(file.path))
+    .map((file) => path.join(...file.path.split('/')));
+
+  if (previouslyExistingAttemptedPaths.length > 0) {
+    try {
+      restoreLifecycleBackup(root, backup, { paths: previouslyExistingAttemptedPaths });
+    } catch (error) {
+      failures.push(error instanceof Error ? error.message : 'Lifecycle backup restoration failed.');
+    }
+  }
+
+  let currentInspection: CoreRuleFileInspection[];
+  try {
+    currentInspection = await inspectCoreRuleFiles(root);
+  } catch {
+    return [...failures, 'Could not verify the core rule files after compensation.'];
+  }
+
+  for (const file of plan.inspection) {
+    if (file.state !== 'missing' || !attemptedPaths.has(file.path)) continue;
+    const current = currentInspection.find((candidate) => candidate.path === file.path);
+    if (!current || current.state === 'missing') continue;
+    if (current.state !== 'unchanged') {
+      failures.push(`${file.path} contains bytes that were preserved for manual review`);
+      continue;
+    }
+
+    const targetPath = path.join(root, ...file.path.split('/'));
+    try {
+      const stats = fs.lstatSync(targetPath);
+      if (!stats.isFile() || stats.isSymbolicLink()) {
+        failures.push(`${file.path} is no longer a regular file`);
+        continue;
+      }
+      fs.unlinkSync(targetPath);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+        failures.push(`${file.path} could not be removed`);
+      }
+    }
+  }
+
+  try {
+    currentInspection = await inspectCoreRuleFiles(root);
+  } catch {
+    return [...failures, 'Could not verify the core rule files after compensation.'];
+  }
+
+  for (const file of plan.inspection) {
+    const current = currentInspection.find((candidate) => candidate.path === file.path);
+    if (!current) {
+      failures.push(`${file.path} could not be verified after compensation`);
+      continue;
+    }
+    const matchesPreRepairState = sameCoreRuleInspection([file], [current]);
+    if (matchesPreRepairState) continue;
+    failures.push(attemptedPaths.has(file.path)
+      ? `${file.path} was not restored to its pre-repair bytes`
+      : `${file.path} changed during repair and was preserved for manual review`);
+  }
+
+  return failures;
+}
+
 async function applyRepairFix(
   fix: LifecycleFixId,
   snapshot: LifecycleSnapshot,
   options: LifecycleCommandOptions,
-  restoreApproval?: AiPromptsRestoreApproval
+  restoreApproval?: AiPromptsRestoreApproval,
+  backup?: LifecycleBackup,
+  coreRulePlan?: CoreRuleRepairPlan
 ): Promise<LifecycleArchive | undefined> {
   const root = projectRoot();
 
@@ -267,22 +434,77 @@ async function applyRepairFix(
       return restored.preRestoreArchive;
     }
     case 'reinstall-core-rules': {
-      const results = await Promise.all([
-        installCharacterCountRule({
-          targetDir: root,
-          force: true,
-          verbose: false,
-        }),
-        installEmDashRule({
-          targetDir: root,
-          force: true,
-          verbose: false,
-        }),
-      ]);
+      if (!backup || !coreRulePlan) {
+        throw new LifecycleRepairError('Core-rule repair is missing its preflight or verified lifecycle backup.');
+      }
+      const currentInspection = await inspectCoreRuleFiles(root);
+      if (!sameCoreRuleInspection(coreRulePlan.inspection, currentInspection)) {
+        throw new LifecycleRepairError(
+          `A core rule changed after backup validation. No core rule was replaced; inspect ${path.relative(root, backup.path)} and retry.`
+        );
+      }
 
-      const failed = results.find((result) => !result.success);
-      if (failed) {
-        throw new Error(failed.error || 'Failed to reinstall core rules.');
+      const attemptedPaths = new Set<string>();
+      const installationOrder = [...coreRulePlan.inspection].sort((first, second) => (
+        Number(first.state === 'missing') - Number(second.state === 'missing')
+      ));
+      for (const file of installationOrder) {
+        const currentInspection = await inspectCoreRuleFiles(root);
+        const currentFile = currentInspection.find((candidate) => candidate.path === file.path);
+        if (!currentFile || !sameCoreRuleInspection([file], [currentFile])) {
+          const compensationFailures = await compensateCoreRuleInstallFailure(
+            root,
+            backup,
+            coreRulePlan,
+            attemptedPaths
+          );
+          const backupPath = path.relative(root, backup.path).replace(/\\/g, '/');
+          const details = compensationFailures.length > 0
+            ? ` Compensation needs review for ${compensationFailures.join('; ')}.`
+            : attemptedPaths.size > 0
+              ? ' Previously installed rule files were restored.'
+              : ' No core rule was replaced.';
+          throw new LifecycleRepairError(
+            `Core rule ${file.path} changed before its installation and was left untouched.${details} ` +
+              `Lifecycle backup: ${backupPath}.`
+          );
+        }
+
+        attemptedPaths.add(file.path);
+        const installer = file.path.endsWith('character-count-management.md')
+          ? installCharacterCountRule
+          : installEmDashRule;
+        let result: InstallRulesResult;
+        try {
+          result = await installer({
+            targetDir: root,
+            force: true,
+            verbose: false,
+          });
+        } catch {
+          result = { success: false, created: false, skipped: false };
+        }
+
+        if (!result.success) {
+          const compensationFailures = await compensateCoreRuleInstallFailure(
+            root,
+            backup,
+            coreRulePlan,
+            attemptedPaths
+          );
+          const backupPath = path.relative(root, backup.path).replace(/\\/g, '/');
+          const failedPath = file.path;
+          if (compensationFailures.length > 0) {
+            throw new LifecycleRepairError(
+              `Core-rule installation failed at ${failedPath}; compensation is incomplete for ` +
+                `${compensationFailures.join('; ')}. Retained lifecycle backup: ${backupPath}.`
+            );
+          }
+          throw new LifecycleRepairError(
+            `Core-rule installation failed at ${failedPath}; attempted rule files were restored to their ` +
+              `pre-repair state from ${backupPath}.`
+          );
+        }
       }
       return undefined;
     }
@@ -363,6 +585,17 @@ async function runStatus(options: LifecycleCommandOptions): Promise<void> {
 }
 
 async function runRepair(options: LifecycleCommandOptions, promptApi: InteractivePrompt | null): Promise<void> {
+  if (options.forceCoreRules && !options.fix && !options.allSafe) {
+    const message = '--force-core-rules requires --fix reinstall-core-rules or an explicit --all-safe selection.';
+    if (options.json) {
+      console.log(JSON.stringify({ status: 'invalid_options', message }, null, 2));
+    } else {
+      console.error(chalk.red(message));
+    }
+    process.exitCode = 1;
+    return;
+  }
+
   let snapshot = buildLifecycleSnapshot(projectRoot(), { persist: false });
   const fixes = await chooseFixes(snapshot, options, promptApi);
 
@@ -377,11 +610,41 @@ async function runRepair(options: LifecycleCommandOptions, promptApi: Interactiv
   }
 
   const restoreApproval = await prepareAiPromptsRestore(snapshot, fixes, options, promptApi);
+  const coreRulePlan = await prepareCoreRuleRepair(fixes, options, promptApi);
 
   if (options.dryRun) {
+    if (options.json) {
+      console.log(JSON.stringify({
+        status: 'dry-run',
+        fixes,
+        aiPromptsConflicts: restoreApproval?.conflicts.map((conflict) => ({
+          path: conflict.path,
+          replaceable: conflict.replaceable,
+          reason: conflict.reason,
+        })),
+        coreRules: coreRulePlan
+          ? {
+              files: coreRulePlan.inspection.map(({ path: rulePath, state }) => ({ path: rulePath, state })),
+              editedPaths: coreRulePlan.modifiedPaths,
+              requiresApproval: coreRulePlan.modifiedPaths.length > 0 && !options.forceCoreRules,
+            }
+          : undefined,
+      }, null, 2));
+      return;
+    }
+
     console.log(chalk.blue('\nDry run repair plan\n'));
     for (const fix of fixes) {
       console.log(chalk.gray(`  - ${fix}`));
+    }
+    if (coreRulePlan) {
+      console.log(chalk.gray('  core rule files:'));
+      for (const file of coreRulePlan.inspection) {
+        console.log(chalk.gray(`    - ${file.path} (${file.state})`));
+      }
+      if (coreRulePlan.modifiedPaths.length > 0) {
+        console.log(chalk.gray('    edited files require confirmation or --force-core-rules'));
+      }
     }
     if (restoreApproval) {
       if (restoreApproval.conflicts.length === 0) {
@@ -401,12 +664,40 @@ async function runRepair(options: LifecycleCommandOptions, promptApi: Interactiv
     return;
   }
 
+  if (coreRulePlan && !coreRulePlan.proceed) {
+    const required = coreRulePlan.outcome === 'confirmation-required';
+    const message = required
+      ? `Edited core rule files need confirmation before replacement. No project files were changed. ` +
+        `Confirm interactively or use --force-core-rules with --fix reinstall-core-rules.`
+      : 'Core-rule replacement was cancelled. No project files were changed.';
+    if (options.json) {
+      console.log(JSON.stringify({
+        ...exportLifecycleReport(snapshot),
+        repair: {
+          status: required ? 'confirmation_required' : 'cancelled',
+          fix: 'reinstall-core-rules',
+          changed: false,
+          conflicts: coreRulePlan.modifiedPaths,
+          backup: null,
+          message,
+        },
+      }, null, 2));
+    } else {
+      console.log(chalk.yellow(`${message}\nEdited paths: ${coreRulePlan.modifiedPaths.join(', ')}`));
+    }
+    if (required) process.exitCode = 1;
+    return;
+  }
+
   snapshot = buildLifecycleSnapshot(projectRoot());
   const backup = createLifecycleBackup(projectRoot(), 'lifecycle repair');
+  if (coreRulePlan) {
+    await validateCoreRuleRecoveryBackup(projectRoot(), backup, coreRulePlan);
+  }
   const archives: LifecycleArchive[] = [];
 
   for (const fix of fixes) {
-    const createdArchive = await applyRepairFix(fix, snapshot, options, restoreApproval);
+    const createdArchive = await applyRepairFix(fix, snapshot, options, restoreApproval, backup, coreRulePlan);
     if (createdArchive) {
       archives.push(createdArchive);
     }
@@ -419,11 +710,50 @@ async function runRepair(options: LifecycleCommandOptions, promptApi: Interactiv
   });
 
   if (options.json) {
-    console.log(JSON.stringify(exportLifecycleReport(updatedSnapshot), null, 2));
+    const report = exportLifecycleReport(updatedSnapshot);
+    if (coreRulePlan) {
+      const coreRuleBackupFiles = backup.files
+        .filter((entry) => coreRulePlan.inspection.some((file) => (
+          path.normalize(entry.path) === path.normalize(path.join(...file.path.split('/')))
+        )))
+        .map((entry) => entry.path.replace(/\\/g, '/'));
+      console.log(JSON.stringify({
+        ...report,
+        repair: {
+          status: 'succeeded',
+          fixes,
+          recovery: {
+            backupId: backup.id,
+            backupPath: path.relative(projectRoot(), backup.path).replace(/\\/g, '/'),
+            verified: true,
+            coreRuleFiles: coreRuleBackupFiles,
+          },
+          coreRules: {
+            replaced: coreRulePlan.modifiedPaths,
+            installed: coreRulePlan.inspection
+              .filter((file) => file.state === 'missing')
+              .map((file) => file.path),
+            unchanged: coreRulePlan.inspection
+              .filter((file) => file.state === 'unchanged')
+              .map((file) => file.path),
+          },
+        },
+      }, null, 2));
+    } else {
+      console.log(JSON.stringify(report, null, 2));
+    }
     return;
   }
 
   console.log(chalk.green('\nRepair complete.\n'));
+  if (coreRulePlan) {
+    console.log(chalk.gray(
+      `Core-rule recovery backup: ${path.relative(projectRoot(), backup.path).replace(/\\/g, '/')}`
+    ));
+    if (coreRulePlan.modifiedPaths.length > 0) {
+      console.log(chalk.gray(`Replaced edited core rules: ${coreRulePlan.modifiedPaths.join(', ')}`));
+    }
+  }
   printSnapshot(updatedSnapshot);
 }
 
@@ -637,7 +967,12 @@ export async function lifecycleCommand(
         return;
     }
   } catch (error) {
-    if (!(error instanceof LifecycleArchiveError) && !(error instanceof LifecycleBackupError)) {
+    if (
+      !(error instanceof LifecycleArchiveError) &&
+      !(error instanceof LifecycleBackupError) &&
+      !(error instanceof LifecycleRepairError) &&
+      !(error instanceof InstallRulesError)
+    ) {
       throw error;
     }
 

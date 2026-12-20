@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-20T23:10:18.979Z",
+  "lastUpdated": "2026-12-20T23:56:39.742Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -3534,7 +3534,8 @@
       "path": "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/proposal.md",
       "status": "archived",
       "relatedTasks": [
-        "bd-kigl"
+        "bd-kigl",
+        "bd-6ie6"
       ],
       "relatedRules": [
         "coordination-system.md",
@@ -3554,7 +3555,21 @@
         "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/specs/lifecycle-backup-restoration/spec.md",
         "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/design.md",
         "openspec/changes/archive/2026-12-14-issue-02-lifecycle-backup-restore-confinement/tasks.md",
-        "openspec/specs/lifecycle-backup-restoration/spec.md"
+        "openspec/specs/lifecycle-backup-restoration/spec.md",
+        "cli/src/utils/install-rules.ts",
+        "cli/src/cli.ts",
+        "cli/src/__tests__/cli.test.ts",
+        "docs/LIFECYCLE.md",
+        "tests/unit/utils/install-rules.integration.test.ts",
+        "tests/unit/utils/install-rules.test.ts",
+        "openspec/specs/lifecycle-core-rule-repair/spec.md",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/.openspec.yaml",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/README.md",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/proposal.md",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/design.md",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/tasks.md",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/specs/lifecycle-backup-restoration/spec.md",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/specs/lifecycle-core-rule-repair/spec.md"
       ],
       "dependencies": []
     },
@@ -4293,6 +4308,42 @@
         "augment-extensions/coding-standards/ansible/examples/secret-reference.yml",
         "openspec/specs/coding-standards/ansible/spec.md"
       ]
+    },
+    "lifecycle-core-rule-repair": {
+      "path": "openspec/specs/lifecycle-core-rule-repair/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-6ie6"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/lifecycle.ts",
+        "cli/src/utils/install-rules.ts",
+        "cli/src/utils/lifecycle.ts",
+        "cli/src/cli.ts",
+        "cli/src/__tests__/cli.test.ts",
+        "docs/LIFECYCLE.md",
+        "tests/unit/commands/lifecycle.test.ts",
+        "tests/unit/utils/install-rules.integration.test.ts",
+        "tests/unit/utils/install-rules.test.ts",
+        "tests/unit/utils/lifecycle.test.ts",
+        "openspec/specs/lifecycle-backup-restoration/spec.md",
+        "openspec/specs/lifecycle-core-rule-repair/spec.md",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/.openspec.yaml",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/README.md",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/proposal.md",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/design.md",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/tasks.md",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/specs/lifecycle-backup-restoration/spec.md",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/specs/lifecycle-core-rule-repair/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -11005,6 +11056,44 @@
         "openspec/specs/coding-standards/ansible/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-6ie6": {
+      "title": "Core-rule repair forces replacement of project-maintained rule files",
+      "status": "closed",
+      "relatedSpecs": [
+        "lifecycle-core-rule-repair",
+        "lifecycle-backup-restoration"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/lifecycle.ts",
+        "cli/src/utils/install-rules.ts",
+        "cli/src/utils/lifecycle.ts",
+        "cli/src/cli.ts",
+        "cli/src/__tests__/cli.test.ts",
+        "docs/LIFECYCLE.md",
+        "tests/unit/commands/lifecycle.test.ts",
+        "tests/unit/utils/install-rules.integration.test.ts",
+        "tests/unit/utils/install-rules.test.ts",
+        "tests/unit/utils/lifecycle.test.ts",
+        "openspec/specs/lifecycle-backup-restoration/spec.md",
+        "openspec/specs/lifecycle-core-rule-repair/spec.md",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/.openspec.yaml",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/README.md",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/proposal.md",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/design.md",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/tasks.md",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/specs/lifecycle-backup-restoration/spec.md",
+        "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/specs/lifecycle-core-rule-repair/spec.md"
+      ],
+      "dependencies": [],
+      "priority": "high"
     }
   },
   "rules": {
@@ -13860,7 +13949,8 @@
         "bd-wemn",
         "bd-4stf",
         "bd-8aex",
-        "bd-2w67"
+        "bd-2w67",
+        "bd-6ie6"
       ],
       "governedBy": [
         "workflows/decision-layer",
@@ -13875,7 +13965,9 @@
         "mcp-config-integrity",
         "beads-init-readiness",
         "cross-platform/mirror-hook",
-        "issue-05-ai-prompts-restore-protection"
+        "issue-05-ai-prompts-restore-protection",
+        "lifecycle-core-rule-repair",
+        "lifecycle-backup-restoration"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -14321,7 +14413,8 @@
         "bd-zrc1",
         "bd-vtpr",
         "bd-e7uq",
-        "bd-mq37"
+        "bd-mq37",
+        "bd-6ie6"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14407,7 +14500,8 @@
         "coding-standards/scala",
         "coding-standards/svelte",
         "domain-rules/mongodb",
-        "coding-standards/haskell"
+        "coding-standards/haskell",
+        "lifecycle-core-rule-repair"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -15095,7 +15189,8 @@
         "bd-zrc1",
         "bd-vtpr",
         "bd-e7uq",
-        "bd-mq37"
+        "bd-mq37",
+        "bd-6ie6"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -15173,7 +15268,8 @@
         "coding-standards/scala",
         "coding-standards/svelte",
         "domain-rules/mongodb",
-        "coding-standards/haskell"
+        "coding-standards/haskell",
+        "lifecycle-core-rule-repair"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -19094,7 +19190,8 @@
         "bd-kigl",
         "bd-scel",
         "bd-qftj",
-        "bd-2w67"
+        "bd-2w67",
+        "bd-6ie6"
       ],
       "governedBy": [
         "rename-modules-folder",
@@ -19105,7 +19202,8 @@
         "lifecycle-backup-restoration",
         "issue-03-lifecycle-output-confinement",
         "issue-04-lifecycle-backup-restore-transaction",
-        "issue-05-ai-prompts-restore-protection"
+        "issue-05-ai-prompts-restore-protection",
+        "lifecycle-core-rule-repair"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -19139,7 +19237,8 @@
         "bd-kigl",
         "bd-scel",
         "bd-qftj",
-        "bd-2w67"
+        "bd-2w67",
+        "bd-6ie6"
       ],
       "governedBy": [
         "archive-restoration",
@@ -19147,7 +19246,8 @@
         "lifecycle-backup-restoration",
         "issue-03-lifecycle-output-confinement",
         "issue-04-lifecycle-backup-restore-transaction",
-        "issue-05-ai-prompts-restore-protection"
+        "issue-05-ai-prompts-restore-protection",
+        "lifecycle-core-rule-repair"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -21298,13 +21398,18 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-4kul",
-        "bd-8aex"
+        "bd-8aex",
+        "bd-6ie6"
       ],
       "governedBy": [
-        "mcp-config-integrity"
+        "mcp-config-integrity",
+        "lifecycle-core-rule-repair",
+        "lifecycle-backup-restoration"
       ],
       "rulesApplied": [
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "coordination-system.md",
+        "module-development.md"
       ]
     },
     "ai-prompts/gcs.md": {
@@ -27952,7 +28057,8 @@
         "bd-l83a",
         "bd-a984",
         "bd-kigl",
-        "bd-2w67"
+        "bd-2w67",
+        "bd-6ie6"
       ],
       "governedBy": [
         "rename-modules-folder",
@@ -27960,11 +28066,14 @@
         "extensions-config-persistence",
         "lifecycle-archive",
         "lifecycle-backup-restoration",
-        "issue-05-ai-prompts-restore-protection"
+        "issue-05-ai-prompts-restore-protection",
+        "lifecycle-core-rule-repair"
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "coordination-system.md",
+        "module-development.md"
       ]
     },
     "cli/src/commands/self-remove.ts": {
@@ -28358,16 +28467,20 @@
       "modifiedBy": [
         "bd-a984",
         "bd-kigl",
-        "bd-2w67"
+        "bd-2w67",
+        "bd-6ie6"
       ],
       "governedBy": [
         "lifecycle-archive",
         "lifecycle-backup-restoration",
-        "issue-05-ai-prompts-restore-protection"
+        "issue-05-ai-prompts-restore-protection",
+        "lifecycle-core-rule-repair"
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "coordination-system.md",
+        "module-development.md"
       ]
     },
     "openspec/changes/archive/2026-12-13-lifecycle-archive-root-containment/.openspec.yaml": {
@@ -28729,14 +28842,18 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-a984",
-        "bd-2w67"
+        "bd-2w67",
+        "bd-6ie6"
       ],
       "governedBy": [
-        "issue-05-ai-prompts-restore-protection"
+        "issue-05-ai-prompts-restore-protection",
+        "lifecycle-core-rule-repair",
+        "lifecycle-backup-restoration"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     },
     "openspec/changes/archive/2026-12-13-lifecycle-zip-streaming/.openspec.yaml": {
@@ -29819,13 +29936,15 @@
       "createdBy": "bd-kigl",
       "modifiedBy": [
         "bd-scel",
-        "bd-qftj"
+        "bd-qftj",
+        "bd-6ie6"
       ],
       "governedBy": [
         "harmonize-workflows",
         "lifecycle-backup-restoration",
         "issue-03-lifecycle-output-confinement",
-        "issue-04-lifecycle-backup-restore-transaction"
+        "issue-04-lifecycle-backup-restore-transaction",
+        "lifecycle-core-rule-repair"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -34763,6 +34882,154 @@
         "no-em-dash.md",
         "character-count-management.md",
         "coordination-system.md"
+      ]
+    },
+    "cli/src/utils/install-rules.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-6ie6"
+      ],
+      "governedBy": [
+        "lifecycle-core-rule-repair",
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "tests/unit/utils/install-rules.integration.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-6ie6"
+      ],
+      "governedBy": [
+        "lifecycle-core-rule-repair",
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "tests/unit/utils/install-rules.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-6ie6"
+      ],
+      "governedBy": [
+        "lifecycle-core-rule-repair",
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/.openspec.yaml": {
+      "createdBy": "bd-6ie6",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-core-rule-repair",
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/README.md": {
+      "createdBy": "bd-6ie6",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-core-rule-repair",
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/proposal.md": {
+      "createdBy": "bd-6ie6",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-core-rule-repair",
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/design.md": {
+      "createdBy": "bd-6ie6",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-core-rule-repair",
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/tasks.md": {
+      "createdBy": "bd-6ie6",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-core-rule-repair",
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/specs/lifecycle-backup-restoration/spec.md": {
+      "createdBy": "bd-6ie6",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-core-rule-repair",
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/specs/lifecycle-core-rule-repair/spec.md": {
+      "createdBy": "bd-6ie6",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-core-rule-repair",
+        "lifecycle-backup-restoration"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/specs/lifecycle-core-rule-repair/spec.md": {
+      "createdBy": "bd-6ie6",
+      "modifiedBy": [],
+      "governedBy": [
+        "lifecycle-core-rule-repair"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
       ]
     }
   }

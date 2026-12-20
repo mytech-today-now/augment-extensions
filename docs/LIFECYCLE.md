@@ -84,14 +84,16 @@ The repair flow can apply these safe fixes when they are relevant:
 
 When `restore-ai-prompts-directory` is selected, `augx lifecycle repair --dry-run` lists every conflicting prompt path without changing project files. Replacing existing files requires interactive confirmation, or `--force` in noninteractive use. Before replacement, repair creates and checksums a timestamped archive of the current `ai-prompts` tree. Files not present in the selected archive remain untouched. Structural file/directory conflicts are reported and cannot be forced.
 
+When `reinstall-core-rules` is selected, repair compares the character-count and no-em-dash rule files byte-for-byte with their generated content. Missing rules are installed and unchanged generated rules are retained without a prompt. Edited rules are listed by path without printing their contents. Interactive use asks before replacing them; JSON and other noninteractive use require `--force-core-rules` together with `--fix reinstall-core-rules`. Generic `--force` does not approve edited core rules or select additional fixes. Before any replacement, repair records and verifies the existing core rule files in a lifecycle backup. The result reports its backup path, and `augx lifecycle rollback --force` restores the pre-repair bytes.
+
 ## Recovery Flow
 
 Recommended recovery sequence:
 
 1. Run `augx lifecycle status`.
 2. Export a report with `augx lifecycle report`.
-3. Preview prompt restoration conflicts with `augx lifecycle repair --fix restore-ai-prompts-directory --dry-run`.
-4. Run repair interactively to confirm replacement, or pass `--force` for noninteractive replacement.
+3. Preview prompt restoration conflicts with `augx lifecycle repair --fix restore-ai-prompts-directory --dry-run` and inspect core rule states with `augx lifecycle repair --fix reinstall-core-rules --dry-run`.
+4. Run repair interactively to confirm replacement. For noninteractive replacement of edited core rules, pass `--force-core-rules` with `--fix reinstall-core-rules`; `--force` remains available for prompt archive conflicts.
 5. If repair fails, run `augx lifecycle rollback`.
 6. If uninstall is desired, run `augx lifecycle uninstall`.
 

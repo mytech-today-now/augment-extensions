@@ -8,6 +8,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 
 ## Specifications
 
+### [Ansible Coding Standards](./ansible/spec.md)
+- **Module**: `augment-extensions/coding-standards/ansible/`
+- **Canonical ID**: `coding-standards/ansible`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic Ansible automation guidance for playbooks, roles, variables, inventory targeting, safe execution, secrets, validation, and maintenance.
+- **Baseline policy**: The consuming project's supported Ansible Core and Python versions, collections, platforms, inventory, execution environment, security policy, and deployment process remain authoritative.
+- **Examples**: Static `ansible.builtin` examples with a role interface, handler, representative inventory, failure handling, and external secret reference. No real hosts or credentials are included.
+
 ### [F# Coding Standards](./fsharp/spec.md)
 - **Module**: `augment-extensions/coding-standards/fsharp/`
 - **Canonical ID**: `coding-standards/fsharp`

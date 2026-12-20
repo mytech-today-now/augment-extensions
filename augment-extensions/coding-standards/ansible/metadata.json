@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "name": "ansible-standards",
+  "displayName": "Ansible Coding Standards",
+  "description": "Project-agnostic Ansible automation guidance for playbooks, roles, variables, safe execution, secrets, validation, and maintenance.",
+  "type": "coding-standards",
+  "tags": [
+    "ansible",
+    "ansible-core",
+    "ansible core",
+    "ansible-standards",
+    "ansible coding standards",
+    "ansible playbooks",
+    "ansible roles",
+    "ansible inventory",
+    "ansible automation",
+    "configuration management",
+    "yaml automation",
+    "infrastructure automation",
+    "ansible collections",
+    "ansible vault"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 47877,
+  "lastUpdated": "2026-12-20",
+  "files": {
+    "rules": [
+      "01-yaml-playbooks-and-compatibility.md",
+      "02-content-structure-and-roles.md",
+      "03-variables-and-control-flow.md",
+      "04-idempotency-and-command-tasks.md",
+      "05-targeting-execution-and-recovery.md",
+      "06-secrets-security-and-provenance.md",
+      "07-validation-debugging-and-maintenance.md"
+    ],
+    "examples": [
+      "README.md",
+      "inventory.ini",
+      "group_vars/example_managed_nodes.yml",
+      "site.yml",
+      "roles/service_config/defaults/main.yml",
+      "roles/service_config/tasks/main.yml",
+      "roles/service_config/handlers/main.yml",
+      "roles/service_config/templates/service.conf.j2",
+      "failure-handling.yml",
+      "secret-reference.yml"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "sources.md"
+    ]
+  }
+}

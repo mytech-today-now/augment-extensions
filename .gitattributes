@@ -42,3 +42,4 @@ skills/**/*.md text eol=lf
 augment-extensions/coding-standards/terraform/** text eol=lf
 augment-extensions/coding-standards/lean/** text eol=lf
 augment-extensions/coding-standards/haskell/** text eol=lf
+augment-extensions/coding-standards/ansible/** text eol=lf

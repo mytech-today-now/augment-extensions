@@ -1,0 +1,64 @@
+{
+  "name": "ansible-standards",
+  "version": "1.0.0",
+  "displayName": "Ansible Coding Standards",
+  "description": "Project-agnostic Ansible automation guidance for playbooks, roles, variables, safe execution, secrets, validation, and maintenance.",
+  "type": "coding-standards",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "ansible",
+    "ansible-core",
+    "ansible core",
+    "ansible-standards",
+    "ansible coding standards",
+    "ansible playbooks",
+    "ansible roles",
+    "ansible inventory",
+    "ansible automation",
+    "configuration management",
+    "yaml automation",
+    "infrastructure automation",
+    "ansible collections",
+    "ansible vault"
+  ],
+  "files": [
+    "module.json",
+    "metadata.json",
+    "README.md",
+    "CHANGELOG.md",
+    "VERSION",
+    "sources.md",
+    "rules/01-yaml-playbooks-and-compatibility.md",
+    "rules/02-content-structure-and-roles.md",
+    "rules/03-variables-and-control-flow.md",
+    "rules/04-idempotency-and-command-tasks.md",
+    "rules/05-targeting-execution-and-recovery.md",
+    "rules/06-secrets-security-and-provenance.md",
+    "rules/07-validation-debugging-and-maintenance.md",
+    "examples/README.md",
+    "examples/inventory.ini",
+    "examples/group_vars/example_managed_nodes.yml",
+    "examples/site.yml",
+    "examples/roles/service_config/defaults/main.yml",
+    "examples/roles/service_config/tasks/main.yml",
+    "examples/roles/service_config/handlers/main.yml",
+    "examples/roles/service_config/templates/service.conf.j2",
+    "examples/failure-handling.yml",
+    "examples/secret-reference.yml"
+  ],
+  "guiAssets": [
+    "sources.md"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 47877,
+    "priority": "high",
+    "category": "coding-standards",
+    "autoLoad": false
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  }
+}

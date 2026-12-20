@@ -1,0 +1,28 @@
+---
+- name: Illustrate bounded command failure handling
+  hosts: example_managed_nodes
+  gather_facts: false
+  tasks:
+    - name: Run a read-only health probe with explicit recovery
+      block:
+        - name: Check the example service health
+          ansible.builtin.command:
+            argv:
+              - /usr/local/bin/example-healthcheck
+              - --format
+              - json
+          register: example_health_result
+          changed_when: false
+          failed_when: example_health_result.rc not in [0, 2]
+          retries: 3
+          delay: 5
+          until: example_health_result.rc == 0
+      rescue:
+        - name: Report that the probe needs operator review
+          ansible.builtin.debug:
+            msg: "The example health probe did not succeed. Review the approved logs before retrying."
+          failed_when: true
+      always:
+        - name: Record that the recovery path completed
+          ansible.builtin.debug:
+            msg: "The illustrative recovery section has completed."

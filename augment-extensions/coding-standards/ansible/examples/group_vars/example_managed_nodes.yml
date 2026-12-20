@@ -1,0 +1,5 @@
+---
+service_config_name: example-service
+service_config_path: /etc/example-service/service.conf
+service_config_port: 8080
+service_config_bind_address: "127.0.0.1"

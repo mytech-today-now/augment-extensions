@@ -34,6 +34,22 @@ augx show coding-standards/angular
 augx link coding-standards/angular
 ```
 
+### Ansible Coding Standards
+- **Module**: `coding-standards/ansible`
+- **Version**: 1.0.0
+- **Character Count**: ~47,877
+- **Description**: Project-agnostic Ansible automation guidance for playbooks, roles, variables, safe execution, secrets, validation, and maintenance.
+- **Contents**: Seven focused rules, official documentation checked on 2026-12-20, synchronized metadata, and static `ansible.builtin` examples for a role, inventory, failure handling, and secret references.
+
+Search Ansible, ansible-core, ansible-standards, or ansible playbooks in `augx gui`. The generic manager browses sources and examples as text. No playbook or managed host is contacted by browsing or linking.
+
+**Usage**:
+
+```sh
+augx link coding-standards/ansible
+augx show coding-standards/ansible README.md
+```
+
 ### Assembly Coding Standards
 - **Module**: `coding-standards/assembly`
 - **Version**: 1.0.0
@@ -1643,11 +1659,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 89
-- **Coding Standards**: 47
+- **Total Modules**: 91
+- **Coding Standards**: 49
 - **Domain Rules**: 32
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~5665888
+- **Total Character Count**: ~5753135

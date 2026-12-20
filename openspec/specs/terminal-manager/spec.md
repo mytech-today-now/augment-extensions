@@ -59,14 +59,14 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 
 #### Scenario: Browse all discovered coding standards
 
-- **GIVEN** the installed Augx package contains valid manifests for the 47 canonical modules listed in the search scenario
+- **GIVEN** the installed Augx package contains valid manifests for the 49 canonical modules listed in the search scenario
 - **WHEN** a user opens `Browse Coding Standards & Tools`
 - **THEN** the category list contains each canonical module for browsing and linking
 
 #### Scenario: Search and link every requested coding standard
 
-- **GIVEN** the installed Augx package contains all 47 requested module manifests
-- The canonical IDs are `coding-standards/angular`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/haskell`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/lean`, `coding-standards/nodejs`, `coding-standards/nestjs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`, `coding-standards/swift`, `coding-standards/typescript`, and `coding-standards/vue`.
+- **GIVEN** the installed Augx package contains all 49 requested module manifests
+- The canonical IDs are `coding-standards/angular`, `coding-standards/ansible`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/haskell`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/lean`, `coding-standards/nodejs`, `coding-standards/nestjs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`, `coding-standards/swift`, `coding-standards/terraform`, `coding-standards/typescript`, and `coding-standards/vue`.
 - **WHEN** a user searches for each canonical module ID and selects it for linking
 - **THEN** each module is linked under its canonical ID exactly once and unrelated existing links remain intact
 
@@ -267,3 +267,18 @@ The GUI SHALL discover `domain-rules/mongodb` from its manifest, expose its meta
 - **GIVEN** a disposable project has an unrelated linked module and custom settings
 - **WHEN** a user links and later unlinks MongoDB through the GUI, or cancels a management action
 - **THEN** only the MongoDB link changes after confirmation, cancellation writes nothing, and unrelated links and settings remain unchanged
+
+### Requirement: Ansible standards are a canonical static module
+
+The terminal manager SHALL discover the Ansible coding-standards module from its manifest, preserve its canonical identity, search its metadata without matching unrelated standards, and expose declared guidance as static text through the existing browsing and lifecycle flow.
+
+The maintained package and terminal-manager inventories SHALL include each supported canonical coding-standards ID exactly once and remain synchronized with the packaged manifests.
+
+#### Scenario: Search and manage Ansible standards
+
+- **GIVEN** the installed Augx package contains the `coding-standards/ansible` manifest and declared assets
+- **WHEN** a user searches for an Ansible alias, browses module details, and chooses to link or unlink it
+- **THEN** the canonical module appears once with its manifest metadata and README, rules, sources, and examples
+- **AND** content is read as text without executing Ansible code
+- **AND** link, unlink, and cancellation preserve unrelated and pinned project configuration
+- **AND** unrelated Python, Terraform, and general YAML searches do not return the Ansible module

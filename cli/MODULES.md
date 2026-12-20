@@ -37,6 +37,25 @@ augx link <module-name>
 augx link coding-standards/angular
 ```
 
+### Ansible Coding Standards
+- **Module**: `coding-standards/ansible`
+- **Version**: 1.0.0
+- **Character Count**: ~47,877
+- **Description**: Project-agnostic Ansible automation guidance for playbooks, roles, variables, safe execution, secrets, validation, and maintenance.
+- **Contents**:
+  - 01 yaml playbooks and compatibility
+  - 02 content structure and roles
+  - 03 variables and control flow
+  - 04 idempotency and command tasks
+  - 05 targeting execution and recovery
+  - 06 secrets security and provenance
+  - 07 validation debugging and maintenance
+
+**Usage**:
+```bash
+augx link coding-standards/ansible
+```
+
 ### Assembly Coding Standards
 - **Module**: `coding-standards/assembly`
 - **Version**: 1.0.0
@@ -1624,10 +1643,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 90
-- **Coding Standards**: 48
+- **Total Modules**: 91
+- **Coding Standards**: 49
 - **Domain Rules**: 32
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,705,258
+- **Total Character Count**: ~5,753,135

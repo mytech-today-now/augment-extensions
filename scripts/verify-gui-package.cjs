@@ -25,6 +25,7 @@ const seoId = 'domain-rules/seo';
 const pythonId = 'coding-standards/python';
 const pythonMlAiId = 'coding-standards/python-ml-ai';
 const angularId = 'coding-standards/angular';
+const ansibleId = 'coding-standards/ansible';
 const vueId = 'coding-standards/vue';
 const nodejsId = 'coding-standards/nodejs';
 const nextjsId = 'coding-standards/nextjs';
@@ -42,7 +43,7 @@ const fsharpId = 'coding-standards/fsharp';
 const leanId = 'coding-standards/lean';
 const qsharpId = 'coding-standards/q';
 const haskellId = 'coding-standards/haskell';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, svelteId, scalaId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -50,7 +51,7 @@ const requestedCodingStandards = [
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest', nestjsId,
   'coding-standards/js', 'coding-standards/nodejs', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', leanId, rId, 'coding-standards/react',
-  rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, vueId, nextjsId, assemblyId, graphqlId
+  rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, ansibleId, vueId, nextjsId, assemblyId, graphqlId
 ];
 expected.push(haskellId);
 requestedCodingStandards.push(haskellId);
@@ -431,6 +432,45 @@ async function verify(consumer, packageRoot) {
     assert.strictEqual(discoverModules().filter(module => module.fullName === haskellId).length, 1);
   });
   const haskellAssets = getGuiModuleAssets(haskellModule);
+  const ansibleModule = discoverModules().find(module => module.fullName === ansibleId);
+  check('installed Ansible metadata, inventory, static assets, search separation, and validation survive packaging', () => {
+    assert(ansibleModule, 'Packaged Ansible coding standards module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(ansibleModule.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(ansibleModule.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'ansible-standards');
+    assert.strictEqual(manifest.displayName, 'Ansible Coding Standards');
+    assert.strictEqual(manifest.type, 'coding-standards');
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(metadata.compatibility, { augmentMinVersion: '1.0.0' });
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(ansibleModule.path).sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(ansibleModule.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(ansibleModule.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    for (const file of manifest.files) assert(fs.statSync(path.join(ansibleModule.path, file)).isFile(), 'Unshipped Ansible file: ' + file);
+    assert.deepStrictEqual(manifest.guiAssets, ['sources.md']);
+    assert.deepStrictEqual(getGuiModuleAssets(ansibleModule), manifest.files.filter(file => file === 'README.md' ||
+      file === 'sources.md' || /^(rules|examples)\//.test(file)).sort());
+    assert(command(['validate', ansibleId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', ansibleId, 'README.md', '--format', 'text']).stdout.includes('# Ansible Coding Standards'));
+    assert(command(['show', ansibleId, 'sources.md', '--format', 'text']).stdout.includes('Official Ansible documentation was checked on 2026-12-20'));
+    assert(command(['show', ansibleId, 'examples/roles/service_config/tasks/main.yml', '--format', 'text']).stdout.includes('ansible.builtin.template'));
+    for (const query of ['Ansible', 'ansible-core', 'ansible-standards', 'ansible playbooks', 'ansible roles', ansibleId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + ansibleId), 'Packaged Ansible search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + ansibleId).length - 1, 1, 'Ansible search returned duplicate modules for ' + query);
+    }
+    for (const query of ['Terraform', 'Kubernetes', 'ansible-unrelated-no-match']) {
+      assert(!command(['search', query]).stdout.includes('Module: ' + ansibleId), 'Ansible matched unrelated search ' + query);
+    }
+    assert.strictEqual(discoverModules().filter(module => module.fullName === ansibleId).length, 1);
+  });
+  const ansibleAssets = getGuiModuleAssets(ansibleModule);
   const kotlinModule = discoverModules().find(module => module.fullName === kotlinId);
   check('installed Kotlin metadata, complete inventory, static assets, and validation survive packaging', () => {
     assert(kotlinModule, 'Packaged Kotlin coding standards module was not discovered');
@@ -1425,6 +1465,52 @@ async function verify(consumer, packageRoot) {
   command(['unlink', haskellId]);
   check('repeated installed Haskell CLI unlink restores prior project state', () => {
     assert.deepStrictEqual(read(), haskellBeforeGui);
+  });
+  const ansibleBeforeGui = read();
+  const ansibleGuiLogStart = logs.length;
+  await session([
+    { action: 'browse-modules' }, { moduleId: ansibleId },
+    ...ansibleAssets.map(asset => ({ asset })), { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI browses Ansible README, rules, sources, and examples as static text', () => {
+    const rendered = logs.slice(ansibleGuiLogStart).join('\n');
+    for (const text of ['Manifest name: ansible-standards', '# Ansible Coding Standards',
+      'Official Ansible documentation was checked on 2026-12-20', 'ansible.builtin.template', 'vault_api_token']) {
+      assert(rendered.includes(text), 'Missing packaged Ansible GUI content: ' + text);
+    }
+    assert.deepStrictEqual(read(), ansibleBeforeGui);
+  });
+  let ansibleSearchChoice = false;
+  await session([
+    { action: 'search' }, { searchTerm: 'Ansible' }, { linkNow: true },
+    { selectedModules: [ansibleId] }, { confirm: false }, { action: 'exit' }
+  ], questions => {
+    const checkbox = questions.find(question => question.name === 'selectedModules');
+    if (checkbox) ansibleSearchChoice = checkbox.choices.some(choice => choice.value === ansibleId);
+  });
+  check('installed Ansible GUI search offers its canonical choice and cancellation writes nothing', () => {
+    assert(ansibleSearchChoice);
+    assert.deepStrictEqual(read(), ansibleBeforeGui);
+  });
+  await session([
+    { action: 'search' }, { searchTerm: ansibleId }, { linkNow: true },
+    { selectedModules: [ansibleId] }, { confirm: true },
+    { action: 'browse-modules' }, { moduleId: ansibleId }, { asset: 'README.md' },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI links Ansible once, refreshes linked state, unlinks it, and preserves prior project data', () => {
+    assert(logs.join('\n').includes('Linked version: 1.0.0'));
+    assert.deepStrictEqual(read(), ansibleBeforeGui);
+  });
+  command(['link', ansibleId]);
+  command(['link', ansibleId]);
+  check('repeated installed Ansible CLI linking remains exact-once', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === ansibleId).length, 1);
+  });
+  command(['unlink', ansibleId]);
+  command(['unlink', ansibleId]);
+  check('repeated installed Ansible CLI unlink restores prior project state', () => {
+    assert.deepStrictEqual(read(), ansibleBeforeGui);
   });
   let browsedCodingStandardIds = [];
   await session([

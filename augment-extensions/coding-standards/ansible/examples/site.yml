@@ -1,0 +1,8 @@
+---
+- name: Illustrative service configuration
+  hosts: example_managed_nodes
+  gather_facts: false
+  become: true
+  serial: 1
+  roles:
+    - role: service_config

@@ -1,0 +1,5 @@
+---
+- name: Restart the example service
+  ansible.builtin.service:
+    name: "{{ service_config_name }}"
+    state: restarted

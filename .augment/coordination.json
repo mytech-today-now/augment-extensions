@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-20T07:05:00.000Z",
+  "lastUpdated": "2026-12-20T23:10:18.979Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -4239,6 +4239,60 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "coding-standards/ansible": {
+      "path": "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-f4hl"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/ansible-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/specs/coding-standards/ansible/spec.md",
+        "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/specs/terminal-manager/spec.md",
+        "augment-extensions/coding-standards/ansible/module.json",
+        "augment-extensions/coding-standards/ansible/metadata.json",
+        "augment-extensions/coding-standards/ansible/README.md",
+        "augment-extensions/coding-standards/ansible/CHANGELOG.md",
+        "augment-extensions/coding-standards/ansible/VERSION",
+        "augment-extensions/coding-standards/ansible/sources.md",
+        "augment-extensions/coding-standards/ansible/rules/01-yaml-playbooks-and-compatibility.md",
+        "augment-extensions/coding-standards/ansible/rules/02-content-structure-and-roles.md",
+        "augment-extensions/coding-standards/ansible/rules/03-variables-and-control-flow.md",
+        "augment-extensions/coding-standards/ansible/rules/04-idempotency-and-command-tasks.md",
+        "augment-extensions/coding-standards/ansible/rules/05-targeting-execution-and-recovery.md",
+        "augment-extensions/coding-standards/ansible/rules/06-secrets-security-and-provenance.md",
+        "augment-extensions/coding-standards/ansible/rules/07-validation-debugging-and-maintenance.md",
+        "augment-extensions/coding-standards/ansible/examples/README.md",
+        "augment-extensions/coding-standards/ansible/examples/inventory.ini",
+        "augment-extensions/coding-standards/ansible/examples/group_vars/example_managed_nodes.yml",
+        "augment-extensions/coding-standards/ansible/examples/site.yml",
+        "augment-extensions/coding-standards/ansible/examples/roles/service_config/defaults/main.yml",
+        "augment-extensions/coding-standards/ansible/examples/roles/service_config/tasks/main.yml",
+        "augment-extensions/coding-standards/ansible/examples/roles/service_config/handlers/main.yml",
+        "augment-extensions/coding-standards/ansible/examples/roles/service_config/templates/service.conf.j2",
+        "augment-extensions/coding-standards/ansible/examples/failure-handling.yml",
+        "augment-extensions/coding-standards/ansible/examples/secret-reference.yml",
+        "openspec/specs/coding-standards/ansible/spec.md"
+      ]
     }
   },
   "tasks": {
@@ -10895,6 +10949,62 @@
       ],
       "dependencies": [],
       "lastUpdated": "2026-12-20T07:05:00.000Z"
+    },
+    "bd-f4hl": {
+      "title": "Implement Ansible coding standards module and verify package GUI",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/ansible-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/specs/coding-standards/ansible/spec.md",
+        "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/specs/terminal-manager/spec.md",
+        "augment-extensions/coding-standards/ansible/module.json",
+        "augment-extensions/coding-standards/ansible/metadata.json",
+        "augment-extensions/coding-standards/ansible/README.md",
+        "augment-extensions/coding-standards/ansible/CHANGELOG.md",
+        "augment-extensions/coding-standards/ansible/VERSION",
+        "augment-extensions/coding-standards/ansible/sources.md",
+        "augment-extensions/coding-standards/ansible/rules/01-yaml-playbooks-and-compatibility.md",
+        "augment-extensions/coding-standards/ansible/rules/02-content-structure-and-roles.md",
+        "augment-extensions/coding-standards/ansible/rules/03-variables-and-control-flow.md",
+        "augment-extensions/coding-standards/ansible/rules/04-idempotency-and-command-tasks.md",
+        "augment-extensions/coding-standards/ansible/rules/05-targeting-execution-and-recovery.md",
+        "augment-extensions/coding-standards/ansible/rules/06-secrets-security-and-provenance.md",
+        "augment-extensions/coding-standards/ansible/rules/07-validation-debugging-and-maintenance.md",
+        "augment-extensions/coding-standards/ansible/examples/README.md",
+        "augment-extensions/coding-standards/ansible/examples/inventory.ini",
+        "augment-extensions/coding-standards/ansible/examples/group_vars/example_managed_nodes.yml",
+        "augment-extensions/coding-standards/ansible/examples/site.yml",
+        "augment-extensions/coding-standards/ansible/examples/roles/service_config/defaults/main.yml",
+        "augment-extensions/coding-standards/ansible/examples/roles/service_config/tasks/main.yml",
+        "augment-extensions/coding-standards/ansible/examples/roles/service_config/handlers/main.yml",
+        "augment-extensions/coding-standards/ansible/examples/roles/service_config/templates/service.conf.j2",
+        "augment-extensions/coding-standards/ansible/examples/failure-handling.yml",
+        "augment-extensions/coding-standards/ansible/examples/secret-reference.yml",
+        "openspec/specs/coding-standards/ansible/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -34214,6 +34324,439 @@
       "modifiedBy": [],
       "governedBy": [
         "coding-standards/haskell"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/ansible-module.integration.test.ts": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/module.json": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/metadata.json": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/README.md": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/CHANGELOG.md": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/VERSION": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/sources.md": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/rules/01-yaml-playbooks-and-compatibility.md": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/rules/02-content-structure-and-roles.md": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/rules/03-variables-and-control-flow.md": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/rules/04-idempotency-and-command-tasks.md": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/rules/05-targeting-execution-and-recovery.md": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/rules/06-secrets-security-and-provenance.md": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/rules/07-validation-debugging-and-maintenance.md": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/examples/README.md": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/examples/inventory.ini": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/examples/group_vars/example_managed_nodes.yml": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/examples/site.yml": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/examples/roles/service_config/defaults/main.yml": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/examples/roles/service_config/tasks/main.yml": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/examples/roles/service_config/handlers/main.yml": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/examples/roles/service_config/templates/service.conf.j2": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/examples/failure-handling.yml": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/ansible/examples/secret-reference.yml": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/proposal.md": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/design.md": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/tasks.md": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/specs/coding-standards/ansible/spec.md": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/ansible/spec.md": {
+      "createdBy": "bd-f4hl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/ansible"
       ],
       "rulesApplied": [
         "module-development.md",

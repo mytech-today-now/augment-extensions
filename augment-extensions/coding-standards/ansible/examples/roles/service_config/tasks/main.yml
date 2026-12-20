@@ -1,0 +1,16 @@
+---
+- name: Validate the service configuration port
+  ansible.builtin.assert:
+    that:
+      - service_config_port | int >= 1
+      - service_config_port | int <= 65535
+    fail_msg: "service_config_port must be between 1 and 65535"
+
+- name: Render the service configuration
+  ansible.builtin.template:
+    src: service.conf.j2
+    dest: "{{ service_config_path }}"
+    owner: root
+    group: root
+    mode: "0640"
+  notify: Restart the example service

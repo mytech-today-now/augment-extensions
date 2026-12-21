@@ -33,6 +33,7 @@ The main-branch workflow compares the latest stable GitHub Release source with n
 
 - [Why This Exists](#why-this-exists)
 - [Quickstart](#quickstart)
+  - [macOS install and first run](#macos-install-and-first-run)
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
@@ -88,7 +89,7 @@ The result: rules are authored once in plain Markdown and JSON, versioned per mo
 
 ## Quickstart
 
-Choose the installation guide for the environment running your project tools: [Windows](#windows-install-and-first-run), [Linux](#linux-install-and-first-run), or [WSL](#wsl-install-and-first-run). Keep Node.js, npm, the global Augx install, and your project commands in the same environment. In WSL, Windows npm can create an `augx` shim that cannot find Linux `node`.
+Choose the installation guide for the environment running your project tools: [macOS](#macos-install-and-first-run), [Windows](#windows-install-and-first-run), [Linux](#linux-install-and-first-run), or [WSL](#wsl-install-and-first-run). Keep Node.js, npm, the global Augx install, and your project commands in the same environment. In WSL, Windows npm can create an `augx` shim that cannot find Linux `node`.
 
 Install the CLI globally and link a module:
 
@@ -115,6 +116,54 @@ augx export --target all --dry-run     # preview without writing
 ```
 
 From a clean clone to a working `CLAUDE.md`, `.cursor/rules/augx-coding-standards-typescript.mdc`, and `.windsurf/rules/augx-coding-standards-typescript.md` is four commands.
+
+### macOS install and first run
+
+Use macOS Terminal and install or select a macOS build of Node.js 16 or newer with npm. This is the package's declared Node.js minimum. Keep Node.js, npm, the global Augx install, and project commands in this same macOS environment.
+
+The runtime section below documents CLI support for Linux and Windows, and the current release validation runs on those operating systems. macOS is not listed in the current support or validation matrix, so these steps describe a local install path and do not establish macOS compatibility.
+
+Confirm that Node.js and npm resolve to macOS-native paths and that Node reports the macOS platform:
+
+```bash
+node --version
+npm --version
+node -p "process.platform"  # must print darwin
+command -v node
+command -v npm
+npm config get prefix
+```
+
+The command paths and npm prefix should belong to your macOS installation, such as `/opt/homebrew`, `/usr/local`, or a path under your home directory, not a Windows or WSL environment.
+
+If the global npm prefix is not writable or npm reports a permissions error, use a user-owned prefix instead of `sudo`. For the default macOS zsh shell, add its `bin` directory to `PATH` for this and new Terminal sessions:
+
+```bash
+npm config set prefix "$HOME/.npm-global"
+printf '\nexport PATH="$HOME/.npm-global/bin:$PATH"\n' >> "$HOME/.zprofile"
+source "$HOME/.zprofile"
+npm config get prefix
+```
+
+If you use another shell, add `export PATH="$HOME/.npm-global/bin:$PATH"` to that shell's login startup file and open a new terminal.
+
+Install Augx globally with npm and verify that its command resolves and starts:
+
+```bash
+npm install --global @mytechtoday/augment-extensions
+command -v augx
+augx --version
+augx --help
+```
+
+From the macOS project where you want to use the extensions, initialize Augx and link a relevant module:
+
+```bash
+cd /path/to/your/project
+augx init
+augx link coding-standards/typescript
+augx list --linked
+```
 
 ### Linux install and first run
 

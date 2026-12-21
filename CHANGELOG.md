@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Add archived OpenSpec design, proposal, and task records for the MATLAB module. These records are not included in the npm package.
 - Update repository pre-mortem guidance and software architecture evaluation and testing guidance.
+- Allow GitHub release planning to create its identity commit when package metadata is already synchronized.
 
 ## [3.10.6] - 2026-12-17
 

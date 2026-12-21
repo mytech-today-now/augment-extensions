@@ -78,7 +78,7 @@ The [source list](sources.md) records official references, the date checked, and
 
 ## Character count
 
-The verified recursive character count is 45,837 characters. It includes every file in this module, including both manifests, this README, the version file, changelog, rules, sources, and examples. Both manifests record the same value. LF line endings are pinned for this directory so the count remains stable across Windows checkouts.
+The verified recursive character count is 45,836 characters. It includes every file in this module, including both manifests, this README, the version file, changelog, rules, sources, and examples. Both manifests record the same value. LF line endings are pinned for this directory so the count remains stable across Windows checkouts.
 
 ## Version
 

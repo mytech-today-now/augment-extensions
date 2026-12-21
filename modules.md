@@ -1082,7 +1082,7 @@ augx link domain-rules/database
 ### MongoDB Guidance
 - **Module**: `domain-rules/mongodb`
 - **Version**: 1.0.0
-- **Character Count**: ~45,837
+- **Character Count**: ~45,836
 - **Description**: Project-agnostic MongoDB Server guidance for BSON modeling, schema validation, queries, indexes, concurrency, security, migrations, topology, recovery, and operations.
 - **Contents**:
   - Eight focused rules for BSON and document design, validators, queries, indexes, transactions, concerns, security, topology, backup, recovery, and diagnostics
@@ -1677,4 +1677,4 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~5,794,984
+- **Total Character Count**: ~5,794,983

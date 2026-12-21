@@ -189,7 +189,7 @@ describe('MongoDB domain guidance integration', () => {
     expect(cliCatalog).toBe(generated);
     for (const catalog of [generated, curatedCatalog]) {
       expect(catalog.split('`' + id + '`').length - 1).toBeGreaterThan(0);
-      expect(catalog).toContain('45,837');
+      expect(catalog).toContain('45,836');
     }
     expect(curatedCatalog.split('- **Module**: `' + id + '`').length - 1).toBe(1);
   });

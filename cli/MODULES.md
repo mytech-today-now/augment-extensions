@@ -1236,7 +1236,7 @@ augx link domain-rules/mcp
 ### MongoDB Guidance
 - **Module**: `domain-rules/mongodb`
 - **Version**: 1.0.0
-- **Character Count**: ~45,837
+- **Character Count**: ~45,836
 - **Description**: Project-agnostic MongoDB Server guidance for BSON modeling, schema validation, queries, indexes, concurrency, security, migrations, topology, recovery, and operations.
 - **Contents**:
   - 01 version scope bson and document design
@@ -1670,4 +1670,4 @@ augx link workflows/wordpress-plugin
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,794,984
+- **Total Character Count**: ~5,794,983

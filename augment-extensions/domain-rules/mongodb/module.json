@@ -53,7 +53,7 @@
     "augmentMinVersion": "1.0.0"
   },
   "augment": {
-    "characterCount": 45837,
+    "characterCount": 45836,
     "priority": "high",
     "category": "domain-rules",
     "autoLoad": false

@@ -4153,7 +4153,8 @@
       "path": "openspec/changes/archive/2026-12-19-add-mongodb-domain-rules/proposal.md",
       "status": "archived",
       "relatedTasks": [
-        "bd-e7uq"
+        "bd-e7uq",
+        "bd-10ng"
       ],
       "relatedRules": [
         "module-development.md",
@@ -11094,6 +11095,31 @@
       ],
       "dependencies": [],
       "priority": "high"
+    },
+    "bd-10ng": {
+      "title": "Reconcile MongoDB module character count metadata with verifier",
+      "status": "closed",
+      "relatedSpecs": [
+        "domain-rules/mongodb"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "augment-extensions/domain-rules/mongodb/README.md",
+        "augment-extensions/domain-rules/mongodb/module.json",
+        "augment-extensions/domain-rules/mongodb/metadata.json",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/mongodb-module.integration.test.ts",
+        "modules.md"
+      ],
+      "dependencies": [],
+      "lastUpdated": "2026-12-21T08:09:05.134Z"
     }
   },
   "rules": {
@@ -14414,7 +14440,8 @@
         "bd-vtpr",
         "bd-e7uq",
         "bd-mq37",
-        "bd-6ie6"
+        "bd-6ie6",
+        "bd-10ng"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -15190,7 +15217,8 @@
         "bd-vtpr",
         "bd-e7uq",
         "bd-mq37",
-        "bd-6ie6"
+        "bd-6ie6",
+        "bd-10ng"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16167,7 +16195,8 @@
         "bd-zrc1",
         "bd-vtpr",
         "bd-e7uq",
-        "bd-mq37"
+        "bd-mq37",
+        "bd-10ng"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16274,7 +16303,8 @@
         "bd-zrc1",
         "bd-vtpr",
         "bd-e7uq",
-        "bd-mq37"
+        "bd-mq37",
+        "bd-10ng"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -33744,7 +33774,9 @@
     },
     "augment-extensions/domain-rules/mongodb/README.md": {
       "createdBy": "bd-e7uq",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-10ng"
+      ],
       "governedBy": [
         "domain-rules/mongodb"
       ],
@@ -33835,7 +33867,9 @@
     },
     "augment-extensions/domain-rules/mongodb/metadata.json": {
       "createdBy": "bd-e7uq",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-10ng"
+      ],
       "governedBy": [
         "domain-rules/mongodb"
       ],
@@ -33848,7 +33882,9 @@
     },
     "augment-extensions/domain-rules/mongodb/module.json": {
       "createdBy": "bd-e7uq",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-10ng"
+      ],
       "governedBy": [
         "domain-rules/mongodb"
       ],
@@ -33978,7 +34014,9 @@
     },
     "cli/src/commands/__tests__/mongodb-module.integration.test.ts": {
       "createdBy": "bd-e7uq",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-10ng"
+      ],
       "governedBy": [
         "domain-rules/mongodb",
         "terminal-manager"

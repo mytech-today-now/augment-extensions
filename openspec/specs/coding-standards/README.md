@@ -64,6 +64,15 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Compatibility**: No fixed GHC minimum. The examples use Haskell 2010 syntax and declare a sample `base` bound; the consuming project's compiler and package configuration remain authoritative.
 - **Examples**: A small Cabal package with an abstract validated quantity type, a command-line IO boundary, and dependency-free tests.
 
+### [TensorFlow Coding Standards](./tensorflow/spec.md)
+- **Module**: `augment-extensions/coding-standards/tensorflow/`
+- **Canonical ID**: `coding-standards/tensorflow`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic TensorFlow and Keras guidance for compatibility baselines, tensor contracts, models and training, `tf.data`, execution, performance, serialization, testing, and artifact safety.
+- **Compatibility**: Sets no universal TensorFlow, Keras, Python, platform, CUDA, or accelerator matrix. The optional CPU example pins TensorFlow 2.16.1 and is not a consumer support promise.
+- **Examples**: Inline synthetic regression values, CPU training, shape and finite-value checks, and a local `.keras` save/load round trip.
+
+
 ### [Kotlin Coding Standards](./kotlin/spec.md)
 - **Module**: `augment-extensions/coding-standards/kotlin/`
 - **Canonical ID**: `coding-standards/kotlin`

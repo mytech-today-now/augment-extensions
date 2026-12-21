@@ -880,6 +880,26 @@ augx link coding-standards/svelte
 augx link coding-standards/swift
 ```
 
+### TensorFlow Coding Standards
+- **Module**: `coding-standards/tensorflow`
+- **Version**: 1.0.0
+- **Character Count**: ~41,834
+- **Description**: Project-agnostic TensorFlow and Keras guidance for tensor contracts, model APIs, tf.data, execution, performance, testing, and artifact safety.
+- **Contents**:
+  - 01 project baselines and compatibility
+  - 02 tensor contracts and numerics
+  - 03 keras models and training
+  - 04 tf data pipelines
+  - 05 execution and performance
+  - 06 model lifecycle and serialization
+  - 07 testing security and supply chain
+
+**Usage**:
+```bash
+augx link coding-standards/tensorflow
+```
+
+
 ### Terraform Coding Standards
 - **Module**: `coding-standards/terraform`
 - **Version**: 1.0.0
@@ -1664,10 +1684,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 92
-- **Coding Standards**: 50
+- **Total Modules**: 93
+- **Coding Standards**: 51
 - **Domain Rules**: 32
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,794,984
+- **Total Character Count**: ~5,836,818

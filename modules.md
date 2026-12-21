@@ -616,6 +616,23 @@ augx link coding-standards/python-ml-ai
 augx show coding-standards/python-ml-ai README.md
 ```
 
+### TensorFlow Coding Standards
+- **Module**: `coding-standards/tensorflow`
+- **Version**: 1.0.0
+- **Character Count**: ~41,834
+- **Description**: TensorFlow and Keras guidance for framework baselines, tensor contracts, model APIs, `tf.data`, execution, performance, serialization, and artifact safety.
+- **Contents**: Seven focused rules, version-aware official references, synchronized manifests, and an optional CPU example using inline synthetic data and a local `.keras` round trip. The example pins TensorFlow 2.16.1; this is not a consumer support promise.
+
+Search TensorFlow, Keras, `tf.data`, or tensorflow-standards in `augx gui`. Static browsing does not install TensorFlow or execute the example. The module complements the separate Python and Python ML and AI guidance.
+
+**Usage**:
+
+```sh
+augx link coding-standards/tensorflow
+augx show coding-standards/tensorflow README.md
+```
+
+
 ### SQL Coding Standards
 - **Module**: `coding-standards/sql`
 - **Version**: 1.0.0
@@ -1670,11 +1687,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 92
-- **Coding Standards**: 50
+- **Total Modules**: 93
+- **Coding Standards**: 51
 - **Domain Rules**: 32
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~5,794,984
+- **Total Character Count**: ~5,836,818

@@ -486,7 +486,7 @@ function createCandidate(repoRoot, { sourceCommit, previousCandidate, highestVer
   stageReleaseFiles(repoRoot, { version, sourceCommit, date, repository, subject });
 
   runGit(['add', '--', 'VERSION', 'package.json', 'package-lock.json', 'CHANGELOG.md', 'README.md'], repoRoot);
-  runGit(['commit', '-m', `chore(release): prepare v${version}`,
+  runGit(['commit', '--allow-empty', '-m', `chore(release): prepare v${version}`,
     '-m', `${RELEASE_SOURCE_TRAILER}: ${sourceCommit}`,
     '-m', `${RELEASE_VERSION_TRAILER}: ${version}`], repoRoot);
   const candidateCommit = runGit(['rev-parse', 'HEAD'], repoRoot);

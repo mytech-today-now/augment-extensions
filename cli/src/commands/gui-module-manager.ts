@@ -203,12 +203,12 @@ async function searchModulesInteractive(modules: Module[], project: string, prom
 
 /** Existing enumeration and realpath containment keep displayed assets static and scoped. */
 export function getGuiModuleAssets(module: Module): string[] {
-  const explicitAssets = new Set(Array.isArray(module.metadata.guiAssets)
+  const declaredAssets = Array.isArray(module.metadata.guiAssets)
     ? module.metadata.guiAssets.filter((asset: unknown): asset is string => typeof asset === 'string')
-    : []);
+    : [];
   return listModuleFiles(module.path).filter(file => {
     const relative = file.relativePath.replace(/\\/g, '/');
-    return (relative === 'README.md' || explicitAssets.has(relative) || /^(rules|examples|templates|schemas|scripts)\//.test(relative) || relative === 'runtime/contracts.d.ts') &&
+    return (relative === 'README.md' || declaredAssets.includes(relative) || /^(rules|examples|templates|schemas|scripts)\//.test(relative) || relative === 'runtime/contracts.d.ts') &&
       !relative.split('/').some(part => part.startsWith('.') || part === 'node_modules') && Boolean(resolveContainedPath(module.path, file.path));
   }).map(file => file.relativePath.replace(/\\/g, '/')).sort();
 }

@@ -233,6 +233,17 @@ augx show coding-standards/lean README.md
 
 See the [Lean module guide](augment-extensions/coding-standards/lean/README.md) for exact prerequisites and commands. The example uses the standalone Lean toolchain and does not depend on Mathlib.
 
+### MATLAB Coding Standards
+- **Module**: coding-standards/matlab
+- **Version**: 1.0.0
+- **Character Count**: ~41,849
+- **Description**: Project-agnostic MATLAB guidance for release baselines, functions, data contracts, numerical correctness, file safety, testing, and measured performance.
+- **Contents**: Nine focused rules, official MathWorks references, and built-in-only .m examples. MATLAB and GNU Octave are separate implementations.
+
+Search MATLAB, matlab-language, or matlab-standards in augx gui. Browsing is static and does not install MATLAB or Octave, execute examples, or activate a license.
+
+**Usage**: augx search MATLAB, augx show coding-standards/matlab, augx link coding-standards/matlab.
+
 ### NestJS Coding Standards
 - **Module**: `coding-standards/nestjs`
 - **Version**: 1.0.0
@@ -1659,11 +1670,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 91
-- **Coding Standards**: 49
+- **Total Modules**: 92
+- **Coding Standards**: 50
 - **Domain Rules**: 32
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~5753135
+- **Total Character Count**: ~5,794,984

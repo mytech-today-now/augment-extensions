@@ -6,6 +6,25 @@ Provide canonical module discovery, scoped link management, static guidance brow
 
 ## Requirements
 
+### Requirement: MATLAB stays distinct from GNU Octave in the module manager
+
+The manager SHALL find the canonical MATLAB coding-standards manifest through normal discovery, return it once for its MATLAB-specific identifiers, show its declared static assets, and support reversible linking through the existing GUI and CLI lifecycle. MATLAB searches SHALL NOT merge GNU Octave or unrelated language results into the MATLAB module. Browsing and linking SHALL remain static and SHALL NOT execute MATLAB code.
+
+#### Scenario: Search and browse MATLAB
+
+- **GIVEN** the installed package includes the MATLAB manifest
+- **WHEN** a user searches for MATLAB, matlab-language, matlab-standards, or coding-standards/matlab and opens the result
+- **THEN** the single result is coding-standards/matlab with its own metadata and declared static assets
+- **AND** an Octave-only query does not return MATLAB
+
+#### Scenario: Link and unlink MATLAB without changing sibling settings
+
+- **GIVEN** a project has existing module links and unrelated settings
+- **WHEN** a user links and then unlinks coding-standards/matlab through the GUI or CLI
+- **THEN** MATLAB is linked at most once and is removed on unlink
+- **AND** all pre-existing links, pins, and settings are retained
+
+
 ### Requirement: Canonical module browsing and search
 
 The terminal manager SHALL discover every valid module manifest in the installed module tree regardless of supported type, retain canonical IDs, show real metadata and linked versions, and search IDs, manifest/display names, descriptions and actual tags case-insensitively. It SHALL provide static access to canonical guidance, templates and examples without executing module content. Collection filtering SHALL retain only collections whose modules are available.
@@ -59,14 +78,14 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 
 #### Scenario: Browse all discovered coding standards
 
-- **GIVEN** the installed Augx package contains valid manifests for the 49 canonical modules listed in the search scenario
+- **GIVEN** the installed Augx package contains valid manifests for the 50 canonical modules listed in the search scenario
 - **WHEN** a user opens `Browse Coding Standards & Tools`
 - **THEN** the category list contains each canonical module for browsing and linking
 
 #### Scenario: Search and link every requested coding standard
 
-- **GIVEN** the installed Augx package contains all 49 requested module manifests
-- The canonical IDs are `coding-standards/angular`, `coding-standards/ansible`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/haskell`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/lean`, `coding-standards/nodejs`, `coding-standards/nestjs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`, `coding-standards/swift`, `coding-standards/terraform`, `coding-standards/typescript`, and `coding-standards/vue`.
+- **GIVEN** the installed Augx package contains all 50 requested module manifests
+- The canonical IDs are `coding-standards/angular`, `coding-standards/ansible`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/haskell`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/lean`, `coding-standards/matlab`, `coding-standards/nodejs`, `coding-standards/nestjs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`, `coding-standards/swift`, `coding-standards/terraform`, `coding-standards/typescript`, and `coding-standards/vue`.
 - **WHEN** a user searches for each canonical module ID and selects it for linking
 - **THEN** each module is linked under its canonical ID exactly once and unrelated existing links remain intact
 

@@ -1,0 +1,60 @@
+{
+  "name": "matlab-standards",
+  "version": "1.0.0",
+  "displayName": "MATLAB Coding Standards",
+  "description": "Project-agnostic MATLAB guidance for language baselines, function and data contracts, numerical correctness, safe file handling, testing, and measured performance.",
+  "type": "coding-standards",
+  "language": "matlab",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "matlab",
+    "matlab-language",
+    "matlab-standards",
+    "scientific-computing",
+    "numerical-computing",
+    "matrix-computing",
+    "matlab-unittest",
+    "code-analyzer",
+    "mathworks",
+    "coding-standards"
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "examples/README.md",
+    "examples/compare_with_tolerance.m",
+    "examples/scale_rows.m",
+    "examples/temporary_text_file.m",
+    "examples/test_scale_rows.m",
+    "metadata.json",
+    "module.json",
+    "rules/01-baseline-organization-and-path.md",
+    "rules/02-functions-interfaces-and-state.md",
+    "rules/03-data-shapes-and-indexing.md",
+    "rules/04-numerical-correctness-and-reproducibility.md",
+    "rules/05-errors-files-and-resources.md",
+    "rules/06-classes-and-state-ownership.md",
+    "rules/07-readability-performance-and-optional-compute.md",
+    "rules/08-testing-and-analysis.md",
+    "rules/09-security-and-portability.md",
+    "sources.md"
+  ],
+  "guiAssets": [
+    "sources.md",
+    "examples/README.md"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "consumerBaselinePolicy": "This module sets no universal MATLAB release, toolbox, platform, or deployment baseline. Follow the consuming project's declared MATLAB release and product requirements.",
+    "exampleBaseline": "The scale_rows example uses function arguments validation introduced in R2019b. Check each example and feature against the consuming project's selected release.",
+    "documentationChecked": "2026-12-20"
+  },
+  "augment": {
+    "characterCount": 41849,
+    "priority": "high",
+    "category": "coding-standards",
+    "language": "matlab"
+  }
+}

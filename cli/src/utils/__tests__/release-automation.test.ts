@@ -330,6 +330,40 @@ describe('release candidate planning', () => {
     expect(gitShow(fixture.root, `${plan.items[0].candidateCommit}:VERSION`).trim()).toBe('1.0.1');
   });
 
+  test('creates a release identity commit when source metadata is already synchronized', async () => {
+    const fixture = createGitFixture();
+    release.stageReleaseFiles(fixture.root, {
+      version: '1.0.1',
+      sourceCommit: fixture.sources[1],
+      date: '2026-12-04',
+      repository: 'owner/repo',
+      subject: 'docs: clarify the second source change'
+    });
+    git(fixture.root, ['add', 'VERSION', 'package.json', 'package-lock.json', 'CHANGELOG.md', 'README.md']);
+    git(fixture.root, ['commit', '-m', 'chore: pre-synchronize v1.0.1 release metadata']);
+    const preparedSource = git(fixture.root, ['rev-parse', 'HEAD']);
+    git(fixture.root, ['push', 'origin', 'main']);
+
+    const plan = await release.buildReleasePlan({
+      repoRoot: fixture.root,
+      repository: 'owner/repo',
+      token: 'synthetic-token',
+      apiBase: 'https://api.example.test',
+      fetchImpl: baselineReleaseFetch(),
+      npmPublication: npmBaseline(fixture),
+      date: '2026-12-04'
+    });
+
+    expect(plan.items).toHaveLength(1);
+    expect(plan.items[0]).toMatchObject({ sourceCommit: preparedSource, version: '1.0.1' });
+    expect(git(fixture.root, ['rev-parse', `${preparedSource}^{tree}`])).toBe(
+      git(fixture.root, ['rev-parse', `${plan.items[0].candidateCommit}^{tree}`])
+    );
+    const candidateMessage = git(fixture.root, ['show', '-s', '--format=%B', plan.items[0].candidateCommit]);
+    expect(candidateMessage).toContain(`Augx-Release-Source: ${preparedSource}`);
+    expect(candidateMessage).toContain('Augx-Release-Version: 1.0.1');
+  });
+
   test('uses the npm gitHead when it is newer than the GitHub Release source', async () => {
     const fixture = createGitFixture();
     git(fixture.root, ['tag', '-a', 'v1.0.1', fixture.sources[0], '-m', 'npm-covered release version']);

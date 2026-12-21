@@ -43,7 +43,8 @@ const fsharpId = 'coding-standards/fsharp';
 const leanId = 'coding-standards/lean';
 const qsharpId = 'coding-standards/q';
 const haskellId = 'coding-standards/haskell';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId];
+const matlabId = 'coding-standards/matlab';
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, svelteId, scalaId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -51,7 +52,7 @@ const requestedCodingStandards = [
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest', nestjsId,
   'coding-standards/js', 'coding-standards/nodejs', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', leanId, rId, 'coding-standards/react',
-  rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, ansibleId, vueId, nextjsId, assemblyId, graphqlId
+  rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, ansibleId, vueId, nextjsId, assemblyId, graphqlId, matlabId
 ];
 expected.push(haskellId);
 requestedCodingStandards.push(haskellId);
@@ -252,6 +253,47 @@ async function verify(consumer, packageRoot) {
   const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
   const { filterModulesForGui, getGuiModuleAssets } = require(path.join(packageRoot, 'cli/dist/commands/gui-module-manager.js'));
   const { discoverModules } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+  const matlabModule = discoverModules().find(module => module.fullName === matlabId);
+  check('installed MATLAB metadata, inventory, static assets, search separation, and validation survive packaging', () => {
+    assert(matlabModule, 'Packaged MATLAB coding standards module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(matlabModule.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(matlabModule.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'matlab-standards');
+    assert.strictEqual(manifest.displayName, 'MATLAB Coding Standards');
+    assert.strictEqual(manifest.language, 'matlab');
+    assert.strictEqual(manifest.framework, undefined);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.strictEqual(metadata.language, 'matlab');
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(metadata.guiAssets, manifest.guiAssets);
+    assert.deepStrictEqual(metadata.compatibility, manifest.compatibility);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(matlabModule.path).sort());
+    assert.strictEqual(new Set(manifest.files).size, manifest.files.length);
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(matlabModule.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(matlabModule.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    for (const file of manifest.files) assert(fs.statSync(path.join(matlabModule.path, file)).isFile(), 'Unshipped MATLAB file: ' + file);
+    const assets = getGuiModuleAssets(matlabModule);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || file === 'sources.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    assert(command(['validate', matlabId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', matlabId, 'README.md', '--format', 'text']).stdout.includes('# MATLAB Coding Standards'));
+    assert(command(['show', matlabId, 'sources.md', '--format', 'text']).stdout.includes('MathWorks pages currently identify themselves as R2026b'));
+    assert(command(['show', matlabId, 'rules/03-data-shapes-and-indexing.md', '--format', 'text']).stdout.includes('Use length only when its largest-dimension behavior matches the data contract'));
+    for (const query of ['MATLAB', 'matlab-language', 'matlab-standards', 'scientific-computing', 'matlab-unittest', matlabId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + matlabId), 'Packaged MATLAB search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + matlabId).length - 1, 1, 'MATLAB search returned duplicate modules for ' + query);
+    }
+    assert(!command(['search', 'Octave']).stdout.includes('Module: ' + matlabId), 'Octave search unexpectedly returned MATLAB');
+    assert(!command(['search', 'Fortran']).stdout.includes('Module: ' + matlabId), 'Fortran search unexpectedly returned MATLAB');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === matlabId).length, 1);
+  });
   const assemblyModule = discoverModules().find(module => module.fullName === assemblyId);
   check('installed Assembly metadata, complete inventory, static assets, search, and validation survive packaging', () => {
     assert(assemblyModule, 'Packaged Assembly coding standards module was not discovered');
@@ -1511,6 +1553,50 @@ async function verify(consumer, packageRoot) {
   command(['unlink', ansibleId]);
   check('repeated installed Ansible CLI unlink restores prior project state', () => {
     assert.deepStrictEqual(read(), ansibleBeforeGui);
+  });
+const matlabAssets = getGuiModuleAssets(matlabModule);
+  const matlabBeforeGui = read();
+  const matlabGuiLogStart = logs.length;
+  await session([
+    { action: 'browse-coding-standards' }, { moduleId: matlabId },
+    ...matlabAssets.map(asset => ({ asset })), { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI browses each declared MATLAB asset as static text', () => {
+    const rendered = logs.slice(matlabGuiLogStart).join(String.fromCharCode(10));
+    assert(rendered.includes('Manifest name: matlab-standards'));
+    assert(rendered.includes('Available version: 1.0.0'));
+    assert(rendered.includes('Characters: ' + matlabModule.metadata.augment.characterCount));
+    assert(rendered.includes('# MATLAB Coding Standards'));
+    assert(rendered.includes('# MATLAB source references'));
+    assert(rendered.includes('GNU Octave is a separate implementation'));
+    assert(rendered.includes('function result = scale_rows(values, weights)'));
+    assert.deepStrictEqual(read(), matlabBeforeGui);
+  });
+  await session([
+    { action: 'search' }, { searchTerm: 'matlab-standards' }, { linkNow: true },
+    { selectedModules: [matlabId] }, { confirm: true }, { action: 'exit' }
+  ]);
+  check('installed GUI searches and links MATLAB once while preserving project settings', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === matlabId).length, 1);
+    for (const existing of matlabBeforeGui.modules) assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing);
+    assert.deepStrictEqual(read().settings, matlabBeforeGui.settings);
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: matlabId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI unlinks MATLAB without changing project settings', () => {
+    assert.deepStrictEqual(read(), matlabBeforeGui);
+  });
+  command(['link', matlabId]);
+  command(['link', matlabId]);
+  check('repeated installed MATLAB CLI links remain exact-once', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === matlabId).length, 1);
+  });
+  command(['unlink', matlabId]);
+  command(['unlink', matlabId]);
+  check('repeated installed MATLAB CLI unlink restores prior project state', () => {
+    assert.deepStrictEqual(read(), matlabBeforeGui);
   });
   let browsedCodingStandardIds = [];
   await session([

@@ -1,0 +1,61 @@
+{
+  "version": "1.0.0",
+  "name": "matlab-standards",
+  "displayName": "MATLAB Coding Standards",
+  "description": "Project-agnostic MATLAB guidance for language baselines, function and data contracts, numerical correctness, safe file handling, testing, and measured performance.",
+  "type": "coding-standards",
+  "language": "matlab",
+  "tags": [
+    "matlab",
+    "matlab-language",
+    "matlab-standards",
+    "scientific-computing",
+    "numerical-computing",
+    "matrix-computing",
+    "matlab-unittest",
+    "code-analyzer",
+    "mathworks",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "consumerBaselinePolicy": "This module sets no universal MATLAB release, toolbox, platform, or deployment baseline. Follow the consuming project's declared MATLAB release and product requirements.",
+    "exampleBaseline": "The scale_rows example uses function arguments validation introduced in R2019b. Check each example and feature against the consuming project's selected release.",
+    "documentationChecked": "2026-12-20"
+  },
+  "characterCount": 41849,
+  "lastUpdated": "2026-12-20",
+  "guiAssets": [
+    "sources.md",
+    "examples/README.md"
+  ],
+  "files": {
+    "rules": [
+      "01-baseline-organization-and-path.md",
+      "02-functions-interfaces-and-state.md",
+      "03-data-shapes-and-indexing.md",
+      "04-numerical-correctness-and-reproducibility.md",
+      "05-errors-files-and-resources.md",
+      "06-classes-and-state-ownership.md",
+      "07-readability-performance-and-optional-compute.md",
+      "08-testing-and-analysis.md",
+      "09-security-and-portability.md"
+    ],
+    "examples": [
+      "README.md",
+      "compare_with_tolerance.m",
+      "scale_rows.m",
+      "temporary_text_file.m",
+      "test_scale_rows.m"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "module.json",
+      "metadata.json"
+    ]
+  }
+}

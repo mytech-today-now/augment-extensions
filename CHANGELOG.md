@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.7] - 2026-12-20
+
+### Added
+
+- Add a project-agnostic MATLAB coding-standards module with nine focused rules, official MathWorks references, and built-in-only examples.
+- Integrate MATLAB with CLI and GUI search, static browsing, linking, package verification, catalogs, and OpenSpec coverage while keeping it distinct from GNU Octave.
+
+### Repository-only
+
+- Add archived OpenSpec design, proposal, and task records for the MATLAB module. These records are not included in the npm package.
+- Update repository pre-mortem guidance and software architecture evaluation and testing guidance.
+
 ## [3.10.6] - 2026-12-17
 
 ### Added

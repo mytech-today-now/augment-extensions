@@ -27,6 +27,7 @@ export interface ModuleMetadata {
   };
   installation?: 'required' | 'optional';
   dependencies?: string[];
+  guiAssets?: string[];
 }
 
 /**

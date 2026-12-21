@@ -434,6 +434,27 @@ augx link coding-standards/kotlin
 augx link coding-standards/lua
 ```
 
+### MATLAB Coding Standards
+- **Module**: `coding-standards/matlab`
+- **Version**: 1.0.0
+- **Character Count**: ~41,849
+- **Description**: Project-agnostic MATLAB guidance for language baselines, function and data contracts, numerical correctness, safe file handling, testing, and measured performance.
+- **Contents**:
+  - 01 baseline organization and path
+  - 02 functions interfaces and state
+  - 03 data shapes and indexing
+  - 04 numerical correctness and reproducibility
+  - 05 errors files and resources
+  - 06 classes and state ownership
+  - 07 readability performance and optional compute
+  - 08 testing and analysis
+  - 09 security and portability
+
+**Usage**:
+```bash
+augx link coding-standards/matlab
+```
+
 ### NestJS Coding Standards
 - **Module**: `coding-standards/nestjs`
 - **Version**: 1.0.0
@@ -1507,10 +1528,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 84
-- **Coding Standards**: 44
+- **Total Modules**: 85
+- **Coding Standards**: 45
 - **Domain Rules**: 30
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,462,284
+- **Total Character Count**: ~5,504,133

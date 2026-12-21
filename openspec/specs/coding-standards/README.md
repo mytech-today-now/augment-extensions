@@ -8,6 +8,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 
 ## Specifications
 
+### [MATLAB Coding Standards](./matlab/spec.md)
+- **Module**: augment-extensions/coding-standards/matlab/
+- **Canonical ID**: coding-standards/matlab
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic MATLAB guidance for release baselines, functions, array and data contracts, numerical correctness, safe resources, testing, performance, security, and portability.
+- **Compatibility**: Sets no universal MATLAB release, toolbox, platform, or deployment baseline. GNU Octave is a separate implementation and is not implied as a supported substitute.
+- **Examples**: Built-in-only static MATLAB files for validated row scaling, tolerance comparisons, function-based tests, and exact temporary-file cleanup.
+
 ### [F# Coding Standards](./fsharp/spec.md)
 - **Module**: `augment-extensions/coding-standards/fsharp/`
 - **Canonical ID**: `coding-standards/fsharp`

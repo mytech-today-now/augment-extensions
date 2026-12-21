@@ -2,11 +2,11 @@
 
 **Reusable, versioned AI coding guidance for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot.**
 
-[![Version](https://img.shields.io/badge/version-3.10.6-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.10.7-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
-[Quickstart](#quickstart) · [Module catalog](./modules.md) · [CLI reference](#cli-reference) · [FAQ](./docs/FAQ.md) · [Latest release](./CHANGELOG.md#3106---2026-12-17) · [Contributing](./CONTRIBUTING.md) · [Support](https://github.com/mytech-today-now/augment-extensions/issues)
+[Quickstart](#quickstart) · [Module catalog](./modules.md) · [CLI reference](#cli-reference) · [FAQ](./docs/FAQ.md) · [Latest release](./CHANGELOG.md#3107---2026-12-20) · [Contributing](./CONTRIBUTING.md) · [Support](https://github.com/mytech-today-now/augment-extensions/issues)
 
 Augment Extensions is for developers and teams who want to keep project guidance in one source across supported AI coding tools. It combines a library of versioned coding standards, domain rules, workflows, and examples with the `augx` CLI.
 
@@ -14,18 +14,18 @@ Use `augx` to find modules, link them into projects, mirror individual modules i
 
 Four module categories exist:
 
-- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Node.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, Terraform, TypeScript, Vue.
+- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, MATLAB, NestJS, Next.js, Node.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, Terraform, TypeScript, Vue.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: AI Development, API Design, Database, Design (color), Docker, Kubernetes, MCP, Marketing Standards, PostgreSQL, Pricing Standards, Redis, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
 - **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.
 
 Augx automatically refreshes relevant linked module guidance in Codex, Claude Code, local Copilot sessions, Gemini CLI, and Muse Code.
 
-Current version: **3.10.6**. This release adds Docker, Kubernetes, PostgreSQL, and Redis domain guidance; Terraform, GraphQL, and NestJS coding standards; and stronger module discovery and package verification. Version 3.10.6 is not yet published to npm. See the [3.10.6 release notes](CHANGELOG.md#3106---2026-12-17).
+Current version: **3.10.7**. This release adds a MATLAB coding-standards module with CLI and GUI discovery, static browsing, linking, and package verification. MATLAB remains separate from GNU Octave. Version 3.10.7 is not yet published to npm. See the [3.10.7 release notes](CHANGELOG.md#3107---2026-12-20).
 
-[Latest release](./CHANGELOG.md#3106---2026-12-17)
+[Latest release](./CHANGELOG.md#3107---2026-12-20)
 
-npm's latest package, [**3.10.5**](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.5), was published from source commit [d6137fa](https://github.com/mytech-today-now/augment-extensions/commit/d6137faae127331f00c0c521f91e4a30234510eb). This README summarizes later changes in [Changes Since npm v3.10.5](#changes-since-npm-v3105). Version 3.10.6 is not yet published to npm. See [Changes Since npm v3.10.4](#changes-since-npm-v3104), [Changes Since npm v3.10.3](#changes-since-npm-v3103), [Changes Through npm v3.10.3](#changes-through-npm-v3103), [Changes Through npm v3.10.2](#changes-through-npm-v3102), [Changes Through npm v3.10.1](#changes-through-npm-v3101), [What's New in 3.10.0](#whats-new-in-3100), and [Changes Through npm v3.9.0](#changes-through-npm-v390) for earlier release history.
+npm's latest package, [**3.10.6**](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.6), was published from source commit [c9ac607](https://github.com/mytech-today-now/augment-extensions/commit/c9ac607471302ff8c1f164ebe4f8779179103a8f). The latest GitHub release, [v3.10.6](https://github.com/mytech-today-now/augment-extensions/releases/tag/v3.10.6), was built from source commit [2658475](https://github.com/mytech-today-now/augment-extensions/commit/2658475937d0645a8005853003a039e232624ab4). This README summarizes repository changes since the npm source in [Changes Since npm v3.10.6](#changes-since-npm-v3106). Version 3.10.7 is not yet published to npm. Earlier release history: [Changes Since npm v3.10.5](#changes-since-npm-v3105), [Changes Since npm v3.10.4](#changes-since-npm-v3104), [Changes Since npm v3.10.3](#changes-since-npm-v3103), [Changes Through npm v3.10.3](#changes-through-npm-v3103), [Changes Through npm v3.10.2](#changes-through-npm-v3102), [Changes Through npm v3.10.1](#changes-through-npm-v3101), [What's New in 3.10.0](#whats-new-in-3100), and [Changes Through npm v3.9.0](#changes-through-npm-v390).
 
 The main-branch workflow compares the latest stable GitHub Release source with npm's latest published `gitHead`, then plans one validated release candidate for the full unreleased main range. Documentation-only and report-only commits in that range are included. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).
 
@@ -36,6 +36,7 @@ The main-branch workflow compares the latest stable GitHub Release source with n
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
+- [Changes Since npm v3.10.6](#changes-since-npm-v3106)
 - [Changes Since npm v3.10.5](#changes-since-npm-v3105)
 - [Changes Since npm v3.10.4](#changes-since-npm-v3104)
 - [Changes Since npm v3.10.3](#changes-since-npm-v3103)
@@ -216,9 +217,25 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
 
+## Changes Since npm v3.10.6
+
+The latest npm package, [3.10.6](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.6), was published from source commit [c9ac607](https://github.com/mytech-today-now/augment-extensions/commit/c9ac607471302ff8c1f164ebe4f8779179103a8f). GitHub v3.10.6 was prepared from [2658475](https://github.com/mytech-today-now/augment-extensions/commit/2658475937d0645a8005853003a039e232624ab4). This section summarizes repository changes since the npm source; items marked repository-only are not shipped in the npm package.
+
+### Modules and package integration
+
+- Add Docker, Kubernetes, PostgreSQL, and Redis domain-rules modules, plus Terraform, GraphQL, and NestJS coding standards, with CLI catalogs and GUI discovery, browsing, and linking.
+- Add MATLAB coding standards with nine focused rules, official references, and static built-in-only examples. Integrate MATLAB in CLI and GUI discovery, browsing, linking, catalogs, package verification, and OpenSpec, while keeping GNU Octave separate.
+- Match Terraform file extensions precisely and expand packed-consumer checks for module assets and linking behavior.
+
+### Repository guidance and release support
+
+- Update the software architecture evaluation and testing guidance.
+- Add repository-only implementation prompts, dated pre-mortem reports and guidance, and archived OpenSpec records for module work, including MATLAB. These prompts, reports, and design records are excluded from the npm package.
+- Continue validating release candidates against the published npm gitHead and GitHub Release source, with package archive, checksum, and source provenance attached to GitHub releases.
+
 ## Changes Since npm v3.10.5
 
-The latest published npm package is [3.10.5](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.5), built from source commit [d6137fa](https://github.com/mytech-today-now/augment-extensions/commit/d6137faae127331f00c0c521f91e4a30234510eb). The following summarizes changes after that published source. Repository-only prompts and OpenSpec records are identified separately because they are not shipped in the npm package.
+At the time of this earlier summary, npm v3.10.5 was built from source commit [d6137fa](https://github.com/mytech-today-now/augment-extensions/commit/d6137faae127331f00c0c521f91e4a30234510eb). The following summarizes changes after that published source. Repository-only prompts and OpenSpec records are identified separately because they are not shipped in the npm package.
 
 ### New coding standards and domain guidance
 
@@ -540,7 +557,7 @@ A module is a directory under `augment-extensions/` with a `module.json` manifes
 
 Four module categories exist:
 
-- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, Terraform, TypeScript, Vue.
+- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, MATLAB, NestJS, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, Ruby, Rust, Spring Framework and Spring Boot, SQL, Swift, Terraform, TypeScript, Vue.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), Docker, Kubernetes, MCP, PostgreSQL, Redis, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
 - **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.
@@ -569,7 +586,9 @@ The [Node.js Coding Standards](augment-extensions/coding-standards/nodejs/README
 
 The [NestJS Coding Standards](augment-extensions/coding-standards/nestjs/README.md) module covers feature modules, dependency injection, the request pipeline, validation, security, adapter-sensitive behavior, persistence boundaries, lifecycle, and testing. Search NestJS, Nest.js, nest-js, or nestjs-standards in `augx gui`, or link `coding-standards/nestjs`. NestJS, TypeScript, Node.js, adapter, and test versions remain the consuming project's choice. The examples are static and require no added package dependencies.
 
-The [Django](augment-extensions/coding-standards/django/README.md), [Fortran](augment-extensions/coding-standards/fortran/README.md), [GraphQL](augment-extensions/coding-standards/graphql/README.md), [Java](augment-extensions/coding-standards/java/README.md), [Jest](augment-extensions/coding-standards/jest/README.md), [NestJS](augment-extensions/coding-standards/nestjs/README.md), [Next.js](augment-extensions/coding-standards/nextjs/README.md), [Node.js](augment-extensions/coding-standards/nodejs/README.md), [Playwright](augment-extensions/coding-standards/playwright/README.md), [Spring](augment-extensions/coding-standards/spring/README.md), [Swift](augment-extensions/coding-standards/swift/README.md), [Terraform](augment-extensions/coding-standards/terraform/README.md), and [Vue](augment-extensions/coding-standards/vue/README.md) standards are also independently discoverable. All twenty (`aws`, `azure`, `cordova`, `cpp`, `csharp`, `django`, `fortran`, `google-cloud`, `graphql`, `java`, `jest`, `nestjs`, `nextjs`, `nodejs`, `playwright`, `rust`, `spring`, `swift`, `terraform`, and `vue`) can be searched, inspected, selected, and linked independently in `augx gui`; you can also link any of them with `augx link coding-standards/<name>`.
+The [MATLAB Coding Standards](augment-extensions/coding-standards/matlab/README.md) module provides project-agnostic guidance for release baselines, functions, array and data contracts, numerical correctness, resource safety, testing, performance, security, and portability. It sets no universal MATLAB release or toolbox baseline and treats GNU Octave as a separate implementation. Search MATLAB, matlab-language, or matlab-standards in `augx gui`, or link `coding-standards/matlab`. Browsing guidance and examples is static and does not run MATLAB code.
+
+The [Django](augment-extensions/coding-standards/django/README.md), [Fortran](augment-extensions/coding-standards/fortran/README.md), [GraphQL](augment-extensions/coding-standards/graphql/README.md), [Java](augment-extensions/coding-standards/java/README.md), [Jest](augment-extensions/coding-standards/jest/README.md), [MATLAB](augment-extensions/coding-standards/matlab/README.md), [NestJS](augment-extensions/coding-standards/nestjs/README.md), [Next.js](augment-extensions/coding-standards/nextjs/README.md), [Node.js](augment-extensions/coding-standards/nodejs/README.md), [Playwright](augment-extensions/coding-standards/playwright/README.md), [Spring](augment-extensions/coding-standards/spring/README.md), [Swift](augment-extensions/coding-standards/swift/README.md), [Terraform](augment-extensions/coding-standards/terraform/README.md), and [Vue](augment-extensions/coding-standards/vue/README.md) standards are also independently discoverable. All twenty-one (`aws`, `azure`, `cordova`, `cpp`, `csharp`, `django`, `fortran`, `google-cloud`, `graphql`, `java`, `jest`, `matlab`, `nestjs`, `nextjs`, `nodejs`, `playwright`, `rust`, `spring`, `swift`, `terraform`, and `vue`) can be searched, inspected, selected, and linked independently in `augx gui`; you can also link any of them with `augx link coding-standards/<name>`.
 
 The [Decision Layer workflow](augment-extensions/workflows/decision-layer/README.md) adds an optional TypeSafe integration with project-local software setup, eleven typed decision capabilities, bounded local workers, independent artifact verification, recovery, and labeled evaluation. Link it with `augx link workflows/decision-layer` and explicitly run setup. To enable selective native chat judgments once, use `augx decision setup --host codex --automatic --requests 6` (or `--host claude-code`) after reviewing the dry-run and public-data consent. Restart and trust/approve the project in the host. Saved runtime policy controls requests; ordinary discovery and static exports do not activate it. See the module guide for exact host support, fixtures, verification gaps, limits and removal.
 

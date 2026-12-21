@@ -53,7 +53,7 @@ The optional example is pinned to TensorFlow 2.16.1. The official tested-build t
 
 ## Official documentation
 
-Framework references were checked on 2026-12-21. The TensorFlow 2.16.1 example APIs use versioned TensorFlow references where available. Other official pages are rolling documentation. Recheck the page for the consuming project's pinned framework release when APIs, security behavior, or accelerator support change. The full source list is in [sources.md](sources.md).
+Framework references were checked on 2026-12-20. The TensorFlow 2.16.1 example APIs use versioned TensorFlow references where available. Other official pages are rolling documentation. Recheck the page for the consuming project's pinned framework release when APIs, security behavior, or accelerator support change. The full source list is in [sources.md](sources.md).
 
 ## Version
 

@@ -1,6 +1,6 @@
 # Official TensorFlow and Keras sources
 
-Documentation was checked on 2026-12-21. The TensorFlow 2.16.1 example baseline uses that release's versioned API documentation. Unversioned TensorFlow and Keras guides are rolling pages, so consumers must verify the equivalent page for their pinned releases.
+Documentation was checked on 2026-12-20. The TensorFlow 2.16.1 example baseline uses that release's versioned API documentation. Unversioned TensorFlow and Keras guides are rolling pages, so consumers must verify the equivalent page for their pinned releases.
 
 ## Compatibility and release context
 

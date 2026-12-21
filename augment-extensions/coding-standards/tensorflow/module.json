@@ -30,7 +30,7 @@
     "consumerBaselinePolicy": "This module sets no universal TensorFlow, Keras, Python, platform, CUDA, or accelerator baseline. Follow the consuming project's dependency lock, deployment targets, and CI matrix.",
     "frameworkVersionContext": "TensorFlow 2.16 made Keras 3 the default tf.keras implementation. Earlier releases and projects using tf-keras have different compatibility and serialization behavior.",
     "exampleBaseline": "The optional synthetic example pins tensorflow==2.16.1 and uses CPU-capable tf.keras APIs. It is an example baseline, not a consumer support promise.",
-    "documentationChecked": "2026-12-21"
+    "documentationChecked": "2026-12-20"
   },
   "files": [
     "CHANGELOG.md",

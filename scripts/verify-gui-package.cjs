@@ -31,6 +31,7 @@ const nodejsId = 'coding-standards/nodejs';
 const nextjsId = 'coding-standards/nextjs';
 const rubyId = 'coding-standards/ruby';
 const dartId = 'coding-standards/dart';
+const flutterId = 'coding-standards/flutter';
 const svelteId = 'coding-standards/svelte';
 const scalaId = 'coding-standards/scala';
 const kotlinId = 'coding-standards/kotlin';
@@ -43,11 +44,12 @@ const fsharpId = 'coding-standards/fsharp';
 const leanId = 'coding-standards/lean';
 const qsharpId = 'coding-standards/q';
 const haskellId = 'coding-standards/haskell';
+const tensorflowId = 'coding-standards/tensorflow';
 const matlabId = 'coding-standards/matlab';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
-  cordovaId, dartId, svelteId, scalaId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
+  cordovaId, dartId, flutterId, svelteId, scalaId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
   'coding-standards/django', 'coding-standards/fortran', fsharpId, 'coding-standards/go', googleCloudId, terraformId,
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest', nestjsId,
   'coding-standards/js', 'coding-standards/nodejs', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
@@ -56,6 +58,8 @@ const requestedCodingStandards = [
 ];
 expected.push(haskellId);
 requestedCodingStandards.push(haskellId);
+expected.push(tensorflowId);
+requestedCodingStandards.push(tensorflowId);
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
 function check(name, callback) { const value = callback(); checks.push(name); return value; }
@@ -360,6 +364,48 @@ async function verify(consumer, packageRoot) {
     }
     assert(!command(['search', 'Flutter']).stdout.includes('Module: ' + dartId));
   });
+  const flutterModule = discoverModules().find(module => module.fullName === flutterId);
+  check('installed Flutter metadata, complete inventory, static assets, search separation, and validation survive packaging', () => {
+    assert(flutterModule, 'Packaged Flutter coding standards module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(flutterModule.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(flutterModule.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'flutter-standards');
+    assert.strictEqual(manifest.displayName, 'Flutter Coding Standards');
+    assert.strictEqual(manifest.language, 'flutter');
+    assert.strictEqual(manifest.framework, undefined);
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.strictEqual(metadata.language, 'flutter');
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(metadata.compatibility, manifest.compatibility);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(flutterModule.path).sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(flutterModule.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(flutterModule.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    for (const file of manifest.files) assert(fs.statSync(path.join(flutterModule.path, file)).isFile(), 'Unshipped Flutter file: ' + file);
+    const assets = getGuiModuleAssets(flutterModule);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    assert(command(['validate', flutterId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', flutterId, 'README.md', '--format', 'text']).stdout.includes('# Flutter Coding Standards'));
+    assert(command(['show', flutterId, 'rules/07-accessibility-and-input.md', '--format', 'text']).stdout.includes('Semantics'));
+    assert(command(['show', flutterId, 'examples/adaptive_notes_app.dart', '--format', 'text']).stdout.includes('NavigationRail'));
+    for (const query of ['Flutter', 'flutter-standards', 'flutter-ui', 'material-ui', 'adaptive-ui', 'widget-testing', flutterId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + flutterId), 'Packaged Flutter search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + flutterId).length - 1, 1, 'Flutter search returned duplicate modules for ' + query);
+      assert(!result.includes('Module: ' + dartId), 'Flutter search unexpectedly returned Dart for ' + query);
+    }
+    const dartResult = command(['search', 'Dart']).stdout;
+    assert(dartResult.includes('Module: ' + dartId));
+    assert(!dartResult.includes('Module: ' + flutterId), 'Dart search unexpectedly returned Flutter');
+  });
+  const flutterAssets = getGuiModuleAssets(flutterModule);
+  const matlabAssets = getGuiModuleAssets(matlabModule);
   const svelteModule = discoverModules().find(module => module.fullName === svelteId);
   check('installed Svelte metadata, complete inventory, static assets, search separation, and validation survive packaging', () => {
     assert(svelteModule, 'Packaged Svelte coding standards module was not discovered');
@@ -474,6 +520,53 @@ async function verify(consumer, packageRoot) {
     assert.strictEqual(discoverModules().filter(module => module.fullName === haskellId).length, 1);
   });
   const haskellAssets = getGuiModuleAssets(haskellModule);
+  const tensorflowModule = discoverModules().find(module => module.fullName === tensorflowId);
+  check('installed TensorFlow metadata, complete inventory, static assets, search, and validation survive packaging', () => {
+    assert(tensorflowModule, 'Packaged TensorFlow coding standards module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(tensorflowModule.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(tensorflowModule.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'tensorflow-standards');
+    assert.strictEqual(manifest.displayName, 'TensorFlow Coding Standards');
+    assert.strictEqual(manifest.language, 'python');
+    assert.strictEqual(manifest.framework, 'tensorflow');
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.strictEqual(metadata.language, 'python');
+    assert.strictEqual(metadata.framework, 'tensorflow');
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(metadata.compatibility, { ...manifest.compatibility, augmentMinVersion: '1.0.0' });
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(tensorflowModule.path).sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(tensorflowModule.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(tensorflowModule.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    for (const file of manifest.files) assert(fs.statSync(path.join(tensorflowModule.path, file)).isFile(), 'Unshipped TensorFlow file: ' + file);
+    assert.deepStrictEqual(getGuiModuleAssets(tensorflowModule), manifest.files.filter(file => file === 'README.md' ||
+      file === 'sources.md' || /^(rules|examples)\//.test(file)).sort());
+    const tensorflowValidation = command(['validate', tensorflowId]).stdout;
+    assert(tensorflowValidation.includes('Character count matches declaration'));
+    assert(!tensorflowValidation.includes('README.md missing Usage section'));
+    assert(!tensorflowValidation.includes('README.md missing Installation or Setup section'));
+    assert(command(['show', tensorflowId, 'README.md', '--format', 'text']).stdout.includes('# TensorFlow Coding Standards'));
+    assert(command(['show', tensorflowId, 'rules/04-tf-data-pipelines.md', '--format', 'text']).stdout.includes('prefetch'));
+    assert(command(['show', tensorflowId, 'examples/synthetic_regression.py', '--format', 'text']).stdout.includes('train_and_round_trip'));
+    for (const query of ['TensorFlow', 'tensorflow-standards', 'Keras', 'tf.data', 'deep-learning', 'deep learning', tensorflowId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + tensorflowId), 'Packaged TensorFlow search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + tensorflowId).length - 1, 1, 'TensorFlow search returned duplicate modules for ' + query);
+    }
+    const deepLearningResults = command(['search', 'deep learning']).stdout;
+    assert.strictEqual(deepLearningResults.split('Module: ' + tensorflowId).length - 1, 1);
+    assert.strictEqual(deepLearningResults.split('Module: ' + pythonMlAiId).length - 1, 1);
+    const generalMlResults = command(['search', 'Python ML']).stdout;
+    assert(generalMlResults.includes('Module: ' + pythonMlAiId));
+    assert(!generalMlResults.includes('Module: ' + tensorflowId));
+    assert.strictEqual(discoverModules().filter(module => module.fullName === tensorflowId).length, 1);
+  });
+  const tensorflowAssets = getGuiModuleAssets(tensorflowModule);
   const ansibleModule = discoverModules().find(module => module.fullName === ansibleId);
   check('installed Ansible metadata, inventory, static assets, search separation, and validation survive packaging', () => {
     assert(ansibleModule, 'Packaged Ansible coding standards module was not discovered');
@@ -1375,6 +1468,44 @@ async function verify(consumer, packageRoot) {
       assert.deepStrictEqual(errors, [], `Installed manager diagnostics: ${errors.join('\n')}`);
     } finally { console.log = originalLog; console.error = originalError; }
   };
+  await session([
+    { action: 'browse-modules' }, { moduleId: flutterId },
+    ...flutterAssets.map(asset => ({ asset })),
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI browses every declared Flutter README, rule, and example as static content', () => {
+    for (const text of ['ID: ' + flutterId, 'Manifest name: flutter-standards',
+      '# Flutter Coding Standards', 'NavigationRail', 'FutureBuilder', 'Timer.periodic',
+      'Semantics', 'text scaling']) {
+      assert(logs.join('\n').includes(text), 'Missing packaged Flutter GUI content: ' + text);
+    }
+  });
+  const linksBeforeFlutterGui = read().modules;
+  await session([
+    { action: 'search' }, { searchTerm: 'flutter-standards' }, { linkNow: true },
+    { selectedModules: [flutterId] }, { confirm: true }, { action: 'exit' }
+  ]);
+  check('installed GUI searches and links Flutter exactly once while preserving prior links', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === flutterId).length, 1);
+    for (const existing of linksBeforeFlutterGui) assert(read().modules.some(record => record.name === existing.name), `Existing link was lost: ${existing.name}`);
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: flutterId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI unlinks Flutter without changing prior links', () => {
+    assert.deepStrictEqual(read().modules, linksBeforeFlutterGui);
+  });
+  command(['link', flutterId]);
+  command(['link', flutterId]);
+  check('repeated installed Flutter CLI linking remains exact-once', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === flutterId).length, 1);
+  });
+  command(['unlink', flutterId]);
+  command(['unlink', flutterId]);
+  check('repeated installed Flutter CLI unlink restores prior project state', () => {
+    assert.deepStrictEqual(read().modules, linksBeforeFlutterGui);
+  });
   const svelteBeforeGui = read();
   const svelteGuiLogStart = logs.length;
   await session([
@@ -1508,6 +1639,57 @@ async function verify(consumer, packageRoot) {
   check('repeated installed Haskell CLI unlink restores prior project state', () => {
     assert.deepStrictEqual(read(), haskellBeforeGui);
   });
+  const tensorflowBeforeGui = read();
+  const tensorflowGuiLogStart = logs.length;
+  await session([
+    { action: 'browse-coding-standards' }, { moduleId: tensorflowId },
+    ...tensorflowAssets.map(asset => ({ asset })), { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI browses TensorFlow rules, examples, source links, and instructions as static content', () => {
+    const rendered = logs.slice(tensorflowGuiLogStart).join('\n');
+    assert(rendered.includes('Manifest name: tensorflow-standards'));
+    assert(rendered.includes('# TensorFlow Coding Standards'));
+    assert(rendered.includes('train_and_round_trip'));
+    assert(rendered.includes('tensorflow.org'));
+    assert.deepStrictEqual(read(), tensorflowBeforeGui);
+  });
+  let tensorflowSearchChoice = false;
+  await session([
+    { action: 'search' }, { searchTerm: 'Keras' }, { linkNow: true },
+    { selectedModules: [tensorflowId] }, { confirm: false }, { action: 'exit' }
+  ], questions => {
+    const checkbox = questions.find(question => question.name === 'selectedModules');
+    if (checkbox) tensorflowSearchChoice = checkbox.choices.some(choice => choice.value === tensorflowId);
+  });
+  check('installed TensorFlow GUI search offers its canonical choice and cancellation writes nothing', () => {
+    assert(tensorflowSearchChoice);
+    assert.deepStrictEqual(read(), tensorflowBeforeGui);
+  });
+  await session([
+    { action: 'search' }, { searchTerm: tensorflowId }, { linkNow: true },
+    { selectedModules: [tensorflowId] }, { confirm: true }, { action: 'exit' }
+  ]);
+  check('installed GUI searches and links TensorFlow exactly once while preserving prior links', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === tensorflowId).length, 1);
+    for (const existing of tensorflowBeforeGui.modules) assert(read().modules.some(record => record.name === existing.name), `Existing link was lost: ${existing.name}`);
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: tensorflowId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI unlinks TensorFlow without changing prior project configuration', () => {
+    assert.deepStrictEqual(read(), tensorflowBeforeGui);
+  });
+  command(['link', tensorflowId]);
+  command(['link', tensorflowId]);
+  check('repeated installed TensorFlow CLI linking remains exact-once', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === tensorflowId).length, 1);
+  });
+  command(['unlink', tensorflowId]);
+  command(['unlink', tensorflowId]);
+  check('repeated installed TensorFlow CLI unlink restores prior project state', () => {
+    assert.deepStrictEqual(read(), tensorflowBeforeGui);
+  });
   const ansibleBeforeGui = read();
   const ansibleGuiLogStart = logs.length;
   await session([
@@ -1554,7 +1736,6 @@ async function verify(consumer, packageRoot) {
   check('repeated installed Ansible CLI unlink restores prior project state', () => {
     assert.deepStrictEqual(read(), ansibleBeforeGui);
   });
-const matlabAssets = getGuiModuleAssets(matlabModule);
   const matlabBeforeGui = read();
   const matlabGuiLogStart = logs.length;
   await session([

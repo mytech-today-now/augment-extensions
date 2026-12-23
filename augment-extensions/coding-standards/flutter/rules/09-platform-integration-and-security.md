@@ -1,0 +1,11 @@
+# Platform Integration and Security
+
+Use a plugin or native bridge only for a capability the application needs. Before adopting a dependency, verify its maintainer activity, license, transitive dependencies, supported Flutter and Dart constraints, platform implementations, permissions, privacy behavior, and test support. Pin and review dependency changes according to project policy. Do not imply that Augx installs a plugin or configures platform files.
+
+Keep platform-specific behavior behind a clear interface. Flutter platform channels and generated native interop cross an asynchronous or typed boundary where errors, unsupported targets, serialization, and lifecycle must be handled. Treat values returned by a plugin, operating system, file, deep link, or network as untrusted input. Validate expected types, ranges, identifiers, and authorization before use. See the official [platform channel guide](https://docs.flutter.dev/platform-integration/platform-channels).
+
+Request permissions only for a feature that needs them, at a point the user can understand. Handle denial and restricted access without trapping the user. Permission names, prompts, background access, and platform declarations differ by OS and plugin, so verify each supported target against its current official documentation and the package version.
+
+Do not put private service credentials, signing keys, or long-lived secrets in source code, build definitions, assets, or an obfuscated client bundle. A user can inspect a shipped client. Keep privileged operations behind an authenticated server. Minimize sensitive local data, restrict access, choose platform-backed secure storage only when local retention is required, and review backups, logs, screenshots, and logout cleanup. Flutter explicitly warns that storing secrets in an app is poor security practice in its [obfuscation guidance](https://docs.flutter.dev/deployment/obfuscate).
+
+Use encrypted transport and verify certificates through the platform's normal trust configuration. Avoid disabling certificate validation or accepting arbitrary hosts in release builds. Treat imported files, clipboard content, web messages, and deep links as attacker-controlled. Do not log authentication material or unnecessary personal data. Record security-sensitive decisions and test them on the actual target platform.

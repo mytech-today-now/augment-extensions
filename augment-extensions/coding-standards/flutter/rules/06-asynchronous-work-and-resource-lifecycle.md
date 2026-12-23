@@ -1,0 +1,11 @@
+# Asynchronous Work and Resource Lifecycle
+
+Give each asynchronous operation an owner, a visible state, and a defined error path. Use `FutureBuilder` or `StreamBuilder` when their lifecycle and rendering contract fit the feature; otherwise connect the result to the project's selected state layer. Create a future once at the appropriate lifecycle boundary, not during every `build`, unless repeated work is intended.
+
+After asynchronous work completes, confirm the relevant owner still exists before using its context or changing state. Flutter's `BuildContext` is only valid while mounted. Prefer cancelling a request when the chosen client exposes cancellation. Dart `Future` itself has no general cancellation method, so use a package-specific cancellation mechanism only when the project already supports it. Cancel stream subscriptions with `cancel`, timers with `cancel`, and other owned resources with their documented disposal methods.
+
+Dispose `TextEditingController`, `FocusNode`, `AnimationController`, `ScrollController`, stream subscriptions, timers, and listeners at the scope that created them. If a dependency passed into a widget can change, unsubscribe from the old dependency and subscribe to the new one in the appropriate lifecycle callback. Consider app foreground and background transitions for work that must pause, resume, or save; do not assume `dispose` runs on abrupt process termination.
+
+Keep network and persistence calls behind a project-selected client or repository. Handle status codes, timeouts, decoding failures, and partial connectivity deliberately. Check that the required platform permission and network configuration exist for each target. Do not assume one storage package or plugin behaves identically on every target.
+
+Use an isolate only after measurement shows CPU work is blocking frames. Move pure, serializable computation off the UI isolate and return a value through messages. Do not access widgets, `BuildContext`, or UI-bound objects from a worker isolate. Check target-specific behavior: Flutter web's `compute` executes on the main thread, while native targets can use another isolate. See the official [isolate guide](https://docs.flutter.dev/perf/isolates).

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-20T23:56:39.742Z",
+  "lastUpdated": "2026-12-21T02:10:01.287Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -262,9 +262,10 @@
         "bd-iglf",
         "bd-o0bm",
         "bd-obfl",
+        "bd-m5xj",
+        "bd-lt4n",
         "bd-zrc1",
         "bd-vtpr",
-        "bd-e7uq",
         "bd-mq37"
       ],
       "relatedRules": [
@@ -319,6 +320,28 @@
         "augment-extensions/coding-standards/csharp/rules/reliability-and-security.md",
         "augment-extensions/coding-standards/csharp/rules/resources-and-errors.md",
         "augment-extensions/coding-standards/csharp/rules/testing-and-tooling.md",
+        "augment-extensions/coding-standards/flutter/CHANGELOG.md",
+        "augment-extensions/coding-standards/flutter/README.md",
+        "augment-extensions/coding-standards/flutter/VERSION",
+        "augment-extensions/coding-standards/flutter/examples/README.md",
+        "augment-extensions/coding-standards/flutter/examples/accessible_contact_form_test.dart",
+        "augment-extensions/coding-standards/flutter/examples/adaptive_notes_app.dart",
+        "augment-extensions/coding-standards/flutter/examples/async_task_list_app.dart",
+        "augment-extensions/coding-standards/flutter/examples/resource_timer_app.dart",
+        "augment-extensions/coding-standards/flutter/examples/validated_contact_form.dart",
+        "augment-extensions/coding-standards/flutter/metadata.json",
+        "augment-extensions/coding-standards/flutter/module.json",
+        "augment-extensions/coding-standards/flutter/rules/01-project-baseline-and-tooling.md",
+        "augment-extensions/coding-standards/flutter/rules/02-widget-composition-and-lifecycle.md",
+        "augment-extensions/coding-standards/flutter/rules/03-state-management-and-architecture.md",
+        "augment-extensions/coding-standards/flutter/rules/04-layout-navigation-and-theming.md",
+        "augment-extensions/coding-standards/flutter/rules/05-forms-localization-and-user-feedback.md",
+        "augment-extensions/coding-standards/flutter/rules/06-asynchronous-work-and-resource-lifecycle.md",
+        "augment-extensions/coding-standards/flutter/rules/07-accessibility-and-input.md",
+        "augment-extensions/coding-standards/flutter/rules/08-rendering-performance.md",
+        "augment-extensions/coding-standards/flutter/rules/09-platform-integration-and-security.md",
+        "augment-extensions/coding-standards/flutter/rules/10-testing-and-ci.md",
+        "augment-extensions/coding-standards/flutter/sources.md",
         "augment-extensions/coding-standards/graphql/CHANGELOG.md",
         "augment-extensions/coding-standards/graphql/README.md",
         "augment-extensions/coding-standards/graphql/VERSION",
@@ -339,6 +362,25 @@
         "augment-extensions/coding-standards/graphql/rules/08-http-subscriptions-and-transports.md",
         "augment-extensions/coding-standards/graphql/rules/09-testing-and-observability.md",
         "augment-extensions/coding-standards/graphql/sources.md",
+        "augment-extensions/coding-standards/haskell/CHANGELOG.md",
+        "augment-extensions/coding-standards/haskell/README.md",
+        "augment-extensions/coding-standards/haskell/VERSION",
+        "augment-extensions/coding-standards/haskell/examples/README.md",
+        "augment-extensions/coding-standards/haskell/examples/app/Main.hs",
+        "augment-extensions/coding-standards/haskell/examples/cabal.project",
+        "augment-extensions/coding-standards/haskell/examples/quantity-cli.cabal",
+        "augment-extensions/coding-standards/haskell/examples/src/Quantity.hs",
+        "augment-extensions/coding-standards/haskell/examples/test/Main.hs",
+        "augment-extensions/coding-standards/haskell/metadata.json",
+        "augment-extensions/coding-standards/haskell/module.json",
+        "augment-extensions/coding-standards/haskell/rules/01-project-baselines-and-organization.md",
+        "augment-extensions/coding-standards/haskell/rules/02-types-and-api-design.md",
+        "augment-extensions/coding-standards/haskell/rules/03-purity-collections-and-performance.md",
+        "augment-extensions/coding-standards/haskell/rules/04-errors-io-and-resource-lifetimes.md",
+        "augment-extensions/coding-standards/haskell/rules/05-concurrency-and-cancellation.md",
+        "augment-extensions/coding-standards/haskell/rules/06-testing-and-verification.md",
+        "augment-extensions/coding-standards/haskell/rules/07-packaging-security-and-maintenance.md",
+        "augment-extensions/coding-standards/haskell/sources.md",
         "augment-extensions/coding-standards/kotlin/CHANGELOG.md",
         "augment-extensions/coding-standards/kotlin/README.md",
         "augment-extensions/coding-standards/kotlin/VERSION",
@@ -357,6 +399,21 @@
         "augment-extensions/coding-standards/kotlin/rules/06-testing-security-and-performance.md",
         "augment-extensions/coding-standards/kotlin/rules/07-platform-boundaries-and-interop.md",
         "augment-extensions/coding-standards/kotlin/sources.md",
+        "augment-extensions/coding-standards/lean/CHANGELOG.md",
+        "augment-extensions/coding-standards/lean/README.md",
+        "augment-extensions/coding-standards/lean/examples/LeanStandards.lean",
+        "augment-extensions/coding-standards/lean/examples/README.md",
+        "augment-extensions/coding-standards/lean/examples/lakefile.toml",
+        "augment-extensions/coding-standards/lean/examples/lean-toolchain",
+        "augment-extensions/coding-standards/lean/metadata.json",
+        "augment-extensions/coding-standards/lean/module.json",
+        "augment-extensions/coding-standards/lean/rules/01-toolchain-lake-and-organization.md",
+        "augment-extensions/coding-standards/lean/rules/02-declarations-types-and-namespaces.md",
+        "augment-extensions/coding-standards/lean/rules/03-proof-structure-rewriting-and-simp.md",
+        "augment-extensions/coding-standards/lean/rules/04-elaboration-instances-notation-and-extensions.md",
+        "augment-extensions/coding-standards/lean/rules/05-recursion-performance-and-library-reuse.md",
+        "augment-extensions/coding-standards/lean/rules/06-testing-formatting-and-diagnostics.md",
+        "augment-extensions/coding-standards/lean/rules/07-trust-soundness-and-placeholders.md",
         "augment-extensions/coding-standards/nestjs/CHANGELOG.md",
         "augment-extensions/coding-standards/nestjs/README.md",
         "augment-extensions/coding-standards/nestjs/VERSION",
@@ -446,6 +503,40 @@
         "augment-extensions/coding-standards/r/rules/07-testing-reproducibility-and-data-import.md",
         "augment-extensions/coding-standards/r/rules/08-security-and-performance.md",
         "augment-extensions/coding-standards/r/sources.md",
+        "augment-extensions/coding-standards/scala/CHANGELOG.md",
+        "augment-extensions/coding-standards/scala/README.md",
+        "augment-extensions/coding-standards/scala/VERSION",
+        "augment-extensions/coding-standards/scala/examples/README.md",
+        "augment-extensions/coding-standards/scala/examples/scala-3/AccountAndDelivery.scala",
+        "augment-extensions/coding-standards/scala/examples/shared/ValidatedQuantity.scala",
+        "augment-extensions/coding-standards/scala/metadata.json",
+        "augment-extensions/coding-standards/scala/module.json",
+        "augment-extensions/coding-standards/scala/rules/01-project-baselines-and-style.md",
+        "augment-extensions/coding-standards/scala/rules/02-types-domain-modeling-and-apis.md",
+        "augment-extensions/coding-standards/scala/rules/03-collections-state-and-performance.md",
+        "augment-extensions/coding-standards/scala/rules/04-errors-options-and-resources.md",
+        "augment-extensions/coding-standards/scala/rules/05-concurrency-and-asynchronous-work.md",
+        "augment-extensions/coding-standards/scala/rules/06-testing-dependencies-and-security.md",
+        "augment-extensions/coding-standards/scala/rules/07-scala-213-and-scala-3.md",
+        "augment-extensions/coding-standards/scala/sources.md",
+        "augment-extensions/coding-standards/svelte/CHANGELOG.md",
+        "augment-extensions/coding-standards/svelte/README.md",
+        "augment-extensions/coding-standards/svelte/VERSION",
+        "augment-extensions/coding-standards/svelte/examples/QuantityField.svelte",
+        "augment-extensions/coding-standards/svelte/examples/README.md",
+        "augment-extensions/coding-standards/svelte/examples/ResultList.svelte",
+        "augment-extensions/coding-standards/svelte/examples/SearchPanel.svelte",
+        "augment-extensions/coding-standards/svelte/metadata.json",
+        "augment-extensions/coding-standards/svelte/module.json",
+        "augment-extensions/coding-standards/svelte/rules/01-project-baselines-and-component-boundaries.md",
+        "augment-extensions/coding-standards/svelte/rules/02-component-contracts-and-composition.md",
+        "augment-extensions/coding-standards/svelte/rules/03-reactivity-runes-and-stores.md",
+        "augment-extensions/coding-standards/svelte/rules/04-state-lifecycle-and-async-flows.md",
+        "augment-extensions/coding-standards/svelte/rules/05-accessibility-and-interaction.md",
+        "augment-extensions/coding-standards/svelte/rules/06-security-boundaries.md",
+        "augment-extensions/coding-standards/svelte/rules/07-rendering-ssr-and-performance.md",
+        "augment-extensions/coding-standards/svelte/rules/08-testing-and-maintenance.md",
+        "augment-extensions/coding-standards/svelte/sources.md",
         "augment-extensions/domain-rules/ai-development/CHANGELOG.md",
         "augment-extensions/domain-rules/ai-development/README.md",
         "augment-extensions/domain-rules/ai-development/examples/README.md",
@@ -519,11 +610,14 @@
         "cli/src/commands/__tests__/angular-module.integration.test.ts",
         "cli/src/commands/__tests__/assembly-module.integration.test.ts",
         "cli/src/commands/__tests__/dart-module.integration.test.ts",
+        "cli/src/commands/__tests__/flutter-module.integration.test.ts",
         "cli/src/commands/__tests__/fsharp-module.integration.test.ts",
         "cli/src/commands/__tests__/graphql-module.integration.test.ts",
         "cli/src/commands/__tests__/gui-repo-filtering.test.ts",
         "cli/src/commands/__tests__/gui.test.ts",
+        "cli/src/commands/__tests__/haskell-module.integration.test.ts",
         "cli/src/commands/__tests__/kotlin-module.integration.test.ts",
+        "cli/src/commands/__tests__/lean-module.integration.test.ts",
         "cli/src/commands/__tests__/lua-module.integration.test.ts",
         "cli/src/commands/__tests__/nestjs-module.integration.test.ts",
         "cli/src/commands/__tests__/nextjs-module.integration.test.ts",
@@ -532,6 +626,8 @@
         "cli/src/commands/__tests__/r-module.integration.test.ts",
         "cli/src/commands/__tests__/redis-module.integration.test.ts",
         "cli/src/commands/__tests__/ruby-module.integration.test.ts",
+        "cli/src/commands/__tests__/scala-module.integration.test.ts",
+        "cli/src/commands/__tests__/svelte-module.integration.test.ts",
         "cli/src/commands/decision.ts",
         "cli/src/commands/gui-decision.ts",
         "cli/src/commands/gui-module-manager.ts",
@@ -558,6 +654,19 @@
         "openspec/archive/integrate-gui-modules/proposal.md",
         "openspec/archive/integrate-gui-modules/specs/terminal-manager/spec.md",
         "openspec/archive/integrate-gui-modules/tasks.md",
+        "openspec/changes/add-assembly-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/add-flutter-coding-standards/.openspec.yaml",
+        "openspec/changes/add-flutter-coding-standards/design.md",
+        "openspec/changes/add-flutter-coding-standards/proposal.md",
+        "openspec/changes/add-flutter-coding-standards/specs/coding-standards/flutter/spec.md",
+        "openspec/changes/add-flutter-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/add-flutter-coding-standards/tasks.md",
+        "openspec/changes/add-svelte-coding-standards/.openspec.yaml",
+        "openspec/changes/add-svelte-coding-standards/design.md",
+        "openspec/changes/add-svelte-coding-standards/proposal.md",
+        "openspec/changes/add-svelte-coding-standards/specs/coding-standards/svelte/spec.md",
+        "openspec/changes/add-svelte-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/add-svelte-coding-standards/tasks.md",
         "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/design.md",
         "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/proposal.md",
         "openspec/changes/archive/2026-12-04-expose-all-coding-standards-in-gui/specs/terminal-manager/spec.md",
@@ -620,21 +729,43 @@
         "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/specs/domain-rules/redis/spec.md",
         "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-17-add-redis-domain-guidance/tasks.md",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/specs/coding-standards/lean/spec.md",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/tasks.md",
         "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/.openspec.yaml",
         "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/design.md",
         "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/proposal.md",
         "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/specs/domain-rules/seo/spec.md",
         "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-18-add-seo-domain-guidance/tasks.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/specs/coding-standards/scala/spec.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/specs/coding-standards/haskell/spec.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/tasks.md",
         "openspec/specs/automatic-module-context/spec.md",
         "openspec/specs/coding-standards/README.md",
         "openspec/specs/coding-standards/angular/spec.md",
         "openspec/specs/coding-standards/graphql/spec.md",
+        "openspec/specs/coding-standards/haskell/spec.md",
         "openspec/specs/coding-standards/kotlin/spec.md",
+        "openspec/specs/coding-standards/lean/spec.md",
         "openspec/specs/coding-standards/nestjs/spec.md",
         "openspec/specs/coding-standards/nextjs/spec.md",
         "openspec/specs/coding-standards/python-ml-ai/spec.md",
         "openspec/specs/coding-standards/r/spec.md",
+        "openspec/specs/coding-standards/scala/spec.md",
         "openspec/specs/domain-rules/redis/spec.md",
         "openspec/specs/domain-rules/seo/spec.md",
         "openspec/specs/terminal-manager/spec.md",
@@ -648,108 +779,7 @@
         "tests/unit/commands/module-management.test.ts",
         "tests/unit/commands/update.test.ts",
         "tests/unit/utils/extensions-config.test.ts",
-        "vitest.config.ts",
-        "augment-extensions/coding-standards/lean/module.json",
-        "augment-extensions/coding-standards/lean/metadata.json",
-        "augment-extensions/coding-standards/lean/README.md",
-        "augment-extensions/coding-standards/lean/CHANGELOG.md",
-        "augment-extensions/coding-standards/lean/rules/01-toolchain-lake-and-organization.md",
-        "augment-extensions/coding-standards/lean/rules/02-declarations-types-and-namespaces.md",
-        "augment-extensions/coding-standards/lean/rules/03-proof-structure-rewriting-and-simp.md",
-        "augment-extensions/coding-standards/lean/rules/04-elaboration-instances-notation-and-extensions.md",
-        "augment-extensions/coding-standards/lean/rules/05-recursion-performance-and-library-reuse.md",
-        "augment-extensions/coding-standards/lean/rules/06-testing-formatting-and-diagnostics.md",
-        "augment-extensions/coding-standards/lean/rules/07-trust-soundness-and-placeholders.md",
-        "augment-extensions/coding-standards/lean/examples/README.md",
-        "augment-extensions/coding-standards/lean/examples/lean-toolchain",
-        "augment-extensions/coding-standards/lean/examples/lakefile.toml",
-        "augment-extensions/coding-standards/lean/examples/LeanStandards.lean",
-        "cli/src/commands/__tests__/lean-module.integration.test.ts",
-        "openspec/specs/coding-standards/lean/spec.md",
-        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/.openspec.yaml",
-        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/design.md",
-        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/proposal.md",
-        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/specs/coding-standards/lean/spec.md",
-        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/specs/terminal-manager/spec.md",
-        "openspec/changes/archive/2026-12-18-add-lean-coding-standards/tasks.md",
-        "cli/src/commands/__tests__/scala-module.integration.test.ts",
-        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/.openspec.yaml",
-        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/proposal.md",
-        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/design.md",
-        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/tasks.md",
-        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/specs/coding-standards/scala/spec.md",
-        "openspec/changes/archive/2026-12-19-add-scala-coding-standards/specs/terminal-manager/spec.md",
-        "augment-extensions/coding-standards/scala/module.json",
-        "augment-extensions/coding-standards/scala/metadata.json",
-        "augment-extensions/coding-standards/scala/VERSION",
-        "augment-extensions/coding-standards/scala/README.md",
-        "augment-extensions/coding-standards/scala/CHANGELOG.md",
-        "augment-extensions/coding-standards/scala/sources.md",
-        "augment-extensions/coding-standards/scala/rules/01-project-baselines-and-style.md",
-        "augment-extensions/coding-standards/scala/rules/02-types-domain-modeling-and-apis.md",
-        "augment-extensions/coding-standards/scala/rules/03-collections-state-and-performance.md",
-        "augment-extensions/coding-standards/scala/rules/04-errors-options-and-resources.md",
-        "augment-extensions/coding-standards/scala/rules/05-concurrency-and-asynchronous-work.md",
-        "augment-extensions/coding-standards/scala/rules/06-testing-dependencies-and-security.md",
-        "augment-extensions/coding-standards/scala/rules/07-scala-213-and-scala-3.md",
-        "augment-extensions/coding-standards/scala/examples/README.md",
-        "augment-extensions/coding-standards/scala/examples/shared/ValidatedQuantity.scala",
-        "augment-extensions/coding-standards/scala/examples/scala-3/AccountAndDelivery.scala",
-        "openspec/specs/coding-standards/scala/spec.md",
-        "augment-extensions/coding-standards/svelte/CHANGELOG.md",
-        "augment-extensions/coding-standards/svelte/README.md",
-        "augment-extensions/coding-standards/svelte/VERSION",
-        "augment-extensions/coding-standards/svelte/examples/QuantityField.svelte",
-        "augment-extensions/coding-standards/svelte/examples/README.md",
-        "augment-extensions/coding-standards/svelte/examples/ResultList.svelte",
-        "augment-extensions/coding-standards/svelte/examples/SearchPanel.svelte",
-        "augment-extensions/coding-standards/svelte/metadata.json",
-        "augment-extensions/coding-standards/svelte/module.json",
-        "augment-extensions/coding-standards/svelte/rules/01-project-baselines-and-component-boundaries.md",
-        "augment-extensions/coding-standards/svelte/rules/02-component-contracts-and-composition.md",
-        "augment-extensions/coding-standards/svelte/rules/03-reactivity-runes-and-stores.md",
-        "augment-extensions/coding-standards/svelte/rules/04-state-lifecycle-and-async-flows.md",
-        "augment-extensions/coding-standards/svelte/rules/05-accessibility-and-interaction.md",
-        "augment-extensions/coding-standards/svelte/rules/06-security-boundaries.md",
-        "augment-extensions/coding-standards/svelte/rules/07-rendering-ssr-and-performance.md",
-        "augment-extensions/coding-standards/svelte/rules/08-testing-and-maintenance.md",
-        "augment-extensions/coding-standards/svelte/sources.md",
-        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/.openspec.yaml",
-        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/design.md",
-        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/proposal.md",
-        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/specs/coding-standards/svelte/spec.md",
-        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/specs/terminal-manager/spec.md",
-        "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/tasks.md",
-        "cli/src/commands/__tests__/svelte-module.integration.test.ts",
-        "openspec/specs/coding-standards/svelte/spec.md",
-        "augment-extensions/coding-standards/haskell/CHANGELOG.md",
-        "augment-extensions/coding-standards/haskell/README.md",
-        "augment-extensions/coding-standards/haskell/VERSION",
-        "augment-extensions/coding-standards/haskell/examples/README.md",
-        "augment-extensions/coding-standards/haskell/examples/app/Main.hs",
-        "augment-extensions/coding-standards/haskell/examples/cabal.project",
-        "augment-extensions/coding-standards/haskell/examples/quantity-cli.cabal",
-        "augment-extensions/coding-standards/haskell/examples/src/Quantity.hs",
-        "augment-extensions/coding-standards/haskell/examples/test/Main.hs",
-        "augment-extensions/coding-standards/haskell/metadata.json",
-        "augment-extensions/coding-standards/haskell/module.json",
-        "augment-extensions/coding-standards/haskell/rules/01-project-baselines-and-organization.md",
-        "augment-extensions/coding-standards/haskell/rules/02-types-and-api-design.md",
-        "augment-extensions/coding-standards/haskell/rules/03-purity-collections-and-performance.md",
-        "augment-extensions/coding-standards/haskell/rules/04-errors-io-and-resource-lifetimes.md",
-        "augment-extensions/coding-standards/haskell/rules/05-concurrency-and-cancellation.md",
-        "augment-extensions/coding-standards/haskell/rules/06-testing-and-verification.md",
-        "augment-extensions/coding-standards/haskell/rules/07-packaging-security-and-maintenance.md",
-        "augment-extensions/coding-standards/haskell/sources.md",
-        "cli/src/commands/__tests__/haskell-module.integration.test.ts",
-        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/.openspec.yaml",
-        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/README.md",
-        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/design.md",
-        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/proposal.md",
-        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/specs/coding-standards/haskell/spec.md",
-        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/specs/terminal-manager/spec.md",
-        "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/tasks.md",
-        "openspec/specs/coding-standards/haskell/spec.md"
+        "vitest.config.ts"
       ],
       "dependencies": []
     },
@@ -2910,7 +2940,8 @@
       "path": "openspec/changes/add-assembly-coding-standards/specs/coding-standards/assembly/spec.md",
       "status": "active",
       "relatedTasks": [
-        "bd-fr1m"
+        "bd-fr1m",
+        "bd-lt4n"
       ],
       "relatedRules": [
         "module-development.md",
@@ -4046,6 +4077,61 @@
       ],
       "dependencies": []
     },
+    "coding-standards/flutter": {
+      "path": "openspec/changes/add-flutter-coding-standards/specs/coding-standards/flutter/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-m5xj"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "augment-extensions/coding-standards/flutter/CHANGELOG.md",
+        "augment-extensions/coding-standards/flutter/README.md",
+        "augment-extensions/coding-standards/flutter/VERSION",
+        "augment-extensions/coding-standards/flutter/examples/README.md",
+        "augment-extensions/coding-standards/flutter/examples/accessible_contact_form_test.dart",
+        "augment-extensions/coding-standards/flutter/examples/adaptive_notes_app.dart",
+        "augment-extensions/coding-standards/flutter/examples/async_task_list_app.dart",
+        "augment-extensions/coding-standards/flutter/examples/resource_timer_app.dart",
+        "augment-extensions/coding-standards/flutter/examples/validated_contact_form.dart",
+        "augment-extensions/coding-standards/flutter/metadata.json",
+        "augment-extensions/coding-standards/flutter/module.json",
+        "augment-extensions/coding-standards/flutter/rules/01-project-baseline-and-tooling.md",
+        "augment-extensions/coding-standards/flutter/rules/02-widget-composition-and-lifecycle.md",
+        "augment-extensions/coding-standards/flutter/rules/03-state-management-and-architecture.md",
+        "augment-extensions/coding-standards/flutter/rules/04-layout-navigation-and-theming.md",
+        "augment-extensions/coding-standards/flutter/rules/05-forms-localization-and-user-feedback.md",
+        "augment-extensions/coding-standards/flutter/rules/06-asynchronous-work-and-resource-lifecycle.md",
+        "augment-extensions/coding-standards/flutter/rules/07-accessibility-and-input.md",
+        "augment-extensions/coding-standards/flutter/rules/08-rendering-performance.md",
+        "augment-extensions/coding-standards/flutter/rules/09-platform-integration-and-security.md",
+        "augment-extensions/coding-standards/flutter/rules/10-testing-and-ci.md",
+        "augment-extensions/coding-standards/flutter/sources.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/flutter-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/add-flutter-coding-standards/.openspec.yaml",
+        "openspec/changes/add-flutter-coding-standards/design.md",
+        "openspec/changes/add-flutter-coding-standards/proposal.md",
+        "openspec/changes/add-flutter-coding-standards/specs/coding-standards/flutter/spec.md",
+        "openspec/changes/add-flutter-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/add-flutter-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
     "coding-standards/scala": {
       "path": "openspec/specs/coding-standards/scala/spec.md",
       "status": "active",
@@ -4256,6 +4342,55 @@
       ],
       "dependencies": []
     },
+    "coding-standards/tensorflow": {
+      "path": "openspec/changes/add-tensorflow-coding-standards/specs/coding-standards/tensorflow/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-au69"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/coding-standards/tensorflow/CHANGELOG.md",
+        "augment-extensions/coding-standards/tensorflow/README.md",
+        "augment-extensions/coding-standards/tensorflow/VERSION",
+        "augment-extensions/coding-standards/tensorflow/examples/README.md",
+        "augment-extensions/coding-standards/tensorflow/examples/requirements.txt",
+        "augment-extensions/coding-standards/tensorflow/examples/synthetic_regression.py",
+        "augment-extensions/coding-standards/tensorflow/examples/test_synthetic_regression.py",
+        "augment-extensions/coding-standards/tensorflow/metadata.json",
+        "augment-extensions/coding-standards/tensorflow/module.json",
+        "augment-extensions/coding-standards/tensorflow/rules/01-project-baselines-and-compatibility.md",
+        "augment-extensions/coding-standards/tensorflow/rules/02-tensor-contracts-and-numerics.md",
+        "augment-extensions/coding-standards/tensorflow/rules/03-keras-models-and-training.md",
+        "augment-extensions/coding-standards/tensorflow/rules/04-tf-data-pipelines.md",
+        "augment-extensions/coding-standards/tensorflow/rules/05-execution-and-performance.md",
+        "augment-extensions/coding-standards/tensorflow/rules/06-model-lifecycle-and-serialization.md",
+        "augment-extensions/coding-standards/tensorflow/rules/07-testing-security-and-supply-chain.md",
+        "augment-extensions/coding-standards/tensorflow/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/tensorflow-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/add-tensorflow-coding-standards/.openspec.yaml",
+        "openspec/changes/add-tensorflow-coding-standards/design.md",
+        "openspec/changes/add-tensorflow-coding-standards/proposal.md",
+        "openspec/changes/add-tensorflow-coding-standards/specs/coding-standards/tensorflow/spec.md",
+        "openspec/changes/add-tensorflow-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/add-tensorflow-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
     "coding-standards/ansible": {
       "path": "openspec/changes/archive/2026-12-20-add-ansible-coding-standards/proposal.md",
       "status": "archived",
@@ -4345,9 +4480,110 @@
         "openspec/changes/archive/2026-12-20-preserve-project-maintained-core-rules/specs/lifecycle-core-rule-repair/spec.md"
       ],
       "dependencies": []
+    },
+    "coding-standards/matlab": {
+      "path": "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-niqy"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "augment-extensions/coding-standards/matlab/CHANGELOG.md",
+        "augment-extensions/coding-standards/matlab/README.md",
+        "augment-extensions/coding-standards/matlab/VERSION",
+        "augment-extensions/coding-standards/matlab/examples/README.md",
+        "augment-extensions/coding-standards/matlab/examples/compare_with_tolerance.m",
+        "augment-extensions/coding-standards/matlab/examples/scale_rows.m",
+        "augment-extensions/coding-standards/matlab/examples/temporary_text_file.m",
+        "augment-extensions/coding-standards/matlab/examples/test_scale_rows.m",
+        "augment-extensions/coding-standards/matlab/metadata.json",
+        "augment-extensions/coding-standards/matlab/module.json",
+        "augment-extensions/coding-standards/matlab/rules/01-baseline-organization-and-path.md",
+        "augment-extensions/coding-standards/matlab/rules/02-functions-interfaces-and-state.md",
+        "augment-extensions/coding-standards/matlab/rules/03-data-shapes-and-indexing.md",
+        "augment-extensions/coding-standards/matlab/rules/04-numerical-correctness-and-reproducibility.md",
+        "augment-extensions/coding-standards/matlab/rules/05-errors-files-and-resources.md",
+        "augment-extensions/coding-standards/matlab/rules/06-classes-and-state-ownership.md",
+        "augment-extensions/coding-standards/matlab/rules/07-readability-performance-and-optional-compute.md",
+        "augment-extensions/coding-standards/matlab/rules/08-testing-and-analysis.md",
+        "augment-extensions/coding-standards/matlab/rules/09-security-and-portability.md",
+        "augment-extensions/coding-standards/matlab/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/matlab-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/specs/coding-standards/matlab/spec.md",
+        "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
+    "bd-au69": {
+      "title": "Add TensorFlow coding standards module and verify GUI package lifecycle",
+      "status": "blocked",
+      "relatedSpecs": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/coding-standards/tensorflow/CHANGELOG.md",
+        "augment-extensions/coding-standards/tensorflow/README.md",
+        "augment-extensions/coding-standards/tensorflow/VERSION",
+        "augment-extensions/coding-standards/tensorflow/examples/README.md",
+        "augment-extensions/coding-standards/tensorflow/examples/requirements.txt",
+        "augment-extensions/coding-standards/tensorflow/examples/synthetic_regression.py",
+        "augment-extensions/coding-standards/tensorflow/examples/test_synthetic_regression.py",
+        "augment-extensions/coding-standards/tensorflow/metadata.json",
+        "augment-extensions/coding-standards/tensorflow/module.json",
+        "augment-extensions/coding-standards/tensorflow/rules/01-project-baselines-and-compatibility.md",
+        "augment-extensions/coding-standards/tensorflow/rules/02-tensor-contracts-and-numerics.md",
+        "augment-extensions/coding-standards/tensorflow/rules/03-keras-models-and-training.md",
+        "augment-extensions/coding-standards/tensorflow/rules/04-tf-data-pipelines.md",
+        "augment-extensions/coding-standards/tensorflow/rules/05-execution-and-performance.md",
+        "augment-extensions/coding-standards/tensorflow/rules/06-model-lifecycle-and-serialization.md",
+        "augment-extensions/coding-standards/tensorflow/rules/07-testing-security-and-supply-chain.md",
+        "augment-extensions/coding-standards/tensorflow/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/tensorflow-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/add-tensorflow-coding-standards/.openspec.yaml",
+        "openspec/changes/add-tensorflow-coding-standards/design.md",
+        "openspec/changes/add-tensorflow-coding-standards/proposal.md",
+        "openspec/changes/add-tensorflow-coding-standards/specs/coding-standards/tensorflow/spec.md",
+        "openspec/changes/add-tensorflow-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/add-tensorflow-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
     "bd-5gim": {
       "title": "Invalid export targets can be silently filtered",
       "status": "closed",
@@ -10787,6 +11023,80 @@
       ],
       "dependencies": []
     },
+    "bd-m5xj": {
+      "title": "Add Flutter coding standards module and verify GUI package lifecycle",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "augment-extensions/coding-standards/flutter/CHANGELOG.md",
+        "augment-extensions/coding-standards/flutter/README.md",
+        "augment-extensions/coding-standards/flutter/VERSION",
+        "augment-extensions/coding-standards/flutter/examples/README.md",
+        "augment-extensions/coding-standards/flutter/examples/accessible_contact_form_test.dart",
+        "augment-extensions/coding-standards/flutter/examples/adaptive_notes_app.dart",
+        "augment-extensions/coding-standards/flutter/examples/async_task_list_app.dart",
+        "augment-extensions/coding-standards/flutter/examples/resource_timer_app.dart",
+        "augment-extensions/coding-standards/flutter/examples/validated_contact_form.dart",
+        "augment-extensions/coding-standards/flutter/metadata.json",
+        "augment-extensions/coding-standards/flutter/module.json",
+        "augment-extensions/coding-standards/flutter/rules/01-project-baseline-and-tooling.md",
+        "augment-extensions/coding-standards/flutter/rules/02-widget-composition-and-lifecycle.md",
+        "augment-extensions/coding-standards/flutter/rules/03-state-management-and-architecture.md",
+        "augment-extensions/coding-standards/flutter/rules/04-layout-navigation-and-theming.md",
+        "augment-extensions/coding-standards/flutter/rules/05-forms-localization-and-user-feedback.md",
+        "augment-extensions/coding-standards/flutter/rules/06-asynchronous-work-and-resource-lifecycle.md",
+        "augment-extensions/coding-standards/flutter/rules/07-accessibility-and-input.md",
+        "augment-extensions/coding-standards/flutter/rules/08-rendering-performance.md",
+        "augment-extensions/coding-standards/flutter/rules/09-platform-integration-and-security.md",
+        "augment-extensions/coding-standards/flutter/rules/10-testing-and-ci.md",
+        "augment-extensions/coding-standards/flutter/sources.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/flutter-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/add-flutter-coding-standards/.openspec.yaml",
+        "openspec/changes/add-flutter-coding-standards/design.md",
+        "openspec/changes/add-flutter-coding-standards/proposal.md",
+        "openspec/changes/add-flutter-coding-standards/specs/coding-standards/flutter/spec.md",
+        "openspec/changes/add-flutter-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/add-flutter-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "bd-lt4n": {
+      "title": "Sync active Assembly standards OpenSpec delta",
+      "status": "open",
+      "relatedSpecs": [
+        "coding-standards/assembly",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/add-assembly-coding-standards/specs/terminal-manager/spec.md"
+      ],
+      "dependencies": []
+    },
     "bd-zrc1": {
       "title": "Add Scala coding standards module and verify GUI lifecycle",
       "status": "closed",
@@ -10943,7 +11253,7 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": [],
-      "lastUpdated": "2026-12-20T05:17:25.033Z"
+      "lastUpdated": "2026-12-20T05:11:52.380Z"
     },
     "bd-mq37": {
       "title": "Add Haskell coding standards module and verify GUI package lifecycle",
@@ -11000,7 +11310,7 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": [],
-      "lastUpdated": "2026-12-20T07:05:00.000Z"
+      "lastUpdated": "2026-12-20T07:05:37.563Z"
     },
     "bd-f4hl": {
       "title": "Implement Ansible coding standards module and verify package GUI",
@@ -11095,6 +11405,58 @@
       ],
       "dependencies": [],
       "priority": "high"
+    },
+    "bd-niqy": {
+      "title": "Add MATLAB coding standards module and GUI integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "augment-extensions/coding-standards/matlab/CHANGELOG.md",
+        "augment-extensions/coding-standards/matlab/README.md",
+        "augment-extensions/coding-standards/matlab/VERSION",
+        "augment-extensions/coding-standards/matlab/examples/README.md",
+        "augment-extensions/coding-standards/matlab/examples/compare_with_tolerance.m",
+        "augment-extensions/coding-standards/matlab/examples/scale_rows.m",
+        "augment-extensions/coding-standards/matlab/examples/temporary_text_file.m",
+        "augment-extensions/coding-standards/matlab/examples/test_scale_rows.m",
+        "augment-extensions/coding-standards/matlab/metadata.json",
+        "augment-extensions/coding-standards/matlab/module.json",
+        "augment-extensions/coding-standards/matlab/rules/01-baseline-organization-and-path.md",
+        "augment-extensions/coding-standards/matlab/rules/02-functions-interfaces-and-state.md",
+        "augment-extensions/coding-standards/matlab/rules/03-data-shapes-and-indexing.md",
+        "augment-extensions/coding-standards/matlab/rules/04-numerical-correctness-and-reproducibility.md",
+        "augment-extensions/coding-standards/matlab/rules/05-errors-files-and-resources.md",
+        "augment-extensions/coding-standards/matlab/rules/06-classes-and-state-ownership.md",
+        "augment-extensions/coding-standards/matlab/rules/07-readability-performance-and-optional-compute.md",
+        "augment-extensions/coding-standards/matlab/rules/08-testing-and-analysis.md",
+        "augment-extensions/coding-standards/matlab/rules/09-security-and-portability.md",
+        "augment-extensions/coding-standards/matlab/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/matlab-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/specs/coding-standards/matlab/spec.md",
+        "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/matlab/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ]
     },
     "bd-10ng": {
       "title": "Reconcile MongoDB module character count metadata with verifier",
@@ -12936,10 +13298,14 @@
         "bd-iglf",
         "bd-o0bm",
         "bd-obfl",
+        "bd-m5xj",
         "bd-zrc1",
         "bd-vtpr",
         "bd-e7uq",
-        "bd-mq37"
+        "bd-mq37",
+        "bd-au69",
+        "bd-f4hl",
+        "bd-niqy"
       ],
       "governedBy": [
         "terminal-manager",
@@ -12962,10 +13328,14 @@
         "coding-standards/graphql",
         "domain-rules/redis",
         "coding-standards/lean",
+        "coding-standards/flutter",
         "coding-standards/scala",
         "coding-standards/svelte",
         "domain-rules/mongodb",
-        "coding-standards/haskell"
+        "coding-standards/haskell",
+        "coding-standards/tensorflow",
+        "coding-standards/ansible",
+        "coding-standards/matlab"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -13083,7 +13453,8 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "character-count-management.md"
       ]
     },
     "cli/src/commands/gui.ts": {
@@ -13185,6 +13556,7 @@
         "bd-vkik",
         "bd-vhe3",
         "bd-owd6",
+        "bd-m5xj",
         "bd-zrc1",
         "bd-vtpr",
         "bd-e7uq",
@@ -13202,6 +13574,7 @@
         "coding-standards/lua",
         "coding-standards/vue",
         "coding-standards/nextjs",
+        "coding-standards/flutter",
         "coding-standards/scala",
         "coding-standards/svelte",
         "domain-rules/mongodb",
@@ -13320,10 +13693,14 @@
         "bd-iglf",
         "bd-o0bm",
         "bd-obfl",
+        "bd-m5xj",
         "bd-zrc1",
         "bd-vtpr",
         "bd-e7uq",
-        "bd-mq37"
+        "bd-mq37",
+        "bd-au69",
+        "bd-f4hl",
+        "bd-niqy"
       ],
       "governedBy": [
         "terminal-manager",
@@ -13356,10 +13733,14 @@
         "coding-standards/nestjs",
         "domain-rules/redis",
         "coding-standards/lean",
+        "coding-standards/flutter",
         "coding-standards/scala",
         "coding-standards/svelte",
         "domain-rules/mongodb",
-        "coding-standards/haskell"
+        "coding-standards/haskell",
+        "coding-standards/tensorflow",
+        "coding-standards/ansible",
+        "coding-standards/matlab"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -14436,11 +14817,16 @@
         "bd-qftj",
         "bd-2w67",
         "bd-obfl",
+        "bd-m5xj",
+        "bd-lt4n",
         "bd-zrc1",
         "bd-vtpr",
         "bd-e7uq",
         "bd-mq37",
+        "bd-au69",
+        "bd-f4hl",
         "bd-6ie6",
+        "bd-niqy",
         "bd-10ng"
       ],
       "governedBy": [
@@ -14524,11 +14910,15 @@
         "issue-04-lifecycle-backup-restore-transaction",
         "issue-05-ai-prompts-restore-protection",
         "coding-standards/lean",
+        "coding-standards/flutter",
         "coding-standards/scala",
         "coding-standards/svelte",
         "domain-rules/mongodb",
         "coding-standards/haskell",
-        "lifecycle-core-rule-repair"
+        "coding-standards/tensorflow",
+        "coding-standards/ansible",
+        "lifecycle-core-rule-repair",
+        "coding-standards/matlab"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -15213,11 +15603,16 @@
         "bd-qftj",
         "bd-2w67",
         "bd-obfl",
+        "bd-m5xj",
+        "bd-lt4n",
         "bd-zrc1",
         "bd-vtpr",
         "bd-e7uq",
         "bd-mq37",
+        "bd-au69",
+        "bd-f4hl",
         "bd-6ie6",
+        "bd-niqy",
         "bd-10ng"
       ],
       "governedBy": [
@@ -15293,11 +15688,15 @@
         "issue-04-lifecycle-backup-restore-transaction",
         "issue-05-ai-prompts-restore-protection",
         "coding-standards/lean",
+        "coding-standards/flutter",
         "coding-standards/scala",
         "coding-standards/svelte",
         "domain-rules/mongodb",
         "coding-standards/haskell",
-        "lifecycle-core-rule-repair"
+        "coding-standards/tensorflow",
+        "coding-standards/ansible",
+        "lifecycle-core-rule-repair",
+        "coding-standards/matlab"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -15371,7 +15770,8 @@
         "bd-iglf",
         "bd-o0bm",
         "bd-zrc1",
-        "bd-mq37"
+        "bd-mq37",
+        "bd-au69"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -15407,7 +15807,8 @@
         "domain-rules/redis",
         "domain-rules/seo",
         "coding-standards/scala",
-        "coding-standards/haskell"
+        "coding-standards/haskell",
+        "coding-standards/tensorflow"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -16192,10 +16593,14 @@
         "bd-iglf",
         "bd-o0bm",
         "bd-obfl",
+        "bd-m5xj",
         "bd-zrc1",
         "bd-vtpr",
         "bd-e7uq",
         "bd-mq37",
+        "bd-au69",
+        "bd-f4hl",
+        "bd-niqy",
         "bd-10ng"
       ],
       "governedBy": [
@@ -16235,10 +16640,14 @@
         "domain-rules/redis",
         "domain-rules/seo",
         "coding-standards/lean",
+        "coding-standards/flutter",
         "coding-standards/scala",
         "coding-standards/svelte",
         "domain-rules/mongodb",
-        "coding-standards/haskell"
+        "coding-standards/haskell",
+        "coding-standards/tensorflow",
+        "coding-standards/ansible",
+        "coding-standards/matlab"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -16300,10 +16709,14 @@
         "bd-iglf",
         "bd-o0bm",
         "bd-obfl",
+        "bd-m5xj",
         "bd-zrc1",
         "bd-vtpr",
         "bd-e7uq",
         "bd-mq37",
+        "bd-au69",
+        "bd-f4hl",
+        "bd-niqy",
         "bd-10ng"
       ],
       "governedBy": [
@@ -16341,10 +16754,14 @@
         "domain-rules/redis",
         "domain-rules/seo",
         "coding-standards/lean",
+        "coding-standards/flutter",
         "coding-standards/scala",
         "coding-standards/svelte",
         "domain-rules/mongodb",
-        "coding-standards/haskell"
+        "coding-standards/haskell",
+        "coding-standards/tensorflow",
+        "coding-standards/ansible",
+        "coding-standards/matlab"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -16855,10 +17272,14 @@
         "bd-iglf",
         "bd-o0bm",
         "bd-obfl",
+        "bd-m5xj",
         "bd-zrc1",
         "bd-vtpr",
         "bd-e7uq",
-        "bd-mq37"
+        "bd-mq37",
+        "bd-f4hl",
+        "bd-niqy",
+        "bd-au69"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -16884,10 +17305,14 @@
         "domain-rules/redis",
         "domain-rules/seo",
         "coding-standards/lean",
+        "coding-standards/flutter",
         "coding-standards/scala",
         "coding-standards/svelte",
         "domain-rules/mongodb",
-        "coding-standards/haskell"
+        "coding-standards/haskell",
+        "coding-standards/ansible",
+        "coding-standards/matlab",
+        "coding-standards/tensorflow"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -17801,9 +18226,13 @@
         "bd-6oiq",
         "bd-gqmx",
         "bd-obfl",
+        "bd-m5xj",
         "bd-zrc1",
         "bd-vtpr",
-        "bd-mq37"
+        "bd-mq37",
+        "bd-au69",
+        "bd-f4hl",
+        "bd-niqy"
       ],
       "governedBy": [
         "terminal-manager",
@@ -17829,9 +18258,13 @@
         "coding-standards/graphql",
         "coding-standards/nestjs",
         "coding-standards/lean",
+        "coding-standards/flutter",
         "coding-standards/scala",
         "coding-standards/svelte",
-        "coding-standards/haskell"
+        "coding-standards/haskell",
+        "coding-standards/tensorflow",
+        "coding-standards/ansible",
+        "coding-standards/matlab"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -24604,6 +25037,7 @@
         "bd-vhe3",
         "bd-owd6",
         "bd-o0bm",
+        "bd-m5xj",
         "bd-zrc1",
         "bd-mq37"
       ],
@@ -24616,6 +25050,7 @@
         "coding-standards/lua",
         "coding-standards/vue",
         "coding-standards/nextjs",
+        "coding-standards/flutter",
         "coding-standards/scala",
         "coding-standards/haskell"
       ],
@@ -33099,85 +33534,399 @@
         "coordination-system.md"
       ]
     },
+    "augment-extensions/coding-standards/flutter/CHANGELOG.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/README.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/VERSION": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/examples/README.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/examples/accessible_contact_form_test.dart": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/examples/adaptive_notes_app.dart": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/examples/async_task_list_app.dart": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/examples/resource_timer_app.dart": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/examples/validated_contact_form.dart": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/metadata.json": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/module.json": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/rules/01-project-baseline-and-tooling.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/rules/02-widget-composition-and-lifecycle.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/rules/03-state-management-and-architecture.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/rules/04-layout-navigation-and-theming.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/rules/05-forms-localization-and-user-feedback.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/rules/06-asynchronous-work-and-resource-lifecycle.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/rules/07-accessibility-and-input.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/rules/08-rendering-performance.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/rules/09-platform-integration-and-security.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/rules/10-testing-and-ci.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flutter/sources.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-flutter-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-flutter-coding-standards/design.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-flutter-coding-standards/proposal.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-flutter-coding-standards/specs/coding-standards/flutter/spec.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-flutter-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-flutter-coding-standards/tasks.md": {
+      "createdBy": "bd-m5xj",
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/flutter-module.integration.test.ts": {
+      "modifiedBy": [
+        "bd-m5xj"
+      ],
+      "governedBy": [
+        "coding-standards/flutter",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-assembly-coding-standards/specs/terminal-manager/spec.md": {
+      "modifiedBy": [
+        "bd-lt4n"
+      ],
+      "governedBy": [
+        "coding-standards/assembly",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
     "cli/src/commands/__tests__/scala-module.integration.test.ts": {
-      "createdBy": "bd-zrc1",
-      "governedBy": [
-        "coding-standards/scala",
-        "terminal-manager"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/archive/2026-12-19-add-scala-coding-standards/.openspec.yaml": {
-      "createdBy": "bd-zrc1",
-      "governedBy": [
-        "coding-standards/scala",
-        "terminal-manager"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/archive/2026-12-19-add-scala-coding-standards/proposal.md": {
-      "createdBy": "bd-zrc1",
-      "governedBy": [
-        "coding-standards/scala",
-        "terminal-manager"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/archive/2026-12-19-add-scala-coding-standards/design.md": {
-      "createdBy": "bd-zrc1",
-      "governedBy": [
-        "coding-standards/scala",
-        "terminal-manager"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/archive/2026-12-19-add-scala-coding-standards/tasks.md": {
-      "createdBy": "bd-zrc1",
-      "governedBy": [
-        "coding-standards/scala",
-        "terminal-manager"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/archive/2026-12-19-add-scala-coding-standards/specs/coding-standards/scala/spec.md": {
-      "createdBy": "bd-zrc1",
-      "governedBy": [
-        "coding-standards/scala",
-        "terminal-manager"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/archive/2026-12-19-add-scala-coding-standards/specs/terminal-manager/spec.md": {
       "createdBy": "bd-zrc1",
       "governedBy": [
         "coding-standards/scala",
@@ -33386,6 +34135,84 @@
       ]
     },
     "augment-extensions/coding-standards/scala/examples/scala-3/AccountAndDelivery.scala": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-scala-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-scala-coding-standards/proposal.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-scala-coding-standards/design.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-scala-coding-standards/tasks.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-scala-coding-standards/specs/coding-standards/scala/spec.md": {
+      "createdBy": "bd-zrc1",
+      "governedBy": [
+        "coding-standards/scala",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-19-add-scala-coding-standards/specs/terminal-manager/spec.md": {
       "createdBy": "bd-zrc1",
       "governedBy": [
         "coding-standards/scala",
@@ -33645,6 +34472,21 @@
         "coordination-system.md"
       ]
     },
+    "cli/src/commands/__tests__/svelte-module.integration.test.ts": {
+      "modifiedBy": [
+        "bd-vtpr"
+      ],
+      "governedBy": [
+        "coding-standards/svelte",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
     "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/.openspec.yaml": {
       "createdBy": "bd-vtpr",
       "modifiedBy": [],
@@ -33718,21 +34560,6 @@
     "openspec/changes/archive/2026-12-19-add-svelte-coding-standards/tasks.md": {
       "createdBy": "bd-vtpr",
       "modifiedBy": [],
-      "governedBy": [
-        "coding-standards/svelte",
-        "terminal-manager"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "cli/src/commands/__tests__/svelte-module.integration.test.ts": {
-      "modifiedBy": [
-        "bd-vtpr"
-      ],
       "governedBy": [
         "coding-standards/svelte",
         "terminal-manager"
@@ -34489,6 +35316,342 @@
         "coordination-system.md"
       ]
     },
+    "augment-extensions/coding-standards/tensorflow/CHANGELOG.md": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/tensorflow/README.md": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/tensorflow/VERSION": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/tensorflow/examples/README.md": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/tensorflow/examples/requirements.txt": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/tensorflow/examples/synthetic_regression.py": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/tensorflow/examples/test_synthetic_regression.py": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/tensorflow/metadata.json": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/tensorflow/module.json": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/tensorflow/rules/01-project-baselines-and-compatibility.md": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/tensorflow/rules/02-tensor-contracts-and-numerics.md": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/tensorflow/rules/03-keras-models-and-training.md": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/tensorflow/rules/04-tf-data-pipelines.md": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/tensorflow/rules/05-execution-and-performance.md": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/tensorflow/rules/06-model-lifecycle-and-serialization.md": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/tensorflow/rules/07-testing-security-and-supply-chain.md": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/tensorflow/sources.md": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/tensorflow-module.integration.test.ts": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-tensorflow-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-tensorflow-coding-standards/design.md": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-tensorflow-coding-standards/proposal.md": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-tensorflow-coding-standards/specs/coding-standards/tensorflow/spec.md": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-tensorflow-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-tensorflow-coding-standards/tasks.md": {
+      "createdBy": "bd-au69",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/tensorflow",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
     "cli/src/commands/__tests__/ansible-module.integration.test.ts": {
       "createdBy": "bd-f4hl",
       "modifiedBy": [],
@@ -35068,6 +36231,454 @@
         "coordination-system.md",
         "module-development.md",
         "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/CHANGELOG.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/README.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/VERSION": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/examples/README.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/examples/compare_with_tolerance.m": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/examples/scale_rows.m": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/examples/temporary_text_file.m": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/examples/test_scale_rows.m": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/metadata.json": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/module.json": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/rules/01-baseline-organization-and-path.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/rules/02-functions-interfaces-and-state.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/rules/03-data-shapes-and-indexing.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/rules/04-numerical-correctness-and-reproducibility.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/rules/05-errors-files-and-resources.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/rules/06-classes-and-state-ownership.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/rules/07-readability-performance-and-optional-compute.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/rules/08-testing-and-analysis.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/rules/09-security-and-portability.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/matlab/sources.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/matlab-module.integration.test.ts": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/design.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/proposal.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/specs/coding-standards/matlab/spec.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/tasks.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/matlab/spec.md": {
+      "createdBy": "bd-niqy",
+      "modifiedBy": [
+        "bd-niqy"
+      ],
+      "governedBy": [
+        "coding-standards/matlab",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     }
   }

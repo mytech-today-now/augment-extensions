@@ -78,14 +78,14 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 
 #### Scenario: Browse all discovered coding standards
 
-- **GIVEN** the installed Augx package contains valid manifests for the 50 canonical modules listed in the search scenario
+- **GIVEN** the installed Augx package contains valid manifests for the 52 canonical modules listed in the search scenario
 - **WHEN** a user opens `Browse Coding Standards & Tools`
 - **THEN** the category list contains each canonical module for browsing and linking
 
 #### Scenario: Search and link every requested coding standard
 
-- **GIVEN** the installed Augx package contains all 50 requested module manifests
-- The canonical IDs are `coding-standards/angular`, `coding-standards/ansible`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/haskell`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/lean`, `coding-standards/matlab`, `coding-standards/nodejs`, `coding-standards/nestjs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`, `coding-standards/swift`, `coding-standards/terraform`, `coding-standards/typescript`, and `coding-standards/vue`.
+- **GIVEN** the installed Augx package contains all 52 requested module manifests
+- The canonical IDs are `coding-standards/angular`, `coding-standards/ansible`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/flutter`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/haskell`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/lean`, `coding-standards/matlab`, `coding-standards/nodejs`, `coding-standards/nestjs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`, `coding-standards/swift`, `coding-standards/tensorflow`, `coding-standards/terraform`, `coding-standards/typescript`, and `coding-standards/vue`.
 - **WHEN** a user searches for each canonical module ID and selects it for linking
 - **THEN** each module is linked under its canonical ID exactly once and unrelated existing links remain intact
 
@@ -123,6 +123,13 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 - **THEN** the Dart module is returned exactly once under `coding-standards/dart`
 - **AND** unrelated languages and framework modules are not merged into the Dart result
 
+#### Scenario: Search distinguishes Flutter from Dart
+
+- **GIVEN** the Flutter framework and Dart language modules are available
+- **WHEN** a user searches for `Flutter`, `flutter-standards`, `flutter-ui`, or `coding-standards/flutter`
+- **THEN** the Flutter module is returned exactly once under `coding-standards/flutter`
+- **AND** the Dart module remains a separate language-focused choice and is not returned as Flutter guidance
+
 #### Scenario: Search distinguishes Svelte from framework and language choices
 
 - **GIVEN** Svelte, JavaScript, TypeScript, and React manifests are available
@@ -135,7 +142,6 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 - **GIVEN** a user opens Svelte module details in the GUI
 - **WHEN** the user selects README.md, a rule, sources.md, or an example
 - **THEN** the selected file is displayed as text without being executed
-
 
 #### Scenario: Search distinguishes R from unrelated standards
 
@@ -210,6 +216,14 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 - **WHEN** a user searches for `Haskell`, `haskell-standards`, `Haskell 2010`, `GHC`, or `coding-standards/haskell`
 - **THEN** the single Haskell result is `coding-standards/haskell` with its own manifest metadata and declared README, rules, and examples
 - **AND** the user can browse, link, and unlink the static module through the generic GUI flow
+
+#### Scenario: Search distinguishes MATLAB from GNU Octave
+
+- **GIVEN** the MATLAB manifest is available in the installed Augx package
+- **WHEN** a user searches for `MATLAB`, `matlab-language`, `matlab-standards`, or `coding-standards/matlab`
+- **THEN** the single MATLAB result is `coding-standards/matlab` with its manifest metadata and declared static assets
+- **AND** an Octave-only search does not select the MATLAB module
+- **AND** browsing, linking, and unlinking use the generic GUI flow and preserve unrelated project configuration
 
 ### Requirement: Svelte is distinct and browseable in the module manager
 
@@ -301,3 +315,21 @@ The maintained package and terminal-manager inventories SHALL include each suppo
 - **AND** content is read as text without executing Ansible code
 - **AND** link, unlink, and cancellation preserve unrelated and pinned project configuration
 - **AND** unrelated Python, Terraform, and general YAML searches do not return the Ansible module
+
+### Requirement: MATLAB stays distinct from GNU Octave in the module manager
+
+The manager SHALL find the canonical MATLAB coding-standards manifest through normal discovery, return it once for its MATLAB-specific identifiers, show its declared static assets, and support reversible linking through the existing GUI and CLI lifecycle. MATLAB searches SHALL NOT merge GNU Octave or unrelated language results into the MATLAB module. Link and unlink operations SHALL preserve unrelated project configuration.
+
+#### Scenario: Search and browse MATLAB
+
+- **GIVEN** the installed package includes the MATLAB manifest
+- **WHEN** a user searches for `MATLAB`, `matlab-language`, `matlab-standards`, or `coding-standards/matlab` and opens the result
+- **THEN** the single result is `coding-standards/matlab` with its own metadata and declared static assets
+- **AND** an Octave-only query does not return MATLAB
+
+#### Scenario: Link and unlink MATLAB without changing sibling settings
+
+- **GIVEN** a project has existing module links and unrelated settings
+- **WHEN** a user links and then unlinks `coding-standards/matlab` through the GUI or CLI
+- **THEN** MATLAB is linked at most once and is removed on unlink
+- **AND** all pre-existing links, pins, and settings are retained

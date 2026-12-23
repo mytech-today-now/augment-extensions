@@ -1,0 +1,11 @@
+# Accessibility and Input
+
+Treat accessibility as part of the widget contract. Prefer standard widgets with built-in semantics when they fit. For custom controls, expose a meaningful role, label, value, and available action through `Semantics`. Avoid announcing the same information twice, and do not make a gesture-only control impossible to reach with keyboard or assistive technology.
+
+Test interactive flows with platform screen readers such as TalkBack and VoiceOver, and with keyboard navigation on desktop and web. Check predictable focus order, visible focus, shortcuts where appropriate, dismissal and escape behavior, hover and pointer states, and focus restoration after dialogs or routes. Use Flutter's accessibility testing tools as one layer of evidence, not a substitute for testing on target platforms.
+
+Respect text scaling and system display settings. Allow labels, errors, and content to wrap; do not clamp or disable user text scaling to preserve a fixed design. Maintain sufficient contrast for text and controls and ensure state is understandable without color alone. Use Flutter's [accessibility styling guidance](https://docs.flutter.dev/ui/accessibility/ui-design-and-styling) and [accessibility testing guide](https://docs.flutter.dev/ui/accessibility/accessibility-testing) to exercise contrast, labels, and tap targets.
+
+Honor reduced-motion preferences in custom, nonessential animation. Framework animations use platform accessibility features, but custom animation behavior may need to read `MediaQuery.disableAnimationsOf` or another relevant platform feature. Offer a useful nonanimated state and avoid flashing effects. Do not assume every platform represents reduced motion with the same property. See [`MediaQueryData.disableAnimations`](https://api.flutter.dev/flutter/widgets/MediaQueryData/disableAnimations.html).
+
+For Flutter web, verify the semantics tree and actual screen-reader behavior for the chosen renderer and hosting configuration. Flutter web exposes semantics through an accessible DOM layer; confirm the project's initialization and accessibility behavior with the [web accessibility guide](https://docs.flutter.dev/ui/accessibility/web-accessibility).

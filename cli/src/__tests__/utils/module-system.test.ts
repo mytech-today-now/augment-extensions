@@ -287,6 +287,32 @@ describe('validateProjectAgnostic', () => {
     );
   });
 
+  it('allows exact official Flutter documentation hosts but warns about unknown and lookalike hosts', () => {
+    withModuleFixture(
+      {
+        'docs/sources.md': [
+          'https://docs.flutter.dev/ui',
+          'https://api.flutter.dev/flutter/widgets/State-class.html',
+          'https://unrecognized.example/project/'
+        ].join('\n'),
+        'docs/lookalike.md': 'https://docs.flutter.dev.attacker.example/ui/\n',
+        'examples/lookalike.dart': 'const endpoint = "https://api.flutter.dev.attacker.example/api";\n'
+      },
+      modulePath => {
+        const result = validateProjectAgnostic(modulePath);
+
+        expect(result.valid).toBe(true);
+        expect(result.errors).toEqual([]);
+        expect(result.warnings).toHaveLength(3);
+        expect(result.warnings).toEqual(expect.arrayContaining([
+          'Potential project-specific URL in sources.md: https://unrecognized.example',
+          'Potential project-specific URL in lookalike.md: https://docs.flutter.dev.attacker.example',
+          'Potential project-specific URL in lookalike.dart: https://api.flutter.dev.attacker.example'
+        ]));
+      }
+    );
+  });
+
   it('allows exact official R documentation hosts and warns about unknown or lookalike URLs', () => {
     withModuleFixture(
       {

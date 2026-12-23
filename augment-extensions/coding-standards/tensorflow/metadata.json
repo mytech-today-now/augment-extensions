@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "name": "tensorflow-standards",
+  "displayName": "TensorFlow Coding Standards",
+  "description": "Project-agnostic TensorFlow and Keras guidance for tensor contracts, model APIs, tf.data, execution, performance, testing, and artifact safety.",
+  "type": "coding-standards",
+  "language": "python",
+  "framework": "tensorflow",
+  "tags": [
+    "tensorflow",
+    "tensorflow-standards",
+    "tensorflow-framework",
+    "tf",
+    "tf.keras",
+    "keras",
+    "keras-3",
+    "tf.data",
+    "deep-learning",
+    "deep learning",
+    "deep-learning-framework",
+    "machine-learning",
+    "gpu",
+    "accelerator",
+    "model-serialization",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0",
+    "consumerBaselinePolicy": "This module sets no universal TensorFlow, Keras, Python, platform, CUDA, or accelerator baseline. Follow the consuming project's dependency lock, deployment targets, and CI matrix.",
+    "frameworkVersionContext": "TensorFlow 2.16 made Keras 3 the default tf.keras implementation. Earlier releases and projects using tf-keras have different compatibility and serialization behavior.",
+    "exampleBaseline": "The optional synthetic example pins tensorflow==2.16.1 and uses CPU-capable tf.keras APIs. It is an example baseline, not a consumer support promise.",
+    "documentationChecked": "2026-12-20"
+  },
+  "characterCount": 41834,
+  "lastUpdated": "2026-12-20",
+  "files": {
+    "rules": [
+      "01-project-baselines-and-compatibility.md",
+      "02-tensor-contracts-and-numerics.md",
+      "03-keras-models-and-training.md",
+      "04-tf-data-pipelines.md",
+      "05-execution-and-performance.md",
+      "06-model-lifecycle-and-serialization.md",
+      "07-testing-security-and-supply-chain.md"
+    ],
+    "examples": [
+      "README.md",
+      "requirements.txt",
+      "synthetic_regression.py",
+      "test_synthetic_regression.py"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "module.json",
+      "metadata.json"
+    ]
+  }
+}

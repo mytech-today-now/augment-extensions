@@ -8,6 +8,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 
 ## Specifications
 
+### [MATLAB Coding Standards](./matlab/spec.md)
+- **Module**: `augment-extensions/coding-standards/matlab/`
+- **Canonical ID**: `coding-standards/matlab`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic MATLAB guidance for release baselines, functions, array and data contracts, numerical correctness, safe resources, testing, performance, security, and portability.
+- **Compatibility**: Sets no universal MATLAB release, toolbox, platform, or deployment baseline. GNU Octave is a separate implementation and is not implied as a supported substitute.
+- **Examples**: Built-in-only static MATLAB files for validated row scaling, tolerance comparisons, function-based tests, and exact temporary-file cleanup.
+
 ### [Ansible Coding Standards](./ansible/spec.md)
 - **Module**: `augment-extensions/coding-standards/ansible/`
 - **Canonical ID**: `coding-standards/ansible`
@@ -56,6 +64,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Compatibility**: Uses a Dart 3.0 baseline. The consuming project's declared SDK, language version, runtime, dependencies, and platform targets remain authoritative.
 - **Examples**: Dependency-free Dart SDK examples for records and patterns, JSON validation, stream cleanup, and native isolate work.
 
+### [Flutter Coding Standards](./flutter/spec.md)
+- **Module**: `augment-extensions/coding-standards/flutter/`
+- **Canonical ID**: `coding-standards/flutter`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic Flutter framework guidance for widget composition, lifecycle, application architecture, adaptive UI, accessibility, platform integration, testing, and performance.
+- **Compatibility**: No fixed minimum. The checked example baseline is Flutter 3.50.3 with Dart 3.14.3; the consuming project's declared Flutter and Dart SDK constraints remain authoritative.
+- **Examples**: Complete local Flutter app examples for adaptive navigation, validated forms, asynchronous task states, resource disposal, and accessibility testing.
+
 ### [Haskell Coding Standards](./haskell/spec.md)
 - **Module**: `augment-extensions/coding-standards/haskell/`
 - **Canonical ID**: `coding-standards/haskell`
@@ -63,6 +79,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Scope**: Project-agnostic Haskell guidance for compiler baselines, types and API design, purity, laziness, errors, IO, resources, concurrency, testing, packaging, and security.
 - **Compatibility**: No fixed GHC minimum. The examples use Haskell 2010 syntax and declare a sample `base` bound; the consuming project's compiler and package configuration remain authoritative.
 - **Examples**: A small Cabal package with an abstract validated quantity type, a command-line IO boundary, and dependency-free tests.
+
+### [TensorFlow Coding Standards](./tensorflow/spec.md)
+- **Module**: `augment-extensions/coding-standards/tensorflow/`
+- **Canonical ID**: `coding-standards/tensorflow`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic TensorFlow and Keras guidance for compatibility baselines, tensor contracts, models and training, `tf.data`, execution, performance, serialization, testing, and artifact safety.
+- **Compatibility**: Sets no universal TensorFlow, Keras, Python, platform, CUDA, or accelerator matrix. The optional CPU example pins TensorFlow 2.16.1 and is not a consumer support promise.
+- **Examples**: Inline synthetic regression values, CPU training, shape and finite-value checks, and a local `.keras` save/load round trip.
 
 ### [Kotlin Coding Standards](./kotlin/spec.md)
 - **Module**: `augment-extensions/coding-standards/kotlin/`

@@ -1,0 +1,71 @@
+{
+  "name": "tensorflow-standards",
+  "version": "1.0.0",
+  "displayName": "TensorFlow Coding Standards",
+  "description": "Project-agnostic TensorFlow and Keras guidance for tensor contracts, model APIs, tf.data, execution, performance, testing, and artifact safety.",
+  "type": "coding-standards",
+  "language": "python",
+  "framework": "tensorflow",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "tensorflow",
+    "tensorflow-standards",
+    "tensorflow-framework",
+    "tf",
+    "tf.keras",
+    "keras",
+    "keras-3",
+    "tf.data",
+    "deep-learning",
+    "deep learning",
+    "deep-learning-framework",
+    "machine-learning",
+    "gpu",
+    "accelerator",
+    "model-serialization",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "consumerBaselinePolicy": "This module sets no universal TensorFlow, Keras, Python, platform, CUDA, or accelerator baseline. Follow the consuming project's dependency lock, deployment targets, and CI matrix.",
+    "frameworkVersionContext": "TensorFlow 2.16 made Keras 3 the default tf.keras implementation. Earlier releases and projects using tf-keras have different compatibility and serialization behavior.",
+    "exampleBaseline": "The optional synthetic example pins tensorflow==2.16.1 and uses CPU-capable tf.keras APIs. It is an example baseline, not a consumer support promise.",
+    "documentationChecked": "2026-12-20"
+  },
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "examples/README.md",
+    "examples/requirements.txt",
+    "examples/synthetic_regression.py",
+    "examples/test_synthetic_regression.py",
+    "metadata.json",
+    "module.json",
+    "rules/01-project-baselines-and-compatibility.md",
+    "rules/02-tensor-contracts-and-numerics.md",
+    "rules/03-keras-models-and-training.md",
+    "rules/04-tf-data-pipelines.md",
+    "rules/05-execution-and-performance.md",
+    "rules/06-model-lifecycle-and-serialization.md",
+    "rules/07-testing-security-and-supply-chain.md",
+    "sources.md"
+  ],
+  "guiAssets": [
+    "sources.md",
+    "examples/README.md"
+  ],
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "dependencies": []
+  },
+  "augment": {
+    "characterCount": 41834,
+    "priority": "high",
+    "category": "coding-standards",
+    "language": "python",
+    "framework": "tensorflow",
+    "autoLoad": false
+  }
+}

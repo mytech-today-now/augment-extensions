@@ -246,6 +246,28 @@ augx link coding-standards/dart
 augx link coding-standards/django
 ```
 
+### Flutter Coding Standards
+- **Module**: `coding-standards/flutter`
+- **Version**: 1.0.0
+- **Character Count**: ~51,692
+- **Description**: Project-agnostic Flutter framework guidance for widgets, application architecture, adaptive UI, accessibility, platform integration, testing, and performance.
+- **Contents**:
+  - 01 project baseline and tooling
+  - 02 widget composition and lifecycle
+  - 03 state management and architecture
+  - 04 layout navigation and theming
+  - 05 forms localization and user feedback
+  - 06 asynchronous work and resource lifecycle
+  - 07 accessibility and input
+  - 08 rendering performance
+  - 09 platform integration and security
+  - 10 testing and ci
+
+**Usage**:
+```bash
+augx link coding-standards/flutter
+```
+
 ### Fortran Coding Standards
 - **Module**: `coding-standards/fortran`
 - **Version**: 1.0.0
@@ -878,6 +900,25 @@ augx link coding-standards/svelte
 **Usage**:
 ```bash
 augx link coding-standards/swift
+```
+
+### TensorFlow Coding Standards
+- **Module**: `coding-standards/tensorflow`
+- **Version**: 1.0.0
+- **Character Count**: ~41,834
+- **Description**: Project-agnostic TensorFlow and Keras guidance for tensor contracts, model APIs, tf.data, execution, performance, testing, and artifact safety.
+- **Contents**:
+  - 01 project baselines and compatibility
+  - 02 tensor contracts and numerics
+  - 03 keras models and training
+  - 04 tf data pipelines
+  - 05 execution and performance
+  - 06 model lifecycle and serialization
+  - 07 testing security and supply chain
+
+**Usage**:
+```bash
+augx link coding-standards/tensorflow
 ```
 
 ### Terraform Coding Standards
@@ -1664,10 +1705,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 92
-- **Coding Standards**: 50
+- **Total Modules**: 94
+- **Coding Standards**: 52
 - **Domain Rules**: 32
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,794,983
+- **Total Character Count**: ~5,888,509

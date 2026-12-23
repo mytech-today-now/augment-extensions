@@ -1,0 +1,75 @@
+{
+  "version": "1.0.0",
+  "name": "flutter-standards",
+  "displayName": "Flutter Coding Standards",
+  "description": "Project-agnostic Flutter framework guidance for widgets, application architecture, adaptive UI, accessibility, platform integration, testing, and performance.",
+  "type": "coding-standards",
+  "language": "flutter",
+  "tags": [
+    "flutter",
+    "flutter-framework",
+    "flutter-standards",
+    "flutter-ui",
+    "flutter-widgets",
+    "material-ui",
+    "cupertino-ui",
+    "material-design",
+    "cupertino",
+    "adaptive-ui",
+    "responsive-design",
+    "flutter-accessibility",
+    "flutter-testing",
+    "widget-testing",
+    "platform-channels",
+    "flutter-performance",
+    "flutter-analyzer",
+    "flutter-lifecycle",
+    "state-management",
+    "flutter-localization",
+    "flutter-navigation",
+    "flutter-forms",
+    "flutter-security",
+    "flutter-apps",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "minimumSdk": "No fixed minimum. Follow the consuming project's Flutter and Dart SDK constraints.",
+    "languageVersion": "Dart 3.14.3 is the checked example SDK bundled with Flutter 3.50.3, not a project minimum.",
+    "exampleBaseline": "Flutter 3.50.3 stable and Dart 3.14.3, checked 2026-12-19; examples use standalone material_ui APIs.",
+    "latestStableChecked": "Flutter 3.50.3 with Dart 3.14.3, checked 2026-12-19"
+  },
+  "characterCount": 51692,
+  "lastUpdated": "2026-12-19",
+  "files": {
+    "rules": [
+      "01-project-baseline-and-tooling.md",
+      "02-widget-composition-and-lifecycle.md",
+      "03-state-management-and-architecture.md",
+      "04-layout-navigation-and-theming.md",
+      "05-forms-localization-and-user-feedback.md",
+      "06-asynchronous-work-and-resource-lifecycle.md",
+      "07-accessibility-and-input.md",
+      "08-rendering-performance.md",
+      "09-platform-integration-and-security.md",
+      "10-testing-and-ci.md"
+    ],
+    "examples": [
+      "README.md",
+      "accessible_contact_form_test.dart",
+      "adaptive_notes_app.dart",
+      "async_task_list_app.dart",
+      "resource_timer_app.dart",
+      "validated_contact_form.dart"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "metadata.json",
+      "module.json"
+    ]
+  }
+}

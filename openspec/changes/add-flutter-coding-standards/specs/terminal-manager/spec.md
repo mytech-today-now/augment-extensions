@@ -1,0 +1,120 @@
+# Spec Delta
+
+## MODIFIED Requirements
+
+### Requirement: GUI can search and link the requested coding standards
+
+The GUI SHALL support searching, selecting, static browsing, and project linking for valid modules of type `coding-standards`. It SHALL provide a category browse entry derived from discovered modules, without maintaining a second module registry.
+
+#### Scenario: Browse all discovered coding standards
+
+- **GIVEN** the installed Augx package contains valid manifests for the 45 canonical modules listed in the search scenario
+- **WHEN** a user opens `Browse Coding Standards & Tools`
+- **THEN** the category list contains each canonical module for browsing and linking
+
+#### Scenario: Search and link every requested coding standard
+
+- **GIVEN** the installed Augx package contains all 45 requested module manifests
+- The canonical IDs are `coding-standards/angular`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/flutter`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/lean`, `coding-standards/nodejs`, `coding-standards/nestjs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/swift`, `coding-standards/typescript`, and `coding-standards/vue`.
+- **WHEN** a user searches for each canonical module ID and selects it for linking
+- **THEN** each module is linked under its canonical ID exactly once and unrelated existing links remain intact
+
+#### Scenario: Search distinguishes Angular from TypeScript and React
+
+- **GIVEN** the Angular, TypeScript, and React manifests are available
+- **WHEN** a user searches for `Angular`, `angular-standards`, or the Angular canonical ID
+- **THEN** the Angular module is discoverable by its own metadata
+- **AND** TypeScript and React remain separate coding-standards choices
+
+#### Scenario: Search distinguishes both Python modules
+
+- **GIVEN** both Python manifests are available and `coding-standards/python` is already linked
+- **WHEN** a user searches for `Python` and selects `coding-standards/python-ml-ai` to link
+- **THEN** both canonical IDs remain separate choices and both links remain present after the manager refreshes
+
+#### Scenario: Search distinguishes F# from other languages
+
+- **GIVEN** the F#, C#, Q#, and Fortran manifests are available
+- **WHEN** a user searches for `F#`, `fsharp`, `F sharp`, or `f-sharp`
+- **THEN** the F# module is returned exactly once under `coding-standards/fsharp`
+- **AND** C#, Q#, and Fortran are not returned as F# modules
+
+#### Scenario: Search distinguishes Ruby from unrelated standards
+
+- **GIVEN** the Ruby and other language or framework manifests are available
+- **WHEN** a user searches for ruby, ruby-standards, or another Ruby-specific tag
+- **THEN** the Ruby module is returned exactly once under `coding-standards/ruby`
+- **AND** unrelated languages and framework modules are not merged into the Ruby result
+
+#### Scenario: Search distinguishes Dart from unrelated standards
+
+- **GIVEN** the Dart and other language or framework manifests are available
+- **WHEN** a user searches for `Dart`, `dart-standards`, `dart-sdk`, or another Dart-specific tag
+- **THEN** the Dart module is returned exactly once under `coding-standards/dart`
+- **AND** the Flutter framework module remains separate and is not returned for Dart-specific searches
+
+#### Scenario: Search distinguishes Flutter from Dart
+
+- **GIVEN** both `coding-standards/flutter` and `coding-standards/dart` are available
+- **WHEN** a user searches for `Flutter`, `flutter-standards`, or another Flutter-specific term and opens the Flutter result
+- **THEN** `coding-standards/flutter` appears exactly once with its own metadata and declared README, rules, and examples
+- **AND** the Dart module remains a separate choice and the existing generic browse, link, and unlink flow is used
+
+#### Scenario: Search distinguishes R from unrelated standards
+
+- **GIVEN** the R and other language or framework manifests are available
+- **WHEN** a user searches for `coding-standards/r`, `r-standards`, `r-language`, or `base-r`
+- **THEN** the R module is returned exactly once under `coding-standards/r`
+- **AND** unrelated languages and framework modules remain separate choices
+
+#### Scenario: Search distinguishes Kotlin from Java and Spring
+
+- **GIVEN** the Kotlin, Java, and Spring manifests are available
+- **WHEN** a user searches for `Kotlin`, `kotlin-standards`, `kotlin-lang`, or `kotlin-language`
+- **THEN** the Kotlin module is returned exactly once under `coding-standards/kotlin`
+- **AND** Java and Spring remain separate coding-standards choices
+
+#### Scenario: Lua search finds the standard Lua module
+
+- **GIVEN** the standard Lua module manifest is available
+- **WHEN** a user searches for `Lua`, `lua-standards`, `lua-language`, or `coding-standards/lua`
+- **THEN** the result is the single `coding-standards/lua` module with its actual metadata and tags
+- **AND** an unrelated language search does not return the Lua module
+
+#### Scenario: Search distinguishes Vue from adjacent frameworks
+
+- **GIVEN** the Vue, TypeScript, React, and Angular manifests are available
+- **WHEN** a user searches for `Vue`, `Vue.js`, `vuejs`, `Vue 3`, `vue-3`, `Vue SFC`, `vue-sfc`, or `coding-standards/vue`
+- **THEN** the Vue module is returned exactly once under `coding-standards/vue`
+- **AND** TypeScript, React, and Angular remain separate coding-standards choices
+
+#### Scenario: Search distinguishes Next.js from React and TypeScript
+
+- **GIVEN** the Next.js, React, TypeScript, and Angular manifests are available
+- **WHEN** a user searches for `Next.js`, `NextJS`, `nextjs`, or `coding-standards/nextjs`
+- **THEN** the Next.js module is returned exactly once under `coding-standards/nextjs`
+- **AND** React, TypeScript, and Angular remain separate coding-standards choices
+
+#### Scenario: Search distinguishes GraphQL coding standards from API design guidance
+
+- **GIVEN** both `coding-standards/graphql` and `domain-rules/api-design` are available
+- **WHEN** a user searches for GraphQL, graphql-standards, GraphQL schema, SDL, or gql and inspects the GraphQL coding-standards module
+- **THEN** `coding-standards/graphql` is shown once with its manifest metadata and declared README, rules, and examples
+- **AND** `domain-rules/api-design` remains a separate module
+- **AND** the existing generic GUI browse and link flow is used
+
+#### Scenario: Search distinguishes NestJS from Node.js and Next.js
+
+- **GIVEN** the NestJS, Node.js, and Next.js manifests are available
+- **WHEN** a user searches for `NestJS`, `Nest.js`, `nestjs-standards`, or `coding-standards/nestjs` and opens the result
+- **THEN** `coding-standards/nestjs` appears exactly once with its manifest metadata and declared README, rules, and examples
+- **AND** the Node.js and Next.js modules remain separate choices
+- **AND** the existing generic GUI browse, link, and unlink flow is used
+
+#### Scenario: Search distinguishes Lean from Q#
+
+- **GIVEN** the Lean and Q# manifests are available in the installed Augx package
+- **WHEN** a user searches for `Lean`, `Lean 4`, `lean4`, `lean-standards`, or `coding-standards/lean` and opens the Lean result
+- **THEN** `coding-standards/lean` appears exactly once with its manifest metadata and declared README, rules, and examples
+- **AND** Q# remains a separate module
+- **AND** browsing, linking, and unlinking use the generic GUI flow and preserve unrelated project configuration

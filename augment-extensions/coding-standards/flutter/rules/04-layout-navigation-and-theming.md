@@ -1,0 +1,11 @@
+# Layout, Navigation, and Theming
+
+Design for the constraints and input available to a view, not for one assumed phone size. Flutter layout follows parent constraints: measure the space passed to a component and choose a layout that remains usable. Use `LayoutBuilder` for local width decisions and `MediaQuery` for view properties. Add `SafeArea` or appropriate insets where content could overlap system UI. Avoid fixed dimensions for text, forms, and interactive content when they prevent resizing or rotation. Flutter's [adaptive and responsive guidance](https://docs.flutter.dev/ui/adaptive-responsive) distinguishes fitting the available space from choosing an interaction model that works in that space.
+
+Choose responsive breakpoints from the content's needs and test around each transition. Support orientation changes, window resizing, split-screen, keyboard and pointer input, and foldable display features when those are in the target matrix. Do not infer platform from screen width alone.
+
+Keep one coherent design system per experience. Flutter 3.50 uses standalone `material_ui` and `cupertino_ui` packages for Material and Cupertino widgets in new projects. Follow the imports and localization setup for the project's pinned Flutter release. Choose Material, Cupertino, or an intentional adaptive composition based on product and platform goals; do not mix controls only because they are available. See the [Flutter UI overview](https://docs.flutter.dev/ui) and [3.50 migration guidance](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui).
+
+Centralize colors, typography, shape, and component defaults in the project's theme. Use semantic theme roles instead of duplicating raw styling across screens. Verify contrast, dark mode, text scaling, and platform-specific expectations for all supported themes.
+
+Use `Navigator` for straightforward in-app route stacks. For deep links, browser history, nested navigators, and restoration requirements, use Flutter's `Router` API or the routing solution already selected by the project. Keep URLs and route state consistent for web when required. Implement visible back behavior and preserve form or scroll state where users expect it. Flutter's [navigation guide](https://docs.flutter.dev/ui/navigation) describes these boundaries without requiring one routing package.

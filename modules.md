@@ -238,9 +238,9 @@ See the [Lean module guide](augment-extensions/coding-standards/lean/README.md) 
 - **Version**: 1.0.0
 - **Character Count**: ~41,849
 - **Description**: Project-agnostic MATLAB guidance for release baselines, functions, data contracts, numerical correctness, file safety, testing, and measured performance.
-- **Contents**: Nine focused rules, official MathWorks references, and built-in-only .m examples. MATLAB and GNU Octave are separate implementations.
+- **Contents**: Nine focused rules, MathWorks references checked on 2026-12-20, and built-in-only `.m` examples. MATLAB and GNU Octave are treated as separate implementations.
 
-Search MATLAB, matlab-language, or matlab-standards in augx gui. Browsing is static and does not install MATLAB or Octave, execute examples, or activate a license.
+Search `MATLAB`, `matlab-language`, or `matlab-standards` in `augx gui`. Browsing is static and does not install MATLAB or Octave, execute examples, or activate a license.
 
 **Usage**: augx search MATLAB, augx show coding-standards/matlab, augx link coding-standards/matlab.
 
@@ -505,6 +505,18 @@ augx show coding-standards/scala README.md
 augx link coding-standards/scala
 ```
 
+### Flutter Coding Standards
+- **Module**: `coding-standards/flutter`
+- **Version**: 1.0.0
+- **Character Count**: ~51,692
+- **Description**: Project-agnostic Flutter framework guidance for widgets, application architecture, adaptive UI, accessibility, platform integration, testing, and performance.
+- **Contents**: Ten focused rules for project baselines, widgets, state, layout, forms, asynchronous work, accessibility, performance, platform security, and testing, with static examples.
+
+**Usage**:
+```bash
+augx link coding-standards/flutter
+```
+
 ### Fortran Coding Standards
 - **Module**: `coding-standards/fortran`
 - **Version**: 1.0.0
@@ -614,6 +626,22 @@ augx link coding-standards/python
 ```bash
 augx link coding-standards/python-ml-ai
 augx show coding-standards/python-ml-ai README.md
+```
+
+### TensorFlow Coding Standards
+- **Module**: `coding-standards/tensorflow`
+- **Version**: 1.0.0
+- **Character Count**: ~41,834
+- **Description**: TensorFlow and Keras guidance for framework baselines, tensor contracts, model APIs, `tf.data`, execution, performance, serialization, and artifact safety.
+- **Contents**: Seven focused rules, version-aware official references, synchronized manifests, and an optional CPU example using inline synthetic data and a local `.keras` round trip. The example pins TensorFlow 2.16.1; this is not a consumer support promise.
+
+Search TensorFlow, Keras, `tf.data`, or tensorflow-standards in `augx gui`. Static browsing does not install TensorFlow or execute the example. The module complements the separate Python and Python ML and AI guidance.
+
+**Usage**:
+
+```sh
+augx link coding-standards/tensorflow
+augx show coding-standards/tensorflow README.md
 ```
 
 ### SQL Coding Standards
@@ -979,7 +1007,7 @@ Collections bundle multiple related modules together for easier installation.
   - `coding-standards/html` (v1.0.0) - HTML standards
   - `coding-standards/css` (v1.0.0) - CSS standards
   - `coding-standards/js` (v1.0.0) - JavaScript standards
-- **Total Character Count**: ~164,851
+- **Total Character Count**: ~5888159
 - **Backward Compatibility**: Replaces the deprecated `coding-standards/html-css-js` module
 
 **Usage**:
@@ -1670,11 +1698,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 92
-- **Coding Standards**: 50
+- **Total Modules**: 94
+- **Coding Standards**: 52
 - **Domain Rules**: 32
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~5,794,983
+- **Total Character Count**: ~5,888,509

@@ -11507,7 +11507,8 @@
         "package-lock.json",
         "CHANGELOG.md",
         "README.md",
-        "docs/NPM_PUBLISHING.md"
+        "docs/NPM_PUBLISHING.md",
+        "cli/src/commands/__tests__/lua-module.integration.test.ts"
       ],
       "dependencies": []
     }

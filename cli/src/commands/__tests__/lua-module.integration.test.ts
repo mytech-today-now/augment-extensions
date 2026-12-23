@@ -157,8 +157,9 @@ describe('Lua coding standards integration', () => {
     expect(output()).not.toContain('Module: ' + id);
     log.mockClear();
 
-    const unusualTags = { ...module, metadata: { ...module.metadata, tags: ['', 'lua+5.4'] } };
-    expect(validateModuleMetadata({ ...manifest, tags: ['', 'lua+5.4'] }).valid).toBe(true);
+    const unusualTags = { ...module, metadata: { ...module.metadata, tags: ['lua+5.4'] } };
+    expect(validateModuleMetadata({ ...manifest, tags: ['lua+5.4'] }).valid).toBe(true);
+    expect(validateModuleMetadata({ ...manifest, tags: ['', 'lua+5.4'] }).valid).toBe(false);
     expect(moduleMatchesSearch(unusualTags, 'lua+5.4')).toBe(true);
     expect(moduleMatchesSearch({ ...module, metadata: { ...module.metadata, tags: [] } }, 'no-such-lua-term')).toBe(false);
   });

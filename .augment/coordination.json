@@ -11508,7 +11508,13 @@
         "CHANGELOG.md",
         "README.md",
         "docs/NPM_PUBLISHING.md",
-        "cli/src/commands/__tests__/lua-module.integration.test.ts"
+        "cli/src/commands/__tests__/lua-module.integration.test.ts",
+        "cli/src/commands/__tests__/aws-module.integration.test.ts",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "cli/src/utils/__tests__/mcp-integration.test.ts"
       ],
       "dependencies": []
     }

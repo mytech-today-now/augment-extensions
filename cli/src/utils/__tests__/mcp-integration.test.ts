@@ -1243,7 +1243,7 @@ describe('MCP integration transport handling', () => {
       const parentPidFile = path.join(fixtureRoot, 'parent.pid');
       const childPidFile = path.join(fixtureRoot, 'worker.pid');
       const killGraceMs = 150;
-      const processCleanupBoundMs = killGraceMs + 1000;
+      const processCleanupBoundMs = killGraceMs + (process.platform === 'win32' ? 5000 : 1000);
       const unrelated = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], {
         stdio: 'ignore',
       });

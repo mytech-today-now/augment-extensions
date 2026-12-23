@@ -140,7 +140,7 @@ describe('AWS coding standards integration', () => {
     expect(output()).toContain('s3:GetObject');
     await validateCommand(id);
     expect(output()).toContain('Character count matches declaration');
-    expect(output()).toContain('Validation passed with warnings');
+    expect(output()).toContain('All validations passed');
   });
 
   it('rejects malformed metadata and a missing module manifest', () => {

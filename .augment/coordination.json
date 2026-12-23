@@ -11518,6 +11518,20 @@
         "tests/unit/utils/lifecycle.test.ts"
       ],
       "dependencies": []
+    },
+    "bd-x7j8": {
+      "title": "Create Augment Extensions sales and marketing page",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "docs/marketing/index.html",
+        ".augment/coordination.json"
+      ],
+      "dependencies": [],
+      "lastUpdated": "2026-12-23T18:02:29.407Z"
     }
   },
   "rules": {
@@ -11632,7 +11646,8 @@
           "bd-d1s2",
           "bd-pnp9",
           "bd-qd32",
-          "bd-gqmx"
+          "bd-gqmx",
+          "bd-x7j8"
         ]
       },
       "priority": "high"
@@ -14868,7 +14883,8 @@
         "bd-6ie6",
         "bd-niqy",
         "bd-10ng",
-        "bd-78ln"
+        "bd-78ln",
+        "bd-x7j8"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -36733,6 +36749,14 @@
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md"
+      ]
+    },
+    "docs/marketing/index.html": {
+      "createdBy": "bd-x7j8",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md"
       ]
     }
   }

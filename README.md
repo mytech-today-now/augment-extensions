@@ -15,9 +15,39 @@ Use `augx` to find modules, link them into projects, mirror individual modules i
 Four module categories exist:
 
 - **coding-standards (52)** - Language-, framework-, and platform-specific guidance. The complete inventory below summarizes each module and its rule topics.
+  Modules in alphabetical order: `coding-standards/angular`, `coding-standards/ansible`, `coding-standards/assembly`,
+  `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`,
+  `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`,
+  `coding-standards/dart`, `coding-standards/django`, `coding-standards/flutter`, `coding-standards/fortran`,
+  `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`,
+  `coding-standards/haskell`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`,
+  `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lean`,
+  `coding-standards/lua`, `coding-standards/matlab`, `coding-standards/nestjs`, `coding-standards/nextjs`,
+  `coding-standards/nodejs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`,
+  `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`,
+  `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`,
+  `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`,
+  `coding-standards/swift`, `coding-standards/tensorflow`, `coding-standards/terraform`, `coding-standards/typescript`,
+  `coding-standards/vue`.
 - **domain-rules (32)** - Subject-matter guidance, including design palettes, platform domains, security, marketing, sales, pricing, SEO, and visual design.
+  Modules in alphabetical order: `domain-rules/ai-development`, `domain-rules/api-design`, `domain-rules/database`,
+  `domain-rules/design/color/themes/catppuccin-latte`, `domain-rules/design/color/themes/catppuccin-mocha`,
+  `domain-rules/design/color/themes/dracula`, `domain-rules/design/color/themes/gruvbox-dark`,
+  `domain-rules/design/color/themes/gruvbox-light`, `domain-rules/design/color/themes/high-contrast`,
+  `domain-rules/design/color/themes/monokai`, `domain-rules/design/color/themes/nord`,
+  `domain-rules/design/color/themes/one-dark`, `domain-rules/design/color/themes/one-light`,
+  `domain-rules/design/color/themes/solarized-dark`, `domain-rules/design/color/themes/solarized-light`,
+  `domain-rules/design/color/themes/tokyo-night`, `domain-rules/docker`, `domain-rules/kubernetes`,
+  `domain-rules/marketing`, `domain-rules/mcp`, `domain-rules/mongodb`, `domain-rules/postgresql`,
+  `domain-rules/pricing`, `domain-rules/redis`, `domain-rules/sales`, `domain-rules/security`, `domain-rules/seo`,
+  `domain-rules/seo-sales-marketing`, `domain-rules/software-architecture`, `domain-rules/wordpress`,
+  `domain-rules/wordpress-plugin`, `visual-design`.
 - **workflows (6)** - Process guidance for ADRs, agent engineering, databases, decision making, cross-platform distribution, and WordPress plugin development.
+  Modules in alphabetical order: `workflows/adr-support`, `workflows/agent-engineering`, `workflows/cross-platform`,
+  `workflows/database`, `workflows/decision-layer`, `workflows/wordpress-plugin`.
 - **examples (4)** - Reusable examples for design patterns, REST APIs, Gutenberg blocks, and WooCommerce.
+  Modules in alphabetical order: `examples/design-patterns`, `examples/gutenberg-block-plugin`,
+  `examples/rest-api-plugin`, `examples/woocommerce-extension`.
 
 Augx automatically refreshes relevant linked module guidance in Codex, Claude Code, local Copilot sessions, Gemini CLI, and Muse Code.
 

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-23T05:50:32.669Z",
+  "lastUpdated": "2026-12-23T18:34:04.000Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -11532,6 +11532,21 @@
       ],
       "dependencies": [],
       "lastUpdated": "2026-12-23T18:02:29.407Z"
+    },
+    "bd-0e43": {
+      "title": "Add live npm weekly downloads chart to marketing page",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "docs/marketing/index.html",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": [],
+      "lastUpdated": "2026-12-23T18:34:04.000Z"
     }
   },
   "rules": {
@@ -11647,7 +11662,8 @@
           "bd-pnp9",
           "bd-qd32",
           "bd-gqmx",
-          "bd-x7j8"
+          "bd-x7j8",
+          "bd-0e43"
         ]
       },
       "priority": "high"
@@ -36753,7 +36769,9 @@
     },
     "docs/marketing/index.html": {
       "createdBy": "bd-x7j8",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-0e43"
+      ],
       "governedBy": [],
       "rulesApplied": [
         "no-em-dash.md"

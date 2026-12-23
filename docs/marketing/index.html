@@ -81,6 +81,47 @@
 
     .section { padding: 88px 0; }
     .section-white { background: var(--paper); }
+    .downloads-section { border-bottom: 1px solid var(--line); }
+    .downloads-panel { padding: clamp(20px, 3.5vw, 38px); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 18px 55px rgba(22,36,59,.07); }
+    .downloads-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 25px; }
+    .downloads-panel-head h3 { margin: 0; font-size: clamp(1.2rem, 2vw, 1.55rem); letter-spacing: -.035em; }
+    .downloads-eyebrow { margin: 0 0 4px; color: var(--blue-dark); font: 700 .73rem/1.2 "SFMono-Regular", Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
+    .refresh-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 14px; color: var(--ink); border: 1px solid #cbd4e0; border-radius: 9px; background: #fff; cursor: pointer; font-size: .84rem; font-weight: 650; white-space: nowrap; }
+    .refresh-button:hover { background: #f5f7fb; }
+    .refresh-button:disabled { cursor: wait; opacity: .65; }
+    .downloads-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 30px; }
+    .download-metric { min-width: 0; padding: 17px 18px; border: 1px solid #e4e9ef; border-radius: 12px; background: #f8faff; }
+    .download-metric span, .download-metric small { display: block; color: var(--muted); }
+    .download-metric span { font-size: .78rem; font-weight: 650; }
+    .download-metric strong { display: block; overflow-wrap: anywhere; margin: 4px 0 2px; color: var(--ink); font-size: clamp(1.55rem, 3vw, 2.15rem); letter-spacing: -.055em; line-height: 1.2; }
+    .download-metric small { font-size: .78rem; }
+    .downloads-detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, .38fr); gap: 28px; align-items: start; }
+    .chart-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; margin-bottom: 15px; }
+    .chart-heading h4, .daily-table-heading { margin: 0; font-size: 1rem; letter-spacing: -.015em; }
+    .chart-heading span { color: var(--muted); font-size: .76rem; }
+    .chart-layout { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 10px; }
+    .chart-axis { display: flex; flex-direction: column; justify-content: space-between; height: 190px; padding-bottom: 0; color: #7b8797; font: 500 .69rem/1 "SFMono-Regular", Consolas, monospace; text-align: right; }
+    .chart-main { position: relative; height: 190px; border-bottom: 1px solid #cbd4e0; background: repeating-linear-gradient(to bottom, #e8edf3 0, #e8edf3 1px, transparent 1px, transparent 25%); }
+    .chart-bars { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(4px, 1.1vw, 12px); }
+    .chart-column { position: relative; min-width: 0; height: 100%; }
+    .chart-bar { position: absolute; right: 12%; bottom: 0; left: 12%; min-height: 2px; border-radius: 7px 7px 2px 2px; background: linear-gradient(180deg, #6986f0 0%, #3156d8 100%); box-shadow: 0 3px 9px rgba(49,86,216,.16); }
+    .chart-value { position: absolute; right: 0; bottom: calc(var(--bar-height) + 7px); left: 0; overflow: hidden; color: #354257; font: 650 .7rem/1 "SFMono-Regular", Consolas, monospace; text-align: center; text-overflow: ellipsis; }
+    .chart-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(4px, 1.1vw, 12px); margin: 9px 0 0 52px; color: #677487; font-size: .7rem; text-align: center; }
+    .chart-caption { margin: 14px 0 0; color: var(--muted); font-size: .8rem; }
+    .daily-table-wrap { min-width: 0; }
+    .daily-table-heading { margin-bottom: 10px; }
+    .daily-table { width: 100%; border-collapse: collapse; font-size: .78rem; }
+    .daily-table caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    .daily-table th, .daily-table td { padding: 8px 5px; border-bottom: 1px solid #edf0f4; text-align: left; }
+    .daily-table th { color: #687587; font-size: .7rem; font-weight: 650; }
+    .daily-table th:last-child, .daily-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .daily-table tbody tr:last-child td { border-bottom: 0; }
+    .downloads-status { min-height: 1.4em; margin: 17px 0 0; color: var(--muted); font-size: .8rem; }
+    .downloads-status[data-state="error"] { color: #a32b34; }
+    .downloads-note { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin: 24px 0 0; padding-top: 17px; border-top: 1px solid #edf0f4; color: var(--muted); font-size: .78rem; }
+    .downloads-note p { max-width: 700px; margin: 0; }
+    .downloads-links { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 16px; }
+    .downloads-links a { font-weight: 650; }
     .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 34px; }
     .section-heading h2 { max-width: 700px; margin-bottom: 0; font-size: clamp(2rem, 3.7vw, 3.15rem); letter-spacing: -.05em; line-height: 1.08; }
     .section-heading p { max-width: 405px; margin-bottom: 0; color: var(--muted); }
@@ -159,6 +200,7 @@
       .section-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
       .section-heading p { max-width: 620px; }
       .module-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .downloads-detail-grid { grid-template-columns: 1fr; gap: 22px; }
       .install-grid { grid-template-columns: 1fr; gap: 28px; }
       .about-grid { grid-template-columns: 1fr; gap: 24px; }
     }
@@ -174,6 +216,17 @@
       .hero-actions .button { width: 100%; }
       .terminal { padding: 18px; border-radius: 16px; }
       .section { padding: 56px 0; }
+      .downloads-panel-head { align-items: flex-start; flex-direction: column; }
+      .downloads-metrics { grid-template-columns: 1fr; gap: 8px; margin-bottom: 24px; }
+      .download-metric { padding: 13px 15px; }
+      .download-metric strong { font-size: 1.55rem; }
+      .chart-layout { grid-template-columns: 34px minmax(0, 1fr); gap: 7px; }
+      .chart-axis { height: 160px; font-size: .63rem; }
+      .chart-main { height: 160px; }
+      .chart-bars, .chart-days { gap: 3px; }
+      .chart-value { font-size: .61rem; }
+      .chart-days { margin-left: 41px; font-size: .62rem; }
+      .downloads-note { flex-direction: column; gap: 10px; }
       .how-grid { grid-template-columns: 1fr; }
       .how-step { min-height: auto; padding: 23px 0; }
       .how-step + .how-step { padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
@@ -204,6 +257,7 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#how-it-works">How it works</a>
         <a href="#module-catalog">Modules</a>
+        <a href="#npm-downloads">Downloads</a>
         <a href="#about-kyle">About Kyle</a>
         <a class="nav-cta" href="https://github.com/mytech-today-now/augment-extensions" target="_blank" rel="noopener">View repository</a>
       </nav>
@@ -247,6 +301,71 @@
           <li>Windsurf</li>
           <li>GitHub Copilot</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="section section-white downloads-section" id="npm-downloads" aria-labelledby="downloads-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="downloads-title">See what teams are installing.</h2>
+          <p>Live weekly download counts for the published Augment Extensions package, fetched from the npm registry.</p>
+        </div>
+        <div class="downloads-panel">
+          <div class="downloads-panel-head">
+            <div>
+              <p class="downloads-eyebrow">npm registry data</p>
+              <h3>Downloads reported for the latest seven days</h3>
+            </div>
+            <button class="refresh-button" id="refresh-downloads" type="button">Refresh data</button>
+          </div>
+          <div class="downloads-metrics" aria-label="Weekly download summary">
+            <article class="download-metric">
+              <span>Downloads in period</span>
+              <strong id="downloads-total">Loading</strong>
+              <small id="downloads-range">Waiting for npm data</small>
+            </article>
+            <article class="download-metric">
+              <span>Daily average</span>
+              <strong id="downloads-average">Loading</strong>
+              <small>Across the seven reported dates</small>
+            </article>
+            <article class="download-metric">
+              <span>Busiest day</span>
+              <strong id="downloads-busiest">Loading</strong>
+              <small id="downloads-busiest-date">Waiting for npm data</small>
+            </article>
+          </div>
+          <div class="downloads-detail-grid">
+            <div class="chart-wrap">
+              <div class="chart-heading">
+                <h4>Daily downloads</h4>
+                <span id="chart-scale">Counts per day</span>
+              </div>
+              <div class="chart-layout" aria-hidden="true">
+                <div class="chart-axis" id="chart-axis"></div>
+                <div class="chart-main"><div class="chart-bars" id="chart-bars"></div></div>
+              </div>
+              <div class="chart-days" id="chart-days" aria-hidden="true"></div>
+              <p class="chart-caption">Daily downloads reported for each date. See the table for full dates and values.</p>
+            </div>
+            <div class="daily-table-wrap">
+              <h4 class="daily-table-heading">Daily details</h4>
+              <table class="daily-table">
+                <caption>Daily npm package downloads by UTC date</caption>
+                <thead><tr><th scope="col">Date (UTC)</th><th scope="col">Downloads</th></tr></thead>
+                <tbody id="downloads-table-body"><tr><td colspan="2">Fetching the latest counts</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <p class="downloads-status" id="downloads-status" role="status" aria-live="polite">Connecting to the npm downloads API.</p>
+          <div class="downloads-note">
+            <p>Counts come from npm's public downloads API. The range covers the latest seven available dates in UTC, and npm may update recent counts as its reports are processed.</p>
+            <div class="downloads-links">
+              <a href="https://www.npmjs.com/package/@mytechtoday/augment-extensions" target="_blank" rel="noopener">View the package on npm</a>
+              <a href="https://github.com/npm/registry/blob/main/docs/download-counts.md" target="_blank" rel="noopener">How npm counts downloads</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -515,6 +634,142 @@ augx list --linked</code></pre>
           copyStatus.textContent = "Clipboard access was blocked. Select the commands to copy them.";
         }
       });
+
+      const packageName = "@mytechtoday/augment-extensions";
+      const downloadsEndpoint = `https://api.npmjs.org/downloads/range/last-week/${encodeURIComponent(packageName)}`;
+      const refreshButton = document.getElementById("refresh-downloads");
+      const downloadsStatus = document.getElementById("downloads-status");
+      const numberFormat = new Intl.NumberFormat("en-US");
+      const dateFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+      const fullDateFormat = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+      const shortDayFormat = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "UTC" });
+      let lastUpdated = null;
+      let hasDownloads = false;
+
+      function parseUtcDate(day) {
+        if (typeof day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(day)) {
+          throw new Error("npm returned a date in an unexpected format.");
+        }
+        const date = new Date(`${day}T00:00:00Z`);
+        if (Number.isNaN(date.valueOf()) || date.toISOString().slice(0, 10) !== day) {
+          throw new Error("npm returned an invalid calendar date.");
+        }
+        return date;
+      }
+
+      function buildNiceScale(maxValue) {
+        const roughStep = Math.max(maxValue, 1) / 4;
+        const magnitude = 10 ** Math.floor(Math.log10(roughStep));
+        const normalized = roughStep / magnitude;
+        const niceStep = (normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 5 ? 5 : 10) * magnitude;
+        return niceStep * 4;
+      }
+
+      function renderDownloads(records) {
+        const total = records.reduce((sum, record) => sum + record.downloads, 0);
+        const busiest = records.reduce((current, record) => record.downloads > current.downloads ? record : current, records[0]);
+        const maxScale = buildNiceScale(Math.max(...records.map(record => record.downloads)));
+        const axis = document.getElementById("chart-axis");
+        const bars = document.getElementById("chart-bars");
+        const days = document.getElementById("chart-days");
+        const tableBody = document.getElementById("downloads-table-body");
+
+        document.getElementById("downloads-total").textContent = numberFormat.format(total);
+        document.getElementById("downloads-range").textContent = `${dateFormat.format(parseUtcDate(records[0].day))} through ${dateFormat.format(parseUtcDate(records[records.length - 1].day))} (UTC)`;
+        document.getElementById("downloads-average").textContent = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(total / records.length);
+        document.getElementById("downloads-busiest").textContent = numberFormat.format(busiest.downloads);
+        document.getElementById("downloads-busiest-date").textContent = `${fullDateFormat.format(parseUtcDate(busiest.day))} (UTC)`;
+        document.getElementById("chart-scale").textContent = `Scale: 0 to ${numberFormat.format(maxScale)} per day`;
+
+        axis.replaceChildren();
+        for (let tick = 4; tick >= 0; tick -= 1) {
+          const label = document.createElement("span");
+          label.textContent = numberFormat.format(maxScale * tick / 4);
+          axis.append(label);
+        }
+
+        bars.replaceChildren();
+        days.replaceChildren();
+        tableBody.replaceChildren();
+        for (const record of records) {
+          const date = parseUtcDate(record.day);
+          const percent = record.downloads === 0 ? 0 : Math.max(4, record.downloads / maxScale * 100);
+          const column = document.createElement("div");
+          column.className = "chart-column";
+          column.style.setProperty("--bar-height", `${percent}%`);
+          const value = document.createElement("span");
+          value.className = "chart-value";
+          value.textContent = numberFormat.format(record.downloads);
+          const bar = document.createElement("span");
+          bar.className = "chart-bar";
+          bar.style.height = `${percent}%`;
+          column.append(value, bar);
+          bars.append(column);
+
+          const dayLabel = document.createElement("span");
+          dayLabel.textContent = shortDayFormat.format(date);
+          days.append(dayLabel);
+
+          const row = document.createElement("tr");
+          const dateCell = document.createElement("td");
+          dateCell.textContent = fullDateFormat.format(date);
+          const countCell = document.createElement("td");
+          countCell.textContent = numberFormat.format(record.downloads);
+          row.append(dateCell, countCell);
+          tableBody.append(row);
+        }
+        lastUpdated = new Date();
+        hasDownloads = true;
+        downloadsStatus.dataset.state = "success";
+        downloadsStatus.textContent = `Updated ${lastUpdated.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit", timeZone: "UTC" })} UTC.`;
+      }
+
+      async function refreshDownloads() {
+        if (refreshButton.disabled) return;
+        refreshButton.disabled = true;
+        refreshButton.textContent = "Refreshing...";
+        downloadsStatus.dataset.state = "loading";
+        downloadsStatus.textContent = hasDownloads ? "Refreshing the latest available npm counts." : "Fetching the latest available npm counts.";
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 15000);
+        try {
+          const response = await fetch(downloadsEndpoint, { cache: "no-store", headers: { Accept: "application/json" }, signal: controller.signal });
+          if (!response.ok) throw new Error(`npm returned HTTP ${response.status}.`);
+          const data = await response.json();
+          if (data.package !== packageName || !Array.isArray(data.downloads) || data.downloads.length !== 7) {
+            throw new Error("npm returned incomplete weekly download data.");
+          }
+          const records = data.downloads.map(record => {
+            parseUtcDate(record.day);
+            if (!Number.isSafeInteger(record.downloads) || record.downloads < 0) {
+              throw new Error("npm returned an invalid download count.");
+            }
+            return { day: record.day, downloads: record.downloads };
+          }).sort((left, right) => left.day.localeCompare(right.day));
+          for (let index = 1; index < records.length; index += 1) {
+            const previous = parseUtcDate(records[index - 1].day);
+            const current = parseUtcDate(records[index].day);
+            if (current - previous !== 86400000) throw new Error("npm returned a nonconsecutive date range.");
+          }
+          renderDownloads(records);
+        } catch (error) {
+          downloadsStatus.dataset.state = "error";
+          const reason = error.name === "AbortError" ? "The npm request timed out." : error.message;
+          downloadsStatus.textContent = hasDownloads
+            ? `${reason} Showing the last successful update from ${lastUpdated.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "UTC" })} UTC.`
+            : `${reason} Check your connection and refresh to try again.`;
+        } finally {
+          window.clearTimeout(timeout);
+          refreshButton.disabled = false;
+          refreshButton.textContent = "Refresh data";
+        }
+      }
+
+      refreshButton.addEventListener("click", refreshDownloads);
+      refreshDownloads();
+      window.setInterval(() => {
+        if (document.visibilityState === "visible") refreshDownloads();
+      }, 300000);
     })();
   </script>
 </body>

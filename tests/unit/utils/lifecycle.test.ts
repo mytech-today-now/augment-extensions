@@ -512,7 +512,9 @@ describe('lifecycle utilities', () => {
 
     let retargeted = false;
     lifecycleFsTestHooks.afterOpendir = (readPath) => {
-      if (!retargeted && path.resolve(readPath) === path.resolve(promptsDir)) {
+      const resolvedReadPath = fs.realpathSync.native(readPath);
+      const resolvedPromptsDir = fs.realpathSync.native(promptsDir);
+      if (!retargeted && path.relative(resolvedPromptsDir, resolvedReadPath) === '') {
         fs.renameSync(archiveRoot, retainedArchiveRoot);
         symlinkSync(externalRoot, archiveRoot, linkType);
         retargeted = true;

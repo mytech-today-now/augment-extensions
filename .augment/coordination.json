@@ -11514,7 +11514,8 @@
         "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
         "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
         "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
-        "cli/src/utils/__tests__/mcp-integration.test.ts"
+        "cli/src/utils/__tests__/mcp-integration.test.ts",
+        "tests/unit/utils/lifecycle.test.ts"
       ],
       "dependencies": []
     }

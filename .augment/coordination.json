@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-23T05:39:31.186Z",
+  "lastUpdated": "2026-12-23T05:50:32.669Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -11493,6 +11493,23 @@
       ],
       "dependencies": [],
       "lastUpdated": "2026-12-23T05:40:16.291Z"
+    },
+    "bd-78ln": {
+      "title": "Bump Augment Extensions to 3.10.8 and publish release",
+      "status": "in_progress",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "VERSION",
+        "package.json",
+        "package-lock.json",
+        "CHANGELOG.md",
+        "README.md",
+        "docs/NPM_PUBLISHING.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -13232,18 +13249,19 @@
         "bd-km1j",
         "bd-min2",
         "bd-2k3t",
-        "bd-wk70"
+        "bd-wk70",
+        "bd-78ln"
       ],
       "governedBy": [
-        "augment-extensions/spec",
         "cli-version",
+        "module-update-aggregate-outcome",
+        "ci-release-validation",
         "vitest-coverage-thresholds",
-        "module-update-aggregate-outcome"
+        "coding-standards/assembly"
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "module-development.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "CHANGELOG.md": {
@@ -13262,18 +13280,21 @@
         "bd-5zpr",
         "bd-km1j",
         "bd-min2",
-        "bd-wk70"
+        "bd-wk70",
+        "bd-78ln"
       ],
       "governedBy": [
-        "augment-extensions/spec",
+        "first-chat-jev-check",
         "cli-version",
+        "module-update-aggregate-outcome",
+        "ci-release-validation",
         "vitest-coverage-thresholds",
-        "module-update-aggregate-outcome"
+        "coding-standards/assembly"
       ],
       "rulesApplied": [
+        "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "module-development.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "docs/reports/gui-windows-test-reliability-follow-up.md": {
@@ -14838,7 +14859,8 @@
         "bd-f4hl",
         "bd-6ie6",
         "bd-niqy",
-        "bd-10ng"
+        "bd-10ng",
+        "bd-78ln"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14918,6 +14940,7 @@
         "domain-rules/redis",
         "issue-02-malformed-export-config",
         "issue-03-lifecycle-output-confinement",
+        "domain-rules/seo",
         "issue-04-lifecycle-backup-restore-transaction",
         "issue-05-ai-prompts-restore-protection",
         "coding-standards/lean",
@@ -14933,9 +14956,7 @@
       ],
       "rulesApplied": [
         "character-count-management.md",
-        "coordination-system.md",
-        "module-development.md",
-        "no-em-dash.md"
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -15318,26 +15339,29 @@
         "bd-min2",
         "bd-zfky",
         "bd-2k3t",
-        "bd-wk70"
+        "bd-wk70",
+        "bd-78ln"
       ],
       "governedBy": [
+        "cli-version",
+        "wsl-install",
+        "wsl-augx-install",
+        "terminal-manager",
+        "workflows/decision-layer",
+        "rename-modules-folder",
         "augment-extensions/spec",
         "workflows/agent-engineering",
-        "workflows/decision-layer",
-        "terminal-manager",
         "portable-cli-process-execution",
-        "wsl-augx-install",
-        "cli-version",
-        "vitest-coverage-thresholds",
+        "terminal-manager-inventory-version",
         "module-update-aggregate-outcome",
-        "coding-standards/angular"
+        "ci-release-validation",
+        "vitest-coverage-thresholds",
+        "coding-standards/angular",
+        "coding-standards/assembly"
       ],
       "rulesApplied": [
-        "module-development.md",
-        "augment-extensions-workflow.md",
         "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "package-lock.json": {
@@ -15359,21 +15383,21 @@
         "bd-min2",
         "bd-zfky",
         "bd-2k3t",
-        "bd-wk70"
+        "bd-wk70",
+        "bd-78ln"
       ],
       "governedBy": [
-        "augment-extensions/spec",
-        "portable-cli-process-execution",
         "cli-version",
-        "vitest-coverage-thresholds",
+        "portable-cli-process-execution",
         "module-update-aggregate-outcome",
-        "coding-standards/angular"
+        "ci-release-validation",
+        "vitest-coverage-thresholds",
+        "coding-standards/angular",
+        "coding-standards/assembly"
       ],
       "rulesApplied": [
-        "module-development.md",
-        "augment-extensions-workflow.md",
         "no-em-dash.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "cli/src/analysis/ast-parser.ts": {
@@ -15624,7 +15648,8 @@
         "bd-f4hl",
         "bd-6ie6",
         "bd-niqy",
-        "bd-10ng"
+        "bd-10ng",
+        "bd-78ln"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -15696,6 +15721,7 @@
         "domain-rules/redis",
         "issue-02-malformed-export-config",
         "issue-03-lifecycle-output-confinement",
+        "domain-rules/seo",
         "issue-04-lifecycle-backup-restore-transaction",
         "issue-05-ai-prompts-restore-protection",
         "coding-standards/lean",
@@ -15710,10 +15736,7 @@
         "coding-standards/matlab"
       ],
       "rulesApplied": [
-        "coordination-system.md",
-        "module-development.md",
-        "character-count-management.md",
-        "no-em-dash.md"
+        "coordination-system.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -15782,7 +15805,8 @@
         "bd-o0bm",
         "bd-zrc1",
         "bd-mq37",
-        "bd-au69"
+        "bd-au69",
+        "bd-78ln"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -15812,9 +15836,11 @@
         "require-secure-remote-mcp-http",
         "add-nodejs-coding-standards",
         "beads-init-readiness",
+        "mcp-stdio-environment-isolation",
+        "coding-standards/terraform",
         "coding-standards/graphql",
-        "domain-rules/postgresql",
         "coding-standards/nestjs",
+        "domain-rules/postgresql",
         "domain-rules/redis",
         "domain-rules/seo",
         "coding-standards/scala",
@@ -15824,10 +15850,7 @@
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md",
-        "coordination-system.md",
-        "module-development.md",
-        "character-count-management.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "augment-extensions/visual-design/metadata.json": {
@@ -16289,21 +16312,21 @@
         "bd-zhgt",
         "bd-5zpr",
         "bd-km1j",
-        "bd-htsp"
+        "bd-htsp",
+        "bd-78ln"
       ],
       "governedBy": [
-        "augment-extensions/spec",
         "cli-version",
-        "ci-release-validation-gate",
-        "vitest-coverage-thresholds",
+        "rename-modules-folder",
         "module-update-aggregate-outcome",
-        "ci-release-validation"
+        "ci-release-validation-gate",
+        "ci-release-validation",
+        "vitest-coverage-thresholds"
       ],
       "rulesApplied": [
-        "module-development.md",
-        "augment-extensions-workflow.md",
+        "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "publishing.md": {

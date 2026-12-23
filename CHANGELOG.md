@@ -8,6 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.8] - 2026-12-22
+
+### Changed
+
+- Expand the README module catalog with a complete module guidance index and alphabetized module IDs.
+
+### Repository-only
+
+- Add an SEO-focused X.com post for Augment Extensions with a direct npm link and install/run commands. The post is not included in the npm package.
+- Make the npm publishing guide read the current version from the root `VERSION` file instead of a stale hardcoded value.
+
 ## [3.10.7] - 2026-12-20
 
 ### Added

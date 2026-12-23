@@ -51,11 +51,11 @@ Four module categories exist:
 
 Augx automatically refreshes relevant linked module guidance in Codex, Claude Code, local Copilot sessions, Gemini CLI, and Muse Code.
 
-Current version: **3.10.7**. This release adds a MATLAB coding-standards module with CLI and GUI discovery, static browsing, linking, and package verification. MATLAB remains separate from GNU Octave. Version 3.10.7 is not yet published to npm. See the [3.10.7 release notes](CHANGELOG.md#3107---2026-12-20).
+Current version: **3.10.8**. This release expands the README module catalog and adds repository-only X.com launch copy for Augment Extensions. See the [3.10.8 release notes](CHANGELOG.md#3108---2026-12-22).
 
 [Latest release](./CHANGELOG.md#3107---2026-12-20)
 
-npm's latest package, [**3.10.6**](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.6), was published from source commit [c9ac607](https://github.com/mytech-today-now/augment-extensions/commit/c9ac607471302ff8c1f164ebe4f8779179103a8f). The latest GitHub release, [v3.10.6](https://github.com/mytech-today-now/augment-extensions/releases/tag/v3.10.6), was built from source commit [2658475](https://github.com/mytech-today-now/augment-extensions/commit/2658475937d0645a8005853003a039e232624ab4). This README summarizes repository changes since the npm source in [Changes Since npm v3.10.6](#changes-since-npm-v3106). Version 3.10.7 is not yet published to npm. Earlier release history: [Changes Since npm v3.10.5](#changes-since-npm-v3105), [Changes Since npm v3.10.4](#changes-since-npm-v3104), [Changes Since npm v3.10.3](#changes-since-npm-v3103), [Changes Through npm v3.10.3](#changes-through-npm-v3103), [Changes Through npm v3.10.2](#changes-through-npm-v3102), [Changes Through npm v3.10.1](#changes-through-npm-v3101), [What's New in 3.10.0](#whats-new-in-3100), and [Changes Through npm v3.9.0](#changes-through-npm-v390).
+npm's latest package, [**3.10.7**](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.7), was published from source commit [f511815](https://github.com/mytech-today-now/augment-extensions/commit/f511815579db3e6ae79324561d9997a7c76119ab). The latest GitHub release, [v3.10.7](https://github.com/mytech-today-now/augment-extensions/releases/tag/v3.10.7), was built from source commit [1b9c392](https://github.com/mytech-today-now/augment-extensions/commit/1b9c39225af03f1ed52e26b568b70d01524667bf). This README summarizes repository changes since the npm source in [Changes Since npm v3.10.7](#changes-since-npm-v3107). Earlier release history: [Changes Since npm v3.10.6](#changes-since-npm-v3106), [Changes Since npm v3.10.5](#changes-since-npm-v3105), [Changes Since npm v3.10.4](#changes-since-npm-v3104), [Changes Since npm v3.10.3](#changes-since-npm-v3103), [Changes Through npm v3.10.3](#changes-through-npm-v3103), [Changes Through npm v3.10.2](#changes-through-npm-v3102), [Changes Through npm v3.10.1](#changes-through-npm-v3101), [What's New in 3.10.0](#whats-new-in-3100), and [Changes Through npm v3.9.0](#changes-through-npm-v390).
 
 The main-branch workflow compares the latest stable GitHub Release source with npm's latest published `gitHead`, then plans one validated release candidate for the full unreleased main range. Documentation-only and report-only commits in that range are included. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).
 
@@ -67,6 +67,7 @@ The main-branch workflow compares the latest stable GitHub Release source with n
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
+- [Changes Since npm v3.10.7](#changes-since-npm-v3107)
 - [Changes Since npm v3.10.6](#changes-since-npm-v3106)
 - [Changes Since npm v3.10.5](#changes-since-npm-v3105)
 - [Changes Since npm v3.10.4](#changes-since-npm-v3104)
@@ -295,6 +296,16 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 ```
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
+
+## Changes Since npm v3.10.7
+
+The latest npm package, [3.10.7](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.7), was published from source commit [f511815](https://github.com/mytech-today-now/augment-extensions/commit/f511815579db3e6ae79324561d9997a7c76119ab). GitHub v3.10.7 was prepared from source commit [1b9c392](https://github.com/mytech-today-now/augment-extensions/commit/1b9c39225af03f1ed52e26b568b70d01524667bf). The following summarizes repository changes after the npm source; repository-only items are not shipped in the npm package.
+
+### Documentation and repository marketing
+
+- Expand the README module catalog with a complete guidance index and alphabetized module IDs.
+- Add the repository-only X.com post in `docs/marketing/x-augment-extensions.md` with product positioning, supported tool names, and npm install/run commands. The post is not included in the npm package.
+- Update the npm publishing guide to read the current version from the root `VERSION` file.
 
 ## Changes Since npm v3.10.6
 

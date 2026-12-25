@@ -161,7 +161,7 @@ describe('Google Cloud coding standards integration', () => {
     expect(output()).toContain('public_access_prevention');
     await validateCommand(id);
     expect(output()).toContain('Character count matches declaration');
-    expect(output()).toContain('Validation passed');
+    expect(output()).toContain('All validations passed');
   });
 
   it('rejects malformed metadata, a missing required README, and path traversal', () => {

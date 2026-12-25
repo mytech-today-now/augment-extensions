@@ -200,7 +200,7 @@ describe('Jenkins coding standards integration', () => {
 
     await validateCommand(id);
     expect(output()).toContain('Character count matches declaration');
-    expect(output()).toContain('Validation passed');
+    expect(output()).toContain('All validations passed');
   });
 
   it('browses only declared README, rules, sources, and examples in the generic GUI', async () => {

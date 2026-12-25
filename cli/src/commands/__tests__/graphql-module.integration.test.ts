@@ -165,7 +165,7 @@ describe('GraphQL coding standards integration', () => {
     expect(output()).toContain('scalar DateTime');
     await validateCommand(id);
     expect(output()).toContain('Character count matches declaration');
-    expect(output()).toContain('Validation passed');
+    expect(output()).toContain('All validations passed');
   });
 
   it('detects malformed metadata, missing and undeclared files, and unsafe paths', () => {

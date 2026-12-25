@@ -178,7 +178,7 @@ describe('Redis domain guidance integration', () => {
     expect(output()).toContain('redis.call("INCR"');
     await validateCommand(id);
     expect(output()).toContain('Character count matches declaration');
-    expect(output()).toContain('Validation passed');
+    expect(output()).toContain('All validations passed');
   });
 
   it('rejects malformed metadata, missing declared assets, and unsafe paths', () => {

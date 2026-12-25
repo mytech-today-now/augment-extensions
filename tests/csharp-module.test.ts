@@ -143,7 +143,7 @@ describe('C# and C++ consumer integration', () => {
     for (const query of ['C#', 'csharp', 'C sharp', 'c-sharp', '.NET', 'dotnet']) expect(command(['search', query])).toContain(id);
     expect(command(['show', id, 'examples/Program.cs', '--format', 'text'])).toMatch(/Language:\s+C#/);
     for (const language of [id, cpp]) {
-      expect(command(['validate', language])).toContain('Validation passed');
+      expect(command(['validate', language])).toContain('All validations passed');
       const module = findModule(language)!;
       for (const rule of module.rules) expect(command(['show', language, `rules/${rule}`, '--format', 'text']))
         .toContain(fs.readFileSync(path.join(module.path, 'rules', rule), 'utf8').trim());

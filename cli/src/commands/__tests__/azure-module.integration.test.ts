@@ -151,7 +151,7 @@ describe('Azure coding standards integration', () => {
     expect(output()).toContain('allowSharedKeyAccess');
     await validateCommand(id);
     expect(output()).toContain('Character count matches declaration');
-    expect(output()).toContain('Validation passed');
+    expect(output()).toContain('All validations passed');
   });
 
   it('rejects malformed metadata and a missing module manifest', () => {

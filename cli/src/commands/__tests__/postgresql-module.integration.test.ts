@@ -173,7 +173,7 @@ describe('PostgreSQL domain guidance integration', () => {
     expect(output()).toContain('EXPLAIN (COSTS, VERBOSE)');
     await validateCommand(id);
     expect(output()).toContain('Character count matches declaration');
-    expect(output()).toContain('Validation passed');
+    expect(output()).toContain('All validations passed');
   });
 
   it('detects malformed metadata, missing declared assets, and unsafe paths', () => {

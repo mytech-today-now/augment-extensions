@@ -200,7 +200,7 @@ describe('NestJS coding standards integration', () => {
     expect(output()).toContain('class OrdersService');
     await validateCommand(id);
     expect(output()).toContain('Character count matches declaration');
-    expect(output()).toContain('Validation passed');
+    expect(output()).toContain('All validations passed');
   });
 
   it('rejects malformed metadata, missing and undeclared assets, and unsafe paths', () => {

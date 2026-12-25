@@ -146,7 +146,7 @@ describe('Terraform coding standards integration', () => {
     expect(output()).toContain('required_version');
     await validateCommand(id);
     expect(output()).toContain('Character count matches declaration');
-    expect(output()).toContain('Validation passed');
+    expect(output()).toContain('All validations passed');
   });
 
   it('rejects malformed metadata, missing declared assets, and traversal paths', () => {

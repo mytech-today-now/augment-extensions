@@ -189,16 +189,23 @@ describe('Elasticsearch domain guidance integration', () => {
     const curatedCatalog = fs.readFileSync(path.join(repository, 'modules.md'), 'utf8');
     const readme = fs.readFileSync(path.join(repository, 'README.md'), 'utf8');
     const count = calculateModuleCharacterCount(modulePath).toLocaleString('en-US');
+    const modules = discoverModules();
+    const countsByCategory = new Map<string, number>();
+    modules.forEach(module => countsByCategory.set(
+      module.metadata.type,
+      (countsByCategory.get(module.metadata.type) || 0) + 1,
+    ));
     expect(cliCatalog).toBe(generated);
     for (const catalog of [generated, curatedCatalog]) {
       expect(catalog).toContain('domain-rules/elasticsearch');
       expect(catalog).toContain(count);
     }
     expect(curatedCatalog.split('- **Module**: `' + id + '`').length - 1).toBe(1);
-    expect(readme).toContain('all 97 module manifests maintained in this repository: 54 coding standards, 33 domain rules');
+    expect(readme).toContain(`| [Coding standards](#coding-standards) | ${countsByCategory.get('coding-standards')} |`);
+    expect(readme).toContain(`| [Domain rules and visual design](#domain-rules) | ${countsByCategory.get('domain-rules')} |`);
     expect(readme.split('<code>' + id + '</code>').length - 1).toBe(1);
-    expect(curatedCatalog).toContain('- **Total Modules**: 97');
-    expect(curatedCatalog).toContain('- **Domain Rules**: 33');
+    expect(curatedCatalog).toContain(`- **Total Modules**: ${modules.length}`);
+    expect(curatedCatalog).toContain(`- **Domain Rules**: ${countsByCategory.get('domain-rules')}`);
   });
 
   it('rejects malformed metadata, missing assets, and unsafe paths', () => {

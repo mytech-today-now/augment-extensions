@@ -282,6 +282,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Compatibility**: Does not impose a minimum R version. The latest stable release checked is R 4.6.2, released 2026-10-29; the consuming project's declared baseline remains authoritative.
 - **Examples**: Six offline, dependency-free base R examples. Posit and tidyverse references are optional; the module does not require them.
 
+### [Rails Coding Standards](./rails/spec.md)
+- **Module**: `augment-extensions/coding-standards/rails/`
+- **Canonical ID**: `coding-standards/rails`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic Ruby on Rails guidance for compatibility, application structure, routing, controllers, Active Record, views, security, testing, optional Rails components, performance, operations, and maintenance.
+- **Examples**: Static Rails source examples and tests using synthetic records; no Rails runtime or database is installed or invoked by the module.
+- **Baseline policy**: The consuming project's pinned Ruby and Rails support matrix remains authoritative. The examples use Rails 8.1 APIs and Ruby 3.4-compatible syntax.
+
 ### [HTML/CSS/JavaScript Coding Standards](./html-css-js-standards.md)
 - **Module**: `augment-extensions/coding-standards/html-css-js/`
 - **Version**: 1.0.0 (planned)

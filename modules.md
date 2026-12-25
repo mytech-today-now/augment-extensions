@@ -836,6 +836,27 @@ augx show coding-standards/r README.md
 augx link coding-standards/r
 ```
 
+### Rails Coding Standards
+- **Module**: `coding-standards/rails`
+- **Version**: 1.0.0
+- **Character Count**: 49,931
+- **Description**: Project-agnostic Rails guidance for application structure, routing, controllers, Active Record, views, security, testing, optional components, operations, and maintenance.
+- **Contents**:
+  - Rails structure, compatibility, routing, controller and request boundaries
+  - Active Record queries, migrations, transactions, and data integrity
+  - Views, safe rendering, authentication boundaries, and security
+  - Testing, optional Rails components, performance, operations, and maintenance
+  - Static examples and dated official Rails documentation references
+
+Search `Rails`, `rails-standards`, or `active-record`; Ruby language guidance remains in `coding-standards/ruby`. Link the Rails module with `augx link coding-standards/rails`.
+
+**Usage**:
+```bash
+augx search Rails
+augx show coding-standards/rails README.md
+augx link coding-standards/rails
+```
+
 ### Go Coding Standards
 - **Module**: `coding-standards/go`
 - **Version**: 1.0.0
@@ -1749,8 +1770,8 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 97
-- **Coding Standards**: 54
+- **Total Modules**: 98
+- **Coding Standards**: 55
 - **Domain Rules**: 33
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6

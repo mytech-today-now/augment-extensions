@@ -1,0 +1,71 @@
+{
+  "version": "1.0.0",
+  "name": "rails-standards",
+  "displayName": "Rails Coding Standards",
+  "description": "Project-agnostic Rails application guidance for requests, persistence, rendering, security, testing, operations, and optional framework components.",
+  "type": "coding-standards",
+  "language": "ruby",
+  "framework": "rails",
+  "tags": [
+    "rails",
+    "rails-standards",
+    "rails-framework",
+    "rails-application",
+    "rails-routing",
+    "active-record",
+    "action-controller",
+    "action-view",
+    "rails-security",
+    "rails-testing",
+    "rails-upgrades",
+    "active-job",
+    "action-mailer",
+    "active-storage",
+    "action-cable",
+    "web-development",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0",
+    "consumerBaselinePolicy": "This module sets no universal Rails, Ruby, database, server, dependency, platform, or deployment baseline. Follow the consuming project's runtime pins, lockfile, CI matrix, architecture, and deployment policy.",
+    "frameworkVersionContext": "At the 2026-12-25 documentation check, upstream listed Rails 8.1.4.1 as the latest release. This is dated reference context, not a consumer support promise. Verify release-sensitive behavior against the application's installed versions.",
+    "exampleBaseline": "Static examples use Rails 8.1 documented APIs and Ruby 3.4-compatible syntax. This illustrates a documentation context and does not define a consumer baseline.",
+    "documentationChecked": "2026-12-25"
+  },
+  "characterCount": 49931,
+  "lastUpdated": "2026-12-25",
+  "files": {
+    "rules": [
+      "01-baselines-structure-and-upgrades.md",
+      "02-routing-controllers-and-requests.md",
+      "03-active-record-and-data-integrity.md",
+      "04-views-assets-and-safe-rendering.md",
+      "05-security-and-trust-boundaries.md",
+      "06-testing-and-test-isolation.md",
+      "07-optional-rails-components.md",
+      "08-performance-operations-and-maintenance.md"
+    ],
+    "examples": [
+      "README.md",
+      "app/controllers/articles_controller.rb",
+      "app/models/article.rb",
+      "app/views/articles/_article.html.erb",
+      "app/views/articles/index.html.erb",
+      "app/views/articles/show.html.erb",
+      "config/routes.rb",
+      "db/migrate/20261225000000_create_articles.rb",
+      "test/fixtures/articles.yml",
+      "test/integration/articles_test.rb"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "metadata.json",
+      "module.json"
+    ]
+  }
+}

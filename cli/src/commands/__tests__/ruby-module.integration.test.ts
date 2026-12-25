@@ -31,6 +31,7 @@ jest.mock('chalk', () => {
 
 const repository = path.resolve(__dirname, '../../../..');
 const id = 'coding-standards/ruby';
+const railsId = 'coding-standards/rails';
 const pythonId = 'coding-standards/python';
 const perlId = 'coding-standards/perl';
 const modulePath = path.join(repository, 'augment-extensions', id);
@@ -148,6 +149,8 @@ describe('Ruby coding standards integration', () => {
     expect(moduleMatchesSearch(module, 'rails')).toBe(false);
     await searchCommand('Rails', {});
     expect(output()).not.toContain('Module: ' + id);
+    expect(output()).toContain('Module: ' + railsId);
+    expect(output().split('Module: ' + railsId)).toHaveLength(2);
     log.mockClear();
 
     await listCommand({ json: true });

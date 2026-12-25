@@ -1,0 +1,77 @@
+{
+  "name": "rails-standards",
+  "version": "1.0.0",
+  "displayName": "Rails Coding Standards",
+  "description": "Project-agnostic Rails application guidance for requests, persistence, rendering, security, testing, operations, and optional framework components.",
+  "type": "coding-standards",
+  "language": "ruby",
+  "framework": "rails",
+  "tags": [
+    "rails",
+    "rails-standards",
+    "rails-framework",
+    "rails-application",
+    "rails-routing",
+    "active-record",
+    "action-controller",
+    "action-view",
+    "rails-security",
+    "rails-testing",
+    "rails-upgrades",
+    "active-job",
+    "action-mailer",
+    "active-storage",
+    "action-cable",
+    "web-development",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "consumerBaselinePolicy": "This module sets no universal Rails, Ruby, database, server, dependency, platform, or deployment baseline. Follow the consuming project's runtime pins, lockfile, CI matrix, architecture, and deployment policy.",
+    "frameworkVersionContext": "At the 2026-12-25 documentation check, upstream listed Rails 8.1.4.1 as the latest release. This is dated reference context, not a consumer support promise. Verify release-sensitive behavior against the application's installed versions.",
+    "exampleBaseline": "Static examples use Rails 8.1 documented APIs and Ruby 3.4-compatible syntax. This illustrates a documentation context and does not define a consumer baseline.",
+    "documentationChecked": "2026-12-25"
+  },
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "examples/README.md",
+    "examples/app/controllers/articles_controller.rb",
+    "examples/app/models/article.rb",
+    "examples/app/views/articles/_article.html.erb",
+    "examples/app/views/articles/index.html.erb",
+    "examples/app/views/articles/show.html.erb",
+    "examples/config/routes.rb",
+    "examples/db/migrate/20261225000000_create_articles.rb",
+    "examples/test/fixtures/articles.yml",
+    "examples/test/integration/articles_test.rb",
+    "metadata.json",
+    "module.json",
+    "rules/01-baselines-structure-and-upgrades.md",
+    "rules/02-routing-controllers-and-requests.md",
+    "rules/03-active-record-and-data-integrity.md",
+    "rules/04-views-assets-and-safe-rendering.md",
+    "rules/05-security-and-trust-boundaries.md",
+    "rules/06-testing-and-test-isolation.md",
+    "rules/07-optional-rails-components.md",
+    "rules/08-performance-operations-and-maintenance.md",
+    "sources.md"
+  ],
+  "guiAssets": [
+    "sources.md"
+  ],
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "dependencies": []
+  },
+  "augment": {
+    "minVersion": "1.0.0",
+    "characterCount": 49931,
+    "priority": "high",
+    "category": "coding-standards",
+    "language": "ruby",
+    "framework": "rails",
+    "autoLoad": false
+  }
+}

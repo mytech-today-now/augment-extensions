@@ -32,6 +32,7 @@ const vueId = 'coding-standards/vue';
 const nodejsId = 'coding-standards/nodejs';
 const nextjsId = 'coding-standards/nextjs';
 const rubyId = 'coding-standards/ruby';
+const railsId = 'coding-standards/rails';
 const dartId = 'coding-standards/dart';
 const flutterId = 'coding-standards/flutter';
 const svelteId = 'coding-standards/svelte';
@@ -49,7 +50,7 @@ const qsharpId = 'coding-standards/q';
 const haskellId = 'coding-standards/haskell';
 const tensorflowId = 'coding-standards/tensorflow';
 const matlabId = 'coding-standards/matlab';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, elasticsearchId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, elasticsearchId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, railsId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, flutterId, svelteId, scalaId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -57,7 +58,7 @@ const requestedCodingStandards = [
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest', jenkinsId, nestjsId,
   'coding-standards/js', 'coding-standards/nodejs', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', leanId, rId, 'coding-standards/react',
-  rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, ansibleId, vueId, nextjsId, assemblyId, graphqlId, matlabId
+  rustId, rubyId, railsId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, ansibleId, vueId, nextjsId, assemblyId, graphqlId, matlabId
 ];
 expected.push(haskellId);
 requestedCodingStandards.push(haskellId);
@@ -1561,6 +1562,92 @@ async function verify(consumer, packageRoot) {
       assert.deepStrictEqual(errors, [], `Installed manager diagnostics: ${errors.join('\n')}`);
     } finally { console.log = originalLog; console.error = originalError; }
   };
+  const railsModule = discoverModules().find(module => module.fullName === railsId);
+  check('installed Rails metadata, declared assets, discovery, search boundaries, and validation survive packaging', () => {
+    assert(railsModule, 'Packaged Rails coding standards module was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === railsId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(railsModule.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(railsModule.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'rails-standards');
+    assert.strictEqual(manifest.displayName, 'Rails Coding Standards');
+    assert.strictEqual(manifest.type, 'coding-standards');
+    assert.strictEqual(manifest.language, 'ruby');
+    assert.strictEqual(manifest.framework, 'rails');
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.strictEqual(metadata.language, 'ruby');
+    assert.strictEqual(metadata.framework, 'rails');
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(railsModule.path).sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(railsModule.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(railsModule.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    for (const file of manifest.files) assert(fs.statSync(path.join(railsModule.path, file)).isFile(), 'Unshipped Rails file: ' + file);
+    const assets = getGuiModuleAssets(railsModule);
+    assert.deepStrictEqual(assets, manifest.files.filter(file => file === 'README.md' || file === 'sources.md' || /^(rules|examples)\//.test(file)).sort());
+    assert(command(['validate', railsId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', railsId, 'README.md', '--format', 'text']).stdout.includes('# Ruby on Rails Coding Standards'));
+    assert(command(['show', railsId, 'rules/05-security-and-trust-boundaries.md', '--format', 'text']).stdout.includes('Authentication and authorization boundaries'));
+    assert(command(['show', railsId, 'examples/app/controllers/articles_controller.rb', '--format', 'text']).stdout.includes('class ArticlesController'));
+    for (const query of ['Rails', 'rails-standards', 'rails-framework', 'active-record', railsId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + railsId), 'Packaged Rails search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + railsId).length - 1, 1, 'Rails search returned duplicate modules for ' + query);
+      assert(!result.includes('Module: ' + rubyId), 'Rails search unexpectedly matched Ruby for ' + query);
+    }
+    const rubySearch = command(['search', 'Ruby']).stdout;
+    assert(rubySearch.includes('Module: ' + rubyId), 'Ruby search lost the Ruby standards module');
+    assert(!rubySearch.includes('Module: ' + railsId), 'Ruby-only search unexpectedly matched Rails');
+  });
+  const railsAssets = getGuiModuleAssets(railsModule);
+  const railsBeforeGui = read();
+  const railsGuiLogStart = logs.length;
+  await session([
+    { action: 'browse-coding-standards' }, { moduleId: railsId },
+    { asset: 'README.md' }, { asset: 'rules/05-security-and-trust-boundaries.md' },
+    { asset: 'sources.md' }, { asset: 'examples/README.md' },
+    { asset: 'examples/app/controllers/articles_controller.rb' },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI browses Rails documentation and examples as static text without changing configuration', () => {
+    for (const asset of ['README.md', 'sources.md', 'rules/05-security-and-trust-boundaries.md', 'examples/README.md', 'examples/app/controllers/articles_controller.rb']) {
+      assert(railsAssets.includes(asset), `Missing packaged Rails GUI asset ${asset}`);
+    }
+    const output = logs.slice(railsGuiLogStart).join('\n');
+    for (const text of ['ID: ' + railsId, 'Manifest name: rails-standards', '# Ruby on Rails Coding Standards', 'Authentication and authorization boundaries', '# Rails Documentation Sources', 'class ArticlesController']) {
+      assert(output.includes(text), `Missing packaged Rails GUI content: ${text}`);
+    }
+    assert.deepStrictEqual(read(), railsBeforeGui);
+  });
+  await session([
+    { action: 'search' }, { searchTerm: 'rails-standards' }, { linkNow: true },
+    { selectedModules: [railsId] }, { confirm: false }, { action: 'exit' }
+  ]);
+  check('installed Rails GUI cancellation writes nothing', () => assert.deepStrictEqual(read(), railsBeforeGui));
+  await session([
+    { action: 'search' }, { searchTerm: 'rails-standards' }, { linkNow: true },
+    { selectedModules: [railsId] }, { confirm: true }, { action: 'exit' }
+  ]);
+  check('installed Rails GUI links exactly once and preserves unrelated configuration', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === railsId).length, 1);
+    assert.deepStrictEqual(read().modules.filter(record => record.name !== railsId), railsBeforeGui.modules);
+    assert.deepStrictEqual(read().settings, railsBeforeGui.settings);
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: railsId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed Rails GUI unlinks without changing prior configuration', () => assert.deepStrictEqual(read(), railsBeforeGui));
+  command(['link', railsId]);
+  command(['link', railsId]);
+  check('repeated installed Rails CLI links remain exact-once', () => assert.strictEqual(read().modules.filter(record => record.name === railsId).length, 1));
+  command(['unlink', railsId]);
+  command(['unlink', railsId]);
+  check('repeated installed Rails CLI unlink restores prior configuration', () => assert.deepStrictEqual(read(), railsBeforeGui));
   await session([
     { action: 'browse-modules' }, { moduleId: flutterId },
     ...flutterAssets.map(asset => ({ asset })),

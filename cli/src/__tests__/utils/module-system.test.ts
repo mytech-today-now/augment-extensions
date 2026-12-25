@@ -210,6 +210,31 @@ describe('validateProjectAgnostic', () => {
     );
   });
 
+  it('allows exact official Rails documentation hosts but still warns about unknown and lookalike URLs', () => {
+    withModuleFixture(
+      {
+        'docs/sources.md': [
+          'https://rubyonrails.org/maintenance',
+          'https://guides.rubyonrails.org/routing.html',
+          'https://api.rubyonrails.org/classes/ActionController/Parameters.html',
+          'https://unrecognized.example/project/'
+        ].join('\n'),
+        'docs/lookalike.md': 'https://guides.rubyonrails.org.attacker.example/project/'
+      },
+      modulePath => {
+        const result = validateProjectAgnostic(modulePath);
+
+        expect(result.valid).toBe(true);
+        expect(result.errors).toEqual([]);
+        expect(result.warnings).toHaveLength(2);
+        expect(result.warnings).toEqual(expect.arrayContaining([
+          'Potential project-specific URL in sources.md: https://unrecognized.example',
+          'Potential project-specific URL in lookalike.md: https://guides.rubyonrails.org.attacker.example'
+        ]));
+      }
+    );
+  });
+
   it('allows exact official Elastic documentation hosts but still warns about unknown and lookalike URLs', () => {
     withModuleFixture(
       {

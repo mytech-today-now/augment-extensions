@@ -795,6 +795,26 @@ augx link coding-standards/q
 augx link coding-standards/r
 ```
 
+### Rails Coding Standards
+- **Module**: `coding-standards/rails`
+- **Version**: 1.0.0
+- **Character Count**: ~49,931
+- **Description**: Project-agnostic Rails application guidance for requests, persistence, rendering, security, testing, operations, and optional framework components.
+- **Contents**:
+  - 01 baselines structure and upgrades
+  - 02 routing controllers and requests
+  - 03 active record and data integrity
+  - 04 views assets and safe rendering
+  - 05 security and trust boundaries
+  - 06 testing and test isolation
+  - 07 optional rails components
+  - 08 performance operations and maintenance
+
+**Usage**:
+```bash
+augx link coding-standards/rails
+```
+
 ### React Patterns
 - **Module**: `coding-standards/react`
 - **Version**: 1.0.0
@@ -1767,10 +1787,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 97
-- **Coding Standards**: 54
+- **Total Modules**: 98
+- **Coding Standards**: 55
 - **Domain Rules**: 33
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~6,031,037
+- **Total Character Count**: ~6,080,968

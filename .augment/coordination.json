@@ -267,7 +267,8 @@
         "bd-zrc1",
         "bd-vtpr",
         "bd-mq37",
-        "bd-8rnl"
+        "bd-8rnl",
+        "bd-0upp"
       ],
       "relatedRules": [
         "module-development.md",
@@ -504,6 +505,30 @@
         "augment-extensions/coding-standards/r/rules/07-testing-reproducibility-and-data-import.md",
         "augment-extensions/coding-standards/r/rules/08-security-and-performance.md",
         "augment-extensions/coding-standards/r/sources.md",
+        "augment-extensions/coding-standards/rails/CHANGELOG.md",
+        "augment-extensions/coding-standards/rails/README.md",
+        "augment-extensions/coding-standards/rails/VERSION",
+        "augment-extensions/coding-standards/rails/examples/README.md",
+        "augment-extensions/coding-standards/rails/examples/app/controllers/articles_controller.rb",
+        "augment-extensions/coding-standards/rails/examples/app/models/article.rb",
+        "augment-extensions/coding-standards/rails/examples/app/views/articles/_article.html.erb",
+        "augment-extensions/coding-standards/rails/examples/app/views/articles/index.html.erb",
+        "augment-extensions/coding-standards/rails/examples/app/views/articles/show.html.erb",
+        "augment-extensions/coding-standards/rails/examples/config/routes.rb",
+        "augment-extensions/coding-standards/rails/examples/db/migrate/20261225000000_create_articles.rb",
+        "augment-extensions/coding-standards/rails/examples/test/fixtures/articles.yml",
+        "augment-extensions/coding-standards/rails/examples/test/integration/articles_test.rb",
+        "augment-extensions/coding-standards/rails/metadata.json",
+        "augment-extensions/coding-standards/rails/module.json",
+        "augment-extensions/coding-standards/rails/rules/01-baselines-structure-and-upgrades.md",
+        "augment-extensions/coding-standards/rails/rules/02-routing-controllers-and-requests.md",
+        "augment-extensions/coding-standards/rails/rules/03-active-record-and-data-integrity.md",
+        "augment-extensions/coding-standards/rails/rules/04-views-assets-and-safe-rendering.md",
+        "augment-extensions/coding-standards/rails/rules/05-security-and-trust-boundaries.md",
+        "augment-extensions/coding-standards/rails/rules/06-testing-and-test-isolation.md",
+        "augment-extensions/coding-standards/rails/rules/07-optional-rails-components.md",
+        "augment-extensions/coding-standards/rails/rules/08-performance-operations-and-maintenance.md",
+        "augment-extensions/coding-standards/rails/sources.md",
         "augment-extensions/coding-standards/scala/CHANGELOG.md",
         "augment-extensions/coding-standards/scala/README.md",
         "augment-extensions/coding-standards/scala/VERSION",
@@ -625,6 +650,7 @@
         "cli/src/commands/__tests__/playwright-module.integration.test.ts",
         "cli/src/commands/__tests__/python-ml-ai-module.integration.test.ts",
         "cli/src/commands/__tests__/r-module.integration.test.ts",
+        "cli/src/commands/__tests__/rails-module.integration.test.ts",
         "cli/src/commands/__tests__/redis-module.integration.test.ts",
         "cli/src/commands/__tests__/ruby-module.integration.test.ts",
         "cli/src/commands/__tests__/scala-module.integration.test.ts",
@@ -755,6 +781,12 @@
         "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/specs/coding-standards/haskell/spec.md",
         "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-20-add-haskell-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-25-add-rails-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-25-add-rails-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-25-add-rails-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-25-add-rails-coding-standards/specs/coding-standards/rails/spec.md",
+        "openspec/changes/archive/2026-12-25-add-rails-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-25-add-rails-coding-standards/tasks.md",
         "openspec/specs/automatic-module-context/spec.md",
         "openspec/specs/coding-standards/README.md",
         "openspec/specs/coding-standards/angular/spec.md",
@@ -766,6 +798,7 @@
         "openspec/specs/coding-standards/nextjs/spec.md",
         "openspec/specs/coding-standards/python-ml-ai/spec.md",
         "openspec/specs/coding-standards/r/spec.md",
+        "openspec/specs/coding-standards/rails/spec.md",
         "openspec/specs/coding-standards/scala/spec.md",
         "openspec/specs/domain-rules/redis/spec.md",
         "openspec/specs/domain-rules/seo/spec.md",
@@ -4610,6 +4643,108 @@
         "README.md",
         "modules.md",
         "cli/MODULES.md"
+      ],
+      "dependencies": []
+    },
+    "add-rails-coding-standards": {
+      "path": "openspec/changes/archive/2026-12-25-add-rails-coding-standards/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-0upp"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/coding-standards/rails/CHANGELOG.md",
+        "augment-extensions/coding-standards/rails/README.md",
+        "augment-extensions/coding-standards/rails/VERSION",
+        "augment-extensions/coding-standards/rails/examples/README.md",
+        "augment-extensions/coding-standards/rails/examples/app/controllers/articles_controller.rb",
+        "augment-extensions/coding-standards/rails/examples/app/models/article.rb",
+        "augment-extensions/coding-standards/rails/examples/app/views/articles/_article.html.erb",
+        "augment-extensions/coding-standards/rails/examples/app/views/articles/index.html.erb",
+        "augment-extensions/coding-standards/rails/examples/app/views/articles/show.html.erb",
+        "augment-extensions/coding-standards/rails/examples/config/routes.rb",
+        "augment-extensions/coding-standards/rails/examples/db/migrate/20261225000000_create_articles.rb",
+        "augment-extensions/coding-standards/rails/examples/test/fixtures/articles.yml",
+        "augment-extensions/coding-standards/rails/examples/test/integration/articles_test.rb",
+        "augment-extensions/coding-standards/rails/metadata.json",
+        "augment-extensions/coding-standards/rails/module.json",
+        "augment-extensions/coding-standards/rails/rules/01-baselines-structure-and-upgrades.md",
+        "augment-extensions/coding-standards/rails/rules/02-routing-controllers-and-requests.md",
+        "augment-extensions/coding-standards/rails/rules/03-active-record-and-data-integrity.md",
+        "augment-extensions/coding-standards/rails/rules/04-views-assets-and-safe-rendering.md",
+        "augment-extensions/coding-standards/rails/rules/05-security-and-trust-boundaries.md",
+        "augment-extensions/coding-standards/rails/rules/06-testing-and-test-isolation.md",
+        "augment-extensions/coding-standards/rails/rules/07-optional-rails-components.md",
+        "augment-extensions/coding-standards/rails/rules/08-performance-operations-and-maintenance.md",
+        "augment-extensions/coding-standards/rails/sources.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/rails-module.integration.test.ts",
+        "cli/src/commands/__tests__/ruby-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-25-add-rails-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-25-add-rails-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-25-add-rails-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-25-add-rails-coding-standards/specs/coding-standards/rails/spec.md",
+        "openspec/changes/archive/2026-12-25-add-rails-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-25-add-rails-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/rails/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/rails": {
+      "path": "openspec/specs/coding-standards/rails/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-0upp"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/coding-standards/rails/CHANGELOG.md",
+        "augment-extensions/coding-standards/rails/README.md",
+        "augment-extensions/coding-standards/rails/VERSION",
+        "augment-extensions/coding-standards/rails/examples/README.md",
+        "augment-extensions/coding-standards/rails/examples/app/controllers/articles_controller.rb",
+        "augment-extensions/coding-standards/rails/examples/app/models/article.rb",
+        "augment-extensions/coding-standards/rails/examples/app/views/articles/_article.html.erb",
+        "augment-extensions/coding-standards/rails/examples/app/views/articles/index.html.erb",
+        "augment-extensions/coding-standards/rails/examples/app/views/articles/show.html.erb",
+        "augment-extensions/coding-standards/rails/examples/config/routes.rb",
+        "augment-extensions/coding-standards/rails/examples/db/migrate/20261225000000_create_articles.rb",
+        "augment-extensions/coding-standards/rails/examples/test/fixtures/articles.yml",
+        "augment-extensions/coding-standards/rails/examples/test/integration/articles_test.rb",
+        "augment-extensions/coding-standards/rails/metadata.json",
+        "augment-extensions/coding-standards/rails/module.json",
+        "augment-extensions/coding-standards/rails/rules/01-baselines-structure-and-upgrades.md",
+        "augment-extensions/coding-standards/rails/rules/02-routing-controllers-and-requests.md",
+        "augment-extensions/coding-standards/rails/rules/03-active-record-and-data-integrity.md",
+        "augment-extensions/coding-standards/rails/rules/04-views-assets-and-safe-rendering.md",
+        "augment-extensions/coding-standards/rails/rules/05-security-and-trust-boundaries.md",
+        "augment-extensions/coding-standards/rails/rules/06-testing-and-test-isolation.md",
+        "augment-extensions/coding-standards/rails/rules/07-optional-rails-components.md",
+        "augment-extensions/coding-standards/rails/rules/08-performance-operations-and-maintenance.md",
+        "augment-extensions/coding-standards/rails/sources.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/rails/spec.md"
       ],
       "dependencies": []
     }
@@ -11780,6 +11915,69 @@
         "augment-extensions/domain-rules/elasticsearch/sources.md"
       ],
       "dependencies": []
+    },
+    "bd-0upp": {
+      "title": "Implement Rails coding standards module and verify CLI GUI package lifecycle",
+      "status": "closed",
+      "relatedSpecs": [
+        "add-rails-coding-standards",
+        "coding-standards/rails",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/coding-standards/rails/CHANGELOG.md",
+        "augment-extensions/coding-standards/rails/README.md",
+        "augment-extensions/coding-standards/rails/VERSION",
+        "augment-extensions/coding-standards/rails/examples/README.md",
+        "augment-extensions/coding-standards/rails/examples/app/controllers/articles_controller.rb",
+        "augment-extensions/coding-standards/rails/examples/app/models/article.rb",
+        "augment-extensions/coding-standards/rails/examples/app/views/articles/_article.html.erb",
+        "augment-extensions/coding-standards/rails/examples/app/views/articles/index.html.erb",
+        "augment-extensions/coding-standards/rails/examples/app/views/articles/show.html.erb",
+        "augment-extensions/coding-standards/rails/examples/config/routes.rb",
+        "augment-extensions/coding-standards/rails/examples/db/migrate/20261225000000_create_articles.rb",
+        "augment-extensions/coding-standards/rails/examples/test/fixtures/articles.yml",
+        "augment-extensions/coding-standards/rails/examples/test/integration/articles_test.rb",
+        "augment-extensions/coding-standards/rails/metadata.json",
+        "augment-extensions/coding-standards/rails/module.json",
+        "augment-extensions/coding-standards/rails/rules/01-baselines-structure-and-upgrades.md",
+        "augment-extensions/coding-standards/rails/rules/02-routing-controllers-and-requests.md",
+        "augment-extensions/coding-standards/rails/rules/03-active-record-and-data-integrity.md",
+        "augment-extensions/coding-standards/rails/rules/04-views-assets-and-safe-rendering.md",
+        "augment-extensions/coding-standards/rails/rules/05-security-and-trust-boundaries.md",
+        "augment-extensions/coding-standards/rails/rules/06-testing-and-test-isolation.md",
+        "augment-extensions/coding-standards/rails/rules/07-optional-rails-components.md",
+        "augment-extensions/coding-standards/rails/rules/08-performance-operations-and-maintenance.md",
+        "augment-extensions/coding-standards/rails/sources.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/rails-module.integration.test.ts",
+        "cli/src/commands/__tests__/ruby-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-25-add-rails-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-25-add-rails-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-25-add-rails-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-25-add-rails-coding-standards/specs/coding-standards/rails/spec.md",
+        "openspec/changes/archive/2026-12-25-add-rails-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-25-add-rails-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/rails/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": [],
+      "lastUpdated": "2026-12-25T09:03:16.567Z"
     }
   },
   "rules": {
@@ -13615,7 +13813,8 @@
         "bd-f4hl",
         "bd-niqy",
         "bd-yz29",
-        "bd-8rnl"
+        "bd-8rnl",
+        "bd-0upp"
       ],
       "governedBy": [
         "terminal-manager",
@@ -13650,13 +13849,16 @@
         "coding-standards/matlab",
         "coding-standards/flask",
         "add-jenkins-coding-standards",
-        "coding-standards/jenkins"
+        "coding-standards/jenkins",
+        "add-rails-coding-standards"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "character-count-management.md"
       ]
     },
     "cli/src/commands/__tests__/gui-repo-filtering.test.ts": {
@@ -13878,7 +14080,8 @@
         "bd-vtpr",
         "bd-e7uq",
         "bd-mq37",
-        "bd-z1hn"
+        "bd-z1hn",
+        "bd-0upp"
       ],
       "governedBy": [
         "terminal-manager",
@@ -13896,7 +14099,8 @@
         "coding-standards/scala",
         "coding-standards/svelte",
         "domain-rules/mongodb",
-        "coding-standards/haskell"
+        "coding-standards/haskell",
+        "add-rails-coding-standards"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -14021,7 +14225,8 @@
         "bd-niqy",
         "bd-yz29",
         "bd-8rnl",
-        "bd-z1hn"
+        "bd-z1hn",
+        "bd-0upp"
       ],
       "governedBy": [
         "terminal-manager",
@@ -14063,11 +14268,15 @@
         "coding-standards/ansible",
         "coding-standards/matlab",
         "coding-standards/flask",
-        "add-jenkins-coding-standards"
+        "add-jenkins-coding-standards",
+        "add-rails-coding-standards"
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "tests/decision-bridge.test.ts": {
@@ -15152,7 +15361,8 @@
         "bd-x7j8",
         "bd-yz29",
         "bd-8rnl",
-        "bd-z1hn"
+        "bd-z1hn",
+        "bd-0upp"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -15246,11 +15456,14 @@
         "lifecycle-core-rule-repair",
         "coding-standards/matlab",
         "coding-standards/flask",
-        "add-jenkins-coding-standards"
+        "add-jenkins-coding-standards",
+        "add-rails-coding-standards"
       ],
       "rulesApplied": [
         "character-count-management.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -15946,7 +16159,8 @@
         "bd-78ln",
         "bd-yz29",
         "bd-8rnl",
-        "bd-z1hn"
+        "bd-z1hn",
+        "bd-0upp"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16032,10 +16246,14 @@
         "lifecycle-core-rule-repair",
         "coding-standards/matlab",
         "coding-standards/flask",
-        "add-jenkins-coding-standards"
+        "add-jenkins-coding-standards",
+        "add-rails-coding-standards"
       ],
       "rulesApplied": [
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -16108,7 +16326,8 @@
         "bd-78ln",
         "bd-yz29",
         "bd-8rnl",
-        "bd-z1hn"
+        "bd-z1hn",
+        "bd-0upp"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -16149,12 +16368,16 @@
         "coding-standards/haskell",
         "coding-standards/tensorflow",
         "coding-standards/flask",
-        "add-jenkins-coding-standards"
+        "add-jenkins-coding-standards",
+        "add-rails-coding-standards"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/visual-design/metadata.json": {
@@ -16942,7 +17165,8 @@
         "bd-10ng",
         "bd-yz29",
         "bd-8rnl",
-        "bd-z1hn"
+        "bd-z1hn",
+        "bd-0upp"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16989,12 +17213,16 @@
         "coding-standards/ansible",
         "coding-standards/matlab",
         "coding-standards/flask",
-        "add-jenkins-coding-standards"
+        "add-jenkins-coding-standards",
+        "add-rails-coding-standards"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "cli/MODULES.md": {
@@ -17059,7 +17287,8 @@
         "bd-10ng",
         "bd-yz29",
         "bd-8rnl",
-        "bd-z1hn"
+        "bd-z1hn",
+        "bd-0upp"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -17104,12 +17333,16 @@
         "coding-standards/ansible",
         "coding-standards/matlab",
         "coding-standards/flask",
-        "add-jenkins-coding-standards"
+        "add-jenkins-coding-standards",
+        "add-rails-coding-standards"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/workflows/agent-engineering/examples/contracts.cjs": {
@@ -17620,7 +17853,8 @@
         "bd-f4hl",
         "bd-niqy",
         "bd-au69",
-        "bd-z1hn"
+        "bd-z1hn",
+        "bd-0upp"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -17653,7 +17887,8 @@
         "coding-standards/haskell",
         "coding-standards/ansible",
         "coding-standards/matlab",
-        "coding-standards/tensorflow"
+        "coding-standards/tensorflow",
+        "add-rails-coding-standards"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -18575,7 +18810,8 @@
         "bd-f4hl",
         "bd-niqy",
         "bd-yz29",
-        "bd-8rnl"
+        "bd-8rnl",
+        "bd-0upp"
       ],
       "governedBy": [
         "terminal-manager",
@@ -18610,13 +18846,16 @@
         "coding-standards/ansible",
         "coding-standards/matlab",
         "coding-standards/flask",
-        "add-jenkins-coding-standards"
+        "add-jenkins-coding-standards",
+        "add-rails-coding-standards"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "character-count-management.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -25384,7 +25623,8 @@
         "bd-m5xj",
         "bd-zrc1",
         "bd-mq37",
-        "bd-z1hn"
+        "bd-z1hn",
+        "bd-0upp"
       ],
       "governedBy": [
         "coding-standards/ruby",
@@ -25397,7 +25637,8 @@
         "coding-standards/nextjs",
         "coding-standards/flutter",
         "coding-standards/scala",
-        "coding-standards/haskell"
+        "coding-standards/haskell",
+        "add-rails-coding-standards"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -25409,11 +25650,13 @@
     "cli/src/commands/__tests__/ruby-module.integration.test.ts": {
       "createdBy": "bd-8li9",
       "modifiedBy": [
-        "bd-8li9"
+        "bd-8li9",
+        "bd-0upp"
       ],
       "governedBy": [
         "coding-standards/ruby",
-        "terminal-manager"
+        "terminal-manager",
+        "add-rails-coding-standards"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -37982,6 +38225,518 @@
         "character-count-management.md",
         "no-em-dash.md"
       ]
+    },
+    "augment-extensions/coding-standards/rails/CHANGELOG.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/README.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/VERSION": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/examples/README.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/examples/app/controllers/articles_controller.rb": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/examples/app/models/article.rb": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/examples/app/views/articles/_article.html.erb": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/examples/app/views/articles/index.html.erb": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/examples/app/views/articles/show.html.erb": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/examples/config/routes.rb": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/examples/db/migrate/20261225000000_create_articles.rb": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/examples/test/fixtures/articles.yml": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/examples/test/integration/articles_test.rb": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/metadata.json": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/module.json": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/rules/01-baselines-structure-and-upgrades.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/rules/02-routing-controllers-and-requests.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/rules/03-active-record-and-data-integrity.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/rules/04-views-assets-and-safe-rendering.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/rules/05-security-and-trust-boundaries.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/rules/06-testing-and-test-isolation.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/rules/07-optional-rails-components.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/rules/08-performance-operations-and-maintenance.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "augment-extensions/coding-standards/rails/sources.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "cli/src/commands/__tests__/rails-module.integration.test.ts": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "openspec/changes/archive/2026-12-25-add-rails-coding-standards/.openspec.yaml": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "openspec/changes/archive/2026-12-25-add-rails-coding-standards/design.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "openspec/changes/archive/2026-12-25-add-rails-coding-standards/proposal.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "openspec/changes/archive/2026-12-25-add-rails-coding-standards/specs/coding-standards/rails/spec.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "openspec/changes/archive/2026-12-25-add-rails-coding-standards/specs/terminal-manager/spec.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "openspec/changes/archive/2026-12-25-add-rails-coding-standards/tasks.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
+    "openspec/specs/coding-standards/rails/spec.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
     }
   }
 }

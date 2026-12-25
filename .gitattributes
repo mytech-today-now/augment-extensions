@@ -48,3 +48,4 @@ augment-extensions/coding-standards/lean/** text eol=lf
 augment-extensions/coding-standards/haskell/** text eol=lf
 augment-extensions/coding-standards/ansible/** text eol=lf
 augment-extensions/coding-standards/matlab/** text eol=lf
+augment-extensions/coding-standards/rails/** text eol=lf

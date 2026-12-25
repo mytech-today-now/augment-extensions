@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-23T18:34:04.000Z",
+  "lastUpdated": "2026-12-25T04:22:55.863Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -4529,6 +4529,34 @@
         "openspec/specs/coding-standards/README.md",
         "openspec/specs/terminal-manager/spec.md",
         "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/flask": {
+      "path": "openspec/changes/archive/2026-12-24-add-flask-coding-standards/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-yz29"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "cli/MODULES.md",
+        "modules.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "cli/src/commands/__tests__/flask-module.integration.test.ts",
+        "augment-extensions/coding-standards/flask/**",
+        "openspec/changes/archive/2026-12-24-add-flask-coding-standards/**",
+        "openspec/specs/coding-standards/flask/spec.md"
       ],
       "dependencies": []
     }
@@ -11547,6 +11575,57 @@
       ],
       "dependencies": [],
       "lastUpdated": "2026-12-23T18:34:04.000Z"
+    },
+    "bd-yz29": {
+      "title": "Add Flask coding standards module",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/flask",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/coding-standards/flask/module.json",
+        "augment-extensions/coding-standards/flask/metadata.json",
+        "augment-extensions/coding-standards/flask/README.md",
+        "augment-extensions/coding-standards/flask/CHANGELOG.md",
+        "augment-extensions/coding-standards/flask/VERSION",
+        "augment-extensions/coding-standards/flask/sources.md",
+        "augment-extensions/coding-standards/flask/rules/01-project-setup-and-routing.md",
+        "augment-extensions/coding-standards/flask/rules/02-configuration-contexts-and-lifecycle.md",
+        "augment-extensions/coding-standards/flask/rules/03-requests-responses-and-errors.md",
+        "augment-extensions/coding-standards/flask/rules/04-templates-and-static-assets.md",
+        "augment-extensions/coding-standards/flask/rules/05-security-boundaries.md",
+        "augment-extensions/coding-standards/flask/rules/06-optional-integrations-and-async.md",
+        "augment-extensions/coding-standards/flask/rules/07-testing.md",
+        "augment-extensions/coding-standards/flask/rules/08-deployment-and-operations.md",
+        "augment-extensions/coding-standards/flask/examples/README.md",
+        "augment-extensions/coding-standards/flask/examples/application_factory.py",
+        "augment-extensions/coding-standards/flask/examples/test_application_factory.py",
+        "augment-extensions/coding-standards/flask/examples/templates/item_preview.html",
+        "cli/src/commands/__tests__/flask-module.integration.test.ts",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "cli/MODULES.md",
+        "modules.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "openspec/changes/archive/2026-12-24-add-flask-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-24-add-flask-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-24-add-flask-coding-standards/specs/coding-standards/flask/spec.md",
+        "openspec/changes/archive/2026-12-24-add-flask-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-24-add-flask-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/flask/spec.md",
+        "openspec/changes/archive/2026-12-24-add-flask-coding-standards/.openspec.yaml"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -13376,7 +13455,8 @@
         "bd-mq37",
         "bd-au69",
         "bd-f4hl",
-        "bd-niqy"
+        "bd-niqy",
+        "bd-yz29"
       ],
       "governedBy": [
         "terminal-manager",
@@ -13397,7 +13477,9 @@
         "coding-standards/nextjs",
         "add-nodejs-coding-standards",
         "coding-standards/graphql",
+        "coding-standards/nestjs",
         "domain-rules/redis",
+        "domain-rules/seo",
         "coding-standards/lean",
         "coding-standards/flutter",
         "coding-standards/scala",
@@ -13406,15 +13488,14 @@
         "coding-standards/haskell",
         "coding-standards/tensorflow",
         "coding-standards/ansible",
-        "coding-standards/matlab"
+        "coding-standards/matlab",
+        "coding-standards/flask"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md",
-        "module-development.md",
-        "character-count-management.md"
+        "coordination-system.md"
       ]
     },
     "cli/src/commands/__tests__/gui-repo-filtering.test.ts": {
@@ -13771,13 +13852,15 @@
         "bd-mq37",
         "bd-au69",
         "bd-f4hl",
-        "bd-niqy"
+        "bd-niqy",
+        "bd-yz29"
       ],
       "governedBy": [
         "terminal-manager",
         "automatic-module-context",
         "coding-standard-gui-auto-context",
         "terminal-manager-inventory-version",
+        "ci-release-validation",
         "coding-standards/rust",
         "coding-standards/aws",
         "coding-standards/azure",
@@ -13796,13 +13879,12 @@
         "coding-standards/vue",
         "coding-standards/nextjs",
         "add-nodejs-coding-standards",
-        "ci-release-validation",
-        "domain-rules/docker",
-        "domain-rules/kubernetes",
+        "coding-standards/terraform",
         "coding-standards/graphql",
-        "domain-rules/postgresql",
         "coding-standards/nestjs",
+        "domain-rules/postgresql",
         "domain-rules/redis",
+        "domain-rules/seo",
         "coding-standards/lean",
         "coding-standards/flutter",
         "coding-standards/scala",
@@ -13811,14 +13893,12 @@
         "coding-standards/haskell",
         "coding-standards/tensorflow",
         "coding-standards/ansible",
-        "coding-standards/matlab"
+        "coding-standards/matlab",
+        "coding-standards/flask"
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "augment-extensions-workflow.md",
-        "module-development.md",
-        "character-count-management.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "tests/decision-bridge.test.ts": {
@@ -14900,7 +14980,8 @@
         "bd-niqy",
         "bd-10ng",
         "bd-78ln",
-        "bd-x7j8"
+        "bd-x7j8",
+        "bd-yz29"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14992,7 +15073,8 @@
         "coding-standards/tensorflow",
         "coding-standards/ansible",
         "lifecycle-core-rule-repair",
-        "coding-standards/matlab"
+        "coding-standards/matlab",
+        "coding-standards/flask"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -15689,7 +15771,8 @@
         "bd-6ie6",
         "bd-niqy",
         "bd-10ng",
-        "bd-78ln"
+        "bd-78ln",
+        "bd-yz29"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -15773,7 +15856,8 @@
         "coding-standards/tensorflow",
         "coding-standards/ansible",
         "lifecycle-core-rule-repair",
-        "coding-standards/matlab"
+        "coding-standards/matlab",
+        "coding-standards/flask"
       ],
       "rulesApplied": [
         "coordination-system.md"
@@ -15846,7 +15930,8 @@
         "bd-zrc1",
         "bd-mq37",
         "bd-au69",
-        "bd-78ln"
+        "bd-78ln",
+        "bd-yz29"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -15885,7 +15970,8 @@
         "domain-rules/seo",
         "coding-standards/scala",
         "coding-standards/haskell",
-        "coding-standards/tensorflow"
+        "coding-standards/tensorflow",
+        "coding-standards/flask"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -16675,7 +16761,8 @@
         "bd-au69",
         "bd-f4hl",
         "bd-niqy",
-        "bd-10ng"
+        "bd-10ng",
+        "bd-yz29"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16706,11 +16793,10 @@
         "coding-standards/vue",
         "coding-standards/nextjs",
         "add-nodejs-coding-standards",
-        "domain-rules/docker",
-        "domain-rules/kubernetes",
+        "coding-standards/terraform",
         "coding-standards/graphql",
-        "domain-rules/postgresql",
         "coding-standards/nestjs",
+        "domain-rules/postgresql",
         "domain-rules/redis",
         "domain-rules/seo",
         "coding-standards/lean",
@@ -16721,15 +16807,13 @@
         "coding-standards/haskell",
         "coding-standards/tensorflow",
         "coding-standards/ansible",
-        "coding-standards/matlab"
+        "coding-standards/matlab",
+        "coding-standards/flask"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md",
-        "module-development.md",
-        "character-count-management.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "cli/MODULES.md": {
@@ -16791,7 +16875,8 @@
         "bd-au69",
         "bd-f4hl",
         "bd-niqy",
-        "bd-10ng"
+        "bd-10ng",
+        "bd-yz29"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -16820,11 +16905,10 @@
         "coding-standards/vue",
         "coding-standards/nextjs",
         "add-nodejs-coding-standards",
-        "domain-rules/docker",
-        "domain-rules/kubernetes",
+        "coding-standards/terraform",
         "coding-standards/graphql",
-        "domain-rules/postgresql",
         "coding-standards/nestjs",
+        "domain-rules/postgresql",
         "domain-rules/redis",
         "domain-rules/seo",
         "coding-standards/lean",
@@ -16835,15 +16919,13 @@
         "coding-standards/haskell",
         "coding-standards/tensorflow",
         "coding-standards/ansible",
-        "coding-standards/matlab"
+        "coding-standards/matlab",
+        "coding-standards/flask"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md",
-        "module-development.md",
-        "character-count-management.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "augment-extensions/workflows/agent-engineering/examples/contracts.cjs": {
@@ -18306,7 +18388,8 @@
         "bd-mq37",
         "bd-au69",
         "bd-f4hl",
-        "bd-niqy"
+        "bd-niqy",
+        "bd-yz29"
       ],
       "governedBy": [
         "terminal-manager",
@@ -18329,6 +18412,7 @@
         "coding-standards/vue",
         "coding-standards/nextjs",
         "add-nodejs-coding-standards",
+        "coding-standards/terraform",
         "coding-standards/graphql",
         "coding-standards/nestjs",
         "coding-standards/lean",
@@ -18338,15 +18422,14 @@
         "coding-standards/haskell",
         "coding-standards/tensorflow",
         "coding-standards/ansible",
-        "coding-standards/matlab"
+        "coding-standards/matlab",
+        "coding-standards/flask"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md",
-        "module-development.md",
-        "character-count-management.md"
+        "coordination-system.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -36776,6 +36859,370 @@
       "rulesApplied": [
         "no-em-dash.md"
       ]
+    },
+    "augment-extensions/coding-standards/flask/module.json": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "testing/functional-tests",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "character-count-management.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flask/metadata.json": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flask/README.md": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flask/CHANGELOG.md": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flask/VERSION": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flask/sources.md": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flask/rules/01-project-setup-and-routing.md": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flask/rules/02-configuration-contexts-and-lifecycle.md": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flask/rules/03-requests-responses-and-errors.md": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flask/rules/04-templates-and-static-assets.md": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flask/rules/05-security-boundaries.md": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flask/rules/06-optional-integrations-and-async.md": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flask/rules/07-testing.md": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flask/rules/08-deployment-and-operations.md": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flask/examples/README.md": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flask/examples/application_factory.py": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flask/examples/test_application_factory.py": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/coding-standards/flask/examples/templates/item_preview.html": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "cli/src/commands/__tests__/flask-module.integration.test.ts": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-24-add-flask-coding-standards/design.md": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-24-add-flask-coding-standards/proposal.md": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-24-add-flask-coding-standards/specs/coding-standards/flask/spec.md": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-24-add-flask-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-24-add-flask-coding-standards/tasks.md": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/flask/spec.md": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [
+        "harmonize-workflows",
+        "coding-standards/flask"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-24-add-flask-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-yz29",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": []
     }
   }
 }

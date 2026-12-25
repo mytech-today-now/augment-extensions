@@ -14,11 +14,11 @@ Use `augx` to find modules, link them into projects, mirror individual modules i
 
 Four module categories exist:
 
-- **coding-standards (52)** - Language-, framework-, and platform-specific guidance. The complete inventory below summarizes each module and its rule topics.
+- **coding-standards (53)** - Language-, framework-, and platform-specific guidance. The complete inventory below summarizes each module and its rule topics.
   Modules in alphabetical order: `coding-standards/angular`, `coding-standards/ansible`, `coding-standards/assembly`,
   `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`,
   `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`,
-  `coding-standards/dart`, `coding-standards/django`, `coding-standards/flutter`, `coding-standards/fortran`,
+  `coding-standards/dart`, `coding-standards/django`, `coding-standards/flask`, `coding-standards/flutter`, `coding-standards/fortran`,
   `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`,
   `coding-standards/haskell`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`,
   `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lean`,
@@ -1622,10 +1622,10 @@ augment-extensions/
 
 ## Module Catalog
 
-This inventory covers all 94 module manifests maintained in this repository: 52 coding standards, 32 domain rules, 6 workflows, and 4 example modules.
+This inventory covers all 95 module manifests maintained in this repository: 53 coding standards, 32 domain rules, 6 workflows, and 4 example modules.
 Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
 
-### Coding Standards (52)
+### Coding Standards (53)
 
 - [Angular Coding Standards](augment-extensions/coding-standards/angular/README.md) (<code>coding-standards/angular</code>): Version-aware Angular application guidance for components, templates, dependency injection, state, forms, HTTP, security, accessibility, testing, and rendering. Rule topics: Project structure and compatibility; Components and templates; Dependency injection and lifecycle; State, signals, and RxJS; Forms, routing, and accessibility; HTTP, validation, and errors; Security and DOM boundaries; Testing, performance, and rendering.
 - [Ansible Coding Standards](augment-extensions/coding-standards/ansible/README.md) (<code>coding-standards/ansible</code>): Project-agnostic Ansible automation guidance for playbooks, roles, variables, safe execution, secrets, validation, and maintenance. Rule topics: YAML, Playbooks, and Compatibility; Content Structure and Roles; Variables and Control Flow; Idempotency and Command Tasks; Targeting, Execution, and Recovery; Secrets, Security, and Provenance; Validation, Debugging, and Maintenance.
@@ -1640,6 +1640,7 @@ Each entry includes its manifest summary, rule headings where present, and a lin
 - [CSS Standards](augment-extensions/coding-standards/css/README.md) (<code>coding-standards/css</code>): Comprehensive CSS coding standards for modern web development with styling, layouts, responsiveness, and preprocessors (Sass, Less). Rule topics: CSS Modern Features; CSS Standards.
 - [Dart Coding Standards](augment-extensions/coding-standards/dart/README.md) (<code>coding-standards/dart</code>): Project-agnostic Dart guidance for SDK compatibility, types, APIs, collections, asynchronous code, package security, testing, and maintenance. Rule topics: Project baseline and style; Types and API contracts; Collections and data modeling; Asynchrony and concurrency; Errors and resource boundaries; Packages and public APIs; Security and platform boundaries; Testing and maintenance.
 - [Django Coding Standards](augment-extensions/coding-standards/django/README.md) (<code>coding-standards/django</code>): Django framework guidance for use across projects, covering settings, models, ORM, views, forms, security, async, testing, and deployment. Rule topics: Async, Caching, Tasks, and Locales; Models, Migrations, and ORM; Project Configuration and Routing; Security, Authentication, and Uploads; Testing, Tooling, and Deployment; Views, Forms, Templates, and Admin.
+- [Flask Coding Standards](augment-extensions/coding-standards/flask/README.md) (<code>coding-standards/flask</code>): Project-agnostic Flask framework guidance for application setup, request handling, contexts, security, testing, and WSGI operations. Rule topics: Project Setup and Routing; Configuration, Contexts, and Lifecycle; Requests, Responses, and Errors; Templates and Static Assets; Security Boundaries; Optional Integrations and Async; Testing; Deployment and Operations.
 - [Flutter Coding Standards](augment-extensions/coding-standards/flutter/README.md) (<code>coding-standards/flutter</code>): Project-agnostic Flutter framework guidance for widgets, application architecture, adaptive UI, accessibility, platform integration, testing, and performance. Rule topics: Project Baseline and Tooling; Widget Composition and Lifecycle; State Management and Architecture; Layout, Navigation, and Theming; Forms, Localization, and User Feedback; Asynchronous Work and Resource Lifecycle; Accessibility and Input; Rendering Performance; Platform Integration and Security; Testing and CI.
 - [Fortran Coding Standards](augment-extensions/coding-standards/fortran/README.md) (<code>coding-standards/fortran</code>): Project-agnostic Fortran guidance for organization, numerical correctness, reliability, interoperability, testing, and performance. Rule topics: Language Baseline and Organization; Types, Arrays, and Numerical Correctness; Reliability, Errors, and I/O; Interoperability, Parallelism, and Performance; Testing, Tooling, and Documentation.
 - [F# Coding Standards](augment-extensions/coding-standards/fsharp/README.md) (<code>coding-standards/fsharp</code>): Project-agnostic F# guidance for language and SDK baselines, functional design, state, errors, collections, asynchronous .NET interop, reliability, security, and testing. Rule topics: Baselines and Organization; Functional Design and Types; State, Collections, and Evaluation; Validation, Errors, and Resources; Async, Tasks, and Concurrency; .NET Interoperability and Security; Testing, Tooling, and Documentation.

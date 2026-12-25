@@ -8,7 +8,7 @@ Provide canonical module discovery, scoped link management, static guidance brow
 
 ### Requirement: MATLAB stays distinct from GNU Octave in the module manager
 
-The manager SHALL find the canonical MATLAB coding-standards manifest through normal discovery, return it once for its MATLAB-specific identifiers, show its declared static assets, and support reversible linking through the existing GUI and CLI lifecycle. MATLAB searches SHALL NOT merge GNU Octave or unrelated language results into the MATLAB module. Browsing and linking SHALL remain static and SHALL NOT execute MATLAB code.
+The manager SHALL discover the canonical MATLAB coding-standards manifest, return it once for MATLAB-specific identifiers, and show its declared static assets. It SHALL support reversible GUI and CLI linking. MATLAB searches SHALL exclude GNU Octave and unrelated languages, and browsing SHALL display static text without executing MATLAB code.
 
 #### Scenario: Search and browse MATLAB
 
@@ -23,7 +23,6 @@ The manager SHALL find the canonical MATLAB coding-standards manifest through no
 - **WHEN** a user links and then unlinks coding-standards/matlab through the GUI or CLI
 - **THEN** MATLAB is linked at most once and is removed on unlink
 - **AND** all pre-existing links, pins, and settings are retained
-
 
 ### Requirement: Canonical module browsing and search
 
@@ -78,14 +77,14 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 
 #### Scenario: Browse all discovered coding standards
 
-- **GIVEN** the installed Augx package contains valid manifests for the 52 canonical modules listed in the search scenario
+- **GIVEN** the installed Augx package contains valid manifests for the 53 canonical modules listed in the search scenario
 - **WHEN** a user opens `Browse Coding Standards & Tools`
 - **THEN** the category list contains each canonical module for browsing and linking
 
 #### Scenario: Search and link every requested coding standard
 
-- **GIVEN** the installed Augx package contains all 52 requested module manifests
-- The canonical IDs are `coding-standards/angular`, `coding-standards/ansible`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/flutter`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/haskell`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/lean`, `coding-standards/matlab`, `coding-standards/nodejs`, `coding-standards/nestjs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`, `coding-standards/swift`, `coding-standards/tensorflow`, `coding-standards/terraform`, `coding-standards/typescript`, and `coding-standards/vue`.
+- **GIVEN** the installed Augx package contains all 53 requested module manifests
+- The canonical IDs are `coding-standards/angular`, `coding-standards/ansible`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/flask`, `coding-standards/flutter`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/haskell`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/lean`, `coding-standards/matlab`, `coding-standards/nodejs`, `coding-standards/nestjs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`, `coding-standards/swift`, `coding-standards/tensorflow`, `coding-standards/terraform`, `coding-standards/typescript`, and `coding-standards/vue`.
 - **WHEN** a user searches for each canonical module ID and selects it for linking
 - **THEN** each module is linked under its canonical ID exactly once and unrelated existing links remain intact
 
@@ -225,6 +224,20 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 - **AND** an Octave-only search does not select the MATLAB module
 - **AND** browsing, linking, and unlinking use the generic GUI flow and preserve unrelated project configuration
 
+#### Scenario: Search and browse Flask standards
+
+- **GIVEN** the installed Augx package contains the valid `coding-standards/flask` manifest and its declared assets
+- **WHEN** a user searches for `Flask`, `flask-standards`, `flask-framework`, or `coding-standards/flask`, opens the module, and browses its README, rules, sources, and examples
+- **THEN** the Flask module appears exactly once with its manifest metadata and every declared asset is shown as static text
+- **AND** the generic GUI link and unlink flow preserves unrelated modules, pins, and project settings
+
+#### Scenario: Flask discovery preserves Python and Django identities
+
+- **GIVEN** the Python, Django, and Flask standards manifests are available
+- **WHEN** a user searches for `Python`, `Django`, and `Flask`
+- **THEN** the Python and Django modules remain available under their existing canonical IDs
+- **AND** the Flask-specific search returns `coding-standards/flask` exactly once
+
 ### Requirement: Svelte is distinct and browseable in the module manager
 
 The installed module manager SHALL discover the canonical coding-standards/svelte manifest once, return it for its unambiguous Svelte aliases, and keep unrelated JavaScript, TypeScript, React, and SvelteKit choices distinct. Svelte detail browsing SHALL expose README.md, rules, sources.md, and examples as static text. GUI link and unlink operations SHALL preserve existing module records and project settings.
@@ -316,20 +329,4 @@ The maintained package and terminal-manager inventories SHALL include each suppo
 - **AND** link, unlink, and cancellation preserve unrelated and pinned project configuration
 - **AND** unrelated Python, Terraform, and general YAML searches do not return the Ansible module
 
-### Requirement: MATLAB stays distinct from GNU Octave in the module manager
-
-The manager SHALL find the canonical MATLAB coding-standards manifest through normal discovery, return it once for its MATLAB-specific identifiers, show its declared static assets, and support reversible linking through the existing GUI and CLI lifecycle. MATLAB searches SHALL NOT merge GNU Octave or unrelated language results into the MATLAB module. Link and unlink operations SHALL preserve unrelated project configuration.
-
-#### Scenario: Search and browse MATLAB
-
-- **GIVEN** the installed package includes the MATLAB manifest
-- **WHEN** a user searches for `MATLAB`, `matlab-language`, `matlab-standards`, or `coding-standards/matlab` and opens the result
-- **THEN** the single result is `coding-standards/matlab` with its own metadata and declared static assets
-- **AND** an Octave-only query does not return MATLAB
-
-#### Scenario: Link and unlink MATLAB without changing sibling settings
-
-- **GIVEN** a project has existing module links and unrelated settings
-- **WHEN** a user links and then unlinks `coding-standards/matlab` through the GUI or CLI
-- **THEN** MATLAB is linked at most once and is removed on unlink
-- **AND** all pre-existing links, pins, and settings are retained
+\n

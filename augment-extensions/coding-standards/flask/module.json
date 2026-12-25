@@ -1,0 +1,67 @@
+{
+  "name": "flask-standards",
+  "version": "1.0.0",
+  "displayName": "Flask Coding Standards",
+  "description": "Project-agnostic Flask guidance for application setup, request handling, security boundaries, testing, and WSGI operations.",
+  "type": "coding-standards",
+  "language": "python",
+  "framework": "flask",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "flask",
+    "flask-standards",
+    "flask-framework",
+    "flask-application",
+    "flask-blueprints",
+    "flask-security",
+    "flask-jinja",
+    "flask-wsgi",
+    "flask-testing",
+    "python-flask",
+    "web-development",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "consumerBaselinePolicy": "This module sets no universal Flask, Python, Werkzeug, Jinja, extension, server, or platform baseline. Follow the consuming project's dependency lock, deployment targets, and CI matrix.",
+    "frameworkVersionContext": "At the 2026-12-24 documentation check, Flask stable documentation was on the 3.1.x line and upstream listed 3.1.3 as the latest release. This is a dated snapshot, not a consumer support promise. Verify release-sensitive behavior against the project's installed versions.",
+    "exampleBaseline": "Static examples use Flask APIs documented on the 3.1.x stable line and pytest for test-client examples. This illustrates one documentation context and does not set a consumer baseline.",
+    "documentationChecked": "2026-12-24"
+  },
+  "files": [
+    "module.json",
+    "metadata.json",
+    "README.md",
+    "CHANGELOG.md",
+    "VERSION",
+    "sources.md",
+    "rules/01-project-setup-and-routing.md",
+    "rules/02-configuration-contexts-and-lifecycle.md",
+    "rules/03-requests-responses-and-errors.md",
+    "rules/04-templates-and-static-assets.md",
+    "rules/05-security-boundaries.md",
+    "rules/06-optional-integrations-and-async.md",
+    "rules/07-testing.md",
+    "rules/08-deployment-and-operations.md",
+    "examples/README.md",
+    "examples/application_factory.py",
+    "examples/test_application_factory.py",
+    "examples/templates/item_preview.html"
+  ],
+  "guiAssets": [
+    "sources.md"
+  ],
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "dependencies": []
+  },
+  "augment": {
+    "characterCount": 45997,
+    "priority": "high",
+    "category": "coding-standards",
+    "language": "python",
+    "framework": "flask",
+    "autoLoad": false
+  }
+}

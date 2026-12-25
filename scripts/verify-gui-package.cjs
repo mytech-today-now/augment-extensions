@@ -26,6 +26,7 @@ const pythonId = 'coding-standards/python';
 const pythonMlAiId = 'coding-standards/python-ml-ai';
 const angularId = 'coding-standards/angular';
 const ansibleId = 'coding-standards/ansible';
+const flaskId = 'coding-standards/flask';
 const vueId = 'coding-standards/vue';
 const nodejsId = 'coding-standards/nodejs';
 const nextjsId = 'coding-standards/nextjs';
@@ -46,11 +47,11 @@ const qsharpId = 'coding-standards/q';
 const haskellId = 'coding-standards/haskell';
 const tensorflowId = 'coding-standards/tensorflow';
 const matlabId = 'coding-standards/matlab';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, flutterId, svelteId, scalaId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
-  'coding-standards/django', 'coding-standards/fortran', fsharpId, 'coding-standards/go', googleCloudId, terraformId,
+  'coding-standards/django', flaskId, 'coding-standards/fortran', fsharpId, 'coding-standards/go', googleCloudId, terraformId,
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest', nestjsId,
   'coding-standards/js', 'coding-standards/nodejs', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', leanId, rId, 'coding-standards/react',
@@ -606,6 +607,52 @@ async function verify(consumer, packageRoot) {
     assert.strictEqual(discoverModules().filter(module => module.fullName === ansibleId).length, 1);
   });
   const ansibleAssets = getGuiModuleAssets(ansibleModule);
+  const flaskModule = discoverModules().find(module => module.fullName === flaskId);
+  check('installed Flask metadata, inventory, static assets, search, and validation survive packaging', () => {
+    assert(flaskModule, 'Packaged Flask coding standards module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(flaskModule.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(flaskModule.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'flask-standards');
+    assert.strictEqual(manifest.displayName, 'Flask Coding Standards');
+    assert.strictEqual(manifest.type, 'coding-standards');
+    assert.strictEqual(manifest.language, 'python');
+    assert.strictEqual(manifest.framework, 'flask');
+    assert.strictEqual(manifest.augment.framework, 'flask');
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.type, manifest.type);
+    assert.strictEqual(metadata.language, 'python');
+    assert.strictEqual(metadata.framework, 'flask');
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(metadata.compatibility, { ...manifest.compatibility, augmentMinVersion: '1.0.0' });
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(flaskModule.path).sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(flaskModule.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(flaskModule.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    for (const file of manifest.files) assert(fs.statSync(path.join(flaskModule.path, file)).isFile(), 'Unshipped Flask file: ' + file);
+    assert.deepStrictEqual(manifest.guiAssets, ['sources.md']);
+    assert.deepStrictEqual(getGuiModuleAssets(flaskModule), manifest.files.filter(file => file === 'README.md' ||
+      file === 'sources.md' || /^(rules|examples)\//.test(file)).sort());
+    assert(command(['validate', flaskId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', flaskId, 'README.md', '--format', 'text']).stdout.includes('# Flask Coding Standards'));
+    assert(command(['show', flaskId, 'sources.md', '--format', 'text']).stdout.includes('Sources were checked on 2026-12-24'));
+    assert(command(['show', flaskId, 'rules/05-security-boundaries.md', '--format', 'text']).stdout.includes('signed cookie'));
+    assert(command(['show', flaskId, 'examples/test_application_factory.py', '--format', 'text']).stdout.includes('test_preview_escapes_untrusted_html'));
+    for (const query of ['Flask', 'flask-standards', 'flask-framework', 'flask-blueprints', 'python-flask', flaskId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + flaskId), 'Packaged Flask search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + flaskId).length - 1, 1, 'Flask search returned duplicate modules for ' + query);
+    }
+    const pythonResults = command(['search', 'Python']).stdout;
+    assert(pythonResults.includes('Module: ' + pythonId), 'Python search lost the Python standards module');
+    const djangoResults = command(['search', 'Django']).stdout;
+    assert(djangoResults.includes('Module: coding-standards/django'), 'Django search lost the Django standards module');
+    assert(!djangoResults.includes('Module: ' + flaskId), 'Django-only search returned Flask standards');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === flaskId).length, 1);
+  });
   const kotlinModule = discoverModules().find(module => module.fullName === kotlinId);
   check('installed Kotlin metadata, complete inventory, static assets, and validation survive packaging', () => {
     assert(kotlinModule, 'Packaged Kotlin coding standards module was not discovered');

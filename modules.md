@@ -570,6 +570,20 @@ Search `F#`, `fsharp`, `F sharp`, or `f-sharp` in the terminal manager. See the 
 augx link coding-standards/django
 ```
 
+### Flask Coding Standards
+- **Module**: `coding-standards/flask`
+- **Version**: 1.0.0
+  - **Character Count**: ~45,997
+- **Description**: Project-agnostic Flask framework guidance for application setup, request handling, contexts, security, testing, and WSGI operations.
+- **Contents**: Eight focused rules, official Pallets references checked on 2026-12-24, and static examples for a factory, blueprint, Jinja template, and test client. The consuming project's Flask and Python versions, extensions, and deployment model remain authoritative.
+
+Search `Flask`, `flask-standards`, or `flask-framework` in `augx gui`, or link the module directly:
+
+```sh
+augx link coding-standards/flask
+augx show coding-standards/flask README.md
+```
+
 ### Spring Framework and Spring Boot Standards
 - **Module**: `coding-standards/spring`
 - **Version**: 1.0.0

@@ -210,6 +210,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
   - Conditional async, caching, background work, localization, and time-zone practices
   - Django testing and project-selected optional tooling
 
+### [Flask Coding Standards](./flask/spec.md)
+- **Module**: `augment-extensions/coding-standards/flask/`
+- **Canonical ID**: `coding-standards/flask`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic Flask guidance for application setup, routing, contexts, request and response behavior, security boundaries, testing, and WSGI operations.
+- **Compatibility**: No consumer version or optional integration is required. Official Flask 3.1.x documentation and the upstream 3.1.3 release were checked on 2026-12-24 as a dated reference only.
+- **Examples**: Static factory, blueprint, JSON, Jinja autoescaping, and test-client examples with synthetic data.
+
 ### [Python Coding Standards](./python-standards.md)
 - **Module**: `augment-extensions/coding-standards/python/`
 - **Version**: 1.0.0 (planned)

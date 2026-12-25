@@ -246,6 +246,26 @@ augx link coding-standards/dart
 augx link coding-standards/django
 ```
 
+### Flask Coding Standards
+- **Module**: `coding-standards/flask`
+- **Version**: 1.0.0
+- **Character Count**: ~45,997
+- **Description**: Project-agnostic Flask guidance for application setup, request handling, security boundaries, testing, and WSGI operations.
+- **Contents**:
+  - 01 project setup and routing
+  - 02 configuration contexts and lifecycle
+  - 03 requests responses and errors
+  - 04 templates and static assets
+  - 05 security boundaries
+  - 06 optional integrations and async
+  - 07 testing
+  - 08 deployment and operations
+
+**Usage**:
+```bash
+augx link coding-standards/flask
+```
+
 ### Flutter Coding Standards
 - **Module**: `coding-standards/flutter`
 - **Version**: 1.0.0
@@ -1705,10 +1725,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 94
-- **Coding Standards**: 52
+- **Total Modules**: 95
+- **Coding Standards**: 53
 - **Domain Rules**: 32
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,888,509
+- **Total Character Count**: ~5,934,506

@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0",
+  "name": "flask-standards",
+  "displayName": "Flask Coding Standards",
+  "description": "Project-agnostic Flask guidance for application setup, request handling, security boundaries, testing, and WSGI operations.",
+  "type": "coding-standards",
+  "language": "python",
+  "framework": "flask",
+  "tags": [
+    "flask",
+    "flask-standards",
+    "flask-framework",
+    "flask-application",
+    "flask-blueprints",
+    "flask-security",
+    "flask-jinja",
+    "flask-wsgi",
+    "flask-testing",
+    "python-flask",
+    "web-development",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0",
+    "consumerBaselinePolicy": "This module sets no universal Flask, Python, Werkzeug, Jinja, extension, server, or platform baseline. Follow the consuming project's dependency lock, deployment targets, and CI matrix.",
+    "frameworkVersionContext": "At the 2026-12-24 documentation check, Flask stable documentation was on the 3.1.x line and upstream listed 3.1.3 as the latest release. This is a dated snapshot, not a consumer support promise. Verify release-sensitive behavior against the project's installed versions.",
+    "exampleBaseline": "Static examples use Flask APIs documented on the 3.1.x stable line and pytest for test-client examples. This illustrates one documentation context and does not set a consumer baseline.",
+    "documentationChecked": "2026-12-24"
+  },
+  "characterCount": 45997,
+  "lastUpdated": "2026-12-24",
+  "files": {
+    "rules": [
+      "01-project-setup-and-routing.md",
+      "02-configuration-contexts-and-lifecycle.md",
+      "03-requests-responses-and-errors.md",
+      "04-templates-and-static-assets.md",
+      "05-security-boundaries.md",
+      "06-optional-integrations-and-async.md",
+      "07-testing.md",
+      "08-deployment-and-operations.md"
+    ],
+    "examples": [
+      "README.md",
+      "application_factory.py",
+      "test_application_factory.py",
+      "templates/item_preview.html"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "module.json",
+      "metadata.json"
+    ]
+  }
+}

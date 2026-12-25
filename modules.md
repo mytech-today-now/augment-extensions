@@ -1463,6 +1463,26 @@ augx link domain-rules/pricing
 augx link domain-rules/software-architecture
 ```
 
+
+### Supabase Guidance
+- **Module**: `domain-rules/supabase`
+- **Version**: 1.0.0
+- **Character Count**: ~45,061
+- **Description**: Project-agnostic guidance for Supabase platform architecture, authentication, authorization, Storage, Realtime, Edge Functions, and safe development workflows.
+- **Contents**:
+  - Nine focused rules for platform boundaries, local migrations, Auth and JWT claims, Data API grants and row security, client trust boundaries, Storage, Realtime, Edge Functions, testing, observability, and compatibility
+  - Static client, Edge Function, SQL policy, policy test plan, and release review examples with explicit safety boundaries
+  - Official Supabase and PostgreSQL references checked 2026-12-24
+
+**Usage**:
+```bash
+augx search Supabase
+augx show domain-rules/supabase
+augx link domain-rules/supabase
+augx gui
+```
+
+See the [Supabase guidance](augment-extensions/domain-rules/supabase/README.md) for scope, examples, official references, and validation limits.
 ### WordPress Development Standards
 - **Module**: `domain-rules/wordpress`
 - **Version**: 1.0.0
@@ -1770,9 +1790,9 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 98
+- **Total Modules**: 99
 - **Coding Standards**: 55
-- **Domain Rules**: 33
+- **Domain Rules**: 34
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6
 - **Examples**: 4

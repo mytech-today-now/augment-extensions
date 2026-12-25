@@ -6,7 +6,7 @@ Augment Extensions brings reusable, versioned coding standards, domain rules, wo
 
 [Get the npm package](https://www.npmjs.com/package/@mytechtoday/augment-extensions) · [Start the quickstart](#quickstart) · [Browse the module catalog](#module-catalog) · [See npm downloads](https://mytech.today/tools/augx.html#npm-downloads)
 
-[![Version](https://img.shields.io/badge/version-3.10.9-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.10.10-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
 MIT licensed · Install with npm · Add modules as your project grows.
 
@@ -29,7 +29,7 @@ Four categories cover language and framework standards, domain guidance, repeata
 | Category | Modules | Description |
 | --- | ---: | --- |
 | [Coding standards](#coding-standards) | 55 | Practical guidance for languages, frameworks, platforms, and development tools. |
-| [Domain rules and visual design](#domain-rules) | 33 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms. |
+| [Domain rules and visual design](#domain-rules) | 34 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms. |
 | [Workflows](#workflows) | 6 | Step-by-step processes and integrations for recurring development and team tasks. |
 | [Examples](#examples) | 4 | Reusable project examples that show how patterns and integrations can fit together. |
 
@@ -47,7 +47,7 @@ augx link coding-standards/typescript
 augx list --linked
 ```
 
-Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [3.10.9 release notes](CHANGELOG.md#3109---2026-12-25). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
+Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [3.10.10 changelog](CHANGELOG.md#31010---2026-12-25). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
 
 ## Table of Contents
 
@@ -294,9 +294,18 @@ Link only the modules you need. Run `augx gui` to browse modules, inspect their 
 
 ## Changes Since npm v3.10.9
 
-The npm package [3.10.9](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.9) was published from source commit [21362bf](https://github.com/mytech-today-now/augment-extensions/commit/21362bf91f4e27310d2f16bdc7d2e254b7ddeb50). The following items are repository documentation updates after that package source; they are not shipped in the npm package.
+The npm package [3.10.9](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.9) was published from source commit [21362bf](https://github.com/mytech-today-now/augment-extensions/commit/21362bf91f4e27310d2f16bdc7d2e254b7ddeb50). The 3.10.10 source adds Supabase guidance and its CLI and packaged GUI integration. Repository-only documentation updates are listed separately and are not included in the npm package.
 
+### Modules and package integration
+
+- Add the Supabase guidance module for platform architecture, local development, Auth, authorization, Storage, Realtime, Edge Functions, testing, and compatibility.
+- Include Supabase in CLI discovery and packaged GUI integration.
+
+### Repository-only updates
+
+- Add OpenSpec coverage for Supabase discovery, asset browsing, linking, and cancellation.
 - Refactor the README overview and module library summary to follow the marketing page's product story, supported tools, category descriptions, search link, and install path. Add an alphabetized, two-column plain-text module names list; keep the full module catalog and technical references below.
+- Refresh the README, marketing catalog, and module-name list to cover all 99 manifests. These documentation changes are not included in the npm package.
 
 The main-branch workflow compares the latest stable GitHub Release source with npm's latest published `gitHead`, then plans one validated release candidate for the full unreleased main range. Documentation-only and report-only commits in that range are included. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).
 
@@ -1638,7 +1647,7 @@ augment-extensions/
 
 ## Module Catalog
 
-This inventory covers all 98 module manifests maintained in this repository: 55 coding standards, 33 domain rules, 6 workflows, and 4 example modules.
+This inventory covers all 99 module manifests maintained in this repository: 55 coding standards, 34 domain rules, 6 workflows, and 4 example modules.
 Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
 
 <a id="coding-standards"></a>
@@ -1701,7 +1710,7 @@ Each entry includes its manifest summary, rule headings where present, and a lin
 - [Vue Coding Standards](augment-extensions/coding-standards/vue/README.md) (<code>coding-standards/vue</code>): Project-agnostic Vue framework guidance for SFCs, state tracking, component contracts, accessibility, security, rendering, and testing. Rule topics: Project baselines and SFC boundaries; Component contracts; Reactivity and lifecycle; State, routing, and async flows; Accessibility and interaction; Security boundaries; Performance, SSR, and hydration; Testing and maintenance.
 
 <a id="domain-rules"></a>
-### Domain Rules and Visual Design (33)
+### Domain Rules and Visual Design (34)
 
 - [AI Development](augment-extensions/domain-rules/ai-development/README.md) (<code>domain-rules/ai-development</code>): Cross-language RAG and Hugging Face model guidance for embeddings, tuning, inference, evaluation, and safe AI systems. Rule topics: Data Loading and Chunking; Embeddings and Indexes; Retrieval, Prompting, and Grounded Generation; Hugging Face Ecosystem; Fine-Tuning and Adaptation; Inference, Serving, and Evaluation; Security, Privacy, and Reliability; Project Organization, Testing, and Observability.
 - [API Design Guidelines](augment-extensions/domain-rules/api-design/README.md) (<code>domain-rules/api-design</code>): Comprehensive API design guidelines including REST, GraphQL, versioning, and best practices. Rule topics: API Authentication & Authorization; API Documentation; API Error Handling; GraphQL API Design; RESTful API Design; API Versioning.
@@ -1733,6 +1742,7 @@ Each entry includes its manifest summary, rule headings where present, and a lin
 - [SEO Guidance](augment-extensions/domain-rules/seo/README.md) (<code>domain-rules/seo</code>): Project-agnostic guidance for useful search content, crawlability, indexing, canonicalization, structured data, rendering, and evidence-based SEO verification. Rule topics: SEO Workflow and Scope; Content and Search Intent; Crawl Discovery and Indexing; URLs, Canonicalization, and Status Codes; Structured Data and Search Result Appearance; Rendering, Performance, and Accessibility; Local and Regional Search; Measurement and Reporting.
 - [SEO, Sales, and Marketing Content Standards](augment-extensions/domain-rules/seo-sales-marketing/README.md) (<code>domain-rules/seo-sales-marketing</code>): Comprehensive marketing and sales content standards for AI-driven content creation. Rule topics: Affiliate and Influencer Marketing Standards; Asset Management; Brand Consistency Standards; Content Marketing Standards; Conversion Optimization; Direct Sales; Email Marketing Standards; Legal Compliance Standards; PPC and Advertising Standards; SEO Optimization Standards; Social Media Marketing Standards; Universal Marketing Standards.
 - [Software Architecture Design](augment-extensions/domain-rules/software-architecture/README.md) (<code>domain-rules/software-architecture</code>): Comprehensive software architecture design patterns, principles, and best practices covering monolithic, microservices, event-driven, serverless, and industry-specific architectures. Rule topics: Architecture Challenges and Solutions; Software Architecture Definitions and Terminology; Design Principles; Architecture Evaluation and Testing; Event-Driven Architecture; Software Architecture Fundamentals; Industry-Specific Architectures; Layered Architecture; Microservices Architecture; Modeling and Documentation; Monolithic Architecture; Software Architecture Principles; Quality Attributes; Scalability and Performance; Security Architecture; Serverless Architecture; Skills Development for Software Architects; Tools and Methodologies.
+- [Supabase Guidance](augment-extensions/domain-rules/supabase/README.md) (<code>domain-rules/supabase</code>): Project-agnostic guidance for Supabase platform services, local development, authentication, authorization, Storage, Realtime, Edge Functions, testing, and compatibility. Rule topics: Platform Architecture and Scope; Local Development and Migrations; Authentication and JWT Claims; Data API Grants and Row Security; Client Keys and Runtime Boundaries; Storage Access and Signed URLs; Realtime Authorization and Delivery; Edge Functions and Secrets; Testing, Observability, and Compatibility.
 - [WordPress Development Standards](augment-extensions/domain-rules/wordpress/README.md) (<code>domain-rules/wordpress</code>): Comprehensive WordPress development guidelines including themes, plugins, blocks, and best practices. Rule topics: WordPress Coding Standards (WPCS); WordPress Directory Structure Patterns; WordPress File Patterns; Gutenberg Block Development Workflow; WordPress Performance Optimization; WordPress Plugin Development Workflow; WordPress Project Detection; WordPress REST API Development Workflow; WordPress Security Best Practices; WordPress Theme Development Workflow; WooCommerce Customization Workflow.
 - [WordPress Plugin Development](augment-extensions/domain-rules/wordpress-plugin/README.md) (<code>domain-rules/wordpress-plugin</code>): Comprehensive WordPress plugin development guidelines covering plugin structure, architecture patterns, admin interfaces, frontend functionality, Gutenberg blocks, REST API, AJAX, database management, security, performance, WooCommerce integration, testing patterns, and WordPress.org submission. Rule topics: WordPress Plugin Activation, Deactivation, and Uninstall Hooks; WordPress Plugin Admin Interface; AJAX Handlers; Asset Management; Context Providers for WordPress Plugin Development; Cron Jobs and Scheduled Tasks; Database Management; WordPress Plugin Documentation Standards; Frontend Functionality; Gutenberg Block Development; Internationalization (i18n); Migration Workflows for WordPress Plugins; Performance Optimization; WordPress Plugin Architecture Patterns; WordPress Plugin Structure; REST API Development; WordPress Plugin Scaffolding Workflow; Security Best Practices; Testing Patterns for WordPress Plugins; Testing Guidelines for WordPress Plugins; VS Code Integration for WordPress Plugin Development; WooCommerce Integration for WordPress Plugins; WordPress.org Plugin Submission Guidelines.
 - [Visual Design System](augment-extensions/visual-design/README.md) (<code>visual-design</code>): Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation. Rule topics: Accessibility, Color, Typography, and Motion Rules; Design Practice Rules; Visual Design Guidance Index; Platform and Layout Guidance.

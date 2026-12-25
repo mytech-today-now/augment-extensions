@@ -8,6 +8,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.10] - 2026-12-25
+
+### Added
+
+- Add the Supabase guidance module with rules, examples, source references, CLI discovery, and packaged GUI integration.
+
+### Changed
+
+- Bump the workspace version to 3.10.10 and synchronize the package metadata.
+
+### Repository-only
+
+- Add OpenSpec coverage and refresh README and marketing catalogs, including the alphabetized names list, for all 99 modules.
+
 ## [3.10.9] - 2026-12-25
 
 ### Added

@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0",
+  "name": "supabase",
+  "displayName": "Supabase Guidance",
+  "description": "Project-agnostic guidance for Supabase platform architecture, authentication, authorization, Storage, Realtime, Edge Functions, and safe development workflows.",
+  "type": "domain-rules",
+  "tags": [
+    "supabase",
+    "supabase guidance",
+    "supabase platform",
+    "supabase auth",
+    "supabase authentication",
+    "supabase authorization",
+    "supabase rls",
+    "supabase storage",
+    "supabase realtime",
+    "supabase edge functions",
+    "supabase functions",
+    "supabase migrations",
+    "supabase local development",
+    "supabase api keys",
+    "supabase jwt"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "characterCount": 45061,
+  "lastUpdated": "2026-12-24",
+  "files": {
+    "rules": [
+      "01-platform-architecture-and-scope.md",
+      "02-local-development-and-migrations.md",
+      "03-authentication-and-jwt-claims.md",
+      "04-data-api-grants-and-row-security.md",
+      "05-client-keys-and-runtime-boundaries.md",
+      "06-storage-access-and-signed-urls.md",
+      "07-realtime-authorization-and-delivery.md",
+      "08-edge-functions-and-secrets.md",
+      "09-testing-observability-and-compatibility.md"
+    ],
+    "examples": [
+      "README.md",
+      "clients/client-boundaries.ts",
+      "functions/edge-handler.ts",
+      "migrations/notes-policies.sql",
+      "review/production-readiness.md",
+      "testing/policy-test-plan.md"
+    ],
+    "documentation": [
+      "CHANGELOG.md",
+      "README.md",
+      "sources.md"
+    ]
+  }
+}

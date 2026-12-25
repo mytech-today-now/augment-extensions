@@ -41,11 +41,11 @@ gruvbox-dark	seo-sales-marketing
 gruvbox-light	software-architecture
 high-contrast	solarized-dark
 kubernetes	solarized-light
-marketing	tokyo-night
-mcp	visual-design
-mongodb	wordpress
-monokai	wordpress-plugin
-nord
+marketing	supabase
+mcp	tokyo-night
+mongodb	visual-design
+monokai	wordpress
+nord	wordpress-plugin
 
 Workflows
 adr-support	database

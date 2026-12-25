@@ -8,6 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.9] - 2026-12-25
+
+### Added
+
+- Add Flask, Jenkins Pipeline, and Rails coding-standards modules with examples, CLI and GUI discovery, and OpenSpec coverage.
+- Add Elasticsearch domain rules for modeling, mappings, lifecycle, queries, indexing, security, migrations, and operations.
+
+### Repository-only
+
+- Add implementation prompts for Elasticsearch, Flask, Jenkins, Rails, and Supabase, and refresh repository marketing content. These files are not included in the npm package.
+
 ## [3.10.8] - 2026-12-22
 
 ### Changed

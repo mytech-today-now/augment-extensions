@@ -2,7 +2,7 @@
 
 **Reusable, versioned AI coding guidance for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot.**
 
-[![Version](https://img.shields.io/badge/version-3.10.8-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.10.9-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
@@ -14,7 +14,7 @@ Use `augx` to find modules, link them into projects, mirror individual modules i
 
 Four module categories exist:
 
-- **coding-standards (54)** - Language-, framework-, and platform-specific guidance. The complete inventory below summarizes each module and its rule topics.
+- **coding-standards (55)** - Language-, framework-, and platform-specific guidance. The complete inventory below summarizes each module and its rule topics.
   Modules in alphabetical order: `coding-standards/angular`, `coding-standards/ansible`, `coding-standards/assembly`,
   `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`,
   `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`,
@@ -25,7 +25,7 @@ Four module categories exist:
   `coding-standards/lua`, `coding-standards/matlab`, `coding-standards/nestjs`, `coding-standards/nextjs`,
   `coding-standards/nodejs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`,
   `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`,
-  `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`,
+  `coding-standards/r`, `coding-standards/rails`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`,
   `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`,
   `coding-standards/swift`, `coding-standards/tensorflow`, `coding-standards/terraform`, `coding-standards/typescript`,
   `coding-standards/vue`.
@@ -52,11 +52,11 @@ Four module categories exist:
 
 Augx automatically refreshes relevant linked module guidance in Codex, Claude Code, local Copilot sessions, Gemini CLI, and Muse Code.
 
-Current version: **3.10.8**. This release expands the README module catalog and adds repository-only X.com launch copy for Augment Extensions. See the [3.10.8 release notes](CHANGELOG.md#3108---2026-12-22).
+Current version: **3.10.9**. This version adds Flask, Jenkins Pipeline, and Rails coding standards plus Elasticsearch domain rules. See the [3.10.9 release notes](CHANGELOG.md#3109---2026-12-25).
 
-[Latest release](./CHANGELOG.md#3107---2026-12-20)
+[Latest release](./CHANGELOG.md#3108---2026-12-22)
 
-npm's latest package, [**3.10.7**](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.7), was published from source commit [f511815](https://github.com/mytech-today-now/augment-extensions/commit/f511815579db3e6ae79324561d9997a7c76119ab). The latest GitHub release, [v3.10.7](https://github.com/mytech-today-now/augment-extensions/releases/tag/v3.10.7), was built from source commit [1b9c392](https://github.com/mytech-today-now/augment-extensions/commit/1b9c39225af03f1ed52e26b568b70d01524667bf). This README summarizes repository changes since the npm source in [Changes Since npm v3.10.7](#changes-since-npm-v3107). Earlier release history: [Changes Since npm v3.10.6](#changes-since-npm-v3106), [Changes Since npm v3.10.5](#changes-since-npm-v3105), [Changes Since npm v3.10.4](#changes-since-npm-v3104), [Changes Since npm v3.10.3](#changes-since-npm-v3103), [Changes Through npm v3.10.3](#changes-through-npm-v3103), [Changes Through npm v3.10.2](#changes-through-npm-v3102), [Changes Through npm v3.10.1](#changes-through-npm-v3101), [What's New in 3.10.0](#whats-new-in-3100), and [Changes Through npm v3.9.0](#changes-through-npm-v390).
+npm's latest package, [**3.10.8**](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.8), was published from source commit [3dc4bce](https://github.com/mytech-today-now/augment-extensions/commit/3dc4bce8f165e53f13f1bf4ed7805e93c97d78cf). The latest GitHub release, [v3.10.8](https://github.com/mytech-today-now/augment-extensions/releases/tag/v3.10.8), was prepared from source commit [071765b](https://github.com/mytech-today-now/augment-extensions/commit/071765b29c17e8f27b67a26d171d4c3932bc07e5). This README summarizes repository changes since the npm source in [Changes Since npm v3.10.8](#changes-since-npm-v3108). Earlier release history: [Changes Since npm v3.10.7](#changes-since-npm-v3107), [Changes Since npm v3.10.6](#changes-since-npm-v3106), [Changes Since npm v3.10.5](#changes-since-npm-v3105), [Changes Since npm v3.10.4](#changes-since-npm-v3104), [Changes Since npm v3.10.3](#changes-since-npm-v3103), [Changes Through npm v3.10.3](#changes-through-npm-v3103), [Changes Through npm v3.10.2](#changes-through-npm-v3102), [Changes Through npm v3.10.1](#changes-through-npm-v3101), [What's New in 3.10.0](#whats-new-in-3100), and [Changes Through npm v3.9.0](#changes-through-npm-v390).
 
 The main-branch workflow compares the latest stable GitHub Release source with npm's latest published `gitHead`, then plans one validated release candidate for the full unreleased main range. Documentation-only and report-only commits in that range are included. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).
 
@@ -68,6 +68,7 @@ The main-branch workflow compares the latest stable GitHub Release source with n
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
+- [Changes Since npm v3.10.8](#changes-since-npm-v3108)
 - [Changes Since npm v3.10.7](#changes-since-npm-v3107)
 - [Changes Since npm v3.10.6](#changes-since-npm-v3106)
 - [Changes Since npm v3.10.5](#changes-since-npm-v3105)
@@ -297,6 +298,19 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 ```
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
+
+## Changes Since npm v3.10.8
+
+The latest npm package, [3.10.8](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.8), was published from source commit [3dc4bce](https://github.com/mytech-today-now/augment-extensions/commit/3dc4bce8f165e53f13f1bf4ed7805e93c97d78cf). GitHub v3.10.8 was prepared from source commit [071765b](https://github.com/mytech-today-now/augment-extensions/commit/071765b29c17e8f27b67a26d171d4c3932bc07e5). The following summarizes repository changes after the npm source; repository-only items are not shipped in the npm package.
+
+### Modules and package integration
+
+- Add Flask, Jenkins Pipeline, and Rails coding-standards modules with rules, examples, source references, CLI and GUI discovery, and OpenSpec coverage.
+- Add Elasticsearch domain rules for document modeling, mappings, lifecycle, queries, indexing, security, migrations, and operations.
+
+### Repository-only updates
+
+- Add implementation prompts for Elasticsearch, Flask, Jenkins, Rails, and Supabase, and refresh the Augment Extensions marketing page. These resources are not included in the npm package.
 
 ## Changes Since npm v3.10.7
 

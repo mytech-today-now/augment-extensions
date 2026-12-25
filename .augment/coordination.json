@@ -2163,7 +2163,8 @@
         "bd-xbeh",
         "bd-wk70",
         "bd-m0po",
-        "bd-87re"
+        "bd-87re",
+        "bd-vpvi"
       ],
       "relatedRules": [
         "no-em-dash.md",
@@ -11993,6 +11994,28 @@
       ],
       "dependencies": [],
       "lastUpdated": "2026-12-25T09:03:16.567Z"
+    },
+    "bd-vpvi": {
+      "title": "Prepare Augment Extensions 3.10.9 patch",
+      "status": "closed",
+      "relatedSpecs": [
+        "ci-release-validation"
+      ],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "VERSION",
+        "package.json",
+        "package-lock.json",
+        "CHANGELOG.md",
+        "README.md"
+      ],
+      "dependencies": [],
+      "lastUpdated": "2026-12-25T18:59:29.147Z"
     }
   },
   "rules": {

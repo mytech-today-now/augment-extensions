@@ -10,6 +10,8 @@ Augment Extensions brings reusable, versioned coding standards, domain rules, wo
 
 MIT licensed · Install with npm · Add modules as your project grows.
 
+Current version: **3.10.10**. This release adds the Supabase guidance module and its CLI and packaged GUI integration. See the [3.10.10 release notes](CHANGELOG.md#31010---2026-12-25).
+
 **Supported tools:** Augment Code · Claude Code · Cursor · Windsurf · GitHub Copilot
 
 ## How it works
@@ -47,7 +49,7 @@ augx link coding-standards/typescript
 augx list --linked
 ```
 
-Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [3.10.10 changelog](CHANGELOG.md#31010---2026-12-25). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
+Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [Latest release](./CHANGELOG.md#31010---2026-12-25). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
 
 ## Table of Contents
 

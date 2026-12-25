@@ -1,0 +1,60 @@
+{
+  "name": "jenkins-standards",
+  "version": "1.0.0",
+  "displayName": "Jenkins Pipeline Coding Standards",
+  "description": "Project-agnostic Jenkins Pipeline standards for secure Jenkinsfiles, agents, shared libraries, artifacts, and delivery.",
+  "type": "coding-standards",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "jenkins",
+    "jenkins-pipeline",
+    "jenkinsfile",
+    "jenkins-file",
+    "jenkins-ci-cd",
+    "jenkins-pipeline-standards",
+    "jenkins-security",
+    "jenkins-shared-libraries",
+    "jenkins-agents",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "consumerBaselinePolicy": "This module sets no universal Jenkins LTS, Java, plugin, agent, operating-system, or toolchain baseline. Follow the consuming project's declared support matrix and verify release-sensitive behavior against matching official documentation.",
+    "documentationChecked": "2026-12-24",
+    "exampleBaseline": "Static examples illustrate Jenkins Pipeline patterns and identify required controller capabilities and agent assumptions. They do not require access to a live controller."
+  },
+  "files": [
+    "module.json",
+    "metadata.json",
+    "README.md",
+    "CHANGELOG.md",
+    "VERSION",
+    "sources.md",
+    "rules/01-compatibility-and-project-context.md",
+    "rules/02-pipeline-structure-and-jenkinsfiles.md",
+    "rules/03-agents-workspaces-and-resources.md",
+    "rules/04-credentials-and-trust-boundaries.md",
+    "rules/05-plugins-shared-libraries-and-configuration.md",
+    "rules/06-scm-triggers-and-delivery.md",
+    "rules/07-tools-artifacts-and-provenance.md",
+    "rules/08-validation-diagnostics-and-maintenance.md",
+    "examples/README.md",
+    "examples/Jenkinsfile",
+    "examples/library/vars/validateBuildRequest.groovy",
+    "examples/credentials/Jenkinsfile.credentials"
+  ],
+  "guiAssets": [
+    "sources.md"
+  ],
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "dependencies": []
+  },
+  "augment": {
+    "characterCount": 37386,
+    "priority": "high",
+    "category": "coding-standards",
+    "autoLoad": false
+  }
+}

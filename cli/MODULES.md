@@ -441,6 +441,26 @@ augx link coding-standards/html-css-js
 augx link coding-standards/java
 ```
 
+### Jenkins Pipeline Coding Standards
+- **Module**: `coding-standards/jenkins`
+- **Version**: 1.0.0
+- **Character Count**: ~37,386
+- **Description**: Project-agnostic Jenkins Pipeline standards for secure Jenkinsfiles, agents, shared libraries, artifacts, and delivery.
+- **Contents**:
+  - 01 compatibility and project context
+  - 02 pipeline structure and jenkinsfiles
+  - 03 agents workspaces and resources
+  - 04 credentials and trust boundaries
+  - 05 plugins shared libraries and configuration
+  - 06 scm triggers and delivery
+  - 07 tools artifacts and provenance
+  - 08 validation diagnostics and maintenance
+
+**Usage**:
+```bash
+augx link coding-standards/jenkins
+```
+
 ### Jest Testing Standards
 - **Module**: `coding-standards/jest`
 - **Version**: 1.0.0
@@ -1725,10 +1745,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 95
-- **Coding Standards**: 53
+- **Total Modules**: 96
+- **Coding Standards**: 54
 - **Domain Rules**: 32
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,934,506
+- **Total Character Count**: ~5,971,892

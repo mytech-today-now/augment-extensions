@@ -1,0 +1,5 @@
+schema: spec-driven
+created: 2026-12-24
+goal: Ship and verify the Jenkins module, package contents, catalogs, GUI
+  lifecycle, and regression coverage without introducing Jenkins runtime
+  dependencies.

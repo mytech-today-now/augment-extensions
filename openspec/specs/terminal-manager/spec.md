@@ -73,18 +73,32 @@ The manager SHALL resolve project scope using the existing ancestor resolver, us
 
 ### Requirement: GUI can search and link the requested coding standards
 
-The GUI SHALL support searching, selecting, static browsing, and project linking for valid modules of type `coding-standards`. It SHALL provide a category browse entry derived from discovered modules, without maintaining a second module registry.
+The GUI SHALL support searching, selecting, static browsing, and project linking for valid modules of type `coding-standards`. It SHALL provide a category browse entry derived from discovered modules, without maintaining a second module registry. Entries with missing or malformed display metadata SHALL be omitted. When a manifest declares a file inventory, browsable content SHALL be limited to that inventory, with README fallback retained for older inventories that omit README.
+
+#### Scenario: Incomplete manifest does not create a partial GUI entry
+
+- **GIVEN** the module tree contains a module manifest with an empty required display field or malformed tags, files, or GUI asset metadata
+- **WHEN** the manager builds search, browse, or link choices
+- **THEN** the incomplete module SHALL be omitted from GUI choices
+- **AND** directories without a module manifest SHALL remain undiscovered
+
+#### Scenario: GUI browsing respects declared files
+
+- **GIVEN** a module declares its browseable files in `files`
+- **WHEN** an additional file is placed under its `rules` or `examples` directory without being added to the manifest
+- **THEN** the extra file SHALL not appear in GUI browse choices
+- **AND** focused inventory checks SHALL report that the on-disk files do not match the declared inventory
 
 #### Scenario: Browse all discovered coding standards
 
-- **GIVEN** the installed Augx package contains valid manifests for the 53 canonical modules listed in the search scenario
+- **GIVEN** the installed Augx package contains valid manifests for the 54 canonical modules listed in the search scenario
 - **WHEN** a user opens `Browse Coding Standards & Tools`
 - **THEN** the category list contains each canonical module for browsing and linking
 
 #### Scenario: Search and link every requested coding standard
 
-- **GIVEN** the installed Augx package contains all 53 requested module manifests
-- The canonical IDs are `coding-standards/angular`, `coding-standards/ansible`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/flask`, `coding-standards/flutter`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/haskell`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/lean`, `coding-standards/matlab`, `coding-standards/nodejs`, `coding-standards/nestjs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`, `coding-standards/swift`, `coding-standards/tensorflow`, `coding-standards/terraform`, `coding-standards/typescript`, and `coding-standards/vue`.
+- **GIVEN** the installed Augx package contains all 54 requested module manifests
+- The canonical IDs are `coding-standards/angular`, `coding-standards/ansible`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/flask`, `coding-standards/flutter`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/haskell`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jenkins`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/lean`, `coding-standards/matlab`, `coding-standards/nodejs`, `coding-standards/nestjs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`, `coding-standards/swift`, `coding-standards/tensorflow`, `coding-standards/terraform`, `coding-standards/typescript`, and `coding-standards/vue`.
 - **WHEN** a user searches for each canonical module ID and selects it for linking
 - **THEN** each module is linked under its canonical ID exactly once and unrelated existing links remain intact
 
@@ -238,6 +252,14 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 - **THEN** the Python and Django modules remain available under their existing canonical IDs
 - **AND** the Flask-specific search returns `coding-standards/flask` exactly once
 
+#### Scenario: Search and browse Jenkins standards
+
+- **GIVEN** the installed Augx package contains the valid `coding-standards/jenkins` manifest and its declared assets
+- **WHEN** a user searches for Jenkins, Jenkinsfile, Jenkins Pipeline, a Jenkins-specific CI/CD tag, or the canonical ID, then browses the README, rules, sources, and examples
+- **THEN** the module appears exactly once with its metadata and each declared asset is displayed as static text
+- **AND** generic Groovy searches do not select Jenkins guidance
+- **AND** generic GUI link, repeat-link, cancellation, and unlink operations preserve unrelated module records, pins, and settings
+
 ### Requirement: Svelte is distinct and browseable in the module manager
 
 The installed module manager SHALL discover the canonical coding-standards/svelte manifest once, return it for its unambiguous Svelte aliases, and keep unrelated JavaScript, TypeScript, React, and SvelteKit choices distinct. Svelte detail browsing SHALL expose README.md, rules, sources.md, and examples as static text. GUI link and unlink operations SHALL preserve existing module records and project settings.
@@ -330,3 +352,12 @@ The maintained package and terminal-manager inventories SHALL include each suppo
 - **AND** unrelated Python, Terraform, and general YAML searches do not return the Ansible module
 
 \n
+
+### Requirement: Jenkins standards use canonical GUI discovery and management
+
+The terminal manager SHALL discover `coding-standards/jenkins` from its valid manifest and use the generic search, details, static asset browsing, link, and unlink flows without a Jenkins-specific registry or menu branch.
+
+#### Scenario: Search, inspect, and manage Jenkins standards
+- **GIVEN** source or installed Augx contains the Jenkins manifest and declared README, rules, sources, and examples
+- **WHEN** a user searches for Jenkins guidance, opens its assets, links it, repeats the link, cancels an unlink, and confirms an unlink
+- **THEN** the canonical result appears once, browsing does not execute content, repeated linking remains idempotent, cancellation writes nothing, and confirmed unlinking preserves unrelated and pinned project configuration

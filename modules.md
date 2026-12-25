@@ -182,6 +182,23 @@ augx link coding-standards/html-css-js  # Deprecated
 augx link coding-standards/java
 ```
 
+### Jenkins Pipeline Coding Standards
+- **Module**: `coding-standards/jenkins`
+- **Version**: 1.0.0
+- **Character Count**: ~37,386
+- **Description**: Project-agnostic Jenkins Pipeline standards for secure Jenkinsfiles, agents, shared libraries, artifacts, and delivery.
+- **Contents**: Eight focused rules, official Jenkins documentation references checked on 2026-12-24, and static Declarative Pipeline, shared-library, and placeholder credential examples.
+- **Baseline policy**: The consuming project defines Jenkins LTS, Java, plugins, agents, operating systems, and toolchains. The module makes no universal support promise and requires no live controller to browse.
+
+**Usage**:
+```sh
+augx search Jenkins
+augx link coding-standards/jenkins
+augx show coding-standards/jenkins README.md
+```
+
+See the [Jenkins module guide](augment-extensions/coding-standards/jenkins/README.md) for prerequisites, example limits, and source links.
+
 ### Kotlin Coding Standards
 - **Module**: `coding-standards/kotlin`
 - **Version**: 1.0.0
@@ -1712,8 +1729,8 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 94
-- **Coding Standards**: 52
+- **Total Modules**: 96
+- **Coding Standards**: 54
 - **Domain Rules**: 32
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6

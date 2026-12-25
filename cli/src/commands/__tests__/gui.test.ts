@@ -110,6 +110,26 @@ function makeSkillContent(id: string, category: string, lineEnding = '\n', name 
   ].join(lineEnding);
 }
 
+function completeModuleFixtures(modules: any[]): any[] {
+  return modules.map(module => {
+    const metadata = module.metadata || {};
+    return {
+      path: module.path || path.join('fixture-modules', module.fullName),
+      rules: module.rules || [],
+      examples: module.examples || [],
+      ...module,
+      metadata: {
+        name: module.fullName.split('/').pop(),
+        version: '1.0.0',
+        displayName: metadata.displayName || module.fullName,
+        description: metadata.description || 'GUI test fixture module',
+        type: module.fullName.split('/')[0],
+        ...metadata,
+      }
+    };
+  });
+}
+
 describe('GUI Components', () => {
   let consoleLogSpy: jest.SpyInstance;
   let consoleErrorSpy: jest.SpyInstance;
@@ -166,7 +186,7 @@ describe('GUI Components', () => {
 
       mockFs.existsSync.mockReturnValue(true);
       mockFs.readFileSync.mockReturnValue(JSON.stringify({ modules: [] }));
-      mockModuleSystem.discoverModules.mockReturnValue(modules as any);
+      mockModuleSystem.discoverModules.mockReturnValue(completeModuleFixtures(modules));
       mockModuleSystem.discoverCollections.mockReturnValue([]);
       mockPrompt.mockImplementation(async questions => {
         const question = questions[0] as any;
@@ -207,7 +227,7 @@ describe('GUI Components', () => {
 
       mockFs.existsSync.mockReturnValue(true);
       mockFs.readFileSync.mockReturnValue(JSON.stringify(config));
-      mockModuleSystem.discoverModules.mockReturnValue(modules);
+      mockModuleSystem.discoverModules.mockReturnValue(completeModuleFixtures(modules));
       mockModuleSystem.discoverCollections.mockReturnValue([]);
 
       mockPrompt.mockResolvedValueOnce({ action: 'link-modules' })
@@ -239,7 +259,7 @@ describe('GUI Components', () => {
 
       mockFs.existsSync.mockReturnValue(true);
       mockFs.readFileSync.mockReturnValue(JSON.stringify(config));
-      mockModuleSystem.discoverModules.mockReturnValue(modules);
+      mockModuleSystem.discoverModules.mockReturnValue(completeModuleFixtures(modules));
       mockModuleSystem.discoverCollections.mockReturnValue([]);
 
       mockPrompt.mockResolvedValueOnce({ action: 'link-modules' })
@@ -269,7 +289,7 @@ describe('GUI Components', () => {
 
       mockFs.existsSync.mockReturnValue(true);
       mockFs.readFileSync.mockReturnValue(JSON.stringify(config));
-      mockModuleSystem.discoverModules.mockReturnValue(modules);
+      mockModuleSystem.discoverModules.mockReturnValue(completeModuleFixtures(modules));
       mockModuleSystem.discoverCollections.mockReturnValue([]);
 
       mockPrompt.mockResolvedValueOnce({ action: 'link-modules' })
@@ -312,7 +332,7 @@ describe('GUI Components', () => {
 
       mockFs.existsSync.mockReturnValue(true);
       mockFs.readFileSync.mockReturnValue(JSON.stringify(config));
-      mockModuleSystem.discoverModules.mockReturnValue(modules);
+      mockModuleSystem.discoverModules.mockReturnValue(completeModuleFixtures(modules));
       mockModuleSystem.discoverCollections.mockReturnValue([]);
 
       mockPrompt.mockResolvedValueOnce({ action: 'search' })
@@ -348,7 +368,7 @@ describe('GUI Components', () => {
 
       mockFs.existsSync.mockReturnValue(true);
       mockFs.readFileSync.mockReturnValue(JSON.stringify(config));
-      mockModuleSystem.discoverModules.mockReturnValue(modules);
+      mockModuleSystem.discoverModules.mockReturnValue(completeModuleFixtures(modules));
       mockModuleSystem.discoverCollections.mockReturnValue([]);
 
       mockPrompt.mockResolvedValueOnce({ action: 'search' })
@@ -376,7 +396,7 @@ describe('GUI Components', () => {
 
       mockFs.existsSync.mockReturnValue(true);
       mockFs.readFileSync.mockReturnValue(JSON.stringify(config));
-      mockModuleSystem.discoverModules.mockReturnValue(modules);
+      mockModuleSystem.discoverModules.mockReturnValue(completeModuleFixtures(modules));
       mockModuleSystem.discoverCollections.mockReturnValue([]);
 
       mockPrompt.mockResolvedValueOnce({ action: 'search' })
@@ -399,7 +419,7 @@ describe('GUI Components', () => {
 
       mockFs.existsSync.mockReturnValue(true);
       mockFs.readFileSync.mockReturnValue(JSON.stringify(config));
-      mockModuleSystem.discoverModules.mockReturnValue(modules);
+      mockModuleSystem.discoverModules.mockReturnValue(completeModuleFixtures(modules));
       mockModuleSystem.discoverCollections.mockReturnValue([]);
 
       mockPrompt.mockResolvedValueOnce({ action: 'search' })
@@ -701,7 +721,7 @@ describe('GUI Components', () => {
 
       mockFs.existsSync.mockReturnValue(true);
       mockFs.readFileSync.mockReturnValue(JSON.stringify(config));
-      mockModuleSystem.discoverModules.mockReturnValue(modules);
+      mockModuleSystem.discoverModules.mockReturnValue(completeModuleFixtures(modules));
       mockModuleSystem.discoverCollections.mockReturnValue([]);
 
       mockPrompt.mockResolvedValueOnce({ action: 'link-modules' })

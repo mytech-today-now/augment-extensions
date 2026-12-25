@@ -15,7 +15,17 @@ const pageSize = () => Math.max(3, Math.min(15, (process.stdout.rows || 24) - 8)
 const cancelled = (error: unknown) => error instanceof Error && ['ExitPromptError', 'AbortPromptError'].includes(error.name);
 
 export function filterModulesForGui(modules: Module[]): Module[] {
-  return modules;
+  return modules.filter(module => {
+    const metadata = module?.metadata;
+    const declaredFiles = (metadata as (typeof metadata & { files?: unknown }) | undefined)?.files;
+    const requiredTextFields = ['name', 'version', 'displayName', 'description', 'type'] as const;
+    return Boolean(module && typeof module.fullName === 'string' && module.fullName.trim() &&
+      metadata && typeof metadata === 'object' &&
+      requiredTextFields.every(field => typeof metadata[field] === 'string' && metadata[field].trim()) &&
+      (metadata.tags === undefined || (Array.isArray(metadata.tags) && metadata.tags.every(tag => typeof tag === 'string'))) &&
+      (declaredFiles === undefined || (Array.isArray(declaredFiles) && declaredFiles.every(file => typeof file === 'string'))) &&
+      (metadata.guiAssets === undefined || (Array.isArray(metadata.guiAssets) && metadata.guiAssets.every(file => typeof file === 'string'))));
+  });
 }
 export function filterLinkedModulesToRepoModules(linkedModules: string[], modules: Module[]): string[] {
   const ids = new Set(modules.map(m => m.fullName));
@@ -206,8 +216,15 @@ export function getGuiModuleAssets(module: Module): string[] {
   const declaredAssets = Array.isArray(module.metadata.guiAssets)
     ? module.metadata.guiAssets.filter((asset: unknown): asset is string => typeof asset === 'string')
     : [];
+  const moduleFiles = (module.metadata as Module['metadata'] & { files?: unknown }).files;
+  const declaredFiles = Array.isArray(moduleFiles)
+    ? new Set(moduleFiles.filter((file: unknown): file is string => typeof file === 'string')
+      .map(file => file.replace(/\\/g, '/')))
+    : null;
   return listModuleFiles(module.path).filter(file => {
     const relative = file.relativePath.replace(/\\/g, '/');
+    // README.md remains the documented entry point for older inventories that predate full file declarations.
+    if (declaredFiles && relative !== 'README.md' && !declaredFiles.has(relative)) return false;
     return (relative === 'README.md' || declaredAssets.includes(relative) || /^(rules|examples|templates|schemas|scripts)\//.test(relative) || relative === 'runtime/contracts.d.ts') &&
       !relative.split('/').some(part => part.startsWith('.') || part === 'node_modules') && Boolean(resolveContainedPath(module.path, file.path));
   }).map(file => file.relativePath.replace(/\\/g, '/')).sort();

@@ -211,7 +211,7 @@ describe('Next.js coding standards integration', () => {
       fs.writeFileSync(path.join(damagedModule, 'examples/undeclared.ts'), 'export {};\n');
       expect(filesUnder(damagedModule).sort()).not.toEqual([...manifest.files].sort());
       expect(getGuiModuleAssets({ ...selectedModule(id), path: damagedModule }))
-        .toContain('examples/undeclared.ts');
+        .not.toContain('examples/undeclared.ts');
     } finally {
       fs.rmSync(damagedRoot, { recursive: true, force: true });
     }

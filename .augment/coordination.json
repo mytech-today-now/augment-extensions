@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-25T04:22:55.863Z",
+  "lastUpdated": "2026-12-25T06:22:14.216Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -266,7 +266,8 @@
         "bd-lt4n",
         "bd-zrc1",
         "bd-vtpr",
-        "bd-mq37"
+        "bd-mq37",
+        "bd-8rnl"
       ],
       "relatedRules": [
         "module-development.md",
@@ -4557,6 +4558,58 @@
         "augment-extensions/coding-standards/flask/**",
         "openspec/changes/archive/2026-12-24-add-flask-coding-standards/**",
         "openspec/specs/coding-standards/flask/spec.md"
+      ],
+      "dependencies": []
+    },
+    "add-jenkins-coding-standards": {
+      "path": "openspec/changes/archive/2026-12-25-add-jenkins-coding-standards/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-8rnl"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/coding-standards/jenkins/**/*",
+        "cli/src/commands/gui-module-manager.ts",
+        "cli/src/commands/__tests__/*",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "openspec/changes/archive/2026-12-25-add-jenkins-coding-standards/**/*",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/jenkins": {
+      "path": "openspec/specs/coding-standards/jenkins/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-8rnl"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/coding-standards/jenkins/**/*",
+        "openspec/changes/archive/2026-12-25-add-jenkins-coding-standards/**/*",
+        "openspec/specs/coding-standards/jenkins/spec.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md"
       ],
       "dependencies": []
     }
@@ -11576,6 +11629,62 @@
       "dependencies": [],
       "lastUpdated": "2026-12-23T18:34:04.000Z"
     },
+    "bd-8rnl": {
+      "title": "Add Jenkins coding standards module and verify GUI package lifecycle",
+      "status": "closed",
+      "relatedSpecs": [
+        "add-jenkins-coding-standards",
+        "coding-standards/jenkins",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/coding-standards/jenkins/CHANGELOG.md",
+        "augment-extensions/coding-standards/jenkins/README.md",
+        "augment-extensions/coding-standards/jenkins/VERSION",
+        "augment-extensions/coding-standards/jenkins/examples/Jenkinsfile",
+        "augment-extensions/coding-standards/jenkins/examples/README.md",
+        "augment-extensions/coding-standards/jenkins/examples/credentials/Jenkinsfile.credentials",
+        "augment-extensions/coding-standards/jenkins/examples/library/vars/validateBuildRequest.groovy",
+        "augment-extensions/coding-standards/jenkins/metadata.json",
+        "augment-extensions/coding-standards/jenkins/module.json",
+        "augment-extensions/coding-standards/jenkins/rules/01-compatibility-and-project-context.md",
+        "augment-extensions/coding-standards/jenkins/rules/02-pipeline-structure-and-jenkinsfiles.md",
+        "augment-extensions/coding-standards/jenkins/rules/03-agents-workspaces-and-resources.md",
+        "augment-extensions/coding-standards/jenkins/rules/04-credentials-and-trust-boundaries.md",
+        "augment-extensions/coding-standards/jenkins/rules/05-plugins-shared-libraries-and-configuration.md",
+        "augment-extensions/coding-standards/jenkins/rules/06-scm-triggers-and-delivery.md",
+        "augment-extensions/coding-standards/jenkins/rules/07-tools-artifacts-and-provenance.md",
+        "augment-extensions/coding-standards/jenkins/rules/08-validation-diagnostics-and-maintenance.md",
+        "augment-extensions/coding-standards/jenkins/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "cli/src/commands/__tests__/jenkins-module.integration.test.ts",
+        "cli/src/commands/__tests__/nextjs-module.integration.test.ts",
+        "cli/src/commands/gui-module-manager.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-25-add-jenkins-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-25-add-jenkins-coding-standards/README.md",
+        "openspec/changes/archive/2026-12-25-add-jenkins-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-25-add-jenkins-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-25-add-jenkins-coding-standards/specs/coding-standards/jenkins/spec.md",
+        "openspec/changes/archive/2026-12-25-add-jenkins-coding-standards/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-25-add-jenkins-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/jenkins/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
     "bd-yz29": {
       "title": "Add Flask coding standards module",
       "status": "closed",
@@ -11655,7 +11764,8 @@
           "bd-4jju",
           "bd-36ge",
           "bd-qd32",
-          "bd-gqmx"
+          "bd-gqmx",
+          "bd-8rnl"
         ]
       },
       "priority": "high"
@@ -11703,7 +11813,8 @@
           "bd-d1s2",
           "bd-pnp9",
           "bd-qd32",
-          "bd-gqmx"
+          "bd-gqmx",
+          "bd-8rnl"
         ]
       },
       "priority": "medium"
@@ -11742,7 +11853,8 @@
           "bd-qd32",
           "bd-gqmx",
           "bd-x7j8",
-          "bd-0e43"
+          "bd-0e43",
+          "bd-8rnl"
         ]
       },
       "priority": "high"
@@ -11786,7 +11898,8 @@
           "bd-d1s2",
           "bd-pnp9",
           "bd-qd32",
-          "bd-gqmx"
+          "bd-gqmx",
+          "bd-8rnl"
         ]
       },
       "priority": "high"
@@ -13456,7 +13569,8 @@
         "bd-au69",
         "bd-f4hl",
         "bd-niqy",
-        "bd-yz29"
+        "bd-yz29",
+        "bd-8rnl"
       ],
       "governedBy": [
         "terminal-manager",
@@ -13489,7 +13603,9 @@
         "coding-standards/tensorflow",
         "coding-standards/ansible",
         "coding-standards/matlab",
-        "coding-standards/flask"
+        "coding-standards/flask",
+        "add-jenkins-coding-standards",
+        "coding-standards/jenkins"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -13552,7 +13668,8 @@
         "bd-0wh3",
         "bd-qsua",
         "bd-w3s0",
-        "bd-zbfb"
+        "bd-zbfb",
+        "bd-8rnl"
       ],
       "governedBy": [
         "terminal-manager",
@@ -13560,7 +13677,8 @@
         "2026-12-02-skill-cache-request-contracts",
         "skill-frontmatter-discovery",
         "skill-metadata-runtime-validation",
-        "expose-all-coding-standards-in-gui"
+        "expose-all-coding-standards-in-gui",
+        "add-jenkins-coding-standards"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -13594,13 +13712,15 @@
         "bd-l5wr",
         "bd-333f",
         "bd-w3s0",
-        "bd-vtpr"
+        "bd-vtpr",
+        "bd-8rnl"
       ],
       "governedBy": [
         "terminal-manager",
         "cli-version",
         "expose-all-coding-standards-in-gui",
-        "coding-standards/svelte"
+        "coding-standards/svelte",
+        "add-jenkins-coding-standards"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -13853,7 +13973,8 @@
         "bd-au69",
         "bd-f4hl",
         "bd-niqy",
-        "bd-yz29"
+        "bd-yz29",
+        "bd-8rnl"
       ],
       "governedBy": [
         "terminal-manager",
@@ -13894,7 +14015,8 @@
         "coding-standards/tensorflow",
         "coding-standards/ansible",
         "coding-standards/matlab",
-        "coding-standards/flask"
+        "coding-standards/flask",
+        "add-jenkins-coding-standards"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -14981,7 +15103,8 @@
         "bd-10ng",
         "bd-78ln",
         "bd-x7j8",
-        "bd-yz29"
+        "bd-yz29",
+        "bd-8rnl"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -15074,7 +15197,8 @@
         "coding-standards/ansible",
         "lifecycle-core-rule-repair",
         "coding-standards/matlab",
-        "coding-standards/flask"
+        "coding-standards/flask",
+        "add-jenkins-coding-standards"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -15772,7 +15896,8 @@
         "bd-niqy",
         "bd-10ng",
         "bd-78ln",
-        "bd-yz29"
+        "bd-yz29",
+        "bd-8rnl"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -15857,7 +15982,8 @@
         "coding-standards/ansible",
         "lifecycle-core-rule-repair",
         "coding-standards/matlab",
-        "coding-standards/flask"
+        "coding-standards/flask",
+        "add-jenkins-coding-standards"
       ],
       "rulesApplied": [
         "coordination-system.md"
@@ -15931,7 +16057,8 @@
         "bd-mq37",
         "bd-au69",
         "bd-78ln",
-        "bd-yz29"
+        "bd-yz29",
+        "bd-8rnl"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -15971,7 +16098,8 @@
         "coding-standards/scala",
         "coding-standards/haskell",
         "coding-standards/tensorflow",
-        "coding-standards/flask"
+        "coding-standards/flask",
+        "add-jenkins-coding-standards"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -16762,7 +16890,8 @@
         "bd-f4hl",
         "bd-niqy",
         "bd-10ng",
-        "bd-yz29"
+        "bd-yz29",
+        "bd-8rnl"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16808,7 +16937,8 @@
         "coding-standards/tensorflow",
         "coding-standards/ansible",
         "coding-standards/matlab",
-        "coding-standards/flask"
+        "coding-standards/flask",
+        "add-jenkins-coding-standards"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -16876,7 +17006,8 @@
         "bd-f4hl",
         "bd-niqy",
         "bd-10ng",
-        "bd-yz29"
+        "bd-yz29",
+        "bd-8rnl"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -16920,7 +17051,8 @@
         "coding-standards/tensorflow",
         "coding-standards/ansible",
         "coding-standards/matlab",
-        "coding-standards/flask"
+        "coding-standards/flask",
+        "add-jenkins-coding-standards"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -18389,7 +18521,8 @@
         "bd-au69",
         "bd-f4hl",
         "bd-niqy",
-        "bd-yz29"
+        "bd-yz29",
+        "bd-8rnl"
       ],
       "governedBy": [
         "terminal-manager",
@@ -18423,7 +18556,8 @@
         "coding-standards/tensorflow",
         "coding-standards/ansible",
         "coding-standards/matlab",
-        "coding-standards/flask"
+        "coding-standards/flask",
+        "add-jenkins-coding-standards"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -27435,12 +27569,14 @@
     "cli/src/commands/__tests__/nextjs-module.integration.test.ts": {
       "createdBy": "bd-owd6",
       "modifiedBy": [
-        "bd-owd6"
+        "bd-owd6",
+        "bd-8rnl"
       ],
       "governedBy": [
         "coding-standards/nextjs",
         "terminal-manager",
-        "automatic-module-context"
+        "automatic-module-context",
+        "add-jenkins-coding-standards"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -37223,6 +37359,357 @@
       "modifiedBy": [],
       "governedBy": [],
       "rulesApplied": []
+    },
+    "augment-extensions/coding-standards/jenkins/CHANGELOG.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jenkins/README.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jenkins/VERSION": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jenkins/examples/Jenkinsfile": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jenkins/examples/README.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jenkins/examples/credentials/Jenkinsfile.credentials": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jenkins/examples/library/vars/validateBuildRequest.groovy": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jenkins/metadata.json": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jenkins/module.json": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jenkins/rules/01-compatibility-and-project-context.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jenkins/rules/02-pipeline-structure-and-jenkinsfiles.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jenkins/rules/03-agents-workspaces-and-resources.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jenkins/rules/04-credentials-and-trust-boundaries.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jenkins/rules/05-plugins-shared-libraries-and-configuration.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jenkins/rules/06-scm-triggers-and-delivery.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jenkins/rules/07-tools-artifacts-and-provenance.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jenkins/rules/08-validation-diagnostics-and-maintenance.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/jenkins/sources.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/jenkins-module.integration.test.ts": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-25-add-jenkins-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-25-add-jenkins-coding-standards/README.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-25-add-jenkins-coding-standards/design.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-25-add-jenkins-coding-standards/proposal.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-25-add-jenkins-coding-standards/specs/coding-standards/jenkins/spec.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-25-add-jenkins-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-25-add-jenkins-coding-standards/tasks.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/jenkins/spec.md": {
+      "createdBy": "bd-8rnl",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/jenkins"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
     }
   }
 }

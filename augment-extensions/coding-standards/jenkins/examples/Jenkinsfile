@@ -1,0 +1,11 @@
+pipeline {
+    agent { label 'linux-ci' }
+
+    stages {
+        stage('Validate workspace') {
+            steps {
+                sh 'test -f README.md'
+            }
+        }
+    }
+}

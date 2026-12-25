@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0",
+  "name": "jenkins-standards",
+  "displayName": "Jenkins Pipeline Coding Standards",
+  "description": "Project-agnostic Jenkins Pipeline standards for secure Jenkinsfiles, agents, shared libraries, artifacts, and delivery.",
+  "type": "coding-standards",
+  "tags": [
+    "jenkins",
+    "jenkins-pipeline",
+    "jenkinsfile",
+    "jenkins-file",
+    "jenkins-ci-cd",
+    "jenkins-pipeline-standards",
+    "jenkins-security",
+    "jenkins-shared-libraries",
+    "jenkins-agents",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0",
+    "consumerBaselinePolicy": "This module sets no universal Jenkins LTS, Java, plugin, agent, operating-system, or toolchain baseline. Follow the consuming project's declared support matrix and verify release-sensitive behavior against matching official documentation.",
+    "documentationChecked": "2026-12-24",
+    "exampleBaseline": "Static examples illustrate Jenkins Pipeline patterns and identify required controller capabilities and agent assumptions. They do not require access to a live controller."
+  },
+  "characterCount": 37386,
+  "lastUpdated": "2026-12-24",
+  "files": {
+    "rules": [
+      "01-compatibility-and-project-context.md",
+      "02-pipeline-structure-and-jenkinsfiles.md",
+      "03-agents-workspaces-and-resources.md",
+      "04-credentials-and-trust-boundaries.md",
+      "05-plugins-shared-libraries-and-configuration.md",
+      "06-scm-triggers-and-delivery.md",
+      "07-tools-artifacts-and-provenance.md",
+      "08-validation-diagnostics-and-maintenance.md"
+    ],
+    "examples": [
+      "README.md",
+      "Jenkinsfile",
+      "library/vars/validateBuildRequest.groovy",
+      "credentials/Jenkinsfile.credentials"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "module.json",
+      "metadata.json"
+    ]
+  }
+}

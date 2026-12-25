@@ -6,6 +6,14 @@ This directory contains OpenSpec specifications for coding standards modules in 
 
 Coding standards modules provide comprehensive guidelines for writing clean, maintainable, and consistent code across different programming languages and frameworks.
 
+### [Jenkins Pipeline Coding Standards](./jenkins/spec.md)
+- **Module**: `augment-extensions/coding-standards/jenkins/`
+- **Canonical ID**: `coding-standards/jenkins`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic Jenkins Pipeline guidance for compatibility, Jenkinsfiles, agents, credentials, plugins, shared libraries, SCM delivery, artifacts, validation, and maintenance.
+- **Compatibility**: The consuming project's Jenkins, Java, plugins, agents, and toolchain remain authoritative.
+- **Examples**: Static Declarative Pipeline and shared-library examples with placeholders; no live controller or credentials required.
+
 ## Specifications
 
 ### [MATLAB Coding Standards](./matlab/spec.md)

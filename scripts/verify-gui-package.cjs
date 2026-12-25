@@ -40,6 +40,7 @@ const assemblyId = 'coding-standards/assembly';
 const rId = 'coding-standards/r';
 const luaId = 'coding-standards/lua';
 const nestjsId = 'coding-standards/nestjs';
+const jenkinsId = 'coding-standards/jenkins';
 const powershellId = 'coding-standards/powershell';
 const fsharpId = 'coding-standards/fsharp';
 const leanId = 'coding-standards/lean';
@@ -47,12 +48,12 @@ const qsharpId = 'coding-standards/q';
 const haskellId = 'coding-standards/haskell';
 const tensorflowId = 'coding-standards/tensorflow';
 const matlabId = 'coding-standards/matlab';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, flutterId, svelteId, scalaId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
   'coding-standards/django', flaskId, 'coding-standards/fortran', fsharpId, 'coding-standards/go', googleCloudId, terraformId,
-  'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest', nestjsId,
+  'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest', jenkinsId, nestjsId,
   'coding-standards/js', 'coding-standards/nodejs', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', leanId, rId, 'coding-standards/react',
   rustId, rubyId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, ansibleId, vueId, nextjsId, assemblyId, graphqlId, matlabId
@@ -2697,6 +2698,75 @@ async function verify(consumer, packageRoot) {
     assert.deepStrictEqual(read().settings, luaBeforeGui.settings);
     assert(!fs.existsSync(path.join(consumer, '.augx-decision')));
     assertDependenciesUnchanged();
+  });
+  const packagedJenkins = discoverModules().find(module => module.fullName === jenkinsId);
+  check('installed Jenkins metadata, exact inventory, GUI assets, CLI search, and validation survive packaging', () => {
+    assert(packagedJenkins, 'Packaged Jenkins coding standards module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedJenkins.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(packagedJenkins.path, 'metadata.json'), 'utf8'));
+    const sourceModule = path.join(sourceRoot, 'augment-extensions', jenkinsId);
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'jenkins-standards');
+    assert.strictEqual(manifest.displayName, 'Jenkins Pipeline Coding Standards');
+    assert.strictEqual(manifest.type, 'coding-standards');
+    assert.strictEqual(manifest.language, undefined);
+    assert.strictEqual(manifest.framework, undefined);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.strictEqual(metadata.compatibility.augmentMinVersion, '1.0.0');
+    const installedCompatibility = { ...metadata.compatibility };
+    delete installedCompatibility.augmentMinVersion;
+    assert.deepStrictEqual(installedCompatibility, manifest.compatibility);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedJenkins.path).sort());
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(sourceModule).sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(packagedJenkins.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(packagedJenkins.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    for (const file of manifest.files) {
+      assert(fs.statSync(path.join(packagedJenkins.path, file)).isFile(), `Unshipped Jenkins file: ${file}`);
+      assert.deepStrictEqual(fs.readFileSync(path.join(packagedJenkins.path, file)), fs.readFileSync(path.join(sourceModule, file)));
+    }
+    const assets = getGuiModuleAssets(packagedJenkins);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || manifest.guiAssets.includes(file) || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    assert(command(['validate', jenkinsId]).stdout.includes('Character count matches declaration'));
+    for (const query of [jenkinsId, 'Jenkins', 'Jenkins Pipeline', 'Jenkinsfile', 'JENKINSFILE', 'jenkins-file', 'Jenkins-File', 'jenkins-pipeline', 'JENKINS-PIPELINE', 'jenkins-ci-cd', 'ci-cd']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${jenkinsId}`), `Packaged Jenkins search missed ${query}`);
+      assert.strictEqual(result.split(`Module: ${jenkinsId}`).length - 1, 1, `Packaged Jenkins search returned duplicates for ${query}`);
+    }
+    assert(!command(['search', 'Groovy']).stdout.includes(`Module: ${jenkinsId}`));
+    assert.strictEqual(discoverModules().filter(module => module.fullName === jenkinsId).length, 1);
+  });
+  const jenkinsBeforeGui = read();
+  await session([
+    { action: 'browse-modules' }, { moduleId: jenkinsId },
+    { asset: 'README.md' }, { asset: 'rules/04-credentials-and-trust-boundaries.md' },
+    { asset: 'sources.md' }, { asset: 'examples/Jenkinsfile' },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI browses Jenkins README, rule, sources, and example as static text', () => {
+    for (const text of ['ID: ' + jenkinsId, 'Manifest name: jenkins-standards',
+      '# Jenkins Pipeline Coding Standards', '# Credentials and Trust Boundaries',
+      '# Jenkins Documentation Sources', 'pipeline {']) {
+      assert(logs.join('\n').includes(text), `Missing installed Jenkins GUI content: ${text}`);
+    }
+    assert.deepStrictEqual(read(), jenkinsBeforeGui);
+  });
+  await session([
+    { action: 'search' }, { searchTerm: 'Jenkins' }, { linkNow: true },
+    { selectedModules: [jenkinsId] }, { confirm: true }, { action: 'exit' }
+  ]);
+  check('installed GUI links Jenkins once and preserves the existing Python link', () => {
+    assert.strictEqual(read().modules.filter(record => record.name === jenkinsId).length, 1);
+    assert.deepStrictEqual(read().modules.find(record => record.name === pythonId), jenkinsBeforeGui.modules.find(record => record.name === pythonId));
+    assert.deepStrictEqual(read().settings, jenkinsBeforeGui.settings);
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: jenkinsId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed GUI unlinks Jenkins without changing the existing consumer state', () => {
+    assert.deepStrictEqual(read(), jenkinsBeforeGui);
   });
   for (const id of expected) {
     const module = discoverModules().find(m => m.fullName === id);

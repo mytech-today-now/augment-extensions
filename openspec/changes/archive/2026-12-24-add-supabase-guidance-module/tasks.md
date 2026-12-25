@@ -13,7 +13,7 @@
 ## 3. Final verification and delivery
 
 - [x] 3.1 Run focused tests, lint, build, and the repository distribution gate; scan changed module files for em dashes and credential-like values and report exact results.
-- [ ] 3.2 Close and sync the Beads task, commit only scoped Supabase changes, push the feature branch, and confirm the remote branch ref.
+- [x] 3.2 Close and sync the Beads task, commit only scoped Supabase changes, push the feature branch, and confirm the remote branch ref.
 
 ## Workflow follow-up
 

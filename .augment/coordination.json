@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-25T02:23:36.838Z",
+  "lastUpdated": "2026-12-25T02:26:30.089Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -803,12 +803,12 @@
         "augment-extensions/domain-rules/supabase/rules/09-testing-observability-and-compatibility.md",
         "augment-extensions/domain-rules/supabase/sources.md",
         "cli/src/commands/__tests__/supabase-module.integration.test.ts",
-        "openspec/changes/add-supabase-guidance-module/.openspec.yaml",
-        "openspec/changes/add-supabase-guidance-module/design.md",
-        "openspec/changes/add-supabase-guidance-module/proposal.md",
-        "openspec/changes/add-supabase-guidance-module/specs/domain-rules/supabase/spec.md",
-        "openspec/changes/add-supabase-guidance-module/specs/terminal-manager/spec.md",
-        "openspec/changes/add-supabase-guidance-module/tasks.md",
+        "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/.openspec.yaml",
+        "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/design.md",
+        "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/proposal.md",
+        "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/specs/domain-rules/supabase/spec.md",
+        "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/tasks.md",
         "openspec/specs/domain-rules/supabase/spec.md"
       ],
       "dependencies": []
@@ -4563,8 +4563,8 @@
       "dependencies": []
     },
     "domain-rules/supabase": {
-      "path": "openspec/changes/add-supabase-guidance-module/proposal.md",
-      "status": "active",
+      "path": "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/proposal.md",
+      "status": "archived",
       "relatedTasks": [
         "bd-dn2m"
       ],
@@ -4604,12 +4604,12 @@
         "cli/src/commands/__tests__/supabase-module.integration.test.ts",
         "cli/src/utils/module-system.ts",
         "modules.md",
-        "openspec/changes/add-supabase-guidance-module/.openspec.yaml",
-        "openspec/changes/add-supabase-guidance-module/design.md",
-        "openspec/changes/add-supabase-guidance-module/proposal.md",
-        "openspec/changes/add-supabase-guidance-module/specs/domain-rules/supabase/spec.md",
-        "openspec/changes/add-supabase-guidance-module/specs/terminal-manager/spec.md",
-        "openspec/changes/add-supabase-guidance-module/tasks.md",
+        "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/.openspec.yaml",
+        "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/design.md",
+        "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/proposal.md",
+        "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/specs/domain-rules/supabase/spec.md",
+        "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/tasks.md",
         "openspec/specs/domain-rules/supabase/spec.md",
         "openspec/specs/terminal-manager/spec.md",
         "scripts/verify-gui-package.cjs"
@@ -11605,7 +11605,7 @@
     },
     "bd-dn2m": {
       "title": "Add Supabase guidance module and verify GUI package integration",
-      "status": "in_progress",
+      "status": "closed",
       "relatedSpecs": [
         "domain-rules/supabase",
         "terminal-manager"
@@ -11646,12 +11646,12 @@
         "cli/src/commands/__tests__/supabase-module.integration.test.ts",
         "cli/src/utils/module-system.ts",
         "modules.md",
-        "openspec/changes/add-supabase-guidance-module/.openspec.yaml",
-        "openspec/changes/add-supabase-guidance-module/design.md",
-        "openspec/changes/add-supabase-guidance-module/proposal.md",
-        "openspec/changes/add-supabase-guidance-module/specs/domain-rules/supabase/spec.md",
-        "openspec/changes/add-supabase-guidance-module/specs/terminal-manager/spec.md",
-        "openspec/changes/add-supabase-guidance-module/tasks.md",
+        "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/.openspec.yaml",
+        "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/design.md",
+        "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/proposal.md",
+        "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/specs/domain-rules/supabase/spec.md",
+        "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/tasks.md",
         "openspec/specs/domain-rules/supabase/spec.md",
         "openspec/specs/terminal-manager/spec.md",
         "scripts/verify-gui-package.cjs"
@@ -37252,7 +37252,7 @@
         "coordination-system.md"
       ]
     },
-    "openspec/changes/add-supabase-guidance-module/.openspec.yaml": {
+    "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/.openspec.yaml": {
       "createdBy": "bd-dn2m",
       "modifiedBy": [
         "bd-dn2m"
@@ -37268,7 +37268,7 @@
         "coordination-system.md"
       ]
     },
-    "openspec/changes/add-supabase-guidance-module/design.md": {
+    "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/design.md": {
       "createdBy": "bd-dn2m",
       "modifiedBy": [
         "bd-dn2m"
@@ -37284,7 +37284,7 @@
         "coordination-system.md"
       ]
     },
-    "openspec/changes/add-supabase-guidance-module/proposal.md": {
+    "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/proposal.md": {
       "createdBy": "bd-dn2m",
       "modifiedBy": [
         "bd-dn2m"
@@ -37300,7 +37300,7 @@
         "coordination-system.md"
       ]
     },
-    "openspec/changes/add-supabase-guidance-module/specs/domain-rules/supabase/spec.md": {
+    "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/specs/domain-rules/supabase/spec.md": {
       "createdBy": "bd-dn2m",
       "modifiedBy": [
         "bd-dn2m"
@@ -37316,7 +37316,7 @@
         "coordination-system.md"
       ]
     },
-    "openspec/changes/add-supabase-guidance-module/specs/terminal-manager/spec.md": {
+    "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/specs/terminal-manager/spec.md": {
       "createdBy": "bd-dn2m",
       "modifiedBy": [
         "bd-dn2m"
@@ -37332,7 +37332,7 @@
         "coordination-system.md"
       ]
     },
-    "openspec/changes/add-supabase-guidance-module/tasks.md": {
+    "openspec/changes/archive/2026-12-24-add-supabase-guidance-module/tasks.md": {
       "createdBy": "bd-dn2m",
       "modifiedBy": [
         "bd-dn2m"

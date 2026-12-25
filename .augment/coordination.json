@@ -12016,6 +12016,22 @@
       ],
       "dependencies": [],
       "lastUpdated": "2026-12-25T18:59:29.147Z"
+    },
+    "bd-ulk5": {
+      "title": "Refactor README to align with the marketing landing page",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md"
+      ],
+      "dependencies": [],
+      "lastUpdated": "2026-12-25T19:54:00Z"
     }
   },
   "rules": {

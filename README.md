@@ -1,73 +1,64 @@
 # Augment Extensions
 
-**Reusable, versioned AI coding guidance for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot.**
+## Give every coding assistant the same trusted project guidance.
 
-[![Version](https://img.shields.io/badge/version-3.10.9-blue.svg)](https://github.com/mytech-today-now/augment-extensions)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
-[![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
+Augment Extensions brings reusable, versioned coding standards, domain rules, workflows, and examples into one module library. Choose the guidance your project needs and manage it with the `augx` CLI.
 
-[Quickstart](#quickstart) · [Module catalog](#module-catalog) · [CLI reference](#cli-reference) · [FAQ](./docs/FAQ.md) · [Latest release](./CHANGELOG.md#3108---2026-12-22) · [Contributing](./CONTRIBUTING.md) · [Support](https://github.com/mytech-today-now/augment-extensions/issues)
+[Get the npm package](https://www.npmjs.com/package/@mytechtoday/augment-extensions) · [Start the quickstart](#quickstart) · [Browse the module catalog](#module-catalog) · [See npm downloads](https://mytech.today/tools/augx.html#npm-downloads)
 
-Augment Extensions is for developers and teams who want to keep project guidance in one source across supported AI coding tools. It combines a library of versioned coding standards, domain rules, workflows, and examples with the `augx` CLI.
+[![Version](https://img.shields.io/badge/version-3.10.9-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
-Use `augx` to find modules, link them into projects, mirror individual modules into tool-native rule directories, or export the linked set as a tool-native rules file. This lets projects reuse and review the same guidance across supported tools without maintaining separate hand-written copies.
+MIT licensed · Install with npm · Add modules as your project grows.
 
-Four module categories exist:
+**Supported tools:** Augment Code · Claude Code · Cursor · Windsurf · GitHub Copilot
 
-- **coding-standards (55)** - Language-, framework-, and platform-specific guidance. The complete inventory below summarizes each module and its rule topics.
-  Modules in alphabetical order: `coding-standards/angular`, `coding-standards/ansible`, `coding-standards/assembly`,
-  `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`,
-  `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`,
-  `coding-standards/dart`, `coding-standards/django`, `coding-standards/flask`, `coding-standards/flutter`, `coding-standards/fortran`,
-  `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`,
-  `coding-standards/haskell`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`,
-  `coding-standards/jest`, `coding-standards/jenkins`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lean`,
-  `coding-standards/lua`, `coding-standards/matlab`, `coding-standards/nestjs`, `coding-standards/nextjs`,
-  `coding-standards/nodejs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`,
-  `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`,
-  `coding-standards/r`, `coding-standards/rails`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`,
-  `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`,
-  `coding-standards/swift`, `coding-standards/tensorflow`, `coding-standards/terraform`, `coding-standards/typescript`,
-  `coding-standards/vue`.
-- **domain-rules (33)** - Subject-matter guidance, including design palettes, platform domains, security, marketing, sales, pricing, SEO, and visual design.
-  Modules in alphabetical order: `domain-rules/ai-development`, `domain-rules/api-design`, `domain-rules/database`,
-  `domain-rules/design/color/themes/catppuccin-latte`, `domain-rules/design/color/themes/catppuccin-mocha`,
-  `domain-rules/design/color/themes/dracula`, `domain-rules/design/color/themes/gruvbox-dark`,
-  `domain-rules/design/color/themes/gruvbox-light`, `domain-rules/design/color/themes/high-contrast`,
-  `domain-rules/design/color/themes/monokai`, `domain-rules/design/color/themes/nord`,
-  `domain-rules/design/color/themes/one-dark`, `domain-rules/design/color/themes/one-light`,
-  `domain-rules/design/color/themes/solarized-dark`, `domain-rules/design/color/themes/solarized-light`,
-  `domain-rules/design/color/themes/tokyo-night`, `domain-rules/docker`, `domain-rules/elasticsearch`,
-  `domain-rules/kubernetes`,
-  `domain-rules/marketing`, `domain-rules/mcp`, `domain-rules/mongodb`, `domain-rules/postgresql`,
-  `domain-rules/pricing`, `domain-rules/redis`, `domain-rules/sales`, `domain-rules/security`, `domain-rules/seo`,
-  `domain-rules/seo-sales-marketing`, `domain-rules/software-architecture`, `domain-rules/wordpress`,
-  `domain-rules/wordpress-plugin`, `visual-design`.
-- **workflows (6)** - Process guidance for ADRs, agent engineering, databases, decision making, cross-platform distribution, and WordPress plugin development.
-  Modules in alphabetical order: `workflows/adr-support`, `workflows/agent-engineering`, `workflows/cross-platform`,
-  `workflows/database`, `workflows/decision-layer`, `workflows/wordpress-plugin`.
-- **examples (4)** - Reusable examples for design patterns, REST APIs, Gutenberg blocks, and WooCommerce.
-  Modules in alphabetical order: `examples/design-patterns`, `examples/gutenberg-block-plugin`,
-  `examples/rest-api-plugin`, `examples/woocommerce-extension`.
+## How it works
 
-Augx automatically refreshes relevant linked module guidance in Codex, Claude Code, local Copilot sessions, Gemini CLI, and Muse Code.
+| Discover | Select | Distribute |
+| --- | --- | --- |
+| Find focused guidance with `augx search typescript`. | Link the modules your project needs with `augx link coding-standards/typescript`. | Export linked guidance with `augx export --target all` or mirror a module into native rule folders with `--mirror`. |
 
-Current version: **3.10.9**. This version adds Flask, Jenkins Pipeline, and Rails coding standards plus Elasticsearch domain rules. See the [3.10.9 release notes](CHANGELOG.md#3109---2026-12-25).
+See the [cross-platform distribution guide](augment-extensions/workflows/cross-platform/README.md) for target paths and usage details.
 
-[Latest release](./CHANGELOG.md#3108---2026-12-22)
+## Module library
 
-npm's latest package, [**3.10.8**](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.8), was published from source commit [3dc4bce](https://github.com/mytech-today-now/augment-extensions/commit/3dc4bce8f165e53f13f1bf4ed7805e93c97d78cf). The latest GitHub release, [v3.10.8](https://github.com/mytech-today-now/augment-extensions/releases/tag/v3.10.8), was prepared from source commit [071765b](https://github.com/mytech-today-now/augment-extensions/commit/071765b29c17e8f27b67a26d171d4c3932bc07e5). This README summarizes repository changes since the npm source in [Changes Since npm v3.10.8](#changes-since-npm-v3108). Earlier release history: [Changes Since npm v3.10.7](#changes-since-npm-v3107), [Changes Since npm v3.10.6](#changes-since-npm-v3106), [Changes Since npm v3.10.5](#changes-since-npm-v3105), [Changes Since npm v3.10.4](#changes-since-npm-v3104), [Changes Since npm v3.10.3](#changes-since-npm-v3103), [Changes Through npm v3.10.3](#changes-through-npm-v3103), [Changes Through npm v3.10.2](#changes-through-npm-v3102), [Changes Through npm v3.10.1](#changes-through-npm-v3101), [What's New in 3.10.0](#whats-new-in-3100), and [Changes Through npm v3.9.0](#changes-through-npm-v390).
+Browse **98 versioned modules** across four categories. Each module keeps its guidance, examples, and scope together.
 
-The main-branch workflow compares the latest stable GitHub Release source with npm's latest published `gitHead`, then plans one validated release candidate for the full unreleased main range. Documentation-only and report-only commits in that range are included. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).
+| Category | Modules | Includes |
+| --- | ---: | --- |
+| [Coding standards](#coding-standards) | 55 | Language, framework, platform, and development-tool guidance |
+| [Domain rules](#domain-rules) | 33 | Security, data, architecture, design, marketing, SEO, sales, and platform topics |
+| [Workflows](#workflows) | 6 | Repeatable development processes and integrations |
+| [Examples](#examples) | 4 | Design patterns, REST APIs, Gutenberg, and WooCommerce |
+
+[Browse the complete module catalog](#module-catalog) or [explore the searchable catalog on the marketing page](https://mytech.today/tools/augx.html#module-catalog).
+
+## Start with one module
+
+Install Augx, initialize it in your project, then choose a module:
+
+```bash
+npm install --global @mytechtoday/augment-extensions
+augx init
+augx search typescript
+augx link coding-standards/typescript
+augx list --linked
+```
+
+Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [3.10.9 release notes](CHANGELOG.md#3109---2026-12-25). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
 
 ## Table of Contents
 
+- [How it works](#how-it-works)
+- [Module library](#module-library)
+- [Start with one module](#start-with-one-module)
 - [Why This Exists](#why-this-exists)
 - [Quickstart](#quickstart)
   - [macOS install and first run](#macos-install-and-first-run)
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
+- [Changes Since npm v3.10.9](#changes-since-npm-v3109)
 - [Changes Since npm v3.10.8](#changes-since-npm-v3108)
 - [Changes Since npm v3.10.7](#changes-since-npm-v3107)
 - [Changes Since npm v3.10.6](#changes-since-npm-v3106)
@@ -299,9 +290,17 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
 
+## Changes Since npm v3.10.9
+
+The npm package [3.10.9](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.9) was published from source commit [21362bf](https://github.com/mytech-today-now/augment-extensions/commit/21362bf91f4e27310d2f16bdc7d2e254b7ddeb50). The following items are repository documentation updates after that package source; they are not shipped in the npm package.
+
+- Refactor this README overview to follow the marketing page's product story, supported tools, Discover / Select / Distribute workflow, module library, and install path. Keep the full module catalog and technical references below.
+
+The main-branch workflow compares the latest stable GitHub Release source with npm's latest published `gitHead`, then plans one validated release candidate for the full unreleased main range. Documentation-only and report-only commits in that range are included. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).
+
 ## Changes Since npm v3.10.8
 
-The latest npm package, [3.10.8](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.8), was published from source commit [3dc4bce](https://github.com/mytech-today-now/augment-extensions/commit/3dc4bce8f165e53f13f1bf4ed7805e93c97d78cf). GitHub v3.10.8 was prepared from source commit [071765b](https://github.com/mytech-today-now/augment-extensions/commit/071765b29c17e8f27b67a26d171d4c3932bc07e5). The following summarizes repository changes after the npm source; repository-only items are not shipped in the npm package.
+The npm v3.10.8 package was published from source commit [3dc4bce](https://github.com/mytech-today-now/augment-extensions/commit/3dc4bce8f165e53f13f1bf4ed7805e93c97d78cf). GitHub v3.10.8 was prepared from source commit [071765b](https://github.com/mytech-today-now/augment-extensions/commit/071765b29c17e8f27b67a26d171d4c3932bc07e5). This section summarizes repository changes after that npm source; repository-only items are not shipped in the npm package.
 
 ### Modules and package integration
 
@@ -1637,10 +1636,11 @@ augment-extensions/
 
 ## Module Catalog
 
-This inventory covers all 97 module manifests maintained in this repository: 54 coding standards, 33 domain rules, 6 workflows, and 4 example modules.
+This inventory covers all 98 module manifests maintained in this repository: 55 coding standards, 33 domain rules, 6 workflows, and 4 example modules.
 Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
 
-### Coding Standards (54)
+<a id="coding-standards"></a>
+### Coding Standards (55)
 
 - [Angular Coding Standards](augment-extensions/coding-standards/angular/README.md) (<code>coding-standards/angular</code>): Version-aware Angular application guidance for components, templates, dependency injection, state, forms, HTTP, security, accessibility, testing, and rendering. Rule topics: Project structure and compatibility; Components and templates; Dependency injection and lifecycle; State, signals, and RxJS; Forms, routing, and accessibility; HTTP, validation, and errors; Security and DOM boundaries; Testing, performance, and rendering.
 - [Ansible Coding Standards](augment-extensions/coding-standards/ansible/README.md) (<code>coding-standards/ansible</code>): Project-agnostic Ansible automation guidance for playbooks, roles, variables, safe execution, secrets, validation, and maintenance. Rule topics: YAML, Playbooks, and Compatibility; Content Structure and Roles; Variables and Control Flow; Idempotency and Command Tasks; Targeting, Execution, and Recovery; Secrets, Security, and Provenance; Validation, Debugging, and Maintenance.
@@ -1698,6 +1698,7 @@ Each entry includes its manifest summary, rule headings where present, and a lin
 - [TypeScript Standards](augment-extensions/coding-standards/typescript/README.md) (<code>coding-standards/typescript</code>): Project-agnostic TypeScript guidance for type semantics, runtime boundaries, compiler configuration, APIs, and testing. Rule topics: TypeScript Functions, Objects, Classes, and Module Boundaries; Errors and Asynchronous Control Flow; TypeScript Features by Compiler Version; TypeScript Workspaces and Project Boundaries; TypeScript Naming Conventions; Runtime Boundaries, Security, and Performance; Testing TypeScript Contracts and Runtime Behavior; TypeScript Compiler, Modules, and Package Tooling; TypeScript Type System and API Patterns.
 - [Vue Coding Standards](augment-extensions/coding-standards/vue/README.md) (<code>coding-standards/vue</code>): Project-agnostic Vue framework guidance for SFCs, state tracking, component contracts, accessibility, security, rendering, and testing. Rule topics: Project baselines and SFC boundaries; Component contracts; Reactivity and lifecycle; State, routing, and async flows; Accessibility and interaction; Security boundaries; Performance, SSR, and hydration; Testing and maintenance.
 
+<a id="domain-rules"></a>
 ### Domain Rules and Visual Design (33)
 
 - [AI Development](augment-extensions/domain-rules/ai-development/README.md) (<code>domain-rules/ai-development</code>): Cross-language RAG and Hugging Face model guidance for embeddings, tuning, inference, evaluation, and safe AI systems. Rule topics: Data Loading and Chunking; Embeddings and Indexes; Retrieval, Prompting, and Grounded Generation; Hugging Face Ecosystem; Fine-Tuning and Adaptation; Inference, Serving, and Evaluation; Security, Privacy, and Reliability; Project Organization, Testing, and Observability.
@@ -1734,6 +1735,7 @@ Each entry includes its manifest summary, rule headings where present, and a lin
 - [WordPress Plugin Development](augment-extensions/domain-rules/wordpress-plugin/README.md) (<code>domain-rules/wordpress-plugin</code>): Comprehensive WordPress plugin development guidelines covering plugin structure, architecture patterns, admin interfaces, frontend functionality, Gutenberg blocks, REST API, AJAX, database management, security, performance, WooCommerce integration, testing patterns, and WordPress.org submission. Rule topics: WordPress Plugin Activation, Deactivation, and Uninstall Hooks; WordPress Plugin Admin Interface; AJAX Handlers; Asset Management; Context Providers for WordPress Plugin Development; Cron Jobs and Scheduled Tasks; Database Management; WordPress Plugin Documentation Standards; Frontend Functionality; Gutenberg Block Development; Internationalization (i18n); Migration Workflows for WordPress Plugins; Performance Optimization; WordPress Plugin Architecture Patterns; WordPress Plugin Structure; REST API Development; WordPress Plugin Scaffolding Workflow; Security Best Practices; Testing Patterns for WordPress Plugins; Testing Guidelines for WordPress Plugins; VS Code Integration for WordPress Plugin Development; WooCommerce Integration for WordPress Plugins; WordPress.org Plugin Submission Guidelines.
 - [Visual Design System](augment-extensions/visual-design/README.md) (<code>visual-design</code>): Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation. Rule topics: Accessibility, Color, Typography, and Motion Rules; Design Practice Rules; Visual Design Guidance Index; Platform and Layout Guidance.
 
+<a id="workflows"></a>
 ### Workflows (6)
 
 - [ADR Support Module](augment-extensions/workflows/adr-support/README.md) (<code>workflows/adr-support</code>): Automatic Architecture Decision Record (ADR) management with decision detection, lifecycle tracking, templates, and integration with OpenSpec and Beads workflows. Rule topics: ADR Creation Guidelines; Beads Integration Rules; Conflict Detection Rules; Decision Detection Rules; ADR Lifecycle Management; OpenSpec Integration Rules; Template Selection Rules; ADR Validation Rules.
@@ -1743,6 +1745,7 @@ Each entry includes its manifest summary, rule headings where present, and a lin
 - [Decision Layer Workflow](augment-extensions/workflows/decision-layer/README.md) (<code>workflows/decision-layer</code>): Optional TypeSafe judgments with isolated setup, typed contracts, deterministic policy, durable local workers, independent verification and matched evaluation. Rule topics: Decision Layer: rule index; Responsibilities and trust; Operation and adoption.
 - [WordPress Plugin Development Workflow](augment-extensions/workflows/wordpress-plugin/README.md) (<code>workflows/wordpress-plugin</code>): Complete workflows for WordPress plugin development including scaffolding, development, testing, and WordPress.org submission processes. Optimized for AI-assisted development with OpenSpec and Beads integration. Rule topics: WordPress Plugin Development Best Practices; WordPress Plugin Development Workflow; WordPress.org Plugin Submission Workflow; WordPress Plugin Testing Workflow.
 
+<a id="examples"></a>
 ### Examples (4)
 
 - [Design Patterns Examples](augment-extensions/examples/design-patterns/README.md) (<code>examples/design-patterns</code>): Common design patterns with TypeScript/JavaScript implementations and use cases.

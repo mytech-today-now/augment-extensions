@@ -1556,7 +1556,6 @@ augx link domain-rules/seo-sales-marketing
 augx link domain-rules/software-architecture
 ```
 
-
 ### Supabase Guidance
 - **Module**: `domain-rules/supabase`
 - **Version**: 1.0.0
@@ -1577,6 +1576,7 @@ augx link domain-rules/software-architecture
 ```bash
 augx link domain-rules/supabase
 ```
+
 ### WordPress Development Standards
 - **Module**: `domain-rules/wordpress`
 - **Version**: 1.0.0

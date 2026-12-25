@@ -192,12 +192,22 @@ generate a 'new prompt' that refactors augx repo so that the module for matlab e
 
 The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\matlab.md""
 
+generate a 'new prompt' that refactors augx repo so that the module for supabase exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\supabase.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for flask exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\flask.md""
 
 
+generate a 'new prompt' that refactors augx repo so that the module for elasticsearch exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
 
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\elasticsearch.md""
 
+generate a 'new prompt' that refactors augx repo so that the module for rails exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
 
-
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\rails.md""
 
 
 
@@ -502,9 +512,6 @@ The new prompt will be post-processed through the prompt template:""https://raw.
 
 
 
-generate a 'new prompt' that refactors augx repo so that the module for supabase exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
-
-The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\supabase.md""
 
 
 
@@ -606,19 +613,16 @@ The new prompt will be post-processed through the prompt template:""https://raw.
 
 
 
+
 generate a 'new prompt' that refactors augx repo so that the module for phoenix exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
 
 The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\phoenix.md""
 
-
+firebase
 htmx
-flask
-jenkins
 prometheus
 grafana
-elasticsearch
 spark
-
 rails
 github-actions
 rabbitmq
@@ -642,7 +646,7 @@ argocd
 vault
 nix
 podman
-firebase
+
 capacitor
 airflow
 

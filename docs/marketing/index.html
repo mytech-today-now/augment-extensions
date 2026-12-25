@@ -5,6 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8fa">
   <meta name="description" content="Browse reusable, versioned AI coding guidance for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot. Select modules and manage them with the augx CLI.">
+  <link rel="canonical" href="https://mytech.today/tools/augx.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Augment Extensions">
+  <meta property="og:title" content="Augment Extensions | Reusable AI Coding Guidance">
+  <meta property="og:description" content="Browse reusable, versioned AI coding guidance for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot. Select modules and manage them with the augx CLI.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://mytech.today/tools/augx.html">
+  <meta property="og:image" content="https://mytech.today/tools/augx-social-preview.png">
+  <meta property="og:image:secure_url" content="https://mytech.today/tools/augx-social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Augment Extensions social preview showing reusable coding guidance organized into connected modules for AI coding assistants.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Augment Extensions | Reusable AI Coding Guidance">
+  <meta name="twitter:description" content="Browse reusable, versioned AI coding guidance for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot. Select modules and manage them with the augx CLI.">
+  <meta name="twitter:image" content="https://mytech.today/tools/augx-social-preview.png">
+  <meta name="twitter:image:alt" content="Augment Extensions social preview showing reusable coding guidance organized into connected modules for AI coding assistants.">
   <link rel="icon" href="data:,">
   <title>Augment Extensions | Reusable AI Coding Guidance</title>
   <style>
@@ -304,71 +322,7 @@
       </div>
     </section>
 
-    <section class="section section-white downloads-section" id="npm-downloads" aria-labelledby="downloads-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <h2 id="downloads-title">See what teams are installing.</h2>
-          <p>Live weekly download counts for the published Augment Extensions package, fetched from the npm registry.</p>
-        </div>
-        <div class="downloads-panel">
-          <div class="downloads-panel-head">
-            <div>
-              <p class="downloads-eyebrow">npm registry data</p>
-              <h3>Downloads reported for the latest seven days</h3>
-            </div>
-            <button class="refresh-button" id="refresh-downloads" type="button">Refresh data</button>
-          </div>
-          <div class="downloads-metrics" aria-label="Weekly download summary">
-            <article class="download-metric">
-              <span>Downloads in period</span>
-              <strong id="downloads-total">Loading</strong>
-              <small id="downloads-range">Waiting for npm data</small>
-            </article>
-            <article class="download-metric">
-              <span>Daily average</span>
-              <strong id="downloads-average">Loading</strong>
-              <small>Across the seven reported dates</small>
-            </article>
-            <article class="download-metric">
-              <span>Busiest day</span>
-              <strong id="downloads-busiest">Loading</strong>
-              <small id="downloads-busiest-date">Waiting for npm data</small>
-            </article>
-          </div>
-          <div class="downloads-detail-grid">
-            <div class="chart-wrap">
-              <div class="chart-heading">
-                <h4>Daily downloads</h4>
-                <span id="chart-scale">Counts per day</span>
-              </div>
-              <div class="chart-layout" aria-hidden="true">
-                <div class="chart-axis" id="chart-axis"></div>
-                <div class="chart-main"><div class="chart-bars" id="chart-bars"></div></div>
-              </div>
-              <div class="chart-days" id="chart-days" aria-hidden="true"></div>
-              <p class="chart-caption">Daily downloads reported for each date. See the table for full dates and values.</p>
-            </div>
-            <div class="daily-table-wrap">
-              <h4 class="daily-table-heading">Daily details</h4>
-              <table class="daily-table">
-                <caption>Daily npm package downloads by UTC date</caption>
-                <thead><tr><th scope="col">Date (UTC)</th><th scope="col">Downloads</th></tr></thead>
-                <tbody id="downloads-table-body"><tr><td colspan="2">Fetching the latest counts</td></tr></tbody>
-              </table>
-            </div>
-          </div>
-          <p class="downloads-status" id="downloads-status" role="status" aria-live="polite">Connecting to the npm downloads API.</p>
-          <div class="downloads-note">
-            <p>Counts come from npm's public downloads API. The range covers the latest seven available dates in UTC, and npm may update recent counts as its reports are processed.</p>
-            <div class="downloads-links">
-              <a href="https://www.npmjs.com/package/@mytechtoday/augment-extensions" target="_blank" rel="noopener">View the package on npm</a>
-              <a href="https://github.com/npm/registry/blob/main/docs/download-counts.md" target="_blank" rel="noopener">How npm counts downloads</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    
     <section class="section section-white" id="how-it-works" aria-labelledby="how-title">
       <div class="wrap">
         <div class="section-heading">
@@ -582,6 +536,71 @@ augx list --linked</code></pre>
         </div>
       </div>
     </section>
+    <section class="section section-white downloads-section" id="npm-downloads" aria-labelledby="downloads-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="downloads-title">See what teams are installing.</h2>
+          <p>Live weekly download counts for the published Augment Extensions package, fetched from the npm registry.</p>
+        </div>
+        <div class="downloads-panel">
+          <div class="downloads-panel-head">
+            <div>
+              <p class="downloads-eyebrow">npm registry data</p>
+              <h3>Downloads reported for the latest seven days</h3>
+            </div>
+            <button class="refresh-button" id="refresh-downloads" type="button">Refresh data</button>
+          </div>
+          <div class="downloads-metrics" aria-label="Weekly download summary">
+            <article class="download-metric">
+              <span>Downloads in period</span>
+              <strong id="downloads-total">Loading</strong>
+              <small id="downloads-range">Waiting for npm data</small>
+            </article>
+            <article class="download-metric">
+              <span>Daily average</span>
+              <strong id="downloads-average">Loading</strong>
+              <small>Across the seven reported dates</small>
+            </article>
+            <article class="download-metric">
+              <span>Busiest day</span>
+              <strong id="downloads-busiest">Loading</strong>
+              <small id="downloads-busiest-date">Waiting for npm data</small>
+            </article>
+          </div>
+          <div class="downloads-detail-grid">
+            <div class="chart-wrap">
+              <div class="chart-heading">
+                <h4>Daily downloads</h4>
+                <span id="chart-scale">Counts per day</span>
+              </div>
+              <div class="chart-layout" aria-hidden="true">
+                <div class="chart-axis" id="chart-axis"></div>
+                <div class="chart-main"><div class="chart-bars" id="chart-bars"></div></div>
+              </div>
+              <div class="chart-days" id="chart-days" aria-hidden="true"></div>
+              <p class="chart-caption">Daily downloads reported for each date. See the table for full dates and values.</p>
+            </div>
+            <div class="daily-table-wrap">
+              <h4 class="daily-table-heading">Daily details</h4>
+              <table class="daily-table">
+                <caption>Daily npm package downloads by UTC date</caption>
+                <thead><tr><th scope="col">Date (UTC)</th><th scope="col">Downloads</th></tr></thead>
+                <tbody id="downloads-table-body"><tr><td colspan="2">Fetching the latest counts</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <p class="downloads-status" id="downloads-status" role="status" aria-live="polite">Connecting to the npm downloads API.</p>
+          <div class="downloads-note">
+            <p>Counts come from npm's public downloads API. The range covers the latest seven available dates in UTC, and npm may update recent counts as its reports are processed.</p>
+            <div class="downloads-links">
+              <a href="https://www.npmjs.com/package/@mytechtoday/augment-extensions" target="_blank" rel="noopener">View the package on npm</a>
+              <a href="https://github.com/npm/registry/blob/main/docs/download-counts.md" target="_blank" rel="noopener">How npm counts downloads</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">

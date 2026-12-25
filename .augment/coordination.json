@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-25T06:22:14.216Z",
+  "lastUpdated": "2026-12-25",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -11764,6 +11764,21 @@
       "dependencies": [],
       "lastUpdated": "2026-12-23T18:34:04.000Z"
     },
+    "bd-go57": {
+      "title": "Add Open Graph metadata and social image for marketing page",
+      "status": "in_progress",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "docs/marketing/index.html",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": [],
+      "lastUpdated": "2026-12-24T22:02:57.000Z"
+    },
     "bd-8rnl": {
       "title": "Add Jenkins coding standards module and verify GUI package lifecycle",
       "status": "closed",
@@ -12097,6 +12112,7 @@
           "bd-gqmx",
           "bd-x7j8",
           "bd-0e43",
+          "bd-go57",
           "bd-8rnl"
         ]
       },
@@ -37286,7 +37302,8 @@
     "docs/marketing/index.html": {
       "createdBy": "bd-x7j8",
       "modifiedBy": [
-        "bd-0e43"
+        "bd-0e43",
+        "bd-go57"
       ],
       "governedBy": [],
       "rulesApplied": [
@@ -37575,9 +37592,7 @@
     "openspec/changes/archive/2026-12-24-add-flask-coding-standards/design.md": {
       "createdBy": "bd-yz29",
       "modifiedBy": [],
-      "governedBy": [
-        "coding-standards/flask"
-      ],
+      "governedBy": [],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
@@ -37588,9 +37603,7 @@
     "openspec/changes/archive/2026-12-24-add-flask-coding-standards/proposal.md": {
       "createdBy": "bd-yz29",
       "modifiedBy": [],
-      "governedBy": [
-        "coding-standards/flask"
-      ],
+      "governedBy": [],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
@@ -37601,9 +37614,7 @@
     "openspec/changes/archive/2026-12-24-add-flask-coding-standards/specs/coding-standards/flask/spec.md": {
       "createdBy": "bd-yz29",
       "modifiedBy": [],
-      "governedBy": [
-        "coding-standards/flask"
-      ],
+      "governedBy": [],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
@@ -37614,9 +37625,7 @@
     "openspec/changes/archive/2026-12-24-add-flask-coding-standards/specs/terminal-manager/spec.md": {
       "createdBy": "bd-yz29",
       "modifiedBy": [],
-      "governedBy": [
-        "coding-standards/flask"
-      ],
+      "governedBy": [],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
@@ -37627,9 +37636,7 @@
     "openspec/changes/archive/2026-12-24-add-flask-coding-standards/tasks.md": {
       "createdBy": "bd-yz29",
       "modifiedBy": [],
-      "governedBy": [
-        "coding-standards/flask"
-      ],
+      "governedBy": [],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
@@ -38626,6 +38633,22 @@
       ],
       "createdBy": "bd-0upp"
     },
+    "openspec/specs/coding-standards/rails/spec.md": {
+      "modifiedBy": [
+        "bd-0upp"
+      ],
+      "governedBy": [
+        "add-rails-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-0upp"
+    },
     "openspec/changes/archive/2026-12-25-add-rails-coding-standards/.openspec.yaml": {
       "modifiedBy": [
         "bd-0upp"
@@ -38707,22 +38730,6 @@
       "createdBy": "bd-0upp"
     },
     "openspec/changes/archive/2026-12-25-add-rails-coding-standards/tasks.md": {
-      "modifiedBy": [
-        "bd-0upp"
-      ],
-      "governedBy": [
-        "add-rails-coding-standards",
-        "terminal-manager"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ],
-      "createdBy": "bd-0upp"
-    },
-    "openspec/specs/coding-standards/rails/spec.md": {
       "modifiedBy": [
         "bd-0upp"
       ],

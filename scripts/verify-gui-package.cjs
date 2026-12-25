@@ -21,6 +21,7 @@ const kubernetesId = 'domain-rules/kubernetes';
 const postgresqlId = 'domain-rules/postgresql';
 const redisId = 'domain-rules/redis';
 const mongodbId = 'domain-rules/mongodb';
+const supabaseId = 'domain-rules/supabase';
 const seoId = 'domain-rules/seo';
 const pythonId = 'coding-standards/python';
 const pythonMlAiId = 'coding-standards/python-ml-ai';
@@ -46,7 +47,7 @@ const qsharpId = 'coding-standards/q';
 const haskellId = 'coding-standards/haskell';
 const tensorflowId = 'coding-standards/tensorflow';
 const matlabId = 'coding-standards/matlab';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', 'coding-standards/playwright', 'coding-standards/django', 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, supabaseId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, flutterId, svelteId, scalaId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -195,6 +196,32 @@ async function verify(consumer, packageRoot) {
     assert(broadDatabase.includes('Module: domain-rules/database'));
     assert(!broadDatabase.includes(`Module: ${mongodbId}`), 'Broad database search unexpectedly matched MongoDB guidance');
     assert(!command(['search', 'unlisted-mongodb-alias']).stdout.includes(`Module: ${mongodbId}`));
+  });
+  check('Supabase aliases resolve once and remain distinct from PostgreSQL, SQL, and database guidance', () => {
+    for (const query of [
+      'Supabase', 'SUPABASE', 'supabase guidance', 'supabase platform',
+      'supabase auth', 'supabase authorization', 'supabase rls', 'supabase storage',
+      'supabase realtime', 'supabase edge functions', 'supabase migrations',
+      'supabase local development', 'supabase api keys', 'supabase jwt', supabaseId
+    ]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + supabaseId), 'Packaged Supabase search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + supabaseId).length - 1, 1,
+        'Packaged Supabase search returned duplicates for ' + query);
+      assert(!result.includes('Module: domain-rules/database'), 'Supabase search matched generic database guidance for ' + query);
+      assert(!result.includes('Module: ' + postgresqlId), 'Supabase search matched PostgreSQL guidance for ' + query);
+      assert(!result.includes('Module: ' + sqlId), 'Supabase search matched SQL standards for ' + query);
+    }
+    const postgres = command(['search', 'PostgreSQL']).stdout;
+    assert(postgres.includes('Module: ' + postgresqlId));
+    assert(!postgres.includes('Module: ' + supabaseId));
+    const sql = command(['search', 'SQL']).stdout;
+    assert(sql.includes('Module: ' + sqlId));
+    assert(!sql.includes('Module: ' + supabaseId));
+    const database = command(['search', 'database']).stdout;
+    assert(database.includes('Module: domain-rules/database'));
+    assert(!database.includes('Module: ' + supabaseId));
+    assert(!command(['search', 'unlisted-supabase-alias']).stdout.includes('Module: ' + supabaseId));
   });
   check('NestJS aliases resolve once and remain distinct from Node.js and Next.js', () => {
     for (const query of ['NestJS', 'Nest.js', 'nest-js', 'nestjs-standards', nestjsId]) {
@@ -2394,6 +2421,95 @@ async function verify(consumer, packageRoot) {
   check('installed MongoDB GUI cancellation and confirmed unlink restore the exact prior project state', () => {
     assert.strictEqual(mongodbAfterLink.modules.filter(record => record.name === mongodbId).length, 1);
     assert.deepStrictEqual(read(), mongodbBeforeGui);
+    assertDependenciesUnchanged();
+  });
+  const packagedSupabase = discoverModules().find(module => module.fullName === supabaseId);
+  const supabaseBeforeGui = read();
+  check('installed Supabase metadata, full inventory, static assets, count, validation, and catalog survive packaging', () => {
+    assert(packagedSupabase, 'Packaged Supabase module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedSupabase.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(packagedSupabase.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    const actualFiles = listModuleFiles(packagedSupabase.path).sort();
+    assert.strictEqual(manifest.name, 'supabase');
+    assert.strictEqual(manifest.displayName, 'Supabase Guidance');
+    assert.strictEqual(manifest.type, 'domain-rules');
+    assert.strictEqual(manifest.augment.category, 'domain-rules');
+    assert.strictEqual(manifest.augment.autoLoad, false);
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.deepStrictEqual(manifest.compatibility, metadata.compatibility);
+    for (const key of ['name', 'version', 'displayName', 'description', 'type', 'tags', 'dependencies']) {
+      assert.deepStrictEqual(metadata[key], manifest[key], `Supabase metadata differs for ${key}`);
+    }
+    assert.deepStrictEqual([...manifest.files].sort(), actualFiles, 'Packaged Supabase inventory differs from its manifest');
+    assert.deepStrictEqual([...metadata.files.rules].sort(), listModuleFiles(path.join(packagedSupabase.path, 'rules')).sort());
+    assert.deepStrictEqual([...metadata.files.examples].sort(), listModuleFiles(path.join(packagedSupabase.path, 'examples')).sort());
+    assert.deepStrictEqual([...metadata.files.documentation].sort(), ['CHANGELOG.md', 'README.md', 'sources.md'].sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(packagedSupabase.path), manifest.augment.characterCount);
+    assert(manifest.augment.characterCount < 50000, 'Supabase module exceeds the module character limit');
+    assert.strictEqual(fs.readFileSync(path.join(packagedSupabase.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    assert(fs.readFileSync(path.join(packagedSupabase.path, 'sources.md'), 'utf8').includes('sources checked on 2026-12-24'));
+    for (const file of manifest.files) assert(fs.statSync(path.join(packagedSupabase.path, file)).isFile(), `Missing packaged Supabase file: ${file}`);
+    const assets = getGuiModuleAssets(packagedSupabase);
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    assert(command(['validate', supabaseId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', supabaseId, 'README.md', '--format', 'text']).stdout.includes('# Supabase Guidance'));
+    assert(command(['show', supabaseId, 'rules/04-data-api-grants-and-row-security.md', '--format', 'text']).stdout.includes('RLS'));
+    assert(command(['show', supabaseId, 'examples/migrations/notes-policies.sql', '--format', 'text']).stdout.includes('auth.uid()'));
+    const curatedCatalog = fs.readFileSync(path.join(packageRoot, 'modules.md'), 'utf8');
+    assert.strictEqual(curatedCatalog.split(`- **Module**: \`${supabaseId}\``).length - 1, 1);
+    assert(!supabaseBeforeGui.modules.some(record => record.name === supabaseId), 'Supabase was linked before GUI selection');
+    assertDependenciesUnchanged();
+  });
+  const packagedSupabaseAssets = getGuiModuleAssets(packagedSupabase);
+  const supabaseGuiLogStart = logs.length;
+  let supabaseChoiceCount = 0;
+  await session([
+    { action: 'search' }, { searchTerm: 'Supabase' }, { linkNow: false }, { viewDetails: true },
+    { moduleId: supabaseId },
+    ...packagedSupabaseAssets.map(asset => ({ asset })),
+    { asset: 'manage' }, { selectedModules: [supabaseId] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const selector = questions.find(question => question.name === 'moduleId');
+    if (selector) supabaseChoiceCount = selector.choices.filter(choice => choice.value === supabaseId).length;
+  });
+  check('installed GUI searches Supabase, reads every static asset, and links without changing sibling configuration', () => {
+    const output = logs.slice(supabaseGuiLogStart).join('\n');
+    assert.strictEqual(supabaseChoiceCount, 1, 'Supabase is not a unique installed GUI result');
+    for (const asset of packagedSupabaseAssets) {
+      const content = fs.readFileSync(path.join(packagedSupabase.path, asset), 'utf8').trim();
+      assert(content.length > 0, `Empty packaged Supabase GUI asset ${asset}`);
+      assert(output.includes(content.slice(0, Math.min(content.length, 100))), `GUI did not display Supabase asset ${asset}`);
+    }
+    for (const text of ['ID: ' + supabaseId, 'Manifest name: supabase', '# Supabase Guidance', 'publishable key']) {
+      assert(output.includes(text), `Installed Supabase GUI did not show ${text}`);
+    }
+    assert.strictEqual(read().modules.filter(record => record.name === supabaseId).length, 1);
+    for (const existing of supabaseBeforeGui.modules) {
+      assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing,
+        `Supabase GUI changed sibling module ${existing.name}`);
+    }
+    assert.deepStrictEqual(read().settings, supabaseBeforeGui.settings);
+    assert.deepStrictEqual(read().custom, supabaseBeforeGui.custom);
+    assertDependenciesUnchanged();
+  });
+  const supabaseAfterLink = read();
+  await session([
+    { action: 'browse-modules' }, { moduleId: supabaseId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: false }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'manage' },
+    { selectedModules: [] }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  command(['link', supabaseId]);
+  command(['link', supabaseId]);
+  command(['unlink', supabaseId]);
+  command(['unlink', supabaseId]);
+  check('installed Supabase GUI cancellation and confirmed unlink restore the exact prior project state', () => {
+    assert.strictEqual(supabaseAfterLink.modules.filter(record => record.name === supabaseId).length, 1);
+    assert.deepStrictEqual(read(), supabaseBeforeGui);
     assertDependenciesUnchanged();
   });
   const packagedSeo = discoverModules().find(module => module.fullName === seoId);

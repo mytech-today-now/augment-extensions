@@ -1149,6 +1149,26 @@ augx gui
 
 See the [PostgreSQL guidance](augment-extensions/domain-rules/postgresql/README.md) for scope, examples, and version limits.
 
+### Supabase Guidance
+- **Module**: `domain-rules/supabase`
+- **Version**: 1.0.0
+- **Character Count**: ~45,061
+- **Description**: Project-agnostic guidance for Supabase platform architecture, authentication, authorization, Storage, Realtime, Edge Functions, and safe development workflows.
+- **Contents**:
+  - Nine focused rules for platform boundaries, local migrations, Auth and JWT claims, Data API grants and row security, client trust boundaries, Storage, Realtime, Edge Functions, testing, observability, and compatibility
+  - Static client, Edge Function, SQL policy, policy test plan, and release review examples with explicit safety boundaries
+  - Official Supabase and PostgreSQL references checked 2026-12-24
+
+**Usage**:
+```bash
+augx search Supabase
+augx show domain-rules/supabase
+augx link domain-rules/supabase
+augx gui
+```
+
+See the [Supabase guidance](augment-extensions/domain-rules/supabase/README.md) for scope, examples, official references, and validation limits.
+
 ### Redis Guidance
 - **Module**: `domain-rules/redis`
 - **Version**: 1.0.0
@@ -1705,4 +1725,4 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~5,888,509
+- **Total Character Count**: ~5,933,570

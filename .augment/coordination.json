@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-23T05:50:32.669Z",
+  "lastUpdated": "2026-12-25T02:23:36.838Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -266,7 +266,8 @@
         "bd-lt4n",
         "bd-zrc1",
         "bd-vtpr",
-        "bd-mq37"
+        "bd-mq37",
+        "bd-dn2m"
       ],
       "relatedRules": [
         "module-development.md",
@@ -779,7 +780,36 @@
         "tests/unit/commands/module-management.test.ts",
         "tests/unit/commands/update.test.ts",
         "tests/unit/utils/extensions-config.test.ts",
-        "vitest.config.ts"
+        "vitest.config.ts",
+        "augment-extensions/domain-rules/supabase/CHANGELOG.md",
+        "augment-extensions/domain-rules/supabase/README.md",
+        "augment-extensions/domain-rules/supabase/VERSION",
+        "augment-extensions/domain-rules/supabase/examples/README.md",
+        "augment-extensions/domain-rules/supabase/examples/clients/client-boundaries.ts",
+        "augment-extensions/domain-rules/supabase/examples/functions/edge-handler.ts",
+        "augment-extensions/domain-rules/supabase/examples/migrations/notes-policies.sql",
+        "augment-extensions/domain-rules/supabase/examples/review/production-readiness.md",
+        "augment-extensions/domain-rules/supabase/examples/testing/policy-test-plan.md",
+        "augment-extensions/domain-rules/supabase/metadata.json",
+        "augment-extensions/domain-rules/supabase/module.json",
+        "augment-extensions/domain-rules/supabase/rules/01-platform-architecture-and-scope.md",
+        "augment-extensions/domain-rules/supabase/rules/02-local-development-and-migrations.md",
+        "augment-extensions/domain-rules/supabase/rules/03-authentication-and-jwt-claims.md",
+        "augment-extensions/domain-rules/supabase/rules/04-data-api-grants-and-row-security.md",
+        "augment-extensions/domain-rules/supabase/rules/05-client-keys-and-runtime-boundaries.md",
+        "augment-extensions/domain-rules/supabase/rules/06-storage-access-and-signed-urls.md",
+        "augment-extensions/domain-rules/supabase/rules/07-realtime-authorization-and-delivery.md",
+        "augment-extensions/domain-rules/supabase/rules/08-edge-functions-and-secrets.md",
+        "augment-extensions/domain-rules/supabase/rules/09-testing-observability-and-compatibility.md",
+        "augment-extensions/domain-rules/supabase/sources.md",
+        "cli/src/commands/__tests__/supabase-module.integration.test.ts",
+        "openspec/changes/add-supabase-guidance-module/.openspec.yaml",
+        "openspec/changes/add-supabase-guidance-module/design.md",
+        "openspec/changes/add-supabase-guidance-module/proposal.md",
+        "openspec/changes/add-supabase-guidance-module/specs/domain-rules/supabase/spec.md",
+        "openspec/changes/add-supabase-guidance-module/specs/terminal-manager/spec.md",
+        "openspec/changes/add-supabase-guidance-module/tasks.md",
+        "openspec/specs/domain-rules/supabase/spec.md"
       ],
       "dependencies": []
     },
@@ -4527,6 +4557,60 @@
         "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-20-add-matlab-coding-standards/tasks.md",
         "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "domain-rules/supabase": {
+      "path": "openspec/changes/add-supabase-guidance-module/proposal.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-dn2m"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/domain-rules/supabase/CHANGELOG.md",
+        "augment-extensions/domain-rules/supabase/README.md",
+        "augment-extensions/domain-rules/supabase/VERSION",
+        "augment-extensions/domain-rules/supabase/examples/README.md",
+        "augment-extensions/domain-rules/supabase/examples/clients/client-boundaries.ts",
+        "augment-extensions/domain-rules/supabase/examples/functions/edge-handler.ts",
+        "augment-extensions/domain-rules/supabase/examples/migrations/notes-policies.sql",
+        "augment-extensions/domain-rules/supabase/examples/review/production-readiness.md",
+        "augment-extensions/domain-rules/supabase/examples/testing/policy-test-plan.md",
+        "augment-extensions/domain-rules/supabase/metadata.json",
+        "augment-extensions/domain-rules/supabase/module.json",
+        "augment-extensions/domain-rules/supabase/rules/01-platform-architecture-and-scope.md",
+        "augment-extensions/domain-rules/supabase/rules/02-local-development-and-migrations.md",
+        "augment-extensions/domain-rules/supabase/rules/03-authentication-and-jwt-claims.md",
+        "augment-extensions/domain-rules/supabase/rules/04-data-api-grants-and-row-security.md",
+        "augment-extensions/domain-rules/supabase/rules/05-client-keys-and-runtime-boundaries.md",
+        "augment-extensions/domain-rules/supabase/rules/06-storage-access-and-signed-urls.md",
+        "augment-extensions/domain-rules/supabase/rules/07-realtime-authorization-and-delivery.md",
+        "augment-extensions/domain-rules/supabase/rules/08-edge-functions-and-secrets.md",
+        "augment-extensions/domain-rules/supabase/rules/09-testing-observability-and-compatibility.md",
+        "augment-extensions/domain-rules/supabase/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/supabase-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/add-supabase-guidance-module/.openspec.yaml",
+        "openspec/changes/add-supabase-guidance-module/design.md",
+        "openspec/changes/add-supabase-guidance-module/proposal.md",
+        "openspec/changes/add-supabase-guidance-module/specs/domain-rules/supabase/spec.md",
+        "openspec/changes/add-supabase-guidance-module/specs/terminal-manager/spec.md",
+        "openspec/changes/add-supabase-guidance-module/tasks.md",
+        "openspec/specs/domain-rules/supabase/spec.md",
         "openspec/specs/terminal-manager/spec.md",
         "scripts/verify-gui-package.cjs"
       ],
@@ -11518,6 +11602,61 @@
         "tests/unit/utils/lifecycle.test.ts"
       ],
       "dependencies": []
+    },
+    "bd-dn2m": {
+      "title": "Add Supabase guidance module and verify GUI package integration",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/domain-rules/supabase/CHANGELOG.md",
+        "augment-extensions/domain-rules/supabase/README.md",
+        "augment-extensions/domain-rules/supabase/VERSION",
+        "augment-extensions/domain-rules/supabase/examples/README.md",
+        "augment-extensions/domain-rules/supabase/examples/clients/client-boundaries.ts",
+        "augment-extensions/domain-rules/supabase/examples/functions/edge-handler.ts",
+        "augment-extensions/domain-rules/supabase/examples/migrations/notes-policies.sql",
+        "augment-extensions/domain-rules/supabase/examples/review/production-readiness.md",
+        "augment-extensions/domain-rules/supabase/examples/testing/policy-test-plan.md",
+        "augment-extensions/domain-rules/supabase/metadata.json",
+        "augment-extensions/domain-rules/supabase/module.json",
+        "augment-extensions/domain-rules/supabase/rules/01-platform-architecture-and-scope.md",
+        "augment-extensions/domain-rules/supabase/rules/02-local-development-and-migrations.md",
+        "augment-extensions/domain-rules/supabase/rules/03-authentication-and-jwt-claims.md",
+        "augment-extensions/domain-rules/supabase/rules/04-data-api-grants-and-row-security.md",
+        "augment-extensions/domain-rules/supabase/rules/05-client-keys-and-runtime-boundaries.md",
+        "augment-extensions/domain-rules/supabase/rules/06-storage-access-and-signed-urls.md",
+        "augment-extensions/domain-rules/supabase/rules/07-realtime-authorization-and-delivery.md",
+        "augment-extensions/domain-rules/supabase/rules/08-edge-functions-and-secrets.md",
+        "augment-extensions/domain-rules/supabase/rules/09-testing-observability-and-compatibility.md",
+        "augment-extensions/domain-rules/supabase/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/supabase-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "openspec/changes/add-supabase-guidance-module/.openspec.yaml",
+        "openspec/changes/add-supabase-guidance-module/design.md",
+        "openspec/changes/add-supabase-guidance-module/proposal.md",
+        "openspec/changes/add-supabase-guidance-module/specs/domain-rules/supabase/spec.md",
+        "openspec/changes/add-supabase-guidance-module/specs/terminal-manager/spec.md",
+        "openspec/changes/add-supabase-guidance-module/tasks.md",
+        "openspec/specs/domain-rules/supabase/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -13345,7 +13484,8 @@
         "bd-mq37",
         "bd-au69",
         "bd-f4hl",
-        "bd-niqy"
+        "bd-niqy",
+        "bd-dn2m"
       ],
       "governedBy": [
         "terminal-manager",
@@ -13375,7 +13515,8 @@
         "coding-standards/haskell",
         "coding-standards/tensorflow",
         "coding-standards/ansible",
-        "coding-standards/matlab"
+        "coding-standards/matlab",
+        "domain-rules/supabase"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -13600,7 +13741,8 @@
         "bd-zrc1",
         "bd-vtpr",
         "bd-e7uq",
-        "bd-mq37"
+        "bd-mq37",
+        "bd-dn2m"
       ],
       "governedBy": [
         "terminal-manager",
@@ -13618,7 +13760,8 @@
         "coding-standards/scala",
         "coding-standards/svelte",
         "domain-rules/mongodb",
-        "coding-standards/haskell"
+        "coding-standards/haskell",
+        "domain-rules/supabase"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -13740,7 +13883,8 @@
         "bd-mq37",
         "bd-au69",
         "bd-f4hl",
-        "bd-niqy"
+        "bd-niqy",
+        "bd-dn2m"
       ],
       "governedBy": [
         "terminal-manager",
@@ -13780,7 +13924,8 @@
         "coding-standards/haskell",
         "coding-standards/tensorflow",
         "coding-standards/ansible",
-        "coding-standards/matlab"
+        "coding-standards/matlab",
+        "domain-rules/supabase"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -14868,7 +15013,8 @@
         "bd-6ie6",
         "bd-niqy",
         "bd-10ng",
-        "bd-78ln"
+        "bd-78ln",
+        "bd-dn2m"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -14960,11 +15106,14 @@
         "coding-standards/tensorflow",
         "coding-standards/ansible",
         "lifecycle-core-rule-repair",
-        "coding-standards/matlab"
+        "coding-standards/matlab",
+        "domain-rules/supabase"
       ],
       "rulesApplied": [
         "character-count-management.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -15657,7 +15806,8 @@
         "bd-6ie6",
         "bd-niqy",
         "bd-10ng",
-        "bd-78ln"
+        "bd-78ln",
+        "bd-dn2m"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -15741,10 +15891,14 @@
         "coding-standards/tensorflow",
         "coding-standards/ansible",
         "lifecycle-core-rule-repair",
-        "coding-standards/matlab"
+        "coding-standards/matlab",
+        "domain-rules/supabase"
       ],
       "rulesApplied": [
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -15814,7 +15968,8 @@
         "bd-zrc1",
         "bd-mq37",
         "bd-au69",
-        "bd-78ln"
+        "bd-78ln",
+        "bd-dn2m"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -15853,12 +16008,16 @@
         "domain-rules/seo",
         "coding-standards/scala",
         "coding-standards/haskell",
-        "coding-standards/tensorflow"
+        "coding-standards/tensorflow",
+        "domain-rules/supabase"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/visual-design/metadata.json": {
@@ -16643,7 +16802,8 @@
         "bd-au69",
         "bd-f4hl",
         "bd-niqy",
-        "bd-10ng"
+        "bd-10ng",
+        "bd-dn2m"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16689,7 +16849,8 @@
         "coding-standards/haskell",
         "coding-standards/tensorflow",
         "coding-standards/ansible",
-        "coding-standards/matlab"
+        "coding-standards/matlab",
+        "domain-rules/supabase"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -16759,7 +16920,8 @@
         "bd-au69",
         "bd-f4hl",
         "bd-niqy",
-        "bd-10ng"
+        "bd-10ng",
+        "bd-dn2m"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -16803,7 +16965,8 @@
         "coding-standards/haskell",
         "coding-standards/tensorflow",
         "coding-standards/ansible",
-        "coding-standards/matlab"
+        "coding-standards/matlab",
+        "domain-rules/supabase"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -17321,7 +17484,8 @@
         "bd-mq37",
         "bd-f4hl",
         "bd-niqy",
-        "bd-au69"
+        "bd-au69",
+        "bd-dn2m"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -17354,7 +17518,8 @@
         "coding-standards/haskell",
         "coding-standards/ansible",
         "coding-standards/matlab",
-        "coding-standards/tensorflow"
+        "coding-standards/tensorflow",
+        "domain-rules/supabase"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -36733,6 +36898,470 @@
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/CHANGELOG.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/README.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/VERSION": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/examples/README.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/examples/clients/client-boundaries.ts": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/examples/functions/edge-handler.ts": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/examples/migrations/notes-policies.sql": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/examples/review/production-readiness.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/examples/testing/policy-test-plan.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/metadata.json": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/module.json": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/rules/01-platform-architecture-and-scope.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/rules/02-local-development-and-migrations.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/rules/03-authentication-and-jwt-claims.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/rules/04-data-api-grants-and-row-security.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/rules/05-client-keys-and-runtime-boundaries.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/rules/06-storage-access-and-signed-urls.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/rules/07-realtime-authorization-and-delivery.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/rules/08-edge-functions-and-secrets.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/rules/09-testing-observability-and-compatibility.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/supabase/sources.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/supabase-module.integration.test.ts": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-supabase-guidance-module/.openspec.yaml": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-supabase-guidance-module/design.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-supabase-guidance-module/proposal.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-supabase-guidance-module/specs/domain-rules/supabase/spec.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-supabase-guidance-module/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-supabase-guidance-module/tasks.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/domain-rules/supabase/spec.md": {
+      "createdBy": "bd-dn2m",
+      "modifiedBy": [
+        "bd-dn2m"
+      ],
+      "governedBy": [
+        "domain-rules/supabase",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     }
   }

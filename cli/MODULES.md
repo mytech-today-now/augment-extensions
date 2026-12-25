@@ -1474,6 +1474,27 @@ augx link domain-rules/seo-sales-marketing
 augx link domain-rules/software-architecture
 ```
 
+### Supabase Guidance
+- **Module**: `domain-rules/supabase`
+- **Version**: 1.0.0
+- **Character Count**: ~45,061
+- **Description**: Project-agnostic guidance for Supabase platform architecture, authentication, authorization, Storage, Realtime, Edge Functions, and safe development workflows.
+- **Contents**:
+  - 01 platform architecture and scope
+  - 02 local development and migrations
+  - 03 authentication and jwt claims
+  - 04 data api grants and row security
+  - 05 client keys and runtime boundaries
+  - 06 storage access and signed urls
+  - 07 realtime authorization and delivery
+  - 08 edge functions and secrets
+  - 09 testing observability and compatibility
+
+**Usage**:
+```bash
+augx link domain-rules/supabase
+```
+
 ### WordPress Development Standards
 - **Module**: `domain-rules/wordpress`
 - **Version**: 1.0.0
@@ -1705,10 +1726,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 94
+- **Total Modules**: 95
 - **Coding Standards**: 52
-- **Domain Rules**: 32
+- **Domain Rules**: 33
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,888,509
+- **Total Character Count**: ~5,933,570

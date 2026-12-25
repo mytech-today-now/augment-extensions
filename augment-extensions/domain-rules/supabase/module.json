@@ -1,0 +1,63 @@
+{
+  "name": "supabase",
+  "version": "1.0.0",
+  "displayName": "Supabase Guidance",
+  "description": "Project-agnostic guidance for Supabase platform architecture, authentication, authorization, Storage, Realtime, Edge Functions, and safe development workflows.",
+  "type": "domain-rules",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "supabase",
+    "supabase guidance",
+    "supabase platform",
+    "supabase auth",
+    "supabase authentication",
+    "supabase authorization",
+    "supabase rls",
+    "supabase storage",
+    "supabase realtime",
+    "supabase edge functions",
+    "supabase functions",
+    "supabase migrations",
+    "supabase local development",
+    "supabase api keys",
+    "supabase jwt"
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "examples/README.md",
+    "examples/clients/client-boundaries.ts",
+    "examples/functions/edge-handler.ts",
+    "examples/migrations/notes-policies.sql",
+    "examples/review/production-readiness.md",
+    "examples/testing/policy-test-plan.md",
+    "metadata.json",
+    "module.json",
+    "rules/01-platform-architecture-and-scope.md",
+    "rules/02-local-development-and-migrations.md",
+    "rules/03-authentication-and-jwt-claims.md",
+    "rules/04-data-api-grants-and-row-security.md",
+    "rules/05-client-keys-and-runtime-boundaries.md",
+    "rules/06-storage-access-and-signed-urls.md",
+    "rules/07-realtime-authorization-and-delivery.md",
+    "rules/08-edge-functions-and-secrets.md",
+    "rules/09-testing-observability-and-compatibility.md",
+    "sources.md"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "augment": {
+    "characterCount": 45061,
+    "priority": "high",
+    "category": "domain-rules",
+    "autoLoad": false
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  }
+}

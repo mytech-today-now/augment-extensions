@@ -11735,6 +11735,51 @@
         "openspec/changes/archive/2026-12-24-add-flask-coding-standards/.openspec.yaml"
       ],
       "dependencies": []
+    },
+    "bd-z1hn": {
+      "title": "Add Elasticsearch domain rules module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/elasticsearch-module.integration.test.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/domain-rules/elasticsearch/CHANGELOG.md",
+        "augment-extensions/domain-rules/elasticsearch/README.md",
+        "augment-extensions/domain-rules/elasticsearch/VERSION",
+        "augment-extensions/domain-rules/elasticsearch/examples/README.md",
+        "augment-extensions/domain-rules/elasticsearch/examples/bulk-indexing.md",
+        "augment-extensions/domain-rules/elasticsearch/examples/mapping-and-query.md",
+        "augment-extensions/domain-rules/elasticsearch/examples/migration-review-checklist.md",
+        "augment-extensions/domain-rules/elasticsearch/examples/optional-vector-hybrid-search.md",
+        "augment-extensions/domain-rules/elasticsearch/metadata.json",
+        "augment-extensions/domain-rules/elasticsearch/module.json",
+        "augment-extensions/domain-rules/elasticsearch/rules/01-product-version-and-document-modeling.md",
+        "augment-extensions/domain-rules/elasticsearch/rules/02-text-analysis-and-mapping-evolution.md",
+        "augment-extensions/domain-rules/elasticsearch/rules/03-indices-aliases-and-lifecycle.md",
+        "augment-extensions/domain-rules/elasticsearch/rules/04-query-design-and-pagination.md",
+        "augment-extensions/domain-rules/elasticsearch/rules/05-indexing-bulk-and-concurrency.md",
+        "augment-extensions/domain-rules/elasticsearch/rules/06-shards-topology-and-capacity.md",
+        "augment-extensions/domain-rules/elasticsearch/rules/07-security-and-client-lifecycle.md",
+        "augment-extensions/domain-rules/elasticsearch/rules/08-reindex-migrations-and-upgrades.md",
+        "augment-extensions/domain-rules/elasticsearch/rules/09-snapshots-monitoring-and-testing.md",
+        "augment-extensions/domain-rules/elasticsearch/rules/10-optional-vector-and-hybrid-search.md",
+        "augment-extensions/domain-rules/elasticsearch/sources.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -13832,7 +13877,8 @@
         "bd-zrc1",
         "bd-vtpr",
         "bd-e7uq",
-        "bd-mq37"
+        "bd-mq37",
+        "bd-z1hn"
       ],
       "governedBy": [
         "terminal-manager",
@@ -13974,7 +14020,8 @@
         "bd-f4hl",
         "bd-niqy",
         "bd-yz29",
-        "bd-8rnl"
+        "bd-8rnl",
+        "bd-z1hn"
       ],
       "governedBy": [
         "terminal-manager",
@@ -15104,7 +15151,8 @@
         "bd-78ln",
         "bd-x7j8",
         "bd-yz29",
-        "bd-8rnl"
+        "bd-8rnl",
+        "bd-z1hn"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -15897,7 +15945,8 @@
         "bd-10ng",
         "bd-78ln",
         "bd-yz29",
-        "bd-8rnl"
+        "bd-8rnl",
+        "bd-z1hn"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16058,7 +16107,8 @@
         "bd-au69",
         "bd-78ln",
         "bd-yz29",
-        "bd-8rnl"
+        "bd-8rnl",
+        "bd-z1hn"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -16891,7 +16941,8 @@
         "bd-niqy",
         "bd-10ng",
         "bd-yz29",
-        "bd-8rnl"
+        "bd-8rnl",
+        "bd-z1hn"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17007,7 +17058,8 @@
         "bd-niqy",
         "bd-10ng",
         "bd-yz29",
-        "bd-8rnl"
+        "bd-8rnl",
+        "bd-z1hn"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -17567,7 +17619,8 @@
         "bd-mq37",
         "bd-f4hl",
         "bd-niqy",
-        "bd-au69"
+        "bd-au69",
+        "bd-z1hn"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -25330,7 +25383,8 @@
         "bd-o0bm",
         "bd-m5xj",
         "bd-zrc1",
-        "bd-mq37"
+        "bd-mq37",
+        "bd-z1hn"
       ],
       "governedBy": [
         "coding-standards/ruby",
@@ -37709,6 +37763,224 @@
         "character-count-management.md",
         "no-em-dash.md",
         "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/elasticsearch-module.integration.test.ts": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/CHANGELOG.md": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/README.md": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/VERSION": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/examples/README.md": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/examples/bulk-indexing.md": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/examples/mapping-and-query.md": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/examples/migration-review-checklist.md": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/examples/optional-vector-hybrid-search.md": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/metadata.json": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/module.json": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/rules/01-product-version-and-document-modeling.md": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/rules/02-text-analysis-and-mapping-evolution.md": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/rules/03-indices-aliases-and-lifecycle.md": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/rules/04-query-design-and-pagination.md": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/rules/05-indexing-bulk-and-concurrency.md": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/rules/06-shards-topology-and-capacity.md": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/rules/07-security-and-client-lifecycle.md": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/rules/08-reindex-migrations-and-upgrades.md": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/rules/09-snapshots-monitoring-and-testing.md": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/rules/10-optional-vector-and-hybrid-search.md": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/domain-rules/elasticsearch/sources.md": {
+      "createdBy": "bd-z1hn",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
       ]
     }
   }

@@ -21,6 +21,7 @@ const kubernetesId = 'domain-rules/kubernetes';
 const postgresqlId = 'domain-rules/postgresql';
 const redisId = 'domain-rules/redis';
 const mongodbId = 'domain-rules/mongodb';
+const elasticsearchId = 'domain-rules/elasticsearch';
 const seoId = 'domain-rules/seo';
 const pythonId = 'coding-standards/python';
 const pythonMlAiId = 'coding-standards/python-ml-ai';
@@ -48,7 +49,7 @@ const qsharpId = 'coding-standards/q';
 const haskellId = 'coding-standards/haskell';
 const tensorflowId = 'coding-standards/tensorflow';
 const matlabId = 'coding-standards/matlab';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, elasticsearchId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, flutterId, svelteId, scalaId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -198,6 +199,18 @@ async function verify(consumer, packageRoot) {
     assert(!broadDatabase.includes(`Module: ${mongodbId}`), 'Broad database search unexpectedly matched MongoDB guidance');
     assert(!command(['search', 'unlisted-mongodb-alias']).stdout.includes(`Module: ${mongodbId}`));
   });
+  check('Elasticsearch aliases resolve once and remain distinct from broad database guidance', () => {
+    for (const query of ['Elasticsearch', 'ELASTICSEARCH', 'Elastic Search', 'elasticsearch server', 'elasticsearch query dsl', elasticsearchId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${elasticsearchId}`), `Packaged Elasticsearch search missed ${query}`);
+      assert.strictEqual(result.split(`Module: ${elasticsearchId}`).length - 1, 1, `Packaged Elasticsearch search duplicated ${query}`);
+      assert(!result.includes(`Module: domain-rules/database`), `Elasticsearch search unexpectedly merged broad database guidance for ${query}`);
+    }
+    const broadDatabase = command(['search', 'database']).stdout;
+    assert(broadDatabase.includes('Module: domain-rules/database'));
+    assert(!broadDatabase.includes(`Module: ${elasticsearchId}`), 'Broad database search unexpectedly matched Elasticsearch guidance');
+    assert(!command(['search', 'unlisted-elasticsearch-alias']).stdout.includes(`Module: ${elasticsearchId}`));
+  });
   check('NestJS aliases resolve once and remain distinct from Node.js and Next.js', () => {
     for (const query of ['NestJS', 'Nest.js', 'nest-js', 'nestjs-standards', nestjsId]) {
       const result = command(['search', query]).stdout;
@@ -259,6 +272,38 @@ async function verify(consumer, packageRoot) {
   const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
   const { filterModulesForGui, getGuiModuleAssets } = require(path.join(packageRoot, 'cli/dist/commands/gui-module-manager.js'));
   const { discoverModules } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+  const elasticsearchModule = discoverModules().find(module => module.fullName === elasticsearchId);
+  check('installed Elasticsearch metadata, inventory, sources, static examples, GUI assets, and validation survive packaging', () => {
+    assert(elasticsearchModule, 'Packaged Elasticsearch domain rules module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(elasticsearchModule.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(elasticsearchModule.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'elasticsearch');
+    assert.strictEqual(manifest.displayName, 'Elasticsearch Guidance');
+    assert.strictEqual(manifest.type, 'domain-rules');
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(metadata.compatibility, manifest.compatibility);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(elasticsearchModule.path).sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(elasticsearchModule.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(elasticsearchModule.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    for (const file of manifest.files) assert(fs.statSync(path.join(elasticsearchModule.path, file)).isFile(), `Unshipped Elasticsearch file: ${file}`);
+    assert.deepStrictEqual(manifest.guiAssets, ['sources.md']);
+    assert.deepStrictEqual(metadata.guiAssets, manifest.guiAssets);
+    const assets = getGuiModuleAssets(elasticsearchModule).slice().sort();
+    const declaredAssets = manifest.files.filter(file => file === 'README.md' || /^(rules|examples)\//.test(file) || manifest.guiAssets.includes(file)).sort();
+    assert.deepStrictEqual(assets, declaredAssets);
+    assert(command(['validate', elasticsearchId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', elasticsearchId, 'README.md', '--format', 'text']).stdout.includes('# Elasticsearch Guidance'));
+    assert(command(['show', elasticsearchId, 'rules/04-query-design-and-pagination.md', '--format', 'text']).stdout.includes('# Query design and pagination'));
+    assert(command(['show', elasticsearchId, 'examples/mapping-and-query.md', '--format', 'text']).stdout.includes('# Mapping and query example'));
+    assert(command(['show', elasticsearchId, 'sources.md', '--format', 'text']).stdout.includes('https://www.elastic.co/docs/release-notes/elasticsearch'));
+    const browsable = filterModulesForGui(discoverModules());
+    assert.strictEqual(browsable.filter(module => module.fullName === elasticsearchId).length, 1);
+  });
   const matlabModule = discoverModules().find(module => module.fullName === matlabId);
   check('installed MATLAB metadata, inventory, static assets, search separation, and validation survive packaging', () => {
     assert(matlabModule, 'Packaged MATLAB coding standards module was not discovered');

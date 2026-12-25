@@ -29,7 +29,7 @@ Four module categories exist:
   `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`,
   `coding-standards/swift`, `coding-standards/tensorflow`, `coding-standards/terraform`, `coding-standards/typescript`,
   `coding-standards/vue`.
-- **domain-rules (32)** - Subject-matter guidance, including design palettes, platform domains, security, marketing, sales, pricing, SEO, and visual design.
+- **domain-rules (33)** - Subject-matter guidance, including design palettes, platform domains, security, marketing, sales, pricing, SEO, and visual design.
   Modules in alphabetical order: `domain-rules/ai-development`, `domain-rules/api-design`, `domain-rules/database`,
   `domain-rules/design/color/themes/catppuccin-latte`, `domain-rules/design/color/themes/catppuccin-mocha`,
   `domain-rules/design/color/themes/dracula`, `domain-rules/design/color/themes/gruvbox-dark`,
@@ -37,7 +37,8 @@ Four module categories exist:
   `domain-rules/design/color/themes/monokai`, `domain-rules/design/color/themes/nord`,
   `domain-rules/design/color/themes/one-dark`, `domain-rules/design/color/themes/one-light`,
   `domain-rules/design/color/themes/solarized-dark`, `domain-rules/design/color/themes/solarized-light`,
-  `domain-rules/design/color/themes/tokyo-night`, `domain-rules/docker`, `domain-rules/kubernetes`,
+  `domain-rules/design/color/themes/tokyo-night`, `domain-rules/docker`, `domain-rules/elasticsearch`,
+  `domain-rules/kubernetes`,
   `domain-rules/marketing`, `domain-rules/mcp`, `domain-rules/mongodb`, `domain-rules/postgresql`,
   `domain-rules/pricing`, `domain-rules/redis`, `domain-rules/sales`, `domain-rules/security`, `domain-rules/seo`,
   `domain-rules/seo-sales-marketing`, `domain-rules/software-architecture`, `domain-rules/wordpress`,
@@ -1622,7 +1623,7 @@ augment-extensions/
 
 ## Module Catalog
 
-This inventory covers all 95 module manifests maintained in this repository: 53 coding standards, 32 domain rules, 6 workflows, and 4 example modules.
+This inventory covers all 97 module manifests maintained in this repository: 54 coding standards, 33 domain rules, 6 workflows, and 4 example modules.
 Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
 
 ### Coding Standards (54)
@@ -1682,7 +1683,7 @@ Each entry includes its manifest summary, rule headings where present, and a lin
 - [TypeScript Standards](augment-extensions/coding-standards/typescript/README.md) (<code>coding-standards/typescript</code>): Project-agnostic TypeScript guidance for type semantics, runtime boundaries, compiler configuration, APIs, and testing. Rule topics: TypeScript Functions, Objects, Classes, and Module Boundaries; Errors and Asynchronous Control Flow; TypeScript Features by Compiler Version; TypeScript Workspaces and Project Boundaries; TypeScript Naming Conventions; Runtime Boundaries, Security, and Performance; Testing TypeScript Contracts and Runtime Behavior; TypeScript Compiler, Modules, and Package Tooling; TypeScript Type System and API Patterns.
 - [Vue Coding Standards](augment-extensions/coding-standards/vue/README.md) (<code>coding-standards/vue</code>): Project-agnostic Vue framework guidance for SFCs, state tracking, component contracts, accessibility, security, rendering, and testing. Rule topics: Project baselines and SFC boundaries; Component contracts; Reactivity and lifecycle; State, routing, and async flows; Accessibility and interaction; Security boundaries; Performance, SSR, and hydration; Testing and maintenance.
 
-### Domain Rules and Visual Design (32)
+### Domain Rules and Visual Design (33)
 
 - [AI Development](augment-extensions/domain-rules/ai-development/README.md) (<code>domain-rules/ai-development</code>): Cross-language RAG and Hugging Face model guidance for embeddings, tuning, inference, evaluation, and safe AI systems. Rule topics: Data Loading and Chunking; Embeddings and Indexes; Retrieval, Prompting, and Grounded Generation; Hugging Face Ecosystem; Fine-Tuning and Adaptation; Inference, Serving, and Evaluation; Security, Privacy, and Reliability; Project Organization, Testing, and Observability.
 - [API Design Guidelines](augment-extensions/domain-rules/api-design/README.md) (<code>domain-rules/api-design</code>): Comprehensive API design guidelines including REST, GraphQL, versioning, and best practices. Rule topics: API Authentication & Authorization; API Documentation; API Error Handling; GraphQL API Design; RESTful API Design; API Versioning.
@@ -1701,6 +1702,7 @@ Each entry includes its manifest summary, rule headings where present, and a lin
 - [Solarized Light Theme](augment-extensions/domain-rules/design/color/themes/solarized-light/README.md) (<code>domain-rules/design/color/themes/solarized-light</code>): Light theme with warm tones based on the Solarized color palette.
 - [Tokyo Night Theme](augment-extensions/domain-rules/design/color/themes/tokyo-night/README.md) (<code>domain-rules/design/color/themes/tokyo-night</code>): Dark theme inspired by Tokyo's neon-lit nights.
 - [Docker and Compose Guidance](augment-extensions/domain-rules/docker/README.md) (<code>domain-rules/docker</code>): Project-agnostic guidance for Dockerfiles, image builds, runtime security, process lifecycle, and Docker Compose, scoped to the consuming project's configured versions and platform. Rule topics: Baselines and Dockerfiles; Build Context, Cache, and Reproducibility; Image Trust and Build Security; Process, Runtime, and Health; Compose Configuration and State; Validation and Operations.
+- [Elasticsearch Guidance](augment-extensions/domain-rules/elasticsearch/README.md) (<code>domain-rules/elasticsearch</code>): Project-agnostic Elasticsearch guidance for document modeling, text analysis, mappings, indices, data streams, Query DSL, indexing, security, migrations, reliability, and operations. Rule topics: Product, version, and document modeling; Text analysis and mapping evolution; Indices, aliases, and lifecycle; Query design and pagination; Indexing, bulk operations, and concurrency; Shards, topology, and capacity; Security and client lifecycle; Reindexing, migrations, and upgrades; Snapshots, monitoring, and testing; Optional vector and hybrid search.
 - [Kubernetes Guidance](augment-extensions/domain-rules/kubernetes/README.md) (<code>domain-rules/kubernetes</code>): Project-agnostic guidance for Kubernetes APIs, workloads, networking, security, storage, validation, and operations, scoped to the consuming project's cluster versions and policies. Rule topics: API and Manifest Baselines; Workload Controllers and Rollouts; Health, Resources, and Disruptions; Scheduling and Scaling; Services and Networking; Identity, Configuration, and Secrets; Workload Security and Image Trust; Storage; Validation, Observability, and Operations.
 - [Marketing Standards](augment-extensions/domain-rules/marketing/README.md) (<code>domain-rules/marketing</code>): Marketing-only guidance for brand, discovery, content, social, email, paid media, conversion optimization, measurement, and compliance. Sales guidance is out of scope. Rule topics: Universal Marketing Standards; Brand Voice and Positioning; SEO and Content Discovery; Content Marketing; Social Media Marketing; Email Marketing; Paid Media and PPC; Conversion Optimization; Analytics and Measurement; Legal Compliance and Ethics; Asset and Campaign Management.
 - [Model Context Protocol (MCP) Guidelines](augment-extensions/domain-rules/mcp/README.md) (<code>domain-rules/mcp</code>): Comprehensive guidelines for designing and implementing Model Context Protocol systems including token-based, state-based, vector-based, hybrid, graph-augmented, and compressed MCP. Rule topics: Compressed MCP Guidelines; MCP Configuration System; Graph-Augmented MCP Guidelines; Hybrid MCP Guidelines; State-Based MCP Guidelines; MCP Testing and Validation; Token-Based MCP Guidelines; Universal MCP Rules; Vector-Based MCP Guidelines.

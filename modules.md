@@ -1221,6 +1221,26 @@ augx gui
 
 See the [Docker and Compose guide](augment-extensions/domain-rules/docker/README.md) for supported version boundaries and example prerequisites.
 
+### Elasticsearch Guidance
+- **Module**: `domain-rules/elasticsearch`
+- **Version**: 1.0.0
+- **Character Count**: ~59,145
+- **Description**: Project-agnostic Elasticsearch guidance for document modeling, text analysis, mappings, indices, data streams, Query DSL, indexing, security, migrations, reliability, and operations.
+- **Contents**:
+  - Ten focused rules for version and product boundaries, document models, analysis, mapping changes, index lifecycle, queries, pagination, writes, shards, security, migrations, recovery, and monitoring
+  - Static REST API and migration review examples, including explicitly optional vector and hybrid search
+  - Official Elastic source list checked 2026-12-25 with dated version context and compatibility limits
+
+**Usage**:
+```bash
+augx search Elasticsearch
+augx show domain-rules/elasticsearch
+augx link domain-rules/elasticsearch
+augx gui
+```
+
+See the [Elasticsearch guidance](augment-extensions/domain-rules/elasticsearch/README.md) for scope, examples, and source update policy.
+
 ### Kubernetes Guidance
 - **Module**: `domain-rules/kubernetes`
 - **Version**: 1.0.0
@@ -1729,11 +1749,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 96
+- **Total Modules**: 97
 - **Coding Standards**: 54
-- **Domain Rules**: 32
+- **Domain Rules**: 33
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 6
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~5,888,509
+- **Total Character Count**: ~7,836,598

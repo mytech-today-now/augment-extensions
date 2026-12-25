@@ -1,0 +1,69 @@
+{
+  "version": "1.0.0",
+  "name": "elasticsearch",
+  "displayName": "Elasticsearch Guidance",
+  "description": "Project-agnostic Elasticsearch guidance for document modeling, search, indexing, security, migrations, reliability, and operations.",
+  "type": "domain-rules",
+  "tags": [
+    "elasticsearch",
+    "elastic search",
+    "elasticsearch server",
+    "elasticsearch guidance",
+    "elasticsearch query dsl",
+    "elasticsearch mappings",
+    "elasticsearch analyzers",
+    "elasticsearch data streams",
+    "elasticsearch index lifecycle",
+    "elasticsearch bulk api",
+    "elasticsearch security",
+    "elasticsearch vector search",
+    "elasticsearch hybrid search",
+    "search engine",
+    "distributed search",
+    "lucene"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0",
+    "consumerBaselinePolicy": "This module sets no universal Elasticsearch version, distribution, client, provider, license, or topology. Follow the consuming project's support matrix and verify version-sensitive behavior against matching official documentation.",
+    "documentationContext": "Elastic Docs' current Elasticsearch reference was on the 9.6 documentation line on 2026-12-25. Legacy reference pages cover 8.19 and earlier and are no longer updated. This dated research context is not a consumer compatibility promise.",
+    "exampleBaseline": "Static REST API examples follow the Elasticsearch documentation reviewed for the 9.6 line. Review every request against the target product, exact server version, enabled features, and deployment before using it.",
+    "documentationChecked": "2026-12-25"
+  },
+  "characterCount": 59145,
+  "lastUpdated": "2026-12-25",
+  "guiAssets": [
+    "sources.md"
+  ],
+  "files": {
+    "rules": [
+      "01-product-version-and-document-modeling.md",
+      "02-text-analysis-and-mapping-evolution.md",
+      "03-indices-aliases-and-lifecycle.md",
+      "04-query-design-and-pagination.md",
+      "05-indexing-bulk-and-concurrency.md",
+      "06-shards-topology-and-capacity.md",
+      "07-security-and-client-lifecycle.md",
+      "08-reindex-migrations-and-upgrades.md",
+      "09-snapshots-monitoring-and-testing.md",
+      "10-optional-vector-and-hybrid-search.md"
+    ],
+    "examples": [
+      "README.md",
+      "bulk-indexing.md",
+      "mapping-and-query.md",
+      "migration-review-checklist.md",
+      "optional-vector-hybrid-search.md"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "module.json",
+      "metadata.json"
+    ]
+  }
+}

@@ -210,6 +210,30 @@ describe('validateProjectAgnostic', () => {
     );
   });
 
+  it('allows exact official Elastic documentation hosts but still warns about unknown and lookalike URLs', () => {
+    withModuleFixture(
+      {
+        'docs/sources.md': [
+          'https://www.elastic.co/docs/reference/elasticsearch',
+          'https://elastic.co/docs/reference/elasticsearch',
+          'https://unrecognized.example/project/'
+        ].join('\n'),
+        'docs/lookalike.md': 'https://www.elastic.co.attacker.example/project/'
+      },
+      modulePath => {
+        const result = validateProjectAgnostic(modulePath);
+
+        expect(result.valid).toBe(true);
+        expect(result.errors).toEqual([]);
+        expect(result.warnings).toHaveLength(2);
+        expect(result.warnings).toEqual(expect.arrayContaining([
+          'Potential project-specific URL in sources.md: https://unrecognized.example',
+          'Potential project-specific URL in lookalike.md: https://www.elastic.co.attacker.example'
+        ]));
+      }
+    );
+  });
+
   it('allows exact official Vue and W3C documentation hosts but still warns about unknown and lookalike URLs', () => {
     withModuleFixture(
       {

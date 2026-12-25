@@ -1249,6 +1249,28 @@ augx link domain-rules/design/color/themes/tokyo-night
 augx link domain-rules/docker
 ```
 
+### Elasticsearch Guidance
+- **Module**: `domain-rules/elasticsearch`
+- **Version**: 1.0.0
+- **Character Count**: ~59,145
+- **Description**: Project-agnostic Elasticsearch guidance for document modeling, search, indexing, security, migrations, reliability, and operations.
+- **Contents**:
+  - 01 product version and document modeling
+  - 02 text analysis and mapping evolution
+  - 03 indices aliases and lifecycle
+  - 04 query design and pagination
+  - 05 indexing bulk and concurrency
+  - 06 shards topology and capacity
+  - 07 security and client lifecycle
+  - 08 reindex migrations and upgrades
+  - 09 snapshots monitoring and testing
+  - 10 optional vector and hybrid search
+
+**Usage**:
+```bash
+augx link domain-rules/elasticsearch
+```
+
 ### Kubernetes Guidance
 - **Module**: `domain-rules/kubernetes`
 - **Version**: 1.0.0
@@ -1745,10 +1767,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 96
+- **Total Modules**: 97
 - **Coding Standards**: 54
-- **Domain Rules**: 32
+- **Domain Rules**: 33
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~5,971,892
+- **Total Character Count**: ~6,031,037

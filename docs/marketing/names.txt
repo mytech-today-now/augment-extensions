@@ -1,0 +1,57 @@
+Coding Standards
+angular	lean
+ansible	lua
+assembly	matlab
+aws	nestjs
+azure	nextjs
+bash	nodejs
+c	perl
+cordova	php
+cpp	playwright
+csharp	powershell
+css	python
+dart	python-ml-ai
+django	q
+flask	r
+flutter	rails
+fortran	react
+fsharp	ruby
+go	rust
+google-cloud	scala
+graphql	spring
+haskell	sql
+html	svelte
+html-css-js	swift
+java	tensorflow
+jenkins	terraform
+jest	typescript
+js	vue
+kotlin
+
+Domain Rules
+ai-development	one-dark
+api-design	one-light
+catppuccin-latte	postgresql
+catppuccin-mocha	pricing
+database	redis
+docker	sales
+dracula	security
+elasticsearch	seo
+gruvbox-dark	seo-sales-marketing
+gruvbox-light	software-architecture
+high-contrast	solarized-dark
+kubernetes	solarized-light
+marketing	tokyo-night
+mcp	visual-design
+mongodb	wordpress
+monokai	wordpress-plugin
+nord
+
+Workflows
+adr-support	database
+agent-engineering	decision-layer
+cross-platform	wordpress-plugin
+
+Examples
+design-patterns	rest-api-plugin
+gutenberg-block-plugin	woocommerce-extension

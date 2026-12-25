@@ -12032,6 +12032,23 @@
       ],
       "dependencies": [],
       "lastUpdated": "2026-12-25T19:54:00Z"
+    },
+    "bd-r547": {
+      "title": "Create categorized two-column marketing module names file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "docs/marketing/names.txt"
+      ],
+      "dependencies": [],
+      "lastUpdated": "2026-12-25T20:31:23Z"
     }
   },
   "rules": {

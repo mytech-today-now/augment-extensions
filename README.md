@@ -20,18 +20,20 @@ MIT licensed · Install with npm · Add modules as your project grows.
 
 See the [cross-platform distribution guide](augment-extensions/workflows/cross-platform/README.md) for target paths and usage details.
 
-## Module library
+## Browse the module library.
 
-Browse **98 versioned modules** across four categories. Each module keeps its guidance, examples, and scope together.
+Four categories cover language and framework standards, domain guidance, repeatable workflows, and worked examples. Open any module README for its full scope and contents.
 
-| Category | Modules | Includes |
+[Browse the source on GitHub](https://github.com/mytech-today-now/augment-extensions/tree/main/augment-extensions) · [Browse the complete module catalog](#module-catalog) · [Filter by module name or identifier](https://mytech.today/tools/augx.html#module-catalog)
+
+| Category | Modules | Description |
 | --- | ---: | --- |
-| [Coding standards](#coding-standards) | 55 | Language, framework, platform, and development-tool guidance |
-| [Domain rules](#domain-rules) | 33 | Security, data, architecture, design, marketing, SEO, sales, and platform topics |
-| [Workflows](#workflows) | 6 | Repeatable development processes and integrations |
-| [Examples](#examples) | 4 | Design patterns, REST APIs, Gutenberg, and WooCommerce |
+| [Coding standards](#coding-standards) | 55 | Practical guidance for languages, frameworks, platforms, and development tools. |
+| [Domain rules and visual design](#domain-rules) | 33 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms. |
+| [Workflows](#workflows) | 6 | Step-by-step processes and integrations for recurring development and team tasks. |
+| [Examples](#examples) | 4 | Reusable project examples that show how patterns and integrations can fit together. |
 
-[Browse the complete module catalog](#module-catalog) or [explore the searchable catalog on the marketing page](https://mytech.today/tools/augx.html#module-catalog).
+Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a plain-text list.
 
 ## Start with one module
 
@@ -50,7 +52,7 @@ Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#c
 ## Table of Contents
 
 - [How it works](#how-it-works)
-- [Module library](#module-library)
+- [Browse the module library](#browse-the-module-library)
 - [Start with one module](#start-with-one-module)
 - [Why This Exists](#why-this-exists)
 - [Quickstart](#quickstart)
@@ -294,7 +296,7 @@ Link only the modules you need. Run `augx gui` to browse modules, inspect their 
 
 The npm package [3.10.9](https://www.npmjs.com/package/@mytechtoday/augment-extensions/v/3.10.9) was published from source commit [21362bf](https://github.com/mytech-today-now/augment-extensions/commit/21362bf91f4e27310d2f16bdc7d2e254b7ddeb50). The following items are repository documentation updates after that package source; they are not shipped in the npm package.
 
-- Refactor this README overview to follow the marketing page's product story, supported tools, Discover / Select / Distribute workflow, module library, and install path. Keep the full module catalog and technical references below.
+- Refactor the README overview and module library summary to follow the marketing page's product story, supported tools, category descriptions, search link, and install path. Add an alphabetized, two-column plain-text module names list; keep the full module catalog and technical references below.
 
 The main-branch workflow compares the latest stable GitHub Release source with npm's latest published `gitHead`, then plans one validated release candidate for the full unreleased main range. Documentation-only and report-only commits in that range are included. Each release includes the validated package archive, SHA-256 checksum, and source provenance. npm registry publication remains manual. See [GitHub Release Automation](docs/GITHUB_RELEASE_AUTOMATION.md) and the [npm publishing guide](docs/NPM_PUBLISHING.md).
 

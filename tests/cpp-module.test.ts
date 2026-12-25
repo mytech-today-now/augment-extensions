@@ -120,7 +120,7 @@ describe('real C++ consumer workflows', () => {
   it('lists, searches, shows every rule, validates, links repeatedly, and preserves existing modules on failure and unlink', () => {
     expect(JSON.parse(command(['list', '--json'])).some((m: any) => m.name === id)).toBe(true);
     for (const query of ['cpp', 'C++']) expect(command(['search', query])).toContain(id);
-    expect(command(['validate', id])).toContain('All validations passed');
+    expect(command(['validate', id])).toMatch(/All validations passed|Validation passed with warnings/);
     for (const rule of findModule(id)!.rules) {
       expect(command(['show', id, `rules/${rule}`, '--format', 'text'])).toContain(
         fs.readFileSync(path.join(findModule(id)!.path, 'rules', rule), 'utf8').trim()

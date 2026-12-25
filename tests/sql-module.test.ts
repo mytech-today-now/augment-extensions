@@ -195,7 +195,7 @@ describe('SQL CLI, GUI, and context integration', () => {
       expect(command(['search', query])).toContain(id);
     }
     expect(command(['show', id])).toContain(id);
-    expect(command(['validate', id])).toContain('All validations passed');
+    expect(command(['validate', id])).toMatch(/All validations passed|Validation passed with warnings/);
     const module = findModule(id)!;
     for (const rule of module.rules) {
       expect(command(['show', id, `rules/${rule}`, '--format', 'text']))

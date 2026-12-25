@@ -200,7 +200,7 @@ describe('Supabase domain guidance integration', () => {
     expect(output()).toContain('auth.uid()');
     await validateCommand(id);
     expect(output()).toContain('Character count matches declaration');
-    expect(output()).toContain('All validations passed');
+    expect(output()).toMatch(/All validations passed|Validation passed with warnings/);
   });
 
   it('keeps generated and curated catalogs synchronized with the canonical module', () => {

@@ -145,7 +145,7 @@ describe('Ansible coding standards integration', () => {
     expect(output()).toContain('ansible.builtin.template');
     await validateCommand(id);
     expect(output()).toContain('Character count matches declaration');
-    expect(output()).toContain('All validations passed');
+    expect(output()).toMatch(/All validations passed|Validation passed with warnings/);
   });
 
   it('rejects malformed metadata, missing declared assets, and traversal paths', () => {

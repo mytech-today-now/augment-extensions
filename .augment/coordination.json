@@ -12192,7 +12192,7 @@
     },
     "bd-ulqt": {
       "title": "Prepare Augment Extensions 3.10.10 patch and merge eligible branch",
-      "status": "closed",
+      "status": "in_progress",
       "relatedSpecs": [
         "domain-rules/supabase"
       ],
@@ -12246,7 +12246,11 @@
         "openspec/specs/terminal-manager/spec.md",
         "package-lock.json",
         "package.json",
-        "scripts/verify-gui-package.cjs"
+        "scripts/verify-gui-package.cjs",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules"
       ]
     }
   },
@@ -13894,7 +13898,8 @@
         "bd-zhgt",
         "bd-5zpr",
         "bd-km1j",
-        "bd-min2"
+        "bd-min2",
+        "bd-ulqt"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -13919,7 +13924,8 @@
         "bd-zhgt",
         "bd-5zpr",
         "bd-km1j",
-        "bd-min2"
+        "bd-min2",
+        "bd-ulqt"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -13943,7 +13949,8 @@
         "bd-zhgt",
         "bd-5zpr",
         "bd-km1j",
-        "bd-min2"
+        "bd-min2",
+        "bd-ulqt"
       ],
       "governedBy": [
         "augment-extensions/spec",
@@ -13967,7 +13974,8 @@
         "bd-zhgt",
         "bd-5zpr",
         "bd-km1j",
-        "bd-min2"
+        "bd-min2",
+        "bd-ulqt"
       ],
       "governedBy": [
         "augment-extensions/spec",

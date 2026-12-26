@@ -357,138 +357,23 @@
         <div class="section-heading catalog-heading">
           <div>
             <h2 id="catalog-title">Browse the module library.</h2>
-            <p>Four categories cover language and framework standards, domain guidance, repeatable workflows, and worked examples. Open any module README for its full scope and contents.</p>
+            <p>Browse repository-maintained modules by category. Every entry links to its module README and reflects the catalog current when this page loads.</p>
           </div>
           <a class="text-link" href="https://github.com/mytech-today-now/augment-extensions/tree/main/augment-extensions" target="_blank" rel="noopener">Browse the source on GitHub</a>
         </div>
         <div class="catalog-toolbar">
           <div class="search-field">
             <label for="module-search">Filter by module name or identifier</label>
-            <input id="module-search" type="search" placeholder="Try TypeScript, security, or workflows" autocomplete="off" aria-controls="module-categories">
+            <input id="module-search" type="search" placeholder="Try TypeScript, security, or workflows" autocomplete="off" aria-controls="module-categories" disabled>
           </div>
-          <p class="catalog-status" id="catalog-status" aria-live="polite">Showing all modules</p>
+          <p class="catalog-status" id="catalog-status" aria-live="polite">Loading the current repository catalog…</p>
         </div>
-        <div id="module-categories">
-          <section class="category" data-category="coding-standards" aria-labelledby="coding-title">
-            <div class="category-head"><h3 id="coding-title">Coding standards</h3><span class="category-count">55 modules</span></div>
-            <p class="category-description">Practical guidance for languages, frameworks, platforms, and development tools.</p>
-            <ul class="module-list">
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/angular/README.md" target="_blank" rel="noopener" title="Version-aware Angular application guidance for components, templates, dependency injection, state, forms, HTTP, security, accessibility, testing, and rendering."><span class="module-name">Angular Coding Standards</span><code class="module-id">coding-standards/angular</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/ansible/README.md" target="_blank" rel="noopener" title="Project-agnostic Ansible automation guidance for playbooks, roles, variables, safe execution, secrets, validation, and maintenance."><span class="module-name">Ansible Coding Standards</span><code class="module-id">coding-standards/ansible</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/assembly/README.md" target="_blank" rel="noopener" title="Project-agnostic low-level guidance with scoped x86-64 NASM, Linux ELF64, and System V AMD64 ABI examples."><span class="module-name">Assembly Coding Standards</span><code class="module-id">coding-standards/assembly</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/aws/README.md" target="_blank" rel="noopener" title="Cross-language AWS guidance for identity, SDK usage, data protection, resilience, infrastructure changes, operations, and cost."><span class="module-name">AWS Coding Standards</span><code class="module-id">coding-standards/aws</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/azure/README.md" target="_blank" rel="noopener" title="Cross-language Azure guidance for Microsoft Entra identity, Azure RBAC, SDK reliability, data and network protection, resilience, infrastructure changes, observability, and cost."><span class="module-name">Azure Coding Standards</span><code class="module-id">coding-standards/azure</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/bash/README.md" target="_blank" rel="noopener" title="Comprehensive Bash coding standards for professional, maintainable, and secure Bash scripts across automation, CI/CD, CLI tools, configuration, data processing, system administration, and cross-platform development."><span class="module-name">Bash Coding Standards</span><code class="module-id">coding-standards/bash</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/c/README.md" target="_blank" rel="noopener" title="Comprehensive C programming language coding standards for systems programming, embedded systems, kernel development, device drivers, real-time systems, networking, and legacy code maintenance"><span class="module-name">C Coding Standards</span><code class="module-id">coding-standards/c</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/cordova/README.md" target="_blank" rel="noopener" title="Project-agnostic Apache Cordova guidance for project structure, platform builds, the WebView bridge, plugins, security, testing, accessibility, and release delivery."><span class="module-name">Apache Cordova Coding Standards</span><code class="module-id">coding-standards/cordova</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/cpp/README.md" target="_blank" rel="noopener" title="Version-aware C++ guidance for ownership, APIs, errors, standard-library use, templates, concurrency, builds, testing, security, and performance, with runnable C++17 examples."><span class="module-name">C++ Coding Standards</span><code class="module-id">coding-standards/cpp</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/csharp/README.md" target="_blank" rel="noopener" title="Version-aware C# and .NET guidance for baselines, types, nullability, resource lifetime, async cancellation, LINQ, reliability, security, and testing, with runnable net10.0 and net11.0 examples."><span class="module-name">C# Coding Standards</span><code class="module-id">coding-standards/csharp</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/css/README.md" target="_blank" rel="noopener" title="Comprehensive CSS coding standards for modern web development with styling, layouts, responsiveness, and preprocessors (Sass, Less)"><span class="module-name">CSS Standards</span><code class="module-id">coding-standards/css</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/dart/README.md" target="_blank" rel="noopener" title="Project-agnostic Dart guidance for SDK compatibility, types, APIs, collections, asynchronous code, package security, testing, and maintenance."><span class="module-name">Dart Coding Standards</span><code class="module-id">coding-standards/dart</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/django/README.md" target="_blank" rel="noopener" title="Django framework guidance for use across projects, covering settings, models, ORM, views, forms, security, async, testing, and deployment."><span class="module-name">Django Coding Standards</span><code class="module-id">coding-standards/django</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/flask/README.md" target="_blank" rel="noopener" title="Project-agnostic Flask guidance for application setup, request handling, security boundaries, testing, and WSGI operations."><span class="module-name">Flask Coding Standards</span><code class="module-id">coding-standards/flask</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/flutter/README.md" target="_blank" rel="noopener" title="Project-agnostic Flutter framework guidance for widgets, application architecture, adaptive UI, accessibility, platform integration, testing, and performance."><span class="module-name">Flutter Coding Standards</span><code class="module-id">coding-standards/flutter</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/fortran/README.md" target="_blank" rel="noopener" title="Project-agnostic Fortran guidance for organization, numerical correctness, reliability, interoperability, testing, and performance."><span class="module-name">Fortran Coding Standards</span><code class="module-id">coding-standards/fortran</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/fsharp/README.md" target="_blank" rel="noopener" title="Project-agnostic F# guidance for language and SDK baselines, functional design, state, errors, collections, asynchronous .NET interop, reliability, security, and testing."><span class="module-name">F# Coding Standards</span><code class="module-id">coding-standards/fsharp</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/go/README.md" target="_blank" rel="noopener" title="Professional Go coding standards for Augment Code AI covering web services, microservices, CLI tools, cloud-native applications, distributed systems, DevOps tooling, and API development"><span class="module-name">Go Coding Standards</span><code class="module-id">coding-standards/go</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/google-cloud/README.md" target="_blank" rel="noopener" title="Cross-language Google Cloud platform guidance for resource hierarchy, IAM and workload identity, API reliability, data protection, resilience, infrastructure changes, observability, and cost."><span class="module-name">Google Cloud Coding Standards</span><code class="module-id">coding-standards/google-cloud</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/graphql/README.md" target="_blank" rel="noopener" title="Project-agnostic GraphQL guidance for SDL, operations, resolvers, authorization, execution safety, schema evolution, transports, testing, and observability."><span class="module-name">GraphQL Coding Standards</span><code class="module-id">coding-standards/graphql</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/haskell/README.md" target="_blank" rel="noopener" title="Project-agnostic Haskell guidance for compiler baselines, type-driven APIs, laziness, errors, effects, concurrency, testing, packaging, and maintenance."><span class="module-name">Haskell Coding Standards</span><code class="module-id">coding-standards/haskell</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/html/README.md" target="_blank" rel="noopener" title="Comprehensive HTML coding standards for modern web development with semantic HTML, accessibility guidelines, and HTML5 features"><span class="module-name">HTML Standards</span><code class="module-id">coding-standards/html</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/html-css-js/README.md" target="_blank" rel="noopener" title="Comprehensive HTML/CSS/JavaScript coding standards for modern web development with semantic HTML, modern CSS features, and ES6+ JavaScript"><span class="module-name">HTML/CSS/JavaScript Standards</span><code class="module-id">coding-standards/html-css-js</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/java/README.md" target="_blank" rel="noopener" title="Version-aware Java development guidance for project structure, language features, APIs, reliability, testing, tooling, and secure coding."><span class="module-name">Java Coding Standards</span><code class="module-id">coding-standards/java</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/jenkins/README.md" target="_blank" rel="noopener" title="Project-agnostic Jenkins Pipeline standards for secure Jenkinsfiles, agents, shared libraries, artifacts, and delivery."><span class="module-name">Jenkins Pipeline Coding Standards</span><code class="module-id">coding-standards/jenkins</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/jest/README.md" target="_blank" rel="noopener" title="Version-aware Jest guidance for configuration, behavior tests, async work, mocks, timers, TypeScript, environments, coverage, CI and diagnosis."><span class="module-name">Jest Testing Standards</span><code class="module-id">coding-standards/jest</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/js/README.md" target="_blank" rel="noopener" title="Comprehensive JavaScript coding standards for modern web development with ES6+, DOM manipulation, async patterns, and framework integration"><span class="module-name">JavaScript Standards</span><code class="module-id">coding-standards/js</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/kotlin/README.md" target="_blank" rel="noopener" title="Project-agnostic Kotlin guidance for compatibility, type-safe APIs, data modeling, errors, concurrency, testing, security, and platform boundaries."><span class="module-name">Kotlin Coding Standards</span><code class="module-id">coding-standards/kotlin</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/lean/README.md" target="_blank" rel="noopener" title="Project-agnostic Lean 4 guidance for toolchains, Lake projects, declarations, proofs, elaboration, recursion, testing, and soundness, with optional Mathlib-specific practices."><span class="module-name">Lean Coding Standards</span><code class="module-id">coding-standards/lean</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/lua/README.md" target="_blank" rel="noopener" title="Project-agnostic standard Lua 5.4 and 5.5 guidance for scope, tables, modules, errors, coroutines, security, embedding, testing, and performance, with separate LuaJIT compatibility notes."><span class="module-name">Lua Coding Standards</span><code class="module-id">coding-standards/lua</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/matlab/README.md" target="_blank" rel="noopener" title="Project-agnostic MATLAB guidance for language baselines, function and data contracts, numerical correctness, safe file handling, testing, and measured performance."><span class="module-name">MATLAB Coding Standards</span><code class="module-id">coding-standards/matlab</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/nestjs/README.md" target="_blank" rel="noopener" title="Project-agnostic NestJS guidance for modules, dependency injection, request pipelines, validation, security, persistence boundaries, lifecycle, testing, and operations."><span class="module-name">NestJS Coding Standards</span><code class="module-id">coding-standards/nestjs</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/nextjs/README.md" target="_blank" rel="noopener" title="Version-aware Next.js application guidance for routing, server rendering, request security, accessibility, performance, and testing."><span class="module-name">Next.js Coding Standards</span><code class="module-id">coding-standards/nextjs</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/nodejs/README.md" target="_blank" rel="noopener" title="Project-agnostic Node.js runtime and server-side guidance for packages, asynchronous work, process lifecycle, I/O, security, testing, and operations."><span class="module-name">Node.js Coding Standards</span><code class="module-id">coding-standards/nodejs</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/perl/README.md" target="_blank" rel="noopener" title="Project-agnostic Perl guidance for naming, formatting, modules, errors, security, testing, and tooling across Perl 5 codebases."><span class="module-name">Perl Coding Standards</span><code class="module-id">coding-standards/perl</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/php/README.md" target="_blank" rel="noopener" title="Comprehensive PHP coding standards following PSR standards and modern PHP best practices across various project types including web applications, APIs, CLI tools, CMS integrations, e-commerce systems, and legacy migrations."><span class="module-name">PHP Coding Standards</span><code class="module-id">coding-standards/php</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/playwright/README.md" target="_blank" rel="noopener" title="Project-agnostic Playwright guidance for TypeScript and JavaScript: locators, web-first assertions, fixtures, browser projects, authentication, network/API testing, CI and debugging."><span class="module-name">Playwright Testing Standards</span><code class="module-id">coding-standards/playwright</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/powershell/README.md" target="_blank" rel="noopener" title="Comprehensive PowerShell coding standards for professional, maintainable, and secure PowerShell code across automation, modules, DSC, cloud orchestration, administrative tools, cross-platform scripts, and legacy migrations."><span class="module-name">PowerShell Coding Standards</span><code class="module-id">coding-standards/powershell</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/python/README.md" target="_blank" rel="noopener" title="Comprehensive Python coding standards including naming conventions, type hints (PEP 484, 585, 604), and error handling"><span class="module-name">Python Coding Standards</span><code class="module-id">coding-standards/python</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/python-ml-ai/README.md" target="_blank" rel="noopener" title="Python guidance for machine learning, data pipelines, model evaluation, LLM inference, operations, security, and privacy."><span class="module-name">Python ML and AI Coding Standards</span><code class="module-id">coding-standards/python-ml-ai</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/q/README.md" target="_blank" rel="noopener" title="Q# coding standards and AI prompter rules for quantum development with the Quantum Development Kit (QDK) and Azure Quantum."><span class="module-name">Q# Coding Standards</span><code class="module-id">coding-standards/q</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/r/README.md" target="_blank" rel="noopener" title="Project-agnostic R guidance for data, functions, packages, testing, reproducibility, security, and performance."><span class="module-name">R Coding Standards</span><code class="module-id">coding-standards/r</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/rails/README.md" target="_blank" rel="noopener" title="Project-agnostic Rails application guidance for requests, persistence, rendering, security, testing, operations, and optional framework components."><span class="module-name">Rails Coding Standards</span><code class="module-id">coding-standards/rails</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/react/README.md" target="_blank" rel="noopener" title="Modern React patterns including component design, hooks, and state management best practices"><span class="module-name">React Patterns</span><code class="module-id">coding-standards/react</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/ruby/README.md" target="_blank" rel="noopener" title="Project-agnostic Ruby guidance for compatibility, idiomatic code, APIs, errors, security, concurrency, testing, tooling, and performance."><span class="module-name">Ruby Coding Standards</span><code class="module-id">coding-standards/ruby</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/rust/README.md" target="_blank" rel="noopener" title="Project-agnostic Rust guidance for editions, ownership, APIs, errors, unsafe code, concurrency, testing, tooling, security, and performance."><span class="module-name">Rust Coding Standards</span><code class="module-id">coding-standards/rust</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/scala/README.md" target="_blank" rel="noopener" title="Project-agnostic Scala guidance for version baselines, type-safe APIs, collections, errors, concurrency, testing, security, and maintenance."><span class="module-name">Scala Coding Standards</span><code class="module-id">coding-standards/scala</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/spring/README.md" target="_blank" rel="noopener" title="Practical Spring Framework and Spring Boot guidance for dependency injection, configuration, web APIs, transactions, testing, security, and operations."><span class="module-name">Spring Framework and Spring Boot Standards</span><code class="module-id">coding-standards/spring</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/sql/README.md" target="_blank" rel="noopener" title="Project-agnostic SQL guidance for dialect-aware query construction, secure parameter binding, schema changes, performance, transactions, and testing."><span class="module-name">SQL Coding Standards</span><code class="module-id">coding-standards/sql</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/svelte/README.md" target="_blank" rel="noopener" title="Project-agnostic Svelte component guidance for compiler-aware components, runes, accessibility, security, rendering, and testing."><span class="module-name">Svelte Coding Standards</span><code class="module-id">coding-standards/svelte</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/swift/README.md" target="_blank" rel="noopener" title="Project-version-aware Swift guidance for APIs, values, ownership, errors, concurrency, testing, security, and performance across supported platforms."><span class="module-name">Swift Coding Standards</span><code class="module-id">coding-standards/swift</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/tensorflow/README.md" target="_blank" rel="noopener" title="Project-agnostic TensorFlow and Keras guidance for tensor contracts, model APIs, tf.data, execution, performance, testing, and artifact safety."><span class="module-name">TensorFlow Coding Standards</span><code class="module-id">coding-standards/tensorflow</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/terraform/README.md" target="_blank" rel="noopener" title="Provider-neutral Terraform and HCL guidance for module design, versions, state and secrets, reviewed plans, safe refactoring, testing, and operations."><span class="module-name">Terraform Coding Standards</span><code class="module-id">coding-standards/terraform</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/typescript/README.md" target="_blank" rel="noopener" title="Project-agnostic TypeScript guidance for type semantics, runtime boundaries, compiler configuration, APIs, and testing."><span class="module-name">TypeScript Standards</span><code class="module-id">coding-standards/typescript</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/coding-standards/vue/README.md" target="_blank" rel="noopener" title="Project-agnostic Vue framework guidance for SFCs, state tracking, component contracts, accessibility, security, rendering, and testing."><span class="module-name">Vue Coding Standards</span><code class="module-id">coding-standards/vue</code></a></li>
-</ul>
-          </section>
-          <section class="category" data-category="domain-rules" aria-labelledby="domain-title">
-            <div class="category-head"><h3 id="domain-title">Domain rules</h3><span class="category-count">34 modules</span></div>
-            <p class="category-description">Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms.</p>
-            <ul class="module-list">
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/ai-development/README.md" target="_blank" rel="noopener" title="Cross-language RAG and Hugging Face model guidance for embeddings, tuning, inference, evaluation, and safe AI systems."><span class="module-name">AI Development</span><code class="module-id">domain-rules/ai-development</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/api-design/README.md" target="_blank" rel="noopener" title="Comprehensive API design guidelines including REST, GraphQL, versioning, and best practices"><span class="module-name">API Design Guidelines</span><code class="module-id">domain-rules/api-design</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/database/README.md" target="_blank" rel="noopener" title="Comprehensive database design guidelines including schema design, normalization, indexing, and best practices"><span class="module-name">Database Design Guidelines</span><code class="module-id">domain-rules/database</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/design/color/themes/catppuccin-latte/README.md" target="_blank" rel="noopener" title="Soothing light theme with pastel colors (Latte variant)"><span class="module-name">Catppuccin Latte Theme</span><code class="module-id">domain-rules/design/color/themes/catppuccin-latte</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/design/color/themes/catppuccin-mocha/README.md" target="_blank" rel="noopener" title="Soothing dark theme with pastel colors (Mocha variant)"><span class="module-name">Catppuccin Mocha Theme</span><code class="module-id">domain-rules/design/color/themes/catppuccin-mocha</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/design/color/themes/dracula/README.md" target="_blank" rel="noopener" title="Dark theme with purple and pink accents inspired by the popular Dracula color scheme"><span class="module-name">Dracula Theme</span><code class="module-id">domain-rules/design/color/themes/dracula</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/design/color/themes/gruvbox-dark/README.md" target="_blank" rel="noopener" title="Retro-inspired dark theme with warm earthy tones"><span class="module-name">Gruvbox Dark Theme</span><code class="module-id">domain-rules/design/color/themes/gruvbox-dark</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/design/color/themes/gruvbox-light/README.md" target="_blank" rel="noopener" title="Retro-inspired light theme with warm earthy tones"><span class="module-name">Gruvbox Light Theme</span><code class="module-id">domain-rules/design/color/themes/gruvbox-light</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/design/color/themes/high-contrast/README.md" target="_blank" rel="noopener" title="Accessibility-focused theme with maximum contrast for better readability"><span class="module-name">High Contrast Theme</span><code class="module-id">domain-rules/design/color/themes/high-contrast</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/design/color/themes/monokai/README.md" target="_blank" rel="noopener" title="Dark theme with vibrant colors inspired by the classic Monokai editor theme"><span class="module-name">Monokai Theme</span><code class="module-id">domain-rules/design/color/themes/monokai</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/design/color/themes/nord/README.md" target="_blank" rel="noopener" title="Arctic-inspired dark theme with cool blue tones"><span class="module-name">Nord Theme</span><code class="module-id">domain-rules/design/color/themes/nord</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/design/color/themes/one-dark/README.md" target="_blank" rel="noopener" title="Popular dark theme inspired by Atom&#39;s One Dark"><span class="module-name">One Dark Theme</span><code class="module-id">domain-rules/design/color/themes/one-dark</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/design/color/themes/one-light/README.md" target="_blank" rel="noopener" title="Popular light theme inspired by Atom&#39;s One Light"><span class="module-name">One Light Theme</span><code class="module-id">domain-rules/design/color/themes/one-light</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/design/color/themes/solarized-dark/README.md" target="_blank" rel="noopener" title="Dark theme with warm tones based on the Solarized color palette"><span class="module-name">Solarized Dark Theme</span><code class="module-id">domain-rules/design/color/themes/solarized-dark</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/design/color/themes/solarized-light/README.md" target="_blank" rel="noopener" title="Light theme with warm tones based on the Solarized color palette"><span class="module-name">Solarized Light Theme</span><code class="module-id">domain-rules/design/color/themes/solarized-light</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/design/color/themes/tokyo-night/README.md" target="_blank" rel="noopener" title="Dark theme inspired by Tokyo&#39;s neon-lit nights"><span class="module-name">Tokyo Night Theme</span><code class="module-id">domain-rules/design/color/themes/tokyo-night</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/docker/README.md" target="_blank" rel="noopener" title="Project-agnostic guidance for Dockerfiles, image builds, runtime security, process lifecycle, and Docker Compose, scoped to the consuming project&#39;s configured versions and platform."><span class="module-name">Docker and Compose Guidance</span><code class="module-id">domain-rules/docker</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/elasticsearch/README.md" target="_blank" rel="noopener" title="Project-agnostic Elasticsearch guidance for document modeling, search, indexing, security, migrations, reliability, and operations."><span class="module-name">Elasticsearch Guidance</span><code class="module-id">domain-rules/elasticsearch</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/kubernetes/README.md" target="_blank" rel="noopener" title="Project-agnostic guidance for Kubernetes APIs, workloads, networking, security, storage, validation, and operations, scoped to the consuming project&#39;s cluster versions and policies."><span class="module-name">Kubernetes Guidance</span><code class="module-id">domain-rules/kubernetes</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/marketing/README.md" target="_blank" rel="noopener" title="Marketing-only guidance for brand, discovery, content, social, email, paid media, conversion optimization, measurement, and compliance. Sales guidance is out of scope."><span class="module-name">Marketing Standards</span><code class="module-id">domain-rules/marketing</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/mcp/README.md" target="_blank" rel="noopener" title="Comprehensive guidelines for designing and implementing Model Context Protocol systems including token-based, state-based, vector-based, hybrid, graph-augmented, and compressed MCP"><span class="module-name">Model Context Protocol (MCP) Guidelines</span><code class="module-id">domain-rules/mcp</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/mongodb/README.md" target="_blank" rel="noopener" title="Project-agnostic MongoDB Server guidance for BSON modeling, schema validation, queries, indexes, concurrency, security, migrations, topology, recovery, and operations."><span class="module-name">MongoDB Guidance</span><code class="module-id">domain-rules/mongodb</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/postgresql/README.md" target="_blank" rel="noopener" title="Project-agnostic PostgreSQL guidance for version-aware schema design, security, concurrency, query planning, migrations, connections, recovery, and operations."><span class="module-name">PostgreSQL Guidance</span><code class="module-id">domain-rules/postgresql</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/pricing/README.md" target="_blank" rel="noopener" title="Pricing-only guidance for strategy, models, value metrics, packaging, discounts, experiments, governance, measurement, and transparency. Marketing and sales are out of scope."><span class="module-name">Pricing Standards</span><code class="module-id">domain-rules/pricing</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/redis/README.md" target="_blank" rel="noopener" title="Project-agnostic Redis Open Source guidance for data modeling, expiry, atomicity, clients, security, persistence, topology, and operations."><span class="module-name">Redis Guidance</span><code class="module-id">domain-rules/redis</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/sales/README.md" target="_blank" rel="noopener" title="Sales-only guidance for discovery, qualification, objections, negotiation, closing, account management, CRM, forecasting, and ethical conduct. No marketing guidance."><span class="module-name">Sales Standards</span><code class="module-id">domain-rules/sales</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/security/README.md" target="_blank" rel="noopener" title="Comprehensive security guidelines including OWASP best practices, authentication, encryption, and secure coding"><span class="module-name">Security Guidelines</span><code class="module-id">domain-rules/security</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/seo/README.md" target="_blank" rel="noopener" title="Project-agnostic guidance for useful search content, crawlability, indexing, canonicalization, structured data, rendering, and evidence-based SEO verification."><span class="module-name">SEO Guidance</span><code class="module-id">domain-rules/seo</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/seo-sales-marketing/README.md" target="_blank" rel="noopener" title="Comprehensive marketing and sales content standards for AI-driven content creation"><span class="module-name">SEO, Sales, and Marketing Content Standards</span><code class="module-id">domain-rules/seo-sales-marketing</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/software-architecture/README.md" target="_blank" rel="noopener" title="Comprehensive software architecture design patterns, principles, and best practices covering monolithic, microservices, event-driven, serverless, and industry-specific architectures"><span class="module-name">Software Architecture Design</span><code class="module-id">domain-rules/software-architecture</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/supabase/README.md" target="_blank" rel="noopener" title="Project-agnostic guidance for Supabase platform architecture, authentication, authorization, Storage, Realtime, Edge Functions, and safe development workflows."><span class="module-name">Supabase Guidance</span><code class="module-id">domain-rules/supabase</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/wordpress/README.md" target="_blank" rel="noopener" title="Comprehensive WordPress development guidelines including themes, plugins, blocks, and best practices"><span class="module-name">WordPress Development Standards</span><code class="module-id">domain-rules/wordpress</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/domain-rules/wordpress-plugin/README.md" target="_blank" rel="noopener" title="Comprehensive WordPress plugin development guidelines covering plugin structure, architecture patterns, admin interfaces, frontend functionality, Gutenberg blocks, REST API, AJAX, database management, security, performance, WooCommerce integration, testing patterns, and WordPress.org submission."><span class="module-name">WordPress Plugin Development</span><code class="module-id">domain-rules/wordpress-plugin</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/visual-design/README.md" target="_blank" rel="noopener" title="Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation."><span class="module-name">Visual Design System</span><code class="module-id">visual-design</code></a></li>
-</ul>
-          </section>
-          <section class="category" data-category="workflows" aria-labelledby="workflows-title">
-            <div class="category-head"><h3 id="workflows-title">Workflows</h3><span class="category-count">6 modules</span></div>
-            <p class="category-description">Step-by-step processes and integrations for recurring development and team tasks.</p>
-            <ul class="module-list"><li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/workflows/adr-support/README.md" target="_blank" rel="noopener" title="Automatic Architecture Decision Record (ADR) management with decision detection, lifecycle tracking, templates, and integration with OpenSpec and Beads workflows"><span class="module-name">ADR Support Module</span><code class="module-id">workflows/adr-support</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/workflows/agent-engineering/README.md" target="_blank" rel="noopener" title="Create scoped agents, protected harnesses, bounded loops, and durable dependency graphs with validated contracts and deterministic local examples."><span class="module-name">Agent Engineering Workflow</span><code class="module-id">workflows/agent-engineering</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/workflows/cross-platform/README.md" target="_blank" rel="noopener" title="Day-to-day guide for distributing Augx extension modules into Claude Code, Cursor, Windsurf, and GitHub Copilot via &#39;augx export&#39; and &#39;augx link --mirror&#39;. Covers per-tool target paths, drift resolution, Windows symlink fallback, and the MCP-first task-context contract."><span class="module-name">Cross-Platform Distribution Workflow</span><code class="module-id">workflows/cross-platform</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/workflows/database/README.md" target="_blank" rel="noopener" title="Comprehensive workflow for database design, schema development, migration management, optimization, and testing. Covers relational, NoSQL, vector, and flat databases."><span class="module-name">Database Design and Development Workflow</span><code class="module-id">workflows/database</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/workflows/decision-layer/README.md" target="_blank" rel="noopener" title="Optional TypeSafe judgments with isolated setup, typed contracts, deterministic policy, durable local workers, independent verification and matched evaluation."><span class="module-name">Decision Layer Workflow</span><code class="module-id">workflows/decision-layer</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/workflows/wordpress-plugin/README.md" target="_blank" rel="noopener" title="Complete workflows for WordPress plugin development including scaffolding, development, testing, and WordPress.org submission processes. Optimized for AI-assisted development with OpenSpec and Beads integration."><span class="module-name">WordPress Plugin Development Workflow</span><code class="module-id">workflows/wordpress-plugin</code></a></li></ul>
-          </section>
-          <section class="category" data-category="examples" aria-labelledby="examples-title">
-            <div class="category-head"><h3 id="examples-title">Examples</h3><span class="category-count">4 modules</span></div>
-            <p class="category-description">Reusable project examples that show how patterns and integrations can fit together.</p>
-            <ul class="module-list"><li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/examples/design-patterns/README.md" target="_blank" rel="noopener" title="Common design patterns with TypeScript/JavaScript implementations and use cases"><span class="module-name">Design Patterns Examples</span><code class="module-id">examples/design-patterns</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/examples/gutenberg-block-plugin/README.md" target="_blank" rel="noopener" title="Complete Gutenberg block plugin examples with block.json, React components, InspectorControls, RichText, MediaUpload, and build process"><span class="module-name">Gutenberg Block Plugin Examples</span><code class="module-id">examples/gutenberg-block-plugin</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/examples/rest-api-plugin/README.md" target="_blank" rel="noopener" title="Complete REST API plugin examples with custom endpoints (GET, POST, PUT, DELETE), authentication, validation, error handling, and JavaScript client examples"><span class="module-name">REST API Plugin Examples</span><code class="module-id">examples/rest-api-plugin</code></a></li>
-<li data-module><a class="module-link" href="https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/examples/woocommerce-extension/README.md" target="_blank" rel="noopener" title="Complete WooCommerce extension examples with custom product fields, checkout customization, payment gateway, order hooks, and WooCommerce best practices"><span class="module-name">WooCommerce Extension Examples</span><code class="module-id">examples/woocommerce-extension</code></a></li></ul>
-          </section>
+        <div id="module-categories" aria-busy="true">
+          <p class="empty-state catalog-loading">Loading modules from the repository…</p>
         </div>
+        <noscript>
+          <p class="empty-state">Enable JavaScript to load the live module catalog. <a href="https://github.com/mytech-today-now/augment-extensions/blob/main/cli/MODULES.md" target="_blank" rel="noopener">Browse the generated repository catalog</a>.</p>
+        </noscript>
         <p class="empty-state" id="empty-state" hidden>No modules match that search. Try another name or identifier.</p>
       </div>
     </section>
@@ -629,10 +514,113 @@ augx list --linked</code></pre>
       const search = document.getElementById("module-search");
       const status = document.getElementById("catalog-status");
       const emptyState = document.getElementById("empty-state");
-      const categories = [...document.querySelectorAll(".category")];
-      const modules = [...document.querySelectorAll("[data-module]")];
+      const catalogRoot = document.getElementById("module-categories");
+      const catalogSourceUrl = "https://raw.githubusercontent.com/mytech-today-now/augment-extensions/main/cli/MODULES.md";
+      const catalogFallbackUrl = "https://github.com/mytech-today-now/augment-extensions/blob/main/cli/MODULES.md";
+      const categoryDetails = {
+        "coding-standards": {
+          title: "Coding standards",
+          description: "Practical guidance for languages, frameworks, platforms, and development tools."
+        },
+        "domain-rules": {
+          title: "Domain rules",
+          description: "Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms."
+        },
+        workflows: {
+          title: "Workflows",
+          description: "Step-by-step processes and integrations for recurring development and team tasks."
+        },
+        examples: {
+          title: "Examples",
+          description: "Reusable project examples that show how patterns and integrations can fit together."
+        }
+      };
+      const categoryOrder = ["coding-standards", "domain-rules", "workflows", "examples"];
+      let categories = [];
+      let modules = [];
+      let totalModules = 0;
 
-      search.addEventListener("input", () => {
+      function getCategoryDetails(sourceTitle) {
+        let id = sourceTitle.trim().toLowerCase().replace(/\s+/g, "-");
+        if (id === "workflow" || id === "workflows") id = "workflows";
+        const known = categoryDetails[id];
+        return known
+          ? { id, title: known.title, description: known.description }
+          : { id, title: sourceTitle.trim(), description: "Browse the repository's " + sourceTitle.trim().toLowerCase() + " modules." };
+      }
+
+      function parseModuleCatalog(markdown) {
+        const categoryMap = new Map();
+        const moduleIds = new Set();
+        let currentCategory = null;
+        let currentModule = null;
+
+        function finishCurrentModule() {
+          if (!currentModule) return;
+          if (!currentCategory || !currentModule.name || !currentModule.id || !currentModule.description) {
+            throw new Error("The generated module catalog contains an incomplete module entry.");
+          }
+          if (!/^[a-z0-9][a-z0-9._-]*(?:\/[a-z0-9][a-z0-9._-]*)*$/i.test(currentModule.id)) {
+            throw new Error("The generated module catalog contains an unsafe module identifier.");
+          }
+          if (moduleIds.has(currentModule.id)) {
+            throw new Error("The generated module catalog contains a duplicate module identifier.");
+          }
+          moduleIds.add(currentModule.id);
+          currentCategory.modules.push(currentModule);
+          currentModule = null;
+        }
+
+        for (const line of markdown.split(/\r?\n/)) {
+          const sectionMatch = line.match(/^##\s+(.+?)\s*$/);
+          if (sectionMatch) {
+            finishCurrentModule();
+            const sourceTitle = sectionMatch[1].trim();
+            if (sourceTitle === "Quick Start" || sourceTitle === "Statistics") {
+              currentCategory = null;
+              continue;
+            }
+            const details = getCategoryDetails(sourceTitle);
+            if (!categoryMap.has(details.id)) categoryMap.set(details.id, { ...details, modules: [] });
+            currentCategory = categoryMap.get(details.id);
+            continue;
+          }
+
+          if (!currentCategory) continue;
+          const moduleHeading = line.match(/^###\s+(.+?)\s*$/);
+          if (moduleHeading) {
+            finishCurrentModule();
+            currentModule = { name: moduleHeading[1].trim(), id: "", description: "" };
+            continue;
+          }
+          if (!currentModule) continue;
+
+          const idMatch = line.match(/^- \*\*Module\*\*: \x60([^\x60]+)\x60\s*$/);
+          if (idMatch) currentModule.id = idMatch[1].trim();
+          const descriptionMatch = line.match(/^- \*\*Description\*\*: (.+)$/);
+          if (descriptionMatch) currentModule.description = descriptionMatch[1].trim();
+        }
+        finishCurrentModule();
+
+        const parsedCategories = [...categoryMap.values()];
+        for (const category of parsedCategories) {
+          category.modules.sort((left, right) => left.id.localeCompare(right.id, "en"));
+        }
+        parsedCategories.sort((left, right) => {
+          const leftOrder = categoryOrder.indexOf(left.id);
+          const rightOrder = categoryOrder.indexOf(right.id);
+          if (leftOrder !== -1 || rightOrder !== -1) {
+            return (leftOrder === -1 ? categoryOrder.length : leftOrder) - (rightOrder === -1 ? categoryOrder.length : rightOrder);
+          }
+          return left.title.localeCompare(right.title, "en");
+        });
+        if (parsedCategories.length === 0 || moduleIds.size === 0) {
+          throw new Error("The generated module catalog contains no modules.");
+        }
+        return parsedCategories;
+      }
+
+      function applyCatalogFilter() {
         const query = search.value.trim().toLocaleLowerCase();
         let visible = 0;
         for (const module of modules) {
@@ -643,9 +631,115 @@ augx list --linked</code></pre>
         for (const category of categories) {
           category.hidden = !category.querySelector("[data-module]:not([hidden])");
         }
-        status.textContent = query ? `Showing ${visible} matching ${visible === 1 ? "module" : "modules"}` : "Showing all modules";
+        status.textContent = query
+          ? `Showing ${visible} matching ${visible === 1 ? "module" : "modules"}`
+          : `Showing all ${totalModules} modules from the repository`;
         emptyState.hidden = visible !== 0;
-      });
+      }
+
+      function renderModuleCatalog(markdown) {
+        const parsedCategories = parseModuleCatalog(markdown);
+        const fragment = document.createDocumentFragment();
+        const renderedCategories = [];
+        const renderedModules = [];
+
+        for (const category of parsedCategories) {
+          const section = document.createElement("section");
+          section.className = "category";
+          section.dataset.category = category.id;
+
+          const headingId = "catalog-" + category.id + "-title";
+          section.setAttribute("aria-labelledby", headingId);
+
+          const header = document.createElement("div");
+          header.className = "category-head";
+          const title = document.createElement("h3");
+          title.id = headingId;
+          title.textContent = category.title;
+          const count = document.createElement("span");
+          count.className = "category-count";
+          count.textContent = category.modules.length + (category.modules.length === 1 ? " module" : " modules");
+          header.append(title, count);
+
+          const description = document.createElement("p");
+          description.className = "category-description";
+          description.textContent = category.description;
+
+          const list = document.createElement("ul");
+          list.className = "module-list";
+          for (const module of category.modules) {
+            const item = document.createElement("li");
+            item.dataset.module = "";
+            const link = document.createElement("a");
+            link.className = "module-link";
+            link.href = "https://github.com/mytech-today-now/augment-extensions/blob/main/augment-extensions/" + module.id + "/README.md";
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.title = module.description;
+
+            const name = document.createElement("span");
+            name.className = "module-name";
+            name.textContent = module.name;
+            const id = document.createElement("code");
+            id.className = "module-id";
+            id.textContent = module.id;
+            link.append(name, id);
+            item.append(link);
+            list.append(item);
+            renderedModules.push(item);
+          }
+
+          section.append(header, description, list);
+          fragment.append(section);
+          renderedCategories.push(section);
+        }
+
+        catalogRoot.replaceChildren(fragment);
+        catalogRoot.setAttribute("aria-busy", "false");
+        categories = renderedCategories;
+        modules = renderedModules;
+        totalModules = renderedModules.length;
+        search.disabled = false;
+        emptyState.hidden = true;
+        applyCatalogFilter();
+      }
+
+      function showCatalogLoadError() {
+        const message = document.createElement("p");
+        message.className = "empty-state";
+        message.append(document.createTextNode("The live module catalog could not be loaded. "));
+        const link = document.createElement("a");
+        link.href = catalogFallbackUrl;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "Open the generated repository catalog";
+        message.append(link, document.createTextNode("."));
+        catalogRoot.replaceChildren(message);
+        catalogRoot.setAttribute("aria-busy", "false");
+        status.textContent = "The live module catalog could not be loaded.";
+        emptyState.hidden = true;
+      }
+
+      async function loadModuleCatalog() {
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 15000);
+        try {
+          const response = await fetch(catalogSourceUrl + "?v=" + Date.now(), {
+            cache: "no-store",
+            signal: controller.signal
+          });
+          if (!response.ok) throw new Error("Catalog request failed with status " + response.status + ".");
+          renderModuleCatalog(await response.text());
+        } catch (error) {
+          console.error("Unable to load the repository module catalog.", error);
+          showCatalogLoadError();
+        } finally {
+          window.clearTimeout(timeout);
+        }
+      }
+
+      search.addEventListener("input", applyCatalogFilter);
+      void loadModuleCatalog();
 
       const copyButton = document.getElementById("copy-install");
       const copyStatus = document.getElementById("copy-status");

@@ -200,7 +200,6 @@ generate a 'new prompt' that refactors augx repo so that the module for flask ex
 
 The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\flask.md""
 
-
 generate a 'new prompt' that refactors augx repo so that the module for elasticsearch exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
 
 The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\elasticsearch.md""
@@ -208,6 +207,370 @@ The new prompt will be post-processed through the prompt template:""https://raw.
 generate a 'new prompt' that refactors augx repo so that the module for rails exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
 
 The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\rails.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for Appium exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\appium.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for React Native Testing Library exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\react-native-testing-library.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""workflows/openspec (or workflows/spec-driven)
+
+Spec-driven development (SDD) workflow: proposal → delta specs → tasks → implementation gates. Complements the existing decision-layer and agent-engineering modules. (This was referenced in older docs; restoring/expanding it fills a natural gap.)"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""workflows/beads (or workflows/task-graph)
+
+Distributed, git-backed task/issue graph for agents (persistent memory, dependency tracking, bd CLI patterns). Pairs well with agent-engineering and decision-layer for multi-agent coordination.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""workflows/ci-cd (or workflows/release-pipeline)
+
+End-to-end CI/CD and release workflow tailored for AI-assisted projects: lint/test gates, semantic versioning, changelog generation, multi-target exports (Claude/Cursor/Copilot/Windsurf), and dry-run safety. Bridges the coding-standards and cross-platform modules.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""examples/agent-harness
+
+Minimal, deterministic agent harness with bounded loops, validated contracts, and dependency graph (pairs with workflows/agent-engineering).
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""examples/mcp-server
+
+Lightweight MCP server skeleton + client examples (tools, resources, prompts) that demonstrate safe local/remote patterns.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""examples/nextjs-app-router
+
+Clean App Router starter with server components, route handlers, and the Next.js coding-standards patterns already in the catalog.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""examples/typescript-library
+
+Publishable TypeScript library skeleton (strict tsconfig, dual ESM/CJS, tests, API surface) that illustrates the TypeScript standards module.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""examples/powershell-module
+
+Professional PowerShell module template (manifest, advanced functions, Pester tests, CI) matching the existing PowerShell coding standards.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""examples/wordpress-theme (or examples/block-theme)
+
+Modern block-based theme skeleton that complements the three existing WordPress plugin examples (Gutenberg block, REST API, WooCommerce).
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""workflows/prompt-engineering
+
+Structured prompt design, evaluation, versioning, and regression testing for AI coding agents and multi-tool rule sets.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""workflows/security-review
+
+Lightweight security review process: threat modeling light, secret scanning gates, dependency review, and safe-by-default patterns for AI-generated code.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""workflows/local-ai-stack
+
+End-to-end workflow for running and maintaining local models (Ollama, Continue.dev, ComfyUI, etc.) alongside Augment Extensions modules.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""workflows/release-notes
+
+Automated and human-in-the-loop release note + changelog generation tied to semantic versioning and multi-tool export artifacts.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""workflows/code-review
+
+AI-assisted + human code review checklist and process tailored for projects that consume Augment modules (focus on rule compliance, not just style).
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""workflows/migration
+
+Safe migration playbooks when moving between frameworks, language versions, or AI tooling (e.g., Cursor → Claude Code, Next.js pages → App Router).
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""workflows/migration
+
+Safe migration playbooks when moving between frameworks, language versions, or AI tooling (e.g., Cursor → Claude Code, Next.js pages → App Router).
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""workflows/observability
+
+Lightweight observability and logging standards for AI agents and long-running harnesses (structured logs, decision traces, cost tracking).
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""workflows/documentation
+
+Living documentation workflow: how to keep READMEs, module guides, and decision records in sync with code and rules.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""workflows/filmbuff-pipeline (or more generic workflows/ai-content-pipeline)
+
+Domain-specific (or generalized) multi-stage AI content / film production pipeline that integrates agent-engineering + decision-layer patterns.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""examples/react-component-library
+
+Publishable React + TypeScript component library skeleton with Storybook-ready structure and the React coding standards applied.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""examples/playwright-e2e
+
+Minimal but complete Playwright end-to-end test suite that demonstrates the Playwright coding standards module.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""examples/docker-compose-stack
+
+Multi-service local development stack (app + db + redis + optional local LLM) with healthchecks and clear service boundaries.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""examples/decision-layer-fixtures
+
+Offline fixtures and typed decision examples that exercise the decision-layer workflow without live providers.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""examples/openspec-change
+
+Complete sample OpenSpec change (proposal + delta specs + tasks) that can be used as a teaching artifact.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""examples/mcp-client-server
+
+Paired minimal MCP client + server that demonstrates tool calling, resources, and prompt templates safely.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""examples/powershell-dsc
+
+Desired State Configuration (DSC) examples that complement the PowerShell coding standards and PowerShell module example.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+
+
+
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""examples/nestjs-feature
+
+Self-contained NestJS feature module (controller + service + DTO + tests) that follows the NestJS coding standards.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+
+
+
+
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""examples/agent-loop-demo
+
+Small, deterministic bounded-loop agent that shows harness patterns, contract validation, and graceful failure.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+
+
+
+
+
+
+
+generate a 'new prompt' that refactors augx repo so that the module for ""examples/theme-block-theme (or examples/wordpress-block-theme)
+
+Modern full-site editing / block theme skeleton that pairs with the existing Gutenberg, REST API, and WooCommerce examples.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\openspec.md""
+
+
+
+
+
+
+
+
+workflows/token-budget
+
+Token-aware development and review process: estimating cost, setting hard budgets, compaction strategies, and graceful degradation when limits are hit.
+workflows/model-routing
+
+Routing logic for multi-model setups (local vs cloud, fast vs strong, specialized models) with clear decision criteria and fallback rules.
+workflows/eval-harness
+
+Lightweight evaluation workflow for prompts, agents, and rule sets: golden datasets, regression checks, and scoring rubrics.
+workflows/context-management
+
+Practical context window hygiene: what to keep, what to summarize, retrieval strategies, and how to avoid context pollution across long sessions.
+workflows/multi-agent
+
+Coordination patterns for multiple specialized agents (planner, implementer, reviewer, tester) with handoff contracts and shared memory.
+workflows/rollback
+
+Safe rollback and recovery procedures when AI-generated changes or module updates introduce regressions.
+workflows/compliance
+
+Lightweight compliance and audit trail workflow for teams that need to show how AI assistance was used (especially useful with decision-layer).
+workflows/onboarding
+
+New-contributor / new-project onboarding that teaches both the codebase and the linked Augment modules in a structured sequence.
+workflows/performance
+
+Performance investigation and improvement loop tailored for AI-assisted codebases (profiling, caching, hot-path rules).
+workflows/knowledge-base
+
+Maintaining a living project knowledge base that agents and humans both consume (decisions, patterns, gotchas, glossary).
+
+examples/token-guardian
+
+Minimal token-usage tracking and budget-enforcement example (pairs with token-budget workflow and AI Token Guardian concepts).
+examples/multi-agent-orchestrator
+
+Small orchestrator that spins up planner → implementer → reviewer agents with clear message contracts.
+examples/context-compactor
+
+Deterministic context summarization / compaction utility that demonstrates context-management patterns.
+examples/eval-suite
+
+Self-contained evaluation suite with a tiny golden set and simple scoring for prompts or agent behaviors.
+examples/model-router
+
+Lightweight router that chooses between local and remote models based on task type and remaining budget.
+examples/rollback-demo
+
+Scripted “bad change → detect → roll back” demonstration that works with git and simple file snapshots.
+examples/knowledge-base-app
+
+Tiny searchable knowledge-base web app (or CLI) that agents can query for project-specific decisions and patterns.
+examples/compliance-log
+
+Structured logging example that records AI assistance usage in an auditable format.
+examples/performance-profile
+
+Small Node/Python service with built-in profiling hooks and a before/after optimization walkthrough.
+examples/onboarding-checklist
+
+Interactive or markdown-driven onboarding checklist that walks a new developer through linking the key modules and running the first agent task.
+
+
+
 
 
 
@@ -623,7 +986,6 @@ htmx
 prometheus
 grafana
 spark
-rails
 github-actions
 rabbitmq
 neo4j
@@ -633,12 +995,8 @@ crystal
 webassembly
 blazor
 ionic
-
-
-https://grok.com/c/f17b9ba1-05cf-438f-a1f0-459d62552822?rid=b3c63aeb-a0a3-42a3-9a52-5f9f6f31b0b8
-
-
-
+Strapi
+Expo
 alpinejs
 lit
 helm
@@ -646,14 +1004,8 @@ argocd
 vault
 nix
 podman
-
 capacitor
 airflow
-
-
-
-
-
 scikit-learn
 langchain
 ollama
@@ -664,12 +1016,6 @@ wordpress
 storybook
 cypress
 vitest
-
-
-
-
-
-
 clickhouse
 duckdb
 celery
@@ -680,15 +1026,6 @@ maui
 elm
 consul
 packer
-
-
-
-
-
-
-
-
-
 cassandra
 cockroachdb
 timescaledb
@@ -723,3 +1060,4 @@ odin
     
 
 
+https://grok.com/c/f17b9ba1-05cf-438f-a1f0-459d62552822?rid=b3c63aeb-a0a3-42a3-9a52-5f9f6f31b0b8

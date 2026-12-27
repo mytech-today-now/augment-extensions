@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-26
+goal: Users can find, inspect, browse, link, and unlink Appium guidance through
+  Augx source and installed package flows.

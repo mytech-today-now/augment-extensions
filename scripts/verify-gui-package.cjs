@@ -14,6 +14,7 @@ const googleCloudId = 'coding-standards/google-cloud';
 const graphqlId = 'coding-standards/graphql';
 const terraformId = 'coding-standards/terraform';
 const cordovaId = 'coding-standards/cordova';
+const appiumId = 'coding-standards/appium';
 const sqlId = 'coding-standards/sql';
 const aiDevelopmentId = 'domain-rules/ai-development';
 const dockerId = 'domain-rules/docker';
@@ -51,7 +52,7 @@ const qsharpId = 'coding-standards/q';
 const haskellId = 'coding-standards/haskell';
 const tensorflowId = 'coding-standards/tensorflow';
 const matlabId = 'coding-standards/matlab';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, aiDevelopmentId, dockerId, elasticsearchId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, supabaseId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, railsId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, appiumId, aiDevelopmentId, dockerId, elasticsearchId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, supabaseId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, railsId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, flutterId, svelteId, scalaId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -65,6 +66,8 @@ expected.push(haskellId);
 requestedCodingStandards.push(haskellId);
 expected.push(tensorflowId);
 requestedCodingStandards.push(tensorflowId);
+expected.push(appiumId);
+requestedCodingStandards.push(appiumId);
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
 function check(name, callback) { const value = callback(); checks.push(name); return value; }
@@ -3300,6 +3303,87 @@ async function verify(consumer, packageRoot) {
   assert.strictEqual(read().modules.filter(record => record.name === playwrightId).length, 1);
   command(['unlink', playwrightId]);
   check('installed Playwright CLI repeated link and unlink preserve configuration', () => {
+    assert.deepStrictEqual(read().modules, initial);
+    assert(read().settings.custom);
+  });
+  const packagedAppium = discoverModules().find(module => module.fullName === appiumId);
+  check('installed Appium metadata, complete inventory, character count, CLI validation, and static asset reads survive packaging', () => {
+    assert(packagedAppium, 'Packaged Appium coding standards module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedAppium.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(packagedAppium.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'appium-standards');
+    assert.strictEqual(manifest.displayName, 'Appium Coding Standards');
+    assert.strictEqual(manifest.type, 'coding-standards');
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.compatibility.documentationChecked, '2026-12-26');
+    assert.strictEqual(manifest.language, undefined);
+    assert.strictEqual(manifest.framework, undefined);
+    assert.strictEqual(metadata.language, undefined);
+    assert.strictEqual(metadata.framework, undefined);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedAppium.path).sort());
+    assert.strictEqual(new Set(manifest.files).size, manifest.files.length);
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(packagedAppium.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(packagedAppium.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    const assets = getGuiModuleAssets(packagedAppium);
+    assert.deepStrictEqual(assets, manifest.guiAssets.slice().sort());
+    for (const asset of assets) {
+      const assetPath = path.join(packagedAppium.path, asset);
+      assert(fs.statSync(assetPath).isFile(), `Unshipped Appium GUI asset: ${asset}`);
+      const content = fs.readFileSync(assetPath, 'utf8').trim();
+      assert(command(['show', 'module', appiumId, asset, '--format', 'text']).stdout.includes(content),
+        `Installed CLI could not read Appium asset: ${asset}`);
+    }
+    assert(command(['validate', appiumId]).stdout.includes('Character count matches declaration'));
+    const shown = command(['show', appiumId]).stdout;
+    assert(shown.includes(appiumId));
+    assert(shown.includes(`Version: ${manifest.version}`));
+  });
+  check('installed Appium search aliases remain separate from Playwright and Selenium', () => {
+    for (const query of ['Appium', 'appium-standards', 'appium automation', 'Appium server', 'Appium accessibility id', 'UiAutomator2 Appium', 'XCUITest Appium', appiumId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${appiumId}`), `Packaged Appium search missed ${query}`);
+      assert.strictEqual(result.split(`Module: ${appiumId}`).length - 1, 1, `Packaged Appium search duplicated ${query}`);
+      assert(!result.includes('Module: coding-standards/playwright'), `Appium search unexpectedly matched Playwright for ${query}`);
+      assert(!result.includes('Selenium'), `Appium search unexpectedly advertised Selenium for ${query}`);
+    }
+    assert(!command(['search', 'Playwright']).stdout.includes(`Module: ${appiumId}`));
+    assert(!command(['search', 'Selenium']).stdout.includes(`Module: ${appiumId}`));
+  });
+  await session([
+    { action: 'search' }, { searchTerm: 'Appium', linkNow: true },
+    { selectedModules: [appiumId] }, { confirm: false }, { action: 'exit' }
+  ]);
+  const appiumAssets = getGuiModuleAssets(packagedAppium);
+  await session([
+    { action: 'browse-modules' }, { moduleId: appiumId },
+    ...appiumAssets.map(asset => ({ asset })),
+    { asset: 'manage' }, { selectedModules: [appiumId] }, { confirm: true },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed Appium GUI search, browse, link, cancellation, and unlink preserve unrelated project settings', () => {
+    assert(logs.join('\n').includes('# Appium Coding Standards'));
+    assert(logs.join('\n').includes('appium:automationName'));
+    assert(logs.join('\n').includes('Appium-Python-Client==6.7.11'));
+    assert(logs.join('\n').includes('Sources were checked on **2026-12-26**'));
+    assert.deepStrictEqual(read().modules, initial);
+    assert(read().settings.custom);
+    assert(!fs.existsSync(path.join(consumer, '.augx-decision')));
+    assertDependenciesUnchanged();
+  });
+  command(['link', appiumId]);
+  command(['link', appiumId]);
+  assert.strictEqual(read().modules.filter(record => record.name === appiumId).length, 1);
+  command(['unlink', appiumId]);
+  command(['unlink', appiumId]);
+  check('installed Appium CLI repeated link and unlink preserve configuration', () => {
     assert.deepStrictEqual(read().modules, initial);
     assert(read().settings.custom);
   });

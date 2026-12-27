@@ -56,6 +56,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Compatibility**: Targets supported Angular 21 and 22. Examples use APIs available in Angular 21; Signal Forms are identified as a version-specific Angular 22 option.
 - **Examples**: Static signal-state and validated, cancellable search examples. General TypeScript guidance remains in the separate TypeScript module.
 
+### [Appium Coding Standards](./appium/spec.md)
+- **Module**: `augment-extensions/coding-standards/appium/`
+- **Canonical ID**: `coding-standards/appium`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic Appium guidance for client and server compatibility, driver responsibilities, sessions, locators, waits, contexts, gestures, isolation, diagnostics, accessibility, and CI.
+- **Compatibility**: No universal Appium, client, driver, OS, SDK, device, or provider baseline is imposed. Consumer project configuration and current official compatibility documentation remain authoritative.
+- **Examples**: Static JSON capabilities and an optional Python Android smoke example with explicit local server, driver, SDK, emulator, and synthetic app prerequisites. No environment is provisioned or contacted by the module.
+
 ### [Assembly Coding Standards](./assembly/spec.md)
 - **Module**: `augment-extensions/coding-standards/assembly/`
 - **Canonical ID**: `coding-standards/assembly`

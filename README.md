@@ -506,6 +506,7 @@ This cumulative overview covers the main user-facing changes included in the npm
 ### New coding standards and domain guidance
 
 - [**Angular Coding Standards**](augment-extensions/coding-standards/angular/README.md) cover components, templates, dependency injection, state, forms, routing, HTTP, security, and testing.
+- [**Appium Coding Standards**](augment-extensions/coding-standards/appium/README.md) cover server and client compatibility, sessions, locators, synchronization, native and hybrid contexts, isolation, accessibility, diagnostics, and CI.
 - [**Assembly Coding Standards**](augment-extensions/coding-standards/assembly/README.md) provide architecture-aware guidance for x86-64 NASM, Linux ELF64, and the System V AMD64 ABI.
 - [**AWS Coding Standards**](augment-extensions/coding-standards/aws/README.md) cover identity, SDK usage, data protection, resilience, infrastructure, operations, and cost.
 - [**Azure Coding Standards**](augment-extensions/coding-standards/azure/README.md) cover Entra identity, RBAC, managed identities, SDK reliability, data and network protection, infrastructure, and operations.

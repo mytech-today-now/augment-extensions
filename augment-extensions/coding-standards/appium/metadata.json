@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0",
+  "name": "appium-standards",
+  "displayName": "Appium Coding Standards",
+  "description": "Project-agnostic Appium guidance for compatibility, sessions, locators, waits, platform contexts, isolation, diagnostics, accessibility, and CI.",
+  "type": "coding-standards",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "appium",
+    "appium automation",
+    "appium testing",
+    "appium server",
+    "appium driver",
+    "appium client",
+    "appium capabilities",
+    "appium sessions",
+    "appium hybrid apps",
+    "appium accessibility id",
+    "uiautomator2 appium",
+    "xcuitest appium",
+    "native mobile automation",
+    "mobile device automation",
+    "coding-standards"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0",
+    "consumerBaselinePolicy": "This module sets no universal Appium server, client, driver, operating-system, SDK, application, device, or provider baseline. Follow the consuming project's support matrix and verify the exact combination against current official documentation.",
+    "documentationChecked": "2026-12-26",
+    "exampleBaseline": "The optional Python example pins Appium-Python-Client 6.7.11 as checked on 2026-12-26. It requires a compatible local Appium server and UiAutomator2 driver, Android SDK, emulator, and synthetic app. It does not provision or contact them during module use."
+  },
+  "characterCount": 38784,
+  "lastUpdated": "2026-12-26",
+  "files": {
+    "rules": [
+      "01-baseline-and-compatibility.md",
+      "02-sessions-capabilities-and-lifecycle.md",
+      "03-locators-waits-and-test-design.md",
+      "04-contexts-gestures-and-accessibility.md",
+      "05-isolation-and-parallel-execution.md",
+      "06-diagnostics-privacy-performance-and-ci.md"
+    ],
+    "examples": [
+      "README.md",
+      "capabilities/android-local.json",
+      "python/requirements.txt",
+      "python/session-smoke.py"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "VERSION",
+      "sources.md"
+    ],
+    "metadata": [
+      "module.json",
+      "metadata.json"
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-25",
+  "lastUpdated": "2026-12-26",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -4831,6 +4831,55 @@
         "openspec/specs/domain-rules/supabase/spec.md",
         "openspec/specs/terminal-manager/spec.md",
         "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/appium": {
+      "path": "openspec/changes/archive/2026-12-26-add-appium-coding-standards-module/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-rwim"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/coding-standards/appium/CHANGELOG.md",
+        "augment-extensions/coding-standards/appium/README.md",
+        "augment-extensions/coding-standards/appium/VERSION",
+        "augment-extensions/coding-standards/appium/examples/README.md",
+        "augment-extensions/coding-standards/appium/examples/capabilities/android-local.json",
+        "augment-extensions/coding-standards/appium/examples/python/requirements.txt",
+        "augment-extensions/coding-standards/appium/examples/python/session-smoke.py",
+        "augment-extensions/coding-standards/appium/metadata.json",
+        "augment-extensions/coding-standards/appium/module.json",
+        "augment-extensions/coding-standards/appium/rules/01-baseline-and-compatibility.md",
+        "augment-extensions/coding-standards/appium/rules/02-sessions-capabilities-and-lifecycle.md",
+        "augment-extensions/coding-standards/appium/rules/03-locators-waits-and-test-design.md",
+        "augment-extensions/coding-standards/appium/rules/04-contexts-gestures-and-accessibility.md",
+        "augment-extensions/coding-standards/appium/rules/05-isolation-and-parallel-execution.md",
+        "augment-extensions/coding-standards/appium/rules/06-diagnostics-privacy-performance-and-ci.md",
+        "augment-extensions/coding-standards/appium/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/appium-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-26-add-appium-coding-standards-module/.openspec.yaml",
+        "openspec/changes/archive/2026-12-26-add-appium-coding-standards-module/README.md",
+        "openspec/changes/archive/2026-12-26-add-appium-coding-standards-module/design.md",
+        "openspec/changes/archive/2026-12-26-add-appium-coding-standards-module/proposal.md",
+        "openspec/changes/archive/2026-12-26-add-appium-coding-standards-module/specs/coding-standards/appium/spec.md",
+        "openspec/changes/archive/2026-12-26-add-appium-coding-standards-module/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-26-add-appium-coding-standards-module/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/appium/spec.md"
       ],
       "dependencies": []
     }
@@ -12251,6 +12300,55 @@
         "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
         "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
         "tests/fixtures/cross-platform-e2e/goldens/windsurfrules"
+      ]
+    },
+    "bd-rwim": {
+      "title": "Add Appium coding standards module and verify GUI package lifecycle",
+      "status": "closed",
+      "relatedSpecs": [
+        "coding-standards/appium",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/coding-standards/appium/CHANGELOG.md",
+        "augment-extensions/coding-standards/appium/README.md",
+        "augment-extensions/coding-standards/appium/VERSION",
+        "augment-extensions/coding-standards/appium/examples/README.md",
+        "augment-extensions/coding-standards/appium/examples/capabilities/android-local.json",
+        "augment-extensions/coding-standards/appium/examples/python/requirements.txt",
+        "augment-extensions/coding-standards/appium/examples/python/session-smoke.py",
+        "augment-extensions/coding-standards/appium/metadata.json",
+        "augment-extensions/coding-standards/appium/module.json",
+        "augment-extensions/coding-standards/appium/rules/01-baseline-and-compatibility.md",
+        "augment-extensions/coding-standards/appium/rules/02-sessions-capabilities-and-lifecycle.md",
+        "augment-extensions/coding-standards/appium/rules/03-locators-waits-and-test-design.md",
+        "augment-extensions/coding-standards/appium/rules/04-contexts-gestures-and-accessibility.md",
+        "augment-extensions/coding-standards/appium/rules/05-isolation-and-parallel-execution.md",
+        "augment-extensions/coding-standards/appium/rules/06-diagnostics-privacy-performance-and-ci.md",
+        "augment-extensions/coding-standards/appium/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/appium-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-26-add-appium-coding-standards-module/.openspec.yaml",
+        "openspec/changes/archive/2026-12-26-add-appium-coding-standards-module/README.md",
+        "openspec/changes/archive/2026-12-26-add-appium-coding-standards-module/design.md",
+        "openspec/changes/archive/2026-12-26-add-appium-coding-standards-module/proposal.md",
+        "openspec/changes/archive/2026-12-26-add-appium-coding-standards-module/specs/coding-standards/appium/spec.md",
+        "openspec/changes/archive/2026-12-26-add-appium-coding-standards-module/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-26-add-appium-coding-standards-module/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/appium/spec.md"
       ]
     }
   },

@@ -1,0 +1,6 @@
+{
+  "platformName": "Android",
+  "appium:automationName": "UiAutomator2",
+  "appium:deviceName": "<configured-emulator-name>",
+  "appium:app": "<path-readable-by-the-local-Appium-server>/synthetic-app.apk"
+}

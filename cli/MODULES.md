@@ -56,6 +56,24 @@ augx link coding-standards/angular
 augx link coding-standards/ansible
 ```
 
+### Appium Coding Standards
+- **Module**: `coding-standards/appium`
+- **Version**: 1.0.0
+- **Character Count**: ~38,784
+- **Description**: Project-agnostic Appium guidance for compatibility, sessions, locators, waits, platform contexts, isolation, diagnostics, accessibility, and CI.
+- **Contents**:
+  - 01 baseline and compatibility
+  - 02 sessions capabilities and lifecycle
+  - 03 locators waits and test design
+  - 04 contexts gestures and accessibility
+  - 05 isolation and parallel execution
+  - 06 diagnostics privacy performance and ci
+
+**Usage**:
+```bash
+augx link coding-standards/appium
+```
+
 ### Assembly Coding Standards
 - **Module**: `coding-standards/assembly`
 - **Version**: 1.0.0
@@ -1808,10 +1826,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 99
-- **Coding Standards**: 55
+- **Total Modules**: 100
+- **Coding Standards**: 56
 - **Domain Rules**: 34
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~6,126,029
+- **Total Character Count**: ~6,164,813

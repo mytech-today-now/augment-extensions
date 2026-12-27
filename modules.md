@@ -34,6 +34,21 @@ augx show coding-standards/angular
 augx link coding-standards/angular
 ```
 
+### Appium Coding Standards
+- **Module**: `coding-standards/appium`
+- **Version**: 1.0.0
+- **Character Count**: ~38,784
+- **Description**: Project-agnostic Appium guidance for server and client compatibility, sessions, locators, waits, native and hybrid contexts, isolation, accessibility, diagnostics, and CI.
+- **Contents**: Six focused rules, official sources checked on 2026-12-26, static JSON capabilities, and an optional Python Android session example with local prerequisites.
+
+**Usage**:
+
+```sh
+augx search Appium
+augx show coding-standards/appium
+augx link coding-standards/appium
+```
+
 ### Ansible Coding Standards
 - **Module**: `coding-standards/ansible`
 - **Version**: 1.0.0

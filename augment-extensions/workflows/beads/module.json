@@ -1,0 +1,59 @@
+{
+  "name": "beads",
+  "version": "1.0.0",
+  "displayName": "Beads Workflow",
+  "description": "Project-agnostic guidance for durable Beads task tracking, dependency-aware work, agent handoffs, and safe synchronization.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "dependencies": [],
+  "augment": {
+    "characterCount": 23655,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guide with augx link workflows/beads.",
+      "Read README.md and follow the consuming repository's Beads instructions."
+    ]
+  },
+  "tags": [
+    "beads",
+    "beads cli",
+    "bd",
+    "task tracking",
+    "task management",
+    "issue tracking",
+    "issues",
+    "dependencies",
+    "dependency graph",
+    "task graph",
+    "agent handoff",
+    "agent coordination",
+    "durable context",
+    "workflow"
+  ],
+  "files": [
+    "README.md",
+    "examples/creating-and-refining-tasks.md",
+    "examples/dependency-and-handoff.md",
+    "module.json",
+    "rules/01-inspect-and-create.md",
+    "rules/02-dependencies-and-ready-work.md",
+    "rules/03-progress-and-handoffs.md",
+    "rules/04-sync-recovery-and-privacy.md",
+    "sources.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/creating-and-refining-tasks.md",
+    "examples/dependency-and-handoff.md",
+    "rules/01-inspect-and-create.md",
+    "rules/02-dependencies-and-ready-work.md",
+    "rules/03-progress-and-handoffs.md",
+    "rules/04-sync-recovery-and-privacy.md",
+    "sources.md"
+  ]
+}

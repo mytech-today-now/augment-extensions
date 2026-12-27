@@ -5000,6 +5000,49 @@
     }
   },
   "tasks": {
+    "bd-6rmx": {
+      "title": "Add canonical Beads workflow module and generic GUI integration proof",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "augment-extensions/workflows/beads/README.md",
+        "augment-extensions/workflows/beads/examples/creating-and-refining-tasks.md",
+        "augment-extensions/workflows/beads/examples/dependency-and-handoff.md",
+        "augment-extensions/workflows/beads/module.json",
+        "augment-extensions/workflows/beads/rules/01-inspect-and-create.md",
+        "augment-extensions/workflows/beads/rules/02-dependencies-and-ready-work.md",
+        "augment-extensions/workflows/beads/rules/03-progress-and-handoffs.md",
+        "augment-extensions/workflows/beads/rules/04-sync-recovery-and-privacy.md",
+        "augment-extensions/workflows/beads/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/beads-module.integration.test.ts",
+        "modules.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "bd-tsw1": {
+      "title": "Investigate agent-engineering loop status test failures",
+      "status": "open",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
+    },
     "bd-au69": {
       "title": "Add TensorFlow coding standards module and verify GUI package lifecycle",
       "status": "blocked",

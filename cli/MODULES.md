@@ -1709,6 +1709,22 @@ augx link visual-design
 augx link workflows/agent-engineering
 ```
 
+### Beads Workflow
+- **Module**: `workflows/beads`
+- **Version**: 1.0.0
+- **Character Count**: ~23,655
+- **Description**: Project-agnostic guidance for durable Beads task tracking, dependency-aware work, agent handoffs, and safe synchronization.
+- **Contents**:
+  - 01 inspect and create
+  - 02 dependencies and ready work
+  - 03 progress and handoffs
+  - 04 sync recovery and privacy
+
+**Usage**:
+```bash
+augx link workflows/beads
+```
+
 ### Cross-Platform Distribution Workflow
 - **Module**: `workflows/cross-platform`
 - **Version**: 1.0.0
@@ -1863,10 +1879,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 102
+- **Total Modules**: 103
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 4
+- **Workflows**: 5
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~6,232,448
+- **Total Character Count**: ~6,256,103

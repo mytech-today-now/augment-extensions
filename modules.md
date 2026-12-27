@@ -1618,6 +1618,21 @@ augx decision setup --dry-run
 augx link workflows/agent-engineering
 ```
 
+### Beads Workflow
+- **Module**: `workflows/beads`
+- **Version**: 1.0.0
+- **Character Count**: 23,655
+- **Description**: Project-agnostic guidance for durable Beads task tracking, dependency-aware work, agent handoffs, and safe synchronization.
+- **Contents**: Four rules for inspection and issue authoring, dependency ordering, progress and handoffs, and synchronization, recovery, and privacy. Includes two synthetic review examples and upstream source links.
+- **Boundaries**: Static guidance only. It does not install Beads, change a consuming project, execute tasks, or synchronize task data. Follow the consuming project's installed CLI and storage configuration.
+
+**Usage**:
+```bash
+augx search beads
+augx show workflows/beads README.md
+augx link workflows/beads
+```
+
 ### OpenSpec Workflow
 - **Module**: `workflows/openspec`
 - **Version**: 1.0.0

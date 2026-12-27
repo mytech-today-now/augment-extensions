@@ -56,6 +56,8 @@ const matlabId = 'coding-standards/matlab';
 const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, appiumId, aiDevelopmentId, dockerId, elasticsearchId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, supabaseId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, railsId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
 const openSpecId = 'workflows/openspec';
 expected.push(openSpecId);
+const beadsId = 'workflows/beads';
+expected.push(beadsId);
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, flutterId, svelteId, scalaId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -175,6 +177,13 @@ async function verify(consumer, packageRoot) {
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
   for (const query of ['OpenSpec', 'spec-driven development', openSpecId]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(`Module: ${openSpecId}`)));
+  }
+  for (const query of ['Beads', 'BEADS', 'task tracking', 'issues', 'dependencies', 'task graph', beadsId]) {
+    check(`search ${query}`, () => {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${beadsId}`), `Packaged Beads search missed ${query}`);
+      assert.strictEqual(result.split(`Module: ${beadsId}`).length - 1, 1, `Packaged Beads search returned duplicates for ${query}`);
+    });
   }
   for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], ['Lean', leanId], ['Lean 4', leanId], ['lean4', leanId], ['lean-standards', leanId], [leanId, leanId], [kotlinId, kotlinId], ['Kotlin', kotlinId], ['KOTLIN', kotlinId], ['Kotlin Coding Standards', kotlinId], ['kotlin-standards', kotlinId], ['kotlin-lang', kotlinId], ['kotlin-language', kotlinId], ['kotlin-coroutines', kotlinId], ['kotlin-jvm', kotlinId], ['kotlin-android', kotlinId], ['kotlin-multiplatform', kotlinId], ['NestJS', nestjsId], ['Nest.js', nestjsId], ['nest-js', nestjsId], ['nestjs-standards', nestjsId], [nestjsId, nestjsId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Terraform', terraformId], ['HashiCorp Terraform', terraformId], ['HCL', terraformId], ['terraform-standards', terraformId], ['coding-standards/terraform', terraformId], ['GraphQL', graphqlId], ['graphql-standards', graphqlId], ['GraphQL schema', graphqlId], ['SDL', graphqlId], ['gql', graphqlId], [graphqlId, graphqlId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['Postgres', postgresqlId], ['pgsql', postgresqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
@@ -1647,6 +1656,58 @@ async function verify(consumer, packageRoot) {
     }
     assert.deepStrictEqual(read().modules, openspecBeforeGuiModules);
     assert.deepStrictEqual(read().settings, openspecBeforeGuiSettings);
+    assertDependenciesUnchanged();
+  });
+  const packagedBeads = discoverModules().find(module => module.fullName === beadsId);
+  check('installed Beads manifest, exact inventory, static assets, and validation survive packaging', () => {
+    assert(packagedBeads, 'Packaged Beads workflow module was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === beadsId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedBeads.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'beads');
+    assert.strictEqual(manifest.displayName, 'Beads Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedBeads.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedBeads), manifest.guiAssets.slice().sort());
+    assert(!manifest.guiAssets.includes('module.json'), 'GUI assets must not expose module metadata as guidance');
+    assert.strictEqual(calculateModuleCharacterCount(packagedBeads.path), manifest.augment.characterCount);
+    assert(command(['validate', beadsId]).stdout.includes('Character count matches declaration'));
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedBeads.path, asset), 'utf8');
+      assert(command(['show', beadsId, asset, '--format', 'text']).stdout.includes(content), `Packaged Beads asset was not readable: ${asset}`);
+    }
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === beadsId).length, 1);
+  });
+  const beadsBeforeGuiModules = read().modules;
+  const beadsBeforeGuiSettings = read().settings;
+  const beadsGuiLogStart = logs.length;
+  const beadsManifest = JSON.parse(fs.readFileSync(path.join(packagedBeads.path, 'module.json'), 'utf8'));
+  await session([
+    { action: 'search' }, { searchTerm: beadsId }, { linkNow: false }, { viewDetails: true },
+    { moduleId: beadsId }, ...beadsManifest.guiAssets.map(asset => ({ asset })),
+    { asset: 'manage' }, { selectedModules: [beadsId] }, { confirm: true },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const moduleQuestion = questions.find(question => question.name === 'moduleId');
+    if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === beadsId));
+    const assetQuestion = questions.find(question => question.name === 'asset');
+    if (assetQuestion) for (const asset of beadsManifest.guiAssets) {
+      assert(assetQuestion.choices.some(choice => choice.value === asset));
+    }
+    const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+    if (selectionQuestion) assert(selectionQuestion.choices.some(choice => choice.value === beadsId));
+  });
+  check('installed GUI searches, browses, links, and unlinks Beads while preserving sibling configuration', () => {
+    const output = logs.slice(beadsGuiLogStart).join('\n');
+    assert(output.includes(`ID: ${beadsId}`), 'Installed GUI did not show Beads identity');
+    assert(output.includes('Beads Workflow'), 'Installed GUI did not show Beads display metadata');
+    for (const asset of beadsManifest.guiAssets) {
+      assert(output.includes(fs.readFileSync(path.join(packagedBeads.path, asset), 'utf8')),
+        `Installed GUI did not display Beads asset ${asset} as static text`);
+    }
+    assert.deepStrictEqual(read().modules, beadsBeforeGuiModules);
+    assert.deepStrictEqual(read().settings, beadsBeforeGuiSettings);
     assertDependenciesUnchanged();
   });
   const railsModule = discoverModules().find(module => module.fullName === railsId);

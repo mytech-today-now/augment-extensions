@@ -215,11 +215,18 @@ export function validateModuleMetadata(metadata: any): ValidationResult {
     if (!Array.isArray(metadata.files)) {
       errors.push('files must be an array');
     } else {
+      const normalizedFiles = new Set<string>();
       metadata.files.forEach((file: unknown, index: number) => {
         if (typeof file !== 'string' || file.trim().length === 0) {
           errors.push(`files[${index}] must be a non-empty relative path`);
           return;
         }
+
+        const normalizedFile = path.posix.normalize(file.replace(/\\/g, '/')).toLowerCase();
+        if (normalizedFiles.has(normalizedFile)) {
+          errors.push(`files must not contain duplicates: ${file}`);
+        }
+        normalizedFiles.add(normalizedFile);
 
         const segments = file.replace(/\\/g, '/').split('/');
         if (path.isAbsolute(file) || path.win32.isAbsolute(file) || segments.includes('..')) {

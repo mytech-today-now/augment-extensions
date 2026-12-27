@@ -1,0 +1,57 @@
+{
+  "name": "react-native-testing-library-standards",
+  "version": "1.0.0",
+  "displayName": "React Native Testing Library Standards",
+  "description": "Project-agnostic, version-aware guidance for React Native Testing Library setup, queries, interactions, async behavior, accessibility assertions, and component-test boundaries.",
+  "type": "coding-standards",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 39555,
+    "priority": "high",
+    "category": "coding-standards",
+    "autoLoad": false
+  },
+  "dependencies": [],
+  "tags": [
+    "react native testing library",
+    "react-native-testing-library",
+    "react-native-testing-library-standards",
+    "rntl",
+    "@testing-library/react-native",
+    "react native component testing",
+    "react native user event",
+    "react native accessibility queries",
+    "react native test renderer"
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "examples/README.md",
+    "metadata.json",
+    "module.json",
+    "rules/01-baseline-and-compatibility.md",
+    "rules/02-setup-and-isolation.md",
+    "rules/03-render-providers-and-state.md",
+    "rules/04-queries-and-accessibility.md",
+    "rules/05-user-interactions-and-events.md",
+    "rules/06-async-state-and-timers.md",
+    "rules/07-mocks-snapshots-and-diagnostics.md",
+    "rules/08-native-and-device-boundaries.md",
+    "sources.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "sources.md",
+    "rules/01-baseline-and-compatibility.md",
+    "rules/02-setup-and-isolation.md",
+    "rules/03-render-providers-and-state.md",
+    "rules/04-queries-and-accessibility.md",
+    "rules/05-user-interactions-and-events.md",
+    "rules/06-async-state-and-timers.md",
+    "rules/07-mocks-snapshots-and-diagnostics.md",
+    "rules/08-native-and-device-boundaries.md",
+    "examples/README.md"
+  ]
+}

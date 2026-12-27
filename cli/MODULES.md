@@ -850,6 +850,26 @@ augx link coding-standards/rails
 augx link coding-standards/react
 ```
 
+### React Native Testing Library Standards
+- **Module**: `coding-standards/react-native-testing-library`
+- **Version**: 1.0.0
+- **Character Count**: ~39,555
+- **Description**: Project-agnostic, version-aware guidance for React Native Testing Library setup, queries, interactions, async behavior, accessibility assertions, and component-test boundaries.
+- **Contents**:
+  - 01 baseline and compatibility
+  - 02 setup and isolation
+  - 03 render providers and state
+  - 04 queries and accessibility
+  - 05 user interactions and events
+  - 06 async state and timers
+  - 07 mocks snapshots and diagnostics
+  - 08 native and device boundaries
+
+**Usage**:
+```bash
+augx link coding-standards/react-native-testing-library
+```
+
 ### Ruby Coding Standards
 - **Module**: `coding-standards/ruby`
 - **Version**: 1.0.0
@@ -1826,10 +1846,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 100
-- **Coding Standards**: 56
+- **Total Modules**: 101
+- **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Workflows**: 3
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~6,164,813
+- **Total Character Count**: ~6,204,368

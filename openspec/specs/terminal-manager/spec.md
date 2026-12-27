@@ -89,16 +89,23 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 - **THEN** the extra file SHALL not appear in GUI browse choices
 - **AND** focused inventory checks SHALL report that the on-disk files do not match the declared inventory
 
+#### Scenario: Duplicate manifest file paths are rejected
+
+- **GIVEN** a module manifest declares the same file path more than once, including case or separator variants that resolve to the same path
+- **WHEN** Augx validates the manifest or builds GUI choices
+- **THEN** validation SHALL report the duplicate inventory entry
+- **AND** the GUI SHALL not expose duplicate browse entries for that path
+
 #### Scenario: Browse all discovered coding standards
 
-- **GIVEN** the installed Augx package contains valid manifests for the 55 canonical modules listed in the search scenario
+- **GIVEN** the installed Augx package contains valid manifests for the 57 canonical modules listed in the search scenario
 - **WHEN** a user opens `Browse Coding Standards & Tools`
 - **THEN** the category list contains each canonical module for browsing and linking
 
 #### Scenario: Search and link every requested coding standard
 
-- **GIVEN** the installed Augx package contains all 55 requested module manifests
-- The canonical IDs are `coding-standards/angular`, `coding-standards/ansible`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/flask`, `coding-standards/flutter`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/haskell`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jenkins`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/lean`, `coding-standards/matlab`, `coding-standards/nodejs`, `coding-standards/nestjs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/rails`, `coding-standards/react`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`, `coding-standards/swift`, `coding-standards/tensorflow`, `coding-standards/terraform`, `coding-standards/typescript`, and `coding-standards/vue`.
+- **GIVEN** the installed Augx package contains all 57 requested module manifests
+- The canonical IDs are `coding-standards/angular`, `coding-standards/ansible`, `coding-standards/appium`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/flask`, `coding-standards/flutter`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/haskell`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jenkins`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/lean`, `coding-standards/matlab`, `coding-standards/nodejs`, `coding-standards/nestjs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/rails`, `coding-standards/react`, `coding-standards/react-native-testing-library`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`, `coding-standards/swift`, `coding-standards/tensorflow`, `coding-standards/terraform`, `coding-standards/typescript`, and `coding-standards/vue`.
 - **WHEN** a user searches for each canonical module ID and selects it for linking
 - **THEN** each module is linked under its canonical ID exactly once and unrelated existing links remain intact
 
@@ -435,3 +442,30 @@ Package verification SHALL confirm that the Appium manifest and every declared b
 - **WHEN** package verification discovers the module and resolves its declared browse assets
 - **THEN** each Appium asset SHALL be readable under the canonical module ID
 - **AND** the verified package SHALL preserve the same manifest-driven behavior as the source tree
+
+### Requirement: RNTL standards use canonical terminal-manager flows
+
+The terminal manager SHALL discover the RNTL module from its manifest and expose its declared documentation and examples through generic search, detail, static browsing, and reversible link flows.
+
+#### Scenario: Search RNTL without merging adjacent standards
+- **GIVEN** React, Jest, Appium, and RNTL manifests are available
+- **WHEN** a user searches for React Native Testing Library, RNTL, the package name, or the RNTL canonical ID
+- **THEN** the canonical RNTL module SHALL appear exactly once with its own metadata
+- **AND** RNTL-specific queries SHALL not return the React, Jest, or Appium modules
+
+#### Scenario: Browse RNTL assets without execution
+- **GIVEN** a user opens RNTL module details
+- **WHEN** the user selects its README, declared rules, sources, or examples
+- **THEN** the terminal manager SHALL display each declared asset as static text
+- **AND** browsing SHALL not execute examples, install testing dependencies, or launch a React Native runtime
+
+#### Scenario: Link and unlink RNTL while preserving project settings
+- **GIVEN** a disposable project contains a sibling module, a version pin, and custom settings
+- **WHEN** a user links RNTL, repeats the link, cancels an unlink, and confirms an unlink through the GUI, CLI, or both
+- **THEN** RNTL SHALL be linked at most once and removed only after confirmed unlink
+- **AND** cancellation SHALL write nothing and all unrelated records and settings SHALL remain unchanged
+
+#### Scenario: Verify RNTL in an installed package
+- **GIVEN** the installed Augx package contains the RNTL manifest and declared assets
+- **WHEN** the package verifier discovers the module and opens each declared browse asset
+- **THEN** the canonical ID, metadata, and every declared asset SHALL remain available to the generic manager

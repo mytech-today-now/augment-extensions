@@ -15,6 +15,7 @@ const graphqlId = 'coding-standards/graphql';
 const terraformId = 'coding-standards/terraform';
 const cordovaId = 'coding-standards/cordova';
 const appiumId = 'coding-standards/appium';
+const rntlId = 'coding-standards/react-native-testing-library';
 const sqlId = 'coding-standards/sql';
 const aiDevelopmentId = 'domain-rules/ai-development';
 const dockerId = 'domain-rules/docker';
@@ -68,6 +69,8 @@ expected.push(tensorflowId);
 requestedCodingStandards.push(tensorflowId);
 expected.push(appiumId);
 requestedCodingStandards.push(appiumId);
+expected.push(rntlId);
+requestedCodingStandards.push(rntlId);
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
 function check(name, callback) { const value = callback(); checks.push(name); return value; }
@@ -3384,6 +3387,87 @@ async function verify(consumer, packageRoot) {
   command(['unlink', appiumId]);
   command(['unlink', appiumId]);
   check('installed Appium CLI repeated link and unlink preserve configuration', () => {
+    assert.deepStrictEqual(read().modules, initial);
+    assert(read().settings.custom);
+  });
+  const packagedRntl = discoverModules().find(module => module.fullName === rntlId);
+  check('installed RNTL metadata, complete inventory, character count, validation, and declared assets survive packaging', () => {
+    assert(packagedRntl, 'Packaged React Native Testing Library module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedRntl.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(packagedRntl.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'react-native-testing-library-standards');
+    assert.strictEqual(manifest.displayName, 'React Native Testing Library Standards');
+    assert.strictEqual(manifest.type, 'coding-standards');
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.strictEqual(metadata.version, manifest.version);
+    assert.strictEqual(metadata.compatibility.documentationChecked, '2026-12-26');
+    assert.strictEqual(metadata.compatibility.currentRntlSnapshot, '14.1.1');
+    assert.strictEqual(manifest.language, undefined);
+    assert.strictEqual(manifest.framework, undefined);
+    assert.strictEqual(metadata.language, undefined);
+    assert.strictEqual(metadata.framework, undefined);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedRntl.path).sort());
+    assert.strictEqual(new Set(manifest.files).size, manifest.files.length);
+    assert.deepStrictEqual(metadata.files.rules.slice().sort(), manifest.files
+      .filter(file => file.startsWith('rules/')).map(file => file.slice('rules/'.length)).sort());
+    assert.deepStrictEqual(manifest.guiAssets.slice().sort(), getGuiModuleAssets(packagedRntl));
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(packagedRntl.path), manifest.augment.characterCount);
+    assert.strictEqual(fs.readFileSync(path.join(packagedRntl.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    for (const asset of manifest.guiAssets) {
+      const assetPath = path.join(packagedRntl.path, asset);
+      assert(fs.statSync(assetPath).isFile(), `Unshipped RNTL GUI asset: ${asset}`);
+      const content = fs.readFileSync(assetPath, 'utf8').trim();
+      assert(command(['show', 'module', rntlId, asset, '--format', 'text']).stdout.includes(content),
+        `Installed CLI could not read RNTL asset: ${asset}`);
+    }
+    assert(command(['validate', rntlId]).stdout.includes('Character count matches declaration'));
+    const shown = command(['show', rntlId]).stdout;
+    assert(shown.includes(rntlId));
+    assert(shown.includes(`Version: ${manifest.version}`));
+  });
+  check('installed RNTL search aliases stay separate from React, Jest, and Appium', () => {
+    for (const query of ['React Native Testing Library', 'react-native-testing-library', 'react-native-testing-library-standards', 'RNTL', '@testing-library/react-native', rntlId]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${rntlId}`), `Packaged RNTL search missed ${query}`);
+      assert.strictEqual(result.split(`Module: ${rntlId}`).length - 1, 1, `Packaged RNTL search duplicated ${query}`);
+      assert(!result.includes('Module: coding-standards/react\n'), `RNTL search unexpectedly matched React for ${query}`);
+      assert(!result.includes('Module: coding-standards/jest\n'), `RNTL search unexpectedly matched Jest for ${query}`);
+      assert(!result.includes(`Module: ${appiumId}`), `RNTL search unexpectedly matched Appium for ${query}`);
+    }
+  });
+  await session([
+    { action: 'search' }, { searchTerm: 'RNTL', linkNow: true },
+    { selectedModules: [rntlId] }, { confirm: false }, { action: 'exit' }
+  ]);
+  const rntlAssets = getGuiModuleAssets(packagedRntl);
+  await session([
+    { action: 'browse-modules' }, { moduleId: rntlId },
+    ...rntlAssets.map(asset => ({ asset })),
+    { asset: 'manage' }, { selectedModules: [rntlId] }, { confirm: true },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: false },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed RNTL GUI search, static asset browsing, cancellation, and link lifecycle preserve unrelated settings', () => {
+    assert(logs.join('\n').includes('# React Native Testing Library Standards'));
+    assert(logs.join('\n').includes('RNTL 14.1.1'));
+    assert(logs.join('\n').includes('Sources were checked on **2026-12-26**'));
+    assert.deepStrictEqual(read().modules, initial);
+    assert(read().settings.custom);
+    assert(!fs.existsSync(path.join(consumer, '.augx-decision')));
+    assertDependenciesUnchanged();
+  });
+  command(['link', rntlId]);
+  command(['link', rntlId]);
+  assert.strictEqual(read().modules.filter(record => record.name === rntlId).length, 1);
+  command(['unlink', rntlId]);
+  command(['unlink', rntlId]);
+  check('installed RNTL CLI repeated link and unlink preserve configuration', () => {
     assert.deepStrictEqual(read().modules, initial);
     assert(read().settings.custom);
   });

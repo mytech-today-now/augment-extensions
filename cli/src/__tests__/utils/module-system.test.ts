@@ -2,7 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
-import { loadModule, validateModuleStructure, validateProjectAgnostic } from '../../utils/module-system';
+import { loadModule, validateModuleMetadata, validateModuleStructure, validateProjectAgnostic } from '../../utils/module-system';
 
 const MODULE_METADATA = {
   name: 'test-module',
@@ -86,6 +86,17 @@ describe('module metadata validation and loading', () => {
       expect(result.valid).toBe(false);
       expect(result.errors).toContain('tags must be an array');
     });
+  });
+
+  it.each([
+    ['README.md', 'README.md'],
+    ['rules/01-example.md', 'rules\\01-example.md'],
+    ['README.md', 'readme.md'],
+  ])('rejects duplicate module file paths after normalization: %s and %s', (first, second) => {
+    const result = validateModuleMetadata({ ...MODULE_METADATA, files: [first, second] });
+
+    expect(result.valid).toBe(false);
+    expect(result.errors).toContain(`files must not contain duplicates: ${second}`);
   });
 });
 

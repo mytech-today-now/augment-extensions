@@ -274,6 +274,13 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
   - Styling (CSS Modules, Styled Components, Tailwind)
   - Error handling (Error Boundaries, async errors)
 
+### [React Native Testing Library Standards](./react-native-testing-library/spec.md)
+- **Module**: `augment-extensions/coding-standards/react-native-testing-library/`
+- **Canonical ID**: `coding-standards/react-native-testing-library`
+- **Type**: `coding-standards`
+- **Scope**: Project-agnostic, version-aware RNTL setup, rendering, accessible queries, interactions, asynchronous behavior, isolated mocks, and component-test boundaries.
+- **Compatibility**: Follow the consuming project's lockfile and current official guidance. The dated RNTL 14.1.1 snapshot requires React 19 or newer, React Native 0.78 or newer, a Test Renderer version matching the React minor, and Node.js `^22.13.0 || >=24`; Jest >=29 is an optional peer.
+
 ### [Ruby Coding Standards](./ruby/spec.md)
 - **Module**: `augment-extensions/coding-standards/ruby/`
 - **Canonical ID**: `coding-standards/ruby`

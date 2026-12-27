@@ -740,6 +740,21 @@ augx show coding-standards/terraform README.md
 augx link coding-standards/react
 ```
 
+### React Native Testing Library Standards
+- **Module**: `coding-standards/react-native-testing-library`
+- **Version**: 1.0.0
+- **Character Count**: 39,555
+- **Description**: Project-agnostic, version-aware guidance for RNTL setup, queries, interactions, async behavior, accessibility assertions, and component-test boundaries.
+- **Contents**: Eight focused rules, synchronized metadata, dated first-party references, and synthetic component-test examples.
+
+```bash
+augx search RNTL
+augx link coding-standards/react-native-testing-library
+augx show coding-standards/react-native-testing-library README.md
+```
+
+See the [React Native Testing Library guide](augment-extensions/coding-standards/react-native-testing-library/README.md) for its compatibility snapshot and usage boundaries.
+
 ### TypeScript Standards
 - **Module**: `coding-standards/typescript`
 - **Version**: 2.1.0

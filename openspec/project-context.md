@@ -33,7 +33,7 @@ augment-extensions/
 ├── openspec/                    # Spec-driven development
 │   ├── specs/                   # Source of truth specs
 │   ├── changes/                 # Proposed changes
-│   └── archive/                 # Completed changes
+│   │   └── archive/             # Completed changes
 ├── .beads/                      # Task tracking
 └── docs/                        # Documentation
 ```
@@ -42,37 +42,28 @@ augment-extensions/
 
 1. **coding-standards** - Language/framework specific standards
 2. **domain-rules** - Domain-specific guidelines (web, API, security)
-3. **workflows** - Process integration (OpenSpec, Beads)
+3. **workflows** - Process integration (OpenSpec, distribution, decision policy, and agent engineering)
 4. **examples** - Code examples and patterns
 
 ## Current State
 
-### Implemented Modules
+### Module Catalog and Task Tracking
 
-1. **TypeScript Standards** (`coding-standards/typescript`)
-   - Character count: ~15,420
-   - Naming conventions, type safety, error handling
-
-2. **OpenSpec Workflow** (`workflows/openspec`)
-   - Character count: ~30,505
-   - Spec-driven development workflow
-
-3. **Beads Workflow** (`workflows/beads`)
-   - Character count: ~36,816
-   - Git-backed issue tracking for AI agents
+- Module manifests under `augment-extensions/` are the source of truth for module identity and metadata.
+- The canonical OpenSpec workflow module is `workflows/openspec`; its verified recursive character count is 28,080.
+- Beads is a native task tracker in this repository, not a module. Its local command and storage guide is `.beads/README.md`.
 
 ### CLI Tool
 
-- **Status**: Foundation created, commands not yet implemented
-- **Commands**: init, list, show, link, search, update, version
-- **Technology**: TypeScript/Node.js
+- The Augx CLI is implemented under `cli/` in TypeScript and Node.js.
+- Run `augx --help` for the current command list and syntax.
 
 ## Integration Pattern
 
-Follows the `AGENTS.md` convention used by OpenSpec and Beads:
+Follows the project-level `AGENTS.md` convention used by OpenSpec and native Beads:
 - AI agents read `AGENTS.md` for project-specific instructions
 - Modules can be used with or without CLI installation
-- Manual file operations supported for all workflows
+- OpenSpec workflows are available as static module guidance; Beads operations use the native `bd` CLI
 
 ## Key Principles
 

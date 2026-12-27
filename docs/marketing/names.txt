@@ -49,8 +49,9 @@ nord	wordpress-plugin
 
 Workflows
 adr-support	database
-agent-engineering	decision-layer
+agent-engineering	openspec
 cross-platform	wordpress-plugin
+database
 
 Examples
 design-patterns	rest-api-plugin

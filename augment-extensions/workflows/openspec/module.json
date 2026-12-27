@@ -1,0 +1,59 @@
+{
+  "name": "openspec",
+  "version": "1.0.0",
+  "displayName": "OpenSpec Workflow",
+  "description": "Spec-driven change planning from a scoped proposal through delta specifications, implementation gates, verification, and closeout.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 28080,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link module: augx link workflows/openspec",
+      "Read rules/01-change-lifecycle.md for the end-to-end gates",
+      "Read rules/02-proposals-and-specs.md before drafting artifacts",
+      "Use the consuming repository's OpenSpec configuration and supported commands"
+    ]
+  },
+  "tags": [
+    "openspec",
+    "open spec",
+    "openspec workflow",
+    "spec-driven development",
+    "spec driven development",
+    "change proposal",
+    "delta specification",
+    "requirements",
+    "task planning",
+    "implementation gates",
+    "verification",
+    "workflow"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/workspace-alert-preferences.md",
+    "module.json",
+    "rules/01-change-lifecycle.md",
+    "rules/02-proposals-and-specs.md",
+    "rules/03-tasks-and-tracking.md",
+    "rules/04-implementation-gates-and-verification.md",
+    "rules/05-closeout-and-boundaries.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/workspace-alert-preferences.md",
+    "rules/01-change-lifecycle.md",
+    "rules/02-proposals-and-specs.md",
+    "rules/03-tasks-and-tracking.md",
+    "rules/04-implementation-gates-and-verification.md",
+    "rules/05-closeout-and-boundaries.md"
+  ]
+}

@@ -178,7 +178,7 @@ describe('GUI Components', () => {
         { fullName: 'coding-standards/perl', metadata: { name: 'perl-standards', version: '1.0.0', displayName: 'Perl Coding Standards', description: 'Perl guidance', type: 'coding-standards' } },
         { fullName: 'coding-standards/python', metadata: { name: 'python-standards', version: '1.0.0', displayName: 'Python Coding Standards', description: 'Python guidance', type: 'coding-standards' } },
         { fullName: 'coding-standards/python-ml-ai', metadata: { name: 'python-ml-ai-standards', version: '1.0.0', displayName: 'Python ML and AI Coding Standards', description: 'Python machine learning and AI guidance', type: 'coding-standards' } },
-        { fullName: 'workflows/openspec', metadata: { name: 'openspec', version: '1.0.0', displayName: 'OpenSpec', description: 'Workflow guidance', type: 'workflows' } }
+        { fullName: 'workflows/future', metadata: { name: 'future-workflow', version: '1.0.0', displayName: 'Future Workflow', description: 'Workflow guidance', type: 'workflows' } }
       ];
       let mainMenuChoices: Array<{ value: string }> = [];
       let browseChoices: Array<{ value: string }> = [];
@@ -361,8 +361,8 @@ describe('GUI Components', () => {
           metadata: { displayName: 'HTML Standards', description: 'HTML coding standards', tags: [] }
         },
         {
-          fullName: 'workflows/openspec',
-          metadata: { displayName: 'OpenSpec', description: 'Spec-driven development workflow', tags: [] }
+          fullName: 'workflows/future',
+          metadata: { displayName: 'Future Workflow', description: 'Spec-driven development workflow', tags: [] }
         }
       ];
 
@@ -377,7 +377,7 @@ describe('GUI Components', () => {
 
       await guiCommand();
 
-      expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('OpenSpec'));
+      expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('Future Workflow'));
       expect(consoleLogSpy).not.toHaveBeenCalledWith(expect.stringContaining('HTML Standards'));
     });
 

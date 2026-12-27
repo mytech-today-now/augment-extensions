@@ -7,7 +7,7 @@ describe('GUI repository filtering', () => {
       metadata: { modules: undefined }
     },
     {
-      fullName: 'workflows/openspec',
+      fullName: 'workflows/future',
       metadata: { modules: undefined }
     }
   ] as any[];
@@ -16,12 +16,12 @@ describe('GUI repository filtering', () => {
     const linkedModules = [
       'coding-standards/html',
       'domain-rules/missing-module',
-      'workflows/openspec'
+      'workflows/future'
     ];
 
     expect(filterLinkedModulesToRepoModules(linkedModules, repoModules as any)).toEqual([
       'coding-standards/html',
-      'workflows/openspec'
+      'workflows/future'
     ]);
   });
 
@@ -32,7 +32,7 @@ describe('GUI repository filtering', () => {
         metadata: {
           modules: [
             { id: 'coding-standards/html', version: '1.0.0', required: true },
-            { id: 'workflows/openspec', version: '1.0.0', required: true }
+            { id: 'workflows/future', version: '1.0.0', required: true }
           ]
         }
       },

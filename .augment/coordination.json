@@ -4954,6 +4954,49 @@
         "cli/src/utils/module-system.ts",
         "cli/src/__tests__/utils/module-system.test.ts"
       ]
+    },
+    "workflows/openspec": {
+      "path": "openspec/specs/workflows/openspec/spec.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-x0wd"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "AGENTS.md",
+        "README.md",
+        "augment-extensions/workflows/openspec/README.md",
+        "augment-extensions/workflows/openspec/examples/README.md",
+        "augment-extensions/workflows/openspec/examples/workspace-alert-preferences.md",
+        "augment-extensions/workflows/openspec/module.json",
+        "augment-extensions/workflows/openspec/rules/01-change-lifecycle.md",
+        "augment-extensions/workflows/openspec/rules/02-proposals-and-specs.md",
+        "augment-extensions/workflows/openspec/rules/03-tasks-and-tracking.md",
+        "augment-extensions/workflows/openspec/rules/04-implementation-gates-and-verification.md",
+        "augment-extensions/workflows/openspec/rules/05-closeout-and-boundaries.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/gui-repo-filtering.test.ts",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "cli/src/commands/__tests__/openspec-module.integration.test.ts",
+        "docs/marketing/names.txt",
+        "modules.md",
+        "openspec/changes/archive/2026-12-26-restore-openspec-workflow-module/.openspec.yaml",
+        "openspec/changes/archive/2026-12-26-restore-openspec-workflow-module/design.md",
+        "openspec/changes/archive/2026-12-26-restore-openspec-workflow-module/proposal.md",
+        "openspec/changes/archive/2026-12-26-restore-openspec-workflow-module/specs/workflows/openspec/spec.md",
+        "openspec/changes/archive/2026-12-26-restore-openspec-workflow-module/tasks.md",
+        "openspec/project-context.md",
+        "openspec/specs/workflows/openspec/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -12472,6 +12515,49 @@
         "cli/src/utils/module-system.ts",
         "cli/src/__tests__/utils/module-system.test.ts"
       ]
+    },
+    "bd-x0wd": {
+      "title": "Restore the OpenSpec workflow module and verify GUI integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/openspec"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "AGENTS.md",
+        "README.md",
+        "augment-extensions/workflows/openspec/README.md",
+        "augment-extensions/workflows/openspec/examples/README.md",
+        "augment-extensions/workflows/openspec/examples/workspace-alert-preferences.md",
+        "augment-extensions/workflows/openspec/module.json",
+        "augment-extensions/workflows/openspec/rules/01-change-lifecycle.md",
+        "augment-extensions/workflows/openspec/rules/02-proposals-and-specs.md",
+        "augment-extensions/workflows/openspec/rules/03-tasks-and-tracking.md",
+        "augment-extensions/workflows/openspec/rules/04-implementation-gates-and-verification.md",
+        "augment-extensions/workflows/openspec/rules/05-closeout-and-boundaries.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/gui-repo-filtering.test.ts",
+        "cli/src/commands/__tests__/gui.test.ts",
+        "cli/src/commands/__tests__/openspec-module.integration.test.ts",
+        "docs/marketing/names.txt",
+        "modules.md",
+        "openspec/changes/archive/2026-12-26-restore-openspec-workflow-module/.openspec.yaml",
+        "openspec/changes/archive/2026-12-26-restore-openspec-workflow-module/design.md",
+        "openspec/changes/archive/2026-12-26-restore-openspec-workflow-module/proposal.md",
+        "openspec/changes/archive/2026-12-26-restore-openspec-workflow-module/specs/workflows/openspec/spec.md",
+        "openspec/changes/archive/2026-12-26-restore-openspec-workflow-module/tasks.md",
+        "openspec/project-context.md",
+        "openspec/specs/workflows/openspec/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -14370,13 +14456,18 @@
     "cli/src/commands/__tests__/gui-repo-filtering.test.ts": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-lluw"
+        "bd-lluw",
+        "bd-x0wd"
       ],
       "governedBy": [
-        "terminal-manager"
+        "terminal-manager",
+        "workflows/openspec"
       ],
       "rulesApplied": [
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "cli/docs/GUI_ARCHITECTURE.md": {
@@ -14422,7 +14513,8 @@
         "bd-qsua",
         "bd-w3s0",
         "bd-zbfb",
-        "bd-8rnl"
+        "bd-8rnl",
+        "bd-x0wd"
       ],
       "governedBy": [
         "terminal-manager",
@@ -14431,7 +14523,8 @@
         "skill-frontmatter-discovery",
         "skill-metadata-runtime-validation",
         "expose-all-coding-standards-in-gui",
-        "add-jenkins-coding-standards"
+        "add-jenkins-coding-standards",
+        "workflows/openspec"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -14740,7 +14833,8 @@
         "bd-0upp",
         "bd-dn2m",
         "bd-ulqt",
-        "bd-hi2k"
+        "bd-hi2k",
+        "bd-x0wd"
       ],
       "governedBy": [
         "terminal-manager",
@@ -14787,7 +14881,8 @@
         "domain-rules/docker",
         "domain-rules/kubernetes",
         "domain-rules/supabase",
-        "coding-standards/react-native-testing-library"
+        "coding-standards/react-native-testing-library",
+        "workflows/openspec"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -16688,7 +16783,8 @@
         "bd-0upp",
         "bd-dn2m",
         "bd-ulqt",
-        "bd-hi2k"
+        "bd-hi2k",
+        "bd-x0wd"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16777,7 +16873,8 @@
         "add-jenkins-coding-standards",
         "add-rails-coding-standards",
         "domain-rules/supabase",
-        "coding-standards/react-native-testing-library"
+        "coding-standards/react-native-testing-library",
+        "workflows/openspec"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -16860,7 +16957,8 @@
         "bd-0upp",
         "bd-dn2m",
         "bd-ulqt",
-        "bd-hi2k"
+        "bd-hi2k",
+        "bd-x0wd"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -16904,7 +17002,8 @@
         "add-jenkins-coding-standards",
         "add-rails-coding-standards",
         "domain-rules/supabase",
-        "coding-standards/react-native-testing-library"
+        "coding-standards/react-native-testing-library",
+        "workflows/openspec"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -17339,16 +17438,19 @@
         "bd-18f800ab",
         "bd-ilua",
         "bd-1ybt",
-        "bd-wsjw"
+        "bd-wsjw",
+        "bd-x0wd"
       ],
       "governedBy": [
         "cli-version",
-        "beads-init-readiness"
+        "beads-init-readiness",
+        "workflows/openspec"
       ],
       "rulesApplied": [
         "coordination-system.md",
         "no-em-dash.md",
-        "module-development.md"
+        "module-development.md",
+        "character-count-management.md"
       ]
     },
     "docs/company-profile.md": {
@@ -17704,7 +17806,8 @@
         "bd-0upp",
         "bd-dn2m",
         "bd-ulqt",
-        "bd-hi2k"
+        "bd-hi2k",
+        "bd-x0wd"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17756,7 +17859,8 @@
         "domain-rules/docker",
         "domain-rules/kubernetes",
         "domain-rules/supabase",
-        "coding-standards/react-native-testing-library"
+        "coding-standards/react-native-testing-library",
+        "workflows/openspec"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -17833,7 +17937,8 @@
         "bd-0upp",
         "bd-dn2m",
         "bd-ulqt",
-        "bd-hi2k"
+        "bd-hi2k",
+        "bd-x0wd"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -17883,7 +17988,8 @@
         "domain-rules/docker",
         "domain-rules/kubernetes",
         "domain-rules/supabase",
-        "coding-standards/react-native-testing-library"
+        "coding-standards/react-native-testing-library",
+        "workflows/openspec"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -39783,7 +39889,17 @@
     },
     "docs/marketing/names.txt": {
       "modifiedBy": [
-        "bd-ulqt"
+        "bd-ulqt",
+        "bd-x0wd"
+      ],
+      "governedBy": [
+        "workflows/openspec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/react-native-testing-library/CHANGELOG.md": {
@@ -40105,6 +40221,260 @@
         "module-development.md",
         "no-em-dash.md",
         "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/openspec/module.json": {
+      "createdBy": "bd-x0wd",
+      "modifiedBy": [
+        "bd-x0wd"
+      ],
+      "governedBy": [
+        "workflows/openspec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/openspec/README.md": {
+      "createdBy": "bd-x0wd",
+      "modifiedBy": [
+        "bd-x0wd"
+      ],
+      "governedBy": [
+        "workflows/openspec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/openspec/rules/01-change-lifecycle.md": {
+      "createdBy": "bd-x0wd",
+      "modifiedBy": [
+        "bd-x0wd"
+      ],
+      "governedBy": [
+        "workflows/openspec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/openspec/rules/02-proposals-and-specs.md": {
+      "createdBy": "bd-x0wd",
+      "modifiedBy": [
+        "bd-x0wd"
+      ],
+      "governedBy": [
+        "workflows/openspec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/openspec/rules/03-tasks-and-tracking.md": {
+      "createdBy": "bd-x0wd",
+      "modifiedBy": [
+        "bd-x0wd"
+      ],
+      "governedBy": [
+        "workflows/openspec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/openspec/rules/04-implementation-gates-and-verification.md": {
+      "createdBy": "bd-x0wd",
+      "modifiedBy": [
+        "bd-x0wd"
+      ],
+      "governedBy": [
+        "workflows/openspec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/openspec/rules/05-closeout-and-boundaries.md": {
+      "createdBy": "bd-x0wd",
+      "modifiedBy": [
+        "bd-x0wd"
+      ],
+      "governedBy": [
+        "workflows/openspec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/openspec/examples/README.md": {
+      "createdBy": "bd-x0wd",
+      "modifiedBy": [
+        "bd-x0wd"
+      ],
+      "governedBy": [
+        "workflows/openspec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/openspec/examples/workspace-alert-preferences.md": {
+      "createdBy": "bd-x0wd",
+      "modifiedBy": [
+        "bd-x0wd"
+      ],
+      "governedBy": [
+        "workflows/openspec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/openspec-module.integration.test.ts": {
+      "createdBy": "bd-x0wd",
+      "modifiedBy": [
+        "bd-x0wd"
+      ],
+      "governedBy": [
+        "workflows/openspec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-26-restore-openspec-workflow-module/.openspec.yaml": {
+      "createdBy": "bd-x0wd",
+      "modifiedBy": [
+        "bd-x0wd"
+      ],
+      "governedBy": [
+        "workflows/openspec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-26-restore-openspec-workflow-module/design.md": {
+      "createdBy": "bd-x0wd",
+      "modifiedBy": [
+        "bd-x0wd"
+      ],
+      "governedBy": [
+        "workflows/openspec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-26-restore-openspec-workflow-module/proposal.md": {
+      "createdBy": "bd-x0wd",
+      "modifiedBy": [
+        "bd-x0wd"
+      ],
+      "governedBy": [
+        "workflows/openspec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-26-restore-openspec-workflow-module/specs/workflows/openspec/spec.md": {
+      "createdBy": "bd-x0wd",
+      "modifiedBy": [
+        "bd-x0wd"
+      ],
+      "governedBy": [
+        "workflows/openspec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-26-restore-openspec-workflow-module/tasks.md": {
+      "createdBy": "bd-x0wd",
+      "modifiedBy": [
+        "bd-x0wd"
+      ],
+      "governedBy": [
+        "workflows/openspec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/openspec/spec.md": {
+      "createdBy": "bd-x0wd",
+      "modifiedBy": [
+        "bd-x0wd"
+      ],
+      "governedBy": [
+        "workflows/openspec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/project-context.md": {
+      "modifiedBy": [
+        "bd-x0wd"
+      ],
+      "governedBy": [
+        "workflows/openspec"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     }

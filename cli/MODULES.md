@@ -1741,6 +1741,23 @@ augx link workflows/cross-platform
 augx link workflows/decision-layer
 ```
 
+### OpenSpec Workflow
+- **Module**: `workflows/openspec`
+- **Version**: 1.0.0
+- **Character Count**: ~28,080
+- **Description**: Spec-driven change planning from a scoped proposal through delta specifications, implementation gates, verification, and closeout.
+- **Contents**:
+  - 01 change lifecycle
+  - 02 proposals and specs
+  - 03 tasks and tracking
+  - 04 implementation gates and verification
+  - 05 closeout and boundaries
+
+**Usage**:
+```bash
+augx link workflows/openspec
+```
+
 ## Examples
 
 ### Design Patterns Examples
@@ -1846,10 +1863,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 101
+- **Total Modules**: 102
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 3
+- **Workflows**: 4
 - **Examples**: 4
 - **Workflow**: 3
-- **Total Character Count**: ~6,204,368
+- **Total Character Count**: ~6,232,448

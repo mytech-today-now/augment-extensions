@@ -129,14 +129,14 @@ This repository uses **OpenSpec** for spec-driven development.
 1. **Draft Change Proposal**: Create `openspec/changes/[change-name]/proposal.md`
 2. **Review & Align**: Create spec deltas in `openspec/changes/[change-name]/specs/`
 3. **Implement Tasks**: Create `openspec/changes/[change-name]/tasks.md` and implement
-4. **Archive**: Move completed change to `openspec/archive/[change-name]/`
+4. **Archive**: After required work and validation are complete, run `openspec archive <change-name>`.
 
 ### OpenSpec Files
 
 - `openspec/project-context.md` - Project overview and architecture
 - `openspec/specs/` - Source of truth specifications
 - `openspec/changes/` - Proposed changes (deltas)
-- `openspec/archive/` - Completed changes
+- `openspec/changes/archive/` - Completed changes archived by the configured OpenSpec CLI
 
 ### For AI Agents
 
@@ -146,7 +146,7 @@ When making architectural changes:
 3. Break down into tasks
 4. Implement and archive when complete
 
-**Learn More**: See `workflows/openspec/` for comprehensive workflow documentation.
+**Learn More**: See [the OpenSpec workflow module](augment-extensions/workflows/openspec/README.md) for comprehensive workflow documentation.
 
 ---
 
@@ -220,7 +220,7 @@ The November 27, 2026 cutover recovered the legacy task log into Beads 1.3.1 emb
 
 **Naming Convention**: All issue IDs MUST use "bd-" prefix. See `openspec/specs/beads/naming-convention.md` for complete specification.
 
-**Learn More**: See `augment-extensions/workflows/beads/` for comprehensive workflow documentation.
+**Learn More**: See `.beads/README.md` for the native Beads command guide.
 
 ---
 

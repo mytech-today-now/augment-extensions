@@ -30,9 +30,9 @@ Four categories cover language and framework standards, domain guidance, repeata
 
 | Category | Modules | Description |
 | --- | ---: | --- |
-| [Coding standards](#coding-standards) | 55 | Practical guidance for languages, frameworks, platforms, and development tools. |
+| [Coding standards](#coding-standards) | 57 | Practical guidance for languages, frameworks, platforms, and development tools. |
 | [Domain rules and visual design](#domain-rules) | 34 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms. |
-| [Workflows](#workflows) | 6 | Step-by-step processes and integrations for recurring development and team tasks. |
+| [Workflows](#workflows) | 7 | Step-by-step processes and integrations for recurring development and team tasks. |
 | [Examples](#examples) | 4 | Reusable project examples that show how patterns and integrations can fit together. |
 
 Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a plain-text list.
@@ -1433,15 +1433,15 @@ Once installed and declared in `.vscode/mcp.json`, the Augment Code agent connec
 
 ## OpenSpec Integration
 
-The repository uses OpenSpec for spec-driven development. Architectural changes start as a proposal, become a set of spec deltas, decompose into Beads tasks, and archive when complete.
+The repository uses OpenSpec for spec-driven development. The [OpenSpec workflow module](augment-extensions/workflows/openspec/README.md) covers proposals, deltas, tasks, implementation gates, verification, and closeout. Architectural changes start as a proposal, become a set of spec deltas, decompose into Beads tasks, and archive when complete.
 
 ### Workflow
 
 1. **Draft proposal.** Create `openspec/changes/<change-name>/proposal.md` with motivation, scope, and acceptance criteria.
 2. **Draft spec deltas.** Create `openspec/changes/<change-name>/specs/*.md` describing ADDED / MODIFIED / REMOVED sections relative to the source-of-truth specs in `openspec/specs/`.
-3. **Break down into tasks.** Create `openspec/changes/<change-name>/tasks.md`. Each task corresponds to a Beads issue with a `bd-` id.
+3. **Break down into tasks.** Create `openspec/changes/<change-name>/tasks.md`. When repository policy requires Beads, create and link matching issues with `bd-` IDs through the native `bd` CLI. OpenSpec does not create Beads issues automatically.
 4. **Implement.** Each commit references the relevant task id. `augx sync beads` and `augx sync openspec` keep `.augment/coordination.json` current.
-5. **Archive.** When all tasks close, move `openspec/changes/<change-name>/` to `openspec/archive/<change-name>/`.
+5. **Archive.** After required work and verification are complete, run `openspec archive <change-name>`. The CLI updates canonical specifications and uses the configured archive location.
 
 ### Layout
 
@@ -1454,7 +1454,7 @@ openspec/
 │   ├── coding-standards/
 │   └── augment-config/
 ├── changes/                   # Active proposals (deltas)
-└── archive/                   # Completed proposals
+│   └── archive/               # Completed proposals
 ```
 
 Canonical cross-platform specs live under `openspec/specs/cross-platform/`:
@@ -1753,13 +1753,14 @@ Each entry includes its manifest summary, rule headings where present, and a lin
 - [Visual Design System](augment-extensions/visual-design/README.md) (<code>visual-design</code>): Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation. Rule topics: Accessibility, Color, Typography, and Motion Rules; Design Practice Rules; Visual Design Guidance Index; Platform and Layout Guidance.
 
 <a id="workflows"></a>
-### Workflows (6)
+### Workflows (7)
 
 - [ADR Support Module](augment-extensions/workflows/adr-support/README.md) (<code>workflows/adr-support</code>): Automatic Architecture Decision Record (ADR) management with decision detection, lifecycle tracking, templates, and integration with OpenSpec and Beads workflows. Rule topics: ADR Creation Guidelines; Beads Integration Rules; Conflict Detection Rules; Decision Detection Rules; ADR Lifecycle Management; OpenSpec Integration Rules; Template Selection Rules; ADR Validation Rules.
 - [Agent Engineering Workflow](augment-extensions/workflows/agent-engineering/README.md) (<code>workflows/agent-engineering</code>): Create scoped agents, protected harnesses, bounded loops, and durable dependency graphs with validated contracts and deterministic local examples. Rule topics: Responsibilities and Adoption; Agent Creation, Delegation, and Ownership; Contracts, Tools, Evidence, and Trust; Bounded Execution and Recovery; Graphs, Checkpoints, and Effects; Controlled Improvement and Evaluation.
 - [Cross-Platform Distribution Workflow](augment-extensions/workflows/cross-platform/README.md) (<code>workflows/cross-platform</code>): Day-to-day guide for distributing Augx extension modules into Claude Code, Cursor, Windsurf, and GitHub Copilot via 'augx export' and 'augx link --mirror'. Covers per-tool target paths, drift resolution, Windows symlink fallback, and the MCP-first task-context contract. Rule topics: Drift Resolution Playbook; `augx export` Day-to-Day Guide; MCP Snippet Inlining; `augx link --mirror` Day-to-Day Guide; Windows Symlink Fallback.
 - [Database Design and Development Workflow](augment-extensions/workflows/database/README.md) (<code>workflows/database</code>): Comprehensive workflow for database design, schema development, migration management, optimization, and testing. Covers relational, NoSQL, vector, and flat databases. Rule topics: Data Migration Workflow; Database Documentation Standards; Migration Workflow; Optimization Workflow; Schema Design Workflow; Database Testing Patterns; Database Design and Development Workflow.
 - [Decision Layer Workflow](augment-extensions/workflows/decision-layer/README.md) (<code>workflows/decision-layer</code>): Optional TypeSafe judgments with isolated setup, typed contracts, deterministic policy, durable local workers, independent verification and matched evaluation. Rule topics: Decision Layer: rule index; Responsibilities and trust; Operation and adoption.
+- [OpenSpec Workflow](augment-extensions/workflows/openspec/README.md) (<code>workflows/openspec</code>): Spec-driven change planning from a scoped proposal through delta specifications, implementation gates, verification, and closeout. Rule topics: Change lifecycle and decision gates; Proposal and delta specification authoring; Task breakdown, Beads, and coordination; Implementation gates and verification; Closeout and workflow boundaries.
 - [WordPress Plugin Development Workflow](augment-extensions/workflows/wordpress-plugin/README.md) (<code>workflows/wordpress-plugin</code>): Complete workflows for WordPress plugin development including scaffolding, development, testing, and WordPress.org submission processes. Optimized for AI-assisted development with OpenSpec and Beads integration. Rule topics: WordPress Plugin Development Best Practices; WordPress Plugin Development Workflow; WordPress.org Plugin Submission Workflow; WordPress Plugin Testing Workflow.
 
 <a id="examples"></a>

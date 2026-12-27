@@ -1618,32 +1618,16 @@ augx decision setup --dry-run
 augx link workflows/agent-engineering
 ```
 
-### Beads Workflow
-- **Module**: `workflows/beads`
-- **Version**: 1.0.0
-- **Character Count**: ~39,912
-- **Description**: Distributed, git-backed graph issue tracker for AI agents. Provides persistent, structured memory for coding agents with dependency tracking.
-- **Contents**:
-  - Best practices
-  - File format
-  - Manual setup
-  - Workflow
-
-**Usage**:
-```bash
-augx link workflows/beads
-```
-
 ### OpenSpec Workflow
 - **Module**: `workflows/openspec`
 - **Version**: 1.0.0
-- **Character Count**: ~32,661
-- **Description**: Spec-driven development (SDD) workflow for AI coding assistants. Provides structured change management with proposals, specs, and tasks.
+- **Character Count**: ~28,080
+- **Description**: Spec-driven change planning from a scoped proposal through delta specifications, implementation gates, verification, and closeout.
 - **Contents**:
-  - Best practices
-  - Manual setup
-  - Spec format
-  - Workflow
+  - Change lifecycle and decision gates
+  - Proposal and delta specification authoring
+  - Task breakdown, Beads, and coordination
+  - Implementation gates, verification, and closeout
 
 **Usage**:
 ```bash
@@ -1820,11 +1804,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 99
-- **Coding Standards**: 55
+- **Total Modules**: 102
+- **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 6
+- **Workflows**: 7
 - **Examples**: 4
 - **Total Skills**: 4
-- **Total Character Count**: ~7,836,598
+- **Total Character Count**: ~8,038,007

@@ -54,6 +54,8 @@ const haskellId = 'coding-standards/haskell';
 const tensorflowId = 'coding-standards/tensorflow';
 const matlabId = 'coding-standards/matlab';
 const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, appiumId, aiDevelopmentId, dockerId, elasticsearchId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, supabaseId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, railsId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
+const openSpecId = 'workflows/openspec';
+expected.push(openSpecId);
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, flutterId, svelteId, scalaId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -171,6 +173,9 @@ async function verify(consumer, packageRoot) {
   });
   const listed = check('recent canonical additions packaged and discoverable', () => JSON.parse(command(['list', '--json']).stdout));
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
+  for (const query of ['OpenSpec', 'spec-driven development', openSpecId]) {
+    check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(`Module: ${openSpecId}`)));
+  }
   for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], ['Lean', leanId], ['Lean 4', leanId], ['lean4', leanId], ['lean-standards', leanId], [leanId, leanId], [kotlinId, kotlinId], ['Kotlin', kotlinId], ['KOTLIN', kotlinId], ['Kotlin Coding Standards', kotlinId], ['kotlin-standards', kotlinId], ['kotlin-lang', kotlinId], ['kotlin-language', kotlinId], ['kotlin-coroutines', kotlinId], ['kotlin-jvm', kotlinId], ['kotlin-android', kotlinId], ['kotlin-multiplatform', kotlinId], ['NestJS', nestjsId], ['Nest.js', nestjsId], ['nest-js', nestjsId], ['nestjs-standards', nestjsId], [nestjsId, nestjsId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Terraform', terraformId], ['HashiCorp Terraform', terraformId], ['HCL', terraformId], ['terraform-standards', terraformId], ['coding-standards/terraform', terraformId], ['GraphQL', graphqlId], ['graphql-standards', graphqlId], ['GraphQL schema', graphqlId], ['SDL', graphqlId], ['gql', graphqlId], [graphqlId, graphqlId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['Postgres', postgresqlId], ['pgsql', postgresqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(id)));
   }
@@ -1595,6 +1600,55 @@ async function verify(consumer, packageRoot) {
       assert.deepStrictEqual(errors, [], `Installed manager diagnostics: ${errors.join('\n')}`);
     } finally { console.log = originalLog; console.error = originalError; }
   };
+  const packagedOpenSpec = discoverModules().find(module => module.fullName === openSpecId);
+  check('installed OpenSpec manifest, exact inventory, static assets and validation survive packaging', () => {
+    assert(packagedOpenSpec, 'Packaged OpenSpec workflow module was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === openSpecId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedOpenSpec.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'openspec');
+    assert.strictEqual(manifest.displayName, 'OpenSpec Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedOpenSpec.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedOpenSpec), manifest.guiAssets.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(packagedOpenSpec.path), manifest.augment.characterCount);
+    assert(command(['validate', openSpecId]).stdout.includes('Character count matches declaration'));
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedOpenSpec.path, asset), 'utf8');
+      assert(command(['show', openSpecId, asset, '--format', 'text']).stdout.includes(content), `Packaged OpenSpec asset was not readable: ${asset}`);
+    }
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === openSpecId).length, 1);
+  });
+  const openspecBeforeGuiModules = read().modules;
+  const openspecBeforeGuiSettings = read().settings;
+  const openspecGuiLogStart = logs.length;
+  const openspecManifest = JSON.parse(fs.readFileSync(path.join(packagedOpenSpec.path, 'module.json'), 'utf8'));
+  await session([
+    { action: 'search' }, { searchTerm: openSpecId }, { linkNow: false }, { viewDetails: true },
+    { moduleId: openSpecId }, ...openspecManifest.guiAssets.map(asset => ({ asset })),
+    { asset: 'manage' }, { selectedModules: [openSpecId] }, { confirm: true },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const moduleQuestion = questions.find(question => question.name === 'moduleId');
+    if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === openSpecId));
+    const assetQuestion = questions.find(question => question.name === 'asset');
+    if (assetQuestion) for (const asset of openspecManifest.guiAssets) {
+      assert(assetQuestion.choices.some(choice => choice.value === asset));
+    }
+    const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+    if (selectionQuestion) assert(selectionQuestion.choices.some(choice => choice.value === openSpecId));
+  });
+  check('installed GUI searches, browses, links, and unlinks OpenSpec while preserving sibling configuration', () => {
+    const output = logs.slice(openspecGuiLogStart).join('\n');
+    for (const asset of openspecManifest.guiAssets) {
+      assert(output.includes(fs.readFileSync(path.join(packagedOpenSpec.path, asset), 'utf8')),
+        `Installed GUI did not display OpenSpec asset ${asset} as static text`);
+    }
+    assert.deepStrictEqual(read().modules, openspecBeforeGuiModules);
+    assert.deepStrictEqual(read().settings, openspecBeforeGuiSettings);
+    assertDependenciesUnchanged();
+  });
   const railsModule = discoverModules().find(module => module.fullName === railsId);
   check('installed Rails metadata, declared assets, discovery, search boundaries, and validation survive packaging', () => {
     assert(railsModule, 'Packaged Rails coding standards module was not discovered');

@@ -1,0 +1,66 @@
+{
+  "name": "mcp-server",
+  "version": "1.0.0",
+  "displayName": "MCP Server Examples",
+  "description": "Safe JavaScript examples for MCP servers, clients, tools, resources, prompts, stdio, and Streamable HTTP.",
+  "type": "examples",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "category": "examples",
+  "compatibility": {
+    "augmentMinVersion": "1.0.0",
+    "nodeMinVersion": "20.0.0"
+  },
+  "augment": {
+    "characterCount": 44789,
+    "priority": "medium",
+    "category": "examples"
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  },
+  "tags": [
+    "mcp",
+    "model-context-protocol",
+    "model context protocol",
+    "server",
+    "client",
+    "stdio",
+    "streamable-http",
+    "tools",
+    "resources",
+    "prompts",
+    "security",
+    "javascript",
+    "examples"
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "examples/README.md",
+    "examples/client-stdio.mjs",
+    "examples/client-streamable-http.mjs",
+    "examples/contracts.mjs",
+    "examples/remote-client-safety.mjs",
+    "examples/server.mjs",
+    "metadata.json",
+    "module.json",
+    "package-lock.json",
+    "package.json",
+    "sources.md",
+    "test/remote-client-safety.test.mjs",
+    "test/server.test.mjs",
+    "test/stdio.test.mjs"
+  ],
+  "guiAssets": [
+    "README.md",
+    "sources.md",
+    "examples/README.md",
+    "examples/client-stdio.mjs",
+    "examples/client-streamable-http.mjs",
+    "examples/contracts.mjs",
+    "examples/remote-client-safety.mjs",
+    "examples/server.mjs"
+  ]
+}

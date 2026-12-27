@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "name": "mcp-server",
+  "displayName": "MCP Server Examples",
+  "description": "Safe JavaScript examples for MCP servers, clients, tools, resources, prompts, stdio, and Streamable HTTP.",
+  "type": "examples",
+  "category": "examples",
+  "tags": [
+    "mcp",
+    "model-context-protocol",
+    "model context protocol",
+    "server",
+    "client",
+    "stdio",
+    "streamable-http",
+    "tools",
+    "resources",
+    "prompts",
+    "security",
+    "javascript",
+    "examples"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0",
+    "nodeMinVersion": "20.0.0"
+  },
+  "characterCount": 44789,
+  "lastUpdated": "2026-12-27",
+  "files": {
+    "rules": [],
+    "examples": [
+      "README.md",
+      "client-stdio.mjs",
+      "client-streamable-http.mjs",
+      "contracts.mjs",
+      "remote-client-safety.mjs",
+      "server.mjs"
+    ]
+  },
+  "guiAssets": [
+    "README.md",
+    "sources.md",
+    "examples/README.md",
+    "examples/client-stdio.mjs",
+    "examples/client-streamable-http.mjs",
+    "examples/contracts.mjs",
+    "examples/remote-client-safety.mjs",
+    "examples/server.mjs"
+  ]
+}

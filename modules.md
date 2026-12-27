@@ -1687,6 +1687,20 @@ augx link examples/design-patterns
 augx link examples/gutenberg-block-plugin
 ```
 
+### MCP Server Examples
+- **Module**: <code>examples/mcp-server</code>
+- **Version**: 1.0.0
+- **Character Count**: ~44,789
+- **Description**: Safe JavaScript server and client examples for tools, resources, prompts, local stdio, and remote Streamable HTTP.
+- **Contents**: A synthetic-data server skeleton, bounded tool and prompt contracts, local process client, remote client safety helpers, and deterministic SDK tests.
+- **Boundaries**: Linking does not install the SDK or start a service. The included server uses stdio only; the remote client needs a separately operated endpoint.
+
+**Usage**:
+```bash
+augx link examples/mcp-server
+augx show examples/mcp-server README.md
+```
+
 ### REST API Plugin Examples
 - **Module**: `examples/rest-api-plugin`
 - **Version**: 1.0.0
@@ -1833,11 +1847,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 103
+- **Total Modules**: 104
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 7
-- **Examples**: 5
+- **Examples**: 6
 - **Total Skills**: 4
-- **Total Character Count**: ~8,054,474
+- **Total Character Count**: ~8,099,263

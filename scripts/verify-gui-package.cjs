@@ -56,6 +56,8 @@ const matlabId = 'coding-standards/matlab';
 const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, appiumId, aiDevelopmentId, dockerId, elasticsearchId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, supabaseId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, railsId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
 const openSpecId = 'workflows/openspec';
 expected.push(openSpecId);
+const releasePipelineId = 'workflows/release-pipeline';
+expected.push(releasePipelineId);
 const beadsId = 'workflows/beads';
 expected.push(beadsId);
 const mcpServerId = 'examples/mcp-server';
@@ -1666,6 +1668,66 @@ async function verify(consumer, packageRoot) {
     }
     assert.deepStrictEqual(read().modules, openspecBeforeGuiModules);
     assert.deepStrictEqual(read().settings, openspecBeforeGuiSettings);
+    assertDependenciesUnchanged();
+  });
+  const packagedReleasePipeline = discoverModules().find(module => module.fullName === releasePipelineId);
+  check('installed release-pipeline manifest, complete inventory, static assets, and validation survive packaging', () => {
+    assert(packagedReleasePipeline, 'Packaged release-pipeline workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === releasePipelineId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedReleasePipeline.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'release-pipeline');
+    assert.strictEqual(manifest.displayName, 'Release Pipeline Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedReleasePipeline.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedReleasePipeline), manifest.guiAssets.slice().sort());
+    assert(!manifest.guiAssets.includes('module.json'), 'GUI assets must not expose module metadata as guidance');
+    assert.strictEqual(calculateModuleCharacterCount(packagedReleasePipeline.path), manifest.augment.characterCount);
+    assert(command(['validate', releasePipelineId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === releasePipelineId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedReleasePipeline.path, asset), 'utf8');
+      assert(command(['show', releasePipelineId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged release-pipeline asset was not readable: ' + asset);
+    }
+    for (const query of [releasePipelineId, 'semantic versioning', 'changelog', 'dry-run safety', 'release readiness']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + releasePipelineId), 'Packaged release-pipeline search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + releasePipelineId).length - 1, 1,
+        'Packaged release-pipeline search returned a duplicate for ' + query);
+    }
+  });
+  const releasePipelineBeforeModules = read().modules;
+  const releasePipelineBeforeSettings = read().settings;
+  const releasePipelineLogStart = logs.length;
+  const releasePipelineManifest = JSON.parse(fs.readFileSync(path.join(packagedReleasePipeline.path, 'module.json'), 'utf8'));
+  await session([
+    { action: 'search' }, { searchTerm: releasePipelineId }, { linkNow: false }, { viewDetails: true },
+    { moduleId: releasePipelineId }, ...releasePipelineManifest.guiAssets.map(asset => ({ asset })),
+    { asset: 'manage' }, { selectedModules: [releasePipelineId] }, { confirm: true },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const moduleQuestion = questions.find(question => question.name === 'moduleId');
+    if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === releasePipelineId));
+    const assetQuestion = questions.find(question => question.name === 'asset');
+    if (assetQuestion) for (const asset of releasePipelineManifest.guiAssets) {
+      assert(assetQuestion.choices.some(choice => choice.value === asset));
+    }
+    const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+    if (selectionQuestion) assert(selectionQuestion.choices.some(choice => choice.value === releasePipelineId));
+  });
+  check('installed GUI browses, links, and unlinks release-pipeline by canonical ID while preserving sibling configuration', () => {
+    const output = logs.slice(releasePipelineLogStart).join('\n');
+    assert(output.includes('ID: ' + releasePipelineId), 'Installed GUI did not show the canonical module ID');
+    assert(output.includes('Manifest name: release-pipeline'), 'Installed GUI did not show the manifest name');
+    assert(output.includes('Purpose: ' + releasePipelineManifest.description), 'Installed GUI did not show the manifest description');
+    for (const asset of releasePipelineManifest.guiAssets) {
+      assert(output.includes(fs.readFileSync(path.join(packagedReleasePipeline.path, asset), 'utf8')),
+        'Installed GUI did not display release-pipeline asset ' + asset + ' as static text');
+    }
+    assert.deepStrictEqual(read().modules, releasePipelineBeforeModules);
+    assert.deepStrictEqual(read().settings, releasePipelineBeforeSettings);
     assertDependenciesUnchanged();
   });
   const packagedBeads = discoverModules().find(module => module.fullName === beadsId);

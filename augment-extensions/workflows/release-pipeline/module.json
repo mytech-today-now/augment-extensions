@@ -1,0 +1,68 @@
+{
+  "name": "release-pipeline",
+  "version": "1.0.0",
+  "displayName": "Release Pipeline Workflow",
+  "description": "Project-agnostic release readiness, CI gates, SemVer and changelog decisions, artifact verification, cross-tool exports, approvals, and recovery for AI-assisted projects.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 23842,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link module: augx link workflows/release-pipeline",
+      "Read rules/01-release-readiness-and-ci-gates.md before preparing a candidate",
+      "Read rules/04-cross-platform-exports.md when reviewing Augx exports",
+      "Use the examples as static templates and replace fictional values with verified project evidence"
+    ]
+  },
+  "tags": [
+    "release-pipeline",
+    "release workflow",
+    "ci/cd",
+    "continuous integration",
+    "continuous delivery",
+    "release readiness",
+    "release safety",
+    "ai-assisted development",
+    "semantic versioning",
+    "semver",
+    "changelog",
+    "artifact integrity",
+    "release approval",
+    "dry-run safety",
+    "augx export",
+    "claude-code",
+    "cursor",
+    "windsurf",
+    "copilot"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/blocked-release.md",
+    "examples/pre-release-readiness-check.md",
+    "module.json",
+    "rules/01-release-readiness-and-ci-gates.md",
+    "rules/02-versioning-and-changelog.md",
+    "rules/03-build-and-artifact-integrity.md",
+    "rules/04-cross-platform-exports.md",
+    "rules/05-approval-recovery-and-post-release.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/blocked-release.md",
+    "examples/pre-release-readiness-check.md",
+    "rules/01-release-readiness-and-ci-gates.md",
+    "rules/02-versioning-and-changelog.md",
+    "rules/03-build-and-artifact-integrity.md",
+    "rules/04-cross-platform-exports.md",
+    "rules/05-approval-recovery-and-post-release.md"
+  ]
+}

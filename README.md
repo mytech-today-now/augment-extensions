@@ -39,15 +39,30 @@ Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a p
 
 ## Start with one module
 
-Install Augx, initialize it in your project, then choose a module:
+Install Augx, initialize it in your project:
 
 ```bash
 npm install --global @mytechtoday/augment-extensions
 augx init
+```
+
+Then choose a module:
+```bash
 augx search typescript
 augx link coding-standards/typescript
+augx export --target all
+augx context setup --host all
 augx list --linked
 ```
+
+Or ask your AI:
+
+```chat
+link the all of the 'augx' modules that are appropriate for this repo.
+Then run:""augx export --target all"" and ""augx context setup --host all""
+```
+
+Then start vibe coding.
 
 Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [Latest release](./CHANGELOG.md#31012---2026-12-27). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
 
@@ -704,8 +719,8 @@ Four module categories exist:
 
 - **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Appium, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, React Native Testing Library, Ruby, Rust, MATLAB, Scala, Spring Framework and Spring Boot, SQL, Swift, TensorFlow, Terraform, TypeScript, Vue.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), Docker, Kubernetes, MCP, PostgreSQL, Redis, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
-- **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, beads, cross-platform, database, decision-layer, openspec, wordpress-plugin.
-- **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension, mcp-server.
+- **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, beads, cross-platform, database, decision-layer, openspec, release-pipeline, wordpress-plugin.
+- **examples** - canned working examples that illustrate the rules. Currently shipped: agent-harness, design-patterns, gutenberg-block-plugin, mcp-server, rest-api-plugin, woocommerce-extension.
 
 The [Agent Engineering workflow](augment-extensions/workflows/agent-engineering/README.md) covers scoped agents, harnesses, bounded loops, and dependency graphs with validated contracts and runnable deterministic local examples. Link it with `augx link workflows/agent-engineering` from a checkout or package that contains the module.
 
@@ -1675,7 +1690,7 @@ augment-extensions/
 
 ## Module Catalog
 
-This inventory covers all 104 module manifests maintained in this repository: 57 coding standards, 34 domain rules, 8 workflows, and 5 example modules.
+This inventory covers all 106 module manifests maintained in this repository: 57 coding standards, 34 domain rules, 9 workflows, and 6 example modules.
 Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
 
 <a id="coding-standards"></a>

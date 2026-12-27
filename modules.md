@@ -1649,6 +1649,20 @@ augx link workflows/beads
 augx link workflows/openspec
 ```
 
+### Release Pipeline Workflow
+- **Module**: `workflows/release-pipeline`
+- **Version**: 1.0.0
+- **Character Count**: ~23,842
+- **Description**: Project-agnostic guidance for AI-assisted release readiness, CI gates, SemVer and changelog decisions, artifact verification, Augx exports, approvals, and recovery.
+- **Contents**: Five rules for readiness, versioning, artifact integrity, cross-platform exports, and approval and recovery, plus two static examples.
+- **Boundaries**: Static guidance only. It does not execute CI, create tags, publish packages, or deploy services.
+
+**Usage**:
+```bash
+augx link workflows/release-pipeline
+augx show workflows/release-pipeline README.md
+```
+
 ## Examples
 
 ### Agent Harness Example
@@ -1847,11 +1861,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 104
+- **Total Modules**: 106
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 7
+- **Workflows**: 9
 - **Examples**: 6
 - **Total Skills**: 4
-- **Total Character Count**: ~8,099,263
+- **Total Character Count**: ~8,146,762

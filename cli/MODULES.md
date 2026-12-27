@@ -1774,6 +1774,23 @@ augx link workflows/decision-layer
 augx link workflows/openspec
 ```
 
+### Release Pipeline Workflow
+- **Module**: `workflows/release-pipeline`
+- **Version**: 1.0.0
+- **Character Count**: ~23,842
+- **Description**: Project-agnostic release readiness, CI gates, SemVer and changelog decisions, artifact verification, cross-tool exports, approvals, and recovery for AI-assisted projects.
+- **Contents**:
+  - 01 release readiness and ci gates
+  - 02 versioning and changelog
+  - 03 build and artifact integrity
+  - 04 cross platform exports
+  - 05 approval recovery and post release
+
+**Usage**:
+```bash
+augx link workflows/release-pipeline
+```
+
 ## Examples
 
 ### Agent Harness Example
@@ -1901,10 +1918,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 105
+- **Total Modules**: 106
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 5
+- **Workflows**: 6
 - **Examples**: 6
 - **Workflow**: 3
-- **Total Character Count**: ~6,317,359
+- **Total Character Count**: ~6,341,201

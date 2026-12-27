@@ -12602,6 +12602,36 @@
       ],
       "dependencies": []
     },
+    "bd-fsrv": {
+      "title": "Add release-pipeline workflow module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "augment-extensions/workflows/release-pipeline/README.md",
+        "augment-extensions/workflows/release-pipeline/module.json",
+        "augment-extensions/workflows/release-pipeline/rules/01-release-readiness-and-ci-gates.md",
+        "augment-extensions/workflows/release-pipeline/rules/02-versioning-and-changelog.md",
+        "augment-extensions/workflows/release-pipeline/rules/03-build-and-artifact-integrity.md",
+        "augment-extensions/workflows/release-pipeline/rules/04-cross-platform-exports.md",
+        "augment-extensions/workflows/release-pipeline/rules/05-approval-recovery-and-post-release.md",
+        "augment-extensions/workflows/release-pipeline/examples/README.md",
+        "augment-extensions/workflows/release-pipeline/examples/pre-release-readiness-check.md",
+        "augment-extensions/workflows/release-pipeline/examples/blocked-release.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/release-pipeline-module.integration.test.ts",
+        "modules.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
     "bd-w7nb": {
       "title": "Implement deterministic agent-harness example module",
       "status": "closed",
@@ -14947,6 +14977,7 @@
         "bd-ulqt",
         "bd-hi2k",
         "bd-x0wd",
+        "bd-fsrv",
         "bd-w7nb",
         "bd-u88z"
       ],
@@ -16095,6 +16126,7 @@
         "bd-dn2m",
         "bd-ulqt",
         "bd-hi2k",
+        "bd-fsrv",
         "bd-w7nb",
         "bd-u88z"
       ],
@@ -16904,6 +16936,7 @@
         "bd-ulqt",
         "bd-hi2k",
         "bd-x0wd",
+        "bd-fsrv",
         "bd-w7nb",
         "bd-u88z"
       ],
@@ -17934,6 +17967,7 @@
         "bd-ulqt",
         "bd-hi2k",
         "bd-x0wd",
+        "bd-fsrv",
         "bd-w7nb",
         "bd-u88z"
       ],
@@ -18069,6 +18103,7 @@
         "bd-ulqt",
         "bd-hi2k",
         "bd-x0wd",
+        "bd-fsrv",
         "bd-w7nb",
         "bd-u88z"
       ],
@@ -40613,6 +40648,147 @@
         "module-development.md",
         "character-count-management.md",
         "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/release-pipeline/README.md": {
+      "createdBy": "bd-fsrv",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/release-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/release-pipeline/module.json": {
+      "createdBy": "bd-fsrv",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/release-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/release-pipeline/rules/01-release-readiness-and-ci-gates.md": {
+      "createdBy": "bd-fsrv",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/release-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/release-pipeline/rules/02-versioning-and-changelog.md": {
+      "createdBy": "bd-fsrv",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/release-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/release-pipeline/rules/03-build-and-artifact-integrity.md": {
+      "createdBy": "bd-fsrv",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/release-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/release-pipeline/rules/04-cross-platform-exports.md": {
+      "createdBy": "bd-fsrv",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/release-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/release-pipeline/rules/05-approval-recovery-and-post-release.md": {
+      "createdBy": "bd-fsrv",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/release-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/release-pipeline/examples/README.md": {
+      "createdBy": "bd-fsrv",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/release-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/release-pipeline/examples/pre-release-readiness-check.md": {
+      "createdBy": "bd-fsrv",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/release-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/release-pipeline/examples/blocked-release.md": {
+      "createdBy": "bd-fsrv",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/release-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/release-pipeline-module.integration.test.ts": {
+      "createdBy": "bd-fsrv",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
         "coordination-system.md"
       ]
     },

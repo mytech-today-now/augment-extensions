@@ -1,0 +1,43 @@
+{
+  "name": "agent-harness",
+  "version": "1.0.0",
+  "displayName": "Agent Harness Example",
+  "description": "Minimal, deterministic agent harness with bounded loops, validated contracts, and dependency graph (pairs with workflows/agent-engineering).",
+  "type": "examples",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "category": "examples",
+  "compatibility": {
+    "augmentMinVersion": "1.0.0",
+    "nodeMinVersion": "16.0.0"
+  },
+  "augment": {
+    "characterCount": 16467,
+    "priority": "medium",
+    "category": "examples"
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  },
+  "tags": [
+    "agent-harness",
+    "agents",
+    "contracts",
+    "bounded-loops",
+    "dependency-graphs",
+    "deterministic",
+    "examples"
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "examples/agent-harness.cjs",
+    "metadata.json",
+    "module.json"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/agent-harness.cjs"
+  ]
+}

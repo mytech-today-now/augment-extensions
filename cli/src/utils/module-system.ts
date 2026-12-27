@@ -1163,6 +1163,7 @@ export function validateModuleStructure(modulePath: string): ValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
   let declaredFiles: unknown;
+  let moduleType: unknown;
 
   // Check module.json exists
   const moduleJsonPath = path.join(modulePath, 'module.json');
@@ -1178,6 +1179,7 @@ export function validateModuleStructure(modulePath: string): ValidationResult {
     errors.push(...metadataValidation.errors);
     warnings.push(...metadataValidation.warnings);
     declaredFiles = metadata.files;
+    moduleType = metadata.type;
   } catch (error) {
     errors.push(`Invalid JSON in module.json: ${error instanceof Error ? error.message : error}`);
     return { valid: false, errors, warnings };
@@ -1216,7 +1218,9 @@ export function validateModuleStructure(modulePath: string): ValidationResult {
   // Check rules directory exists
   const rulesDir = path.join(modulePath, 'rules');
   if (!fs.existsSync(rulesDir)) {
-    errors.push('Missing required directory: rules/');
+    if (moduleType !== 'examples') {
+      errors.push('Missing required directory: rules/');
+    }
   } else {
     // Check that rules directory has at least one .md file
     const ruleFiles = fs.readdirSync(rulesDir).filter(f => f.endsWith('.md'));

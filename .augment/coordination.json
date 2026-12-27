@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-26",
+  "lastUpdated": "2026-12-27",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -12601,6 +12601,36 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-w7nb": {
+      "title": "Implement deterministic agent-harness example module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/examples/agent-harness/CHANGELOG.md",
+        "augment-extensions/examples/agent-harness/README.md",
+        "augment-extensions/examples/agent-harness/examples/agent-harness.cjs",
+        "augment-extensions/examples/agent-harness/metadata.json",
+        "augment-extensions/examples/agent-harness/module.json",
+        "cli/MODULES.md",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/commands/__tests__/agent-harness-module.integration.test.ts",
+        "cli/src/utils/documentation-validator.ts",
+        "cli/src/utils/module-system.ts",
+        "modules.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -14726,7 +14756,8 @@
         "bd-0upp",
         "bd-dn2m",
         "bd-ulqt",
-        "bd-hi2k"
+        "bd-hi2k",
+        "bd-w7nb"
       ],
       "governedBy": [
         "terminal-manager",
@@ -14747,7 +14778,8 @@
         "coding-standards/haskell",
         "add-rails-coding-standards",
         "domain-rules/supabase",
-        "coding-standards/react-native-testing-library"
+        "coding-standards/react-native-testing-library",
+        "examples/agent-harness"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -14877,7 +14909,8 @@
         "bd-dn2m",
         "bd-ulqt",
         "bd-hi2k",
-        "bd-x0wd"
+        "bd-x0wd",
+        "bd-w7nb"
       ],
       "governedBy": [
         "terminal-manager",
@@ -14925,7 +14958,8 @@
         "domain-rules/kubernetes",
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
-        "workflows/openspec"
+        "workflows/openspec",
+        "examples/agent-harness"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -16021,7 +16055,8 @@
         "bd-0upp",
         "bd-dn2m",
         "bd-ulqt",
-        "bd-hi2k"
+        "bd-hi2k",
+        "bd-w7nb"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16827,7 +16862,8 @@
         "bd-dn2m",
         "bd-ulqt",
         "bd-hi2k",
-        "bd-x0wd"
+        "bd-x0wd",
+        "bd-w7nb"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17001,7 +17037,8 @@
         "bd-dn2m",
         "bd-ulqt",
         "bd-hi2k",
-        "bd-x0wd"
+        "bd-x0wd",
+        "bd-w7nb"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -17046,7 +17083,8 @@
         "add-rails-coding-standards",
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
-        "workflows/openspec"
+        "workflows/openspec",
+        "examples/agent-harness"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -17850,7 +17888,8 @@
         "bd-dn2m",
         "bd-ulqt",
         "bd-hi2k",
-        "bd-x0wd"
+        "bd-x0wd",
+        "bd-w7nb"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17903,7 +17942,8 @@
         "domain-rules/kubernetes",
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
-        "workflows/openspec"
+        "workflows/openspec",
+        "examples/agent-harness"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -17981,7 +18021,8 @@
         "bd-dn2m",
         "bd-ulqt",
         "bd-hi2k",
-        "bd-x0wd"
+        "bd-x0wd",
+        "bd-w7nb"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -18032,7 +18073,8 @@
         "domain-rules/kubernetes",
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
-        "workflows/openspec"
+        "workflows/openspec",
+        "examples/agent-harness"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -18555,7 +18597,8 @@
         "bd-0upp",
         "bd-dn2m",
         "bd-ulqt",
-        "bd-hi2k"
+        "bd-hi2k",
+        "bd-w7nb"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -18591,7 +18634,8 @@
         "coding-standards/tensorflow",
         "add-rails-coding-standards",
         "domain-rules/supabase",
-        "coding-standards/react-native-testing-library"
+        "coding-standards/react-native-testing-library",
+        "examples/agent-harness"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -26330,7 +26374,8 @@
         "bd-mq37",
         "bd-z1hn",
         "bd-0upp",
-        "bd-hi2k"
+        "bd-hi2k",
+        "bd-w7nb"
       ],
       "governedBy": [
         "coding-standards/ruby",
@@ -26345,7 +26390,8 @@
         "coding-standards/scala",
         "coding-standards/haskell",
         "add-rails-coding-standards",
-        "coding-standards/react-native-testing-library"
+        "coding-standards/react-native-testing-library",
+        "examples/agent-harness"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -40518,6 +40564,97 @@
         "module-development.md",
         "character-count-management.md",
         "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/agent-harness/CHANGELOG.md": {
+      "createdBy": "bd-w7nb",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/agent-harness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/agent-harness/README.md": {
+      "createdBy": "bd-w7nb",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/agent-harness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/agent-harness/examples/agent-harness.cjs": {
+      "createdBy": "bd-w7nb",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/agent-harness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/agent-harness/metadata.json": {
+      "createdBy": "bd-w7nb",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/agent-harness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/agent-harness/module.json": {
+      "createdBy": "bd-w7nb",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/agent-harness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/agent-harness-module.integration.test.ts": {
+      "createdBy": "bd-w7nb",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/agent-harness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/utils/documentation-validator.ts": {
+      "createdBy": "bd-w7nb",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/agent-harness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
         "coordination-system.md"
       ]
     }

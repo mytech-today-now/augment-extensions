@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.14] - 2026-12-27
+
+### Added
+
+- Add the Agent Harness example module with bounded deterministic task loops, validated contracts, and stable dependency-graph execution.
+- Add the MCP Server example module with a local stdio server and client plus a bounded Streamable HTTP client.
+
+### Changed
+
+- Allow valid example modules without a rules/ directory while retaining that requirement for other module types.
+- Integrate both examples with CLI discovery, catalog generation, and packed-package verification.
+- Bump the workspace to 3.10.14 and synchronize package metadata.
+
+### Repository-only
+
+- Improve the marketing page npm downloads chart and add the MCP Server implementation prompt. These files are not included in the npm package.
+
 ## [3.10.12] - 2026-12-27
 
 ### Added

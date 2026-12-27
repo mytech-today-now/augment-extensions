@@ -1847,11 +1847,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 104
+- **Total Modules**: 105
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 7
+- **Workflows**: 8
 - **Examples**: 6
 - **Total Skills**: 4
 - **Total Character Count**: ~8,099,263

@@ -3,6 +3,7 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { loadModule, validateModuleMetadata, validateModuleStructure, validateProjectAgnostic } from '../../utils/module-system';
+import { validateModuleDocumentation } from '../../utils/documentation-validator';
 
 const MODULE_METADATA = {
   name: 'test-module',
@@ -85,6 +86,48 @@ describe('module metadata validation and loading', () => {
 
       expect(result.valid).toBe(false);
       expect(result.errors).toContain('tags must be an array');
+    });
+  });
+
+  it('allows examples modules to validate without a rules directory when examples are present', () => {
+    withModuleFixture({
+      'README.md': [
+        '# Fixture Examples',
+        '',
+        '## Overview',
+        '',
+        'A small example module.',
+        '',
+        '## Contents',
+        '',
+        'One runnable example.',
+        '',
+        '## Character Count',
+        '',
+        '~100 characters'
+      ].join('\n'),
+      'examples/demo.cjs': 'module.exports = { value: 1 };\n'
+    }, modulePath => {
+      fs.writeFileSync(path.join(modulePath, 'module.json'), JSON.stringify({
+        ...MODULE_METADATA,
+        type: 'examples'
+      }));
+
+      const structure = validateModuleStructure(modulePath);
+      const module = loadModule(modulePath);
+
+      expect(structure).toMatchObject({ valid: true, errors: [] });
+      expect(module).not.toBeNull();
+      expect(validateModuleDocumentation(module!)).toMatchObject({ valid: true, errors: [] });
+    });
+  });
+
+  it('continues to require a rules directory for non-example modules', () => {
+    withModuleFixture({ 'README.md': '# Fixture\n' }, modulePath => {
+      const result = validateModuleStructure(modulePath);
+
+      expect(result.valid).toBe(false);
+      expect(result.errors).toContain('Missing required directory: rules/');
     });
   });
 

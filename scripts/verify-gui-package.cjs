@@ -4122,6 +4122,107 @@ async function verify(consumer, packageRoot) {
   check('installed generic JSON paths do not select Terraform automatically', () => {
     assert(!genericJsonContext.modules.some(module => module.id === terraformId));
   });
+  const agentHarnessId = 'examples/agent-harness';
+  const packagedAgentHarness = discoverModules().find(module => module.fullName === agentHarnessId);
+  check('installed agent-harness module inventory, metadata, assets, and deterministic demo survive packaging', () => {
+    assert(packagedAgentHarness, 'Packaged agent-harness example was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === agentHarnessId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedAgentHarness.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(packagedAgentHarness.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'agent-harness');
+    assert.strictEqual(manifest.displayName, 'Agent Harness Example');
+    assert.strictEqual(manifest.type, 'examples');
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(metadata.compatibility, manifest.compatibility);
+    assert.deepStrictEqual(metadata.guiAssets, manifest.guiAssets);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedAgentHarness.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedAgentHarness), manifest.guiAssets.slice().sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(packagedAgentHarness.path), manifest.augment.characterCount);
+    assert(command(['validate', agentHarnessId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === agentHarnessId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedAgentHarness.path, asset), 'utf8');
+      assert(command(['show', agentHarnessId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged agent-harness asset was not readable: ' + asset);
+    }
+    for (const query of [agentHarnessId, 'contracts', 'bounded-loops', 'dependency-graphs']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + agentHarnessId), 'Packaged agent-harness search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + agentHarnessId).length - 1, 1,
+        'Packaged agent-harness search returned a duplicate for ' + query);
+    }
+    const demo = cp.spawnSync(process.execPath, [
+      path.join(packagedAgentHarness.path, 'examples', 'agent-harness.cjs')
+    ], { cwd: consumer, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000 });
+    assert.strictEqual(demo.status, 0, demo.stderr);
+    const result = JSON.parse(demo.stdout);
+    assert.strictEqual(result.retry.attempts, 2);
+    assert.strictEqual(result.exhausted.attempts, 2);
+    assert.deepStrictEqual(result.graph.executionOrder, ['draft', 'review']);
+    assert.deepStrictEqual(result.dependencyFailure.results.map(task => task.status), [
+      'succeeded', 'failed', 'blocked'
+    ]);
+  });
+  const agentHarnessProject = path.join(consumer, 'agent-harness fixture');
+  const agentHarnessConfig = path.join(agentHarnessProject, '.augment', 'extensions.json');
+  const agentHarnessHandwritten = path.join(agentHarnessProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(agentHarnessHandwritten), { recursive: true });
+  const agentHarnessProjectState = {
+    version: 'fixture',
+    modules: [{ name: 'coding-standards/python', version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true },
+    custom: { source: 'fixture' }
+  };
+  fs.writeFileSync(agentHarnessConfig, JSON.stringify(agentHarnessProjectState));
+  fs.writeFileSync(agentHarnessHandwritten, '# Keep this file\n');
+  const agentHarnessAssets = getGuiModuleAssets(packagedAgentHarness);
+  let agentHarnessSelectionCount = 0;
+  const originalDirectory = process.cwd();
+  try {
+    process.chdir(agentHarnessProject);
+    await session([
+      { action: 'search' }, { searchTerm: agentHarnessId }, { linkNow: false }, { viewDetails: true },
+      { moduleId: agentHarnessId }, ...agentHarnessAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [agentHarnessId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === agentHarnessId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of agentHarnessAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        agentHarnessSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === agentHarnessId));
+        const state = JSON.parse(fs.readFileSync(agentHarnessConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === agentHarnessId),
+          agentHarnessSelectionCount === 2
+        );
+      }
+    });
+  } finally {
+    process.chdir(originalDirectory);
+  }
+  check('installed agent-harness GUI browses every asset, links and unlinks, and preserves user-authored files', () => {
+    assert.strictEqual(agentHarnessSelectionCount, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(agentHarnessConfig, 'utf8')), agentHarnessProjectState);
+    assert.strictEqual(fs.readFileSync(agentHarnessHandwritten, 'utf8'), '# Keep this file\n');
+    const output = logs.join('\n');
+    assert(output.includes('ID: ' + agentHarnessId));
+    for (const asset of agentHarnessAssets) {
+      assert(output.includes(fs.readFileSync(path.join(packagedAgentHarness.path, asset), 'utf8')),
+        'Installed GUI did not display agent-harness asset ' + asset);
+    }
+  });
   assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');
   console.log(JSON.stringify({ node: process.version, consumer, checks }));
 }

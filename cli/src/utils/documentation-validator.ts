@@ -68,7 +68,7 @@ export function validateModuleDocumentation(module: Module): ValidationResult {
   warnings.push(...readmeValidation.warnings);
 
   // Check for rule files
-  if (module.rules.length === 0) {
+  if (module.rules.length === 0 && module.metadata.type !== 'examples') {
     errors.push('Module has no rule files in rules/ directory');
   }
 

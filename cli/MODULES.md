@@ -1776,6 +1776,17 @@ augx link workflows/openspec
 
 ## Examples
 
+### Agent Harness Example
+- **Module**: `examples/agent-harness`
+- **Version**: 1.0.0
+- **Character Count**: ~16,467
+- **Description**: Minimal, deterministic agent harness with bounded loops, validated contracts, and dependency graph (pairs with workflows/agent-engineering).
+
+**Usage**:
+```bash
+augx link examples/agent-harness
+```
+
 ### Design Patterns Examples
 - **Module**: `examples/design-patterns`
 - **Version**: 1.0.0
@@ -1879,10 +1890,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 103
+- **Total Modules**: 104
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Workflows**: 5
-- **Examples**: 4
+- **Examples**: 5
 - **Workflow**: 3
-- **Total Character Count**: ~6,256,103
+- **Total Character Count**: ~6,272,570

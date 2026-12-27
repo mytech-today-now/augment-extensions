@@ -1790,8 +1790,9 @@ Each entry includes its manifest summary, rule headings where present, and a lin
 - [WordPress Plugin Development Workflow](augment-extensions/workflows/wordpress-plugin/README.md) (<code>workflows/wordpress-plugin</code>): Complete workflows for WordPress plugin development including scaffolding, development, testing, and WordPress.org submission processes. Optimized for AI-assisted development with OpenSpec and Beads integration. Rule topics: WordPress Plugin Development Best Practices; WordPress Plugin Development Workflow; WordPress.org Plugin Submission Workflow; WordPress Plugin Testing Workflow.
 
 <a id="examples"></a>
-### Examples (4)
+### Examples (5)
 
+- [Agent Harness Example](augment-extensions/examples/agent-harness/README.md) (<code>examples/agent-harness</code>): Local deterministic reference for validated task contracts, bounded attempts, and stable dependency graphs. Pairs with the broader [Agent Engineering Workflow](augment-extensions/workflows/agent-engineering/README.md).
 - [Design Patterns Examples](augment-extensions/examples/design-patterns/README.md) (<code>examples/design-patterns</code>): Common design patterns with TypeScript/JavaScript implementations and use cases.
 - [Gutenberg Block Plugin Examples](augment-extensions/examples/gutenberg-block-plugin/README.md) (<code>examples/gutenberg-block-plugin</code>): Complete Gutenberg block plugin examples with block.json, React components, InspectorControls, RichText, MediaUpload, and build process.
 - [REST API Plugin Examples](augment-extensions/examples/rest-api-plugin/README.md) (<code>examples/rest-api-plugin</code>): Complete REST API plugin examples with custom endpoints (GET, POST, PUT, DELETE), authentication, validation, error handling, and JavaScript client examples.

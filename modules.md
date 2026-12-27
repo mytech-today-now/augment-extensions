@@ -1651,6 +1651,20 @@ augx link workflows/openspec
 
 ## Examples
 
+### Agent Harness Example
+- **Module**: <code>examples/agent-harness</code>
+- **Version**: 1.0.0
+- **Character Count**: ~16,467
+- **Description**: Minimal, deterministic agent harness with bounded loops, validated contracts, and dependency graph (pairs with workflows/agent-engineering).
+- **Contents**: A runnable local example for task contracts, bounded attempts, stable graph order, and dependency failure behavior.
+- **Boundaries**: Educational reference only. It uses fixed in-memory handlers and does not call providers, networks, credentials, or production tools.
+
+**Usage**:
+~~~bash
+augx link examples/agent-harness
+augx show examples/agent-harness README.md
+~~~
+
 ### Design Patterns Examples
 - **Module**: `examples/design-patterns`
 - **Version**: 1.0.0
@@ -1819,11 +1833,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 102
+- **Total Modules**: 103
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 7
-- **Examples**: 4
+- **Examples**: 5
 - **Total Skills**: 4
-- **Total Character Count**: ~8,038,007
+- **Total Character Count**: ~8,054,474

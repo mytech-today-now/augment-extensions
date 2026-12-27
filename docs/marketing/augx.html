@@ -512,7 +512,7 @@ augx list --linked</code></pre>
               <h4 class="daily-table-heading">Daily details <span id="daily-date-count">180 dates</span></h4>
               <div class="daily-table-scroll">
                 <table class="daily-table">
-                  <caption>Daily npm package downloads by UTC date over the latest 180 available days</caption>
+                  <caption>Daily npm package downloads by UTC date, newest first, over the latest 180 available days</caption>
                   <thead><tr><th scope="col">Date (UTC)</th><th scope="col">Downloads</th></tr></thead>
                   <tbody id="downloads-table-body"><tr><td colspan="2">Fetching the latest counts</td></tr></tbody>
                 </table>
@@ -1061,7 +1061,7 @@ augx list --linked</code></pre>
         renderChart(records, scale);
 
         tableBody.replaceChildren();
-        for (const record of records) {
+        for (const record of [...records].reverse()) {
           const date = parseUtcDate(record.day);
           const row = document.createElement("tr");
           const dateCell = document.createElement("th");

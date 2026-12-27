@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "hooks": {
+    "userPromptTransformed": [
+      {
+        "type": "command",
+        "command": "augx context refresh --host github-copilot --event userPromptTransformed",
+        "bash": "augx context refresh --host github-copilot --event userPromptTransformed",
+        "powershell": "augx context refresh --host github-copilot --event userPromptTransformed",
+        "timeoutSec": 30
+      }
+    ],
+    "sessionStart": [
+      {
+        "type": "command",
+        "command": "augx context refresh --host github-copilot --event sessionStart",
+        "bash": "augx context refresh --host github-copilot --event sessionStart",
+        "powershell": "augx context refresh --host github-copilot --event sessionStart",
+        "timeoutSec": 30
+      }
+    ]
+  }
+}

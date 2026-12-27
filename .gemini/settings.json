@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "BeforeAgent": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "augx-context-refresh",
+            "command": "\"augx\" context refresh --host gemini-cli --event BeforeAgent",
+            "timeout": 20000,
+            "description": "Refresh current linked Augx module rules for this session."
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "augx-context-refresh",
+            "command": "\"augx\" context refresh --host gemini-cli --event SessionStart",
+            "timeout": 20000,
+            "description": "Refresh current linked Augx module rules for this session."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -118,10 +118,12 @@
     .chart-heading h4, .daily-table-heading { margin: 0; font-size: 1rem; letter-spacing: -.015em; }
     .chart-heading span { color: var(--muted); font-size: .76rem; }
     .chart-layout { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 10px; }
-    .chart-axis { display: flex; flex-direction: column; justify-content: space-between; height: 260px; padding: 12px 0; color: #738092; font: 500 .69rem/1 "SFMono-Regular", Consolas, monospace; text-align: right; }
+    .chart-axis { position: relative; height: 260px; padding: 0; color: #738092; font: 500 .69rem/1 "SFMono-Regular", Consolas, monospace; text-align: right; }
+    .chart-axis span { position: absolute; right: 0; width: 100%; white-space: nowrap; }
     .chart-main { height: 262px; overflow: hidden; border: 1px solid #e4e9ef; border-radius: 12px; background: linear-gradient(180deg, #fbfcff 0%, #fff 100%); }
     .downloads-chart { display: block; width: 100%; height: 100%; }
     .chart-gridline { stroke: #e8edf3; stroke-width: 1; }
+    .chart-axis-break { fill: none; stroke: #738092; stroke-width: 1.5; stroke-linecap: round; }
     .chart-line { fill: none; stroke: #3156d8; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
     .chart-point { fill: #fff; stroke: #3156d8; stroke-width: 2; }
     .chart-point:hover { fill: #3156d8; }
@@ -486,7 +488,7 @@ augx list --linked</code></pre>
                 </div>
               </div>
               <div class="chart-days" id="chart-days" aria-hidden="true"></div>
-              <p class="chart-caption">Each point represents one UTC date. The table below lists the exact count for every day.</p>
+              <p class="chart-caption" id="chart-caption">Each point represents one UTC date. The table below lists the exact count for every day.</p>
             </div>
             <div class="daily-table-wrap">
               <h4 class="daily-table-heading">Daily details <span id="daily-date-count">180 dates</span></h4>
@@ -788,7 +790,7 @@ augx list --linked</code></pre>
       let lastUpdated = null;
       let hasDownloads = false;
       let currentRecords = null;
-      let currentMaxScale = 1;
+      let currentScale = { maxScale: 1, breakAt: null };
 
       function parseUtcDate(day) {
         if (typeof day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(day)) {
@@ -842,7 +844,16 @@ augx list --linked</code></pre>
         return niceStep * 4;
       }
 
-      function renderChart(records, maxScale) {
+      function buildChartScale(records) {
+        const values = records.map(record => record.downloads).sort((left, right) => left - right);
+        const maxScale = buildNiceScale(values[values.length - 1]);
+        const focusValue = values[Math.floor((values.length - 1) * 0.9)];
+        const focusScale = buildNiceScale(focusValue);
+        const breakAt = focusScale > 0 && maxScale >= focusScale * 3 ? focusScale : null;
+        return { maxScale, breakAt };
+      }
+
+      function renderChart(records, scale) {
         const chart = document.getElementById("downloads-chart");
         const chartMain = document.getElementById("chart-main");
         const chartGrid = document.getElementById("chart-grid");
@@ -857,28 +868,79 @@ augx list --linked</code></pre>
         const plotWidth = plot.right - plot.left;
         const plotHeight = plot.bottom - plot.top;
         const xFor = index => plot.left + plotWidth * index / (records.length - 1);
-        const yFor = value => plot.bottom - plotHeight * value / maxScale;
+        const hasBreak = scale.breakAt !== null;
+        const gapHeight = hasBreak ? Math.min(16, plotHeight * 0.07) : 0;
+        const usableHeight = plotHeight - gapHeight;
+        const lowerHeight = hasBreak ? usableHeight * 0.75 : plotHeight;
+        const upperHeight = hasBreak ? usableHeight - lowerHeight : 0;
+        const lowerTop = plot.bottom - lowerHeight;
+        const upperBottom = plot.top + upperHeight;
+        const yFor = value => {
+          if (!hasBreak) return plot.bottom - plotHeight * value / scale.maxScale;
+          if (value <= scale.breakAt) return plot.bottom - lowerHeight * value / scale.breakAt;
+          return upperBottom - upperHeight * (value - scale.breakAt) / (scale.maxScale - scale.breakAt);
+        };
 
         chartGrid.replaceChildren();
         chartPoints.replaceChildren();
         axis.replaceChildren();
         days.replaceChildren();
-        for (let tick = 0; tick <= 4; tick += 1) {
-          const y = plot.top + plotHeight * tick / 4;
-          const value = maxScale * (4 - tick) / 4;
-          chartGrid.append(svgElement("line", { x1: plot.left, y1: y, x2: plot.right, y2: y, class: "chart-gridline" }));
+        const ticks = [];
+        const addTick = (value, edge = null) => {
+          const roundedValue = Math.round(value);
+          const existing = ticks.find(tick => tick.value === roundedValue);
+          if (existing) {
+            if (edge) existing.edge = edge;
+            return;
+          }
+          ticks.push({ value: roundedValue, y: yFor(roundedValue), edge });
+        };
+        if (hasBreak) {
+          for (let tick = 0; tick <= 4; tick += 1) {
+            addTick(scale.breakAt * tick / 4, tick === 0 ? "bottom" : tick === 4 ? "break" : null);
+          }
+          addTick(scale.breakAt + (scale.maxScale - scale.breakAt) / 2);
+          addTick(scale.maxScale, "top");
+        } else {
+          for (let tick = 0; tick <= 4; tick += 1) {
+            addTick(scale.maxScale * tick / 4, tick === 0 ? "bottom" : tick === 4 ? "top" : null);
+          }
+        }
+        for (const tick of ticks) {
+          chartGrid.append(svgElement("line", { x1: plot.left, y1: tick.y, x2: plot.right, y2: tick.y, class: "chart-gridline" }));
           const label = document.createElement("span");
-          label.textContent = numberFormat.format(value);
+          label.textContent = numberFormat.format(tick.value);
+          label.style.top = `${tick.y}px`;
+          label.style.transform = tick.edge === "top" ? "translateY(0)" : tick.edge === "bottom" || tick.edge === "break" ? "translateY(-100%)" : "translateY(-50%)";
           axis.append(label);
+        }
+
+        if (hasBreak) {
+          const breakY = (lowerTop + upperBottom) / 2;
+          for (const x of [plot.left + 2, plot.right - 14]) {
+            chartGrid.append(svgElement("path", { d: `M ${x} ${breakY - 4} l 4 8 M ${x + 7} ${breakY - 4} l 4 8`, class: "chart-axis-break" }));
+          }
         }
 
         const path = [];
         const pointRadius = Math.max(0.9, Math.min(2.2, plotWidth / records.length * 0.32));
         const labelInterval = records.length > 100 ? 30 : 14;
+        let previousPoint = null;
         records.forEach((record, index) => {
           const x = xFor(index);
           const y = yFor(record.downloads);
-          path.push(`${index === 0 ? "M" : "L"} ${x.toFixed(2)} ${y.toFixed(2)}`);
+          const pointData = { x, y, value: record.downloads };
+          if (!previousPoint) {
+            path.push(`M ${x.toFixed(2)} ${y.toFixed(2)}`);
+          } else if (hasBreak && (previousPoint.value <= scale.breakAt) !== (record.downloads <= scale.breakAt)) {
+            const ratio = (scale.breakAt - previousPoint.value) / (record.downloads - previousPoint.value);
+            const crossingX = previousPoint.x + (x - previousPoint.x) * ratio;
+            const previousBreakY = previousPoint.value <= scale.breakAt ? lowerTop : upperBottom;
+            const currentBreakY = previousPoint.value <= scale.breakAt ? upperBottom : lowerTop;
+            path.push(`L ${crossingX.toFixed(2)} ${previousBreakY.toFixed(2)} M ${crossingX.toFixed(2)} ${currentBreakY.toFixed(2)} L ${x.toFixed(2)} ${y.toFixed(2)}`);
+          } else {
+            path.push(`L ${x.toFixed(2)} ${y.toFixed(2)}`);
+          }
           const point = svgElement("circle", { cx: x, cy: y, r: pointRadius, class: "chart-point" });
           const title = svgElement("title");
           title.textContent = `${fullDateFormat.format(parseUtcDate(record.day))}: ${numberFormat.format(record.downloads)} downloads`;
@@ -890,6 +952,7 @@ augx list --linked</code></pre>
             dateLabel.textContent = shortDateFormat.format(parseUtcDate(record.day));
             days.append(dateLabel);
           }
+          previousPoint = pointData;
         });
         chartLine.setAttribute("d", path.join(" "));
       }
@@ -897,7 +960,7 @@ augx list --linked</code></pre>
       function renderDownloads(records) {
         const total = records.reduce((sum, record) => sum + record.downloads, 0);
         const busiest = records.reduce((current, record) => record.downloads > current.downloads ? record : current, records[0]);
-        const maxScale = buildNiceScale(Math.max(...records.map(record => record.downloads)));
+        const scale = buildChartScale(records);
         const tableBody = document.getElementById("downloads-table-body");
         const firstDate = parseUtcDate(records[0].day);
         const lastDate = parseUtcDate(records[records.length - 1].day);
@@ -907,14 +970,21 @@ augx list --linked</code></pre>
         document.getElementById("downloads-average").textContent = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(total / records.length);
         document.getElementById("downloads-busiest").textContent = numberFormat.format(busiest.downloads);
         document.getElementById("downloads-busiest-date").textContent = `${fullDateFormat.format(parseUtcDate(busiest.day))} (UTC)`;
-        document.getElementById("chart-scale").textContent = `0 to ${numberFormat.format(maxScale)} downloads per day`;
+        document.getElementById("chart-scale").textContent = scale.breakAt === null
+          ? `0 to ${numberFormat.format(scale.maxScale)} downloads per day`
+          : `Broken y-axis · upper range to ${numberFormat.format(scale.maxScale)} per day`;
         document.getElementById("daily-date-count").textContent = `${numberFormat.format(records.length)} dates`;
         document.getElementById("downloads-chart-title").textContent = `Daily npm downloads from ${dateFormat.format(firstDate)} through ${dateFormat.format(lastDate)}`;
-        document.getElementById("downloads-chart-description").textContent = `Line graph of ${records.length} consecutive UTC daily download totals. Exact values are listed in the daily details table.`;
+        document.getElementById("downloads-chart-description").textContent = scale.breakAt === null
+          ? `Line graph of ${records.length} consecutive UTC daily download totals on a linear scale. Exact values are listed in the daily details table.`
+          : `Line graph of ${records.length} consecutive UTC daily download totals with a broken y-axis at ${numberFormat.format(scale.breakAt)} downloads per day. The lower range is expanded and the upper range is compressed. Exact values are listed in the daily details table.`;
+        document.getElementById("chart-caption").textContent = scale.breakAt === null
+          ? "Each point represents one UTC date on a linear scale. The table below lists the exact count for every day."
+          : `Broken vertical scale: 0–${numberFormat.format(scale.breakAt)} is expanded and ${numberFormat.format(scale.breakAt)}–${numberFormat.format(scale.maxScale)} is compressed; diagonal marks show the break. Hover over a point or use the table below for exact daily counts.`;
 
         currentRecords = records;
-        currentMaxScale = maxScale;
-        renderChart(records, maxScale);
+        currentScale = scale;
+        renderChart(records, scale);
 
         tableBody.replaceChildren();
         for (const record of records) {
@@ -939,7 +1009,7 @@ augx list --linked</code></pre>
         if (!currentRecords || chartResizeFrame !== null) return;
         chartResizeFrame = window.requestAnimationFrame(() => {
           chartResizeFrame = null;
-          renderChart(currentRecords, currentMaxScale);
+          renderChart(currentRecords, currentScale);
         });
       });
 

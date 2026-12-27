@@ -6,11 +6,11 @@ Augment Extensions brings reusable, versioned coding standards, domain rules, wo
 
 [Get the npm package](https://www.npmjs.com/package/@mytechtoday/augment-extensions) · [Start the quickstart](#quickstart) · [Browse the module catalog](#module-catalog) · [See npm downloads](https://mytech.today/tools/augx.html#npm-downloads)
 
-[![Version](https://img.shields.io/badge/version-3.10.10-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.10.11-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
 MIT licensed · Install with npm · Add modules as your project grows.
 
-Current version: **3.10.10**. This release adds the Supabase guidance module and its CLI and packaged GUI integration. See the [3.10.10 release notes](CHANGELOG.md#31010---2026-12-25).
+Current version: **3.10.11**. This release adds Appium and React Native Testing Library standards, Beads task workflow guidance, and the OpenSpec workflow module. See the [3.10.11 release notes](CHANGELOG.md#31011---2026-12-26).
 
 **Supported tools:** Augment Code · Claude Code · Cursor · Windsurf · GitHub Copilot
 
@@ -32,7 +32,7 @@ Four categories cover language and framework standards, domain guidance, repeata
 | --- | ---: | --- |
 | [Coding standards](#coding-standards) | 57 | Practical guidance for languages, frameworks, platforms, and development tools. |
 | [Domain rules and visual design](#domain-rules) | 34 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms. |
-| [Workflows](#workflows) | 7 | Step-by-step processes and integrations for recurring development and team tasks. |
+| [Workflows](#workflows) | 8 | Step-by-step processes and integrations for recurring development and team tasks. |
 | [Examples](#examples) | 4 | Reusable project examples that show how patterns and integrations can fit together. |
 
 Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a plain-text list.
@@ -49,7 +49,7 @@ augx link coding-standards/typescript
 augx list --linked
 ```
 
-Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [Latest release](./CHANGELOG.md#31010---2026-12-25). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
+Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [Latest release](./CHANGELOG.md#31011---2026-12-26). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
 
 ## Table of Contents
 
@@ -62,6 +62,7 @@ Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#c
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
+- [Changes Since npm v3.10.10](#changes-since-npm-v31010)
 - [Changes Since npm v3.10.9](#changes-since-npm-v3109)
 - [Changes Since npm v3.10.8](#changes-since-npm-v3108)
 - [Changes Since npm v3.10.7](#changes-since-npm-v3107)
@@ -293,6 +294,22 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 ```
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
+
+## Changes Since npm v3.10.10
+
+The 3.10.11 source adds four modules and their CLI, terminal-manager, package, and OpenSpec integration.
+
+### Modules and package integration
+
+- Add Appium coding standards for compatibility, sessions, locators, native and hybrid contexts, isolation, diagnostics, accessibility, and CI.
+- Add React Native Testing Library standards for setup, component rendering, accessible queries, interactions, async behavior, and test boundaries.
+- Restore the OpenSpec workflow and add the Beads task workflow for change planning, task tracking, dependencies, handoffs, and safe synchronization.
+
+### Repository-only updates
+
+- Add Appium implementation prompts, standalone pre-mortem issue prompts, a dated pre-mortem report, and archived OpenSpec records.
+- Refresh the README inventory, module catalogs, marketing catalog, and alphabetized module names.
+- Keep the prompts, pre-mortem report, archived OpenSpec records, and marketing assets out of the npm package.
 
 ## Changes Since npm v3.10.9
 
@@ -678,9 +695,9 @@ A module is a directory under `augment-extensions/` with a `module.json` manifes
 
 Four module categories exist:
 
-- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, React Native Testing Library, Ruby, Rust, MATLAB, Scala, Spring Framework and Spring Boot, SQL, Swift, TensorFlow, Terraform, TypeScript, Vue.
+- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Appium, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, React Native Testing Library, Ruby, Rust, MATLAB, Scala, Spring Framework and Spring Boot, SQL, Swift, TensorFlow, Terraform, TypeScript, Vue.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), Docker, Kubernetes, MCP, PostgreSQL, Redis, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
-- **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, cross-platform, database, decision-layer, mcp, wordpress-plugin.
+- **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, beads, cross-platform, database, decision-layer, openspec, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: design-patterns, gutenberg-block-plugin, rest-api-plugin, woocommerce-extension.
 
 The [Agent Engineering workflow](augment-extensions/workflows/agent-engineering/README.md) covers scoped agents, harnesses, bounded loops, and dependency graphs with validated contracts and runnable deterministic local examples. Link it with `augx link workflows/agent-engineering` from a checkout or package that contains the module.
@@ -1651,14 +1668,15 @@ augment-extensions/
 
 ## Module Catalog
 
-This inventory covers all 99 module manifests maintained in this repository: 55 coding standards, 34 domain rules, 6 workflows, and 4 example modules.
+This inventory covers all 103 module manifests maintained in this repository: 57 coding standards, 34 domain rules, 8 workflows, and 4 example modules.
 Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
 
 <a id="coding-standards"></a>
-### Coding Standards (55)
+### Coding Standards (57)
 
 - [Angular Coding Standards](augment-extensions/coding-standards/angular/README.md) (<code>coding-standards/angular</code>): Version-aware Angular application guidance for components, templates, dependency injection, state, forms, HTTP, security, accessibility, testing, and rendering. Rule topics: Project structure and compatibility; Components and templates; Dependency injection and lifecycle; State, signals, and RxJS; Forms, routing, and accessibility; HTTP, validation, and errors; Security and DOM boundaries; Testing, performance, and rendering.
 - [Ansible Coding Standards](augment-extensions/coding-standards/ansible/README.md) (<code>coding-standards/ansible</code>): Project-agnostic Ansible automation guidance for playbooks, roles, variables, safe execution, secrets, validation, and maintenance. Rule topics: YAML, Playbooks, and Compatibility; Content Structure and Roles; Variables and Control Flow; Idempotency and Command Tasks; Targeting, Execution, and Recovery; Secrets, Security, and Provenance; Validation, Debugging, and Maintenance.
+- [Appium Coding Standards](augment-extensions/coding-standards/appium/README.md) (<code>coding-standards/appium</code>): Project-agnostic Appium guidance for compatibility, sessions, locators, waits, native and hybrid contexts, isolation, diagnostics, accessibility, and CI. Rule topics: Baseline, Compatibility, and Setup; Sessions, Capabilities, and Lifecycle; Locators, Waits, and Test Design; Contexts, Gestures, and Accessibility; Isolation and Parallel Execution; Diagnostics, Privacy, Performance, and CI.
 - [Assembly Coding Standards](augment-extensions/coding-standards/assembly/README.md) (<code>coding-standards/assembly</code>): Project-agnostic low-level guidance with scoped x86-64 NASM, Linux ELF64, and System V AMD64 ABI examples. Rule topics: Portable Assembly Engineering Principles; Target Selection and NASM Baseline; x86-64 Instructions and Data; System V ABI and C Interoperability; Memory Bounds and Reliability; Testing, Debugging, and Performance; Security and Platform Boundaries.
 - [AWS Coding Standards](augment-extensions/coding-standards/aws/README.md) (<code>coding-standards/aws</code>): Cross-language AWS guidance for identity, SDK usage, data protection, resilience, infrastructure changes, operations, and cost. Rule topics: Account Boundaries and Identity; SDK and API Patterns; Data, Network, and Secrets; Resilience and Recovery; Infrastructure Change Safety; Operations, Cost, and Validation.
 - [Azure Coding Standards](augment-extensions/coding-standards/azure/README.md) (<code>coding-standards/azure</code>): Cross-language Azure guidance for Microsoft Entra identity, Azure RBAC, SDK reliability, data and network protection, resilience, infrastructure changes, observability, and cost. Rule topics: Identity and Authorization; Managed Identities and SDK Reliability; Data Protection and Network Boundaries; Resilience and Recovery; Infrastructure Change Safety; Observability, Cost, and Verification.
@@ -1753,10 +1771,11 @@ Each entry includes its manifest summary, rule headings where present, and a lin
 - [Visual Design System](augment-extensions/visual-design/README.md) (<code>visual-design</code>): Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation. Rule topics: Accessibility, Color, Typography, and Motion Rules; Design Practice Rules; Visual Design Guidance Index; Platform and Layout Guidance.
 
 <a id="workflows"></a>
-### Workflows (7)
+### Workflows (8)
 
 - [ADR Support Module](augment-extensions/workflows/adr-support/README.md) (<code>workflows/adr-support</code>): Automatic Architecture Decision Record (ADR) management with decision detection, lifecycle tracking, templates, and integration with OpenSpec and Beads workflows. Rule topics: ADR Creation Guidelines; Beads Integration Rules; Conflict Detection Rules; Decision Detection Rules; ADR Lifecycle Management; OpenSpec Integration Rules; Template Selection Rules; ADR Validation Rules.
 - [Agent Engineering Workflow](augment-extensions/workflows/agent-engineering/README.md) (<code>workflows/agent-engineering</code>): Create scoped agents, protected harnesses, bounded loops, and durable dependency graphs with validated contracts and deterministic local examples. Rule topics: Responsibilities and Adoption; Agent Creation, Delegation, and Ownership; Contracts, Tools, Evidence, and Trust; Bounded Execution and Recovery; Graphs, Checkpoints, and Effects; Controlled Improvement and Evaluation.
+- [Beads Workflow](augment-extensions/workflows/beads/README.md) (<code>workflows/beads</code>): Project-agnostic guidance for durable Beads task tracking, dependency-aware work, agent handoffs, and safe synchronization. Rule topics: Inspect the Tracker and Create Actionable Issues; Represent Dependencies and Choose Ready Work; Record Progress and Hand Off Work; Synchronize and Recover Task State Safely.
 - [Cross-Platform Distribution Workflow](augment-extensions/workflows/cross-platform/README.md) (<code>workflows/cross-platform</code>): Day-to-day guide for distributing Augx extension modules into Claude Code, Cursor, Windsurf, and GitHub Copilot via 'augx export' and 'augx link --mirror'. Covers per-tool target paths, drift resolution, Windows symlink fallback, and the MCP-first task-context contract. Rule topics: Drift Resolution Playbook; `augx export` Day-to-Day Guide; MCP Snippet Inlining; `augx link --mirror` Day-to-Day Guide; Windows Symlink Fallback.
 - [Database Design and Development Workflow](augment-extensions/workflows/database/README.md) (<code>workflows/database</code>): Comprehensive workflow for database design, schema development, migration management, optimization, and testing. Covers relational, NoSQL, vector, and flat databases. Rule topics: Data Migration Workflow; Database Documentation Standards; Migration Workflow; Optimization Workflow; Schema Design Workflow; Database Testing Patterns; Database Design and Development Workflow.
 - [Decision Layer Workflow](augment-extensions/workflows/decision-layer/README.md) (<code>workflows/decision-layer</code>): Optional TypeSafe judgments with isolated setup, typed contracts, deterministic policy, durable local workers, independent verification and matched evaluation. Rule topics: Decision Layer: rule index; Responsibilities and trust; Operation and adoption.

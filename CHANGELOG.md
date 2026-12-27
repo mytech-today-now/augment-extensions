@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.11] - 2026-12-26
+
+### Added
+
+- Add Appium and React Native Testing Library coding-standards modules with rules, examples, source references, CLI discovery, and packaged GUI integration.
+- Restore the OpenSpec workflow module and add the Beads task-tracking workflow module.
+
+### Changed
+
+- Integrate the new modules with terminal-manager browsing and packed-package verification.
+- Refresh the README inventory and module catalogs for the 103-module library.
+- Bump the workspace version to 3.10.11 and synchronize the package metadata.
+
+### Repository-only
+
+- Add Appium implementation prompts, standalone pre-mortem issue prompts, a dated pre-mortem report, archived OpenSpec design records, and marketing page updates. These source-workflow materials are not included in the npm package.
+
 ## [3.10.10] - 2026-12-25
 
 ### Added

@@ -6,11 +6,11 @@ Augment Extensions brings reusable, versioned coding standards, domain rules, wo
 
 [Get the npm package](https://www.npmjs.com/package/@mytechtoday/augment-extensions) · [Start the quickstart](#quickstart) · [Browse the module catalog](#module-catalog) · [See npm downloads](https://mytech.today/tools/augx.html#npm-downloads)
 
-[![Version](https://img.shields.io/badge/version-3.10.11-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.10.12-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
 MIT licensed · Install with npm · Add modules as your project grows.
 
-Current version: **3.10.11**. This release adds Appium and React Native Testing Library standards, Beads task workflow guidance, and the OpenSpec workflow module. See the [3.10.11 release notes](CHANGELOG.md#31011---2026-12-26).
+Current version: **3.10.12**. This release adds a workflow-specific selection for linking and unlinking discovered workflow modules in the Augment Extensions Module Manager. See the [3.10.12 release notes](CHANGELOG.md#31012---2026-12-27).
 
 **Supported tools:** Augment Code · Claude Code · Cursor · Windsurf · GitHub Copilot
 
@@ -49,7 +49,7 @@ augx link coding-standards/typescript
 augx list --linked
 ```
 
-Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [Latest release](./CHANGELOG.md#31011---2026-12-26). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
+Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [Latest release](./CHANGELOG.md#31012---2026-12-27). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
 
 ## Table of Contents
 
@@ -62,6 +62,7 @@ Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#c
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
+- [Changes Since npm v3.10.11](#changes-since-npm-v31011)
 - [Changes Since npm v3.10.10](#changes-since-npm-v31010)
 - [Changes Since npm v3.10.9](#changes-since-npm-v3109)
 - [Changes Since npm v3.10.8](#changes-since-npm-v3108)
@@ -294,6 +295,12 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 ```
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
+
+## Changes Since npm v3.10.11
+
+The 3.10.12 source adds a dedicated workflow selection to the Augment Extensions Module Manager.
+
+- Add `Link / Unlink Workflow Modules` to `augx gui`, populated from discovered `workflows/` modules so new workflow modules appear in the focused selection.
 
 ## Changes Since npm v3.10.10
 

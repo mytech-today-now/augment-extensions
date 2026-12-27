@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.12] - 2026-12-27
+
+### Added
+
+- Add a workflow-specific link and unlink selection to the Augment Extensions Module Manager, populated from discovered `workflows/` modules.
+
+### Changed
+
+- Bump the workspace version to 3.10.12 and synchronize the package metadata.
+
 ## [3.10.11] - 2026-12-26
 
 ### Added

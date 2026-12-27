@@ -68,6 +68,7 @@ export async function runModuleManager(
       const configured = loaded.exists ? linkedIds(project) : [];
       if (!loaded.exists) console.log('Project is not initialized. Browsing and decision diagnostics are available; run augx init in this scope before linking.');
       const modules = filterModulesForGui(discoverModules());
+      const workflowModules = modules.filter(module => module.fullName.startsWith('workflows/'));
       const linked = filterLinkedModulesToRepoModules(configured, modules);
       const discoveredCollections = discoverCollections();
       const collections = filterCollectionsToRepoModules(discoveredCollections, modules);
@@ -75,6 +76,7 @@ export async function runModuleManager(
       if (discoveredCollections.length > collections.length) console.log(`Skipping ${discoveredCollections.length - collections.length} collection(s) referencing unavailable modules.`);
       const { action } = await prompt.prompt([{ type: 'list', name: 'action', message: 'What would you like to do?', pageSize: pageSize(), choices: [
         { name: 'Link / Unlink Modules', value: 'link-modules' },
+        ...(workflowModules.length > 0 ? [{ name: 'Link / Unlink Workflow Modules', value: 'link-workflows' }] : []),
         { name: 'Link Collection', value: 'link-collection' },
         { name: 'Browse Coding Standards & Tools', value: 'browse-coding-standards' },
         { name: 'Search Modules', value: 'search' },
@@ -99,6 +101,7 @@ export async function runModuleManager(
           console.log('Keyboard Shortcuts: Up/Down to navigate, Space to toggle checkboxes, Enter to confirm.');
           console.log('Checkboxes: a toggles all, i inverts selection. Use Back or Cancel choices to return. Ctrl+C exits the menu.');
         } else if (action === 'link-modules') await manageModulesInteractive(modules, project, prompt);
+        else if (action === 'link-workflows') await manageModulesInteractive(workflowModules, project, prompt);
         else if (action === 'browse-coding-standards') {
           const codingStandards = modules.filter(module => module.metadata.type === 'coding-standards');
           await browseModulesInteractive(codingStandards, project, prompt);

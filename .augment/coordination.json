@@ -12631,6 +12631,43 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-u88z": {
+      "title": "Add MCP server example module and verify GUI lifecycle",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/examples/mcp-server/CHANGELOG.md",
+        "augment-extensions/examples/mcp-server/README.md",
+        "augment-extensions/examples/mcp-server/examples/README.md",
+        "augment-extensions/examples/mcp-server/examples/client-stdio.mjs",
+        "augment-extensions/examples/mcp-server/examples/client-streamable-http.mjs",
+        "augment-extensions/examples/mcp-server/examples/contracts.mjs",
+        "augment-extensions/examples/mcp-server/examples/remote-client-safety.mjs",
+        "augment-extensions/examples/mcp-server/examples/server.mjs",
+        "augment-extensions/examples/mcp-server/metadata.json",
+        "augment-extensions/examples/mcp-server/module.json",
+        "augment-extensions/examples/mcp-server/package-lock.json",
+        "augment-extensions/examples/mcp-server/package.json",
+        "augment-extensions/examples/mcp-server/sources.md",
+        "augment-extensions/examples/mcp-server/test/remote-client-safety.test.mjs",
+        "augment-extensions/examples/mcp-server/test/server.test.mjs",
+        "augment-extensions/examples/mcp-server/test/stdio.test.mjs",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/mcp-server-module.integration.test.ts",
+        "modules.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -14910,7 +14947,8 @@
         "bd-ulqt",
         "bd-hi2k",
         "bd-x0wd",
-        "bd-w7nb"
+        "bd-w7nb",
+        "bd-u88z"
       ],
       "governedBy": [
         "terminal-manager",
@@ -14959,7 +14997,8 @@
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
-        "examples/agent-harness"
+        "examples/agent-harness",
+        "examples/mcp-server"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -16056,7 +16095,8 @@
         "bd-dn2m",
         "bd-ulqt",
         "bd-hi2k",
-        "bd-w7nb"
+        "bd-w7nb",
+        "bd-u88z"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16153,7 +16193,8 @@
         "add-jenkins-coding-standards",
         "add-rails-coding-standards",
         "domain-rules/supabase",
-        "coding-standards/react-native-testing-library"
+        "coding-standards/react-native-testing-library",
+        "examples/mcp-server"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -16863,7 +16904,8 @@
         "bd-ulqt",
         "bd-hi2k",
         "bd-x0wd",
-        "bd-w7nb"
+        "bd-w7nb",
+        "bd-u88z"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16953,7 +16995,8 @@
         "add-rails-coding-standards",
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
-        "workflows/openspec"
+        "workflows/openspec",
+        "examples/mcp-server"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -17038,7 +17081,8 @@
         "bd-ulqt",
         "bd-hi2k",
         "bd-x0wd",
-        "bd-w7nb"
+        "bd-w7nb",
+        "bd-u88z"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -17084,7 +17128,8 @@
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
-        "examples/agent-harness"
+        "examples/agent-harness",
+        "examples/mcp-server"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -17889,7 +17934,8 @@
         "bd-ulqt",
         "bd-hi2k",
         "bd-x0wd",
-        "bd-w7nb"
+        "bd-w7nb",
+        "bd-u88z"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17943,7 +17989,8 @@
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
-        "examples/agent-harness"
+        "examples/agent-harness",
+        "examples/mcp-server"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -18022,7 +18069,8 @@
         "bd-ulqt",
         "bd-hi2k",
         "bd-x0wd",
-        "bd-w7nb"
+        "bd-w7nb",
+        "bd-u88z"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -18074,7 +18122,8 @@
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
-        "examples/agent-harness"
+        "examples/agent-harness",
+        "examples/mcp-server"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -40650,6 +40699,227 @@
       "modifiedBy": [],
       "governedBy": [
         "examples/agent-harness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/mcp-server/CHANGELOG.md": {
+      "createdBy": "bd-u88z",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/mcp-server"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/mcp-server/README.md": {
+      "createdBy": "bd-u88z",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/mcp-server"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/mcp-server/examples/README.md": {
+      "createdBy": "bd-u88z",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/mcp-server"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/mcp-server/examples/client-stdio.mjs": {
+      "createdBy": "bd-u88z",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/mcp-server"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/mcp-server/examples/client-streamable-http.mjs": {
+      "createdBy": "bd-u88z",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/mcp-server"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/mcp-server/examples/contracts.mjs": {
+      "createdBy": "bd-u88z",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/mcp-server"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/mcp-server/examples/remote-client-safety.mjs": {
+      "createdBy": "bd-u88z",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/mcp-server"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/mcp-server/examples/server.mjs": {
+      "createdBy": "bd-u88z",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/mcp-server"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/mcp-server/metadata.json": {
+      "createdBy": "bd-u88z",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/mcp-server"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/mcp-server/module.json": {
+      "createdBy": "bd-u88z",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/mcp-server"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/mcp-server/package-lock.json": {
+      "createdBy": "bd-u88z",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/mcp-server"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/mcp-server/package.json": {
+      "createdBy": "bd-u88z",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/mcp-server"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/mcp-server/sources.md": {
+      "createdBy": "bd-u88z",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/mcp-server"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/mcp-server/test/remote-client-safety.test.mjs": {
+      "createdBy": "bd-u88z",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/mcp-server"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/mcp-server/test/server.test.mjs": {
+      "createdBy": "bd-u88z",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/mcp-server"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/mcp-server/test/stdio.test.mjs": {
+      "createdBy": "bd-u88z",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/mcp-server"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/mcp-server-module.integration.test.ts": {
+      "createdBy": "bd-u88z",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/mcp-server"
       ],
       "rulesApplied": [
         "module-development.md",

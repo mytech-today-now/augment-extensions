@@ -58,6 +58,8 @@ const openSpecId = 'workflows/openspec';
 expected.push(openSpecId);
 const beadsId = 'workflows/beads';
 expected.push(beadsId);
+const mcpServerId = 'examples/mcp-server';
+expected.push(mcpServerId);
 const requestedCodingStandards = [
   'coding-standards/aws', 'coding-standards/azure', 'coding-standards/bash', 'coding-standards/c',
   cordovaId, dartId, flutterId, svelteId, scalaId, kotlinId, luaId, 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/css', sqlId,
@@ -183,6 +185,14 @@ async function verify(consumer, packageRoot) {
       const result = command(['search', query]).stdout;
       assert(result.includes(`Module: ${beadsId}`), `Packaged Beads search missed ${query}`);
       assert.strictEqual(result.split(`Module: ${beadsId}`).length - 1, 1, `Packaged Beads search returned duplicates for ${query}`);
+    });
+  }
+  for (const query of [mcpServerId, 'MCP', 'Model Context Protocol', 'Streamable HTTP']) {
+    check(`search ${query}`, () => {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${mcpServerId}`), `Packaged MCP example search missed ${query}`);
+      assert.strictEqual(result.split(`Module: ${mcpServerId}`).length - 1, 1,
+        `Packaged MCP example search returned duplicates for ${query}`);
     });
   }
   for (const [query, id] of [['JAVA', expected[0]], ['java-standards', expected[0]], ['Spring Boot', expected[1]], ['Jev', expected[2]], ['TypeSafe', expected[2]], ['decision-layer', expected[2]], ['harness', expected[3]], ['loops', expected[3]], ['graphs', expected[3]], ['cross-platform', expected[4]], ['cpp', expected[5]], ['C++', expected[5]], ['C#', expected[6]], [' csharp ', expected[6]], ['C sharp', expected[6]], ['c-sharp', expected[6]], ['.NET', expected[6]], ['dotnet', expected[6]], ['F#', fsharpId], ['FSHARP', fsharpId], ['F sharp', fsharpId], ['f-sharp', fsharpId], [fsharpId, fsharpId], ['Lean', leanId], ['Lean 4', leanId], ['lean4', leanId], ['lean-standards', leanId], [leanId, leanId], [kotlinId, kotlinId], ['Kotlin', kotlinId], ['KOTLIN', kotlinId], ['Kotlin Coding Standards', kotlinId], ['kotlin-standards', kotlinId], ['kotlin-lang', kotlinId], ['kotlin-language', kotlinId], ['kotlin-coroutines', kotlinId], ['kotlin-jvm', kotlinId], ['kotlin-android', kotlinId], ['kotlin-multiplatform', kotlinId], ['NestJS', nestjsId], ['Nest.js', nestjsId], ['nest-js', nestjsId], ['nestjs-standards', nestjsId], [nestjsId, nestjsId], ['AWS', awsId], ['Amazon Web Services', awsId], ['aws-standards', awsId], ['IAM', awsId], ['well-architected', awsId], ['Azure', azureId], ['Microsoft Azure', azureId], ['azure-standards', azureId], ['Azure SDK', azureId], ['Azure RBAC', azureId], ['Azure security', azureId], ['Microsoft Entra', azureId], ['Key Vault', azureId], ['Bicep', azureId], ['Azure Monitor', azureId], ['Terraform', terraformId], ['HashiCorp Terraform', terraformId], ['HCL', terraformId], ['terraform-standards', terraformId], ['coding-standards/terraform', terraformId], ['GraphQL', graphqlId], ['graphql-standards', graphqlId], ['GraphQL schema', graphqlId], ['SDL', graphqlId], ['gql', graphqlId], [graphqlId, graphqlId], ['Apache Cordova', cordovaId], ['aPaChE cOrDoVa', cordovaId], ['cordova-android', cordovaId], ['cordova-ios', cordovaId], ['cordova-browser', cordovaId], ['cordova config.xml', cordovaId], ['cordova-standards', cordovaId], ['SQL', sqlId], ['PostgreSQL', sqlId], ['Postgres', postgresqlId], ['pgsql', postgresqlId], ['T-SQL', sqlId], ['SQLite', sqlId]]) {
@@ -4221,6 +4231,94 @@ async function verify(consumer, packageRoot) {
     for (const asset of agentHarnessAssets) {
       assert(output.includes(fs.readFileSync(path.join(packagedAgentHarness.path, asset), 'utf8')),
         'Installed GUI did not display agent-harness asset ' + asset);
+    }
+  });
+  const packagedMcpServer = discoverModules().find(module => module.fullName === mcpServerId);
+  check('installed MCP example manifest, complete inventory, and browsable assets survive packaging', () => {
+    assert(packagedMcpServer, 'Packaged MCP server example was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === mcpServerId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedMcpServer.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(packagedMcpServer.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'mcp-server');
+    assert.strictEqual(manifest.displayName, 'MCP Server Examples');
+    assert.strictEqual(manifest.type, 'examples');
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(metadata.compatibility, manifest.compatibility);
+    assert.deepStrictEqual(metadata.guiAssets, manifest.guiAssets);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedMcpServer.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedMcpServer), manifest.guiAssets.slice().sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(packagedMcpServer.path), manifest.augment.characterCount);
+    assert(command(['validate', mcpServerId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === mcpServerId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedMcpServer.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged MCP example asset was empty: ' + asset);
+      assert(command(['show', mcpServerId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged MCP example asset was not readable: ' + asset);
+    }
+  });
+  const mcpServerProject = path.join(consumer, 'mcp-server fixture');
+  const mcpServerConfig = path.join(mcpServerProject, '.augment', 'extensions.json');
+  const mcpServerHandwritten = path.join(mcpServerProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(mcpServerHandwritten), { recursive: true });
+  const mcpServerProjectState = {
+    version: 'fixture',
+    modules: [{ name: 'coding-standards/python', version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true },
+    custom: { source: 'fixture' }
+  };
+  fs.writeFileSync(mcpServerConfig, JSON.stringify(mcpServerProjectState));
+  fs.writeFileSync(mcpServerHandwritten, '# Keep this file\n');
+  const mcpServerAssets = getGuiModuleAssets(packagedMcpServer);
+  const { redactDecisionText } = require(path.join(packageRoot, 'cli/dist/utils/decision-runner.js'));
+  let mcpServerSelectionCount = 0;
+  const mcpServerOriginalDirectory = process.cwd();
+  try {
+    process.chdir(mcpServerProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'streamable-http' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: mcpServerId }, ...mcpServerAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [mcpServerId] }, { confirm: false },
+      { asset: 'manage' }, { selectedModules: [mcpServerId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: false },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === mcpServerId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of mcpServerAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        mcpServerSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === mcpServerId));
+        const current = JSON.parse(fs.readFileSync(mcpServerConfig, 'utf8'));
+        assert.strictEqual(
+          current.modules.some(module => module.name === mcpServerId),
+          mcpServerSelectionCount >= 3
+        );
+      }
+    });
+  } finally {
+    process.chdir(mcpServerOriginalDirectory);
+  }
+  check('installed MCP example GUI searches, browses, links, cancels, and unlinks safely', () => {
+    assert.strictEqual(mcpServerSelectionCount, 4);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(mcpServerConfig, 'utf8')), mcpServerProjectState);
+    assert.strictEqual(fs.readFileSync(mcpServerHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + mcpServerId));
+    for (const asset of mcpServerAssets) {
+      const content = fs.readFileSync(path.join(packagedMcpServer.path, asset), 'utf8');
+      const snippet = redactDecisionText(content).split(/\r?\n/).find(line => line.trim())?.trim();
+      assert(snippet && output.includes(snippet.slice(0, 80)),
+        'Installed GUI did not display MCP example asset ' + asset);
     }
   });
   assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');

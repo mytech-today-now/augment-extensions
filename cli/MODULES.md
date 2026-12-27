@@ -1809,6 +1809,17 @@ augx link examples/design-patterns
 augx link examples/gutenberg-block-plugin
 ```
 
+### MCP Server Examples
+- **Module**: `examples/mcp-server`
+- **Version**: 1.0.0
+- **Character Count**: ~44,789
+- **Description**: Safe JavaScript examples for MCP servers, clients, tools, resources, prompts, stdio, and Streamable HTTP.
+
+**Usage**:
+```bash
+augx link examples/mcp-server
+```
+
 ### REST API Plugin Examples
 - **Module**: `examples/rest-api-plugin`
 - **Version**: 1.0.0
@@ -1890,10 +1901,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 104
+- **Total Modules**: 105
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Workflows**: 5
-- **Examples**: 5
+- **Examples**: 6
 - **Workflow**: 3
-- **Total Character Count**: ~6,272,570
+- **Total Character Count**: ~6,317,359

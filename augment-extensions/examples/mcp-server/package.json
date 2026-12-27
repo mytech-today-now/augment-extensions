@@ -1,0 +1,20 @@
+{
+  "name": "augx-example-mcp-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start:stdio": "node examples/server.mjs",
+    "client:stdio": "node examples/client-stdio.mjs",
+    "client:http": "node examples/client-streamable-http.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/server": "2.6.0",
+    "zod": "4.6.7"
+  }
+}

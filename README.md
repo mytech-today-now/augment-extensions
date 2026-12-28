@@ -6,11 +6,11 @@ Augment Extensions brings reusable, versioned coding standards, domain rules, wo
 
 [Get the npm package](https://www.npmjs.com/package/@mytechtoday/augment-extensions) · [Start the quickstart](#quickstart) · [Browse the module catalog](#module-catalog) · [See npm downloads](https://mytech.today/tools/augx.html#npm-downloads)
 
-[![Version](https://img.shields.io/badge/version-3.10.14-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.10.15-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
 MIT licensed · Install with npm · Add modules as your project grows.
 
-Current version: **3.10.14**. This release adds deterministic Agent Harness and safety-focused MCP Server examples and expands CLI discovery and package verification. See the [3.10.14 release notes](CHANGELOG.md#31014---2026-12-27).
+Current version: **3.10.15**. This release adds five workflow modules, makes the npm downloads chart interactive, and refreshes generated native rule exports. See the [3.10.15 release notes](CHANGELOG.md#31015---2026-12-28).
 
 **Supported tools:** Augment Code · Claude Code · Cursor · Windsurf · GitHub Copilot
 
@@ -32,25 +32,39 @@ Four categories cover language and framework standards, domain guidance, repeata
 | --- | ---: | --- |
 | [Coding standards](#coding-standards) | 57 | Practical guidance for languages, frameworks, platforms, and development tools. |
 | [Domain rules and visual design](#domain-rules) | 34 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms. |
-| [Workflows](#workflows) | 8 | Step-by-step processes and integrations for recurring development and team tasks. |
+| [Workflows](#workflows) | 13 | Step-by-step processes and integrations for recurring development and team tasks. |
 | [Examples](#examples) | 6 | Reusable project examples that show how patterns and integrations can fit together. |
 
 Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a plain-text list.
 
 ## Start with one module
 
-Install Augx, initialize it in your project, then choose a module:
+Install Augx, initialize it in your project:
 
 ```bash
 npm install --global @mytechtoday/augment-extensions
 augx init
+```
+
+Then choose a module:
+```bash
 augx search typescript
 augx link coding-standards/typescript
+augx export --target all
+augx context setup --host all
 augx list --linked
 ```
 
-Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [Latest release](./CHANGELOG.md#31014---2026-12-27). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
+Or ask your AI:
 
+`chat
+link the all of the 'augx' modules that are appropriate for this repo.
+Then run:"augx export --target all" and "augx context setup --host all"
+`
+
+Then start vibe coding.
+
+Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [Latest release](./CHANGELOG.md#31015---2026-12-28). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
 ## Table of Contents
 
 - [How it works](#how-it-works)
@@ -299,18 +313,21 @@ Link only the modules you need. Run `augx gui` to browse modules, inspect their 
 
 ## Changes Since npm v3.10.13
 
-The npm v3.10.13 package was published from source commit [41c87b8](https://github.com/mytech-today-now/augment-extensions/commit/41c87b8a7d1cc1867dac0b991fada1f18f89feb5). The 3.10.14 source adds two example modules and their CLI and package integration.
+The npm v3.10.13 package was published from source commit [41c87b8](https://github.com/mytech-today-now/augment-extensions/commit/41c87b8a7d1cc1867dac0b991fada1f18f89feb5). The 3.10.15 source includes those examples, five workflow modules, an interactive npm downloads chart, and refreshed multi-tool exports.
 
 ### Modules and package integration
 
 - Add the Agent Harness example for bounded deterministic task loops, validated contracts, and stable dependency-graph execution.
 - Add MCP Server examples for local stdio tools, resources, and prompts plus a bounded Streamable HTTP client.
+- Add five workflow modules for local AI stacks, prompt engineering, release pipelines, security review, and token budgeting, with CLI discovery and installed GUI support.
+- Add pointer and keyboard date selection to the npm downloads chart while retaining the exact daily values table and broken-axis details.
+- Extend packed-package verification to browse the new workflow modules and their assets.
 - Allow valid examples modules without a rules/ directory, and include the new examples in CLI discovery, catalogs, and packed-package verification.
-- Update the README module inventory to 105 manifests, including six examples.
+- Update the README module inventory to 110 manifests, including six examples.
 
 ### Repository-only updates
 
-- Improve the npm downloads chart on the marketing page and add the MCP Server implementation prompt. These files are not included in the npm package.
+- Add prompts for the new workflow modules and refresh the marketing page and generated native rule exports. These files are not included in the npm package.
 
 ## Changes Since npm v3.10.11
 
@@ -720,7 +737,7 @@ Four module categories exist:
 
 - **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Appium, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, React Native Testing Library, Ruby, Rust, MATLAB, Scala, Spring Framework and Spring Boot, SQL, Swift, TensorFlow, Terraform, TypeScript, Vue.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), Docker, Kubernetes, MCP, PostgreSQL, Redis, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
-- **workflows** - process integration for spec-driven development, task tracking, and multi-tool distribution. Currently shipped: adr-support, agent-engineering, beads, cross-platform, database, decision-layer, openspec, wordpress-plugin.
+- **workflows** - process integration for spec-driven development, task tracking, multi-tool distribution, and local AI tooling. Currently shipped: adr-support, agent-engineering, beads, cross-platform, database, decision-layer, local-ai-stack, openspec, prompt-engineering, release-pipeline, security-review, token-budget, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: agent-harness, design-patterns, gutenberg-block-plugin, mcp-server, rest-api-plugin, woocommerce-extension.
 
 The [Agent Engineering workflow](augment-extensions/workflows/agent-engineering/README.md) covers scoped agents, harnesses, bounded loops, and dependency graphs with validated contracts and runnable deterministic local examples. Link it with `augx link workflows/agent-engineering` from a checkout or package that contains the module.
@@ -1691,8 +1708,7 @@ augment-extensions/
 
 ## Module Catalog
 
-This inventory covers all 105 module manifests maintained in this repository: 57 coding standards, 34 domain rules, 8 workflows, and 6 example modules.
-Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
+This inventory covers all 110 module manifests maintained in this repository: 57 coding standards, 34 domain rules, 13 workflow modules, and 6 example modules. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
 
 <a id="coding-standards"></a>
 ### Coding Standards (57)
@@ -1794,7 +1810,7 @@ Each entry includes its manifest summary, rule headings where present, and a lin
 - [Visual Design System](augment-extensions/visual-design/README.md) (<code>visual-design</code>): Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation. Rule topics: Accessibility, Color, Typography, and Motion Rules; Design Practice Rules; Visual Design Guidance Index; Platform and Layout Guidance.
 
 <a id="workflows"></a>
-### Workflows (8)
+### Workflows (13)
 
 - [ADR Support Module](augment-extensions/workflows/adr-support/README.md) (<code>workflows/adr-support</code>): Automatic Architecture Decision Record (ADR) management with decision detection, lifecycle tracking, templates, and integration with OpenSpec and Beads workflows. Rule topics: ADR Creation Guidelines; Beads Integration Rules; Conflict Detection Rules; Decision Detection Rules; ADR Lifecycle Management; OpenSpec Integration Rules; Template Selection Rules; ADR Validation Rules.
 - [Agent Engineering Workflow](augment-extensions/workflows/agent-engineering/README.md) (<code>workflows/agent-engineering</code>): Create scoped agents, protected harnesses, bounded loops, and durable dependency graphs with validated contracts and deterministic local examples. Rule topics: Responsibilities and Adoption; Agent Creation, Delegation, and Ownership; Contracts, Tools, Evidence, and Trust; Bounded Execution and Recovery; Graphs, Checkpoints, and Effects; Controlled Improvement and Evaluation.
@@ -1802,7 +1818,12 @@ Each entry includes its manifest summary, rule headings where present, and a lin
 - [Cross-Platform Distribution Workflow](augment-extensions/workflows/cross-platform/README.md) (<code>workflows/cross-platform</code>): Day-to-day guide for distributing Augx extension modules into Claude Code, Cursor, Windsurf, and GitHub Copilot via 'augx export' and 'augx link --mirror'. Covers per-tool target paths, drift resolution, Windows symlink fallback, and the MCP-first task-context contract. Rule topics: Drift Resolution Playbook; `augx export` Day-to-Day Guide; MCP Snippet Inlining; `augx link --mirror` Day-to-Day Guide; Windows Symlink Fallback.
 - [Database Design and Development Workflow](augment-extensions/workflows/database/README.md) (<code>workflows/database</code>): Comprehensive workflow for database design, schema development, migration management, optimization, and testing. Covers relational, NoSQL, vector, and flat databases. Rule topics: Data Migration Workflow; Database Documentation Standards; Migration Workflow; Optimization Workflow; Schema Design Workflow; Database Testing Patterns; Database Design and Development Workflow.
 - [Decision Layer Workflow](augment-extensions/workflows/decision-layer/README.md) (<code>workflows/decision-layer</code>): Optional TypeSafe judgments with isolated setup, typed contracts, deterministic policy, durable local workers, independent verification and matched evaluation. Rule topics: Decision Layer: rule index; Responsibilities and trust; Operation and adoption.
+- [Local AI Stack Workflow](augment-extensions/workflows/local-ai-stack/README.md) (<code>workflows/local-ai-stack</code>): Project-agnostic guidance for selecting, configuring, maintaining, and safely removing local model tools such as Ollama, Continue.dev, and ComfyUI. Rule topics: Choose a local AI stack; Install and verify tools; Configure and use the stack; Maintain and recover; Troubleshoot; Privacy and host safety.
 - [OpenSpec Workflow](augment-extensions/workflows/openspec/README.md) (<code>workflows/openspec</code>): Spec-driven change planning from a scoped proposal through delta specifications, implementation gates, verification, and closeout. Rule topics: Change lifecycle and decision gates; Proposal and delta specification authoring; Task breakdown, Beads, and coordination; Implementation gates and verification; Closeout and workflow boundaries.
+- [Prompt Engineering Workflow](augment-extensions/workflows/prompt-engineering/README.md) (<code>workflows/prompt-engineering</code>): Project-agnostic guidance for prompt contracts, evaluation and regression, version control, multi-tool rule maintenance, and evidence boundaries. Rule topics: Prompt Contracts; Evaluation and Regression; Prompt Versioning and Change Control; Multi-Tool Rule Sets; Security, Privacy, and Evidence.
+- [Release Pipeline Workflow](augment-extensions/workflows/release-pipeline/README.md) (<code>workflows/release-pipeline</code>): Project-agnostic guidance for release readiness, CI gates, SemVer and changelog decisions, artifact verification, Augx exports, approvals, and recovery. Rule topics: Release readiness and CI gates; Versioning and changelog; Build and artifact integrity; Cross-platform exports; Approval and recovery.
+- [Security Review Workflow](augment-extensions/workflows/security-review/README.md) (<code>workflows/security-review</code>): Project-agnostic review guidance for threat modeling, secret-scanning gates, dependency changes, and AI-generated code. Rule topics: Scope and threat modeling; Secret-scanning review; Dependency review; Reviewing AI-generated code.
+- [Token Budget Workflow](augment-extensions/workflows/token-budget/README.md) (<code>workflows/token-budget</code>): Project-agnostic guidance for token-aware planning, usage tracking, context compaction, safe stops, scope reduction, and budget-aware review. Rule topics: Budget-aware planning; Usage tracking; Context compaction; Safe stops and handoffs.
 - [WordPress Plugin Development Workflow](augment-extensions/workflows/wordpress-plugin/README.md) (<code>workflows/wordpress-plugin</code>): Complete workflows for WordPress plugin development including scaffolding, development, testing, and WordPress.org submission processes. Optimized for AI-assisted development with OpenSpec and Beads integration. Rule topics: WordPress Plugin Development Best Practices; WordPress Plugin Development Workflow; WordPress.org Plugin Submission Workflow; WordPress Plugin Testing Workflow.
 
 <a id="examples"></a>

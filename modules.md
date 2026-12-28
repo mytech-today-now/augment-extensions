@@ -1599,6 +1599,21 @@ augx link workflows/decision-layer
 augx decision setup --dry-run
 ```
 
+### Local AI Stack Workflow
+- **Module**: `workflows/local-ai-stack`
+- **Version**: 1.0.0
+- **Character Count**: 32,304
+- **Description**: Project-agnostic guidance for selecting, configuring, maintaining, and safely removing local model tools such as Ollama, Continue.dev, and ComfyUI.
+- **Contents**: Six lifecycle rules, two synthetic examples, and current official source links covering setup, provider roles, model and workflow dependencies, recovery, troubleshooting, privacy, and host safety.
+- **Boundaries**: Static guidance only. It does not install tools, download models, change user settings, start services, run workflows, or contact providers. A local label does not prove privacy or offline behavior.
+
+**Usage**:
+```bash
+augx search "local AI stack"
+augx show workflows/local-ai-stack README.md
+augx link workflows/local-ai-stack
+```
+
 
 ### Agent Engineering Workflow
 - **Module**: `workflows/agent-engineering`
@@ -1647,6 +1662,65 @@ augx link workflows/beads
 **Usage**:
 ```bash
 augx link workflows/openspec
+```
+
+### Prompt Engineering Workflow
+- **Module**: `workflows/prompt-engineering`
+- **Version**: 1.0.0
+- **Character Count**: ~37,680
+- **Description**: Project-agnostic workflow for prompt contracts, evaluation, regression, version control, and multi-tool rule maintenance.
+- **Contents**: Five linked rules, a reusable prompt contract, and two fictional examples covering evaluation cases, change control, rollback, and target adaptation.
+- **Boundaries**: Static guidance only. It does not execute prompts, call providers, run evaluation suites, or approve changes.
+
+**Usage**:
+```bash
+augx search "prompt evaluation"
+augx show workflows/prompt-engineering README.md
+augx link workflows/prompt-engineering
+```
+
+### Release Pipeline Workflow
+- **Module**: `workflows/release-pipeline`
+- **Version**: 1.0.0
+- **Character Count**: ~23,842
+- **Description**: Project-agnostic guidance for AI-assisted release readiness, CI gates, SemVer and changelog decisions, artifact verification, Augx exports, approvals, and recovery.
+- **Contents**: Five rules for readiness, versioning, artifact integrity, cross-platform exports, and approval and recovery, plus two static examples.
+- **Boundaries**: Static guidance only. It does not execute CI, create tags, publish packages, or deploy services.
+
+**Usage**:
+```bash
+augx link workflows/release-pipeline
+augx show workflows/release-pipeline README.md
+```
+
+### Security Review Workflow
+- **Module**: `workflows/security-review`
+- **Version**: 1.0.0
+- **Character Count**: 16,783
+- **Description**: Project-agnostic review guidance for lightweight threat modeling, secret-scanning gates, dependency changes, and AI-generated code.
+- **Contents**: Four focused rules and a fictional review-record example, with review outcomes and evidence boundaries.
+- **Boundaries**: Static guidance only. It does not run scanners, require new tools, set risk scores, or define approval roles.
+
+**Usage**:
+```bash
+augx search "security review"
+augx show workflows/security-review README.md
+augx link workflows/security-review
+```
+
+### Token Budget Workflow
+- **Module**: `workflows/token-budget`
+- **Version**: 1.0.0
+- **Character Count**: ~26,794
+- **Description**: Project-agnostic guidance for token-aware planning, usage tracking, context compaction, safe stops, scope reduction, and budget-aware review.
+- **Contents**: Four rules and three static examples covering uncertain estimates, explicit limits, task ledgers, resumable handoffs, graceful degradation, and risk-based review.
+- **Boundaries**: Static guidance only. It does not measure provider usage, enforce runtime limits, control billing, or guarantee savings.
+
+**Usage**:
+```bash
+augx search "token budgeting"
+augx show workflows/token-budget README.md
+augx link workflows/token-budget
 ```
 
 ## Examples
@@ -1847,11 +1921,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 105
+- **Total Modules**: 110
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 8
+- **Workflows**: 13
 - **Examples**: 6
 - **Total Skills**: 4
-- **Total Character Count**: ~8,099,263
+- **Total Character Count**: ~6,454,762

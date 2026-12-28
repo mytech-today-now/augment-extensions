@@ -1,0 +1,21 @@
+# Synthetic configuration example. Replace both model placeholders with exact
+# installed IDs after checking provider, role, model capability, and license.
+# This file has not been tested against a live editor or local service.
+name: Local AI Stack Example
+version: 0.1.0
+schema: v1
+models:
+  - name: Local chat model
+    provider: ollama
+    model: "<installed-chat-model-id>"
+    apiBase: http://localhost:11434
+    roles:
+      - chat
+      - edit
+      - apply
+  - name: Local autocomplete model
+    provider: ollama
+    model: "<installed-autocomplete-model-id>"
+    apiBase: http://localhost:11434
+    roles:
+      - autocomplete

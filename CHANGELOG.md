@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.15] - 2026-12-28
+
+### Added
+
+- Add Local AI Stack, Prompt Engineering, Release Pipeline, Security Review, and Token Budget workflow modules with CLI discovery and installed GUI support.
+- Add pointer and keyboard date selection to the npm downloads chart, with exact daily values and broken-axis details.
+
+### Changed
+
+- Refresh generated native rule exports for Claude Code, Cursor, Windsurf, and GitHub Copilot.
+- Extend packaged GUI verification to cover the new workflows and their browsable assets.
+- Bump the workspace to 3.10.15 and synchronize package metadata.
+
+### Repository-only
+
+- Add implementation prompts for the new workflow modules. These source prompts are not included in the npm package.
+
 ## [3.10.14] - 2026-12-27
 
 ### Added

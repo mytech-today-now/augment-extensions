@@ -1,0 +1,61 @@
+{
+  "name": "prompt-engineering",
+  "version": "1.0.0",
+  "displayName": "Prompt Engineering Workflow",
+  "description": "Project-agnostic workflow for prompt contracts, evaluation, regression, version control, and multi-tool rule maintenance.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 37680,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with: augx link workflows/prompt-engineering",
+      "Start with rules/01-prompt-contracts.md and complete templates/prompt-contract.md for the prompt being maintained",
+      "Use rules/02-evaluation-and-regression.md to map acceptance criteria to retained evaluation cases before adopting changes"
+    ]
+  },
+  "tags": [
+    "prompt engineering",
+    "prompt contracts",
+    "prompt evaluation",
+    "prompt versioning",
+    "prompt regression",
+    "AI coding agents",
+    "multi-tool rules",
+    "instruction design",
+    "evaluation cases",
+    "prompt injection",
+    "model-agnostic"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/multi-tool-adaptation.md",
+    "examples/prompt-change-and-evaluation.md",
+    "module.json",
+    "rules/01-prompt-contracts.md",
+    "rules/02-evaluation-and-regression.md",
+    "rules/03-versioning-and-change-control.md",
+    "rules/04-multi-tool-rule-sets.md",
+    "rules/05-security-privacy-and-evidence.md",
+    "templates/prompt-contract.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/multi-tool-adaptation.md",
+    "examples/prompt-change-and-evaluation.md",
+    "rules/01-prompt-contracts.md",
+    "rules/02-evaluation-and-regression.md",
+    "rules/03-versioning-and-change-control.md",
+    "rules/04-multi-tool-rule-sets.md",
+    "rules/05-security-privacy-and-evidence.md",
+    "templates/prompt-contract.md"
+  ]
+}

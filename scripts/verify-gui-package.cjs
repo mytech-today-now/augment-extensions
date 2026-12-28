@@ -56,8 +56,18 @@ const matlabId = 'coding-standards/matlab';
 const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, appiumId, aiDevelopmentId, dockerId, elasticsearchId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, supabaseId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, railsId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
 const openSpecId = 'workflows/openspec';
 expected.push(openSpecId);
+const tokenBudgetId = 'workflows/token-budget';
+expected.push(tokenBudgetId);
+const promptEngineeringId = 'workflows/prompt-engineering';
+expected.push(promptEngineeringId);
+const releasePipelineId = 'workflows/release-pipeline';
+expected.push(releasePipelineId);
 const beadsId = 'workflows/beads';
 expected.push(beadsId);
+const securityReviewId = 'workflows/security-review';
+expected.push(securityReviewId);
+const localAiStackId = 'workflows/local-ai-stack';
+expected.push(localAiStackId);
 const mcpServerId = 'examples/mcp-server';
 expected.push(mcpServerId);
 const requestedCodingStandards = [
@@ -138,16 +148,72 @@ function resolveNpmCli() {
 async function verify(consumer, packageRoot) {
   process.chdir(consumer);
   const cli = path.join(packageRoot, 'cli/dist/cli.js');
+  const { Worker } = require('worker_threads');
+  const sharedBuffer = new SharedArrayBuffer(16 * 1024 * 1024 + 8);
+  const hadDecisionKey = Object.prototype.hasOwnProperty.call(process.env, 'TYPESAFE_API_KEY');
+  const previousDecisionKey = process.env.TYPESAFE_API_KEY;
+  process.env.TYPESAFE_API_KEY = '';
+  const commandWorker = new Worker(path.join(sourceRoot, 'scripts/verify-gui-package-command-worker.cjs'), {
+    workerData: { packageRoot, sharedBuffer }
+  });
+  if (hadDecisionKey) process.env.TYPESAFE_API_KEY = previousDecisionKey;
+  else delete process.env.TYPESAFE_API_KEY;
+  commandWorker.unref();
+  const workerState = new Int32Array(sharedBuffer, 0, 2);
+  const cliDispatchVerified = new Set();
+  const commandExecution = {
+    process: { calls: 0, milliseconds: 0, byCommand: {} },
+    inProcess: { calls: 0, milliseconds: 0, byCommand: {} }
+  };
+  const addCommandTime = (mode, name, start) => {
+    const milliseconds = Number(process.hrtime.bigint() - start) / 1e6;
+    const group = commandExecution[mode];
+    group.calls += 1;
+    group.milliseconds += milliseconds;
+    const item = group.byCommand[name] || (group.byCommand[name] = { calls: 0, milliseconds: 0 });
+    item.calls += 1;
+    item.milliseconds += milliseconds;
+  };
   const dependenciesDirectory = path.join(consumer, 'node_modules');
   let dependenciesBefore = listModuleFiles(dependenciesDirectory).sort();
   const assertDependenciesUnchanged = () => assert.deepStrictEqual(
     listModuleFiles(dependenciesDirectory).sort(), dependenciesBefore,
     'Augx unexpectedly changed the installed consumer package files'
   );
-  const command = (args, success = true) => {
+  const runCliProcess = (args, success) => {
+    const started = process.hrtime.bigint();
     const result = cp.spawnSync(process.execPath, [cli, ...args], { cwd: consumer, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000 });
+    addCommandTime('process', args[0] || '(empty)', started);
     if (success) assert.strictEqual(result.status, 0, `${args.join(' ')}: ${result.stderr}`);
     return result;
+  };
+  const runPackagedReadOnlyCommand = args => {
+    const started = process.hrtime.bigint();
+    Atomics.store(workerState, 0, 0);
+    Atomics.store(workerState, 1, 0);
+    commandWorker.postMessage({ args });
+    const waitResult = Atomics.wait(workerState, 0, 0, 30000);
+    if (waitResult === 'timed-out') throw new Error(`Installed ${args[0]} handler did not finish within 30 seconds.`);
+    if (Atomics.load(workerState, 0) !== 1) throw new Error(`Installed ${args[0]} handler returned an invalid worker state.`);
+    const length = Atomics.load(workerState, 1);
+    if (length <= 0 || length > sharedBuffer.byteLength - 8) throw new Error(`Installed ${args[0]} handler returned an invalid result length.`);
+    const result = JSON.parse(Buffer.from(new Uint8Array(sharedBuffer, 8, length)).toString('utf8'));
+    addCommandTime('inProcess', args[0] || '(empty)', started);
+    return result;
+  };
+  const command = (args, success = true) => {
+    const operation = args[0];
+    if (success && ['list', 'search', 'show', 'validate'].includes(operation)) {
+      if (!cliDispatchVerified.has(operation)) {
+        cliDispatchVerified.add(operation);
+        return runCliProcess(args, success);
+      }
+      // Keep one real binary dispatch per read-only command, then use installed handlers for exhaustive cases.
+      const result = runPackagedReadOnlyCommand(args);
+      if (success) assert.strictEqual(result.status, 0, `${args.join(' ')}: ${result.stderr}`);
+      return result;
+    }
+    return runCliProcess(args, success);
   };
   const config = path.join(consumer, '.augment/extensions.json');
   fs.mkdirSync(path.dirname(config), { recursive: true });
@@ -1619,6 +1685,92 @@ async function verify(consumer, packageRoot) {
       assert.deepStrictEqual(errors, [], `Installed manager diagnostics: ${errors.join('\n')}`);
     } finally { console.log = originalLog; console.error = originalError; }
   };
+  const packagedLocalAiStack = discoverModules().find(module => module.fullName === localAiStackId);
+  check('installed local-ai-stack workflow metadata, inventory, assets, search, and CLI use survive packaging', () => {
+    assert(packagedLocalAiStack, 'Packaged local-ai-stack workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === localAiStackId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedLocalAiStack.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'local-ai-stack');
+    assert.strictEqual(manifest.displayName, 'Local AI Stack Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedLocalAiStack.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedLocalAiStack), manifest.guiAssets.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(packagedLocalAiStack.path), manifest.augment.characterCount);
+    assert(command(['validate', localAiStackId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === localAiStackId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedLocalAiStack.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged local-ai-stack asset was empty: ' + asset);
+      assert(command(['show', localAiStackId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged local-ai-stack asset was not readable: ' + asset);
+    }
+    for (const query of [localAiStackId, 'local AI stack', 'Ollama', 'Continue.dev', 'ComfyUI']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + localAiStackId), 'Packaged local-ai-stack search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + localAiStackId).length - 1, 1,
+        'Packaged local-ai-stack search returned a duplicate for ' + query);
+    }
+    const malformed = { ...packagedLocalAiStack, metadata: { ...packagedLocalAiStack.metadata, guiAssets: 'README.md' } };
+    assert.strictEqual(filterModulesForGui([malformed]).length, 0, 'Malformed local-ai-stack GUI metadata remained browseable');
+    const outsideAssets = {
+      ...packagedLocalAiStack,
+      metadata: {
+        ...packagedLocalAiStack.metadata,
+        guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md', 'not-listed.md']
+      }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(outsideAssets), manifest.guiAssets.slice().sort());
+  });
+  const localAiStackProject = path.join(consumer, 'local-ai-stack fixture');
+  const localAiStackConfig = path.join(localAiStackProject, '.augment', 'extensions.json');
+  const localAiStackHandwritten = path.join(localAiStackProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(localAiStackHandwritten), { recursive: true });
+  const localAiStackProjectState = {
+    version: 'fixture',
+    modules: [{ name: 'coding-standards/python', version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true },
+    custom: { source: 'fixture' }
+  };
+  fs.writeFileSync(localAiStackConfig, JSON.stringify(localAiStackProjectState));
+  fs.writeFileSync(localAiStackHandwritten, '# Keep this file\n');
+  const localAiStackAssets = getGuiModuleAssets(packagedLocalAiStack);
+  const localAiStackOriginalDirectory = process.cwd();
+  const localAiStackLogStart = logs.length;
+  try {
+    process.chdir(localAiStackProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'local AI stack' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: localAiStackId }, ...localAiStackAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [localAiStackId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === localAiStackId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of localAiStackAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) assert(selectionQuestion.choices.some(choice => choice.value === localAiStackId));
+    });
+  } finally {
+    process.chdir(localAiStackOriginalDirectory);
+  }
+  check('installed local-ai-stack GUI browses every asset, links, unlinks, and preserves user files', () => {
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(localAiStackConfig, 'utf8')), localAiStackProjectState);
+    assert.strictEqual(fs.readFileSync(localAiStackHandwritten, 'utf8'), '# Keep this file\n');
+    const output = logs.slice(localAiStackLogStart).join('\n');
+    assert(output.includes('ID: ' + localAiStackId));
+    assert(output.includes('Purpose: ' + packagedLocalAiStack.metadata.description));
+    for (const asset of localAiStackAssets) {
+      const content = fs.readFileSync(path.join(packagedLocalAiStack.path, asset), 'utf8');
+      const snippet = content.split(/\r?\n/).find(line => line.trim())?.trim();
+      assert(snippet && output.includes(snippet.slice(0, 80)),
+        'Installed GUI did not display local-ai-stack asset ' + asset);
+    }
+  });
   const packagedOpenSpec = discoverModules().find(module => module.fullName === openSpecId);
   check('installed OpenSpec manifest, exact inventory, static assets and validation survive packaging', () => {
     assert(packagedOpenSpec, 'Packaged OpenSpec workflow module was not discovered');
@@ -1666,6 +1818,248 @@ async function verify(consumer, packageRoot) {
     }
     assert.deepStrictEqual(read().modules, openspecBeforeGuiModules);
     assert.deepStrictEqual(read().settings, openspecBeforeGuiSettings);
+    assertDependenciesUnchanged();
+  });
+  const packagedTokenBudget = discoverModules().find(module => module.fullName === tokenBudgetId);
+  check('installed token-budget manifest, exact inventory, static assets, and validation survive packaging', () => {
+    assert(packagedTokenBudget, 'Packaged token-budget workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === tokenBudgetId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedTokenBudget.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'token-budget');
+    assert.strictEqual(manifest.displayName, 'Token Budget Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedTokenBudget.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedTokenBudget), manifest.guiAssets.slice().sort());
+    assert(!manifest.guiAssets.includes('module.json'), 'GUI assets must not expose module metadata as guidance');
+    assert.strictEqual(calculateModuleCharacterCount(packagedTokenBudget.path), manifest.augment.characterCount);
+    assert(command(['validate', tokenBudgetId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === tokenBudgetId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedTokenBudget.path, asset), 'utf8');
+      assert(command(['show', tokenBudgetId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged token-budget asset was not readable: ' + asset);
+    }
+    for (const query of [tokenBudgetId, 'Token Budget Workflow', 'cost estimation', 'context compaction', 'budget-aware review']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + tokenBudgetId), 'Packaged token-budget search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + tokenBudgetId).length - 1, 1,
+        'Packaged token-budget search returned a duplicate for ' + query);
+    }
+  });
+  const tokenBudgetBeforeModules = read().modules;
+  const tokenBudgetBeforeSettings = read().settings;
+  const tokenBudgetLogStart = logs.length;
+  const tokenBudgetManifest = JSON.parse(fs.readFileSync(path.join(packagedTokenBudget.path, 'module.json'), 'utf8'));
+  await session([
+    { action: 'search' }, { searchTerm: tokenBudgetId }, { linkNow: false }, { viewDetails: true },
+    { moduleId: tokenBudgetId }, ...tokenBudgetManifest.guiAssets.map(asset => ({ asset })),
+    { asset: 'manage' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const moduleQuestion = questions.find(question => question.name === 'moduleId');
+    if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === tokenBudgetId));
+    const assetQuestion = questions.find(question => question.name === 'asset');
+    if (assetQuestion) for (const asset of tokenBudgetManifest.guiAssets) {
+      assert(assetQuestion.choices.some(choice => choice.value === asset));
+    }
+    const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+    if (selectionQuestion) assert(selectionQuestion.choices.some(choice => choice.value === tokenBudgetId));
+  });
+  check('installed GUI browses, links, and unlinks token-budget while preserving sibling configuration', () => {
+    const output = logs.slice(tokenBudgetLogStart).join('\n');
+    assert(output.includes('ID: ' + tokenBudgetId), 'Installed GUI did not show the canonical token-budget ID');
+    assert(output.includes('Manifest name: token-budget'), 'Installed GUI did not show the token-budget manifest name');
+    assert(output.includes('Purpose: ' + tokenBudgetManifest.description), 'Installed GUI did not show the token-budget description');
+    for (const asset of tokenBudgetManifest.guiAssets) {
+      assert(output.includes(fs.readFileSync(path.join(packagedTokenBudget.path, asset), 'utf8')),
+        'Installed GUI did not display token-budget asset ' + asset + ' as static text');
+    }
+    assert.deepStrictEqual(read().modules, tokenBudgetBeforeModules);
+    assert.deepStrictEqual(read().settings, tokenBudgetBeforeSettings);
+    assertDependenciesUnchanged();
+  });
+  const packagedPromptEngineering = discoverModules().find(module => module.fullName === promptEngineeringId);
+  check('installed prompt-engineering manifest, exact inventory, static assets, and validation survive packaging', () => {
+    assert(packagedPromptEngineering, 'Packaged prompt-engineering workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === promptEngineeringId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedPromptEngineering.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'prompt-engineering');
+    assert.strictEqual(manifest.displayName, 'Prompt Engineering Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedPromptEngineering.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedPromptEngineering), manifest.guiAssets.slice().sort());
+    assert(!manifest.guiAssets.includes('module.json'), 'GUI assets must not expose module metadata as guidance');
+    assert(manifest.guiAssets.every(asset => asset.endsWith('.md')), 'Prompt workflow GUI assets must be static Markdown');
+    assert.strictEqual(calculateModuleCharacterCount(packagedPromptEngineering.path), manifest.augment.characterCount);
+    assert(command(['validate', promptEngineeringId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === promptEngineeringId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedPromptEngineering.path, asset), 'utf8');
+      assert(command(['show', promptEngineeringId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged prompt-engineering asset was not readable: ' + asset);
+    }
+    for (const query of [promptEngineeringId, 'Prompt Engineering Workflow', 'prompt contracts', 'evaluation cases', 'multi-tool rules']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + promptEngineeringId), 'Packaged prompt-engineering search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + promptEngineeringId).length - 1, 1,
+        'Packaged prompt-engineering search returned a duplicate for ' + query);
+    }
+  });
+  const promptEngineeringManifest = JSON.parse(fs.readFileSync(path.join(packagedPromptEngineering.path, 'module.json'), 'utf8'));
+  const promptEngineeringProject = path.join(consumer, 'prompt-engineering fixture');
+  const promptEngineeringConfig = path.join(promptEngineeringProject, '.augment', 'extensions.json');
+  const promptEngineeringHandwritten = path.join(promptEngineeringProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(promptEngineeringHandwritten), { recursive: true });
+  const promptEngineeringProjectState = {
+    version: 'fixture',
+    modules: [{ name: pythonId, version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true },
+    custom: { source: 'prompt-engineering fixture' }
+  };
+  fs.writeFileSync(promptEngineeringConfig, JSON.stringify(promptEngineeringProjectState));
+  fs.writeFileSync(promptEngineeringHandwritten, '# Keep this file\n');
+  const promptEngineeringConsumerBefore = read();
+  const promptEngineeringBeforeModules = promptEngineeringProjectState.modules;
+  const promptEngineeringBeforeSettings = promptEngineeringProjectState.settings;
+  const promptEngineeringBrowseLogStart = logs.length;
+  const promptEngineeringOriginalDirectory = process.cwd();
+  try {
+    process.chdir(promptEngineeringProject);
+    await session([
+    { action: 'search' }, { searchTerm: 'prompt evaluation' }, { linkNow: false }, { viewDetails: true },
+    { moduleId: promptEngineeringId }, ...promptEngineeringManifest.guiAssets.map(asset => ({ asset })),
+    { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const actionQuestion = questions.find(question => question.name === 'action');
+    if (actionQuestion) assert(actionQuestion.choices.some(choice => choice.value === 'link-workflows'));
+    const moduleQuestion = questions.find(question => question.name === 'moduleId');
+    if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === promptEngineeringId));
+    const assetQuestion = questions.find(question => question.name === 'asset');
+    if (assetQuestion) for (const asset of promptEngineeringManifest.guiAssets) {
+      assert(assetQuestion.choices.some(choice => choice.value === asset));
+    }
+    });
+  } finally {
+    process.chdir(promptEngineeringOriginalDirectory);
+  }
+  check('installed GUI searches and browses prompt-engineering assets as static text', () => {
+    const output = logs.slice(promptEngineeringBrowseLogStart).join('\n');
+    assert(output.includes('ID: ' + promptEngineeringId), 'Installed GUI did not show the prompt-engineering ID');
+    assert(output.includes('Purpose: ' + promptEngineeringManifest.description), 'Installed GUI did not show the module purpose');
+    for (const asset of promptEngineeringManifest.guiAssets) {
+      assert(output.includes(fs.readFileSync(path.join(packagedPromptEngineering.path, asset), 'utf8')),
+        'Installed GUI did not display prompt-engineering asset ' + asset + ' as static text');
+    }
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(promptEngineeringConfig, 'utf8')), promptEngineeringProjectState);
+    assert.strictEqual(fs.readFileSync(promptEngineeringHandwritten, 'utf8'), '# Keep this file\n');
+    assert.deepStrictEqual(read(), promptEngineeringConsumerBefore, 'Prompt-engineering browse fixture changed the shared consumer config');
+    assertDependenciesUnchanged();
+  });
+  const promptEngineeringLinkLogStart = logs.length;
+  try {
+    process.chdir(promptEngineeringProject);
+    await session([
+      { action: 'link-workflows' }, { selectedModules: [promptEngineeringId] }, { confirm: true }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'selectedModules');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === promptEngineeringId));
+    });
+  } finally {
+    process.chdir(promptEngineeringOriginalDirectory);
+  }
+  check('installed workflow menu links prompt-engineering only in its isolated fixture', () => {
+    const output = logs.slice(promptEngineeringLinkLogStart).join('\n');
+    assert(output.includes('Module operations: 1 succeeded, 0 failed.'), 'Installed workflow menu did not link prompt-engineering');
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(promptEngineeringConfig, 'utf8')).modules, [
+      ...promptEngineeringBeforeModules,
+      {
+        name: promptEngineeringId,
+        version: promptEngineeringManifest.version,
+        type: 'workflows',
+        description: promptEngineeringManifest.description
+      }
+    ]);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(promptEngineeringConfig, 'utf8')).settings, promptEngineeringBeforeSettings);
+    assert.deepStrictEqual(read(), promptEngineeringConsumerBefore, 'Prompt-engineering link escaped its isolated fixture');
+    assertDependenciesUnchanged();
+  });
+  const promptEngineeringUnlinkLogStart = logs.length;
+  try {
+    process.chdir(promptEngineeringProject);
+    await session([
+      { action: 'link-workflows' }, { selectedModules: [] }, { confirm: true }, { action: 'exit' }
+    ]);
+  } finally {
+    process.chdir(promptEngineeringOriginalDirectory);
+  }
+  check('installed workflow menu unlinks prompt-engineering and restores its fixture config', () => {
+    assert(logs.slice(promptEngineeringUnlinkLogStart).join('\n').includes('Module operations: 1 succeeded, 0 failed.'));
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(promptEngineeringConfig, 'utf8')), promptEngineeringProjectState);
+    assert.strictEqual(fs.readFileSync(promptEngineeringHandwritten, 'utf8'), '# Keep this file\n');
+    assert.deepStrictEqual(read(), promptEngineeringConsumerBefore, 'Prompt-engineering unlink changed the shared consumer config');
+    assertDependenciesUnchanged();
+  });
+  const packagedReleasePipeline = discoverModules().find(module => module.fullName === releasePipelineId);
+  check('installed release-pipeline manifest, complete inventory, static assets, and validation survive packaging', () => {
+    assert(packagedReleasePipeline, 'Packaged release-pipeline workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === releasePipelineId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedReleasePipeline.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'release-pipeline');
+    assert.strictEqual(manifest.displayName, 'Release Pipeline Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedReleasePipeline.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedReleasePipeline), manifest.guiAssets.slice().sort());
+    assert(!manifest.guiAssets.includes('module.json'), 'GUI assets must not expose module metadata as guidance');
+    assert.strictEqual(calculateModuleCharacterCount(packagedReleasePipeline.path), manifest.augment.characterCount);
+    assert(command(['validate', releasePipelineId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === releasePipelineId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedReleasePipeline.path, asset), 'utf8');
+      assert(command(['show', releasePipelineId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged release-pipeline asset was not readable: ' + asset);
+    }
+    for (const query of [releasePipelineId, 'semantic versioning', 'changelog', 'dry-run safety', 'release readiness']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + releasePipelineId), 'Packaged release-pipeline search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + releasePipelineId).length - 1, 1,
+        'Packaged release-pipeline search returned a duplicate for ' + query);
+    }
+  });
+  const releasePipelineBeforeModules = read().modules;
+  const releasePipelineBeforeSettings = read().settings;
+  const releasePipelineLogStart = logs.length;
+  const releasePipelineManifest = JSON.parse(fs.readFileSync(path.join(packagedReleasePipeline.path, 'module.json'), 'utf8'));
+  await session([
+    { action: 'search' }, { searchTerm: releasePipelineId }, { linkNow: false }, { viewDetails: true },
+    { moduleId: releasePipelineId }, ...releasePipelineManifest.guiAssets.map(asset => ({ asset })),
+    { asset: 'manage' }, { selectedModules: [releasePipelineId] }, { confirm: true },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const moduleQuestion = questions.find(question => question.name === 'moduleId');
+    if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === releasePipelineId));
+    const assetQuestion = questions.find(question => question.name === 'asset');
+    if (assetQuestion) for (const asset of releasePipelineManifest.guiAssets) {
+      assert(assetQuestion.choices.some(choice => choice.value === asset));
+    }
+    const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+    if (selectionQuestion) assert(selectionQuestion.choices.some(choice => choice.value === releasePipelineId));
+  });
+  check('installed GUI browses, links, and unlinks release-pipeline by canonical ID while preserving sibling configuration', () => {
+    const output = logs.slice(releasePipelineLogStart).join('\n');
+    assert(output.includes('ID: ' + releasePipelineId), 'Installed GUI did not show the canonical module ID');
+    assert(output.includes('Manifest name: release-pipeline'), 'Installed GUI did not show the manifest name');
+    assert(output.includes('Purpose: ' + releasePipelineManifest.description), 'Installed GUI did not show the manifest description');
+    for (const asset of releasePipelineManifest.guiAssets) {
+      assert(output.includes(fs.readFileSync(path.join(packagedReleasePipeline.path, asset), 'utf8')),
+        'Installed GUI did not display release-pipeline asset ' + asset + ' as static text');
+    }
+    assert.deepStrictEqual(read().modules, releasePipelineBeforeModules);
+    assert.deepStrictEqual(read().settings, releasePipelineBeforeSettings);
     assertDependenciesUnchanged();
   });
   const packagedBeads = discoverModules().find(module => module.fullName === beadsId);
@@ -4233,6 +4627,104 @@ async function verify(consumer, packageRoot) {
         'Installed GUI did not display agent-harness asset ' + asset);
     }
   });
+  const packagedSecurityReview = discoverModules().find(module => module.fullName === securityReviewId);
+  check('installed security-review workflow inventory, metadata, assets, and CLI use survive packaging', () => {
+    assert(packagedSecurityReview, 'Packaged security-review workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === securityReviewId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedSecurityReview.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'security-review');
+    assert.strictEqual(manifest.displayName, 'Security Review Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedSecurityReview.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedSecurityReview), manifest.guiAssets.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(packagedSecurityReview.path), manifest.augment.characterCount);
+    assert(command(['validate', securityReviewId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === securityReviewId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedSecurityReview.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged security-review asset was empty: ' + asset);
+      assert(command(['show', securityReviewId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged security-review asset was not readable: ' + asset);
+    }
+    for (const query of [securityReviewId, 'threat modeling', 'secret scanning', 'dependency review', 'AI-generated code']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + securityReviewId), 'Packaged security-review search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + securityReviewId).length - 1, 1,
+        'Packaged security-review search returned a duplicate for ' + query);
+    }
+
+    const malformed = { ...packagedSecurityReview, metadata: { ...packagedSecurityReview.metadata, guiAssets: 'README.md' } };
+    assert.strictEqual(filterModulesForGui([malformed]).length, 0, 'Malformed GUI metadata remained browseable');
+    const outsideAssets = {
+      ...packagedSecurityReview,
+      metadata: {
+        ...packagedSecurityReview.metadata,
+        guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md', 'not-listed.md']
+      }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(outsideAssets), manifest.guiAssets.slice().sort());
+  });
+  const securityReviewProject = path.join(consumer, 'security-review fixture');
+  const securityReviewConfig = path.join(securityReviewProject, '.augment', 'extensions.json');
+  const securityReviewHandwritten = path.join(securityReviewProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(securityReviewHandwritten), { recursive: true });
+  const securityReviewProjectState = {
+    version: 'fixture',
+    modules: [{ name: 'coding-standards/python', version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true },
+    custom: { source: 'fixture' }
+  };
+  fs.writeFileSync(securityReviewConfig, JSON.stringify(securityReviewProjectState));
+  fs.writeFileSync(securityReviewHandwritten, '# Keep this file\n');
+  const securityReviewAssets = getGuiModuleAssets(packagedSecurityReview);
+  const { redactDecisionText: redactSecurityReviewText } = require(path.join(packageRoot, 'cli/dist/utils/decision-runner.js'));
+  let securityReviewSelectionCount = 0;
+  const securityReviewLogStart = logs.length;
+  const securityReviewOriginalDirectory = process.cwd();
+  try {
+    process.chdir(securityReviewProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'security review' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: securityReviewId }, ...securityReviewAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [securityReviewId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === securityReviewId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of securityReviewAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        securityReviewSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === securityReviewId));
+        const state = JSON.parse(fs.readFileSync(securityReviewConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === securityReviewId),
+          securityReviewSelectionCount === 2
+        );
+      }
+    });
+  } finally {
+    process.chdir(securityReviewOriginalDirectory);
+  }
+  check('installed security-review GUI searches, browses every asset, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(securityReviewLogStart).join('\n');
+    assert.strictEqual(securityReviewSelectionCount, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(securityReviewConfig, 'utf8')), securityReviewProjectState);
+    assert.strictEqual(fs.readFileSync(securityReviewHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + securityReviewId));
+    assert(output.includes('Purpose: ' + packagedSecurityReview.metadata.description));
+    for (const asset of securityReviewAssets) {
+      const content = fs.readFileSync(path.join(packagedSecurityReview.path, asset), 'utf8');
+      const snippet = redactSecurityReviewText(content).split(/\r?\n/).find(line => line.trim())?.trim();
+      assert(snippet && output.includes(snippet.slice(0, 80)),
+        'Installed GUI did not display security-review asset ' + asset);
+    }
+  });
   const packagedMcpServer = discoverModules().find(module => module.fullName === mcpServerId);
   check('installed MCP example manifest, complete inventory, and browsable assets survive packaging', () => {
     assert(packagedMcpServer, 'Packaged MCP server example was not discovered');
@@ -4277,6 +4769,7 @@ async function verify(consumer, packageRoot) {
   const mcpServerAssets = getGuiModuleAssets(packagedMcpServer);
   const { redactDecisionText } = require(path.join(packageRoot, 'cli/dist/utils/decision-runner.js'));
   let mcpServerSelectionCount = 0;
+  const mcpServerLogStart = logs.length;
   const mcpServerOriginalDirectory = process.cwd();
   try {
     process.chdir(mcpServerProject);
@@ -4310,6 +4803,7 @@ async function verify(consumer, packageRoot) {
     process.chdir(mcpServerOriginalDirectory);
   }
   check('installed MCP example GUI searches, browses, links, cancels, and unlinks safely', () => {
+    const output = logs.slice(mcpServerLogStart).join('\n');
     assert.strictEqual(mcpServerSelectionCount, 4);
     assert.deepStrictEqual(JSON.parse(fs.readFileSync(mcpServerConfig, 'utf8')), mcpServerProjectState);
     assert.strictEqual(fs.readFileSync(mcpServerHandwritten, 'utf8'), '# Keep this file\n');
@@ -4322,7 +4816,8 @@ async function verify(consumer, packageRoot) {
     }
   });
   assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');
-  console.log(JSON.stringify({ node: process.version, consumer, checks }));
+  await commandWorker.terminate();
+  console.log(JSON.stringify({ node: process.version, consumer, checks, commandExecution }));
 }
 
 function runMinimumRuntimeCommand(cli, args, cwd, commandEnv = env) {
@@ -4590,10 +5085,14 @@ async function verifyTarball(tarball, additionalNode, offline = false) {
     const installArgs = ['install', '--prefix', consumer, tarball, '--ignore-scripts', '--no-audit', '--no-fund'];
     if (offline) installArgs.push('--offline');
     else installArgs.push('--offline=false', '--registry=https://registry.npmjs.org');
+    const installStarted = process.hrtime.bigint();
     const install = cp.spawnSync(process.execPath, [npm, ...installArgs], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 180000 });
+    const installMilliseconds = Number(process.hrtime.bigint() - installStarted) / 1e6;
     assert.strictEqual(install.status, 0, install.stderr);
     const packageRoot = path.join(consumer, 'node_modules/@mytechtoday/augment-extensions');
+    const consumerStarted = process.hrtime.bigint();
     const result = cp.spawnSync(executable, [__filename, '--consumer', consumer, packageRoot], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 1200000, maxBuffer: 10485760 });
+    const consumerMilliseconds = Number(process.hrtime.bigint() - consumerStarted) / 1e6;
     if (result.status !== 0) {
       const failure = [
         `status=${result.status}; signal=${result.signal || '(none)'}`,
@@ -4604,11 +5103,25 @@ async function verifyTarball(tarball, additionalNode, offline = false) {
       throw new Error(`Packed GUI consumer failed:\n${failure}`);
     }
     const lines = result.stdout.trim().split(/\r?\n/);
-    results.push(JSON.parse(lines[lines.length - 1]));
+    results.push({
+      ...JSON.parse(lines[lines.length - 1]),
+      installMilliseconds,
+      consumerMilliseconds
+    });
   }
   const evidence = { tarball, sha256: crypto.createHash('sha256').update(fs.readFileSync(tarball)).digest('hex'), workspace, results };
   fs.writeFileSync(path.join(workspace, 'verification.json'), JSON.stringify(evidence, null, 2));
-  console.log(JSON.stringify({ status: 'passed', workspace, runtimes: results.map(result => ({ node: result.node, checks: result.checks.length })) }));
+  console.log(JSON.stringify({
+    status: 'passed',
+    workspace,
+    runtimes: results.map(result => ({
+      node: result.node,
+      checks: result.checks.length,
+      installMilliseconds: Math.round(result.installMilliseconds),
+      consumerMilliseconds: Math.round(result.consumerMilliseconds),
+      commandExecution: result.commandExecution
+    }))
+  }));
 }
 
 async function main() {

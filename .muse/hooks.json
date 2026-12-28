@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "augx-context-refresh",
+            "command": "\"augx\" context refresh --host muse-code --event UserPromptSubmit",
+            "timeout": 20,
+            "statusMessage": "Refreshing linked Augx module rules"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "augx-context-refresh",
+            "command": "\"augx\" context refresh --host muse-code --event SessionStart",
+            "timeout": 20,
+            "statusMessage": "Refreshing linked Augx module rules"
+          }
+        ]
+      }
+    ]
+  }
+}

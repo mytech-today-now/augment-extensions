@@ -1757,6 +1757,24 @@ augx link workflows/cross-platform
 augx link workflows/decision-layer
 ```
 
+### Local AI Stack Workflow
+- **Module**: `workflows/local-ai-stack`
+- **Version**: 1.0.0
+- **Character Count**: ~32,304
+- **Description**: Project-agnostic guidance for selecting, connecting, maintaining, and safely removing local model tools such as Ollama, Continue.dev, and ComfyUI.
+- **Contents**:
+  - 01 choose a stack
+  - 02 install and verify
+  - 03 configure and use
+  - 04 maintain and recover
+  - 05 troubleshoot
+  - 06 privacy and host safety
+
+**Usage**:
+```bash
+augx link workflows/local-ai-stack
+```
+
 ### OpenSpec Workflow
 - **Module**: `workflows/openspec`
 - **Version**: 1.0.0
@@ -1772,6 +1790,72 @@ augx link workflows/decision-layer
 **Usage**:
 ```bash
 augx link workflows/openspec
+```
+
+### Prompt Engineering Workflow
+- **Module**: `workflows/prompt-engineering`
+- **Version**: 1.0.0
+- **Character Count**: ~37,680
+- **Description**: Project-agnostic workflow for prompt contracts, evaluation, regression, version control, and multi-tool rule maintenance.
+- **Contents**:
+  - 01 prompt contracts
+  - 02 evaluation and regression
+  - 03 versioning and change control
+  - 04 multi tool rule sets
+  - 05 security privacy and evidence
+
+**Usage**:
+```bash
+augx link workflows/prompt-engineering
+```
+
+### Release Pipeline Workflow
+- **Module**: `workflows/release-pipeline`
+- **Version**: 1.0.0
+- **Character Count**: ~23,842
+- **Description**: Project-agnostic release readiness, CI gates, SemVer and changelog decisions, artifact verification, cross-tool exports, approvals, and recovery for AI-assisted projects.
+- **Contents**:
+  - 01 release readiness and ci gates
+  - 02 versioning and changelog
+  - 03 build and artifact integrity
+  - 04 cross platform exports
+  - 05 approval recovery and post release
+
+**Usage**:
+```bash
+augx link workflows/release-pipeline
+```
+
+### Security Review Workflow
+- **Module**: `workflows/security-review`
+- **Version**: 1.0.0
+- **Character Count**: ~16,783
+- **Description**: Project-agnostic review guidance for lightweight threat modeling, secret-scanning gates, dependency changes, and AI-generated code.
+- **Contents**:
+  - 01 scope and threat model
+  - 02 secret scanning
+  - 03 dependency review
+  - 04 ai generated code
+
+**Usage**:
+```bash
+augx link workflows/security-review
+```
+
+### Token Budget Workflow
+- **Module**: `workflows/token-budget`
+- **Version**: 1.0.0
+- **Character Count**: ~26,794
+- **Description**: Project-agnostic token-aware planning, usage tracking, context compaction, safe stops, scope reduction, and review for AI-assisted development.
+- **Contents**:
+  - 01 budget planning and estimation
+  - 02 usage ledger and task state
+  - 03 safe context compaction
+  - 04 graceful degradation and review
+
+**Usage**:
+```bash
+augx link workflows/token-budget
 ```
 
 ## Examples
@@ -1901,10 +1985,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 105
+- **Total Modules**: 110
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 5
+- **Workflows**: 10
 - **Examples**: 6
 - **Workflow**: 3
-- **Total Character Count**: ~6,317,359
+- **Total Character Count**: ~6,454,762

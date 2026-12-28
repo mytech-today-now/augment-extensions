@@ -1791,6 +1791,22 @@ augx link workflows/openspec
 augx link workflows/release-pipeline
 ```
 
+### Token Budget Workflow
+- **Module**: `workflows/token-budget`
+- **Version**: 1.0.0
+- **Character Count**: ~26,794
+- **Description**: Project-agnostic token-aware planning, usage tracking, context compaction, safe stops, scope reduction, and review for AI-assisted development.
+- **Contents**:
+  - 01 budget planning and estimation
+  - 02 usage ledger and task state
+  - 03 safe context compaction
+  - 04 graceful degradation and review
+
+**Usage**:
+```bash
+augx link workflows/token-budget
+```
+
 ## Examples
 
 ### Agent Harness Example
@@ -1918,10 +1934,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 106
+- **Total Modules**: 107
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 6
+- **Workflows**: 7
 - **Examples**: 6
 - **Workflow**: 3
-- **Total Character Count**: ~6,341,201
+- **Total Character Count**: ~6,367,995

@@ -1,0 +1,62 @@
+{
+  "name": "token-budget",
+  "version": "1.0.0",
+  "displayName": "Token Budget Workflow",
+  "description": "Project-agnostic token-aware planning, usage tracking, context compaction, safe stops, scope reduction, and review for AI-assisted development.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 26794,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with: augx link workflows/token-budget",
+      "Read rules/01-budget-planning-and-estimation.md before beginning budgeted work",
+      "Use the examples as illustrative templates and replace sample values with authorized project limits and current evidence"
+    ]
+  },
+  "tags": [
+    "token budget",
+    "token budgeting",
+    "token-aware development",
+    "context window",
+    "input tokens",
+    "output tokens",
+    "cost estimation",
+    "usage tracking",
+    "context compaction",
+    "agent handoff",
+    "graceful degradation",
+    "budget-aware review",
+    "AI-assisted development",
+    "model-agnostic"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/bounded-task-plan.md",
+    "examples/compacted-handoff.md",
+    "examples/hard-limit-stop.md",
+    "module.json",
+    "rules/01-budget-planning-and-estimation.md",
+    "rules/02-usage-ledger-and-task-state.md",
+    "rules/03-safe-context-compaction.md",
+    "rules/04-graceful-degradation-and-review.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/bounded-task-plan.md",
+    "examples/compacted-handoff.md",
+    "examples/hard-limit-stop.md",
+    "rules/01-budget-planning-and-estimation.md",
+    "rules/02-usage-ledger-and-task-state.md",
+    "rules/03-safe-context-compaction.md",
+    "rules/04-graceful-degradation-and-review.md"
+  ]
+}

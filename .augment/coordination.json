@@ -12698,6 +12698,37 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-9drj": {
+      "title": "Add token-budget workflow module and verify Augx GUI",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "cli/src/commands/__tests__/token-budget-module.integration.test.ts",
+        "augment-extensions/workflows/token-budget/README.md",
+        "augment-extensions/workflows/token-budget/examples/README.md",
+        "augment-extensions/workflows/token-budget/examples/bounded-task-plan.md",
+        "augment-extensions/workflows/token-budget/examples/compacted-handoff.md",
+        "augment-extensions/workflows/token-budget/examples/hard-limit-stop.md",
+        "augment-extensions/workflows/token-budget/module.json",
+        "augment-extensions/workflows/token-budget/rules/01-budget-planning-and-estimation.md",
+        "augment-extensions/workflows/token-budget/rules/02-usage-ledger-and-task-state.md",
+        "augment-extensions/workflows/token-budget/rules/03-safe-context-compaction.md",
+        "augment-extensions/workflows/token-budget/rules/04-graceful-degradation-and-review.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -14979,7 +15010,8 @@
         "bd-x0wd",
         "bd-fsrv",
         "bd-w7nb",
-        "bd-u88z"
+        "bd-u88z",
+        "bd-9drj"
       ],
       "governedBy": [
         "terminal-manager",
@@ -15029,7 +15061,8 @@
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
         "examples/agent-harness",
-        "examples/mcp-server"
+        "examples/mcp-server",
+        "workflows/token-budget"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -16128,7 +16161,8 @@
         "bd-hi2k",
         "bd-fsrv",
         "bd-w7nb",
-        "bd-u88z"
+        "bd-u88z",
+        "bd-9drj"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16226,7 +16260,8 @@
         "add-rails-coding-standards",
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
-        "examples/mcp-server"
+        "examples/mcp-server",
+        "workflows/token-budget"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -16938,7 +16973,8 @@
         "bd-x0wd",
         "bd-fsrv",
         "bd-w7nb",
-        "bd-u88z"
+        "bd-u88z",
+        "bd-9drj"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17029,7 +17065,8 @@
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
-        "examples/mcp-server"
+        "examples/mcp-server",
+        "workflows/token-budget"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -17969,7 +18006,8 @@
         "bd-x0wd",
         "bd-fsrv",
         "bd-w7nb",
-        "bd-u88z"
+        "bd-u88z",
+        "bd-9drj"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18024,7 +18062,8 @@
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
         "examples/agent-harness",
-        "examples/mcp-server"
+        "examples/mcp-server",
+        "workflows/token-budget"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -18105,7 +18144,8 @@
         "bd-x0wd",
         "bd-fsrv",
         "bd-w7nb",
-        "bd-u88z"
+        "bd-u88z",
+        "bd-9drj"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -18158,7 +18198,8 @@
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
         "examples/agent-harness",
-        "examples/mcp-server"
+        "examples/mcp-server",
+        "workflows/token-budget"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -18682,7 +18723,8 @@
         "bd-dn2m",
         "bd-ulqt",
         "bd-hi2k",
-        "bd-w7nb"
+        "bd-w7nb",
+        "bd-9drj"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -18719,7 +18761,8 @@
         "add-rails-coding-standards",
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
-        "examples/agent-harness"
+        "examples/agent-harness",
+        "workflows/token-budget"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -41101,6 +41144,149 @@
         "module-development.md",
         "no-em-dash.md",
         "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/token-budget-module.integration.test.ts": {
+      "createdBy": "bd-9drj",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/token-budget"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/token-budget/README.md": {
+      "createdBy": "bd-9drj",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/token-budget"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/token-budget/examples/README.md": {
+      "createdBy": "bd-9drj",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/token-budget"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/token-budget/examples/bounded-task-plan.md": {
+      "createdBy": "bd-9drj",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/token-budget"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/token-budget/examples/compacted-handoff.md": {
+      "createdBy": "bd-9drj",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/token-budget"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/token-budget/examples/hard-limit-stop.md": {
+      "createdBy": "bd-9drj",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/token-budget"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/token-budget/module.json": {
+      "createdBy": "bd-9drj",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/token-budget"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/token-budget/rules/01-budget-planning-and-estimation.md": {
+      "createdBy": "bd-9drj",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/token-budget"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/token-budget/rules/02-usage-ledger-and-task-state.md": {
+      "createdBy": "bd-9drj",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/token-budget"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/token-budget/rules/03-safe-context-compaction.md": {
+      "createdBy": "bd-9drj",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/token-budget"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/token-budget/rules/04-graceful-degradation-and-review.md": {
+      "createdBy": "bd-9drj",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/token-budget"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     }

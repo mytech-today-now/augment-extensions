@@ -1663,6 +1663,21 @@ augx link workflows/release-pipeline
 augx show workflows/release-pipeline README.md
 ```
 
+### Token Budget Workflow
+- **Module**: `workflows/token-budget`
+- **Version**: 1.0.0
+- **Character Count**: ~26,794
+- **Description**: Project-agnostic guidance for token-aware planning, usage tracking, context compaction, safe stops, scope reduction, and budget-aware review.
+- **Contents**: Four rules and three static examples covering uncertain estimates, explicit limits, task ledgers, resumable handoffs, graceful degradation, and risk-based review.
+- **Boundaries**: Static guidance only. It does not measure provider usage, enforce runtime limits, control billing, or guarantee savings.
+
+**Usage**:
+```bash
+augx search "token budgeting"
+augx show workflows/token-budget README.md
+augx link workflows/token-budget
+```
+
 ## Examples
 
 ### Agent Harness Example
@@ -1861,11 +1876,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 106
+- **Total Modules**: 107
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 9
+- **Workflows**: 10
 - **Examples**: 6
 - **Total Skills**: 4
-- **Total Character Count**: ~8,146,762
+- **Total Character Count**: ~8,173,556

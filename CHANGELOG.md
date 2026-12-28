@@ -8,6 +8,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.15] - 2026-12-28
+
+### Added
+
+- Add Local AI Stack, Prompt Engineering, Release Pipeline, Security Review, and Token Budget workflow modules with CLI discovery and installed GUI support.
+- Add pointer and keyboard date selection to the npm downloads chart, with exact daily values and broken-axis details.
+
+### Changed
+
+- Refresh generated native rule exports for Claude Code, Cursor, Windsurf, and GitHub Copilot.
+- Extend packaged GUI verification to cover the new workflows and their browsable assets.
+- Bump the workspace to 3.10.15 and synchronize package metadata.
+
+### Repository-only
+
+- Add implementation prompts for the new workflow modules. These source prompts are not included in the npm package.
+
+## [3.10.14] - 2026-12-27
+
+### Added
+
+- Add the Agent Harness example module with bounded deterministic task loops, validated contracts, and stable dependency-graph execution.
+- Add the MCP Server example module with a local stdio server and client plus a bounded Streamable HTTP client.
+
+### Changed
+
+- Allow valid example modules without a rules/ directory while retaining that requirement for other module types.
+- Integrate both examples with CLI discovery, catalog generation, and packed-package verification.
+- Bump the workspace to 3.10.14 and synchronize package metadata.
+
+### Repository-only
+
+- Improve the marketing page npm downloads chart and add the MCP Server implementation prompt. These files are not included in the npm package.
+
 ## [3.10.12] - 2026-12-27
 
 ### Added

@@ -6,11 +6,11 @@ Augment Extensions brings reusable, versioned coding standards, domain rules, wo
 
 [Get the npm package](https://www.npmjs.com/package/@mytechtoday/augment-extensions) · [Start the quickstart](#quickstart) · [Browse the module catalog](#module-catalog) · [See npm downloads](https://mytech.today/tools/augx.html#npm-downloads)
 
-[![Version](https://img.shields.io/badge/version-3.10.12-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.10.15-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
 MIT licensed · Install with npm · Add modules as your project grows.
 
-Current version: **3.10.12**. This release adds a workflow-specific selection for linking and unlinking discovered workflow modules in the Augment Extensions Module Manager. See the [3.10.12 release notes](CHANGELOG.md#31012---2026-12-27).
+Current version: **3.10.15**. This release adds five workflow modules, makes the npm downloads chart interactive, and refreshes generated native rule exports. See the [3.10.15 release notes](CHANGELOG.md#31015---2026-12-28).
 
 **Supported tools:** Augment Code · Claude Code · Cursor · Windsurf · GitHub Copilot
 
@@ -33,7 +33,7 @@ Four categories cover language and framework standards, domain guidance, repeata
 | [Coding standards](#coding-standards) | 57 | Practical guidance for languages, frameworks, platforms, and development tools. |
 | [Domain rules and visual design](#domain-rules) | 34 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms. |
 | [Workflows](#workflows) | 13 | Step-by-step processes and integrations for recurring development and team tasks. |
-| [Examples](#examples) | 4 | Reusable project examples that show how patterns and integrations can fit together. |
+| [Examples](#examples) | 6 | Reusable project examples that show how patterns and integrations can fit together. |
 
 Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a plain-text list.
 
@@ -57,15 +57,14 @@ augx list --linked
 
 Or ask your AI:
 
-```chat
+`chat
 link the all of the 'augx' modules that are appropriate for this repo.
-Then run:""augx export --target all"" and ""augx context setup --host all""
-```
+Then run:"augx export --target all" and "augx context setup --host all"
+`
 
 Then start vibe coding.
 
-Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [Latest release](./CHANGELOG.md#31012---2026-12-27). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
-
+Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [Latest release](./CHANGELOG.md#31015---2026-12-28). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
 ## Table of Contents
 
 - [How it works](#how-it-works)
@@ -77,6 +76,7 @@ Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#c
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
+- [Changes Since npm v3.10.13](#changes-since-npm-v31013)
 - [Changes Since npm v3.10.11](#changes-since-npm-v31011)
 - [Changes Since npm v3.10.10](#changes-since-npm-v31010)
 - [Changes Since npm v3.10.9](#changes-since-npm-v3109)
@@ -310,6 +310,24 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 ```
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
+
+## Changes Since npm v3.10.13
+
+The npm v3.10.13 package was published from source commit [41c87b8](https://github.com/mytech-today-now/augment-extensions/commit/41c87b8a7d1cc1867dac0b991fada1f18f89feb5). The 3.10.15 source includes those examples, five workflow modules, an interactive npm downloads chart, and refreshed multi-tool exports.
+
+### Modules and package integration
+
+- Add the Agent Harness example for bounded deterministic task loops, validated contracts, and stable dependency-graph execution.
+- Add MCP Server examples for local stdio tools, resources, and prompts plus a bounded Streamable HTTP client.
+- Add five workflow modules for local AI stacks, prompt engineering, release pipelines, security review, and token budgeting, with CLI discovery and installed GUI support.
+- Add pointer and keyboard date selection to the npm downloads chart while retaining the exact daily values table and broken-axis details.
+- Extend packed-package verification to browse the new workflow modules and their assets.
+- Allow valid examples modules without a rules/ directory, and include the new examples in CLI discovery, catalogs, and packed-package verification.
+- Update the README module inventory to 110 manifests, including six examples.
+
+### Repository-only updates
+
+- Add prompts for the new workflow modules and refresh the marketing page and generated native rule exports. These files are not included in the npm package.
 
 ## Changes Since npm v3.10.11
 
@@ -1690,8 +1708,7 @@ augment-extensions/
 
 ## Module Catalog
 
-This inventory covers all 110 module manifests maintained in this repository: 57 coding standards, 34 domain rules, 13 workflow modules, and 6 example modules.
-Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
+This inventory covers all 110 module manifests maintained in this repository: 57 coding standards, 34 domain rules, 13 workflow modules, and 6 example modules. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
 
 <a id="coding-standards"></a>
 ### Coding Standards (57)

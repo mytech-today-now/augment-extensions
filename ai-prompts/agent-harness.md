@@ -171,4 +171,3 @@ Do not use em-dashes in any generated content, documentation, comments, test des
 
 Analyze and plan privately. Do not reveal hidden chain-of-thought or fabricate repository evidence. Return only a final report supported by actions actually completed.
 ```
-

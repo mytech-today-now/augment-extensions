@@ -159,7 +159,7 @@ describe('agent-harness examples module integration', () => {
       .toBe(generateModulesCatalog());
     expect(maintainedCatalog).toContain('<code>' + id + '</code>');
     expect(maintainedCatalog).toContain(manifest.augment.characterCount.toLocaleString('en-US'));
-    expect(readme).toContain('Examples (5)');
+    expect(readme).toContain('Examples (6)');
     expect(readme).toContain('<code>' + id + '</code>');
   });
 

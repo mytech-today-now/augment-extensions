@@ -1050,11 +1050,11 @@ augx list --linked</code></pre>
         document.getElementById("daily-date-count").textContent = `${numberFormat.format(records.length)} dates`;
         document.getElementById("downloads-chart-title").textContent = `Daily npm downloads from ${dateFormat.format(firstDate)} through ${dateFormat.format(lastDate)}`;
         document.getElementById("downloads-chart-description").textContent = scale.breakAt === null
-          ? `Interactive line graph of ${records.length} consecutive UTC daily download totals on a linear scale. Hover or select a date to inspect its count, or focus the chart and use the arrow keys. Exact values are also listed in the daily details table.`
-          : `Interactive line graph of ${records.length} consecutive UTC daily download totals with a broken y-axis at ${numberFormat.format(scale.breakAt)} downloads per day. Hover or select a date to inspect its count, or focus the chart and use the arrow keys. Exact values are also listed in the daily details table.`;
-        document.getElementById("chart-caption").textContent = scale.breakAt === null
-          ? "Hover or select a date to see its exact download count at the date line. Focus the chart and use the arrow keys to move between days."
-          : `Broken vertical scale: 0–${numberFormat.format(scale.breakAt)} is expanded and ${numberFormat.format(scale.breakAt)}–${numberFormat.format(scale.maxScale)} is compressed; diagonal marks show the break. Hover, select a date, or use the arrow keys to inspect its exact daily count.`;
+          ? 'Interactive line graph of ' + records.length + ' consecutive UTC daily download totals on a linear scale. Hover or select a date to inspect its count, or focus the chart and use the arrow keys. Exact values are also listed in the daily details table.'
+          : 'Interactive line graph of ' + records.length + ' consecutive UTC daily download totals with a broken y-axis at ' + numberFormat.format(scale.breakAt) + ' downloads per day. The lower range is expanded and the upper range is compressed. Hover or select a date to inspect its count, or focus the chart and use the arrow keys. Exact values are also listed in the daily details table.';
+        document.getElementById('chart-caption').textContent = scale.breakAt === null
+          ? 'Each point represents one UTC date on a linear scale. Hover or select a date to see its exact download count at the date line. Focus the chart and use the arrow keys to move between days.'
+          : 'Broken vertical scale: 0–' + numberFormat.format(scale.breakAt) + ' is expanded and ' + numberFormat.format(scale.maxScale) + ' is compressed; diagonal marks show the break. Hover, select a date, or use the arrow keys to inspect its exact daily count.';
 
         currentRecords = records;
         currentScale = scale;

@@ -12761,6 +12761,42 @@
         "augment-extensions/workflows/prompt-engineering/templates/prompt-contract.md"
       ],
       "dependencies": []
+    },
+    "bd-ohys": {
+      "title": "Add and verify security-review workflow module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "cli/src/commands/__tests__/security-review-module.integration.test.ts",
+        "augment-extensions/workflows/security-review/README.md",
+        "augment-extensions/workflows/security-review/examples/security-review-record.md",
+        "augment-extensions/workflows/security-review/module.json",
+        "augment-extensions/workflows/security-review/rules/01-scope-and-threat-model.md",
+        "augment-extensions/workflows/security-review/rules/02-secret-scanning.md",
+        "augment-extensions/workflows/security-review/rules/03-dependency-review.md",
+        "augment-extensions/workflows/security-review/rules/04-ai-generated-code.md"
+      ],
+      "dependencies": []
+    },
+    "bd-9tfk": {
+      "title": "Investigate full GUI package verifier timeout",
+      "status": "open",
+      "relatedSpecs": [],
+      "relatedRules": ["module-development.md", "coordination-system.md"],
+      "outputFiles": [".augment/coordination.json", ".beads/issues.jsonl", "scripts/verify-gui-package.cjs"],
+      "dependencies": []
     }
   },
   "rules": {
@@ -15044,7 +15080,8 @@
         "bd-w7nb",
         "bd-u88z",
         "bd-9drj",
-        "bd-ehyl"
+        "bd-ehyl",
+        "bd-ohys"
       ],
       "governedBy": [
         "terminal-manager",
@@ -16196,7 +16233,9 @@
         "bd-w7nb",
         "bd-u88z",
         "bd-9drj",
-        "bd-ehyl"
+        "bd-ehyl",
+        "bd-ohys",
+        "bd-9tfk"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17010,7 +17049,9 @@
         "bd-w7nb",
         "bd-u88z",
         "bd-9drj",
-        "bd-ehyl"
+        "bd-ehyl",
+        "bd-ohys",
+        "bd-9tfk"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18045,7 +18086,8 @@
         "bd-w7nb",
         "bd-u88z",
         "bd-9drj",
-        "bd-ehyl"
+        "bd-ehyl",
+        "bd-ohys"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18183,7 +18225,8 @@
         "bd-w7nb",
         "bd-u88z",
         "bd-9drj",
-        "bd-ehyl"
+        "bd-ehyl",
+        "bd-ohys"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -18761,7 +18804,8 @@
         "bd-ulqt",
         "bd-hi2k",
         "bd-w7nb",
-        "bd-9drj"
+        "bd-9drj",
+        "bd-ohys"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -41481,6 +41525,110 @@
         "coordination-system.md"
       ],
       "createdBy": "bd-ehyl",
+      "modifiedBy": []
+    },
+    "cli/src/commands/__tests__/security-review-module.integration.test.ts": {
+      "governedBy": [
+        "workflows/security-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ohys",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/security-review/README.md": {
+      "governedBy": [
+        "workflows/security-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ohys",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/security-review/examples/security-review-record.md": {
+      "governedBy": [
+        "workflows/security-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ohys",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/security-review/module.json": {
+      "governedBy": [
+        "workflows/security-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ohys",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/security-review/rules/01-scope-and-threat-model.md": {
+      "governedBy": [
+        "workflows/security-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ohys",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/security-review/rules/02-secret-scanning.md": {
+      "governedBy": [
+        "workflows/security-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ohys",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/security-review/rules/03-dependency-review.md": {
+      "governedBy": [
+        "workflows/security-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ohys",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/security-review/rules/04-ai-generated-code.md": {
+      "governedBy": [
+        "workflows/security-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ohys",
       "modifiedBy": []
     }
   }

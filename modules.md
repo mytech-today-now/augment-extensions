@@ -1678,6 +1678,21 @@ augx link workflows/release-pipeline
 augx show workflows/release-pipeline README.md
 ```
 
+### Security Review Workflow
+- **Module**: `workflows/security-review`
+- **Version**: 1.0.0
+- **Character Count**: 16,783
+- **Description**: Project-agnostic review guidance for lightweight threat modeling, secret-scanning gates, dependency changes, and AI-generated code.
+- **Contents**: Four focused rules and a fictional review-record example, with review outcomes and evidence boundaries.
+- **Boundaries**: Static guidance only. It does not run scanners, require new tools, set risk scores, or define approval roles.
+
+**Usage**:
+```bash
+augx search "security review"
+augx show workflows/security-review README.md
+augx link workflows/security-review
+```
+
 ### Token Budget Workflow
 - **Module**: `workflows/token-budget`
 - **Version**: 1.0.0

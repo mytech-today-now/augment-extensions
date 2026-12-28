@@ -1,0 +1,53 @@
+{
+  "name": "security-review",
+  "version": "1.0.0",
+  "displayName": "Security Review Workflow",
+  "description": "Project-agnostic review guidance for lightweight threat modeling, secret-scanning gates, dependency changes, and AI-generated code.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 16783,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/security-review.",
+      "Read README.md and the rules that match the change under review.",
+      "Follow the consuming repository's security, scanner, dependency, and review policies."
+    ]
+  },
+  "tags": [
+    "security review",
+    "application security",
+    "threat modeling",
+    "threat model",
+    "secret scanning",
+    "secret review",
+    "dependency review",
+    "supply chain",
+    "AI-generated code",
+    "secure code review",
+    "workflow"
+  ],
+  "files": [
+    "README.md",
+    "examples/security-review-record.md",
+    "module.json",
+    "rules/01-scope-and-threat-model.md",
+    "rules/02-secret-scanning.md",
+    "rules/03-dependency-review.md",
+    "rules/04-ai-generated-code.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/security-review-record.md",
+    "rules/01-scope-and-threat-model.md",
+    "rules/02-secret-scanning.md",
+    "rules/03-dependency-review.md",
+    "rules/04-ai-generated-code.md"
+  ]
+}

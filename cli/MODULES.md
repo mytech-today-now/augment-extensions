@@ -1808,6 +1808,22 @@ augx link workflows/prompt-engineering
 augx link workflows/release-pipeline
 ```
 
+### Security Review Workflow
+- **Module**: `workflows/security-review`
+- **Version**: 1.0.0
+- **Character Count**: ~16,783
+- **Description**: Project-agnostic review guidance for lightweight threat modeling, secret-scanning gates, dependency changes, and AI-generated code.
+- **Contents**:
+  - 01 scope and threat model
+  - 02 secret scanning
+  - 03 dependency review
+  - 04 ai generated code
+
+**Usage**:
+```bash
+augx link workflows/security-review
+```
+
 ### Token Budget Workflow
 - **Module**: `workflows/token-budget`
 - **Version**: 1.0.0
@@ -1951,10 +1967,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 108
+- **Total Modules**: 109
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 8
+- **Workflows**: 9
 - **Examples**: 6
 - **Workflow**: 3
-- **Total Character Count**: ~6,405,675
+- **Total Character Count**: ~6,422,458

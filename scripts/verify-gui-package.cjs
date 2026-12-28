@@ -64,6 +64,8 @@ const releasePipelineId = 'workflows/release-pipeline';
 expected.push(releasePipelineId);
 const beadsId = 'workflows/beads';
 expected.push(beadsId);
+const securityReviewId = 'workflows/security-review';
+expected.push(securityReviewId);
 const mcpServerId = 'examples/mcp-server';
 expected.push(mcpServerId);
 const requestedCodingStandards = [
@@ -4437,6 +4439,102 @@ async function verify(consumer, packageRoot) {
     for (const asset of agentHarnessAssets) {
       assert(output.includes(fs.readFileSync(path.join(packagedAgentHarness.path, asset), 'utf8')),
         'Installed GUI did not display agent-harness asset ' + asset);
+    }
+  });
+  const packagedSecurityReview = discoverModules().find(module => module.fullName === securityReviewId);
+  check('installed security-review workflow inventory, metadata, assets, and CLI use survive packaging', () => {
+    assert(packagedSecurityReview, 'Packaged security-review workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === securityReviewId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedSecurityReview.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'security-review');
+    assert.strictEqual(manifest.displayName, 'Security Review Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedSecurityReview.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedSecurityReview), manifest.guiAssets.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(packagedSecurityReview.path), manifest.augment.characterCount);
+    assert(command(['validate', securityReviewId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === securityReviewId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedSecurityReview.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged security-review asset was empty: ' + asset);
+      assert(command(['show', securityReviewId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged security-review asset was not readable: ' + asset);
+    }
+    for (const query of [securityReviewId, 'threat modeling', 'secret scanning', 'dependency review', 'AI-generated code']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + securityReviewId), 'Packaged security-review search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + securityReviewId).length - 1, 1,
+        'Packaged security-review search returned a duplicate for ' + query);
+    }
+
+    const malformed = { ...packagedSecurityReview, metadata: { ...packagedSecurityReview.metadata, guiAssets: 'README.md' } };
+    assert.strictEqual(filterModulesForGui([malformed]).length, 0, 'Malformed GUI metadata remained browseable');
+    const outsideAssets = {
+      ...packagedSecurityReview,
+      metadata: {
+        ...packagedSecurityReview.metadata,
+        guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md', 'not-listed.md']
+      }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(outsideAssets), manifest.guiAssets.slice().sort());
+  });
+  const securityReviewProject = path.join(consumer, 'security-review fixture');
+  const securityReviewConfig = path.join(securityReviewProject, '.augment', 'extensions.json');
+  const securityReviewHandwritten = path.join(securityReviewProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(securityReviewHandwritten), { recursive: true });
+  const securityReviewProjectState = {
+    version: 'fixture',
+    modules: [{ name: 'coding-standards/python', version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true },
+    custom: { source: 'fixture' }
+  };
+  fs.writeFileSync(securityReviewConfig, JSON.stringify(securityReviewProjectState));
+  fs.writeFileSync(securityReviewHandwritten, '# Keep this file\n');
+  const securityReviewAssets = getGuiModuleAssets(packagedSecurityReview);
+  const { redactDecisionText: redactSecurityReviewText } = require(path.join(packageRoot, 'cli/dist/utils/decision-runner.js'));
+  let securityReviewSelectionCount = 0;
+  const securityReviewOriginalDirectory = process.cwd();
+  try {
+    process.chdir(securityReviewProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'security review' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: securityReviewId }, ...securityReviewAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [securityReviewId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === securityReviewId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of securityReviewAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        securityReviewSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === securityReviewId));
+        const state = JSON.parse(fs.readFileSync(securityReviewConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === securityReviewId),
+          securityReviewSelectionCount === 2
+        );
+      }
+    });
+  } finally {
+    process.chdir(securityReviewOriginalDirectory);
+  }
+  check('installed security-review GUI searches, browses every asset, links, unlinks, and preserves user files', () => {
+    assert.strictEqual(securityReviewSelectionCount, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(securityReviewConfig, 'utf8')), securityReviewProjectState);
+    assert.strictEqual(fs.readFileSync(securityReviewHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + securityReviewId));
+    assert(output.includes('Purpose: ' + packagedSecurityReview.metadata.description));
+    for (const asset of securityReviewAssets) {
+      const content = fs.readFileSync(path.join(packagedSecurityReview.path, asset), 'utf8');
+      const snippet = redactSecurityReviewText(content).split(/\r?\n/).find(line => line.trim())?.trim();
+      assert(snippet && output.includes(snippet.slice(0, 80)),
+        'Installed GUI did not display security-review asset ' + asset);
     }
   });
   const packagedMcpServer = discoverModules().find(module => module.fullName === mcpServerId);

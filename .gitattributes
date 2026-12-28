@@ -6,6 +6,7 @@ augment-extensions/workflows/beads/** text eol=lf
 augment-extensions/workflows/decision-layer/** text eol=lf
 augment-extensions/workflows/cross-platform/** text eol=lf
 augment-extensions/workflows/token-budget/** text eol=lf
+augment-extensions/workflows/security-review/** text eol=lf
 augment-extensions/coding-standards/cpp/** text eol=lf
 augment-extensions/coding-standards/graphql/** text eol=lf
 augment-extensions/coding-standards/csharp/** text eol=lf

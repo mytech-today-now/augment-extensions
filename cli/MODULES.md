@@ -1774,6 +1774,23 @@ augx link workflows/decision-layer
 augx link workflows/openspec
 ```
 
+### Prompt Engineering Workflow
+- **Module**: `workflows/prompt-engineering`
+- **Version**: 1.0.0
+- **Character Count**: ~37,680
+- **Description**: Project-agnostic workflow for prompt contracts, evaluation, regression, version control, and multi-tool rule maintenance.
+- **Contents**:
+  - 01 prompt contracts
+  - 02 evaluation and regression
+  - 03 versioning and change control
+  - 04 multi tool rule sets
+  - 05 security privacy and evidence
+
+**Usage**:
+```bash
+augx link workflows/prompt-engineering
+```
+
 ### Release Pipeline Workflow
 - **Module**: `workflows/release-pipeline`
 - **Version**: 1.0.0
@@ -1934,10 +1951,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 107
+- **Total Modules**: 108
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 7
+- **Workflows**: 8
 - **Examples**: 6
 - **Workflow**: 3
-- **Total Character Count**: ~6,367,995
+- **Total Character Count**: ~6,405,675

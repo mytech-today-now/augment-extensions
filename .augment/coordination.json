@@ -12729,6 +12729,38 @@
         "augment-extensions/workflows/token-budget/rules/04-graceful-degradation-and-review.md"
       ],
       "dependencies": []
+    },
+    "bd-ehyl": {
+      "title": "Add prompt-engineering workflow module and verify Augx GUI",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "cli/src/commands/__tests__/prompt-engineering-module.integration.test.ts",
+        "augment-extensions/workflows/prompt-engineering/module.json",
+        "augment-extensions/workflows/prompt-engineering/README.md",
+        "augment-extensions/workflows/prompt-engineering/examples/README.md",
+        "augment-extensions/workflows/prompt-engineering/examples/multi-tool-adaptation.md",
+        "augment-extensions/workflows/prompt-engineering/examples/prompt-change-and-evaluation.md",
+        "augment-extensions/workflows/prompt-engineering/rules/01-prompt-contracts.md",
+        "augment-extensions/workflows/prompt-engineering/rules/02-evaluation-and-regression.md",
+        "augment-extensions/workflows/prompt-engineering/rules/03-versioning-and-change-control.md",
+        "augment-extensions/workflows/prompt-engineering/rules/04-multi-tool-rule-sets.md",
+        "augment-extensions/workflows/prompt-engineering/rules/05-security-privacy-and-evidence.md",
+        "augment-extensions/workflows/prompt-engineering/templates/prompt-contract.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -15011,7 +15043,8 @@
         "bd-fsrv",
         "bd-w7nb",
         "bd-u88z",
-        "bd-9drj"
+        "bd-9drj",
+        "bd-ehyl"
       ],
       "governedBy": [
         "terminal-manager",
@@ -15062,13 +15095,13 @@
         "workflows/openspec",
         "examples/agent-harness",
         "examples/mcp-server",
-        "workflows/token-budget"
+        "workflows/token-budget",
+        "workflows/prompt-engineering"
       ],
       "rulesApplied": [
-        "no-em-dash.md",
-        "augment-extensions-workflow.md",
         "module-development.md",
         "character-count-management.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     },
@@ -16162,7 +16195,8 @@
         "bd-fsrv",
         "bd-w7nb",
         "bd-u88z",
-        "bd-9drj"
+        "bd-9drj",
+        "bd-ehyl"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16261,13 +16295,14 @@
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
         "examples/mcp-server",
-        "workflows/token-budget"
+        "workflows/token-budget",
+        "workflows/prompt-engineering"
       ],
       "rulesApplied": [
-        "character-count-management.md",
-        "coordination-system.md",
         "module-development.md",
-        "no-em-dash.md"
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -16974,7 +17009,8 @@
         "bd-fsrv",
         "bd-w7nb",
         "bd-u88z",
-        "bd-9drj"
+        "bd-9drj",
+        "bd-ehyl"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17066,13 +17102,14 @@
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
         "examples/mcp-server",
-        "workflows/token-budget"
+        "workflows/token-budget",
+        "workflows/prompt-engineering"
       ],
       "rulesApplied": [
-        "coordination-system.md",
         "module-development.md",
+        "character-count-management.md",
         "no-em-dash.md",
-        "character-count-management.md"
+        "coordination-system.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -17152,7 +17189,8 @@
         "bd-hi2k",
         "bd-x0wd",
         "bd-w7nb",
-        "bd-u88z"
+        "bd-u88z",
+        "bd-ehyl"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -17199,14 +17237,13 @@
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
         "examples/agent-harness",
-        "examples/mcp-server"
+        "examples/mcp-server",
+        "workflows/prompt-engineering"
       ],
       "rulesApplied": [
-        "no-unnecessary-docs.md",
-        "no-em-dash.md",
-        "augment-extensions-workflow.md",
         "module-development.md",
         "character-count-management.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     },
@@ -18007,7 +18044,8 @@
         "bd-fsrv",
         "bd-w7nb",
         "bd-u88z",
-        "bd-9drj"
+        "bd-9drj",
+        "bd-ehyl"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18063,14 +18101,13 @@
         "workflows/openspec",
         "examples/agent-harness",
         "examples/mcp-server",
-        "workflows/token-budget"
+        "workflows/token-budget",
+        "workflows/prompt-engineering"
       ],
       "rulesApplied": [
-        "no-unnecessary-docs.md",
-        "no-em-dash.md",
-        "augment-extensions-workflow.md",
         "module-development.md",
         "character-count-management.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     },
@@ -18145,7 +18182,8 @@
         "bd-fsrv",
         "bd-w7nb",
         "bd-u88z",
-        "bd-9drj"
+        "bd-9drj",
+        "bd-ehyl"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -18199,14 +18237,13 @@
         "workflows/openspec",
         "examples/agent-harness",
         "examples/mcp-server",
-        "workflows/token-budget"
+        "workflows/token-budget",
+        "workflows/prompt-engineering"
       ],
       "rulesApplied": [
-        "no-unnecessary-docs.md",
-        "no-em-dash.md",
-        "augment-extensions-workflow.md",
         "module-development.md",
         "character-count-management.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     },
@@ -41289,6 +41326,162 @@
         "no-em-dash.md",
         "coordination-system.md"
       ]
+    },
+    "cli/src/commands/__tests__/prompt-engineering-module.integration.test.ts": {
+      "governedBy": [
+        "workflows/prompt-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ehyl",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/prompt-engineering/module.json": {
+      "governedBy": [
+        "workflows/prompt-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ehyl",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/prompt-engineering/README.md": {
+      "governedBy": [
+        "workflows/prompt-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ehyl",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/prompt-engineering/examples/README.md": {
+      "governedBy": [
+        "workflows/prompt-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ehyl",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/prompt-engineering/examples/multi-tool-adaptation.md": {
+      "governedBy": [
+        "workflows/prompt-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ehyl",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/prompt-engineering/examples/prompt-change-and-evaluation.md": {
+      "governedBy": [
+        "workflows/prompt-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ehyl",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/prompt-engineering/rules/01-prompt-contracts.md": {
+      "governedBy": [
+        "workflows/prompt-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ehyl",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/prompt-engineering/rules/02-evaluation-and-regression.md": {
+      "governedBy": [
+        "workflows/prompt-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ehyl",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/prompt-engineering/rules/03-versioning-and-change-control.md": {
+      "governedBy": [
+        "workflows/prompt-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ehyl",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/prompt-engineering/rules/04-multi-tool-rule-sets.md": {
+      "governedBy": [
+        "workflows/prompt-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ehyl",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/prompt-engineering/rules/05-security-privacy-and-evidence.md": {
+      "governedBy": [
+        "workflows/prompt-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ehyl",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/prompt-engineering/templates/prompt-contract.md": {
+      "governedBy": [
+        "workflows/prompt-engineering"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-ehyl",
+      "modifiedBy": []
     }
   }
 }

@@ -58,6 +58,8 @@ const openSpecId = 'workflows/openspec';
 expected.push(openSpecId);
 const tokenBudgetId = 'workflows/token-budget';
 expected.push(tokenBudgetId);
+const promptEngineeringId = 'workflows/prompt-engineering';
+expected.push(promptEngineeringId);
 const releasePipelineId = 'workflows/release-pipeline';
 expected.push(releasePipelineId);
 const beadsId = 'workflows/beads';
@@ -1730,6 +1732,86 @@ async function verify(consumer, packageRoot) {
     }
     assert.deepStrictEqual(read().modules, tokenBudgetBeforeModules);
     assert.deepStrictEqual(read().settings, tokenBudgetBeforeSettings);
+    assertDependenciesUnchanged();
+  });
+  const packagedPromptEngineering = discoverModules().find(module => module.fullName === promptEngineeringId);
+  check('installed prompt-engineering manifest, exact inventory, static assets, and validation survive packaging', () => {
+    assert(packagedPromptEngineering, 'Packaged prompt-engineering workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === promptEngineeringId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedPromptEngineering.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'prompt-engineering');
+    assert.strictEqual(manifest.displayName, 'Prompt Engineering Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedPromptEngineering.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedPromptEngineering), manifest.guiAssets.slice().sort());
+    assert(!manifest.guiAssets.includes('module.json'), 'GUI assets must not expose module metadata as guidance');
+    assert(manifest.guiAssets.every(asset => asset.endsWith('.md')), 'Prompt workflow GUI assets must be static Markdown');
+    assert.strictEqual(calculateModuleCharacterCount(packagedPromptEngineering.path), manifest.augment.characterCount);
+    assert(command(['validate', promptEngineeringId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === promptEngineeringId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedPromptEngineering.path, asset), 'utf8');
+      assert(command(['show', promptEngineeringId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged prompt-engineering asset was not readable: ' + asset);
+    }
+    for (const query of [promptEngineeringId, 'Prompt Engineering Workflow', 'prompt contracts', 'evaluation cases', 'multi-tool rules']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + promptEngineeringId), 'Packaged prompt-engineering search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + promptEngineeringId).length - 1, 1,
+        'Packaged prompt-engineering search returned a duplicate for ' + query);
+    }
+  });
+  const promptEngineeringBeforeModules = read().modules;
+  const promptEngineeringBeforeSettings = read().settings;
+  const promptEngineeringManifest = JSON.parse(fs.readFileSync(path.join(packagedPromptEngineering.path, 'module.json'), 'utf8'));
+  const promptEngineeringBrowseLogStart = logs.length;
+  await session([
+    { action: 'search' }, { searchTerm: 'prompt evaluation' }, { linkNow: false }, { viewDetails: true },
+    { moduleId: promptEngineeringId }, ...promptEngineeringManifest.guiAssets.map(asset => ({ asset })),
+    { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const actionQuestion = questions.find(question => question.name === 'action');
+    if (actionQuestion) assert(actionQuestion.choices.some(choice => choice.value === 'link-workflows'));
+    const moduleQuestion = questions.find(question => question.name === 'moduleId');
+    if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === promptEngineeringId));
+    const assetQuestion = questions.find(question => question.name === 'asset');
+    if (assetQuestion) for (const asset of promptEngineeringManifest.guiAssets) {
+      assert(assetQuestion.choices.some(choice => choice.value === asset));
+    }
+  });
+  check('installed GUI searches and browses prompt-engineering assets as static text', () => {
+    const output = logs.slice(promptEngineeringBrowseLogStart).join('\n');
+    assert(output.includes('ID: ' + promptEngineeringId), 'Installed GUI did not show the prompt-engineering ID');
+    assert(output.includes('Purpose: ' + promptEngineeringManifest.description), 'Installed GUI did not show the module purpose');
+    for (const asset of promptEngineeringManifest.guiAssets) {
+      assert(output.includes(fs.readFileSync(path.join(packagedPromptEngineering.path, asset), 'utf8')),
+        'Installed GUI did not display prompt-engineering asset ' + asset + ' as static text');
+    }
+    assert.deepStrictEqual(read().modules, promptEngineeringBeforeModules);
+    assert.deepStrictEqual(read().settings, promptEngineeringBeforeSettings);
+    assertDependenciesUnchanged();
+  });
+  const promptEngineeringLinkLogStart = logs.length;
+  await session([
+    { action: 'link-workflows' }, { selectedModules: [promptEngineeringId] }, { confirm: true }, { action: 'exit' }
+  ], questions => {
+    const moduleQuestion = questions.find(question => question.name === 'selectedModules');
+    if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === promptEngineeringId));
+  });
+  check('installed workflow menu links prompt-engineering as static guidance', () => {
+    const output = logs.slice(promptEngineeringLinkLogStart).join('\n');
+    assert(output.includes('Module operations: 1 succeeded, 0 failed.'), 'Installed workflow menu did not link prompt-engineering');
+    assert.deepStrictEqual(read().modules, [
+      ...promptEngineeringBeforeModules,
+      {
+        name: promptEngineeringId,
+        version: promptEngineeringManifest.version,
+        type: 'workflows',
+        description: promptEngineeringManifest.description
+      }
+    ]);
+    assert.deepStrictEqual(read().settings, promptEngineeringBeforeSettings);
     assertDependenciesUnchanged();
   });
   const packagedReleasePipeline = discoverModules().find(module => module.fullName === releasePipelineId);

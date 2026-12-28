@@ -1649,6 +1649,21 @@ augx link workflows/beads
 augx link workflows/openspec
 ```
 
+### Prompt Engineering Workflow
+- **Module**: `workflows/prompt-engineering`
+- **Version**: 1.0.0
+- **Character Count**: ~37,680
+- **Description**: Project-agnostic workflow for prompt contracts, evaluation, regression, version control, and multi-tool rule maintenance.
+- **Contents**: Five linked rules, a reusable prompt contract, and two fictional examples covering evaluation cases, change control, rollback, and target adaptation.
+- **Boundaries**: Static guidance only. It does not execute prompts, call providers, run evaluation suites, or approve changes.
+
+**Usage**:
+```bash
+augx search "prompt evaluation"
+augx show workflows/prompt-engineering README.md
+augx link workflows/prompt-engineering
+```
+
 ### Release Pipeline Workflow
 - **Module**: `workflows/release-pipeline`
 - **Version**: 1.0.0
@@ -1880,7 +1895,7 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 10
+- **Workflows**: 11
 - **Examples**: 6
 - **Total Skills**: 4
 - **Total Character Count**: ~8,173,556

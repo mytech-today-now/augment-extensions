@@ -32,7 +32,7 @@ Four categories cover language and framework standards, domain guidance, repeata
 | --- | ---: | --- |
 | [Coding standards](#coding-standards) | 57 | Practical guidance for languages, frameworks, platforms, and development tools. |
 | [Domain rules and visual design](#domain-rules) | 34 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms. |
-| [Workflows](#workflows) | 8 | Step-by-step processes and integrations for recurring development and team tasks. |
+| [Workflows](#workflows) | 9 | Step-by-step processes and integrations for recurring development and team tasks. |
 | [Examples](#examples) | 4 | Reusable project examples that show how patterns and integrations can fit together. |
 
 Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a plain-text list.
@@ -1793,7 +1793,7 @@ Each entry includes its manifest summary, rule headings where present, and a lin
 - [Visual Design System](augment-extensions/visual-design/README.md) (<code>visual-design</code>): Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation. Rule topics: Accessibility, Color, Typography, and Motion Rules; Design Practice Rules; Visual Design Guidance Index; Platform and Layout Guidance.
 
 <a id="workflows"></a>
-### Workflows (8)
+### Workflows (9)
 
 - [ADR Support Module](augment-extensions/workflows/adr-support/README.md) (<code>workflows/adr-support</code>): Automatic Architecture Decision Record (ADR) management with decision detection, lifecycle tracking, templates, and integration with OpenSpec and Beads workflows. Rule topics: ADR Creation Guidelines; Beads Integration Rules; Conflict Detection Rules; Decision Detection Rules; ADR Lifecycle Management; OpenSpec Integration Rules; Template Selection Rules; ADR Validation Rules.
 - [Agent Engineering Workflow](augment-extensions/workflows/agent-engineering/README.md) (<code>workflows/agent-engineering</code>): Create scoped agents, protected harnesses, bounded loops, and durable dependency graphs with validated contracts and deterministic local examples. Rule topics: Responsibilities and Adoption; Agent Creation, Delegation, and Ownership; Contracts, Tools, Evidence, and Trust; Bounded Execution and Recovery; Graphs, Checkpoints, and Effects; Controlled Improvement and Evaluation.
@@ -1802,6 +1802,7 @@ Each entry includes its manifest summary, rule headings where present, and a lin
 - [Database Design and Development Workflow](augment-extensions/workflows/database/README.md) (<code>workflows/database</code>): Comprehensive workflow for database design, schema development, migration management, optimization, and testing. Covers relational, NoSQL, vector, and flat databases. Rule topics: Data Migration Workflow; Database Documentation Standards; Migration Workflow; Optimization Workflow; Schema Design Workflow; Database Testing Patterns; Database Design and Development Workflow.
 - [Decision Layer Workflow](augment-extensions/workflows/decision-layer/README.md) (<code>workflows/decision-layer</code>): Optional TypeSafe judgments with isolated setup, typed contracts, deterministic policy, durable local workers, independent verification and matched evaluation. Rule topics: Decision Layer: rule index; Responsibilities and trust; Operation and adoption.
 - [OpenSpec Workflow](augment-extensions/workflows/openspec/README.md) (<code>workflows/openspec</code>): Spec-driven change planning from a scoped proposal through delta specifications, implementation gates, verification, and closeout. Rule topics: Change lifecycle and decision gates; Proposal and delta specification authoring; Task breakdown, Beads, and coordination; Implementation gates and verification; Closeout and workflow boundaries.
+- [Prompt Engineering Workflow](augment-extensions/workflows/prompt-engineering/README.md) (<code>workflows/prompt-engineering</code>): Project-agnostic guidance for prompt contracts, evaluation and regression, version control, multi-tool rule maintenance, and evidence boundaries. Rule topics: Prompt Contracts; Evaluation and Regression; Prompt Versioning and Change Control; Multi-Tool Rule Sets; Security, Privacy, and Evidence.
 - [WordPress Plugin Development Workflow](augment-extensions/workflows/wordpress-plugin/README.md) (<code>workflows/wordpress-plugin</code>): Complete workflows for WordPress plugin development including scaffolding, development, testing, and WordPress.org submission processes. Optimized for AI-assisted development with OpenSpec and Beads integration. Rule topics: WordPress Plugin Development Best Practices; WordPress Plugin Development Workflow; WordPress.org Plugin Submission Workflow; WordPress Plugin Testing Workflow.
 
 <a id="examples"></a>

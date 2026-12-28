@@ -1599,6 +1599,21 @@ augx link workflows/decision-layer
 augx decision setup --dry-run
 ```
 
+### Local AI Stack Workflow
+- **Module**: `workflows/local-ai-stack`
+- **Version**: 1.0.0
+- **Character Count**: 32,304
+- **Description**: Project-agnostic guidance for selecting, configuring, maintaining, and safely removing local model tools such as Ollama, Continue.dev, and ComfyUI.
+- **Contents**: Six lifecycle rules, two synthetic examples, and current official source links covering setup, provider roles, model and workflow dependencies, recovery, troubleshooting, privacy, and host safety.
+- **Boundaries**: Static guidance only. It does not install tools, download models, change user settings, start services, run workflows, or contact providers. A local label does not prove privacy or offline behavior.
+
+**Usage**:
+```bash
+augx search "local AI stack"
+augx show workflows/local-ai-stack README.md
+augx link workflows/local-ai-stack
+```
+
 
 ### Agent Engineering Workflow
 - **Module**: `workflows/agent-engineering`

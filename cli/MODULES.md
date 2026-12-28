@@ -1757,6 +1757,24 @@ augx link workflows/cross-platform
 augx link workflows/decision-layer
 ```
 
+### Local AI Stack Workflow
+- **Module**: `workflows/local-ai-stack`
+- **Version**: 1.0.0
+- **Character Count**: ~32,304
+- **Description**: Project-agnostic guidance for selecting, connecting, maintaining, and safely removing local model tools such as Ollama, Continue.dev, and ComfyUI.
+- **Contents**:
+  - 01 choose a stack
+  - 02 install and verify
+  - 03 configure and use
+  - 04 maintain and recover
+  - 05 troubleshoot
+  - 06 privacy and host safety
+
+**Usage**:
+```bash
+augx link workflows/local-ai-stack
+```
+
 ### OpenSpec Workflow
 - **Module**: `workflows/openspec`
 - **Version**: 1.0.0
@@ -1967,10 +1985,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 109
+- **Total Modules**: 110
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 9
+- **Workflows**: 10
 - **Examples**: 6
 - **Workflow**: 3
-- **Total Character Count**: ~6,422,458
+- **Total Character Count**: ~6,454,762

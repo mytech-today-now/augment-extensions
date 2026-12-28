@@ -66,6 +66,8 @@ const beadsId = 'workflows/beads';
 expected.push(beadsId);
 const securityReviewId = 'workflows/security-review';
 expected.push(securityReviewId);
+const localAiStackId = 'workflows/local-ai-stack';
+expected.push(localAiStackId);
 const mcpServerId = 'examples/mcp-server';
 expected.push(mcpServerId);
 const requestedCodingStandards = [
@@ -1627,6 +1629,92 @@ async function verify(consumer, packageRoot) {
       assert.deepStrictEqual(errors, [], `Installed manager diagnostics: ${errors.join('\n')}`);
     } finally { console.log = originalLog; console.error = originalError; }
   };
+  const packagedLocalAiStack = discoverModules().find(module => module.fullName === localAiStackId);
+  check('installed local-ai-stack workflow metadata, inventory, assets, search, and CLI use survive packaging', () => {
+    assert(packagedLocalAiStack, 'Packaged local-ai-stack workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === localAiStackId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedLocalAiStack.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'local-ai-stack');
+    assert.strictEqual(manifest.displayName, 'Local AI Stack Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedLocalAiStack.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedLocalAiStack), manifest.guiAssets.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(packagedLocalAiStack.path), manifest.augment.characterCount);
+    assert(command(['validate', localAiStackId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === localAiStackId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedLocalAiStack.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged local-ai-stack asset was empty: ' + asset);
+      assert(command(['show', localAiStackId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged local-ai-stack asset was not readable: ' + asset);
+    }
+    for (const query of [localAiStackId, 'local AI stack', 'Ollama', 'Continue.dev', 'ComfyUI']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + localAiStackId), 'Packaged local-ai-stack search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + localAiStackId).length - 1, 1,
+        'Packaged local-ai-stack search returned a duplicate for ' + query);
+    }
+    const malformed = { ...packagedLocalAiStack, metadata: { ...packagedLocalAiStack.metadata, guiAssets: 'README.md' } };
+    assert.strictEqual(filterModulesForGui([malformed]).length, 0, 'Malformed local-ai-stack GUI metadata remained browseable');
+    const outsideAssets = {
+      ...packagedLocalAiStack,
+      metadata: {
+        ...packagedLocalAiStack.metadata,
+        guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md', 'not-listed.md']
+      }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(outsideAssets), manifest.guiAssets.slice().sort());
+  });
+  const localAiStackProject = path.join(consumer, 'local-ai-stack fixture');
+  const localAiStackConfig = path.join(localAiStackProject, '.augment', 'extensions.json');
+  const localAiStackHandwritten = path.join(localAiStackProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(localAiStackHandwritten), { recursive: true });
+  const localAiStackProjectState = {
+    version: 'fixture',
+    modules: [{ name: 'coding-standards/python', version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true },
+    custom: { source: 'fixture' }
+  };
+  fs.writeFileSync(localAiStackConfig, JSON.stringify(localAiStackProjectState));
+  fs.writeFileSync(localAiStackHandwritten, '# Keep this file\n');
+  const localAiStackAssets = getGuiModuleAssets(packagedLocalAiStack);
+  const localAiStackOriginalDirectory = process.cwd();
+  const localAiStackLogStart = logs.length;
+  try {
+    process.chdir(localAiStackProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'local AI stack' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: localAiStackId }, ...localAiStackAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [localAiStackId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === localAiStackId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of localAiStackAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) assert(selectionQuestion.choices.some(choice => choice.value === localAiStackId));
+    });
+  } finally {
+    process.chdir(localAiStackOriginalDirectory);
+  }
+  check('installed local-ai-stack GUI browses every asset, links, unlinks, and preserves user files', () => {
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(localAiStackConfig, 'utf8')), localAiStackProjectState);
+    assert.strictEqual(fs.readFileSync(localAiStackHandwritten, 'utf8'), '# Keep this file\n');
+    const output = logs.slice(localAiStackLogStart).join('\n');
+    assert(output.includes('ID: ' + localAiStackId));
+    assert(output.includes('Purpose: ' + packagedLocalAiStack.metadata.description));
+    for (const asset of localAiStackAssets) {
+      const content = fs.readFileSync(path.join(packagedLocalAiStack.path, asset), 'utf8');
+      const snippet = content.split(/\r?\n/).find(line => line.trim())?.trim();
+      assert(snippet && output.includes(snippet.slice(0, 80)),
+        'Installed GUI did not display local-ai-stack asset ' + asset);
+    }
+  });
   const packagedOpenSpec = discoverModules().find(module => module.fullName === openSpecId);
   check('installed OpenSpec manifest, exact inventory, static assets and validation survive packaging', () => {
     assert(packagedOpenSpec, 'Packaged OpenSpec workflow module was not discovered');

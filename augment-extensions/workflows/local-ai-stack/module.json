@@ -1,0 +1,59 @@
+{
+  "name": "local-ai-stack",
+  "version": "1.0.0",
+  "displayName": "Local AI Stack Workflow",
+  "description": "Project-agnostic guidance for selecting, connecting, maintaining, and safely removing local model tools such as Ollama, Continue.dev, and ComfyUI.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 32304,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/local-ai-stack.",
+      "Read the rules that match the local tools and data paths you plan to use.",
+      "Check current official product documentation before installing tools, downloading models, or changing host settings."
+    ]
+  },
+  "tags": [
+    "local AI",
+    "local models",
+    "Ollama",
+    "Continue.dev",
+    "ComfyUI",
+    "local inference",
+    "model hosting",
+    "privacy",
+    "workflow"
+  ],
+  "files": [
+    "README.md",
+    "examples/continue-ollama.example.yaml",
+    "examples/synthetic-stack-record.md",
+    "module.json",
+    "rules/01-choose-a-stack.md",
+    "rules/02-install-and-verify.md",
+    "rules/03-configure-and-use.md",
+    "rules/04-maintain-and-recover.md",
+    "rules/05-troubleshoot.md",
+    "rules/06-privacy-and-host-safety.md",
+    "sources.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/continue-ollama.example.yaml",
+    "examples/synthetic-stack-record.md",
+    "rules/01-choose-a-stack.md",
+    "rules/02-install-and-verify.md",
+    "rules/03-configure-and-use.md",
+    "rules/04-maintain-and-recover.md",
+    "rules/05-troubleshoot.md",
+    "rules/06-privacy-and-host-safety.md",
+    "sources.md"
+  ]
+}

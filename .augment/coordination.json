@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-27",
+  "lastUpdated": "2026-12-28",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -12796,6 +12796,35 @@
       "relatedSpecs": [],
       "relatedRules": ["module-development.md", "coordination-system.md"],
       "outputFiles": [".augment/coordination.json", ".beads/issues.jsonl", "scripts/verify-gui-package.cjs"],
+      "dependencies": []
+    },
+    "bd-lti9": {
+      "title": "Add local AI stack workflow module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/workflows/local-ai-stack/README.md",
+        "augment-extensions/workflows/local-ai-stack/examples/continue-ollama.example.yaml",
+        "augment-extensions/workflows/local-ai-stack/examples/synthetic-stack-record.md",
+        "augment-extensions/workflows/local-ai-stack/module.json",
+        "augment-extensions/workflows/local-ai-stack/rules/01-choose-a-stack.md",
+        "augment-extensions/workflows/local-ai-stack/rules/02-install-and-verify.md",
+        "augment-extensions/workflows/local-ai-stack/rules/03-configure-and-use.md",
+        "augment-extensions/workflows/local-ai-stack/rules/04-maintain-and-recover.md",
+        "augment-extensions/workflows/local-ai-stack/rules/05-troubleshoot.md",
+        "augment-extensions/workflows/local-ai-stack/rules/06-privacy-and-host-safety.md",
+        "augment-extensions/workflows/local-ai-stack/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/local-ai-stack-module.integration.test.ts",
+        "modules.md",
+        "scripts/verify-gui-package.cjs"
+      ],
       "dependencies": []
     }
   },

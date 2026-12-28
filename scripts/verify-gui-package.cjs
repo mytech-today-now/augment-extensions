@@ -148,16 +148,72 @@ function resolveNpmCli() {
 async function verify(consumer, packageRoot) {
   process.chdir(consumer);
   const cli = path.join(packageRoot, 'cli/dist/cli.js');
+  const { Worker } = require('worker_threads');
+  const sharedBuffer = new SharedArrayBuffer(16 * 1024 * 1024 + 8);
+  const hadDecisionKey = Object.prototype.hasOwnProperty.call(process.env, 'TYPESAFE_API_KEY');
+  const previousDecisionKey = process.env.TYPESAFE_API_KEY;
+  process.env.TYPESAFE_API_KEY = '';
+  const commandWorker = new Worker(path.join(sourceRoot, 'scripts/verify-gui-package-command-worker.cjs'), {
+    workerData: { packageRoot, sharedBuffer }
+  });
+  if (hadDecisionKey) process.env.TYPESAFE_API_KEY = previousDecisionKey;
+  else delete process.env.TYPESAFE_API_KEY;
+  commandWorker.unref();
+  const workerState = new Int32Array(sharedBuffer, 0, 2);
+  const cliDispatchVerified = new Set();
+  const commandExecution = {
+    process: { calls: 0, milliseconds: 0, byCommand: {} },
+    inProcess: { calls: 0, milliseconds: 0, byCommand: {} }
+  };
+  const addCommandTime = (mode, name, start) => {
+    const milliseconds = Number(process.hrtime.bigint() - start) / 1e6;
+    const group = commandExecution[mode];
+    group.calls += 1;
+    group.milliseconds += milliseconds;
+    const item = group.byCommand[name] || (group.byCommand[name] = { calls: 0, milliseconds: 0 });
+    item.calls += 1;
+    item.milliseconds += milliseconds;
+  };
   const dependenciesDirectory = path.join(consumer, 'node_modules');
   let dependenciesBefore = listModuleFiles(dependenciesDirectory).sort();
   const assertDependenciesUnchanged = () => assert.deepStrictEqual(
     listModuleFiles(dependenciesDirectory).sort(), dependenciesBefore,
     'Augx unexpectedly changed the installed consumer package files'
   );
-  const command = (args, success = true) => {
+  const runCliProcess = (args, success) => {
+    const started = process.hrtime.bigint();
     const result = cp.spawnSync(process.execPath, [cli, ...args], { cwd: consumer, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000 });
+    addCommandTime('process', args[0] || '(empty)', started);
     if (success) assert.strictEqual(result.status, 0, `${args.join(' ')}: ${result.stderr}`);
     return result;
+  };
+  const runPackagedReadOnlyCommand = args => {
+    const started = process.hrtime.bigint();
+    Atomics.store(workerState, 0, 0);
+    Atomics.store(workerState, 1, 0);
+    commandWorker.postMessage({ args });
+    const waitResult = Atomics.wait(workerState, 0, 0, 30000);
+    if (waitResult === 'timed-out') throw new Error(`Installed ${args[0]} handler did not finish within 30 seconds.`);
+    if (Atomics.load(workerState, 0) !== 1) throw new Error(`Installed ${args[0]} handler returned an invalid worker state.`);
+    const length = Atomics.load(workerState, 1);
+    if (length <= 0 || length > sharedBuffer.byteLength - 8) throw new Error(`Installed ${args[0]} handler returned an invalid result length.`);
+    const result = JSON.parse(Buffer.from(new Uint8Array(sharedBuffer, 8, length)).toString('utf8'));
+    addCommandTime('inProcess', args[0] || '(empty)', started);
+    return result;
+  };
+  const command = (args, success = true) => {
+    const operation = args[0];
+    if (success && ['list', 'search', 'show', 'validate'].includes(operation)) {
+      if (!cliDispatchVerified.has(operation)) {
+        cliDispatchVerified.add(operation);
+        return runCliProcess(args, success);
+      }
+      // Keep one real binary dispatch per read-only command, then use installed handlers for exhaustive cases.
+      const result = runPackagedReadOnlyCommand(args);
+      if (success) assert.strictEqual(result.status, 0, `${args.join(' ')}: ${result.stderr}`);
+      return result;
+    }
+    return runCliProcess(args, success);
   };
   const config = path.join(consumer, '.augment/extensions.json');
   fs.mkdirSync(path.dirname(config), { recursive: true });
@@ -1852,11 +1908,27 @@ async function verify(consumer, packageRoot) {
         'Packaged prompt-engineering search returned a duplicate for ' + query);
     }
   });
-  const promptEngineeringBeforeModules = read().modules;
-  const promptEngineeringBeforeSettings = read().settings;
   const promptEngineeringManifest = JSON.parse(fs.readFileSync(path.join(packagedPromptEngineering.path, 'module.json'), 'utf8'));
+  const promptEngineeringProject = path.join(consumer, 'prompt-engineering fixture');
+  const promptEngineeringConfig = path.join(promptEngineeringProject, '.augment', 'extensions.json');
+  const promptEngineeringHandwritten = path.join(promptEngineeringProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(promptEngineeringHandwritten), { recursive: true });
+  const promptEngineeringProjectState = {
+    version: 'fixture',
+    modules: [{ name: pythonId, version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true },
+    custom: { source: 'prompt-engineering fixture' }
+  };
+  fs.writeFileSync(promptEngineeringConfig, JSON.stringify(promptEngineeringProjectState));
+  fs.writeFileSync(promptEngineeringHandwritten, '# Keep this file\n');
+  const promptEngineeringConsumerBefore = read();
+  const promptEngineeringBeforeModules = promptEngineeringProjectState.modules;
+  const promptEngineeringBeforeSettings = promptEngineeringProjectState.settings;
   const promptEngineeringBrowseLogStart = logs.length;
-  await session([
+  const promptEngineeringOriginalDirectory = process.cwd();
+  try {
+    process.chdir(promptEngineeringProject);
+    await session([
     { action: 'search' }, { searchTerm: 'prompt evaluation' }, { linkNow: false }, { viewDetails: true },
     { moduleId: promptEngineeringId }, ...promptEngineeringManifest.guiAssets.map(asset => ({ asset })),
     { asset: 'back' }, { action: 'exit' }
@@ -1869,7 +1941,10 @@ async function verify(consumer, packageRoot) {
     if (assetQuestion) for (const asset of promptEngineeringManifest.guiAssets) {
       assert(assetQuestion.choices.some(choice => choice.value === asset));
     }
-  });
+    });
+  } finally {
+    process.chdir(promptEngineeringOriginalDirectory);
+  }
   check('installed GUI searches and browses prompt-engineering assets as static text', () => {
     const output = logs.slice(promptEngineeringBrowseLogStart).join('\n');
     assert(output.includes('ID: ' + promptEngineeringId), 'Installed GUI did not show the prompt-engineering ID');
@@ -1878,21 +1953,27 @@ async function verify(consumer, packageRoot) {
       assert(output.includes(fs.readFileSync(path.join(packagedPromptEngineering.path, asset), 'utf8')),
         'Installed GUI did not display prompt-engineering asset ' + asset + ' as static text');
     }
-    assert.deepStrictEqual(read().modules, promptEngineeringBeforeModules);
-    assert.deepStrictEqual(read().settings, promptEngineeringBeforeSettings);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(promptEngineeringConfig, 'utf8')), promptEngineeringProjectState);
+    assert.strictEqual(fs.readFileSync(promptEngineeringHandwritten, 'utf8'), '# Keep this file\n');
+    assert.deepStrictEqual(read(), promptEngineeringConsumerBefore, 'Prompt-engineering browse fixture changed the shared consumer config');
     assertDependenciesUnchanged();
   });
   const promptEngineeringLinkLogStart = logs.length;
-  await session([
-    { action: 'link-workflows' }, { selectedModules: [promptEngineeringId] }, { confirm: true }, { action: 'exit' }
-  ], questions => {
-    const moduleQuestion = questions.find(question => question.name === 'selectedModules');
-    if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === promptEngineeringId));
-  });
-  check('installed workflow menu links prompt-engineering as static guidance', () => {
+  try {
+    process.chdir(promptEngineeringProject);
+    await session([
+      { action: 'link-workflows' }, { selectedModules: [promptEngineeringId] }, { confirm: true }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'selectedModules');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === promptEngineeringId));
+    });
+  } finally {
+    process.chdir(promptEngineeringOriginalDirectory);
+  }
+  check('installed workflow menu links prompt-engineering only in its isolated fixture', () => {
     const output = logs.slice(promptEngineeringLinkLogStart).join('\n');
     assert(output.includes('Module operations: 1 succeeded, 0 failed.'), 'Installed workflow menu did not link prompt-engineering');
-    assert.deepStrictEqual(read().modules, [
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(promptEngineeringConfig, 'utf8')).modules, [
       ...promptEngineeringBeforeModules,
       {
         name: promptEngineeringId,
@@ -1901,7 +1982,24 @@ async function verify(consumer, packageRoot) {
         description: promptEngineeringManifest.description
       }
     ]);
-    assert.deepStrictEqual(read().settings, promptEngineeringBeforeSettings);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(promptEngineeringConfig, 'utf8')).settings, promptEngineeringBeforeSettings);
+    assert.deepStrictEqual(read(), promptEngineeringConsumerBefore, 'Prompt-engineering link escaped its isolated fixture');
+    assertDependenciesUnchanged();
+  });
+  const promptEngineeringUnlinkLogStart = logs.length;
+  try {
+    process.chdir(promptEngineeringProject);
+    await session([
+      { action: 'link-workflows' }, { selectedModules: [] }, { confirm: true }, { action: 'exit' }
+    ]);
+  } finally {
+    process.chdir(promptEngineeringOriginalDirectory);
+  }
+  check('installed workflow menu unlinks prompt-engineering and restores its fixture config', () => {
+    assert(logs.slice(promptEngineeringUnlinkLogStart).join('\n').includes('Module operations: 1 succeeded, 0 failed.'));
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(promptEngineeringConfig, 'utf8')), promptEngineeringProjectState);
+    assert.strictEqual(fs.readFileSync(promptEngineeringHandwritten, 'utf8'), '# Keep this file\n');
+    assert.deepStrictEqual(read(), promptEngineeringConsumerBefore, 'Prompt-engineering unlink changed the shared consumer config');
     assertDependenciesUnchanged();
   });
   const packagedReleasePipeline = discoverModules().find(module => module.fullName === releasePipelineId);
@@ -4582,6 +4680,7 @@ async function verify(consumer, packageRoot) {
   const securityReviewAssets = getGuiModuleAssets(packagedSecurityReview);
   const { redactDecisionText: redactSecurityReviewText } = require(path.join(packageRoot, 'cli/dist/utils/decision-runner.js'));
   let securityReviewSelectionCount = 0;
+  const securityReviewLogStart = logs.length;
   const securityReviewOriginalDirectory = process.cwd();
   try {
     process.chdir(securityReviewProject);
@@ -4613,6 +4712,7 @@ async function verify(consumer, packageRoot) {
     process.chdir(securityReviewOriginalDirectory);
   }
   check('installed security-review GUI searches, browses every asset, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(securityReviewLogStart).join('\n');
     assert.strictEqual(securityReviewSelectionCount, 2);
     assert.deepStrictEqual(JSON.parse(fs.readFileSync(securityReviewConfig, 'utf8')), securityReviewProjectState);
     assert.strictEqual(fs.readFileSync(securityReviewHandwritten, 'utf8'), '# Keep this file\n');
@@ -4669,6 +4769,7 @@ async function verify(consumer, packageRoot) {
   const mcpServerAssets = getGuiModuleAssets(packagedMcpServer);
   const { redactDecisionText } = require(path.join(packageRoot, 'cli/dist/utils/decision-runner.js'));
   let mcpServerSelectionCount = 0;
+  const mcpServerLogStart = logs.length;
   const mcpServerOriginalDirectory = process.cwd();
   try {
     process.chdir(mcpServerProject);
@@ -4702,6 +4803,7 @@ async function verify(consumer, packageRoot) {
     process.chdir(mcpServerOriginalDirectory);
   }
   check('installed MCP example GUI searches, browses, links, cancels, and unlinks safely', () => {
+    const output = logs.slice(mcpServerLogStart).join('\n');
     assert.strictEqual(mcpServerSelectionCount, 4);
     assert.deepStrictEqual(JSON.parse(fs.readFileSync(mcpServerConfig, 'utf8')), mcpServerProjectState);
     assert.strictEqual(fs.readFileSync(mcpServerHandwritten, 'utf8'), '# Keep this file\n');
@@ -4714,7 +4816,8 @@ async function verify(consumer, packageRoot) {
     }
   });
   assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');
-  console.log(JSON.stringify({ node: process.version, consumer, checks }));
+  await commandWorker.terminate();
+  console.log(JSON.stringify({ node: process.version, consumer, checks, commandExecution }));
 }
 
 function runMinimumRuntimeCommand(cli, args, cwd, commandEnv = env) {
@@ -4982,10 +5085,14 @@ async function verifyTarball(tarball, additionalNode, offline = false) {
     const installArgs = ['install', '--prefix', consumer, tarball, '--ignore-scripts', '--no-audit', '--no-fund'];
     if (offline) installArgs.push('--offline');
     else installArgs.push('--offline=false', '--registry=https://registry.npmjs.org');
+    const installStarted = process.hrtime.bigint();
     const install = cp.spawnSync(process.execPath, [npm, ...installArgs], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 180000 });
+    const installMilliseconds = Number(process.hrtime.bigint() - installStarted) / 1e6;
     assert.strictEqual(install.status, 0, install.stderr);
     const packageRoot = path.join(consumer, 'node_modules/@mytechtoday/augment-extensions');
+    const consumerStarted = process.hrtime.bigint();
     const result = cp.spawnSync(executable, [__filename, '--consumer', consumer, packageRoot], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 1200000, maxBuffer: 10485760 });
+    const consumerMilliseconds = Number(process.hrtime.bigint() - consumerStarted) / 1e6;
     if (result.status !== 0) {
       const failure = [
         `status=${result.status}; signal=${result.signal || '(none)'}`,
@@ -4996,11 +5103,25 @@ async function verifyTarball(tarball, additionalNode, offline = false) {
       throw new Error(`Packed GUI consumer failed:\n${failure}`);
     }
     const lines = result.stdout.trim().split(/\r?\n/);
-    results.push(JSON.parse(lines[lines.length - 1]));
+    results.push({
+      ...JSON.parse(lines[lines.length - 1]),
+      installMilliseconds,
+      consumerMilliseconds
+    });
   }
   const evidence = { tarball, sha256: crypto.createHash('sha256').update(fs.readFileSync(tarball)).digest('hex'), workspace, results };
   fs.writeFileSync(path.join(workspace, 'verification.json'), JSON.stringify(evidence, null, 2));
-  console.log(JSON.stringify({ status: 'passed', workspace, runtimes: results.map(result => ({ node: result.node, checks: result.checks.length })) }));
+  console.log(JSON.stringify({
+    status: 'passed',
+    workspace,
+    runtimes: results.map(result => ({
+      node: result.node,
+      checks: result.checks.length,
+      installMilliseconds: Math.round(result.installMilliseconds),
+      consumerMilliseconds: Math.round(result.consumerMilliseconds),
+      commandExecution: result.commandExecution
+    }))
+  }));
 }
 
 async function main() {

@@ -76,6 +76,8 @@ const agentSelfCritiqueId = 'workflows/agent-self-critique';
 expected.push(agentSelfCritiqueId);
 const localAiStackId = 'workflows/local-ai-stack';
 expected.push(localAiStackId);
+const costControlId = 'workflows/cost-control';
+expected.push(costControlId);
 const humanInLoopId = 'workflows/human-in-the-loop';
 expected.push(humanInLoopId);
 const mcpServerId = 'examples/mcp-server';
@@ -1916,6 +1918,93 @@ async function verify(consumer, packageRoot) {
       const snippet = content.split(/\r?\n/).find(line => line.trim())?.trim();
       assert(snippet && output.includes(snippet.slice(0, 80)),
         'Installed GUI did not display local-ai-stack asset ' + asset);
+    }
+  });
+  const packagedCostControl = discoverModules().find(module => module.fullName === costControlId);
+  check('installed cost-control workflow metadata, inventory, assets, search, and CLI use survive packaging', () => {
+    assert(packagedCostControl, 'Packaged cost-control workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === costControlId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedCostControl.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'cost-control');
+    assert.strictEqual(manifest.displayName, 'AI Workload Cost Control Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedCostControl.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedCostControl), manifest.guiAssets.slice().sort());
+    assert(!manifest.guiAssets.includes('module.json'), 'GUI assets must not expose module metadata as guidance');
+    assert.strictEqual(calculateModuleCharacterCount(packagedCostControl.path), manifest.augment.characterCount);
+    assert(command(['validate', costControlId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === costControlId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedCostControl.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged cost-control asset was empty: ' + asset);
+      assert(command(['show', costControlId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged cost-control asset was not readable: ' + asset);
+    }
+    for (const query of [costControlId, 'cost anomaly', 'AI workload costs', 'model downgrade', 'throttling']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + costControlId), 'Packaged cost-control search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + costControlId).length - 1, 1,
+        'Packaged cost-control search returned a duplicate for ' + query);
+    }
+    const malformed = { ...packagedCostControl, metadata: { ...packagedCostControl.metadata, guiAssets: 'README.md' } };
+    assert.strictEqual(filterModulesForGui([malformed]).length, 0, 'Malformed cost-control GUI metadata remained browseable');
+    const outsideAssets = {
+      ...packagedCostControl,
+      metadata: {
+        ...packagedCostControl.metadata,
+        guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md', 'not-listed.md']
+      }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(outsideAssets), manifest.guiAssets.slice().sort());
+  });
+  const costControlProject = path.join(consumer, 'cost-control fixture');
+  const costControlConfig = path.join(costControlProject, '.augment', 'extensions.json');
+  const costControlHandwritten = path.join(costControlProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(costControlHandwritten), { recursive: true });
+  const costControlProjectState = {
+    version: 'fixture',
+    modules: [{ name: 'coding-standards/python', version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true },
+    custom: { source: 'fixture' }
+  };
+  fs.writeFileSync(costControlConfig, JSON.stringify(costControlProjectState));
+  fs.writeFileSync(costControlHandwritten, '# Keep this file\n');
+  const costControlAssets = getGuiModuleAssets(packagedCostControl);
+  const costControlOriginalDirectory = process.cwd();
+  const costControlLogStart = logs.length;
+  try {
+    process.chdir(costControlProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'cost anomaly' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: costControlId }, ...costControlAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [costControlId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === costControlId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of costControlAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) assert(selectionQuestion.choices.some(choice => choice.value === costControlId));
+    });
+  } finally {
+    process.chdir(costControlOriginalDirectory);
+  }
+  check('installed cost-control GUI browses every asset, links, unlinks, and preserves user files', () => {
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(costControlConfig, 'utf8')), costControlProjectState);
+    assert.strictEqual(fs.readFileSync(costControlHandwritten, 'utf8'), '# Keep this file\n');
+    const output = logs.slice(costControlLogStart).join('\n');
+    assert(output.includes('ID: ' + costControlId));
+    assert(output.includes('Purpose: ' + packagedCostControl.metadata.description));
+    for (const asset of costControlAssets) {
+      const content = fs.readFileSync(path.join(packagedCostControl.path, asset), 'utf8');
+      const snippet = content.split(/\r?\n/).find(line => line.trim())?.trim();
+      assert(snippet && output.includes(snippet.slice(0, 80)),
+        'Installed GUI did not display cost-control asset ' + asset);
     }
   });
   const packagedOpenSpec = discoverModules().find(module => module.fullName === openSpecId);

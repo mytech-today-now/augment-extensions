@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-29T06:14:42.460Z",
+  "lastUpdated": "2026-12-29T07:05:44.298Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -13094,6 +13094,40 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-lekd": {
+      "title": "Add cost-control AI workload workflow module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/workflows/cost-control/README.md",
+        "augment-extensions/workflows/cost-control/examples/README.md",
+        "augment-extensions/workflows/cost-control/examples/policy-record-template.md",
+        "augment-extensions/workflows/cost-control/examples/synthetic-anomaly-review.md",
+        "augment-extensions/workflows/cost-control/module.json",
+        "augment-extensions/workflows/cost-control/rules/00-index.md",
+        "augment-extensions/workflows/cost-control/rules/01-measurement-and-data-quality.md",
+        "augment-extensions/workflows/cost-control/rules/02-budgets-and-anomaly-detection.md",
+        "augment-extensions/workflows/cost-control/rules/03-policy-design-and-authorization.md",
+        "augment-extensions/workflows/cost-control/rules/04-throttling-and-model-routing.md",
+        "augment-extensions/workflows/cost-control/rules/05-stale-data-hysteresis-and-recovery.md",
+        "augment-extensions/workflows/cost-control/rules/06-security-privacy-and-audit.md",
+        "augment-extensions/workflows/cost-control/rules/07-validation-and-operations.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/cost-control-module.integration.test.ts",
+        "modules.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -15384,7 +15418,8 @@
         "bd-we7n",
         "bd-ggo3",
         "bd-n3pa",
-        "bd-o6ld"
+        "bd-o6ld",
+        "bd-lekd"
       ],
       "governedBy": [
         "terminal-manager",
@@ -16539,7 +16574,8 @@
         "bd-ggo3",
         "bd-n3pa",
         "bd-ol49",
-        "bd-o6ld"
+        "bd-o6ld",
+        "bd-lekd"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17360,7 +17396,8 @@
         "bd-ggo3",
         "bd-n3pa",
         "bd-ol49",
-        "bd-o6ld"
+        "bd-o6ld",
+        "bd-lekd"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17541,7 +17578,8 @@
         "bd-syz2",
         "bd-ggo3",
         "bd-n3pa",
-        "bd-o6ld"
+        "bd-o6ld",
+        "bd-lekd"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -18402,7 +18440,8 @@
         "bd-we7n",
         "bd-ggo3",
         "bd-n3pa",
-        "bd-o6ld"
+        "bd-o6ld",
+        "bd-lekd"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18543,7 +18582,8 @@
         "bd-we7n",
         "bd-ggo3",
         "bd-n3pa",
-        "bd-o6ld"
+        "bd-o6ld",
+        "bd-lekd"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -43114,6 +43154,160 @@
       "modifiedBy": [
         "bd-o6ld"
       ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cost-control/README.md": {
+      "createdBy": "bd-lekd",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cost-control/examples/README.md": {
+      "createdBy": "bd-lekd",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cost-control/examples/policy-record-template.md": {
+      "createdBy": "bd-lekd",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cost-control/examples/synthetic-anomaly-review.md": {
+      "createdBy": "bd-lekd",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cost-control/module.json": {
+      "createdBy": "bd-lekd",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cost-control/rules/00-index.md": {
+      "createdBy": "bd-lekd",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cost-control/rules/01-measurement-and-data-quality.md": {
+      "createdBy": "bd-lekd",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cost-control/rules/02-budgets-and-anomaly-detection.md": {
+      "createdBy": "bd-lekd",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cost-control/rules/03-policy-design-and-authorization.md": {
+      "createdBy": "bd-lekd",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cost-control/rules/04-throttling-and-model-routing.md": {
+      "createdBy": "bd-lekd",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cost-control/rules/05-stale-data-hysteresis-and-recovery.md": {
+      "createdBy": "bd-lekd",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cost-control/rules/06-security-privacy-and-audit.md": {
+      "createdBy": "bd-lekd",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cost-control/rules/07-validation-and-operations.md": {
+      "createdBy": "bd-lekd",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/cost-control-module.integration.test.ts": {
+      "createdBy": "bd-lekd",
+      "modifiedBy": [],
       "governedBy": [],
       "rulesApplied": [
         "module-development.md",

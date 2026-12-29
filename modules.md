@@ -1638,6 +1638,21 @@ augx show workflows/local-ai-stack README.md
 augx link workflows/local-ai-stack
 ```
 
+### AI Workload Cost Control Workflow
+- **Module**: `workflows/cost-control`
+- **Version**: 1.0.0
+- **Character Count**: ~46,000
+- **Description**: Project-agnostic guidance for monitoring AI workload costs, investigating anomalies, and applying explicitly authorized throttling or model-routing policies.
+- **Contents**: Eight lifecycle and operations rules, a generic policy record template, and a synthetic anomaly investigation covering estimates, provider-reported usage, invoice reconciliation, stale data, service requirements, privacy, audit, and recovery.
+- **Boundaries**: Static guidance only. It does not collect billing data, connect to provider accounts, change production settings, prescribe prices or thresholds, or rank models.
+
+**Usage**:
+```bash
+augx search "cost anomaly"
+augx show workflows/cost-control README.md
+augx link workflows/cost-control
+```
+
 
 ### Agent Engineering Workflow
 - **Module**: `workflows/agent-engineering`

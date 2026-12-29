@@ -1,0 +1,65 @@
+{
+  "name": "cost-control",
+  "version": "1.0.0",
+  "displayName": "AI Workload Cost Control Workflow",
+  "description": "Project-agnostic guidance for monitoring AI workload costs, investigating anomalies, and applying explicitly authorized throttling or model-routing policies.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 46000,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/cost-control.",
+      "Read the measurement and policy rules before configuring cost alerts or automated controls.",
+      "Use current authoritative usage, rate, and invoice sources plus workload-specific quality and service requirements."
+    ]
+  },
+  "tags": [
+    "AI cost control",
+    "AI workload costs",
+    "cost monitoring",
+    "cost anomaly detection",
+    "budget alerts",
+    "throttling",
+    "model routing",
+    "model downgrade",
+    "FinOps",
+    "privacy",
+    "workflow"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/policy-record-template.md",
+    "examples/synthetic-anomaly-review.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-measurement-and-data-quality.md",
+    "rules/02-budgets-and-anomaly-detection.md",
+    "rules/03-policy-design-and-authorization.md",
+    "rules/04-throttling-and-model-routing.md",
+    "rules/05-stale-data-hysteresis-and-recovery.md",
+    "rules/06-security-privacy-and-audit.md",
+    "rules/07-validation-and-operations.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/policy-record-template.md",
+    "examples/synthetic-anomaly-review.md",
+    "rules/00-index.md",
+    "rules/01-measurement-and-data-quality.md",
+    "rules/02-budgets-and-anomaly-detection.md",
+    "rules/03-policy-design-and-authorization.md",
+    "rules/04-throttling-and-model-routing.md",
+    "rules/05-stale-data-hysteresis-and-recovery.md",
+    "rules/06-security-privacy-and-audit.md",
+    "rules/07-validation-and-operations.md"
+  ]
+}

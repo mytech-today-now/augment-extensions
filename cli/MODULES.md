@@ -1775,6 +1775,26 @@ augx link workflows/ai-content-pipeline
 augx link workflows/beads
 ```
 
+### AI Workload Cost Control Workflow
+- **Module**: `workflows/cost-control`
+- **Version**: 1.0.0
+- **Character Count**: ~46,000
+- **Description**: Project-agnostic guidance for monitoring AI workload costs, investigating anomalies, and applying explicitly authorized throttling or model-routing policies.
+- **Contents**:
+  - 00 index
+  - 01 measurement and data quality
+  - 02 budgets and anomaly detection
+  - 03 policy design and authorization
+  - 04 throttling and model routing
+  - 05 stale data hysteresis and recovery
+  - 06 security privacy and audit
+  - 07 validation and operations
+
+**Usage**:
+```bash
+augx link workflows/cost-control
+```
+
 ### Cross-Platform Distribution Workflow
 - **Module**: `workflows/cross-platform`
 - **Version**: 1.0.0
@@ -2083,10 +2103,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 116
+- **Total Modules**: 117
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 15
+- **Workflows**: 16
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~6,632,981
+- **Total Character Count**: ~6,678,981

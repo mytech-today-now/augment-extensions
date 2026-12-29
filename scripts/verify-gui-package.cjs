@@ -58,6 +58,8 @@ const openSpecId = 'workflows/openspec';
 expected.push(openSpecId);
 const tokenBudgetId = 'workflows/token-budget';
 expected.push(tokenBudgetId);
+const toolCallingId = 'workflows/tool-calling';
+expected.push(toolCallingId);
 const promptEngineeringId = 'workflows/prompt-engineering';
 expected.push(promptEngineeringId);
 const agentMemoryId = 'workflows/agent-memory';
@@ -252,6 +254,14 @@ async function verify(consumer, packageRoot) {
   for (const query of ['OpenSpec', 'spec-driven development', openSpecId]) {
     check(`search ${query}`, () => assert(command(['search', query]).stdout.includes(`Module: ${openSpecId}`)));
   }
+  for (const query of [toolCallingId, 'function calling', 'tool contracts', 'least privilege', 'authorization', 'prompt injection']) {
+    check(`search ${query}`, () => {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${toolCallingId}`), `Packaged tool-calling search missed ${query}`);
+      assert.strictEqual(result.split(`Module: ${toolCallingId}`).length - 1, 1,
+        `Packaged tool-calling search returned duplicates for ${query}`);
+    });
+  }
   for (const query of ['Beads', 'BEADS', 'task tracking', 'issues', 'dependencies', 'task graph', beadsId]) {
     check(`search ${query}`, () => {
       const result = command(['search', query]).stdout;
@@ -402,6 +412,29 @@ async function verify(consumer, packageRoot) {
   const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
   const { filterModulesForGui, getGuiModuleAssets } = require(path.join(packageRoot, 'cli/dist/commands/gui-module-manager.js'));
   const { discoverModules } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+  const toolCallingModule = discoverModules().find(module => module.fullName === toolCallingId);
+  check('installed tool-calling manifest, inventory, GUI assets, search, show, and validation survive packaging', () => {
+    assert(toolCallingModule, 'Packaged tool-calling workflow module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(toolCallingModule.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'tool-calling');
+    assert.strictEqual(manifest.displayName, 'Tool Calling Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(toolCallingModule.path).sort());
+    assert.strictEqual(calculateModuleCharacterCount(toolCallingModule.path), manifest.augment.characterCount);
+    assert(!manifest.guiAssets.includes('module.json'), 'The manifest must not be browsable guidance');
+    assert(manifest.guiAssets.every(file => manifest.files.includes(file)), 'Every GUI asset must be in the module inventory');
+    const assets = getGuiModuleAssets(toolCallingModule).slice().sort();
+    assert.deepStrictEqual(assets, manifest.guiAssets.slice().sort());
+    for (const file of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(toolCallingModule.path, file), 'utf8');
+      assert(content.length > 0, `Empty installed tool-calling asset: ${file}`);
+      assert(command(['show', toolCallingId, file, '--format', 'text']).stdout.includes(content.trim()),
+        `Packaged show could not read tool-calling GUI asset ${file}`);
+    }
+    assert(command(['validate', toolCallingId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === toolCallingId).length, 1);
+  });
   const elasticsearchModule = discoverModules().find(module => module.fullName === elasticsearchId);
   check('installed Elasticsearch metadata, inventory, sources, static examples, GUI assets, and validation survive packaging', () => {
     assert(elasticsearchModule, 'Packaged Elasticsearch domain rules module was not discovered');
@@ -1884,6 +1917,38 @@ async function verify(consumer, packageRoot) {
     }
     assert.deepStrictEqual(read().modules, tokenBudgetBeforeModules);
     assert.deepStrictEqual(read().settings, tokenBudgetBeforeSettings);
+    assertDependenciesUnchanged();
+  });
+  const toolCallingBeforeModules = read().modules;
+  const toolCallingBeforeSettings = read().settings;
+  const toolCallingLogStart = logs.length;
+  const toolCallingManifest = JSON.parse(fs.readFileSync(path.join(toolCallingModule.path, 'module.json'), 'utf8'));
+  await session([
+    { action: 'search' }, { searchTerm: 'function calling' }, { linkNow: false }, { viewDetails: true },
+    { moduleId: toolCallingId }, ...toolCallingManifest.guiAssets.map(asset => ({ asset })),
+    { asset: 'manage' }, { selectedModules: [toolCallingId] }, { confirm: true },
+    { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const moduleQuestion = questions.find(question => question.name === 'moduleId');
+    if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === toolCallingId));
+    const assetQuestion = questions.find(question => question.name === 'asset');
+    if (assetQuestion) for (const asset of toolCallingManifest.guiAssets) {
+      assert(assetQuestion.choices.some(choice => choice.value === asset));
+    }
+    const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+    if (selectionQuestion) assert(selectionQuestion.choices.some(choice => choice.value === toolCallingId));
+  });
+  check('installed GUI searches, browses, links, and unlinks tool-calling while preserving sibling configuration', () => {
+    const output = logs.slice(toolCallingLogStart).join('\n');
+    assert(output.includes('ID: ' + toolCallingId), 'Installed GUI did not show the canonical tool-calling ID');
+    assert(output.includes('Tool Calling Workflow'), 'Installed GUI did not show tool-calling metadata');
+    for (const asset of toolCallingManifest.guiAssets) {
+      assert(output.includes(fs.readFileSync(path.join(toolCallingModule.path, asset), 'utf8')),
+        'Installed GUI did not display tool-calling asset ' + asset + ' as static text');
+    }
+    assert.deepStrictEqual(read().modules, toolCallingBeforeModules);
+    assert.deepStrictEqual(read().settings, toolCallingBeforeSettings);
     assertDependenciesUnchanged();
   });
   const packagedPromptEngineering = discoverModules().find(module => module.fullName === promptEngineeringId);

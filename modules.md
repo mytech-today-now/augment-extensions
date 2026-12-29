@@ -1791,6 +1791,21 @@ augx show workflows/token-budget README.md
 augx link workflows/token-budget
 ```
 
+### Tool Calling Workflow
+- **Module**: `workflows/tool-calling`
+- **Version**: 1.0.0
+- **Character Count**: ~36,954
+- **Description**: Project-agnostic guidance for safe AI agent tool calling: contracts, trusted validation and authorization, bounded execution, recovery, privacy-aware observability, and evaluation.
+- **Contents**: Six indexed rules and a synthetic in-memory example covering contracts, validation, authorization, safe control flow, recovery, privacy, and evaluation.
+- **Boundaries**: Static guidance only. It does not provide an executor, provider integration, permissions, universal limits, or production safety proof.
+
+**Usage**:
+```bash
+augx search "function calling"
+augx show workflows/tool-calling rules/00-index.md
+augx link workflows/tool-calling
+```
+
 ### WordPress Plugin Development Workflow
 - **Module**: `workflows/wordpress-plugin`
 - **Version**: 1.2.0

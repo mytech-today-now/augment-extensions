@@ -1908,6 +1908,25 @@ augx link workflows/security-review
 augx link workflows/token-budget
 ```
 
+### Tool Calling Workflow
+- **Module**: `workflows/tool-calling`
+- **Version**: 1.0.0
+- **Character Count**: ~36,954
+- **Description**: Project-agnostic guidance for safe AI agent tool calling: contracts, trusted validation and authorization, bounded execution, recovery, privacy-aware observability, and evaluation.
+- **Contents**:
+  - 00 index
+  - 01 contracts and selection
+  - 02 validation and authorization
+  - 03 execution and control flow
+  - 04 errors and recovery
+  - 05 observability and privacy
+  - 06 testing and evaluation
+
+**Usage**:
+```bash
+augx link workflows/tool-calling
+```
+
 ## Examples
 
 ### Agent Harness Example
@@ -2046,10 +2065,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 114
+- **Total Modules**: 115
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 13
+- **Workflows**: 14
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~6,576,756
+- **Total Character Count**: ~6,613,710

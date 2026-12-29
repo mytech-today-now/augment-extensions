@@ -1,0 +1,67 @@
+{
+  "name": "tool-calling",
+  "version": "1.0.0",
+  "displayName": "Tool Calling Workflow",
+  "description": "Project-agnostic guidance for safe AI agent tool calling: contracts, trusted validation and authorization, bounded execution, recovery, privacy-aware observability, and evaluation.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 36954,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with: augx link workflows/tool-calling",
+      "Read rules/00-index.md before registering or invoking agent tools",
+      "Apply the consuming system's current authorization policy, resource limits, and provider documentation"
+    ]
+  },
+  "tags": [
+    "tool calling",
+    "function calling",
+    "agent tools",
+    "tool contracts",
+    "argument validation",
+    "authorization",
+    "least privilege",
+    "tool execution",
+    "idempotency",
+    "error handling",
+    "observability",
+    "prompt injection",
+    "security testing",
+    "model-agnostic",
+    "provider-agnostic"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/local-lookup.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-contracts-and-selection.md",
+    "rules/02-validation-and-authorization.md",
+    "rules/03-execution-and-control-flow.md",
+    "rules/04-errors-and-recovery.md",
+    "rules/05-observability-and-privacy.md",
+    "rules/06-testing-and-evaluation.md",
+    "sources.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/local-lookup.md",
+    "rules/00-index.md",
+    "rules/01-contracts-and-selection.md",
+    "rules/02-validation-and-authorization.md",
+    "rules/03-execution-and-control-flow.md",
+    "rules/04-errors-and-recovery.md",
+    "rules/05-observability-and-privacy.md",
+    "rules/06-testing-and-evaluation.md",
+    "sources.md"
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-28",
+  "lastUpdated": "2026-12-29T05:24:55.388Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -13013,6 +13013,55 @@
         "augment-extensions/workflows/agent-memory/templates/memory-entry.md"
       ],
       "dependencies": []
+    },
+    "bd-n3pa": {
+      "title": "Add canonical tool-calling workflow module and generic GUI integration proof",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/tool-calling/examples/local-lookup.md",
+        "augment-extensions/workflows/tool-calling/examples/README.md",
+        "augment-extensions/workflows/tool-calling/module.json",
+        "augment-extensions/workflows/tool-calling/README.md",
+        "augment-extensions/workflows/tool-calling/rules/00-index.md",
+        "augment-extensions/workflows/tool-calling/rules/01-contracts-and-selection.md",
+        "augment-extensions/workflows/tool-calling/rules/02-validation-and-authorization.md",
+        "augment-extensions/workflows/tool-calling/rules/03-execution-and-control-flow.md",
+        "augment-extensions/workflows/tool-calling/rules/04-errors-and-recovery.md",
+        "augment-extensions/workflows/tool-calling/rules/05-observability-and-privacy.md",
+        "augment-extensions/workflows/tool-calling/rules/06-testing-and-evaluation.md",
+        "augment-extensions/workflows/tool-calling/sources.md",
+        "cli/src/commands/__tests__/tool-calling-module.integration.test.ts",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "cli/MODULES.md",
+        "modules.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "bd-ol49": {
+      "title": "Investigate offline GUI package verifier failure for Unicode project fixture",
+      "status": "open",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -15301,7 +15350,8 @@
         "bd-h24r",
         "bd-syz2",
         "bd-we7n",
-        "bd-ggo3"
+        "bd-ggo3",
+        "bd-n3pa"
       ],
       "governedBy": [
         "terminal-manager",
@@ -15345,23 +15395,15 @@
         "coding-standards/flask",
         "add-jenkins-coding-standards",
         "add-rails-coding-standards",
-        "domain-rules/docker",
-        "domain-rules/kubernetes",
         "domain-rules/supabase",
+        "coding-standards/appium",
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
-        "examples/agent-harness",
-        "examples/mcp-server",
-        "workflows/token-budget",
-        "workflows/prompt-engineering",
-        "workflows/ai-content-pipeline",
-        "examples/agent-loop-demo"
+        "workflows/ai-content-pipeline"
       ],
       "rulesApplied": [
-        "module-development.md",
-        "character-count-management.md",
         "no-em-dash.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "tests/decision-bridge.test.ts": {
@@ -16461,7 +16503,9 @@
         "bd-h24r",
         "bd-syz2",
         "bd-we7n",
-        "bd-ggo3"
+        "bd-ggo3",
+        "bd-n3pa",
+        "bd-ol49"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16558,17 +16602,13 @@
         "add-jenkins-coding-standards",
         "add-rails-coding-standards",
         "domain-rules/supabase",
+        "coding-standards/appium",
         "coding-standards/react-native-testing-library",
-        "examples/mcp-server",
-        "workflows/token-budget",
-        "workflows/prompt-engineering",
-        "workflows/ai-content-pipeline",
-        "examples/agent-loop-demo"
+        "workflows/openspec",
+        "workflows/ai-content-pipeline"
       ],
       "rulesApplied": [
-        "module-development.md",
         "character-count-management.md",
-        "no-em-dash.md",
         "coordination-system.md"
       ]
     },
@@ -17283,7 +17323,9 @@
         "bd-h24r",
         "bd-syz2",
         "bd-we7n",
-        "bd-ggo3"
+        "bd-ggo3",
+        "bd-n3pa",
+        "bd-ol49"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17372,17 +17414,12 @@
         "add-jenkins-coding-standards",
         "add-rails-coding-standards",
         "domain-rules/supabase",
+        "coding-standards/appium",
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
-        "examples/mcp-server",
-        "workflows/token-budget",
-        "workflows/prompt-engineering",
         "workflows/ai-content-pipeline"
       ],
       "rulesApplied": [
-        "module-development.md",
-        "character-count-management.md",
-        "no-em-dash.md",
         "coordination-system.md"
       ],
       "createdBy": "bd-gvb6"
@@ -17467,7 +17504,8 @@
         "bd-ehyl",
         "bd-h24r",
         "bd-syz2",
-        "bd-ggo3"
+        "bd-ggo3",
+        "bd-n3pa"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -17509,21 +17547,18 @@
         "coding-standards/tensorflow",
         "coding-standards/flask",
         "add-jenkins-coding-standards",
+        "coding-standards/jenkins",
         "add-rails-coding-standards",
         "domain-rules/supabase",
+        "coding-standards/appium",
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
-        "examples/agent-harness",
-        "examples/mcp-server",
-        "workflows/prompt-engineering",
-        "workflows/ai-content-pipeline",
-        "examples/agent-loop-demo"
+        "workflows/ai-content-pipeline"
       ],
       "rulesApplied": [
-        "module-development.md",
-        "character-count-management.md",
+        "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "augment-extensions/visual-design/metadata.json": {
@@ -18329,7 +18364,8 @@
         "bd-h24r",
         "bd-syz2",
         "bd-we7n",
-        "bd-ggo3"
+        "bd-ggo3",
+        "bd-n3pa"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18377,24 +18413,18 @@
         "coding-standards/matlab",
         "coding-standards/flask",
         "add-jenkins-coding-standards",
+        "coding-standards/jenkins",
         "add-rails-coding-standards",
-        "domain-rules/docker",
-        "domain-rules/kubernetes",
         "domain-rules/supabase",
+        "coding-standards/appium",
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
-        "examples/agent-harness",
-        "examples/mcp-server",
-        "workflows/token-budget",
-        "workflows/prompt-engineering",
-        "workflows/ai-content-pipeline",
-        "examples/agent-loop-demo"
+        "workflows/ai-content-pipeline"
       ],
       "rulesApplied": [
-        "module-development.md",
-        "character-count-management.md",
+        "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "cli/MODULES.md": {
@@ -18474,7 +18504,8 @@
         "bd-h24r",
         "bd-syz2",
         "bd-we7n",
-        "bd-ggo3"
+        "bd-ggo3",
+        "bd-n3pa"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -18520,24 +18551,18 @@
         "coding-standards/matlab",
         "coding-standards/flask",
         "add-jenkins-coding-standards",
+        "coding-standards/jenkins",
         "add-rails-coding-standards",
-        "domain-rules/docker",
-        "domain-rules/kubernetes",
         "domain-rules/supabase",
+        "coding-standards/appium",
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
-        "examples/agent-harness",
-        "examples/mcp-server",
-        "workflows/token-budget",
-        "workflows/prompt-engineering",
-        "workflows/ai-content-pipeline",
-        "examples/agent-loop-demo"
+        "workflows/ai-content-pipeline"
       ],
       "rulesApplied": [
-        "module-development.md",
-        "character-count-management.md",
+        "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "augment-extensions/workflows/agent-engineering/examples/contracts.cjs": {
@@ -19057,29 +19082,30 @@
         "bd-9drj",
         "bd-ohys",
         "bd-h24r",
-        "bd-syz2"
+        "bd-syz2",
+        "bd-n3pa"
       ],
       "governedBy": [
+        "terminal-manager",
         "workflows/agent-engineering",
-        "workflows/decision-layer",
-        "coding-standards/rust",
         "automatic-module-context",
+        "coding-standards/rust",
         "coding-standards/aws",
         "coding-standards/azure",
         "coding-standards/cordova",
         "expose-all-coding-standards-in-gui",
-        "terminal-manager",
-        "powershell-coding-standards",
         "coding-standards/angular",
+        "coding-standards/fsharp",
         "coding-standards/dart",
         "coding-standards/r",
+        "coding-standards/assembly",
         "coding-standards/lua",
         "coding-standards/vue",
         "coding-standards/nextjs",
-        "domain-rules/kubernetes",
+        "coding-standards/terraform",
         "coding-standards/graphql",
-        "domain-rules/postgresql",
         "coding-standards/nestjs",
+        "domain-rules/postgresql",
         "domain-rules/redis",
         "domain-rules/seo",
         "coding-standards/lean",
@@ -19088,23 +19114,15 @@
         "coding-standards/svelte",
         "domain-rules/mongodb",
         "coding-standards/haskell",
+        "coding-standards/tensorflow",
         "coding-standards/ansible",
         "coding-standards/matlab",
-        "coding-standards/tensorflow",
         "add-rails-coding-standards",
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
-        "examples/agent-harness",
-        "workflows/token-budget",
-        "workflows/ai-content-pipeline",
-        "examples/agent-loop-demo"
+        "workflows/ai-content-pipeline"
       ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
+      "rulesApplied": []
     },
     "cli/src/commands/skill.ts": {
       "createdBy": "bd-9sta",
@@ -42749,6 +42767,188 @@
         "character-count-management.md",
         "no-em-dash.md",
         "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/tool-calling/examples/local-lookup.md": {
+      "createdBy": "bd-n3pa",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/tool-calling/examples/README.md": {
+      "createdBy": "bd-n3pa",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/tool-calling/module.json": {
+      "createdBy": "bd-n3pa",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "testing/functional-tests",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "character-count-management.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/tool-calling/README.md": {
+      "createdBy": "bd-n3pa",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/tool-calling/rules/00-index.md": {
+      "createdBy": "bd-n3pa",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/tool-calling/rules/01-contracts-and-selection.md": {
+      "createdBy": "bd-n3pa",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/tool-calling/rules/02-validation-and-authorization.md": {
+      "createdBy": "bd-n3pa",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/tool-calling/rules/03-execution-and-control-flow.md": {
+      "createdBy": "bd-n3pa",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/tool-calling/rules/04-errors-and-recovery.md": {
+      "createdBy": "bd-n3pa",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/tool-calling/rules/05-observability-and-privacy.md": {
+      "createdBy": "bd-n3pa",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/tool-calling/rules/06-testing-and-evaluation.md": {
+      "createdBy": "bd-n3pa",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/tool-calling/sources.md": {
+      "createdBy": "bd-n3pa",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "cli/src/commands/__tests__/tool-calling-module.integration.test.ts": {
+      "createdBy": "bd-n3pa",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
       ]
     }
   }

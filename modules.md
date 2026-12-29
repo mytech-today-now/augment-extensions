@@ -1573,6 +1573,18 @@ augx link domain-rules/wordpress-plugin
 
 ## Workflows
 
+### ADR Support Module
+- **Module**: `workflows/adr-support`
+- **Version**: 1.0.0
+- **Character Count**: ~166,894
+- **Description**: Automatic Architecture Decision Record management with decision detection, lifecycle tracking, templates, and integration with OpenSpec and Beads workflows.
+- **Contents**: Decision detection, creation, lifecycle tracking, validation, superseding, conflict detection, and workflow integrations.
+
+**Usage**:
+```bash
+augx link workflows/adr-support
+```
+
 ### Cross-Platform Distribution Workflow
 - **Module**: `workflows/cross-platform`
 - **Version**: 1.0.0
@@ -1584,6 +1596,18 @@ augx link domain-rules/wordpress-plugin
 ```bash
 augx link workflows/cross-platform
 augx show workflows/cross-platform README.md
+```
+
+### Database Design and Development Workflow
+- **Module**: `workflows/database`
+- **Version**: 1.0.0
+- **Character Count**: ~126,548
+- **Description**: Comprehensive workflow for database design, schema development, migration management, optimization, and testing across relational, NoSQL, vector, and flat databases.
+- **Contents**: Database selection, schema design, migrations, implementation, testing, optimization, and maintenance.
+
+**Usage**:
+```bash
+augx link workflows/database
 ```
 
 ### Decision Layer Workflow
@@ -1631,6 +1655,21 @@ augx link workflows/local-ai-stack
 **Usage**:
 ```bash
 augx link workflows/agent-engineering
+```
+
+### Agent Memory Workflow
+- **Module**: `workflows/agent-memory`
+- **Version**: 1.0.0
+- **Character Count**: ~20,574
+- **Description**: Project-agnostic guidance for durable agent memory: what to store, how to retrieve and verify it, and when to update, summarize, expire, or forget it.
+- **Contents**: Five rules for memory boundaries, provenance, retrieval, compaction, retention, and forgetting; an illustrative template and two fictional examples.
+- **Boundaries**: Static guidance only. It does not define a storage API, universal retention period, provider behavior, or deletion guarantee.
+
+**Usage**:
+```bash
+augx search "agent memory"
+augx show workflows/agent-memory README.md
+augx link workflows/agent-memory
 ```
 
 ### Agent Self-Critique Workflow
@@ -1750,6 +1789,18 @@ augx link workflows/security-review
 augx search "token budgeting"
 augx show workflows/token-budget README.md
 augx link workflows/token-budget
+```
+
+### WordPress Plugin Development Workflow
+- **Module**: `workflows/wordpress-plugin`
+- **Version**: 1.2.0
+- **Character Count**: ~287,482
+- **Description**: Complete workflows for WordPress plugin development including scaffolding, development, testing, and WordPress.org submission, with OpenSpec and Beads integration.
+- **Contents**: Plugin scaffolding, development, testing, submission, and task templates.
+
+**Usage**:
+```bash
+augx link workflows/wordpress-plugin
 ```
 
 ## Examples
@@ -1963,11 +2014,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 112
+- **Total Modules**: 114
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 14
+- **Workflows**: 16
 - **Examples**: 7
 - **Total Skills**: 4
-- **Total Character Count**: ~6,535,440
+- **Total Character Count**: ~6,576,756

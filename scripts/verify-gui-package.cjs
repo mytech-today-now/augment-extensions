@@ -60,6 +60,8 @@ const tokenBudgetId = 'workflows/token-budget';
 expected.push(tokenBudgetId);
 const promptEngineeringId = 'workflows/prompt-engineering';
 expected.push(promptEngineeringId);
+const agentMemoryId = 'workflows/agent-memory';
+expected.push(agentMemoryId);
 const releasePipelineId = 'workflows/release-pipeline';
 expected.push(releasePipelineId);
 const beadsId = 'workflows/beads';
@@ -2004,6 +2006,87 @@ async function verify(consumer, packageRoot) {
     assert.deepStrictEqual(JSON.parse(fs.readFileSync(promptEngineeringConfig, 'utf8')), promptEngineeringProjectState);
     assert.strictEqual(fs.readFileSync(promptEngineeringHandwritten, 'utf8'), '# Keep this file\n');
     assert.deepStrictEqual(read(), promptEngineeringConsumerBefore, 'Prompt-engineering unlink changed the shared consumer config');
+    assertDependenciesUnchanged();
+  });
+  const packagedAgentMemory = discoverModules().find(module => module.fullName === agentMemoryId);
+  check('installed agent-memory manifest, exact inventory, static assets, and validation survive packaging', () => {
+    assert(packagedAgentMemory, 'Packaged agent-memory workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === agentMemoryId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedAgentMemory.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'agent-memory');
+    assert.strictEqual(manifest.displayName, 'Agent Memory Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedAgentMemory.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedAgentMemory), manifest.guiAssets.slice().sort());
+    assert(!manifest.guiAssets.includes('module.json'), 'GUI assets must not expose module metadata as guidance');
+    assert(manifest.guiAssets.every(asset => asset.endsWith('.md')), 'Agent Memory GUI assets must be static Markdown');
+    assert.strictEqual(calculateModuleCharacterCount(packagedAgentMemory.path), manifest.augment.characterCount);
+    assert(command(['validate', agentMemoryId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === agentMemoryId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedAgentMemory.path, asset), 'utf8');
+      assert(command(['show', agentMemoryId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged agent-memory asset was not readable: ' + asset);
+    }
+    for (const query of [agentMemoryId, 'Agent Memory Workflow', 'persistent memory', 'memory lifecycle', 'prompt injection']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + agentMemoryId), 'Packaged agent-memory search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + agentMemoryId).length - 1, 1,
+        'Packaged agent-memory search returned a duplicate for ' + query);
+    }
+  });
+  const agentMemoryManifest = JSON.parse(fs.readFileSync(path.join(packagedAgentMemory.path, 'module.json'), 'utf8'));
+  const agentMemoryProject = path.join(consumer, 'agent-memory fixture');
+  const agentMemoryConfig = path.join(agentMemoryProject, '.augment', 'extensions.json');
+  const agentMemoryHandwritten = path.join(agentMemoryProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(agentMemoryHandwritten), { recursive: true });
+  const agentMemoryProjectState = {
+    version: 'fixture',
+    modules: [{ name: pythonId, version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true },
+    custom: { source: 'agent-memory fixture' }
+  };
+  fs.writeFileSync(agentMemoryConfig, JSON.stringify(agentMemoryProjectState));
+  fs.writeFileSync(agentMemoryHandwritten, '# Keep this file\n');
+  const agentMemoryAssets = getGuiModuleAssets(packagedAgentMemory);
+  const agentMemoryOriginalDirectory = process.cwd();
+  const agentMemoryLogStart = logs.length;
+  try {
+    process.chdir(agentMemoryProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'agent memory' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: agentMemoryId }, ...agentMemoryAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [agentMemoryId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const actionQuestion = questions.find(question => question.name === 'action');
+      if (actionQuestion) assert(actionQuestion.choices.some(choice => choice.value === 'link-workflows'));
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === agentMemoryId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of agentMemoryAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) assert(selectionQuestion.choices.some(choice => choice.value === agentMemoryId));
+    });
+  } finally {
+    process.chdir(agentMemoryOriginalDirectory);
+  }
+  check('installed agent-memory GUI searches and browses every asset, links and unlinks, and preserves user files', () => {
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(agentMemoryConfig, 'utf8')), agentMemoryProjectState);
+    assert.strictEqual(fs.readFileSync(agentMemoryHandwritten, 'utf8'), '# Keep this file\n');
+    const output = logs.slice(agentMemoryLogStart).join('\n');
+    assert(output.includes('ID: ' + agentMemoryId));
+    assert(output.includes('Purpose: ' + agentMemoryManifest.description));
+    for (const asset of agentMemoryAssets) {
+      const content = fs.readFileSync(path.join(packagedAgentMemory.path, asset), 'utf8');
+      const snippet = content.split(/\r?\n/).find(line => line.trim())?.trim();
+      assert(snippet && output.includes(snippet.slice(0, 80)),
+        'Installed GUI did not display agent-memory asset ' + asset + ' as static text');
+    }
     assertDependenciesUnchanged();
   });
   const packagedReleasePipeline = discoverModules().find(module => module.fullName === releasePipelineId);

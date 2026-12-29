@@ -1709,6 +1709,23 @@ augx link visual-design
 augx link workflows/agent-engineering
 ```
 
+### Agent Memory Workflow
+- **Module**: `workflows/agent-memory`
+- **Version**: 1.0.0
+- **Character Count**: ~20,574
+- **Description**: Project-agnostic guidance for durable agent memory: what to store, how to retrieve and verify it, and when to update, summarize, expire, or forget it.
+- **Contents**:
+  - 01 purpose and boundaries
+  - 02 records and provenance
+  - 03 retrieval and conflicts
+  - 04 summarization and compaction
+  - 05 retention and forgetting
+
+**Usage**:
+```bash
+augx link workflows/agent-memory
+```
+
 ### Agent Self-Critique Workflow
 - **Module**: `workflows/agent-self-critique`
 - **Version**: 1.0.0
@@ -2029,10 +2046,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 113
+- **Total Modules**: 114
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 12
+- **Workflows**: 13
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~6,556,182
+- **Total Character Count**: ~6,576,756

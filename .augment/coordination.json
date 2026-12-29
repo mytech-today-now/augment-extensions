@@ -12981,6 +12981,38 @@
         ".augment/coordination.json"
       ],
       "dependencies": []
+    },
+    "bd-ggo3": {
+      "title": "Add agent-memory workflow module and verify Augx integration",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "cli/src/commands/__tests__/agent-memory-module.integration.test.ts",
+        "augment-extensions/workflows/agent-memory/README.md",
+        "augment-extensions/workflows/agent-memory/examples/README.md",
+        "augment-extensions/workflows/agent-memory/examples/compacted-handoff.md",
+        "augment-extensions/workflows/agent-memory/examples/fictional-memory-entry.md",
+        "augment-extensions/workflows/agent-memory/module.json",
+        "augment-extensions/workflows/agent-memory/rules/01-purpose-and-boundaries.md",
+        "augment-extensions/workflows/agent-memory/rules/02-records-and-provenance.md",
+        "augment-extensions/workflows/agent-memory/rules/03-retrieval-and-conflicts.md",
+        "augment-extensions/workflows/agent-memory/rules/04-summarization-and-compaction.md",
+        "augment-extensions/workflows/agent-memory/rules/05-retention-and-forgetting.md",
+        "augment-extensions/workflows/agent-memory/templates/memory-entry.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -15268,7 +15300,8 @@
         "bd-ohys",
         "bd-h24r",
         "bd-syz2",
-        "bd-we7n"
+        "bd-we7n",
+        "bd-ggo3"
       ],
       "governedBy": [
         "terminal-manager",
@@ -16427,7 +16460,8 @@
         "bd-9tfk",
         "bd-h24r",
         "bd-syz2",
-        "bd-we7n"
+        "bd-we7n",
+        "bd-ggo3"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17248,7 +17282,8 @@
         "bd-9tfk",
         "bd-h24r",
         "bd-syz2",
-        "bd-we7n"
+        "bd-we7n",
+        "bd-ggo3"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17431,7 +17466,8 @@
         "bd-u88z",
         "bd-ehyl",
         "bd-h24r",
-        "bd-syz2"
+        "bd-syz2",
+        "bd-ggo3"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -18292,7 +18328,8 @@
         "bd-ohys",
         "bd-h24r",
         "bd-syz2",
-        "bd-we7n"
+        "bd-we7n",
+        "bd-ggo3"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18436,7 +18473,8 @@
         "bd-ohys",
         "bd-h24r",
         "bd-syz2",
-        "bd-we7n"
+        "bd-we7n",
+        "bd-ggo3"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -42579,6 +42617,138 @@
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/__tests__/agent-memory-module.integration.test.ts": {
+      "createdBy": "bd-ggo3",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-memory/README.md": {
+      "createdBy": "bd-ggo3",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-memory/examples/README.md": {
+      "createdBy": "bd-ggo3",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-memory/examples/compacted-handoff.md": {
+      "createdBy": "bd-ggo3",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-memory/examples/fictional-memory-entry.md": {
+      "createdBy": "bd-ggo3",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-memory/module.json": {
+      "createdBy": "bd-ggo3",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-memory/rules/01-purpose-and-boundaries.md": {
+      "createdBy": "bd-ggo3",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-memory/rules/02-records-and-provenance.md": {
+      "createdBy": "bd-ggo3",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-memory/rules/03-retrieval-and-conflicts.md": {
+      "createdBy": "bd-ggo3",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-memory/rules/04-summarization-and-compaction.md": {
+      "createdBy": "bd-ggo3",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-memory/rules/05-retention-and-forgetting.md": {
+      "createdBy": "bd-ggo3",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-memory/templates/memory-entry.md": {
+      "createdBy": "bd-ggo3",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     }
   }

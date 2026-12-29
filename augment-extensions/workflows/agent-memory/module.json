@@ -1,0 +1,60 @@
+{
+  "name": "agent-memory",
+  "version": "1.0.0",
+  "displayName": "Agent Memory Workflow",
+  "description": "Project-agnostic guidance for durable agent memory: what to store, how to retrieve and verify it, and when to update, summarize, expire, or forget it.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 20574,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with: augx link workflows/agent-memory",
+      "Read rules/01-purpose-and-boundaries.md before deciding what to persist",
+      "Adapt the illustrative template to the authorized memory store and its retention controls"
+    ]
+  },
+  "tags": [
+    "agent memory",
+    "long-running agents",
+    "persistent memory",
+    "memory lifecycle",
+    "memory records",
+    "provenance",
+    "context compaction",
+    "prompt injection",
+    "privacy",
+    "model-agnostic"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/compacted-handoff.md",
+    "examples/fictional-memory-entry.md",
+    "module.json",
+    "rules/01-purpose-and-boundaries.md",
+    "rules/02-records-and-provenance.md",
+    "rules/03-retrieval-and-conflicts.md",
+    "rules/04-summarization-and-compaction.md",
+    "rules/05-retention-and-forgetting.md",
+    "templates/memory-entry.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/compacted-handoff.md",
+    "examples/fictional-memory-entry.md",
+    "rules/01-purpose-and-boundaries.md",
+    "rules/02-records-and-provenance.md",
+    "rules/03-retrieval-and-conflicts.md",
+    "rules/04-summarization-and-compaction.md",
+    "rules/05-retention-and-forgetting.md",
+    "templates/memory-entry.md"
+  ]
+}

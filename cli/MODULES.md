@@ -1864,6 +1864,26 @@ augx link workflows/experimentation
 augx link workflows/human-in-the-loop
 ```
 
+### AI Agent Incident Response Workflow
+- **Module**: `workflows/incident-response`
+- **Version**: 1.0.0
+- **Character Count**: ~40,520
+- **Description**: Project-agnostic guidance for containing harmful or incorrect AI agent behavior, assessing impact, preserving evidence, escalating, and recovering safely after an incident.
+- **Contents**:
+  - 00 index
+  - 01 recognize and open
+  - 02 contain activity
+  - 03 impact and evidence
+  - 04 triage and escalation
+  - 05 recovery
+  - 06 communication and records
+  - 07 post incident review
+
+**Usage**:
+```bash
+augx link workflows/incident-response
+```
+
 ### Knowledge Sync Workflow
 - **Module**: `workflows/knowledge-sync`
 - **Version**: 1.0.0
@@ -2160,10 +2180,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 120
+- **Total Modules**: 121
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 19
+- **Workflows**: 20
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~6,761,140
+- **Total Character Count**: ~6,801,660

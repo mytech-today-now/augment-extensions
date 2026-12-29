@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-29T21:00:23.941Z",
+  "lastUpdated": "2026-12-29T23:23:36.621Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -13185,8 +13185,7 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
-    }
-  ,
+    },
     "bd-mknt": {
       "title": "Draft knowledge-sync workflow module implementation prompt",
       "status": "closed",
@@ -13270,6 +13269,40 @@
         "scripts/verify-gui-package.cjs",
         ".beads/issues.jsonl",
         ".augment/coordination.json"
+      ],
+      "dependencies": []
+    },
+    "bd-1g5h": {
+      "title": "Add AI agent incident response workflow module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/incident-response/examples/incident-intake-template.md",
+        "augment-extensions/workflows/incident-response/examples/README.md",
+        "augment-extensions/workflows/incident-response/examples/synthetic-agent-incident.md",
+        "augment-extensions/workflows/incident-response/module.json",
+        "augment-extensions/workflows/incident-response/README.md",
+        "augment-extensions/workflows/incident-response/rules/00-index.md",
+        "augment-extensions/workflows/incident-response/rules/01-recognize-and-open.md",
+        "augment-extensions/workflows/incident-response/rules/02-contain-activity.md",
+        "augment-extensions/workflows/incident-response/rules/03-impact-and-evidence.md",
+        "augment-extensions/workflows/incident-response/rules/04-triage-and-escalation.md",
+        "augment-extensions/workflows/incident-response/rules/05-recovery.md",
+        "augment-extensions/workflows/incident-response/rules/06-communication-and-records.md",
+        "augment-extensions/workflows/incident-response/rules/07-post-incident-review.md",
+        "cli/src/commands/__tests__/incident-response-module.integration.test.ts",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
     }
@@ -15566,7 +15599,8 @@
         "bd-lekd",
         "bd-yyjw",
         "bd-s48b",
-        "bd-3ghi"
+        "bd-3ghi",
+        "bd-1g5h"
       ],
       "governedBy": [
         "terminal-manager",
@@ -15614,14 +15648,12 @@
         "coding-standards/appium",
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
-        "workflows/ai-content-pipeline"
+        "workflows/ai-content-pipeline",
+        "workflows/experimentation"
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "augment-extensions-workflow.md",
-        "module-development.md",
-        "character-count-management.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "tests/decision-bridge.test.ts": {
@@ -16731,7 +16763,8 @@
         "bd-lekd",
         "bd-yyjw",
         "bd-s48b",
-        "bd-3ghi"
+        "bd-3ghi",
+        "bd-1g5h"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16831,13 +16864,12 @@
         "coding-standards/appium",
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
-        "workflows/ai-content-pipeline"
+        "workflows/ai-content-pipeline",
+        "workflows/experimentation"
       ],
       "rulesApplied": [
         "character-count-management.md",
-        "coordination-system.md",
-        "module-development.md",
-        "no-em-dash.md"
+        "coordination-system.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -17558,7 +17590,8 @@
         "bd-lekd",
         "bd-yyjw",
         "bd-s48b",
-        "bd-3ghi"
+        "bd-3ghi",
+        "bd-1g5h"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17650,13 +17683,11 @@
         "coding-standards/appium",
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
-        "workflows/ai-content-pipeline"
+        "workflows/ai-content-pipeline",
+        "workflows/experimentation"
       ],
       "rulesApplied": [
-        "coordination-system.md",
-        "module-development.md",
-        "character-count-management.md",
-        "no-em-dash.md"
+        "coordination-system.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -17746,7 +17777,8 @@
         "bd-lekd",
         "bd-yyjw",
         "bd-s48b",
-        "bd-3ghi"
+        "bd-3ghi",
+        "bd-1g5h"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -17794,15 +17826,13 @@
         "coding-standards/appium",
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
-        "workflows/ai-content-pipeline"
+        "workflows/ai-content-pipeline",
+        "workflows/experimentation"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md",
-        "module-development.md",
-        "character-count-management.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "augment-extensions/visual-design/metadata.json": {
@@ -18614,7 +18644,8 @@
         "bd-lekd",
         "bd-yyjw",
         "bd-s48b",
-        "bd-3ghi"
+        "bd-3ghi",
+        "bd-1g5h"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18668,15 +18699,13 @@
         "coding-standards/appium",
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
-        "workflows/ai-content-pipeline"
+        "workflows/ai-content-pipeline",
+        "workflows/experimentation"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md",
-        "module-development.md",
-        "character-count-management.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "cli/MODULES.md": {
@@ -18762,7 +18791,8 @@
         "bd-lekd",
         "bd-yyjw",
         "bd-s48b",
-        "bd-3ghi"
+        "bd-3ghi",
+        "bd-1g5h"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -18814,15 +18844,13 @@
         "coding-standards/appium",
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
-        "workflows/ai-content-pipeline"
+        "workflows/ai-content-pipeline",
+        "workflows/experimentation"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md",
-        "module-development.md",
-        "character-count-management.md",
-        "coordination-system.md"
+        "augment-extensions-workflow.md"
       ]
     },
     "augment-extensions/workflows/agent-engineering/examples/contracts.cjs": {
@@ -43608,8 +43636,7 @@
         "no-em-dash.md",
         "coordination-system.md"
       ]
-    }
-  ,
+    },
     "ai-prompts/knowledge-sync.md": {
       "createdBy": "bd-mknt",
       "modifiedBy": [],
@@ -43794,7 +43821,9 @@
     },
     "augment-extensions/workflows/experimentation/module.json": {
       "createdBy": "bd-3ghi",
-      "modifiedBy": ["bd-3ghi"],
+      "modifiedBy": [
+        "bd-3ghi"
+      ],
       "governedBy": [
         "workflows/experimentation"
       ],
@@ -43859,7 +43888,9 @@
     },
     "augment-extensions/workflows/experimentation/rules/04-outcomes-review-and-uncertainty.md": {
       "createdBy": "bd-3ghi",
-      "modifiedBy": ["bd-3ghi"],
+      "modifiedBy": [
+        "bd-3ghi"
+      ],
       "governedBy": [
         "workflows/experimentation"
       ],
@@ -43898,7 +43929,9 @@
     },
     "tests/experimentation-module.test.ts": {
       "createdBy": "bd-3ghi",
-      "modifiedBy": ["bd-3ghi"],
+      "modifiedBy": [
+        "bd-3ghi"
+      ],
       "governedBy": [
         "workflows/experimentation"
       ],
@@ -43937,7 +43970,9 @@
     },
     "openspec/changes/archive/2026-12-29-add-experimentation-workflow/tasks.md": {
       "createdBy": "bd-3ghi",
-      "modifiedBy": ["bd-3ghi"],
+      "modifiedBy": [
+        "bd-3ghi"
+      ],
       "governedBy": [
         "workflows/experimentation"
       ],
@@ -43972,6 +44007,202 @@
         "character-count-management.md",
         "no-em-dash.md",
         "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/incident-response/examples/incident-intake-template.md": {
+      "createdBy": "bd-1g5h",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/incident-response/examples/README.md": {
+      "createdBy": "bd-1g5h",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/incident-response/examples/synthetic-agent-incident.md": {
+      "createdBy": "bd-1g5h",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/incident-response/module.json": {
+      "createdBy": "bd-1g5h",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "testing/functional-tests",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "character-count-management.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/incident-response/README.md": {
+      "createdBy": "bd-1g5h",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/incident-response/rules/00-index.md": {
+      "createdBy": "bd-1g5h",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/incident-response/rules/01-recognize-and-open.md": {
+      "createdBy": "bd-1g5h",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/incident-response/rules/02-contain-activity.md": {
+      "createdBy": "bd-1g5h",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/incident-response/rules/03-impact-and-evidence.md": {
+      "createdBy": "bd-1g5h",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/incident-response/rules/04-triage-and-escalation.md": {
+      "createdBy": "bd-1g5h",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/incident-response/rules/05-recovery.md": {
+      "createdBy": "bd-1g5h",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/incident-response/rules/06-communication-and-records.md": {
+      "createdBy": "bd-1g5h",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/incident-response/rules/07-post-incident-review.md": {
+      "createdBy": "bd-1g5h",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "cli/src/commands/__tests__/incident-response-module.integration.test.ts": {
+      "createdBy": "bd-1g5h",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "add-jenkins-coding-standards"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
       ]
     }
   }

@@ -1089,7 +1089,7 @@ Collections bundle multiple related modules together for easier installation.
   - `coding-standards/html` (v1.0.0) - HTML standards
   - `coding-standards/css` (v1.0.0) - CSS standards
   - `coding-standards/js` (v1.0.0) - JavaScript standards
-- **Total Character Count**: ~5888159
+- **Total Character Count**: ~6,801,660
 - **Backward Compatibility**: Replaces the deprecated `coding-standards/html-css-js` module
 
 **Usage**:
@@ -1716,6 +1716,21 @@ augx show workflows/ai-content-pipeline README.md
 augx link workflows/ai-content-pipeline
 ```
 
+### AI Agent Incident Response Workflow
+- **Module**: `workflows/incident-response`
+- **Version**: 1.0.0
+- **Character Count**: ~40,520
+- **Description**: Project-agnostic response guidance for harmful or incorrect agent output, suspected disclosure, unauthorized activity, impact assessment, evidence handling, escalation, scoped recovery, and post-incident review.
+- **Contents**: Eight sequenced incident response rules, an intake and action record template, and a fabricated synthetic incident example.
+- **Boundaries**: Static guidance only. It does not monitor agents, stop processes, revoke access, perform rollbacks, notify people, or execute commands. Local controls, authority, policies, and external obligations remain with the consuming project and its authorized people.
+
+**Usage**:
+```bash
+augx search "AI agent incident response"
+augx show workflows/incident-response README.md
+augx link workflows/incident-response
+```
+
 ### Experimentation Workflow
 - **Module**: `workflows/experimentation`
 - **Version**: 1.0.0
@@ -2104,11 +2119,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 120
+- **Total Modules**: 121
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 22
+- **Workflows**: 23
 - **Examples**: 7
 - **Total Skills**: 4
-- **Total Character Count**: ~6,761,140
+- **Total Character Count**: ~6,801,708

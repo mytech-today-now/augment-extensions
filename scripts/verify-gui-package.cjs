@@ -84,6 +84,8 @@ const localAiStackId = 'workflows/local-ai-stack';
 expected.push(localAiStackId);
 const costControlId = 'workflows/cost-control';
 expected.push(costControlId);
+const incidentResponseId = 'workflows/incident-response';
+expected.push(incidentResponseId);
 const humanInLoopId = 'workflows/human-in-the-loop';
 expected.push(humanInLoopId);
 const mcpServerId = 'examples/mcp-server';
@@ -5397,6 +5399,134 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display AI content pipeline asset ' + asset);
+    }
+  });
+  const packagedIncidentResponse = discoverModules().find(module => module.fullName === incidentResponseId);
+  check('installed incident-response workflow metadata, inventory, assets, search, and validation survive packaging', () => {
+    assert(packagedIncidentResponse, 'Packaged incident-response workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === incidentResponseId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedIncidentResponse.path, 'module.json'), 'utf8'));
+    const metadata = packagedIncidentResponse.metadata;
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'incident-response');
+    assert.strictEqual(manifest.displayName, 'AI Agent Incident Response Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(metadata.dependencies, []);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedIncidentResponse.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedIncidentResponse), manifest.guiAssets.slice().sort());
+    assert(!manifest.guiAssets.includes('module.json'), 'Incident-response GUI assets exposed module metadata');
+    assert(manifest.guiAssets.every(asset => asset.endsWith('.md')), 'Incident-response GUI assets must be static Markdown');
+    assert.strictEqual(calculateModuleCharacterCount(packagedIncidentResponse.path), manifest.augment.characterCount);
+    assert.strictEqual(metadata.augment.characterCount, manifest.augment.characterCount);
+    assert(command(['validate', incidentResponseId]).stdout.includes('Character count matches declaration'));
+    const guiMatches = filterModulesForGui(discoverModules()).filter(module => module.fullName === incidentResponseId);
+    assert.strictEqual(guiMatches.length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedIncidentResponse.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged incident-response asset was empty: ' + asset);
+      assert(command(['show', incidentResponseId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged incident-response asset was not readable: ' + asset);
+    }
+    for (const query of [incidentResponseId, manifest.displayName, 'agent failure', 'containment', 'postmortem']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + incidentResponseId), 'Packaged incident-response search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + incidentResponseId).length - 1, 1,
+        'Packaged incident-response search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedIncidentResponse, query), 'Generic module search did not match ' + query);
+    }
+    const malformed = { ...packagedIncidentResponse, metadata: { ...metadata, guiAssets: 'README.md' } };
+    assert.strictEqual(filterModulesForGui([malformed]).length, 0, 'Malformed incident-response assets remained browseable');
+    const outsideAssets = {
+      ...packagedIncidentResponse,
+      metadata: {
+        ...metadata,
+        files: [...manifest.files, '../README.md', 'rules/missing.md'],
+        guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md', 'not-listed.md']
+      }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(outsideAssets), manifest.guiAssets.slice().sort());
+  });
+  const incidentResponseProject = path.join(consumer, 'incident-response fixture');
+  const incidentResponseConfig = path.join(incidentResponseProject, '.augment', 'extensions.json');
+  const incidentResponseHandwritten = path.join(incidentResponseProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(incidentResponseHandwritten), { recursive: true });
+  const incidentResponseProjectState = {
+    version: 'fixture',
+    modules: [{ name: 'coding-standards/python', version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true },
+    custom: { source: 'fixture' }
+  };
+  fs.writeFileSync(incidentResponseConfig, JSON.stringify(incidentResponseProjectState));
+  fs.writeFileSync(incidentResponseHandwritten, '# Keep this file\n');
+  const incidentResponseLink = cp.spawnSync(process.execPath, [cli, 'link', incidentResponseId], {
+    cwd: incidentResponseProject, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000
+  });
+  assert.strictEqual(incidentResponseLink.status, 0,
+    'Installed incident-response CLI link failed: ' + incidentResponseLink.stderr);
+  assert(JSON.parse(fs.readFileSync(incidentResponseConfig, 'utf8')).modules.some(module => module.name === incidentResponseId),
+    'Installed incident-response CLI did not link the workflow');
+  const incidentResponseUnlink = cp.spawnSync(process.execPath, [cli, 'unlink', incidentResponseId], {
+    cwd: incidentResponseProject, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000
+  });
+  assert.strictEqual(incidentResponseUnlink.status, 0,
+    'Installed incident-response CLI unlink failed: ' + incidentResponseUnlink.stderr);
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(incidentResponseConfig, 'utf8')), incidentResponseProjectState,
+    'Installed incident-response CLI lifecycle changed unrelated project configuration');
+  assert.strictEqual(fs.readFileSync(incidentResponseHandwritten, 'utf8'), '# Keep this file\n');
+  const incidentResponseAssets = getGuiModuleAssets(packagedIncidentResponse);
+  let incidentResponseSelectionCount = 0;
+  const incidentResponseLogStart = logs.length;
+  const incidentResponseOriginalDirectory = process.cwd();
+  try {
+    process.chdir(incidentResponseProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'postmortem' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: incidentResponseId }, ...incidentResponseAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [incidentResponseId] }, { confirm: false },
+      { asset: 'manage' }, { selectedModules: [incidentResponseId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === incidentResponseId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of incidentResponseAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        incidentResponseSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === incidentResponseId));
+        const state = JSON.parse(fs.readFileSync(incidentResponseConfig, 'utf8'));
+        const expectedLinkedState = [false, false, true][incidentResponseSelectionCount - 1];
+        assert.strictEqual(
+          state.modules.some(module => module.name === incidentResponseId),
+          expectedLinkedState
+        );
+      }
+    });
+  } finally {
+    process.chdir(incidentResponseOriginalDirectory);
+  }
+  check('installed incident-response GUI searches, browses every asset, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(incidentResponseLogStart).join('\n');
+    assert.strictEqual(incidentResponseSelectionCount, 3);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(incidentResponseConfig, 'utf8')), incidentResponseProjectState);
+    assert.strictEqual(fs.readFileSync(incidentResponseHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + incidentResponseId));
+    assert(output.includes('Purpose: ' + packagedIncidentResponse.metadata.description));
+    assert(output.includes('Linked version: (not linked)'));
+    assert(output.includes('Linked version: 1.0.0'));
+    for (const asset of incidentResponseAssets) {
+      const content = fs.readFileSync(path.join(packagedIncidentResponse.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display incident-response asset ' + asset);
     }
   });
   const packagedAgentSelfCritique = discoverModules().find(module => module.fullName === agentSelfCritiqueId);

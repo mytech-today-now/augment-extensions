@@ -1,0 +1,61 @@
+{
+  "name": "knowledge-sync",
+  "version": "1.0.0",
+  "displayName": "Knowledge Sync Workflow",
+  "description": "Project-agnostic guidance to map, reconcile, and maintain documentation, decision records, knowledge bases, and linked Augment modules after meaningful changes.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "knowledge-sync",
+    "documentation-workflow",
+    "documentation synchronization",
+    "knowledge management",
+    "change impact",
+    "source of truth",
+    "decision records",
+    "decision-records",
+    "knowledge-base",
+    "augx-modules",
+    "project-agnostic"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 34268,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/knowledge-sync.",
+      "Read the rules for source mapping, reconciliation, and change review before updating project records.",
+      "Follow the consuming project's own authority, privacy, and approval rules."
+    ]
+  },
+  "files": [
+    "README.md",
+    "examples/knowledge-change-review.md",
+    "module.json",
+    "rules/01-knowledge-map.md",
+    "rules/02-change-impact.md",
+    "rules/03-reconcile-facts.md",
+    "rules/04-decision-history.md",
+    "rules/05-update-project-knowledge.md",
+    "rules/06-review-linked-modules.md",
+    "rules/07-validate-and-close.md",
+    "templates/synchronization-record.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/knowledge-change-review.md",
+    "rules/01-knowledge-map.md",
+    "rules/02-change-impact.md",
+    "rules/03-reconcile-facts.md",
+    "rules/04-decision-history.md",
+    "rules/05-update-project-knowledge.md",
+    "rules/06-review-linked-modules.md",
+    "rules/07-validate-and-close.md",
+    "templates/synchronization-record.md"
+  ]
+}

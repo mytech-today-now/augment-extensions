@@ -74,6 +74,8 @@ const aiContentPipelineId = 'workflows/ai-content-pipeline';
 expected.push(aiContentPipelineId);
 const agentSelfCritiqueId = 'workflows/agent-self-critique';
 expected.push(agentSelfCritiqueId);
+const knowledgeSyncId = 'workflows/knowledge-sync';
+expected.push(knowledgeSyncId);
 const localAiStackId = 'workflows/local-ai-stack';
 expected.push(localAiStackId);
 const costControlId = 'workflows/cost-control';
@@ -5512,6 +5514,112 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display agent self-critique asset ' + asset);
+    }
+  });
+  const packagedKnowledgeSync = discoverModules().find(module => module.fullName === knowledgeSyncId);
+  check('installed knowledge-sync inventory, assets, searches, show, and validation survive packaging', () => {
+    assert(packagedKnowledgeSync, 'Packaged knowledge-sync workflow was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedKnowledgeSync.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'knowledge-sync');
+    assert.strictEqual(manifest.displayName, 'Knowledge Sync Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedKnowledgeSync.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedKnowledgeSync), manifest.guiAssets.slice().sort());
+    assert(!manifest.guiAssets.includes('module.json'), 'GUI assets must not expose module metadata as guidance');
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)), 'Every GUI asset must be declared in the file inventory');
+    assert.strictEqual(calculateModuleCharacterCount(packagedKnowledgeSync.path), manifest.augment.characterCount);
+    assert(command(['validate', knowledgeSyncId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === knowledgeSyncId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedKnowledgeSync.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged knowledge-sync asset was empty: ' + asset);
+      assert(command(['show', knowledgeSyncId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged knowledge-sync asset was not readable: ' + asset);
+    }
+    for (const query of [knowledgeSyncId, 'knowledge management', 'change impact', 'decision records']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + knowledgeSyncId), 'Packaged knowledge-sync search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + knowledgeSyncId).length - 1, 1,
+        'Packaged knowledge-sync search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedKnowledgeSync, query), 'Generic module search did not match ' + query);
+    }
+    const unsafeAssets = {
+      ...packagedKnowledgeSync,
+      metadata: {
+        ...packagedKnowledgeSync.metadata,
+        guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md', 'not-listed.md']
+      }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(unsafeAssets), manifest.guiAssets.slice().sort());
+  });
+  const knowledgeSyncManifest = JSON.parse(fs.readFileSync(
+    path.join(packagedKnowledgeSync.path, 'module.json'), 'utf8'
+  ));
+  const knowledgeSyncProject = path.join(consumer, 'knowledge-sync fixture');
+  const knowledgeSyncConfig = path.join(knowledgeSyncProject, '.augment', 'extensions.json');
+  const knowledgeSyncHandwritten = path.join(knowledgeSyncProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(knowledgeSyncHandwritten), { recursive: true });
+  const knowledgeSyncProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'knowledge-sync fixture' }
+  };
+  fs.writeFileSync(knowledgeSyncConfig, JSON.stringify(knowledgeSyncProjectState));
+  fs.writeFileSync(knowledgeSyncHandwritten, '# Keep this file\n');
+  let knowledgeSyncSelectionCount = 0;
+  const knowledgeSyncLogStart = logs.length;
+  const knowledgeSyncOriginalDirectory = process.cwd();
+  try {
+    process.chdir(knowledgeSyncProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'knowledge management' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: knowledgeSyncId },
+      ...knowledgeSyncManifest.guiAssets.map(asset => ({ asset })),
+      { asset: 'back' },
+      { action: 'link-workflows' }, { selectedModules: [knowledgeSyncId, tokenBudgetId] }, { confirm: false },
+      { action: 'link-workflows' }, { selectedModules: [knowledgeSyncId, tokenBudgetId] }, { confirm: true },
+      { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
+      { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === knowledgeSyncId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of knowledgeSyncManifest.guiAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        knowledgeSyncSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === knowledgeSyncId));
+        const state = JSON.parse(fs.readFileSync(knowledgeSyncConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === knowledgeSyncId),
+          knowledgeSyncSelectionCount === 3
+        );
+      }
+    });
+  } finally {
+    process.chdir(knowledgeSyncOriginalDirectory);
+  }
+  check('installed knowledge-sync GUI searches, browses every asset, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(knowledgeSyncLogStart).join('\n');
+    assert.strictEqual(knowledgeSyncSelectionCount, 3);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(knowledgeSyncConfig, 'utf8')), knowledgeSyncProjectState);
+    assert.strictEqual(fs.readFileSync(knowledgeSyncHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + knowledgeSyncId));
+    assert(output.includes('Purpose: ' + packagedKnowledgeSync.metadata.description));
+    for (const asset of knowledgeSyncManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedKnowledgeSync.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display knowledge-sync asset ' + asset);
     }
   });
   assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');

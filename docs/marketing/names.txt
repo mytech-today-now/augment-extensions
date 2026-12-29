@@ -51,7 +51,7 @@ Workflows
 adr-support	database
 agent-engineering	openspec
 cross-platform	wordpress-plugin
-database
+database	knowledge-sync
 
 Examples
 design-patterns	rest-api-plugin

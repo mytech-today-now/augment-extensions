@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-29T07:05:44.298Z",
+  "lastUpdated": "2026-12-29T19:14:00.157Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -13128,6 +13128,39 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-s48b": {
+      "title": "Implement knowledge-sync workflow module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/knowledge-sync/module.json",
+        "augment-extensions/workflows/knowledge-sync/README.md",
+        "augment-extensions/workflows/knowledge-sync/examples/knowledge-change-review.md",
+        "augment-extensions/workflows/knowledge-sync/rules/01-knowledge-map.md",
+        "augment-extensions/workflows/knowledge-sync/rules/02-change-impact.md",
+        "augment-extensions/workflows/knowledge-sync/rules/03-reconcile-facts.md",
+        "augment-extensions/workflows/knowledge-sync/rules/04-decision-history.md",
+        "augment-extensions/workflows/knowledge-sync/rules/05-update-project-knowledge.md",
+        "augment-extensions/workflows/knowledge-sync/rules/06-review-linked-modules.md",
+        "augment-extensions/workflows/knowledge-sync/rules/07-validate-and-close.md",
+        "augment-extensions/workflows/knowledge-sync/templates/synchronization-record.md",
+        "cli/src/commands/__tests__/knowledge-sync-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "docs/marketing/names.txt",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -15419,7 +15452,8 @@
         "bd-ggo3",
         "bd-n3pa",
         "bd-o6ld",
-        "bd-lekd"
+        "bd-lekd",
+        "bd-s48b"
       ],
       "governedBy": [
         "terminal-manager",
@@ -15471,7 +15505,10 @@
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "tests/decision-bridge.test.ts": {
@@ -16575,7 +16612,8 @@
         "bd-n3pa",
         "bd-ol49",
         "bd-o6ld",
-        "bd-lekd"
+        "bd-lekd",
+        "bd-s48b"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16679,7 +16717,9 @@
       ],
       "rulesApplied": [
         "character-count-management.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -17397,7 +17437,8 @@
         "bd-n3pa",
         "bd-ol49",
         "bd-o6ld",
-        "bd-lekd"
+        "bd-lekd",
+        "bd-s48b"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17492,7 +17533,10 @@
         "workflows/ai-content-pipeline"
       ],
       "rulesApplied": [
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -17579,7 +17623,8 @@
         "bd-ggo3",
         "bd-n3pa",
         "bd-o6ld",
-        "bd-lekd"
+        "bd-lekd",
+        "bd-s48b"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -17632,7 +17677,10 @@
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/visual-design/metadata.json": {
@@ -18441,7 +18489,8 @@
         "bd-ggo3",
         "bd-n3pa",
         "bd-o6ld",
-        "bd-lekd"
+        "bd-lekd",
+        "bd-s48b"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18500,7 +18549,10 @@
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "cli/MODULES.md": {
@@ -18583,7 +18635,8 @@
         "bd-ggo3",
         "bd-n3pa",
         "bd-o6ld",
-        "bd-lekd"
+        "bd-lekd",
+        "bd-s48b"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -18640,7 +18693,10 @@
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/workflows/agent-engineering/examples/contracts.cjs": {
@@ -40537,7 +40593,8 @@
     "docs/marketing/names.txt": {
       "modifiedBy": [
         "bd-ulqt",
-        "bd-x0wd"
+        "bd-x0wd",
+        "bd-s48b"
       ],
       "governedBy": [
         "workflows/openspec"
@@ -43308,6 +43365,140 @@
     "cli/src/commands/__tests__/cost-control-module.integration.test.ts": {
       "createdBy": "bd-lekd",
       "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/knowledge-sync/module.json": {
+      "createdBy": "bd-s48b",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/knowledge-sync/README.md": {
+      "createdBy": "bd-s48b",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/knowledge-sync/examples/knowledge-change-review.md": {
+      "createdBy": "bd-s48b",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/knowledge-sync/rules/01-knowledge-map.md": {
+      "createdBy": "bd-s48b",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/knowledge-sync/rules/02-change-impact.md": {
+      "createdBy": "bd-s48b",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/knowledge-sync/rules/03-reconcile-facts.md": {
+      "createdBy": "bd-s48b",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/knowledge-sync/rules/04-decision-history.md": {
+      "createdBy": "bd-s48b",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/knowledge-sync/rules/05-update-project-knowledge.md": {
+      "createdBy": "bd-s48b",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/knowledge-sync/rules/06-review-linked-modules.md": {
+      "createdBy": "bd-s48b",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/knowledge-sync/rules/07-validate-and-close.md": {
+      "createdBy": "bd-s48b",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/knowledge-sync/templates/synchronization-record.md": {
+      "createdBy": "bd-s48b",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/knowledge-sync-module.integration.test.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-s48b"
+      ],
       "governedBy": [],
       "rulesApplied": [
         "module-development.md",

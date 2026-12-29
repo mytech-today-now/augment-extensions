@@ -1845,6 +1845,25 @@ augx link workflows/decision-layer
 augx link workflows/human-in-the-loop
 ```
 
+### Knowledge Sync Workflow
+- **Module**: `workflows/knowledge-sync`
+- **Version**: 1.0.0
+- **Character Count**: ~34,268
+- **Description**: Project-agnostic guidance to map, reconcile, and maintain documentation, decision records, knowledge bases, and linked Augment modules after meaningful changes.
+- **Contents**:
+  - 01 knowledge map
+  - 02 change impact
+  - 03 reconcile facts
+  - 04 decision history
+  - 05 update project knowledge
+  - 06 review linked modules
+  - 07 validate and close
+
+**Usage**:
+```bash
+augx link workflows/knowledge-sync
+```
+
 ### Local AI Stack Workflow
 - **Module**: `workflows/local-ai-stack`
 - **Version**: 1.0.0

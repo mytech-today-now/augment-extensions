@@ -1935,6 +1935,25 @@ augx link workflows/openspec
 augx link workflows/prompt-engineering
 ```
 
+### Quality Gates Workflow
+- **Module**: `workflows/quality-gates`
+- **Version**: 1.0.0
+- **Character Count**: ~22,450
+- **Description**: Project-agnostic guidance for selecting, running, recording, and reviewing required lint, test, type, security, and project-rule checks before commit or export.
+- **Contents**:
+  - 01 plan and scope
+  - 02 lint
+  - 03 tests
+  - 04 type checking
+  - 05 security scanning
+  - 06 rule compliance
+  - 07 recording stop and exceptions
+
+**Usage**:
+```bash
+augx link workflows/quality-gates
+```
+
 ### Release Pipeline Workflow
 - **Module**: `workflows/release-pipeline`
 - **Version**: 1.0.0
@@ -2141,10 +2160,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 119
+- **Total Modules**: 120
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 18
+- **Workflows**: 19
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~6,738,690
+- **Total Character Count**: ~6,761,140

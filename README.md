@@ -32,7 +32,7 @@ Four categories cover language and framework standards, domain guidance, repeata
 | --- | ---: | --- |
 | [Coding standards](#coding-standards) | 57 | Practical guidance for languages, frameworks, platforms, and development tools. |
 | [Domain rules and visual design](#domain-rules) | 34 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms. |
-| [Workflows](#workflows) | 20 | Step-by-step processes and integrations for recurring development and team tasks. |
+| [Workflows](#workflows) | 22 | Step-by-step processes and integrations for recurring development and team tasks. |
 | [Examples](#examples) | 7 | Reusable project examples that show how patterns and integrations can fit together. |
 
 Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a plain-text list.
@@ -57,10 +57,10 @@ augx list --linked
 
 Or ask your AI:
 
-`chat
+```chat
 link the all of the 'augx' modules that are appropriate for this repo.
 Then run:"augx export --target all" and "augx context setup --host all"
-`
+```
 
 Then start vibe coding.
 
@@ -737,7 +737,7 @@ Four module categories exist:
 
 - **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Appium, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, React Native Testing Library, Ruby, Rust, MATLAB, Scala, Spring Framework and Spring Boot, SQL, Swift, TensorFlow, Terraform, TypeScript, Vue.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), Docker, Kubernetes, MCP, PostgreSQL, Redis, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
-- **workflows** - process integration for spec-driven development, task tracking, multi-tool distribution, local AI tooling, knowledge management, cost monitoring, experimentation, and human decision gates. Currently shipped: adr-support, agent-engineering, agent-memory, agent-self-critique, ai-content-pipeline, beads, cost-control, cross-platform, database, decision-layer, experimentation, human-in-the-loop, knowledge-sync, local-ai-stack, openspec, prompt-engineering, release-pipeline, security-review, token-budget, tool-calling, wordpress-plugin.
+- **workflows** - process integration for spec-driven development, task tracking, multi-tool distribution, local AI tooling, knowledge management, cost monitoring, experimentation, quality gates, and human decision gates. Currently shipped: adr-support, agent-engineering, agent-memory, agent-self-critique, ai-content-pipeline, beads, cost-control, cross-platform, database, decision-layer, experimentation, human-in-the-loop, knowledge-sync, local-ai-stack, openspec, prompt-engineering, quality-gates, release-pipeline, security-review, token-budget, tool-calling, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: agent-harness, agent-loop-demo, design-patterns, gutenberg-block-plugin, mcp-server, rest-api-plugin, woocommerce-extension.
 
 The [Agent Engineering workflow](augment-extensions/workflows/agent-engineering/README.md) covers scoped agents, harnesses, bounded loops, and dependency graphs with validated contracts and runnable deterministic local examples. Link it with `augx link workflows/agent-engineering` from a checkout or package that contains the module.
@@ -1708,7 +1708,7 @@ augment-extensions/
 
 ## Module Catalog
 
-This inventory covers all 119 module manifests maintained in this repository: 57 coding standards, 34 domain rules, 21 workflow modules, and 7 example modules. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
+This inventory covers all 120 module manifests maintained in this repository: 57 coding standards, 34 domain rules, 22 workflow modules, and 7 example modules. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
 
 <a id="coding-standards"></a>
 ### Coding Standards (57)
@@ -1810,7 +1810,7 @@ This inventory covers all 119 module manifests maintained in this repository: 57
 - [Visual Design System](augment-extensions/visual-design/README.md) (<code>visual-design</code>): Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation. Rule topics: Accessibility, Color, Typography, and Motion Rules; Design Practice Rules; Visual Design Guidance Index; Platform and Layout Guidance.
 
 <a id="workflows"></a>
-### Workflows (21)
+### Workflows (22)
 
 - [ADR Support Module](augment-extensions/workflows/adr-support/README.md) (<code>workflows/adr-support</code>): Automatic Architecture Decision Record (ADR) management with decision detection, lifecycle tracking, templates, and integration with OpenSpec and Beads workflows. Rule topics: ADR Creation Guidelines; Beads Integration Rules; Conflict Detection Rules; Decision Detection Rules; ADR Lifecycle Management; OpenSpec Integration Rules; Template Selection Rules; ADR Validation Rules.
 - [Agent Engineering Workflow](augment-extensions/workflows/agent-engineering/README.md) (<code>workflows/agent-engineering</code>): Create scoped agents, protected harnesses, bounded loops, and durable dependency graphs with validated contracts and deterministic local examples. Rule topics: Responsibilities and Adoption; Agent Creation, Delegation, and Ownership; Contracts, Tools, Evidence, and Trust; Bounded Execution and Recovery; Graphs, Checkpoints, and Effects; Controlled Improvement and Evaluation.
@@ -1828,6 +1828,7 @@ This inventory covers all 119 module manifests maintained in this repository: 57
 - [Local AI Stack Workflow](augment-extensions/workflows/local-ai-stack/README.md) (<code>workflows/local-ai-stack</code>): Project-agnostic guidance for selecting, configuring, maintaining, and safely removing local model tools such as Ollama, Continue.dev, and ComfyUI. Rule topics: Choose a local AI stack; Install and verify tools; Configure and use the stack; Maintain and recover; Troubleshoot; Privacy and host safety.
 - [OpenSpec Workflow](augment-extensions/workflows/openspec/README.md) (<code>workflows/openspec</code>): Spec-driven change planning from a scoped proposal through delta specifications, implementation gates, verification, and closeout. Rule topics: Change lifecycle and decision gates; Proposal and delta specification authoring; Task breakdown, Beads, and coordination; Implementation gates and verification; Closeout and workflow boundaries.
 - [Prompt Engineering Workflow](augment-extensions/workflows/prompt-engineering/README.md) (<code>workflows/prompt-engineering</code>): Project-agnostic guidance for prompt contracts, evaluation and regression, version control, multi-tool rule maintenance, and evidence boundaries. Rule topics: Prompt Contracts; Evaluation and Regression; Prompt Versioning and Change Control; Multi-Tool Rule Sets; Security, Privacy, and Evidence.
+- [Quality Gates Workflow](augment-extensions/workflows/quality-gates/README.md) (<code>workflows/quality-gates</code>): Project-agnostic evidence-based checks for linting, tests, type checking, security scanning, and compliance with project rules before commit or export. Rule topics: Plan and Scope; Lint; Tests; Type Checking; Security Scanning; Rule Compliance; Recording, Stops, and Exceptions.
 - [Release Pipeline Workflow](augment-extensions/workflows/release-pipeline/README.md) (<code>workflows/release-pipeline</code>): Project-agnostic guidance for release readiness, CI gates, SemVer and changelog decisions, artifact verification, Augx exports, approvals, and recovery. Rule topics: Release readiness and CI gates; Versioning and changelog; Build and artifact integrity; Cross-platform exports; Approval and recovery.
 - [Security Review Workflow](augment-extensions/workflows/security-review/README.md) (<code>workflows/security-review</code>): Project-agnostic review guidance for threat modeling, secret-scanning gates, dependency changes, and AI-generated code. Rule topics: Scope and threat modeling; Secret-scanning review; Dependency review; Reviewing AI-generated code.
 - [Token Budget Workflow](augment-extensions/workflows/token-budget/README.md) (<code>workflows/token-budget</code>): Project-agnostic guidance for token-aware planning, usage tracking, context compaction, safe stops, scope reduction, and budget-aware review. Rule topics: Budget-aware planning; Usage tracking; Context compaction; Safe stops and handoffs.

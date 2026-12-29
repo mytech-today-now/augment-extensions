@@ -1,0 +1,62 @@
+{
+  "name": "quality-gates",
+  "version": "1.0.0",
+  "displayName": "Quality Gates Workflow",
+  "description": "Project-agnostic guidance for selecting, running, recording, and reviewing required lint, test, type, security, and project-rule checks before commit or export.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 22450,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/quality-gates.",
+      "Read README.md and the rules that apply to the change.",
+      "Use the consuming repository's own policies and configured checks to select required gates."
+    ]
+  },
+  "tags": [
+    "quality gates",
+    "quality-gate workflow",
+    "automated checks",
+    "linting",
+    "testing",
+    "type checking",
+    "security scanning",
+    "static analysis",
+    "project rules",
+    "rule compliance",
+    "verification",
+    "evidence",
+    "pre-commit",
+    "before export"
+  ],
+  "files": [
+    "README.md",
+    "examples/quality-gate-record.md",
+    "module.json",
+    "rules/01-plan-and-scope.md",
+    "rules/02-lint.md",
+    "rules/03-tests.md",
+    "rules/04-type-checking.md",
+    "rules/05-security-scanning.md",
+    "rules/06-rule-compliance.md",
+    "rules/07-recording-stop-and-exceptions.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/quality-gate-record.md",
+    "rules/01-plan-and-scope.md",
+    "rules/02-lint.md",
+    "rules/03-tests.md",
+    "rules/04-type-checking.md",
+    "rules/05-security-scanning.md",
+    "rules/06-rule-compliance.md",
+    "rules/07-recording-stop-and-exceptions.md"
+  ]
+}

@@ -13155,6 +13155,52 @@
       ],
       "dependencies": []
     },
+    "bd-yyjw": {
+      "title": "Add Quality Gates workflow module and verify Augx lifecycle",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/quality-gates/module.json",
+        "augment-extensions/workflows/quality-gates/README.md",
+        "augment-extensions/workflows/quality-gates/rules/01-plan-and-scope.md",
+        "augment-extensions/workflows/quality-gates/rules/02-lint.md",
+        "augment-extensions/workflows/quality-gates/rules/03-tests.md",
+        "augment-extensions/workflows/quality-gates/rules/04-type-checking.md",
+        "augment-extensions/workflows/quality-gates/rules/05-security-scanning.md",
+        "augment-extensions/workflows/quality-gates/rules/06-rule-compliance.md",
+        "augment-extensions/workflows/quality-gates/rules/07-recording-stop-and-exceptions.md",
+        "augment-extensions/workflows/quality-gates/examples/quality-gate-record.md",
+        "tests/gui-integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
+    }
+  ,
+    "bd-mknt": {
+      "title": "Draft knowledge-sync workflow module implementation prompt",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "ai-prompts/knowledge-sync.md",
+        ".augment/coordination.json"
+      ],
+      "dependencies": []
+    },
     "bd-s48b": {
       "title": "Implement knowledge-sync workflow module",
       "status": "closed",
@@ -15518,6 +15564,7 @@
         "bd-n3pa",
         "bd-o6ld",
         "bd-lekd",
+        "bd-yyjw",
         "bd-s48b",
         "bd-3ghi"
       ],
@@ -15610,14 +15657,17 @@
       "createdBy": "bd-lluw",
       "modifiedBy": [
         "bd-lluw",
-        "bd-m83j"
+        "bd-m83j",
+        "bd-yyjw"
       ],
       "governedBy": [
         "terminal-manager"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "ai-prompts/update-gui .md": {
@@ -16679,6 +16729,7 @@
         "bd-ol49",
         "bd-o6ld",
         "bd-lekd",
+        "bd-yyjw",
         "bd-s48b",
         "bd-3ghi"
       ],
@@ -17505,6 +17556,7 @@
         "bd-ol49",
         "bd-o6ld",
         "bd-lekd",
+        "bd-yyjw",
         "bd-s48b",
         "bd-3ghi"
       ],
@@ -17692,6 +17744,7 @@
         "bd-n3pa",
         "bd-o6ld",
         "bd-lekd",
+        "bd-yyjw",
         "bd-s48b",
         "bd-3ghi"
       ],
@@ -18559,6 +18612,7 @@
         "bd-n3pa",
         "bd-o6ld",
         "bd-lekd",
+        "bd-yyjw",
         "bd-s48b",
         "bd-3ghi"
       ],
@@ -18706,6 +18760,7 @@
         "bd-n3pa",
         "bd-o6ld",
         "bd-lekd",
+        "bd-yyjw",
         "bd-s48b",
         "bd-3ghi"
       ],
@@ -43444,6 +43499,126 @@
         "coordination-system.md"
       ]
     },
+    "augment-extensions/workflows/quality-gates/module.json": {
+      "createdBy": "bd-yyjw",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/quality-gates/README.md": {
+      "createdBy": "bd-yyjw",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/quality-gates/rules/01-plan-and-scope.md": {
+      "createdBy": "bd-yyjw",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/quality-gates/rules/02-lint.md": {
+      "createdBy": "bd-yyjw",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/quality-gates/rules/03-tests.md": {
+      "createdBy": "bd-yyjw",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/quality-gates/rules/04-type-checking.md": {
+      "createdBy": "bd-yyjw",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/quality-gates/rules/05-security-scanning.md": {
+      "createdBy": "bd-yyjw",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/quality-gates/rules/06-rule-compliance.md": {
+      "createdBy": "bd-yyjw",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/quality-gates/rules/07-recording-stop-and-exceptions.md": {
+      "createdBy": "bd-yyjw",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/quality-gates/examples/quality-gate-record.md": {
+      "createdBy": "bd-yyjw",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    }
+  ,
+    "ai-prompts/knowledge-sync.md": {
+      "createdBy": "bd-mknt",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
     "augment-extensions/workflows/knowledge-sync/module.json": {
       "createdBy": "bd-s48b",
       "modifiedBy": [],
@@ -43619,9 +43794,7 @@
     },
     "augment-extensions/workflows/experimentation/module.json": {
       "createdBy": "bd-3ghi",
-      "modifiedBy": [
-        "bd-3ghi"
-      ],
+      "modifiedBy": ["bd-3ghi"],
       "governedBy": [
         "workflows/experimentation"
       ],
@@ -43686,9 +43859,7 @@
     },
     "augment-extensions/workflows/experimentation/rules/04-outcomes-review-and-uncertainty.md": {
       "createdBy": "bd-3ghi",
-      "modifiedBy": [
-        "bd-3ghi"
-      ],
+      "modifiedBy": ["bd-3ghi"],
       "governedBy": [
         "workflows/experimentation"
       ],
@@ -43727,9 +43898,7 @@
     },
     "tests/experimentation-module.test.ts": {
       "createdBy": "bd-3ghi",
-      "modifiedBy": [
-        "bd-3ghi"
-      ],
+      "modifiedBy": ["bd-3ghi"],
       "governedBy": [
         "workflows/experimentation"
       ],
@@ -43768,9 +43937,7 @@
     },
     "openspec/changes/archive/2026-12-29-add-experimentation-workflow/tasks.md": {
       "createdBy": "bd-3ghi",
-      "modifiedBy": [
-        "bd-3ghi"
-      ],
+      "modifiedBy": ["bd-3ghi"],
       "governedBy": [
         "workflows/experimentation"
       ],

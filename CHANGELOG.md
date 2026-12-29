@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add a deterministic agent-loop demo example module and workflow modules for agent memory, agent self-critique, AI content pipelines, cost control, experimentation, human-in-the-loop decisions, knowledge synchronization, quality gates, and tool calling.
+
+### Changed
+
+- Extend source and packaged GUI integration checks for the new modules and refresh the maintained module inventories.
+
+### Repository-only
+
+- Add implementation prompts and update the prompt backlog for the new modules. These prompt artifacts are not included in the npm package.
+
 ## [3.10.15] - 2026-12-28
 
 ### Added

@@ -1807,6 +1807,21 @@ augx show workflows/prompt-engineering README.md
 augx link workflows/prompt-engineering
 ```
 
+### Quality Gates Workflow
+- **Module**: `workflows/quality-gates`
+- **Version**: 1.0.0
+- **Character Count**: 22,450
+- **Description**: Project-agnostic evidence-based checks for linting, tests, type checking, security scanning, and compliance with project rules before commit or export.
+- **Contents**: Seven focused rules and a fictional gate record covering applicability, evidence, failures, skipped checks, changes after verification, and existing exceptions.
+- **Boundaries**: Static guidance only. It does not run scans, add CI or Git hooks, or technically block commit and export.
+
+**Usage**:
+```bash
+augx search workflows/quality-gates
+augx show workflows/quality-gates README.md
+augx link workflows/quality-gates
+```
+
 ### Release Pipeline Workflow
 - **Module**: `workflows/release-pipeline`
 - **Version**: 1.0.0
@@ -2089,11 +2104,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 119
+- **Total Modules**: 120
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 21
+- **Workflows**: 22
 - **Examples**: 7
 - **Total Skills**: 4
-- **Total Character Count**: ~6,738,690
+- **Total Character Count**: ~6,761,140

@@ -74,6 +74,8 @@ const aiContentPipelineId = 'workflows/ai-content-pipeline';
 expected.push(aiContentPipelineId);
 const agentSelfCritiqueId = 'workflows/agent-self-critique';
 expected.push(agentSelfCritiqueId);
+const qualityGatesId = 'workflows/quality-gates';
+expected.push(qualityGatesId);
 const experimentationId = 'workflows/experimentation';
 expected.push(experimentationId);
 const knowledgeSyncId = 'workflows/knowledge-sync';
@@ -5516,6 +5518,109 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display agent self-critique asset ' + asset);
+    }
+  });
+  const packagedQualityGates = discoverModules().find(module => module.fullName === qualityGatesId);
+  check('installed quality-gates inventory, assets, searches, show, and validation survive packaging', () => {
+    assert(packagedQualityGates, 'Packaged quality-gates workflow was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedQualityGates.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'quality-gates');
+    assert.strictEqual(manifest.displayName, 'Quality Gates Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedQualityGates.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedQualityGates), manifest.guiAssets.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(packagedQualityGates.path), manifest.augment.characterCount);
+    assert(command(['validate', qualityGatesId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === qualityGatesId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedQualityGates.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged quality-gates asset was empty: ' + asset);
+      assert(command(['show', qualityGatesId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged quality-gates asset was not readable: ' + asset);
+    }
+    for (const query of [qualityGatesId, 'quality gates', 'linting', 'type checking', 'security scanning']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + qualityGatesId), 'Packaged quality-gates search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + qualityGatesId).length - 1, 1,
+        'Packaged quality-gates search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedQualityGates, query), 'Generic module search did not match ' + query);
+    }
+    assert(!command(['search', 'synthetic-unlisted-quality-alias']).stdout.includes('Module: ' + qualityGatesId),
+      'Unsupported search unexpectedly returned the quality-gates module');
+    const unsafeAssets = {
+      ...packagedQualityGates,
+      metadata: { ...packagedQualityGates.metadata, guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md'] }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(unsafeAssets), manifest.guiAssets.slice().sort());
+  });
+  const qualityGatesManifest = JSON.parse(fs.readFileSync(
+    path.join(packagedQualityGates.path, 'module.json'), 'utf8'
+  ));
+  const qualityGatesProject = path.join(consumer, 'quality-gates fixture');
+  const qualityGatesConfig = path.join(qualityGatesProject, '.augment', 'extensions.json');
+  const qualityGatesHandwritten = path.join(qualityGatesProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(qualityGatesHandwritten), { recursive: true });
+  const qualityGatesProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'quality-gates fixture' }
+  };
+  fs.writeFileSync(qualityGatesConfig, JSON.stringify(qualityGatesProjectState));
+  fs.writeFileSync(qualityGatesHandwritten, '# Keep this file\n');
+  let qualityGatesSelectionCount = 0;
+  const qualityGatesLogStart = logs.length;
+  const qualityGatesOriginalDirectory = process.cwd();
+  try {
+    process.chdir(qualityGatesProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'quality gates' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: qualityGatesId },
+      ...qualityGatesManifest.guiAssets.map(asset => ({ asset })),
+      { asset: 'back' },
+      { action: 'link-workflows' }, { selectedModules: [qualityGatesId, tokenBudgetId] }, { confirm: false },
+      { action: 'link-workflows' }, { selectedModules: [qualityGatesId, tokenBudgetId] }, { confirm: true },
+      { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
+      { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === qualityGatesId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of qualityGatesManifest.guiAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        qualityGatesSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === qualityGatesId));
+        const state = JSON.parse(fs.readFileSync(qualityGatesConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === qualityGatesId),
+          qualityGatesSelectionCount === 3
+        );
+      }
+    });
+  } finally {
+    process.chdir(qualityGatesOriginalDirectory);
+  }
+  check('installed quality-gates GUI searches, browses every asset, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(qualityGatesLogStart).join('\n');
+    assert.strictEqual(qualityGatesSelectionCount, 3);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(qualityGatesConfig, 'utf8')), qualityGatesProjectState);
+    assert.strictEqual(fs.readFileSync(qualityGatesHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + qualityGatesId));
+    assert(output.includes('Purpose: ' + packagedQualityGates.metadata.description));
+    for (const asset of qualityGatesManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedQualityGates.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display quality-gates asset ' + asset);
     }
   });
   const packagedExperimentation = discoverModules().find(module => module.fullName === experimentationId);

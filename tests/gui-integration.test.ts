@@ -60,6 +60,86 @@ afterEach(() => {
 });
 
 describe('real terminal manager integration', () => {
+  it('discovers, validates, searches, and safely browses every quality-gates asset', async () => {
+    const id = 'workflows/quality-gates';
+    const module = discoverModules().find(m => m.fullName === id)!;
+    const manifest = JSON.parse(fs.readFileSync(path.join(module.path, 'module.json'), 'utf8'));
+    expect(module.metadata.name).toBe('quality-gates');
+    expect(module.metadata.type).toBe('workflows');
+    expect(validateModuleStructure(module.path).errors).toEqual([]);
+    expect(validateModuleCategory(module).errors).toEqual([]);
+    expect(validateModuleDocumentation(module).errors).toEqual([]);
+    expect(module.metadata.augment?.characterCount).toBe(calculateModuleCharacterCount(module.path));
+    expect(moduleMatchesSearch(module, id)).toBe(true);
+    expect(moduleMatchesSearch(module, 'quality gates')).toBe(true);
+    expect(moduleMatchesSearch(module, 'security scanning')).toBe(true);
+    expect(manifest.guiAssets).not.toContain('module.json');
+    expect(manifest.guiAssets.every((asset: string) => manifest.files.includes(asset))).toBe(true);
+    for (const file of manifest.files) {
+      expect(fs.statSync(path.join(module.path, file)).isFile()).toBe(true);
+    }
+    const assets = getGuiModuleAssets(module);
+    expect(assets).toEqual([...manifest.guiAssets].sort());
+
+    const unsafeModule = {
+      ...module,
+      metadata: { ...module.metadata, guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md'] }
+    } as Module;
+    expect(getGuiModuleAssets(unsafeModule)).toEqual(assets);
+
+    const answers: Record<string, unknown>[] = [
+      { action: 'search' }, { searchTerm: 'quality gates' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: id }, ...assets.map(asset => ({ asset })), { asset: 'back' }, { action: 'exit' }
+    ];
+    await guiCommand({}, scripted(answers));
+    const output = log.mock.calls.flat().join('\n');
+    expect(output).toContain('ID: ' + id);
+    expect(errors).not.toHaveBeenCalled();
+    for (const asset of assets) {
+      expect(output).toContain(fs.readFileSync(path.join(module.path, asset), 'utf8').trim());
+    }
+  });
+
+  it('links and unlinks quality-gates through GUI controls without changing user state', async () => {
+    const id = 'workflows/quality-gates';
+    const existing = [
+      { name: 'coding-standards/java', version: '1.0.0', pinnedAt: 'keep', custom: 42 },
+      { name: 'external/unavailable', version: '9.0.0' }
+    ];
+    const authoredFile = path.join(root, 'user-authored.md');
+    fs.writeFileSync(authoredFile, 'retain this user-authored content\n');
+    seed(existing);
+
+    await guiCommand({}, scripted([
+      { action: 'link-modules' }, { selectedModules: [id, 'coding-standards/java'] }, { confirm: true }, { action: 'exit' }
+    ]));
+    expect(read().modules).toEqual([...existing, expect.objectContaining({ name: id })]);
+    expect(read().custom).toEqual({ preserve: true });
+    expect(fs.readFileSync(authoredFile, 'utf8')).toBe('retain this user-authored content\n');
+
+    await guiCommand({}, scripted([
+      { action: 'search' }, { searchTerm: 'quality gates' }, { linkNow: true },
+      { selectedModules: [] }, { confirm: true }, { action: 'exit' }
+    ]));
+    expect(read().modules).toEqual(existing);
+    expect(read().custom).toEqual({ preserve: true });
+    expect(fs.readFileSync(authoredFile, 'utf8')).toBe('retain this user-authored content\n');
+    expect(errors).not.toHaveBeenCalled();
+  });
+
+  it('finds, shows, links, and unlinks quality-gates through the built CLI', () => {
+    const id = 'workflows/quality-gates';
+    const existing = [{ name: 'coding-standards/java', version: '1.0.0', pinnedAt: 'keep' }];
+    seed(existing);
+    expect(execFileSync(process.execPath, [cli, 'search', 'quality gates'], { cwd: root, encoding: 'utf8' })).toContain(id);
+    expect(execFileSync(process.execPath, [cli, 'show', id, 'README.md', '--format', 'text'], { cwd: root, encoding: 'utf8' }))
+      .toContain('# Quality Gates Workflow');
+    execFileSync(process.execPath, [cli, 'link', id], { cwd: root, encoding: 'utf8' });
+    expect(read().modules).toEqual([...existing, expect.objectContaining({ name: id })]);
+    execFileSync(process.execPath, [cli, 'unlink', id], { cwd: root, encoding: 'utf8' });
+    expect(read().modules).toEqual(existing);
+  });
+
   it('ships valid cross-platform guidance with accurate metadata and accessible usage', () => {
     const module = discoverModules().find(m => m.fullName === 'workflows/cross-platform')!;
     expect(validateModuleStructure(module.path).errors).toEqual([]);

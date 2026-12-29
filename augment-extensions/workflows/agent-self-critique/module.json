@@ -1,0 +1,53 @@
+{
+  "name": "agent-self-critique",
+  "version": "1.0.0",
+  "displayName": "Agent Self-Critique Workflow",
+  "description": "Structured self-review for checking an agent result against the active request, project rules, and observable evidence before presenting it.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "agent self-critique",
+    "agent-self-critique",
+    "self-critique",
+    "self-review",
+    "review loop",
+    "output review",
+    "evidence-based review",
+    "acceptance criteria",
+    "instruction compliance",
+    "bounded review"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 20742,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link static guidance with: augx link workflows/agent-self-critique",
+      "Read the overview and the rules that match the task format and risk."
+    ]
+  },
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/code-change-review.md",
+    "examples/content-review.md",
+    "module.json",
+    "rules/01-define-the-review-contract.md",
+    "rules/02-check-evidence-and-findings.md",
+    "rules/03-correct-stop-and-report.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/code-change-review.md",
+    "examples/content-review.md",
+    "rules/01-define-the-review-contract.md",
+    "rules/02-check-evidence-and-findings.md",
+    "rules/03-correct-stop-and-report.md"
+  ]
+}

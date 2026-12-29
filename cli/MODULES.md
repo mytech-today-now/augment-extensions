@@ -1709,6 +1709,21 @@ augx link visual-design
 augx link workflows/agent-engineering
 ```
 
+### Agent Self-Critique Workflow
+- **Module**: `workflows/agent-self-critique`
+- **Version**: 1.0.0
+- **Character Count**: ~20,742
+- **Description**: Structured self-review for checking an agent result against the active request, project rules, and observable evidence before presenting it.
+- **Contents**:
+  - 01 define the review contract
+  - 02 check evidence and findings
+  - 03 correct stop and report
+
+**Usage**:
+```bash
+augx link workflows/agent-self-critique
+```
+
 ### AI Content Pipeline Workflow
 - **Module**: `workflows/ai-content-pipeline`
 - **Version**: 1.0.0
@@ -2014,10 +2029,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 112
+- **Total Modules**: 113
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 11
+- **Workflows**: 12
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~6,535,440
+- **Total Character Count**: ~6,556,182

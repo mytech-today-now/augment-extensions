@@ -1633,6 +1633,21 @@ augx link workflows/local-ai-stack
 augx link workflows/agent-engineering
 ```
 
+### Agent Self-Critique Workflow
+- **Module**: `workflows/agent-self-critique`
+- **Version**: 1.0.0
+- **Character Count**: 20,742
+- **Description**: Structured self-review for checking an agent result against the active request, project rules, and observable evidence before presenting it.
+- **Contents**: Three rules for defining criteria, checking evidence, and bounding corrections, plus two fictional examples for code and content review.
+- **Boundaries**: Static guidance only. Self-review supplements required tests, independent review, security review, and approval gates.
+
+**Usage**:
+```bash
+augx search "agent self-review"
+augx show workflows/agent-self-critique README.md
+augx link workflows/agent-self-critique
+```
+
 ### AI Content Pipeline Workflow
 - **Module**: `workflows/ai-content-pipeline`
 - **Version**: 1.0.0

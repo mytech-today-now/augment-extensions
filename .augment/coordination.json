@@ -12955,6 +12955,32 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-we7n": {
+      "title": "Add agent self-critique workflow module and verify Augx GUI",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/agent-self-critique/README.md",
+        "augment-extensions/workflows/agent-self-critique/examples/README.md",
+        "augment-extensions/workflows/agent-self-critique/examples/code-change-review.md",
+        "augment-extensions/workflows/agent-self-critique/examples/content-review.md",
+        "augment-extensions/workflows/agent-self-critique/module.json",
+        "augment-extensions/workflows/agent-self-critique/rules/01-define-the-review-contract.md",
+        "augment-extensions/workflows/agent-self-critique/rules/02-check-evidence-and-findings.md",
+        "augment-extensions/workflows/agent-self-critique/rules/03-correct-stop-and-report.md",
+        "cli/src/commands/__tests__/agent-self-critique-module.integration.test.ts",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -15241,7 +15267,8 @@
         "bd-ehyl",
         "bd-ohys",
         "bd-h24r",
-        "bd-syz2"
+        "bd-syz2",
+        "bd-we7n"
       ],
       "governedBy": [
         "terminal-manager",
@@ -16399,7 +16426,8 @@
         "bd-ohys",
         "bd-9tfk",
         "bd-h24r",
-        "bd-syz2"
+        "bd-syz2",
+        "bd-we7n"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17219,7 +17247,8 @@
         "bd-ohys",
         "bd-9tfk",
         "bd-h24r",
-        "bd-syz2"
+        "bd-syz2",
+        "bd-we7n"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18262,7 +18291,8 @@
         "bd-ehyl",
         "bd-ohys",
         "bd-h24r",
-        "bd-syz2"
+        "bd-syz2",
+        "bd-we7n"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18405,7 +18435,8 @@
         "bd-ehyl",
         "bd-ohys",
         "bd-h24r",
-        "bd-syz2"
+        "bd-syz2",
+        "bd-we7n"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -42467,6 +42498,87 @@
         "no-em-dash.md",
         "character-count-management.md",
         "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-self-critique/README.md": {
+      "createdBy": "bd-we7n",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-self-critique/examples/README.md": {
+      "createdBy": "bd-we7n",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-self-critique/examples/code-change-review.md": {
+      "createdBy": "bd-we7n",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-self-critique/examples/content-review.md": {
+      "createdBy": "bd-we7n",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-self-critique/module.json": {
+      "createdBy": "bd-we7n",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-self-critique/rules/01-define-the-review-contract.md": {
+      "createdBy": "bd-we7n",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-self-critique/rules/02-check-evidence-and-findings.md": {
+      "createdBy": "bd-we7n",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/agent-self-critique/rules/03-correct-stop-and-report.md": {
+      "createdBy": "bd-we7n",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/commands/__tests__/agent-self-critique-module.integration.test.ts": {
+      "createdBy": "bd-we7n",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
       ]
     }
   }

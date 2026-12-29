@@ -68,6 +68,8 @@ const securityReviewId = 'workflows/security-review';
 expected.push(securityReviewId);
 const aiContentPipelineId = 'workflows/ai-content-pipeline';
 expected.push(aiContentPipelineId);
+const agentSelfCritiqueId = 'workflows/agent-self-critique';
+expected.push(agentSelfCritiqueId);
 const localAiStackId = 'workflows/local-ai-stack';
 expected.push(localAiStackId);
 const mcpServerId = 'examples/mcp-server';
@@ -5044,6 +5046,127 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display AI content pipeline asset ' + asset);
+    }
+  });
+  const packagedAgentSelfCritique = discoverModules().find(module => module.fullName === agentSelfCritiqueId);
+  check('installed agent self-critique manifest, inventory, assets, searches, and validation survive packaging', () => {
+    assert(packagedAgentSelfCritique, 'Packaged agent self-critique workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === agentSelfCritiqueId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedAgentSelfCritique.path, 'module.json'), 'utf8'));
+    const metadata = packagedAgentSelfCritique.metadata;
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'agent-self-critique');
+    assert.strictEqual(manifest.displayName, 'Agent Self-Critique Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedAgentSelfCritique.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedAgentSelfCritique), manifest.guiAssets.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(packagedAgentSelfCritique.path), manifest.augment.characterCount);
+    assert.strictEqual(metadata.augment.characterCount, manifest.augment.characterCount);
+    assert(command(['validate', agentSelfCritiqueId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === agentSelfCritiqueId).length, 1);
+    const duplicateDisplayName = {
+      ...packagedAgentSelfCritique,
+      fullName: 'workflows/synthetic-duplicate-title',
+      metadata: { ...metadata, name: 'synthetic-duplicate-title' }
+    };
+    assert(filterModulesForGui([...discoverModules(), duplicateDisplayName])
+      .some(module => module.fullName === agentSelfCritiqueId), 'Duplicate display names hid the canonical workflow');
+    const unsafeAssets = {
+      ...packagedAgentSelfCritique,
+      metadata: { ...metadata, guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md'] }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(unsafeAssets), manifest.guiAssets.slice().sort());
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedAgentSelfCritique.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged agent self-critique asset was empty: ' + asset);
+      assert(command(['show', agentSelfCritiqueId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged agent self-critique asset was not readable: ' + asset);
+    }
+    for (const query of [
+      agentSelfCritiqueId, manifest.displayName, 'agent self-critique', 'self-review', 'review loop', 'evidence-based review'
+    ]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + agentSelfCritiqueId), 'Packaged agent self-critique search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + agentSelfCritiqueId).length - 1, 1,
+        'Packaged agent self-critique search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedAgentSelfCritique, query), 'Generic module search did not match ' + query);
+    }
+    assert(!command(['search', 'volcano taxonomy']).stdout.includes('Module: ' + agentSelfCritiqueId),
+      'Unsupported search unexpectedly returned the agent self-critique module');
+  });
+  const agentSelfCritiqueManifest = JSON.parse(fs.readFileSync(
+    path.join(packagedAgentSelfCritique.path, 'module.json'), 'utf8'
+  ));
+  const agentSelfCritiqueProject = path.join(consumer, 'agent self-critique fixture');
+  const agentSelfCritiqueConfig = path.join(agentSelfCritiqueProject, '.augment', 'extensions.json');
+  const agentSelfCritiqueHandwritten = path.join(agentSelfCritiqueProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(agentSelfCritiqueHandwritten), { recursive: true });
+  const agentSelfCritiqueProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'agent self-critique fixture' }
+  };
+  fs.writeFileSync(agentSelfCritiqueConfig, JSON.stringify(agentSelfCritiqueProjectState));
+  fs.writeFileSync(agentSelfCritiqueHandwritten, '# Keep this file\n');
+  let agentSelfCritiqueSelectionCount = 0;
+  const agentSelfCritiqueLogStart = logs.length;
+  const agentSelfCritiqueOriginalDirectory = process.cwd();
+  try {
+    process.chdir(agentSelfCritiqueProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'self-review' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: agentSelfCritiqueId },
+      ...agentSelfCritiqueManifest.guiAssets.map(asset => ({ asset })),
+      { asset: 'back' },
+      { action: 'link-workflows' }, { selectedModules: [agentSelfCritiqueId, tokenBudgetId] }, { confirm: false },
+      { action: 'link-workflows' }, { selectedModules: [agentSelfCritiqueId, tokenBudgetId] }, { confirm: true },
+      { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
+      { action: 'exit' }
+    ], questions => {
+      const actionQuestion = questions.find(question => question.name === 'action');
+      if (actionQuestion) assert(actionQuestion.choices.some(choice => choice.value === 'link-workflows'));
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === agentSelfCritiqueId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of agentSelfCritiqueManifest.guiAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        agentSelfCritiqueSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === agentSelfCritiqueId));
+        const state = JSON.parse(fs.readFileSync(agentSelfCritiqueConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === agentSelfCritiqueId),
+          agentSelfCritiqueSelectionCount === 3
+        );
+      }
+    });
+  } finally {
+    process.chdir(agentSelfCritiqueOriginalDirectory);
+  }
+  check('installed agent self-critique GUI searches, browses, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(agentSelfCritiqueLogStart).join('\n');
+    assert.strictEqual(agentSelfCritiqueSelectionCount, 3);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(agentSelfCritiqueConfig, 'utf8')), agentSelfCritiqueProjectState);
+    assert.strictEqual(fs.readFileSync(agentSelfCritiqueHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + agentSelfCritiqueId));
+    assert(output.includes('Purpose: ' + agentSelfCritiqueManifest.description));
+    for (const asset of agentSelfCritiqueManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedAgentSelfCritique.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display agent self-critique asset ' + asset);
     }
   });
   assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');

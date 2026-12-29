@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "name": "agent-loop-demo",
+  "displayName": "Agent Loop Demo",
+  "description": "Small, deterministic bounded-loop agent that shows harness patterns, contract validation, and graceful failure.",
+  "type": "examples",
+  "category": "examples",
+  "tags": [
+    "agent-loop",
+    "agents",
+    "bounded-loop",
+    "runtime-contracts",
+    "deterministic",
+    "graceful-failure",
+    "harness",
+    "examples"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0",
+    "nodeMinVersion": "16.0.0"
+  },
+  "characterCount": 12936,
+  "lastUpdated": "2026-12-28",
+  "files": {
+    "rules": [],
+    "examples": [
+      "agent-loop-demo.cjs"
+    ]
+  },
+  "guiAssets": [
+    "README.md",
+    "examples/agent-loop-demo.cjs"
+  ]
+}

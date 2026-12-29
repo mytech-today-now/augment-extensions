@@ -2,6 +2,7 @@
 augment-extensions/visual-design/** text eol=lf
 augment-extensions/workflows/agent-engineering/** text eol=lf
 augment-extensions/examples/agent-harness/** text eol=lf
+augment-extensions/examples/agent-loop-demo/** text eol=lf
 augment-extensions/workflows/beads/** text eol=lf
 augment-extensions/workflows/decision-layer/** text eol=lf
 augment-extensions/workflows/cross-platform/** text eol=lf

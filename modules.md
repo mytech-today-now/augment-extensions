@@ -1753,6 +1753,19 @@ augx link examples/agent-harness
 augx show examples/agent-harness README.md
 ~~~
 
+### Agent Loop Demo
+- **Module**: <code>examples/agent-loop-demo</code>
+- **Version**: 1.0.0
+- **Character Count**: ~12,936
+- **Description**: Small, deterministic bounded-loop agent that shows harness patterns, contract validation, and graceful failure.
+- **Contents**: A runnable offline example with explicit input, agent-response, and result contracts; a five-iteration maximum; and structured completion, exhaustion, validation, and execution-failure cases.
+
+**Usage**:
+~~~bash
+augx link examples/agent-loop-demo
+augx show examples/agent-loop-demo README.md
+~~~
+
 ### Design Patterns Examples
 - **Module**: `examples/design-patterns`
 - **Version**: 1.0.0
@@ -1935,11 +1948,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 111
+- **Total Modules**: 112
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 14
-- **Examples**: 6
+- **Examples**: 7
 - **Total Skills**: 4
-- **Total Character Count**: ~6,522,504
+- **Total Character Count**: ~6,535,440

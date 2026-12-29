@@ -1889,6 +1889,17 @@ augx link workflows/token-budget
 augx link examples/agent-harness
 ```
 
+### Agent Loop Demo
+- **Module**: `examples/agent-loop-demo`
+- **Version**: 1.0.0
+- **Character Count**: ~12,936
+- **Description**: Small, deterministic bounded-loop agent that shows harness patterns, contract validation, and graceful failure.
+
+**Usage**:
+```bash
+augx link examples/agent-loop-demo
+```
+
 ### Design Patterns Examples
 - **Module**: `examples/design-patterns`
 - **Version**: 1.0.0
@@ -2003,10 +2014,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 111
+- **Total Modules**: 112
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Workflows**: 11
-- **Examples**: 6
+- **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~6,522,504
+- **Total Character Count**: ~6,535,440

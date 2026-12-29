@@ -4629,6 +4629,122 @@ async function verify(consumer, packageRoot) {
         'Installed GUI did not display agent-harness asset ' + asset);
     }
   });
+  const agentLoopDemoId = 'examples/agent-loop-demo';
+  const packagedAgentLoopDemo = discoverModules().find(module => module.fullName === agentLoopDemoId);
+  check('installed agent-loop-demo inventory, contracts, assets, and deterministic execution survive packaging', () => {
+    assert(packagedAgentLoopDemo, 'Packaged agent-loop-demo example was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === agentLoopDemoId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedAgentLoopDemo.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(packagedAgentLoopDemo.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'agent-loop-demo');
+    assert.strictEqual(manifest.displayName, 'Agent Loop Demo');
+    assert.strictEqual(manifest.description,
+      'Small, deterministic bounded-loop agent that shows harness patterns, contract validation, and graceful failure.');
+    assert.strictEqual(manifest.type, 'examples');
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(metadata.compatibility, manifest.compatibility);
+    assert.deepStrictEqual(metadata.guiAssets, manifest.guiAssets);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedAgentLoopDemo.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedAgentLoopDemo), manifest.guiAssets.slice().sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(packagedAgentLoopDemo.path), manifest.augment.characterCount);
+    assert(command(['validate', agentLoopDemoId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules())
+      .filter(module => module.fullName === agentLoopDemoId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedAgentLoopDemo.path, asset), 'utf8');
+      assert(command(['show', agentLoopDemoId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged agent-loop-demo asset was not readable: ' + asset);
+    }
+    for (const query of [agentLoopDemoId, 'bounded-loop', 'runtime-contracts', 'graceful-failure']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + agentLoopDemoId), 'Packaged agent-loop-demo search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + agentLoopDemoId).length - 1, 1,
+        'Packaged agent-loop-demo search returned a duplicate for ' + query);
+    }
+    const script = path.join(packagedAgentLoopDemo.path, 'examples', 'agent-loop-demo.cjs');
+    const demo = cp.spawnSync(process.execPath, [script], {
+      cwd: consumer, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000
+    });
+    assert.strictEqual(demo.status, 0, demo.stderr);
+    const repeat = cp.spawnSync(process.execPath, [script], {
+      cwd: consumer, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000
+    });
+    assert.strictEqual(repeat.status, 0, repeat.stderr);
+    const result = JSON.parse(demo.stdout);
+    assert.deepStrictEqual(JSON.parse(repeat.stdout), result);
+    assert.deepStrictEqual(Object.keys(result), [
+      'completed', 'exhausted', 'invalidInput', 'invalidResponse', 'agentError'
+    ]);
+    assert.strictEqual(result.completed.status, 'succeeded');
+    assert.strictEqual(result.completed.steps.length, 2);
+    assert.strictEqual(result.exhausted.status, 'failed');
+    assert.strictEqual(result.exhausted.stopReason, 'max_iterations');
+    assert.strictEqual(result.exhausted.answer, null);
+    assert.strictEqual(result.exhausted.steps.length, 2);
+    assert.strictEqual(result.invalidInput.stopReason, 'invalid_input');
+    assert.strictEqual(result.invalidResponse.stopReason, 'invalid_response');
+    assert.strictEqual(result.agentError.stopReason, 'agent_error');
+  });
+  const agentLoopDemoProject = path.join(consumer, 'agent-loop-demo fixture');
+  const agentLoopDemoConfig = path.join(agentLoopDemoProject, '.augment', 'extensions.json');
+  const agentLoopDemoHandwritten = path.join(agentLoopDemoProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(agentLoopDemoHandwritten), { recursive: true });
+  const agentLoopDemoProjectState = {
+    version: 'fixture',
+    modules: [{ name: 'coding-standards/python', version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true },
+    custom: { source: 'fixture' }
+  };
+  fs.writeFileSync(agentLoopDemoConfig, JSON.stringify(agentLoopDemoProjectState));
+  fs.writeFileSync(agentLoopDemoHandwritten, '# Keep this file\n');
+  const agentLoopDemoAssets = getGuiModuleAssets(packagedAgentLoopDemo);
+  let agentLoopDemoSelectionCount = 0;
+  const beforeAgentLoopDemoDirectory = process.cwd();
+  try {
+    process.chdir(agentLoopDemoProject);
+    await session([
+      { action: 'search' }, { searchTerm: agentLoopDemoId }, { linkNow: false }, { viewDetails: true },
+      { moduleId: agentLoopDemoId }, ...agentLoopDemoAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [agentLoopDemoId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === agentLoopDemoId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of agentLoopDemoAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        agentLoopDemoSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === agentLoopDemoId));
+        const state = JSON.parse(fs.readFileSync(agentLoopDemoConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === agentLoopDemoId),
+          agentLoopDemoSelectionCount === 2
+        );
+      }
+    });
+  } finally {
+    process.chdir(beforeAgentLoopDemoDirectory);
+  }
+  check('installed agent-loop-demo GUI browses, links, and unlinks while preserving user-authored files', () => {
+    assert.strictEqual(agentLoopDemoSelectionCount, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(agentLoopDemoConfig, 'utf8')), agentLoopDemoProjectState);
+    assert.strictEqual(fs.readFileSync(agentLoopDemoHandwritten, 'utf8'), '# Keep this file\n');
+    const output = logs.join('\n');
+    assert(output.includes('ID: ' + agentLoopDemoId));
+    for (const asset of agentLoopDemoAssets) {
+      assert(output.includes(fs.readFileSync(path.join(packagedAgentLoopDemo.path, asset), 'utf8')),
+        'Installed GUI did not display agent-loop-demo asset ' + asset);
+    }
+  });
   const packagedSecurityReview = discoverModules().find(module => module.fullName === securityReviewId);
   check('installed security-review workflow inventory, metadata, assets, and CLI use survive packaging', () => {
     assert(packagedSecurityReview, 'Packaged security-review workflow was not discovered');

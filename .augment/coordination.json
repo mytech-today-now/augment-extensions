@@ -12927,6 +12927,34 @@
         "openspec/specs/workflows/ai-content-pipeline/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-syz2": {
+      "title": "Implement examples/agent-loop-demo bounded-loop module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/examples/agent-loop-demo/CHANGELOG.md",
+        "augment-extensions/examples/agent-loop-demo/README.md",
+        "augment-extensions/examples/agent-loop-demo/examples/agent-loop-demo.cjs",
+        "augment-extensions/examples/agent-loop-demo/metadata.json",
+        "augment-extensions/examples/agent-loop-demo/module.json",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/agent-harness-module.integration.test.ts",
+        "cli/src/commands/__tests__/agent-loop-demo-module.integration.test.ts",
+        "modules.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -15212,7 +15240,8 @@
         "bd-9drj",
         "bd-ehyl",
         "bd-ohys",
-        "bd-h24r"
+        "bd-h24r",
+        "bd-syz2"
       ],
       "governedBy": [
         "terminal-manager",
@@ -15265,7 +15294,8 @@
         "examples/mcp-server",
         "workflows/token-budget",
         "workflows/prompt-engineering",
-        "workflows/ai-content-pipeline"
+        "workflows/ai-content-pipeline",
+        "examples/agent-loop-demo"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -16368,7 +16398,8 @@
         "bd-ehyl",
         "bd-ohys",
         "bd-9tfk",
-        "bd-h24r"
+        "bd-h24r",
+        "bd-syz2"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16469,7 +16500,8 @@
         "examples/mcp-server",
         "workflows/token-budget",
         "workflows/prompt-engineering",
-        "workflows/ai-content-pipeline"
+        "workflows/ai-content-pipeline",
+        "examples/agent-loop-demo"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -17186,7 +17218,8 @@
         "bd-ehyl",
         "bd-ohys",
         "bd-9tfk",
-        "bd-h24r"
+        "bd-h24r",
+        "bd-syz2"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17368,7 +17401,8 @@
         "bd-w7nb",
         "bd-u88z",
         "bd-ehyl",
-        "bd-h24r"
+        "bd-h24r",
+        "bd-syz2"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -17417,7 +17451,8 @@
         "examples/agent-harness",
         "examples/mcp-server",
         "workflows/prompt-engineering",
-        "workflows/ai-content-pipeline"
+        "workflows/ai-content-pipeline",
+        "examples/agent-loop-demo"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -18226,7 +18261,8 @@
         "bd-9drj",
         "bd-ehyl",
         "bd-ohys",
-        "bd-h24r"
+        "bd-h24r",
+        "bd-syz2"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18284,7 +18320,8 @@
         "examples/mcp-server",
         "workflows/token-budget",
         "workflows/prompt-engineering",
-        "workflows/ai-content-pipeline"
+        "workflows/ai-content-pipeline",
+        "examples/agent-loop-demo"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -18367,7 +18404,8 @@
         "bd-9drj",
         "bd-ehyl",
         "bd-ohys",
-        "bd-h24r"
+        "bd-h24r",
+        "bd-syz2"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -18423,7 +18461,8 @@
         "examples/mcp-server",
         "workflows/token-budget",
         "workflows/prompt-engineering",
-        "workflows/ai-content-pipeline"
+        "workflows/ai-content-pipeline",
+        "examples/agent-loop-demo"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -18948,7 +18987,8 @@
         "bd-w7nb",
         "bd-9drj",
         "bd-ohys",
-        "bd-h24r"
+        "bd-h24r",
+        "bd-syz2"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -18987,7 +19027,8 @@
         "coding-standards/react-native-testing-library",
         "examples/agent-harness",
         "workflows/token-budget",
-        "workflows/ai-content-pipeline"
+        "workflows/ai-content-pipeline",
+        "examples/agent-loop-demo"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -40986,9 +41027,12 @@
     },
     "cli/src/commands/__tests__/agent-harness-module.integration.test.ts": {
       "createdBy": "bd-w7nb",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-syz2"
+      ],
       "governedBy": [
-        "examples/agent-harness"
+        "examples/agent-harness",
+        "examples/agent-loop-demo"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -42346,6 +42390,84 @@
       ],
       "createdBy": "bd-h24r",
       "modifiedBy": []
+    },
+    "augment-extensions/examples/agent-loop-demo/CHANGELOG.md": {
+      "createdBy": "bd-syz2",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/agent-loop-demo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/agent-loop-demo/README.md": {
+      "createdBy": "bd-syz2",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/agent-loop-demo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/agent-loop-demo/examples/agent-loop-demo.cjs": {
+      "createdBy": "bd-syz2",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/agent-loop-demo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/agent-loop-demo/metadata.json": {
+      "createdBy": "bd-syz2",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/agent-loop-demo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/agent-loop-demo/module.json": {
+      "createdBy": "bd-syz2",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/agent-loop-demo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/agent-loop-demo-module.integration.test.ts": {
+      "createdBy": "bd-syz2",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/agent-loop-demo"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
     }
   }
 }

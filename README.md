@@ -33,7 +33,7 @@ Four categories cover language and framework standards, domain guidance, repeata
 | [Coding standards](#coding-standards) | 57 | Practical guidance for languages, frameworks, platforms, and development tools. |
 | [Domain rules and visual design](#domain-rules) | 34 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms. |
 | [Workflows](#workflows) | 14 | Step-by-step processes and integrations for recurring development and team tasks. |
-| [Examples](#examples) | 6 | Reusable project examples that show how patterns and integrations can fit together. |
+| [Examples](#examples) | 7 | Reusable project examples that show how patterns and integrations can fit together. |
 
 Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a plain-text list.
 
@@ -738,7 +738,7 @@ Four module categories exist:
 - **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Appium, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, React Native Testing Library, Ruby, Rust, MATLAB, Scala, Spring Framework and Spring Boot, SQL, Swift, TensorFlow, Terraform, TypeScript, Vue.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), Docker, Kubernetes, MCP, PostgreSQL, Redis, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
 - **workflows** - process integration for spec-driven development, task tracking, multi-tool distribution, and local AI tooling. Currently shipped: adr-support, agent-engineering, beads, cross-platform, database, decision-layer, local-ai-stack, openspec, prompt-engineering, release-pipeline, security-review, token-budget, wordpress-plugin.
-- **examples** - canned working examples that illustrate the rules. Currently shipped: agent-harness, design-patterns, gutenberg-block-plugin, mcp-server, rest-api-plugin, woocommerce-extension.
+- **examples** - canned working examples that illustrate the rules. Currently shipped: agent-harness, agent-loop-demo, design-patterns, gutenberg-block-plugin, mcp-server, rest-api-plugin, woocommerce-extension.
 
 The [Agent Engineering workflow](augment-extensions/workflows/agent-engineering/README.md) covers scoped agents, harnesses, bounded loops, and dependency graphs with validated contracts and runnable deterministic local examples. Link it with `augx link workflows/agent-engineering` from a checkout or package that contains the module.
 
@@ -1708,7 +1708,7 @@ augment-extensions/
 
 ## Module Catalog
 
-This inventory covers all 111 module manifests maintained in this repository: 57 coding standards, 34 domain rules, 14 workflow modules, and 6 example modules. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
+This inventory covers all 112 module manifests maintained in this repository: 57 coding standards, 34 domain rules, 14 workflow modules, and 7 example modules. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
 
 <a id="coding-standards"></a>
 ### Coding Standards (57)
@@ -1828,9 +1828,10 @@ This inventory covers all 111 module manifests maintained in this repository: 57
 - [WordPress Plugin Development Workflow](augment-extensions/workflows/wordpress-plugin/README.md) (<code>workflows/wordpress-plugin</code>): Complete workflows for WordPress plugin development including scaffolding, development, testing, and WordPress.org submission processes. Optimized for AI-assisted development with OpenSpec and Beads integration. Rule topics: WordPress Plugin Development Best Practices; WordPress Plugin Development Workflow; WordPress.org Plugin Submission Workflow; WordPress Plugin Testing Workflow.
 
 <a id="examples"></a>
-### Examples (6)
+### Examples (7)
 
 - [Agent Harness Example](augment-extensions/examples/agent-harness/README.md) (<code>examples/agent-harness</code>): Local deterministic reference for validated task contracts, bounded attempts, and stable dependency graphs. Pairs with the broader [Agent Engineering Workflow](augment-extensions/workflows/agent-engineering/README.md).
+- [Agent Loop Demo](augment-extensions/examples/agent-loop-demo/README.md) (<code>examples/agent-loop-demo</code>): Small deterministic local agent loop with explicit input and response contracts, a five-iteration maximum, and structured graceful failures.
 - [Design Patterns Examples](augment-extensions/examples/design-patterns/README.md) (<code>examples/design-patterns</code>): Common design patterns with TypeScript/JavaScript implementations and use cases.
 - [Gutenberg Block Plugin Examples](augment-extensions/examples/gutenberg-block-plugin/README.md) (<code>examples/gutenberg-block-plugin</code>): Complete Gutenberg block plugin examples with block.json, React components, InspectorControls, RichText, MediaUpload, and build process.
 - [MCP Server Examples](augment-extensions/examples/mcp-server/README.md) (<code>examples/mcp-server</code>): Safe local stdio and remote Streamable HTTP examples for tools, resources, prompts, bounded inputs, and transport handling.

@@ -1,0 +1,44 @@
+{
+  "name": "agent-loop-demo",
+  "version": "1.0.0",
+  "displayName": "Agent Loop Demo",
+  "description": "Small, deterministic bounded-loop agent that shows harness patterns, contract validation, and graceful failure.",
+  "type": "examples",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "category": "examples",
+  "compatibility": {
+    "augmentMinVersion": "1.0.0",
+    "nodeMinVersion": "16.0.0"
+  },
+  "augment": {
+    "characterCount": 12936,
+    "priority": "medium",
+    "category": "examples"
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  },
+  "tags": [
+    "agent-loop",
+    "agents",
+    "bounded-loop",
+    "runtime-contracts",
+    "deterministic",
+    "graceful-failure",
+    "harness",
+    "examples"
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "examples/agent-loop-demo.cjs",
+    "metadata.json",
+    "module.json"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/agent-loop-demo.cjs"
+  ]
+}

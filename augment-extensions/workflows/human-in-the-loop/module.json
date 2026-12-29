@@ -1,0 +1,61 @@
+{
+  "name": "human-in-the-loop",
+  "version": "1.0.0",
+  "displayName": "Human-in-the-Loop Workflow",
+  "description": "Project-agnostic guidance for proportionate risk triage, human escalation, bounded approval, safe waiting, decision requests, and revalidation.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 19271,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/human-in-the-loop.",
+      "Read the risk triage and escalation rules before consequential work.",
+      "Use the consuming project's documented authority, policy, and decision records."
+    ]
+  },
+  "tags": [
+    "human-in-the-loop",
+    "human approval",
+    "human judgment",
+    "escalation",
+    "approval gates",
+    "risk triage",
+    "decision request",
+    "material ambiguity",
+    "approval scope",
+    "reversibility",
+    "project-agnostic"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/scenarios.md",
+    "module.json",
+    "rules/01-risk-triage.md",
+    "rules/02-escalation-triggers.md",
+    "rules/03-request-a-decision.md",
+    "rules/04-authority-and-approval-scope.md",
+    "rules/05-safe-waiting-and-responses.md",
+    "rules/06-recording-and-revalidation.md",
+    "templates/decision-request.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/scenarios.md",
+    "rules/01-risk-triage.md",
+    "rules/02-escalation-triggers.md",
+    "rules/03-request-a-decision.md",
+    "rules/04-authority-and-approval-scope.md",
+    "rules/05-safe-waiting-and-responses.md",
+    "rules/06-recording-and-revalidation.md",
+    "templates/decision-request.md"
+  ]
+}

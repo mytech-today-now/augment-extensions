@@ -1807,6 +1807,24 @@ augx link workflows/cross-platform
 augx link workflows/decision-layer
 ```
 
+### Human-in-the-Loop Workflow
+- **Module**: `workflows/human-in-the-loop`
+- **Version**: 1.0.0
+- **Character Count**: ~19,271
+- **Description**: Project-agnostic guidance for proportionate risk triage, human escalation, bounded approval, safe waiting, decision requests, and revalidation.
+- **Contents**:
+  - 01 risk triage
+  - 02 escalation triggers
+  - 03 request a decision
+  - 04 authority and approval scope
+  - 05 safe waiting and responses
+  - 06 recording and revalidation
+
+**Usage**:
+```bash
+augx link workflows/human-in-the-loop
+```
+
 ### Local AI Stack Workflow
 - **Module**: `workflows/local-ai-stack`
 - **Version**: 1.0.0
@@ -2065,10 +2083,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 115
+- **Total Modules**: 116
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 14
+- **Workflows**: 15
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~6,613,710
+- **Total Character Count**: ~6,632,981

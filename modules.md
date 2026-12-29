@@ -1701,6 +1701,21 @@ augx show workflows/ai-content-pipeline README.md
 augx link workflows/ai-content-pipeline
 ```
 
+### Human-in-the-Loop Workflow
+- **Module**: `workflows/human-in-the-loop`
+- **Version**: 1.0.0
+- **Character Count**: ~19,271
+- **Description**: Project-agnostic guidance for proportionate risk triage, pausing for consequential or materially ambiguous actions, requesting bounded human decisions, waiting safely, and revalidating before acting.
+- **Contents**: Six focused rules, a reusable decision request template, and five fictional scenarios for proceeding, pausing, clarification, an unavailable reviewer, and changed approval scope.
+- **Boundaries**: Static guidance only. It does not provide an approval service, define project policy or authority, or grant permissions and capabilities.
+
+**Usage**:
+```bash
+augx search "human-in-the-loop"
+augx show workflows/human-in-the-loop README.md
+augx link workflows/human-in-the-loop
+```
+
 ### Beads Workflow
 - **Module**: `workflows/beads`
 - **Version**: 1.0.0
@@ -2029,11 +2044,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 114
+- **Total Modules**: 116
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 16
+- **Workflows**: 15
 - **Examples**: 7
 - **Total Skills**: 4
-- **Total Character Count**: ~6,576,756
+- **Total Character Count**: ~6,632,981

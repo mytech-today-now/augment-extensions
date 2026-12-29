@@ -76,6 +76,8 @@ const agentSelfCritiqueId = 'workflows/agent-self-critique';
 expected.push(agentSelfCritiqueId);
 const localAiStackId = 'workflows/local-ai-stack';
 expected.push(localAiStackId);
+const humanInLoopId = 'workflows/human-in-the-loop';
+expected.push(humanInLoopId);
 const mcpServerId = 'examples/mcp-server';
 expected.push(mcpServerId);
 const requestedCodingStandards = [
@@ -1724,6 +1726,112 @@ async function verify(consumer, packageRoot) {
       assert.deepStrictEqual(errors, [], `Installed manager diagnostics: ${errors.join('\n')}`);
     } finally { console.log = originalLog; console.error = originalError; }
   };
+  const packagedHumanInLoop = discoverModules().find(module => module.fullName === humanInLoopId);
+  check('installed human-in-the-loop manifest, inventory, assets, searches, and validation survive packaging', () => {
+    assert(packagedHumanInLoop, 'Packaged human-in-the-loop workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === humanInLoopId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedHumanInLoop.path, 'module.json'), 'utf8'));
+    const metadata = packagedHumanInLoop.metadata;
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'human-in-the-loop');
+    assert.strictEqual(manifest.displayName, 'Human-in-the-Loop Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedHumanInLoop.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedHumanInLoop), manifest.guiAssets.slice().sort());
+    assert(!manifest.guiAssets.includes('module.json'), 'GUI assets must not expose module metadata as guidance');
+    assert.strictEqual(calculateModuleCharacterCount(packagedHumanInLoop.path), manifest.augment.characterCount);
+    assert.strictEqual(metadata.augment.characterCount, manifest.augment.characterCount);
+    assert(command(['validate', humanInLoopId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === humanInLoopId).length, 1);
+    const unsafeAssets = {
+      ...packagedHumanInLoop,
+      metadata: { ...metadata, guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md'] }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(unsafeAssets), manifest.guiAssets.slice().sort());
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedHumanInLoop.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged human-in-the-loop asset was empty: ' + asset);
+      assert(command(['show', humanInLoopId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged human-in-the-loop asset was not readable: ' + asset);
+    }
+    for (const query of [humanInLoopId, manifest.displayName, 'human-in-the-loop', 'escalation', 'approval', 'human judgment']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + humanInLoopId), 'Packaged human-in-the-loop search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + humanInLoopId).length - 1, 1,
+        'Packaged human-in-the-loop search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedHumanInLoop, query), 'Generic module search did not match ' + query);
+    }
+    assert(!command(['search', 'volcano taxonomy']).stdout.includes('Module: ' + humanInLoopId),
+      'Unsupported search unexpectedly returned the human-in-the-loop module');
+  });
+  const humanInLoopManifest = JSON.parse(fs.readFileSync(
+    path.join(packagedHumanInLoop.path, 'module.json'), 'utf8'
+  ));
+  const humanInLoopProject = path.join(consumer, 'human-in-the-loop fixture');
+  const humanInLoopConfig = path.join(humanInLoopProject, '.augment', 'extensions.json');
+  const humanInLoopHandwritten = path.join(humanInLoopProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(humanInLoopHandwritten), { recursive: true });
+  const humanInLoopProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'human-in-the-loop fixture' }
+  };
+  fs.writeFileSync(humanInLoopConfig, JSON.stringify(humanInLoopProjectState));
+  fs.writeFileSync(humanInLoopHandwritten, '# Keep this file\n');
+  const humanInLoopAssets = getGuiModuleAssets(packagedHumanInLoop);
+  let humanInLoopSelectionCount = 0;
+  const humanInLoopLogStart = logs.length;
+  const humanInLoopOriginalDirectory = process.cwd();
+  try {
+    process.chdir(humanInLoopProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'approval' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: humanInLoopId }, ...humanInLoopAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [humanInLoopId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const actionQuestion = questions.find(question => question.name === 'action');
+      if (actionQuestion) assert(actionQuestion.choices.some(choice => choice.value === 'link-workflows'));
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === humanInLoopId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of humanInLoopAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        humanInLoopSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === humanInLoopId));
+        const state = JSON.parse(fs.readFileSync(humanInLoopConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === humanInLoopId),
+          humanInLoopSelectionCount === 2
+        );
+      }
+    });
+  } finally {
+    process.chdir(humanInLoopOriginalDirectory);
+  }
+  check('installed human-in-the-loop GUI searches, browses, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(humanInLoopLogStart).join('\n');
+    assert.strictEqual(humanInLoopSelectionCount, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(humanInLoopConfig, 'utf8')), humanInLoopProjectState);
+    assert.strictEqual(fs.readFileSync(humanInLoopHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + humanInLoopId));
+    assert(output.includes('Purpose: ' + humanInLoopManifest.description));
+    for (const asset of humanInLoopAssets) {
+      const content = fs.readFileSync(path.join(packagedHumanInLoop.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display human-in-the-loop asset ' + asset);
+    }
+  });
   const packagedLocalAiStack = discoverModules().find(module => module.fullName === localAiStackId);
   check('installed local-ai-stack workflow metadata, inventory, assets, search, and CLI use survive packaging', () => {
     assert(packagedLocalAiStack, 'Packaged local-ai-stack workflow was not discovered');

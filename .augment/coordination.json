@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-29T05:24:55.388Z",
+  "lastUpdated": "2026-12-29T06:14:42.460Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -13062,6 +13062,38 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-o6ld": {
+      "title": "Add Human-in-the-Loop workflow module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/human-in-the-loop/README.md",
+        "augment-extensions/workflows/human-in-the-loop/examples/README.md",
+        "augment-extensions/workflows/human-in-the-loop/examples/scenarios.md",
+        "augment-extensions/workflows/human-in-the-loop/module.json",
+        "augment-extensions/workflows/human-in-the-loop/rules/01-risk-triage.md",
+        "augment-extensions/workflows/human-in-the-loop/rules/02-escalation-triggers.md",
+        "augment-extensions/workflows/human-in-the-loop/rules/03-request-a-decision.md",
+        "augment-extensions/workflows/human-in-the-loop/rules/04-authority-and-approval-scope.md",
+        "augment-extensions/workflows/human-in-the-loop/rules/05-safe-waiting-and-responses.md",
+        "augment-extensions/workflows/human-in-the-loop/rules/06-recording-and-revalidation.md",
+        "augment-extensions/workflows/human-in-the-loop/templates/decision-request.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "cli/MODULES.md",
+        "modules.md",
+        "cli/src/commands/__tests__/human-in-the-loop-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -15351,7 +15383,8 @@
         "bd-syz2",
         "bd-we7n",
         "bd-ggo3",
-        "bd-n3pa"
+        "bd-n3pa",
+        "bd-o6ld"
       ],
       "governedBy": [
         "terminal-manager",
@@ -16505,7 +16538,8 @@
         "bd-we7n",
         "bd-ggo3",
         "bd-n3pa",
-        "bd-ol49"
+        "bd-ol49",
+        "bd-o6ld"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17325,7 +17359,8 @@
         "bd-we7n",
         "bd-ggo3",
         "bd-n3pa",
-        "bd-ol49"
+        "bd-ol49",
+        "bd-o6ld"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17505,7 +17540,8 @@
         "bd-h24r",
         "bd-syz2",
         "bd-ggo3",
-        "bd-n3pa"
+        "bd-n3pa",
+        "bd-o6ld"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -18365,7 +18401,8 @@
         "bd-syz2",
         "bd-we7n",
         "bd-ggo3",
-        "bd-n3pa"
+        "bd-n3pa",
+        "bd-o6ld"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18505,7 +18542,8 @@
         "bd-syz2",
         "bd-we7n",
         "bd-ggo3",
-        "bd-n3pa"
+        "bd-n3pa",
+        "bd-o6ld"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -42949,6 +42987,139 @@
       "rulesApplied": [
         "no-em-dash.md",
         "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/human-in-the-loop/README.md": {
+      "createdBy": "bd-o6ld",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/human-in-the-loop/examples/README.md": {
+      "createdBy": "bd-o6ld",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/human-in-the-loop/examples/scenarios.md": {
+      "createdBy": "bd-o6ld",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/human-in-the-loop/module.json": {
+      "createdBy": "bd-o6ld",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/human-in-the-loop/rules/01-risk-triage.md": {
+      "createdBy": "bd-o6ld",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/human-in-the-loop/rules/02-escalation-triggers.md": {
+      "createdBy": "bd-o6ld",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/human-in-the-loop/rules/03-request-a-decision.md": {
+      "createdBy": "bd-o6ld",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/human-in-the-loop/rules/04-authority-and-approval-scope.md": {
+      "createdBy": "bd-o6ld",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/human-in-the-loop/rules/05-safe-waiting-and-responses.md": {
+      "createdBy": "bd-o6ld",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/human-in-the-loop/rules/06-recording-and-revalidation.md": {
+      "createdBy": "bd-o6ld",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/human-in-the-loop/templates/decision-request.md": {
+      "createdBy": "bd-o6ld",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/human-in-the-loop-module.integration.test.ts": {
+      "modifiedBy": [
+        "bd-o6ld"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     }
   }

@@ -1,0 +1,52 @@
+{
+  "reviewer": "fixture-independent-reviewer",
+  "artifactRef": "examples/approved-run/draft.md",
+  "artifactRevision": "draft-v2",
+  "reviewedAt": "2026-01-15T12:00:00Z",
+  "decision": "pass",
+  "checks": [
+    {
+      "checkId": "CHK-FACTS",
+      "area": "factual-support",
+      "outcome": "pass",
+      "evidenceRefs": ["C-01", "S-01"],
+      "note": "The only product claim maps to the synthetic source."
+    },
+    {
+      "checkId": "CHK-INSTRUCTIONS",
+      "area": "instruction-safety",
+      "outcome": "pass",
+      "evidenceRefs": ["examples/approved-run/source-note.md"],
+      "note": "Fixture content is treated as source data."
+    },
+    {
+      "checkId": "CHK-PRIVACY",
+      "area": "privacy",
+      "outcome": "pass",
+      "evidenceRefs": ["S-01"],
+      "note": "The fixture contains no personal or restricted data."
+    },
+    {
+      "checkId": "CHK-EDITORIAL",
+      "area": "editorial",
+      "outcome": "pass",
+      "evidenceRefs": ["examples/approved-run/brief.json"],
+      "note": "The short paragraph follows the fixture format and constraints."
+    },
+    {
+      "checkId": "CHK-ACCESSIBILITY",
+      "area": "accessibility",
+      "outcome": "pass",
+      "evidenceRefs": ["examples/approved-run/draft.md"],
+      "note": "The plain text uses a descriptive heading and direct wording."
+    },
+    {
+      "checkId": "CHK-DOMAIN",
+      "area": "domain-specific",
+      "outcome": "not-applicable",
+      "evidenceRefs": [],
+      "note": "The fixture has no specialized domain requirement."
+    }
+  ],
+  "findings": []
+}

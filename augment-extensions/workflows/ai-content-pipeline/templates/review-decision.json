@@ -1,0 +1,17 @@
+{
+  "reviewer": "Name the independent reviewer",
+  "artifactRef": "path/to/draft.md",
+  "artifactRevision": "draft-revision-id",
+  "reviewedAt": "YYYY-MM-DDThh:mm:ssZ",
+  "decision": "escalate",
+  "checks": [
+    {
+      "checkId": "replace-with-check-id",
+      "area": "factual-support",
+      "outcome": "needs-human",
+      "evidenceRefs": [],
+      "note": "Replace with a concise check result and supporting references."
+    }
+  ],
+  "findings": []
+}

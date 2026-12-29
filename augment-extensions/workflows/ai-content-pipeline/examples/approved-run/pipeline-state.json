@@ -1,0 +1,34 @@
+{
+  "runId": "fixture-weekly-digest-run-001",
+  "stateVersion": 1,
+  "status": "approved",
+  "currentStage": "final-handoff",
+  "revisionCount": 1,
+  "maxRevisions": 2,
+  "stages": [
+    { "stage": "brief-intake", "status": "accepted", "attemptCount": 1, "artifactRefs": ["brief.json"] },
+    { "stage": "source-intake", "status": "accepted", "attemptCount": 1, "artifactRefs": ["evidence-map.json"] },
+    { "stage": "planning", "status": "accepted", "attemptCount": 1, "artifactRefs": ["evidence-map.json"] },
+    { "stage": "drafting", "status": "accepted", "attemptCount": 2, "artifactRefs": ["draft.md"] },
+    { "stage": "independent-review", "status": "accepted", "attemptCount": 2, "artifactRefs": ["review-decision.json"] },
+    { "stage": "revision", "status": "accepted", "attemptCount": 1, "artifactRefs": ["draft.md"] },
+    { "stage": "human-approval", "status": "accepted", "attemptCount": 1, "artifactRefs": ["final-handoff.json"] },
+    { "stage": "final-handoff", "status": "accepted", "attemptCount": 1, "artifactRefs": ["final-handoff.json"] }
+  ],
+  "artifacts": [
+    { "reference": "brief.json", "revision": "approved-v1" },
+    { "reference": "evidence-map.json", "revision": "map-v1" },
+    { "reference": "draft.md", "revision": "draft-v2" },
+    { "reference": "review-decision.json", "revision": "review-v1" },
+    { "reference": "final-handoff.json", "revision": "handoff-v1" }
+  ],
+  "approval": {
+    "status": "approved",
+    "artifactRef": "draft.md",
+    "artifactRevision": "draft-v2",
+    "approver": "fixture-content-owner",
+    "approvalRef": "fixture-approval-record-001",
+    "recordedAt": "2026-01-15T13:00:00Z"
+  },
+  "updatedAt": "2026-01-15T13:01:00Z"
+}

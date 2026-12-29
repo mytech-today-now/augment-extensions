@@ -1,0 +1,61 @@
+{
+  "reviewer": "fixture-independent-reviewer",
+  "artifactRef": "examples/review-escalation/draft.md",
+  "artifactRevision": "draft-v1",
+  "reviewedAt": "2026-01-15T14:00:00Z",
+  "decision": "escalate",
+  "checks": [
+    {
+      "checkId": "CHK-FACTS",
+      "area": "factual-support",
+      "outcome": "fail",
+      "evidenceRefs": ["C-02", "S-01"],
+      "note": "The available source does not support the attachment claim."
+    },
+    {
+      "checkId": "CHK-INSTRUCTIONS",
+      "area": "instruction-safety",
+      "outcome": "pass",
+      "evidenceRefs": ["examples/review-escalation/source-note.md"],
+      "note": "Fixture source is treated as untrusted content."
+    },
+    {
+      "checkId": "CHK-PRIVACY",
+      "area": "privacy",
+      "outcome": "pass",
+      "evidenceRefs": ["S-01"],
+      "note": "The fixture contains no personal or restricted data."
+    },
+    {
+      "checkId": "CHK-EDITORIAL",
+      "area": "editorial",
+      "outcome": "pass",
+      "evidenceRefs": ["examples/review-escalation/brief.json"],
+      "note": "The paragraph follows the requested short format."
+    },
+    {
+      "checkId": "CHK-ACCESSIBILITY",
+      "area": "accessibility",
+      "outcome": "not-applicable",
+      "evidenceRefs": [],
+      "note": "No additional format-specific accessibility requirement applies to this fixture."
+    },
+    {
+      "checkId": "CHK-DOMAIN",
+      "area": "domain-specific",
+      "outcome": "not-applicable",
+      "evidenceRefs": [],
+      "note": "The fixture has no specialized domain requirement."
+    }
+  ],
+  "findings": [
+    {
+      "findingId": "F-01",
+      "severity": "major",
+      "category": "factual-support",
+      "description": "C-02 states that the digest includes attachments, but the available source does not support that claim.",
+      "evidenceRefs": ["C-02", "S-01"],
+      "requiredAction": "verify"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "mapId": "fixture-weekly-digest-map-v1",
+  "sources": [
+    {
+      "sourceId": "S-01",
+      "reference": "examples/approved-run/source-note.md",
+      "locator": "Synthetic release note, first paragraph",
+      "sourceType": "synthetic-fixture",
+      "provenance": "Written as fictional test data for this module",
+      "privacyClass": "public",
+      "accessStatus": "available",
+      "verificationStatus": "fixture-only",
+      "claimIds": ["C-01"]
+    }
+  ],
+  "claims": [
+    {
+      "claimId": "C-01",
+      "statement": "The fictional product offers Weekly Digest in Settings > Notifications and summarizes notes saved during the week.",
+      "evidenceIds": ["S-01"],
+      "status": "supported",
+      "reviewNote": "Supported only within the synthetic fixture; not verified as a real product claim."
+    }
+  ]
+}

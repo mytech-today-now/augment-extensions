@@ -1,0 +1,49 @@
+{
+  "$id": "evidence-map.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["mapId", "sources", "claims"],
+  "properties": {
+    "mapId": { "type": "string", "minLength": 1 },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sourceId", "reference", "locator", "sourceType", "provenance", "privacyClass", "accessStatus", "verificationStatus", "claimIds"],
+        "properties": {
+          "sourceId": { "type": "string", "minLength": 1 },
+          "reference": { "type": "string", "minLength": 1 },
+          "locator": { "type": "string" },
+          "sourceType": { "enum": ["primary", "secondary", "internal", "user-provided", "synthetic-fixture"] },
+          "provenance": { "type": "string", "minLength": 1 },
+          "privacyClass": { "enum": ["public", "internal", "confidential", "restricted"] },
+          "accessStatus": { "enum": ["available", "stale", "unavailable", "restricted", "contradictory"] },
+          "verificationStatus": { "enum": ["unverified", "verified", "requires-human", "not-verifiable", "fixture-only"] },
+          "claimIds": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claimId", "statement", "evidenceIds", "status", "reviewNote"],
+        "properties": {
+          "claimId": { "type": "string", "minLength": 1 },
+          "statement": { "type": "string", "minLength": 1 },
+          "evidenceIds": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "status": { "enum": ["supported", "uncertain", "unsupported"] },
+          "reviewNote": { "type": "string" }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "status": { "const": "supported" } }, "required": ["status"] },
+            "then": { "properties": { "evidenceIds": { "type": "array", "minItems": 1 } } }
+          }
+        ]
+      }
+    }
+  }
+}

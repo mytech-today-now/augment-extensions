@@ -1,0 +1,17 @@
+{
+  "briefId": "fixture-weekly-digest-001",
+  "status": "approved",
+  "audience": "Users of the fictional Northstar Notes app",
+  "purpose": "Explain how to find the Weekly Digest setting",
+  "channel": "Short help-center announcement",
+  "constraints": ["Use plain language", "Do not claim a real delivery schedule"],
+  "requestedFormat": "One heading and a short paragraph, 25 to 55 words",
+  "sourceRequirements": ["Use only the synthetic release note included with this fixture"],
+  "acceptanceCriteria": [
+    "Name the settings path from the source note",
+    "Link each product claim to a source ID",
+    "Do not imply this fictional example is a real product fact"
+  ],
+  "privacyClass": "public",
+  "owner": "fixture-content-owner"
+}

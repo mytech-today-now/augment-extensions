@@ -1,0 +1,45 @@
+{
+  "$id": "review-decision.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["reviewer", "artifactRef", "artifactRevision", "reviewedAt", "decision", "checks", "findings"],
+  "properties": {
+    "reviewer": { "type": "string", "minLength": 1 },
+    "artifactRef": { "type": "string", "minLength": 1 },
+    "artifactRevision": { "type": "string", "minLength": 1 },
+    "reviewedAt": { "type": "string", "minLength": 1 },
+    "decision": { "enum": ["pass", "revise", "escalate", "reject"] },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["checkId", "area", "outcome", "evidenceRefs", "note"],
+        "properties": {
+          "checkId": { "type": "string", "minLength": 1 },
+          "area": { "enum": ["factual-support", "instruction-safety", "privacy", "editorial", "accessibility", "domain-specific"] },
+          "outcome": { "enum": ["pass", "fail", "not-applicable", "needs-human"] },
+          "evidenceRefs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["findingId", "severity", "category", "description", "evidenceRefs", "requiredAction"],
+        "properties": {
+          "findingId": { "type": "string", "minLength": 1 },
+          "severity": { "enum": ["critical", "major", "minor"] },
+          "category": { "enum": ["factual-support", "instruction-safety", "privacy", "editorial", "accessibility", "domain-specific"] },
+          "description": { "type": "string", "minLength": 1 },
+          "evidenceRefs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "requiredAction": { "enum": ["correct", "remove", "verify", "human-review"] }
+        }
+      }
+    }
+  }
+}

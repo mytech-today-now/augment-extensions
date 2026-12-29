@@ -1,0 +1,11 @@
+{
+  "stage": "brief-intake",
+  "status": "needs-input",
+  "owner": "Name the stage owner",
+  "inputRefs": [],
+  "outputRefs": [],
+  "checks": [],
+  "failureOutcome": "clarify",
+  "nextStage": "brief-intake",
+  "summary": "State the missing requirement and the next action"
+}

@@ -1,0 +1,32 @@
+{
+  "runId": "fixture-attachment-claim-run-002",
+  "stateVersion": 1,
+  "status": "needs-human-review",
+  "currentStage": "independent-review",
+  "revisionCount": 2,
+  "maxRevisions": 2,
+  "stages": [
+    { "stage": "brief-intake", "status": "accepted", "attemptCount": 1, "artifactRefs": ["brief.json"] },
+    { "stage": "source-intake", "status": "accepted", "attemptCount": 1, "artifactRefs": ["evidence-map.json"] },
+    { "stage": "planning", "status": "accepted", "attemptCount": 1, "artifactRefs": ["evidence-map.json"] },
+    { "stage": "drafting", "status": "accepted", "attemptCount": 2, "artifactRefs": ["draft.md"] },
+    { "stage": "revision", "status": "accepted", "attemptCount": 2, "artifactRefs": ["draft.md"] },
+    { "stage": "independent-review", "status": "escalated", "attemptCount": 1, "artifactRefs": ["review-decision.json"] },
+    { "stage": "human-approval", "status": "pending", "attemptCount": 0, "artifactRefs": [] }
+  ],
+  "artifacts": [
+    { "reference": "brief.json", "revision": "approved-v1" },
+    { "reference": "evidence-map.json", "revision": "map-v1" },
+    { "reference": "draft.md", "revision": "draft-v1" },
+    { "reference": "review-decision.json", "revision": "review-v1" }
+  ],
+  "approval": {
+    "status": "pending",
+    "artifactRef": null,
+    "artifactRevision": null,
+    "approver": null,
+    "approvalRef": null,
+    "recordedAt": null
+  },
+  "updatedAt": "2026-01-15T14:02:00Z"
+}

@@ -4997,6 +4997,33 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "workflows/ai-content-pipeline": {
+      "path": "openspec/specs/workflows/ai-content-pipeline/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-h24r"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/ai-content-pipeline/**",
+        "cli/src/commands/__tests__/ai-content-pipeline-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".gitattributes",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json",
+        "openspec/changes/archive/2026-12-28-add-ai-content-pipeline/**",
+        "openspec/specs/workflows/ai-content-pipeline/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -12833,6 +12860,73 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-h24r": {
+      "title": "Add AI content pipeline workflow module and verify Augx GUI",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/ai-content-pipeline"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/ai-content-pipeline/README.md",
+        "augment-extensions/workflows/ai-content-pipeline/examples/README.md",
+        "augment-extensions/workflows/ai-content-pipeline/examples/approved-run/brief.json",
+        "augment-extensions/workflows/ai-content-pipeline/examples/approved-run/draft.md",
+        "augment-extensions/workflows/ai-content-pipeline/examples/approved-run/evidence-map.json",
+        "augment-extensions/workflows/ai-content-pipeline/examples/approved-run/final-handoff.json",
+        "augment-extensions/workflows/ai-content-pipeline/examples/approved-run/pipeline-state.json",
+        "augment-extensions/workflows/ai-content-pipeline/examples/approved-run/review-decision.json",
+        "augment-extensions/workflows/ai-content-pipeline/examples/approved-run/source-note.md",
+        "augment-extensions/workflows/ai-content-pipeline/examples/approved-run/stage-handoff.json",
+        "augment-extensions/workflows/ai-content-pipeline/examples/review-escalation/brief.json",
+        "augment-extensions/workflows/ai-content-pipeline/examples/review-escalation/draft.md",
+        "augment-extensions/workflows/ai-content-pipeline/examples/review-escalation/evidence-map.json",
+        "augment-extensions/workflows/ai-content-pipeline/examples/review-escalation/final-handoff.json",
+        "augment-extensions/workflows/ai-content-pipeline/examples/review-escalation/pipeline-state.json",
+        "augment-extensions/workflows/ai-content-pipeline/examples/review-escalation/review-decision.json",
+        "augment-extensions/workflows/ai-content-pipeline/examples/review-escalation/source-note.md",
+        "augment-extensions/workflows/ai-content-pipeline/module.json",
+        "augment-extensions/workflows/ai-content-pipeline/rules/01-workflow-map.md",
+        "augment-extensions/workflows/ai-content-pipeline/rules/02-brief-intake.md",
+        "augment-extensions/workflows/ai-content-pipeline/rules/03-sources-evidence-and-planning.md",
+        "augment-extensions/workflows/ai-content-pipeline/rules/04-drafting-and-handoffs.md",
+        "augment-extensions/workflows/ai-content-pipeline/rules/05-independent-review-and-revision.md",
+        "augment-extensions/workflows/ai-content-pipeline/rules/06-approval-privacy-and-recovery.md",
+        "augment-extensions/workflows/ai-content-pipeline/schemas/brief.schema.json",
+        "augment-extensions/workflows/ai-content-pipeline/schemas/evidence-map.schema.json",
+        "augment-extensions/workflows/ai-content-pipeline/schemas/final-handoff.schema.json",
+        "augment-extensions/workflows/ai-content-pipeline/schemas/pipeline-state.schema.json",
+        "augment-extensions/workflows/ai-content-pipeline/schemas/review-decision.schema.json",
+        "augment-extensions/workflows/ai-content-pipeline/schemas/stage-handoff.schema.json",
+        "augment-extensions/workflows/ai-content-pipeline/scripts/validate.cjs",
+        "augment-extensions/workflows/ai-content-pipeline/sources.md",
+        "augment-extensions/workflows/ai-content-pipeline/templates/brief.json",
+        "augment-extensions/workflows/ai-content-pipeline/templates/evidence-map.json",
+        "augment-extensions/workflows/ai-content-pipeline/templates/final-handoff.json",
+        "augment-extensions/workflows/ai-content-pipeline/templates/pipeline-state.json",
+        "augment-extensions/workflows/ai-content-pipeline/templates/review-decision.json",
+        "augment-extensions/workflows/ai-content-pipeline/templates/stage-handoff.json",
+        "cli/src/commands/__tests__/ai-content-pipeline-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".gitattributes",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json",
+        "openspec/changes/archive/2026-12-28-add-ai-content-pipeline/proposal.md",
+        "openspec/changes/archive/2026-12-28-add-ai-content-pipeline/design.md",
+        "openspec/changes/archive/2026-12-28-add-ai-content-pipeline/tasks.md",
+        "openspec/changes/archive/2026-12-28-add-ai-content-pipeline/specs/workflows/ai-content-pipeline/spec.md",
+        "openspec/specs/workflows/ai-content-pipeline/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -15117,7 +15211,8 @@
         "bd-fsrv",
         "bd-9drj",
         "bd-ehyl",
-        "bd-ohys"
+        "bd-ohys",
+        "bd-h24r"
       ],
       "governedBy": [
         "terminal-manager",
@@ -15169,7 +15264,8 @@
         "examples/agent-harness",
         "examples/mcp-server",
         "workflows/token-budget",
-        "workflows/prompt-engineering"
+        "workflows/prompt-engineering",
+        "workflows/ai-content-pipeline"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -16271,7 +16367,8 @@
         "bd-9drj",
         "bd-ehyl",
         "bd-ohys",
-        "bd-9tfk"
+        "bd-9tfk",
+        "bd-h24r"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16371,7 +16468,8 @@
         "coding-standards/react-native-testing-library",
         "examples/mcp-server",
         "workflows/token-budget",
-        "workflows/prompt-engineering"
+        "workflows/prompt-engineering",
+        "workflows/ai-content-pipeline"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -17087,7 +17185,8 @@
         "bd-9drj",
         "bd-ehyl",
         "bd-ohys",
-        "bd-9tfk"
+        "bd-9tfk",
+        "bd-h24r"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17180,7 +17279,8 @@
         "workflows/openspec",
         "examples/mcp-server",
         "workflows/token-budget",
-        "workflows/prompt-engineering"
+        "workflows/prompt-engineering",
+        "workflows/ai-content-pipeline"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -17267,7 +17367,8 @@
         "bd-x0wd",
         "bd-w7nb",
         "bd-u88z",
-        "bd-ehyl"
+        "bd-ehyl",
+        "bd-h24r"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -17315,7 +17416,8 @@
         "workflows/openspec",
         "examples/agent-harness",
         "examples/mcp-server",
-        "workflows/prompt-engineering"
+        "workflows/prompt-engineering",
+        "workflows/ai-content-pipeline"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -18123,7 +18225,8 @@
         "bd-fsrv",
         "bd-9drj",
         "bd-ehyl",
-        "bd-ohys"
+        "bd-ohys",
+        "bd-h24r"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18180,7 +18283,8 @@
         "examples/agent-harness",
         "examples/mcp-server",
         "workflows/token-budget",
-        "workflows/prompt-engineering"
+        "workflows/prompt-engineering",
+        "workflows/ai-content-pipeline"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -18262,7 +18366,8 @@
         "bd-fsrv",
         "bd-9drj",
         "bd-ehyl",
-        "bd-ohys"
+        "bd-ohys",
+        "bd-h24r"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -18317,7 +18422,8 @@
         "examples/agent-harness",
         "examples/mcp-server",
         "workflows/token-budget",
-        "workflows/prompt-engineering"
+        "workflows/prompt-engineering",
+        "workflows/ai-content-pipeline"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -18841,7 +18947,8 @@
         "bd-hi2k",
         "bd-w7nb",
         "bd-9drj",
-        "bd-ohys"
+        "bd-ohys",
+        "bd-h24r"
       ],
       "governedBy": [
         "workflows/agent-engineering",
@@ -18879,7 +18986,8 @@
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
         "examples/agent-harness",
-        "workflows/token-budget"
+        "workflows/token-budget",
+        "workflows/ai-content-pipeline"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -41665,6 +41773,578 @@
         "coordination-system.md"
       ],
       "createdBy": "bd-ohys",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/README.md": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/examples/README.md": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/examples/approved-run/brief.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/examples/approved-run/draft.md": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/examples/approved-run/evidence-map.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/examples/approved-run/final-handoff.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/examples/approved-run/pipeline-state.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/examples/approved-run/review-decision.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/examples/approved-run/source-note.md": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/examples/approved-run/stage-handoff.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/examples/review-escalation/brief.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/examples/review-escalation/draft.md": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/examples/review-escalation/evidence-map.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/examples/review-escalation/final-handoff.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/examples/review-escalation/pipeline-state.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/examples/review-escalation/review-decision.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/examples/review-escalation/source-note.md": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/module.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/rules/01-workflow-map.md": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/rules/02-brief-intake.md": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/rules/03-sources-evidence-and-planning.md": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/rules/04-drafting-and-handoffs.md": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/rules/05-independent-review-and-revision.md": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/rules/06-approval-privacy-and-recovery.md": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/schemas/brief.schema.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/schemas/evidence-map.schema.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/schemas/final-handoff.schema.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/schemas/pipeline-state.schema.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/schemas/review-decision.schema.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/schemas/stage-handoff.schema.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/scripts/validate.cjs": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/sources.md": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/templates/brief.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/templates/evidence-map.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/templates/final-handoff.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/templates/pipeline-state.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/templates/review-decision.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "augment-extensions/workflows/ai-content-pipeline/templates/stage-handoff.json": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "cli/src/commands/__tests__/ai-content-pipeline-module.integration.test.ts": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "openspec/changes/archive/2026-12-28-add-ai-content-pipeline/proposal.md": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "openspec/changes/archive/2026-12-28-add-ai-content-pipeline/design.md": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "openspec/changes/archive/2026-12-28-add-ai-content-pipeline/tasks.md": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "openspec/changes/archive/2026-12-28-add-ai-content-pipeline/specs/workflows/ai-content-pipeline/spec.md": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
+      "modifiedBy": []
+    },
+    "openspec/specs/workflows/ai-content-pipeline/spec.md": {
+      "governedBy": [
+        "workflows/ai-content-pipeline"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-h24r",
       "modifiedBy": []
     }
   }

@@ -1,0 +1,61 @@
+{
+  "$id": "pipeline-state.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["runId", "stateVersion", "status", "currentStage", "revisionCount", "maxRevisions", "stages", "artifacts", "approval", "updatedAt"],
+  "properties": {
+    "runId": { "type": "string", "minLength": 1 },
+    "stateVersion": { "const": 1 },
+    "status": { "enum": ["awaiting-clarification", "in-progress", "needs-human-review", "approved", "rejected", "cancelled", "failed"] },
+    "currentStage": { "enum": ["brief-intake", "source-intake", "planning", "drafting", "independent-review", "revision", "human-approval", "final-handoff"] },
+    "revisionCount": { "type": "integer", "minimum": 0 },
+    "maxRevisions": { "type": "integer", "minimum": 0 },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["stage", "status", "attemptCount", "artifactRefs"],
+        "properties": {
+          "stage": { "enum": ["brief-intake", "source-intake", "planning", "drafting", "independent-review", "revision", "human-approval", "final-handoff"] },
+          "status": { "enum": ["pending", "accepted", "needs-input", "needs-revision", "escalated", "blocked", "skipped"] },
+          "attemptCount": { "type": "integer", "minimum": 0 },
+          "artifactRefs": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["reference", "revision"],
+        "properties": {
+          "reference": { "type": "string", "minLength": 1 },
+          "revision": { "type": "string", "minLength": 1 },
+          "digest": { "type": "string" }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "artifactRef", "artifactRevision", "approver", "approvalRef", "recordedAt"],
+      "properties": {
+        "status": { "enum": ["pending", "approved", "rejected", "invalidated"] },
+        "artifactRef": { "type": ["string", "null"] },
+        "artifactRevision": { "type": ["string", "null"] },
+        "approver": { "type": ["string", "null"] },
+        "approvalRef": { "type": ["string", "null"] },
+        "recordedAt": { "type": ["string", "null"] }
+      }
+    },
+    "updatedAt": { "type": "string", "minLength": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "approved" } }, "required": ["status"] },
+      "then": { "properties": { "approval": { "type": "object", "properties": { "status": { "const": "approved" } }, "required": ["status"] } } }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "briefId": "fixture-attachment-claim-002",
+  "status": "approved",
+  "audience": "Users of the fictional Northstar Notes app",
+  "purpose": "Explain the Weekly Digest feature",
+  "channel": "Short help-center announcement",
+  "constraints": ["Do not infer behavior that is absent from the source"],
+  "requestedFormat": "One short paragraph",
+  "sourceRequirements": ["Use the included synthetic release note"],
+  "acceptanceCriteria": ["Each product claim has supporting evidence", "Unresolved claims go to human review"],
+  "privacyClass": "public",
+  "owner": "fixture-content-owner"
+}

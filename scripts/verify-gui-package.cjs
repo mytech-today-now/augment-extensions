@@ -66,6 +66,8 @@ const beadsId = 'workflows/beads';
 expected.push(beadsId);
 const securityReviewId = 'workflows/security-review';
 expected.push(securityReviewId);
+const aiContentPipelineId = 'workflows/ai-content-pipeline';
+expected.push(aiContentPipelineId);
 const localAiStackId = 'workflows/local-ai-stack';
 expected.push(localAiStackId);
 const mcpServerId = 'examples/mcp-server';
@@ -4813,6 +4815,119 @@ async function verify(consumer, packageRoot) {
       const snippet = redactDecisionText(content).split(/\r?\n/).find(line => line.trim())?.trim();
       assert(snippet && output.includes(snippet.slice(0, 80)),
         'Installed GUI did not display MCP example asset ' + asset);
+    }
+  });
+  const packagedAiContentPipeline = discoverModules().find(module => module.fullName === aiContentPipelineId);
+  check('installed AI content pipeline workflow metadata, inventory, assets, searches, and validation survive packaging', () => {
+    assert(packagedAiContentPipeline, 'Packaged AI content pipeline workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === aiContentPipelineId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedAiContentPipeline.path, 'module.json'), 'utf8'));
+    const metadata = packagedAiContentPipeline.metadata;
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'ai-content-pipeline');
+    assert.strictEqual(manifest.displayName, 'AI Content Pipeline Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(metadata.dependencies, []);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedAiContentPipeline.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedAiContentPipeline), manifest.guiAssets.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(packagedAiContentPipeline.path), manifest.augment.characterCount);
+    assert.strictEqual(metadata.augment.characterCount, manifest.augment.characterCount);
+    assert(command(['validate', aiContentPipelineId]).stdout.includes('Character count matches declaration'));
+    const guiMatches = filterModulesForGui(discoverModules()).filter(module => module.fullName === aiContentPipelineId);
+    assert.strictEqual(guiMatches.length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedAiContentPipeline.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged AI content pipeline asset was empty: ' + asset);
+      assert(command(['show', aiContentPipelineId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged AI content pipeline asset was not readable: ' + asset);
+    }
+    for (const query of [aiContentPipelineId, manifest.displayName, 'evidence-backed content workflow', 'source-provenance', 'human-approval']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + aiContentPipelineId), 'Packaged AI content pipeline search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + aiContentPipelineId).length - 1, 1,
+        'Packaged AI content pipeline search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedAiContentPipeline, query), 'Generic module search did not match ' + query);
+    }
+  });
+  const aiContentPipelineProject = path.join(consumer, 'ai-content-pipeline fixture');
+  const aiContentPipelineConfig = path.join(aiContentPipelineProject, '.augment', 'extensions.json');
+  const aiContentPipelineHandwritten = path.join(aiContentPipelineProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(aiContentPipelineHandwritten), { recursive: true });
+  const aiContentPipelineProjectState = {
+    version: 'fixture',
+    modules: [{ name: 'coding-standards/python', version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true },
+    custom: { source: 'fixture' }
+  };
+  fs.writeFileSync(aiContentPipelineConfig, JSON.stringify(aiContentPipelineProjectState));
+  fs.writeFileSync(aiContentPipelineHandwritten, '# Keep this file\n');
+  const aiContentPipelineLink = cp.spawnSync(process.execPath, [cli, 'link', aiContentPipelineId], {
+    cwd: aiContentPipelineProject, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000
+  });
+  assert.strictEqual(aiContentPipelineLink.status, 0,
+    'Installed AI content pipeline CLI link failed: ' + aiContentPipelineLink.stderr);
+  assert(JSON.parse(fs.readFileSync(aiContentPipelineConfig, 'utf8')).modules.some(module => module.name === aiContentPipelineId),
+    'Installed AI content pipeline CLI did not link the workflow');
+  const aiContentPipelineUnlink = cp.spawnSync(process.execPath, [cli, 'unlink', aiContentPipelineId], {
+    cwd: aiContentPipelineProject, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000
+  });
+  assert.strictEqual(aiContentPipelineUnlink.status, 0,
+    'Installed AI content pipeline CLI unlink failed: ' + aiContentPipelineUnlink.stderr);
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(aiContentPipelineConfig, 'utf8')), aiContentPipelineProjectState,
+    'Installed AI content pipeline CLI lifecycle did not restore unrelated project configuration');
+  assert.strictEqual(fs.readFileSync(aiContentPipelineHandwritten, 'utf8'), '# Keep this file\n');
+  const aiContentPipelineAssets = getGuiModuleAssets(packagedAiContentPipeline);
+  let aiContentPipelineSelectionCount = 0;
+  const aiContentPipelineLogStart = logs.length;
+  const aiContentPipelineOriginalDirectory = process.cwd();
+  try {
+    process.chdir(aiContentPipelineProject);
+    await session([
+      { action: 'search' }, { searchTerm: aiContentPipelineId }, { linkNow: false }, { viewDetails: true },
+      { moduleId: aiContentPipelineId }, ...aiContentPipelineAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [aiContentPipelineId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const actionQuestion = questions.find(question => question.name === 'action');
+      if (actionQuestion) assert(actionQuestion.choices.some(choice => choice.value === 'link-workflows'));
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === aiContentPipelineId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of aiContentPipelineAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        aiContentPipelineSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === aiContentPipelineId));
+        const state = JSON.parse(fs.readFileSync(aiContentPipelineConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === aiContentPipelineId),
+          aiContentPipelineSelectionCount === 2
+        );
+      }
+    });
+  } finally {
+    process.chdir(aiContentPipelineOriginalDirectory);
+  }
+  check('installed AI content pipeline GUI searches, browses every asset, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(aiContentPipelineLogStart).join('\n');
+    assert.strictEqual(aiContentPipelineSelectionCount, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(aiContentPipelineConfig, 'utf8')), aiContentPipelineProjectState);
+    assert.strictEqual(fs.readFileSync(aiContentPipelineHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + aiContentPipelineId));
+    assert(output.includes('Purpose: ' + packagedAiContentPipeline.metadata.description));
+    for (const asset of aiContentPipelineAssets) {
+      const content = fs.readFileSync(path.join(packagedAiContentPipeline.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display AI content pipeline asset ' + asset);
     }
   });
   assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');

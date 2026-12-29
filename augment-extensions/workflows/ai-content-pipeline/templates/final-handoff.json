@@ -1,0 +1,17 @@
+{
+  "handoffId": "replace-with-handoff-id",
+  "status": "needs-human-review",
+  "artifactRef": "path/to/draft.md",
+  "artifactRevision": "draft-revision-id",
+  "evidenceRefs": [],
+  "checkRefs": [],
+  "unresolvedRisks": ["Replace with unresolved risks or use an empty list"],
+  "approval": {
+    "status": "pending",
+    "approver": null,
+    "approvalRef": null,
+    "artifactRef": null,
+    "artifactRevision": null
+  },
+  "nextAction": "Name the next owner and action"
+}

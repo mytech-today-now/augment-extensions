@@ -1,0 +1,34 @@
+{
+  "$id": "final-handoff.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["handoffId", "status", "artifactRef", "artifactRevision", "evidenceRefs", "checkRefs", "unresolvedRisks", "approval", "nextAction"],
+  "properties": {
+    "handoffId": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["approved", "needs-human-review", "blocked", "rejected"] },
+    "artifactRef": { "type": "string", "minLength": 1 },
+    "artifactRevision": { "type": "string", "minLength": 1 },
+    "evidenceRefs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "checkRefs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "unresolvedRisks": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "approver", "approvalRef", "artifactRef", "artifactRevision"],
+      "properties": {
+        "status": { "enum": ["pending", "approved", "rejected", "invalidated"] },
+        "approver": { "type": ["string", "null"] },
+        "approvalRef": { "type": ["string", "null"] },
+        "artifactRef": { "type": ["string", "null"] },
+        "artifactRevision": { "type": ["string", "null"] }
+      }
+    },
+    "nextAction": { "type": "string", "minLength": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "approved" } }, "required": ["status"] },
+      "then": { "properties": { "approval": { "type": "object", "properties": { "status": { "const": "approved" } }, "required": ["status"] } } }
+    }
+  ]
+}

@@ -1633,6 +1633,20 @@ augx link workflows/local-ai-stack
 augx link workflows/agent-engineering
 ```
 
+### AI Content Pipeline Workflow
+- **Module**: `workflows/ai-content-pipeline`
+- **Version**: 1.0.0
+- **Character Count**: ~67,742
+- **Description**: A bounded, evidence-backed content workflow from an approved brief through independent review and human-approved handoff.
+- **Contents**: Six stage rules, six schemas and templates, a deterministic validator, and synthetic approved and escalation examples.
+- **Boundaries**: Static guidance only. It does not call providers, retain source content, publish, or send content. Agent Engineering and Decision Layer are optional companions.
+
+**Usage**:
+```bash
+augx show workflows/ai-content-pipeline README.md
+augx link workflows/ai-content-pipeline
+```
+
 ### Beads Workflow
 - **Module**: `workflows/beads`
 - **Version**: 1.0.0
@@ -1921,11 +1935,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 110
+- **Total Modules**: 111
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 13
+- **Workflows**: 14
 - **Examples**: 6
 - **Total Skills**: 4
-- **Total Character Count**: ~6,454,762
+- **Total Character Count**: ~6,522,504

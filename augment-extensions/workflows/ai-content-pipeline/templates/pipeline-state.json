@@ -1,0 +1,19 @@
+{
+  "runId": "replace-with-run-id",
+  "stateVersion": 1,
+  "status": "awaiting-clarification",
+  "currentStage": "brief-intake",
+  "revisionCount": 0,
+  "maxRevisions": 2,
+  "stages": [],
+  "artifacts": [],
+  "approval": {
+    "status": "pending",
+    "artifactRef": null,
+    "artifactRevision": null,
+    "approver": null,
+    "approvalRef": null,
+    "recordedAt": null
+  },
+  "updatedAt": "YYYY-MM-DDThh:mm:ssZ"
+}

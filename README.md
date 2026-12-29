@@ -32,7 +32,7 @@ Four categories cover language and framework standards, domain guidance, repeata
 | --- | ---: | --- |
 | [Coding standards](#coding-standards) | 57 | Practical guidance for languages, frameworks, platforms, and development tools. |
 | [Domain rules and visual design](#domain-rules) | 34 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms. |
-| [Workflows](#workflows) | 13 | Step-by-step processes and integrations for recurring development and team tasks. |
+| [Workflows](#workflows) | 14 | Step-by-step processes and integrations for recurring development and team tasks. |
 | [Examples](#examples) | 6 | Reusable project examples that show how patterns and integrations can fit together. |
 
 Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a plain-text list.
@@ -1708,7 +1708,7 @@ augment-extensions/
 
 ## Module Catalog
 
-This inventory covers all 110 module manifests maintained in this repository: 57 coding standards, 34 domain rules, 13 workflow modules, and 6 example modules. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
+This inventory covers all 111 module manifests maintained in this repository: 57 coding standards, 34 domain rules, 14 workflow modules, and 6 example modules. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
 
 <a id="coding-standards"></a>
 ### Coding Standards (57)
@@ -1810,10 +1810,11 @@ This inventory covers all 110 module manifests maintained in this repository: 57
 - [Visual Design System](augment-extensions/visual-design/README.md) (<code>visual-design</code>): Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation. Rule topics: Accessibility, Color, Typography, and Motion Rules; Design Practice Rules; Visual Design Guidance Index; Platform and Layout Guidance.
 
 <a id="workflows"></a>
-### Workflows (13)
+### Workflows (14)
 
 - [ADR Support Module](augment-extensions/workflows/adr-support/README.md) (<code>workflows/adr-support</code>): Automatic Architecture Decision Record (ADR) management with decision detection, lifecycle tracking, templates, and integration with OpenSpec and Beads workflows. Rule topics: ADR Creation Guidelines; Beads Integration Rules; Conflict Detection Rules; Decision Detection Rules; ADR Lifecycle Management; OpenSpec Integration Rules; Template Selection Rules; ADR Validation Rules.
 - [Agent Engineering Workflow](augment-extensions/workflows/agent-engineering/README.md) (<code>workflows/agent-engineering</code>): Create scoped agents, protected harnesses, bounded loops, and durable dependency graphs with validated contracts and deterministic local examples. Rule topics: Responsibilities and Adoption; Agent Creation, Delegation, and Ownership; Contracts, Tools, Evidence, and Trust; Bounded Execution and Recovery; Graphs, Checkpoints, and Effects; Controlled Improvement and Evaluation.
+- [AI Content Pipeline Workflow](augment-extensions/workflows/ai-content-pipeline/README.md) (<code>workflows/ai-content-pipeline</code>): Standalone workflow for evidence-backed content from approved brief through independent review, bounded revision, and human-approved handoff. Rule topics: Workflow Stages and Transitions; Brief Intake and Authorization; Sources, Evidence, and Planning; Drafting and Handoff Contracts; Independent Review and Bounded Revision; Approval, Privacy, and Recovery.
 - [Beads Workflow](augment-extensions/workflows/beads/README.md) (<code>workflows/beads</code>): Project-agnostic guidance for durable Beads task tracking, dependency-aware work, agent handoffs, and safe synchronization. Rule topics: Inspect the Tracker and Create Actionable Issues; Represent Dependencies and Choose Ready Work; Record Progress and Hand Off Work; Synchronize and Recover Task State Safely.
 - [Cross-Platform Distribution Workflow](augment-extensions/workflows/cross-platform/README.md) (<code>workflows/cross-platform</code>): Day-to-day guide for distributing Augx extension modules into Claude Code, Cursor, Windsurf, and GitHub Copilot via 'augx export' and 'augx link --mirror'. Covers per-tool target paths, drift resolution, Windows symlink fallback, and the MCP-first task-context contract. Rule topics: Drift Resolution Playbook; `augx export` Day-to-Day Guide; MCP Snippet Inlining; `augx link --mirror` Day-to-Day Guide; Windows Symlink Fallback.
 - [Database Design and Development Workflow](augment-extensions/workflows/database/README.md) (<code>workflows/database</code>): Comprehensive workflow for database design, schema development, migration management, optimization, and testing. Covers relational, NoSQL, vector, and flat databases. Rule topics: Data Migration Workflow; Database Documentation Standards; Migration Workflow; Optimization Workflow; Schema Design Workflow; Database Testing Patterns; Database Design and Development Workflow.

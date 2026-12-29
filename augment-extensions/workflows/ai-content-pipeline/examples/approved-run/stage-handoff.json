@@ -1,0 +1,15 @@
+{
+  "stage": "independent-review",
+  "status": "accepted",
+  "owner": "fixture-independent-reviewer",
+  "inputRefs": ["brief.json", "evidence-map.json", "draft.md"],
+  "outputRefs": ["review-decision.json"],
+  "checks": [
+    { "criterion": "All product claims have fixture evidence", "outcome": "pass", "evidenceRefs": ["C-01", "S-01"] },
+    { "criterion": "Privacy and instruction-safety review is recorded", "outcome": "pass", "evidenceRefs": ["review-decision.json"] },
+    { "criterion": "The exact draft revision is identified", "outcome": "pass", "evidenceRefs": ["draft.md"] }
+  ],
+  "failureOutcome": "none",
+  "nextStage": "human-approval",
+  "summary": "Illustrative fixture review passed for draft-v2; no real review occurred."
+}

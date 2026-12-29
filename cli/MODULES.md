@@ -1709,6 +1709,24 @@ augx link visual-design
 augx link workflows/agent-engineering
 ```
 
+### AI Content Pipeline Workflow
+- **Module**: `workflows/ai-content-pipeline`
+- **Version**: 1.0.0
+- **Character Count**: ~67,742
+- **Description**: A bounded, evidence-backed content workflow from approved brief through independent review and human-approved handoff.
+- **Contents**:
+  - 01 workflow map
+  - 02 brief intake
+  - 03 sources evidence and planning
+  - 04 drafting and handoffs
+  - 05 independent review and revision
+  - 06 approval privacy and recovery
+
+**Usage**:
+```bash
+augx link workflows/ai-content-pipeline
+```
+
 ### Beads Workflow
 - **Module**: `workflows/beads`
 - **Version**: 1.0.0
@@ -1985,10 +2003,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 110
+- **Total Modules**: 111
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 10
+- **Workflows**: 11
 - **Examples**: 6
 - **Workflow**: 3
-- **Total Character Count**: ~6,454,762
+- **Total Character Count**: ~6,522,504

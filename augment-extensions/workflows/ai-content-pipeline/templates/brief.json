@@ -1,0 +1,13 @@
+{
+  "briefId": "replace-with-brief-id",
+  "status": "needs-clarification",
+  "audience": "Name the intended audience",
+  "purpose": "Describe the intended outcome",
+  "channel": "Name the channel and delivery context",
+  "constraints": ["List required and excluded content"],
+  "requestedFormat": "Describe format, length, and language",
+  "sourceRequirements": ["List acceptable sources and freshness needs"],
+  "acceptanceCriteria": ["Write an observable review criterion"],
+  "privacyClass": "public",
+  "owner": "Name the request owner"
+}

@@ -1,0 +1,17 @@
+{
+  "handoffId": "fixture-weekly-digest-handoff-001",
+  "status": "approved",
+  "artifactRef": "examples/approved-run/draft.md",
+  "artifactRevision": "draft-v2",
+  "evidenceRefs": ["C-01", "S-01"],
+  "checkRefs": ["examples/approved-run/review-decision.json"],
+  "unresolvedRisks": [],
+  "approval": {
+    "status": "approved",
+    "approver": "fixture-content-owner",
+    "approvalRef": "fixture-approval-record-001",
+    "artifactRef": "examples/approved-run/draft.md",
+    "artifactRevision": "draft-v2"
+  },
+  "nextAction": "Use only as an offline fixture; real distribution requires separate authorization."
+}

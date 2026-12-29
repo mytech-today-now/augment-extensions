@@ -1,0 +1,29 @@
+{
+  "$id": "stage-handoff.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["stage", "status", "owner", "inputRefs", "outputRefs", "checks", "failureOutcome", "nextStage", "summary"],
+  "properties": {
+    "stage": { "enum": ["brief-intake", "source-intake", "planning", "drafting", "independent-review", "revision", "human-approval", "final-handoff"] },
+    "status": { "enum": ["ready", "accepted", "needs-input", "needs-revision", "escalated", "blocked", "rejected"] },
+    "owner": { "type": "string", "minLength": 1 },
+    "inputRefs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "outputRefs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["criterion", "outcome", "evidenceRefs"],
+        "properties": {
+          "criterion": { "type": "string", "minLength": 1 },
+          "outcome": { "enum": ["pass", "fail", "not-applicable", "needs-human"] },
+          "evidenceRefs": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "failureOutcome": { "enum": ["none", "clarify", "replan", "revise", "escalate", "stop"] },
+    "nextStage": { "type": ["string", "null"], "enum": ["brief-intake", "source-intake", "planning", "drafting", "independent-review", "revision", "human-approval", "final-handoff", null] },
+    "summary": { "type": "string", "minLength": 1 }
+  }
+}

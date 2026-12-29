@@ -1,0 +1,17 @@
+{
+  "handoffId": "fixture-attachment-claim-handoff-002",
+  "status": "needs-human-review",
+  "artifactRef": "examples/review-escalation/draft.md",
+  "artifactRevision": "draft-v1",
+  "evidenceRefs": ["C-02", "S-01"],
+  "checkRefs": ["examples/review-escalation/review-decision.json"],
+  "unresolvedRisks": ["C-02 has no supporting source and remains in the draft."],
+  "approval": {
+    "status": "pending",
+    "approver": null,
+    "approvalRef": null,
+    "artifactRef": null,
+    "artifactRevision": null
+  },
+  "nextAction": "The content owner must supply evidence or remove C-02, then request another independent review."
+}

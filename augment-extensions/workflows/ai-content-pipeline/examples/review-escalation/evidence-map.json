@@ -1,0 +1,32 @@
+{
+  "mapId": "fixture-attachment-claim-map-v1",
+  "sources": [
+    {
+      "sourceId": "S-01",
+      "reference": "examples/review-escalation/source-note.md",
+      "locator": "Synthetic release note, first paragraph",
+      "sourceType": "synthetic-fixture",
+      "provenance": "Written as fictional test data for this module",
+      "privacyClass": "public",
+      "accessStatus": "available",
+      "verificationStatus": "fixture-only",
+      "claimIds": ["C-01"]
+    }
+  ],
+  "claims": [
+    {
+      "claimId": "C-01",
+      "statement": "The fictional product offers a Weekly Digest option.",
+      "evidenceIds": ["S-01"],
+      "status": "supported",
+      "reviewNote": "Supported only within the synthetic fixture."
+    },
+    {
+      "claimId": "C-02",
+      "statement": "The digest includes file attachments.",
+      "evidenceIds": [],
+      "status": "unsupported",
+      "reviewNote": "The synthetic source does not describe attachments."
+    }
+  ]
+}

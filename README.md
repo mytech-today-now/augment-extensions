@@ -6,11 +6,11 @@ Augment Extensions brings reusable, versioned coding standards, domain rules, wo
 
 [Get the npm package](https://www.npmjs.com/package/@mytechtoday/augment-extensions) · [Start the quickstart](#quickstart) · [Browse the module catalog](#module-catalog) · [See npm downloads](https://mytech.today/tools/augx.html#npm-downloads)
 
-[![Version](https://img.shields.io/badge/version-3.10.15-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.10.16-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
 MIT licensed · Install with npm · Add modules as your project grows.
 
-Current version: **3.10.15**. This release adds five workflow modules, makes the npm downloads chart interactive, and refreshes generated native rule exports. See the [3.10.15 release notes](CHANGELOG.md#31015---2026-12-28).
+Current version: **3.10.16**. This release adds the deterministic agent-loop demo and nine workflow modules, extends packaged GUI verification, and refreshes module catalogs. See the [3.10.16 release notes](CHANGELOG.md#31016---2026-12-29).
 
 **Supported tools:** Augment Code · Claude Code · Cursor · Windsurf · GitHub Copilot
 
@@ -64,7 +64,7 @@ Then run:"augx export --target all" and "augx context setup --host all"
 
 Then start vibe coding.
 
-Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [Latest release](./CHANGELOG.md#31015---2026-12-28). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
+Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [Latest release](./CHANGELOG.md#31016---2026-12-29). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
 ## Table of Contents
 
 - [How it works](#how-it-works)
@@ -313,7 +313,7 @@ Link only the modules you need. Run `augx gui` to browse modules, inspect their 
 
 ## Changes Since npm v3.10.13
 
-The npm v3.10.13 package was published from source commit [41c87b8](https://github.com/mytech-today-now/augment-extensions/commit/41c87b8a7d1cc1867dac0b991fada1f18f89feb5). The 3.10.15 source includes those examples, five workflow modules, an interactive npm downloads chart, and refreshed multi-tool exports.
+The npm v3.10.13 package was published from source commit [41c87b8](https://github.com/mytech-today-now/augment-extensions/commit/41c87b8a7d1cc1867dac0b991fada1f18f89feb5). The 3.10.16 source includes those examples, 14 workflow modules, an interactive npm downloads chart, and refreshed multi-tool exports.
 
 ### Modules and package integration
 

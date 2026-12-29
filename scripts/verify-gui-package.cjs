@@ -74,6 +74,8 @@ const aiContentPipelineId = 'workflows/ai-content-pipeline';
 expected.push(aiContentPipelineId);
 const agentSelfCritiqueId = 'workflows/agent-self-critique';
 expected.push(agentSelfCritiqueId);
+const experimentationId = 'workflows/experimentation';
+expected.push(experimentationId);
 const knowledgeSyncId = 'workflows/knowledge-sync';
 expected.push(knowledgeSyncId);
 const localAiStackId = 'workflows/local-ai-stack';
@@ -5514,6 +5516,109 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display agent self-critique asset ' + asset);
+    }
+  });
+  const packagedExperimentation = discoverModules().find(module => module.fullName === experimentationId);
+  check('installed experimentation inventory, assets, search, show, validation, and safe GUI assets survive packaging', () => {
+    assert(packagedExperimentation, 'Packaged experimentation workflow was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedExperimentation.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'experimentation');
+    assert.strictEqual(manifest.displayName, 'Experimentation Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedExperimentation.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedExperimentation), manifest.guiAssets.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(packagedExperimentation.path), manifest.augment.characterCount);
+    assert(command(['validate', experimentationId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === experimentationId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedExperimentation.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged experimentation asset was empty: ' + asset);
+      assert(command(['show', experimentationId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged experimentation asset was not readable: ' + asset);
+    }
+    for (const query of [experimentationId, 'prompt experiment', 'agent strategy', 'rule set comparison', 'safety guardrails']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + experimentationId), 'Packaged experimentation search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + experimentationId).length - 1, 1,
+        'Packaged experimentation search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedExperimentation, query), 'Generic module search did not match ' + query);
+    }
+    assert(!manifest.guiAssets.includes('module.json'), 'Manifest must not be exposed as a browsable guide');
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)), 'Every GUI asset must be declared in files');
+    const unsafeAssets = {
+      ...packagedExperimentation,
+      metadata: { ...packagedExperimentation.metadata, guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md'] }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(unsafeAssets), manifest.guiAssets.slice().sort());
+  });
+  const experimentationManifest = JSON.parse(fs.readFileSync(
+    path.join(packagedExperimentation.path, 'module.json'), 'utf8'
+  ));
+  const experimentationProject = path.join(consumer, 'experimentation fixture');
+  const experimentationConfig = path.join(experimentationProject, '.augment', 'extensions.json');
+  const experimentationHandwritten = path.join(experimentationProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(experimentationHandwritten), { recursive: true });
+  const experimentationProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'experimentation fixture' }
+  };
+  fs.writeFileSync(experimentationConfig, JSON.stringify(experimentationProjectState));
+  fs.writeFileSync(experimentationHandwritten, '# Keep this file\n');
+  let experimentationSelectionCount = 0;
+  const experimentationLogStart = logs.length;
+  const experimentationOriginalDirectory = process.cwd();
+  try {
+    process.chdir(experimentationProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'prompt experiment' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: experimentationId },
+      ...experimentationManifest.guiAssets.map(asset => ({ asset })),
+      { asset: 'back' },
+      { action: 'link-workflows' }, { selectedModules: [experimentationId, tokenBudgetId] }, { confirm: false },
+      { action: 'link-workflows' }, { selectedModules: [experimentationId, tokenBudgetId] }, { confirm: true },
+      { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
+      { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === experimentationId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of experimentationManifest.guiAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        experimentationSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === experimentationId));
+        const state = JSON.parse(fs.readFileSync(experimentationConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === experimentationId),
+          experimentationSelectionCount === 3
+        );
+      }
+    });
+  } finally {
+    process.chdir(experimentationOriginalDirectory);
+  }
+  check('installed experimentation GUI searches, browses every asset, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(experimentationLogStart).join('\n');
+    assert.strictEqual(experimentationSelectionCount, 3);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(experimentationConfig, 'utf8')), experimentationProjectState);
+    assert.strictEqual(fs.readFileSync(experimentationHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + experimentationId));
+    assert(output.includes('Purpose: ' + packagedExperimentation.metadata.description));
+    for (const asset of experimentationManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedExperimentation.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display experimentation asset ' + asset);
     }
   });
   const packagedKnowledgeSync = discoverModules().find(module => module.fullName === knowledgeSyncId);

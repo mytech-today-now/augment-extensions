@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-29T19:14:00.157Z",
+  "lastUpdated": "2026-12-29T21:00:23.941Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -5022,6 +5022,32 @@
         ".augment/coordination.json",
         "openspec/changes/archive/2026-12-28-add-ai-content-pipeline/**",
         "openspec/specs/workflows/ai-content-pipeline/spec.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/experimentation": {
+      "path": "openspec/specs/workflows/experimentation/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-3ghi"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/experimentation/**",
+        "tests/experimentation-module.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json",
+        "openspec/changes/archive/2026-12-29-add-experimentation-workflow/**",
+        "openspec/specs/workflows/experimentation/spec.md"
       ],
       "dependencies": []
     }
@@ -13161,6 +13187,45 @@
         ".augment/coordination.json"
       ],
       "dependencies": []
+    },
+    "bd-3ghi": {
+      "title": "Add experimentation workflow module",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/experimentation"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/experimentation/README.md",
+        "augment-extensions/workflows/experimentation/examples/README.md",
+        "augment-extensions/workflows/experimentation/examples/synthetic-prompt-comparison.md",
+        "augment-extensions/workflows/experimentation/module.json",
+        "augment-extensions/workflows/experimentation/rules/00-index.md",
+        "augment-extensions/workflows/experimentation/rules/01-decision-and-protocol.md",
+        "augment-extensions/workflows/experimentation/rules/02-variants-and-change-control.md",
+        "augment-extensions/workflows/experimentation/rules/03-assignment-and-execution.md",
+        "augment-extensions/workflows/experimentation/rules/04-outcomes-review-and-uncertainty.md",
+        "augment-extensions/workflows/experimentation/rules/05-safety-privacy-and-operations.md",
+        "augment-extensions/workflows/experimentation/rules/06-analysis-decision-and-rollout.md",
+        "tests/experimentation-module.test.ts",
+        "openspec/changes/archive/2026-12-29-add-experimentation-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-29-add-experimentation-workflow/design.md",
+        "openspec/changes/archive/2026-12-29-add-experimentation-workflow/tasks.md",
+        "openspec/changes/archive/2026-12-29-add-experimentation-workflow/specs/workflows/experimentation/spec.md",
+        "openspec/specs/workflows/experimentation/spec.md",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -15453,7 +15518,8 @@
         "bd-n3pa",
         "bd-o6ld",
         "bd-lekd",
-        "bd-s48b"
+        "bd-s48b",
+        "bd-3ghi"
       ],
       "governedBy": [
         "terminal-manager",
@@ -16613,7 +16679,8 @@
         "bd-ol49",
         "bd-o6ld",
         "bd-lekd",
-        "bd-s48b"
+        "bd-s48b",
+        "bd-3ghi"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17438,7 +17505,8 @@
         "bd-ol49",
         "bd-o6ld",
         "bd-lekd",
-        "bd-s48b"
+        "bd-s48b",
+        "bd-3ghi"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17624,7 +17692,8 @@
         "bd-n3pa",
         "bd-o6ld",
         "bd-lekd",
-        "bd-s48b"
+        "bd-s48b",
+        "bd-3ghi"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -18490,7 +18559,8 @@
         "bd-n3pa",
         "bd-o6ld",
         "bd-lekd",
-        "bd-s48b"
+        "bd-s48b",
+        "bd-3ghi"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18636,7 +18706,8 @@
         "bd-n3pa",
         "bd-o6ld",
         "bd-lekd",
-        "bd-s48b"
+        "bd-s48b",
+        "bd-3ghi"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -43500,6 +43571,235 @@
         "bd-s48b"
       ],
       "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/experimentation/README.md": {
+      "createdBy": "bd-3ghi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/experimentation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/experimentation/examples/README.md": {
+      "createdBy": "bd-3ghi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/experimentation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/experimentation/examples/synthetic-prompt-comparison.md": {
+      "createdBy": "bd-3ghi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/experimentation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/experimentation/module.json": {
+      "createdBy": "bd-3ghi",
+      "modifiedBy": [
+        "bd-3ghi"
+      ],
+      "governedBy": [
+        "workflows/experimentation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/experimentation/rules/00-index.md": {
+      "createdBy": "bd-3ghi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/experimentation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/experimentation/rules/01-decision-and-protocol.md": {
+      "createdBy": "bd-3ghi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/experimentation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/experimentation/rules/02-variants-and-change-control.md": {
+      "createdBy": "bd-3ghi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/experimentation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/experimentation/rules/03-assignment-and-execution.md": {
+      "createdBy": "bd-3ghi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/experimentation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/experimentation/rules/04-outcomes-review-and-uncertainty.md": {
+      "createdBy": "bd-3ghi",
+      "modifiedBy": [
+        "bd-3ghi"
+      ],
+      "governedBy": [
+        "workflows/experimentation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/experimentation/rules/05-safety-privacy-and-operations.md": {
+      "createdBy": "bd-3ghi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/experimentation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/experimentation/rules/06-analysis-decision-and-rollout.md": {
+      "createdBy": "bd-3ghi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/experimentation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "tests/experimentation-module.test.ts": {
+      "createdBy": "bd-3ghi",
+      "modifiedBy": [
+        "bd-3ghi"
+      ],
+      "governedBy": [
+        "workflows/experimentation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-29-add-experimentation-workflow/proposal.md": {
+      "createdBy": "bd-3ghi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/experimentation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-29-add-experimentation-workflow/design.md": {
+      "createdBy": "bd-3ghi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/experimentation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-29-add-experimentation-workflow/tasks.md": {
+      "createdBy": "bd-3ghi",
+      "modifiedBy": [
+        "bd-3ghi"
+      ],
+      "governedBy": [
+        "workflows/experimentation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-29-add-experimentation-workflow/specs/workflows/experimentation/spec.md": {
+      "createdBy": "bd-3ghi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/experimentation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/experimentation/spec.md": {
+      "createdBy": "bd-3ghi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/experimentation"
+      ],
       "rulesApplied": [
         "module-development.md",
         "character-count-management.md",

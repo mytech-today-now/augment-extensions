@@ -1716,6 +1716,21 @@ augx show workflows/ai-content-pipeline README.md
 augx link workflows/ai-content-pipeline
 ```
 
+### Experimentation Workflow
+- **Module**: `workflows/experimentation`
+- **Version**: 1.0.0
+- **Character Count**: 25,441
+- **Description**: Project-agnostic guidance for comparing prompts, agent strategies, and rule sets with controlled evaluations, predefined outcomes, relevant guardrails, and evidence-aware decisions.
+- **Contents**: Six focused lifecycle rules, a rule index, an examples index, and a self-contained synthetic prompt comparison.
+- **Boundaries**: Static guidance only. It does not run experiments, authorize production exposure, install tools, or collect telemetry.
+
+**Usage**:
+```bash
+augx search "prompt experiment"
+augx show workflows/experimentation README.md
+augx link workflows/experimentation
+```
+
 ### Human-in-the-Loop Workflow
 - **Module**: `workflows/human-in-the-loop`
 - **Version**: 1.0.0
@@ -2074,11 +2089,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 116
+- **Total Modules**: 119
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 15
+- **Workflows**: 21
 - **Examples**: 7
 - **Total Skills**: 4
-- **Total Character Count**: ~6,632,981
+- **Total Character Count**: ~6,738,690

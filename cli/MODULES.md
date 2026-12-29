@@ -1827,6 +1827,25 @@ augx link workflows/cross-platform
 augx link workflows/decision-layer
 ```
 
+### Experimentation Workflow
+- **Module**: `workflows/experimentation`
+- **Version**: 1.0.0
+- **Character Count**: ~25,441
+- **Description**: Project-agnostic guidance for comparing prompts, agent strategies, and rule sets with controlled evaluations and evidence-aware decisions.
+- **Contents**:
+  - 00 index
+  - 01 decision and protocol
+  - 02 variants and change control
+  - 03 assignment and execution
+  - 04 outcomes review and uncertainty
+  - 05 safety privacy and operations
+  - 06 analysis decision and rollout
+
+**Usage**:
+```bash
+augx link workflows/experimentation
+```
+
 ### Human-in-the-Loop Workflow
 - **Module**: `workflows/human-in-the-loop`
 - **Version**: 1.0.0
@@ -2122,10 +2141,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 117
+- **Total Modules**: 119
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 16
+- **Workflows**: 18
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~6,678,981
+- **Total Character Count**: ~6,738,690

@@ -1,0 +1,62 @@
+{
+  "name": "experimentation",
+  "version": "1.0.0",
+  "displayName": "Experimentation Workflow",
+  "description": "Project-agnostic guidance for comparing prompts, agent strategies, and rule sets with controlled evaluations and evidence-aware decisions.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "experimentation",
+    "prompt experiment",
+    "prompt evaluation",
+    "agent strategy",
+    "agent evaluation",
+    "rule set comparison",
+    "rule-set comparison",
+    "A/B testing",
+    "evaluation design",
+    "offline evaluation",
+    "statistical uncertainty",
+    "safety guardrails",
+    "experiment protocol"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 25441,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link static guidance with: augx link workflows/experimentation",
+      "Read the rule index and apply the phases that fit the decision and evaluation risk."
+    ]
+  },
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/synthetic-prompt-comparison.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-decision-and-protocol.md",
+    "rules/02-variants-and-change-control.md",
+    "rules/03-assignment-and-execution.md",
+    "rules/04-outcomes-review-and-uncertainty.md",
+    "rules/05-safety-privacy-and-operations.md",
+    "rules/06-analysis-decision-and-rollout.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/synthetic-prompt-comparison.md",
+    "rules/00-index.md",
+    "rules/01-decision-and-protocol.md",
+    "rules/02-variants-and-change-control.md",
+    "rules/03-assignment-and-execution.md",
+    "rules/04-outcomes-review-and-uncertainty.md",
+    "rules/05-safety-privacy-and-operations.md",
+    "rules/06-analysis-decision-and-rollout.md"
+  ]
+}

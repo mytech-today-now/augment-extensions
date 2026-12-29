@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-29T07:05:44.298Z",
+  "lastUpdated": "2026-12-29T17:22:42Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -13126,6 +13126,21 @@
         "cli/src/commands/__tests__/cost-control-module.integration.test.ts",
         "modules.md",
         "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    }
+  ,
+    "bd-mknt": {
+      "title": "Draft knowledge-sync workflow module implementation prompt",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "ai-prompts/knowledge-sync.md",
+        ".augment/coordination.json"
       ],
       "dependencies": []
     }
@@ -43314,6 +43329,16 @@
         "character-count-management.md",
         "no-em-dash.md",
         "coordination-system.md"
+      ]
+    }
+  ,
+    "ai-prompts/knowledge-sync.md": {
+      "createdBy": "bd-mknt",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md"
       ]
     }
   }

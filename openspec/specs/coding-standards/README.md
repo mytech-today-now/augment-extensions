@@ -188,6 +188,14 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Scope**: Cross-language guidance for Microsoft Entra identity, Azure RBAC, managed identities, SDK reliability, data and network protection, resilience, infrastructure changes, observability, and cost.
 - **Contents**: Six focused rules and static Azure RBAC and ARM examples. Azure remains a platform capability with no programming-language mapping.
 
+### [Data Protection Coding Standards](./data-protection/spec.md)
+- **Module**: `augment-extensions/coding-standards/data-protection/`
+- **Canonical ID**: `coding-standards/data-protection`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic cross-language guidance for data classification, encryption at rest and in transit, key management, tokenization, retention, secure deletion, and logging hygiene.
+- **Policy**: The consuming project's classification scheme, legal obligations, approved cryptography, key custody, retention schedule, and deletion controls remain authoritative.
+- **Examples**: Static review scenarios use synthetic identifiers and contain no credentials, real personal data, or live provider configuration.
+
 ### [Google Cloud Coding Standards](./google-cloud/spec.md)
 - **Module**: `augment-extensions/coding-standards/google-cloud/`
 - **Version**: 1.0.0

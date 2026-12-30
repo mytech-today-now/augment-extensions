@@ -246,6 +246,25 @@ augx link coding-standards/css
 augx link coding-standards/dart
 ```
 
+### Data Protection Coding Standards
+- **Module**: `coding-standards/data-protection`
+- **Version**: 1.0.0
+- **Character Count**: ~43,116
+- **Description**: Project-agnostic, cross-language guidance for data classification, encryption, key management, tokenization, secure deletion, retention, and logging hygiene.
+- **Contents**:
+  - 01 classification and handling
+  - 02 encryption at rest
+  - 03 encryption in transit
+  - 04 key management
+  - 05 tokenization and derived identifiers
+  - 06 retention and secure deletion
+  - 07 logging hygiene
+
+**Usage**:
+```bash
+augx link coding-standards/data-protection
+```
+
 ### Django Coding Standards
 - **Module**: `coding-standards/django`
 - **Version**: 1.0.0
@@ -2234,10 +2253,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 124
-- **Coding Standards**: 57
+- **Total Modules**: 125
+- **Coding Standards**: 58
 - **Domain Rules**: 34
 - **Workflows**: 23
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~6,870,620
+- **Total Character Count**: ~6,913,736

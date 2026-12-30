@@ -1,0 +1,53 @@
+{
+  "version": "1.0.0",
+  "name": "data-protection-standards",
+  "displayName": "Data Protection Coding Standards",
+  "description": "Project-agnostic, cross-language guidance for data classification, encryption, key management, tokenization, secure deletion, retention, and logging hygiene.",
+  "type": "coding-standards",
+  "tags": [
+    "data-protection",
+    "data protection",
+    "sensitive-data",
+    "data-classification",
+    "privacy",
+    "encryption-at-rest",
+    "encryption-in-transit",
+    "key-management",
+    "tokenization",
+    "secure-deletion",
+    "data-retention",
+    "logging-hygiene",
+    "secure-logging",
+    "cryptography",
+    "coding-standards",
+    "cross-language"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0",
+    "consumerBaselinePolicy": "Use the consuming project's classification, security, privacy, retention, and supported technology decisions. This module defines no company taxonomy or provider baseline.",
+    "documentationChecked": "2026-12-30"
+  },
+  "characterCount": 43116,
+  "lastUpdated": "2026-12-30",
+  "files": {
+    "rules": [
+      "01-classification-and-handling.md",
+      "02-encryption-at-rest.md",
+      "03-encryption-in-transit.md",
+      "04-key-management.md",
+      "05-tokenization-and-derived-identifiers.md",
+      "06-retention-and-secure-deletion.md",
+      "07-logging-hygiene.md"
+    ],
+    "examples": [
+      "README.md",
+      "data-lifecycle-review.md",
+      "logging-review.md"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "sources.md"
+    ]
+  }
+}

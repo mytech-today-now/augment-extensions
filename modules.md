@@ -424,6 +424,21 @@ augx link coding-standards/azure
 augx show coding-standards/azure README.md
 ```
 
+### Data Protection Coding Standards
+- **Module**: `coding-standards/data-protection`
+- **Version**: 1.0.0
+- **Character Count**: ~43,116
+- **Description**: Project-agnostic, cross-language guidance for classifying data and protecting it across storage, transit, access, retention, deletion, and logs.
+- **Contents**: Seven focused rules for classification and handling, encryption at rest and in transit, key management, tokenization, retention and secure deletion, and logging hygiene. Includes static review examples and source references.
+
+Apply the consuming project's own security policy and supported controls. Search Data Protection, data classification, encryption at rest, or secure deletion in `augx gui`.
+
+**Usage**:
+```sh
+augx link coding-standards/data-protection
+augx show coding-standards/data-protection README.md
+```
+
 ### Google Cloud Coding Standards
 - **Module**: `coding-standards/google-cloud`
 - **Version**: 1.0.0

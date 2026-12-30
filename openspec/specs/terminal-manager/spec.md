@@ -98,14 +98,14 @@ The GUI SHALL support searching, selecting, static browsing, and project linking
 
 #### Scenario: Browse all discovered coding standards
 
-- **GIVEN** the installed Augx package contains valid manifests for the 57 canonical modules listed in the search scenario
+- **GIVEN** the installed Augx package contains valid manifests for the 58 canonical modules listed in the search scenario
 - **WHEN** a user opens `Browse Coding Standards & Tools`
 - **THEN** the category list contains each canonical module for browsing and linking
 
 #### Scenario: Search and link every requested coding standard
 
-- **GIVEN** the installed Augx package contains all 57 requested module manifests
-- The canonical IDs are `coding-standards/angular`, `coding-standards/ansible`, `coding-standards/appium`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/flask`, `coding-standards/flutter`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/haskell`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jenkins`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/lean`, `coding-standards/matlab`, `coding-standards/nodejs`, `coding-standards/nestjs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/rails`, `coding-standards/react`, `coding-standards/react-native-testing-library`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`, `coding-standards/swift`, `coding-standards/tensorflow`, `coding-standards/terraform`, `coding-standards/typescript`, and `coding-standards/vue`.
+- **GIVEN** the installed Augx package contains all 58 requested module manifests
+- The canonical IDs are `coding-standards/angular`, `coding-standards/ansible`, `coding-standards/appium`, `coding-standards/assembly`, `coding-standards/aws`, `coding-standards/azure`, `coding-standards/bash`, `coding-standards/c`, `coding-standards/cordova`, `coding-standards/cpp`, `coding-standards/csharp`, `coding-standards/css`, `coding-standards/data-protection`, `coding-standards/dart`, `coding-standards/django`, `coding-standards/flask`, `coding-standards/flutter`, `coding-standards/fortran`, `coding-standards/fsharp`, `coding-standards/go`, `coding-standards/google-cloud`, `coding-standards/graphql`, `coding-standards/haskell`, `coding-standards/html`, `coding-standards/html-css-js`, `coding-standards/java`, `coding-standards/jenkins`, `coding-standards/jest`, `coding-standards/js`, `coding-standards/kotlin`, `coding-standards/lua`, `coding-standards/lean`, `coding-standards/matlab`, `coding-standards/nodejs`, `coding-standards/nestjs`, `coding-standards/nextjs`, `coding-standards/perl`, `coding-standards/php`, `coding-standards/playwright`, `coding-standards/powershell`, `coding-standards/python`, `coding-standards/python-ml-ai`, `coding-standards/q`, `coding-standards/r`, `coding-standards/rails`, `coding-standards/react`, `coding-standards/react-native-testing-library`, `coding-standards/ruby`, `coding-standards/rust`, `coding-standards/scala`, `coding-standards/spring`, `coding-standards/sql`, `coding-standards/svelte`, `coding-standards/swift`, `coding-standards/tensorflow`, `coding-standards/terraform`, `coding-standards/typescript`, and `coding-standards/vue`.
 - **WHEN** a user searches for each canonical module ID and selects it for linking
 - **THEN** each module is linked under its canonical ID exactly once and unrelated existing links remain intact
 
@@ -469,3 +469,35 @@ The terminal manager SHALL discover the RNTL module from its manifest and expose
 - **GIVEN** the installed Augx package contains the RNTL manifest and declared assets
 - **WHEN** the package verifier discovers the module and opens each declared browse asset
 - **THEN** the canonical ID, metadata, and every declared asset SHALL remain available to the generic manager
+
+### Requirement: Data Protection standards use the canonical GUI module flow
+
+The terminal manager SHALL discover `coding-standards/data-protection` from its manifest and use existing category browsing, search, details, static asset browsing, and reversible link workflows. It SHALL preserve this module's identity alongside general security and provider-specific modules without a special-case registry.
+
+#### Scenario: Search and inspect Data Protection standards
+
+- **GIVEN** the Data Protection, general security, and cloud-specific manifests are available
+- **WHEN** a user searches for the canonical ID or a Data Protection-specific alias and opens the result
+- **THEN** `coding-standards/data-protection` appears once with its own metadata in the coding-standards category
+- **AND** general security and provider-specific modules remain distinct
+
+#### Scenario: Browse module guidance as static text
+
+- **GIVEN** a user opens Data Protection module details through `augx gui`
+- **WHEN** the user browses the README, rules, sources, and examples
+- **THEN** each declared GUI asset is displayed as text without being executed
+- **AND** the manifest is not exposed as guidance content
+
+#### Scenario: Link and unlink while preserving project configuration
+
+- **GIVEN** a disposable consumer project contains unrelated module records, pins, settings, and user-authored files
+- **WHEN** a user links Data Protection, repeats the link, cancels an unlink, and confirms a later unlink through the GUI
+- **THEN** the module is linked at most once and removed only after confirmation
+- **AND** cancellation and completed unlink preserve all unrelated project data
+
+#### Scenario: Verify Data Protection in an installed package
+
+- **GIVEN** the Augx package contains the Data Protection manifest and declared inventory
+- **WHEN** package verification searches, validates, shows, browses, links, and unlinks the module in a disposable consumer
+- **THEN** the canonical ID and every declared asset remain available through the installed generic manager
+- **AND** unrelated consumer configuration remains unchanged

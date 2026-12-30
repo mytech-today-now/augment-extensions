@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-30T17:06:40.703Z",
+  "lastUpdated": "2026-12-30T18:32:32.000Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -270,7 +270,8 @@
         "bd-8rnl",
         "bd-0upp",
         "bd-dn2m",
-        "bd-hi2k"
+        "bd-hi2k",
+        "bd-ix4q"
       ],
       "relatedRules": [
         "module-development.md",
@@ -867,7 +868,12 @@
         "openspec/changes/archive/2026-12-26-add-react-native-testing-library/specs/coding-standards/react-native-testing-library/spec.md",
         "openspec/changes/archive/2026-12-26-add-react-native-testing-library/specs/terminal-manager/spec.md",
         "openspec/changes/archive/2026-12-26-add-react-native-testing-library/tasks.md",
-        "openspec/specs/coding-standards/react-native-testing-library/spec.md"
+        "openspec/specs/coding-standards/react-native-testing-library/spec.md",
+        "docs/marketing/names.txt",
+        "augment-extensions/coding-standards/data-protection/**",
+        "cli/src/commands/__tests__/data-protection-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-30-add-data-protection-coding-standards/**",
+        "openspec/specs/coding-standards/data-protection/spec.md"
       ]
     },
     "workflows/decision-layer": {
@@ -5128,6 +5134,35 @@
         ".augment/coordination.json",
         "openspec/changes/archive/*-add-observability-workflow/**",
         "openspec/specs/workflows/observability/spec.md"
+      ],
+      "dependencies": []
+    },
+    "coding-standards/data-protection": {
+      "path": "openspec/specs/coding-standards/data-protection/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-ix4q"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "docs/marketing/names.txt",
+        "augment-extensions/coding-standards/data-protection/**",
+        "cli/src/commands/__tests__/data-protection-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/changes/archive/2026-12-30-add-data-protection-coding-standards/**",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/data-protection/spec.md",
+        "openspec/specs/terminal-manager/spec.md"
       ],
       "dependencies": []
     }
@@ -13507,6 +13542,58 @@
         "openspec/specs/workflows/observability/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-ix4q": {
+      "title": "Add data-protection coding standards module and verify GUI package lifecycle",
+      "status": "closed",
+      "relatedSpecs": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "docs/marketing/names.txt",
+        "augment-extensions/coding-standards/data-protection/CHANGELOG.md",
+        "augment-extensions/coding-standards/data-protection/README.md",
+        "augment-extensions/coding-standards/data-protection/VERSION",
+        "augment-extensions/coding-standards/data-protection/examples/README.md",
+        "augment-extensions/coding-standards/data-protection/examples/data-lifecycle-review.md",
+        "augment-extensions/coding-standards/data-protection/examples/logging-review.md",
+        "augment-extensions/coding-standards/data-protection/metadata.json",
+        "augment-extensions/coding-standards/data-protection/module.json",
+        "augment-extensions/coding-standards/data-protection/rules/01-classification-and-handling.md",
+        "augment-extensions/coding-standards/data-protection/rules/02-encryption-at-rest.md",
+        "augment-extensions/coding-standards/data-protection/rules/03-encryption-in-transit.md",
+        "augment-extensions/coding-standards/data-protection/rules/04-key-management.md",
+        "augment-extensions/coding-standards/data-protection/rules/05-tokenization-and-derived-identifiers.md",
+        "augment-extensions/coding-standards/data-protection/rules/06-retention-and-secure-deletion.md",
+        "augment-extensions/coding-standards/data-protection/rules/07-logging-hygiene.md",
+        "augment-extensions/coding-standards/data-protection/sources.md",
+        "cli/src/commands/__tests__/data-protection-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/README.md",
+        "openspec/specs/coding-standards/data-protection/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-30-add-data-protection-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-30-add-data-protection-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-30-add-data-protection-coding-standards/tasks.md",
+        "openspec/changes/archive/2026-12-30-add-data-protection-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-30-add-data-protection-coding-standards/specs/coding-standards/data-protection/spec.md",
+        "openspec/changes/archive/2026-12-30-add-data-protection-coding-standards/specs/terminal-manager/spec.md"
+      ],
+      "dependencies": [],
+      "lastUpdated": "2026-12-30T18:32:32.000Z"
     }
   },
   "rules": {
@@ -15353,7 +15440,8 @@
         "bd-0upp",
         "bd-dn2m",
         "bd-ulqt",
-        "bd-hi2k"
+        "bd-hi2k",
+        "bd-ix4q"
       ],
       "governedBy": [
         "terminal-manager",
@@ -15391,7 +15479,8 @@
         "coding-standards/jenkins",
         "add-rails-coding-standards",
         "domain-rules/supabase",
-        "coding-standards/react-native-testing-library"
+        "coding-standards/react-native-testing-library",
+        "add-data-protection-coding-standards"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -15805,7 +15894,8 @@
         "bd-1g5h",
         "bd-wg9x",
         "bd-u4vw",
-        "bd-8ms2"
+        "bd-8ms2",
+        "bd-ix4q"
       ],
       "governedBy": [
         "terminal-manager",
@@ -15857,7 +15947,8 @@
         "workflows/experimentation",
         "workflows/release-notes",
         "workflows/code-review",
-        "workflows/observability"
+        "workflows/observability",
+        "add-data-protection-coding-standards"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -16980,7 +17071,8 @@
         "bd-1g5h",
         "bd-wg9x",
         "bd-u4vw",
-        "bd-8ms2"
+        "bd-8ms2",
+        "bd-ix4q"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17084,7 +17176,9 @@
         "workflows/experimentation",
         "workflows/release-notes",
         "workflows/code-review",
-        "workflows/observability"
+        "workflows/observability",
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -17815,7 +17909,8 @@
         "bd-1g5h",
         "bd-wg9x",
         "bd-u4vw",
-        "bd-8ms2"
+        "bd-8ms2",
+        "bd-ix4q"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17911,7 +18006,9 @@
         "workflows/experimentation",
         "workflows/release-notes",
         "workflows/code-review",
-        "workflows/observability"
+        "workflows/observability",
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -18011,7 +18108,8 @@
         "bd-1g5h",
         "bd-wg9x",
         "bd-u4vw",
-        "bd-8ms2"
+        "bd-8ms2",
+        "bd-ix4q"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -18063,7 +18161,9 @@
         "workflows/experimentation",
         "workflows/release-notes",
         "workflows/code-review",
-        "workflows/observability"
+        "workflows/observability",
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -18887,7 +18987,8 @@
         "bd-1g5h",
         "bd-wg9x",
         "bd-u4vw",
-        "bd-8ms2"
+        "bd-8ms2",
+        "bd-ix4q"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18945,7 +19046,9 @@
         "workflows/experimentation",
         "workflows/release-notes",
         "workflows/code-review",
-        "workflows/observability"
+        "workflows/observability",
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -19043,7 +19146,8 @@
         "bd-1g5h",
         "bd-wg9x",
         "bd-u4vw",
-        "bd-8ms2"
+        "bd-8ms2",
+        "bd-ix4q"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -19099,7 +19203,9 @@
         "workflows/experimentation",
         "workflows/release-notes",
         "workflows/code-review",
-        "workflows/observability"
+        "workflows/observability",
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -20593,7 +20699,8 @@
         "bd-yz29",
         "bd-8rnl",
         "bd-0upp",
-        "bd-hi2k"
+        "bd-hi2k",
+        "bd-ix4q"
       ],
       "governedBy": [
         "terminal-manager",
@@ -20630,7 +20737,9 @@
         "coding-standards/flask",
         "add-jenkins-coding-standards",
         "add-rails-coding-standards",
-        "coding-standards/react-native-testing-library"
+        "coding-standards/react-native-testing-library",
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -41014,10 +41123,13 @@
       "modifiedBy": [
         "bd-ulqt",
         "bd-x0wd",
-        "bd-s48b"
+        "bd-s48b",
+        "bd-ix4q"
       ],
       "governedBy": [
-        "workflows/openspec"
+        "workflows/openspec",
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -45171,6 +45283,342 @@
         "module-development.md",
         "character-count-management.md",
         "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/data-protection/CHANGELOG.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/data-protection/README.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/data-protection/VERSION": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/data-protection/examples/README.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/data-protection/examples/data-lifecycle-review.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/data-protection/examples/logging-review.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/data-protection/metadata.json": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/data-protection/module.json": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/data-protection/rules/01-classification-and-handling.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/data-protection/rules/02-encryption-at-rest.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/data-protection/rules/03-encryption-in-transit.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/data-protection/rules/04-key-management.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/data-protection/rules/05-tokenization-and-derived-identifiers.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/data-protection/rules/06-retention-and-secure-deletion.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/data-protection/rules/07-logging-hygiene.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/data-protection/sources.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/data-protection-module.integration.test.ts": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-30-add-data-protection-coding-standards/proposal.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-30-add-data-protection-coding-standards/design.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-30-add-data-protection-coding-standards/tasks.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-30-add-data-protection-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-30-add-data-protection-coding-standards/specs/coding-standards/data-protection/spec.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-30-add-data-protection-coding-standards/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/coding-standards/data-protection/spec.md": {
+      "createdBy": "bd-ix4q",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-coding-standards",
+        "coding-standards/data-protection"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
         "coordination-system.md"
       ]
     }

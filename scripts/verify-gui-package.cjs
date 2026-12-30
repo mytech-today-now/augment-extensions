@@ -53,7 +53,8 @@ const qsharpId = 'coding-standards/q';
 const haskellId = 'coding-standards/haskell';
 const tensorflowId = 'coding-standards/tensorflow';
 const matlabId = 'coding-standards/matlab';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, appiumId, aiDevelopmentId, dockerId, elasticsearchId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, supabaseId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, railsId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId];
+const dataProtectionId = 'coding-standards/data-protection';
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, appiumId, aiDevelopmentId, dockerId, elasticsearchId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, supabaseId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, railsId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId, dataProtectionId];
 const openSpecId = 'workflows/openspec';
 expected.push(openSpecId);
 const tokenBudgetId = 'workflows/token-budget';
@@ -103,7 +104,7 @@ const requestedCodingStandards = [
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest', jenkinsId, nestjsId,
   'coding-standards/js', 'coding-standards/nodejs', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', leanId, rId, 'coding-standards/react',
-  rustId, rubyId, railsId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, ansibleId, vueId, nextjsId, assemblyId, graphqlId, matlabId
+  rustId, rubyId, railsId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, ansibleId, vueId, nextjsId, assemblyId, graphqlId, matlabId, dataProtectionId
 ];
 expected.push(haskellId);
 requestedCodingStandards.push(haskellId);
@@ -5533,6 +5534,119 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display incident-response asset ' + asset);
+    }
+  });
+  const packagedDataProtection = discoverModules().find(module => module.fullName === dataProtectionId);
+  check('installed Data Protection metadata, full inventory, assets, search, show, and validation survive packaging', () => {
+    assert(packagedDataProtection, 'Packaged Data Protection module was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === dataProtectionId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedDataProtection.path, 'module.json'), 'utf8'));
+    const metadata = packagedDataProtection.metadata;
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'data-protection-standards');
+    assert.strictEqual(manifest.displayName, 'Data Protection Coding Standards');
+    assert.strictEqual(manifest.type, 'coding-standards');
+    assert.strictEqual(manifest.augment.category, 'coding-standards');
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedDataProtection.path).sort());
+    assert.deepStrictEqual(manifest.guiAssets, manifest.guiAssets.slice().sort());
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)));
+    assert(!manifest.guiAssets.includes('module.json'));
+    assert.strictEqual(manifest.augment.characterCount, calculateModuleCharacterCount(packagedDataProtection.path));
+    assert.strictEqual(metadata.augment.characterCount, manifest.augment.characterCount);
+    assert(command(['validate', dataProtectionId]).stdout.includes('Character count matches declaration'));
+    const guiMatches = filterModulesForGui(discoverModules()).filter(module => module.fullName === dataProtectionId);
+    assert.strictEqual(guiMatches.length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedDataProtection.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged Data Protection asset was empty: ' + asset);
+      assert(command(['show', dataProtectionId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged Data Protection asset was not readable: ' + asset);
+    }
+    for (const query of [dataProtectionId, manifest.displayName, 'data-protection-standards', 'secure-deletion', 'logging-hygiene']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + dataProtectionId), 'Packaged Data Protection search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + dataProtectionId).length - 1, 1,
+        'Packaged Data Protection search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedDataProtection, query), 'Generic module search did not match ' + query);
+    }
+  });
+  const dataProtectionProject = path.join(consumer, 'data-protection fixture');
+  const dataProtectionConfig = path.join(dataProtectionProject, '.augment', 'extensions.json');
+  const dataProtectionHandwritten = path.join(dataProtectionProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(dataProtectionHandwritten), { recursive: true });
+  const dataProtectionProjectState = {
+    version: 'fixture',
+    modules: [{ name: 'coding-standards/java', version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true },
+    custom: { source: 'fixture' }
+  };
+  fs.writeFileSync(dataProtectionConfig, JSON.stringify(dataProtectionProjectState));
+  fs.writeFileSync(dataProtectionHandwritten, '# Keep this file\n');
+  const dataProtectionLink = cp.spawnSync(process.execPath, [cli, 'link', dataProtectionId], {
+    cwd: dataProtectionProject, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000
+  });
+  assert.strictEqual(dataProtectionLink.status, 0,
+    'Installed Data Protection CLI link failed: ' + dataProtectionLink.stderr);
+  assert(JSON.parse(fs.readFileSync(dataProtectionConfig, 'utf8')).modules.some(module => module.name === dataProtectionId),
+    'Installed Data Protection CLI did not link the module');
+  const dataProtectionUnlink = cp.spawnSync(process.execPath, [cli, 'unlink', dataProtectionId], {
+    cwd: dataProtectionProject, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000
+  });
+  assert.strictEqual(dataProtectionUnlink.status, 0,
+    'Installed Data Protection CLI unlink failed: ' + dataProtectionUnlink.stderr);
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(dataProtectionConfig, 'utf8')), dataProtectionProjectState,
+    'Installed Data Protection CLI lifecycle changed unrelated project configuration');
+  assert.strictEqual(fs.readFileSync(dataProtectionHandwritten, 'utf8'), '# Keep this file\n');
+  const dataProtectionAssets = getGuiModuleAssets(packagedDataProtection);
+  let dataProtectionSelectionCount = 0;
+  const dataProtectionLogStart = logs.length;
+  const dataProtectionOriginalDirectory = process.cwd();
+  try {
+    process.chdir(dataProtectionProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'data-protection-standards' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: dataProtectionId }, ...dataProtectionAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [dataProtectionId] }, { confirm: false },
+      { asset: 'manage' }, { selectedModules: [dataProtectionId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === dataProtectionId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of dataProtectionAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        dataProtectionSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === dataProtectionId));
+        const state = JSON.parse(fs.readFileSync(dataProtectionConfig, 'utf8'));
+        const expectedLinkedState = [false, false, true][dataProtectionSelectionCount - 1];
+        assert.strictEqual(state.modules.some(module => module.name === dataProtectionId), expectedLinkedState);
+      }
+    });
+  } finally {
+    process.chdir(dataProtectionOriginalDirectory);
+  }
+  check('installed Data Protection GUI searches, browses every asset, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(dataProtectionLogStart).join('\n');
+    assert.strictEqual(dataProtectionSelectionCount, 3);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(dataProtectionConfig, 'utf8')), dataProtectionProjectState);
+    assert.strictEqual(fs.readFileSync(dataProtectionHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + dataProtectionId));
+    assert(output.includes('Purpose: ' + packagedDataProtection.metadata.description));
+    assert(output.includes('Linked version: (not linked)'));
+    assert(output.includes('Linked version: 1.0.0'));
+    for (const asset of dataProtectionAssets) {
+      const content = fs.readFileSync(path.join(packagedDataProtection.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display Data Protection asset ' + asset);
     }
   });
   const packagedAgentSelfCritique = discoverModules().find(module => module.fullName === agentSelfCritiqueId);

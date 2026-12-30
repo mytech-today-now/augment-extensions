@@ -350,20 +350,25 @@ Lightweight A/B or multi-variant experimentation framework for prompts, agent st
 
 The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\experimentation.md""
 
-
-
-
-
-
-Unprocessed Prompts:
-
-
 generate a 'new prompt' that refactors augx repo so that the module for ""workflows/incident-response
 
 Fast incident playbook when an agent produces harmful, incorrect, or runaway output (containment, rollback, post-mortem).
 "" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
 
 The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\incident-response.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""workflows/architecture-decision
+
+Lightweight Architecture Decision Record (ADR) process optimized for AI-assisted projects.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\release-notes.md""
+
+
+
+
+Unprocessed Prompts:
+
 
 
 
@@ -1917,6 +1922,191 @@ Maintaining a living project knowledge base that agents and humans both consume 
 
 20. **`workflows/security-champions`**
    Lightweight security champions program and knowledge-sharing process that keeps security awareness high in the team.
+
+
+
+**Additional 30 workflows**
+
+1. **`workflows/agent-guardrails`**  
+   Defining, enforcing, and auditing behavioral guardrails for AI agents (scope limits, forbidden actions, escalation rules).
+
+2. **`workflows/prompt-injection-defense`**  
+   Detection, prevention, and response patterns against prompt injection and jailbreak attempts.
+
+3. **`workflows/model-evaluation`**  
+   Ongoing evaluation of model quality, bias, hallucination rate, and task-specific performance.
+
+4. **`workflows/tool-safety`**  
+   Safety review and least-privilege configuration of tools exposed to agents via MCP or function calling.
+
+5. **`workflows/context-poisoning`**  
+   Detection and mitigation of poisoned or malicious context injected into long-running agent sessions.
+
+6. **`workflows/output-validation`**  
+   Systematic validation and sanitization of agent-generated code, configs, and documentation before acceptance.
+
+7. **`workflows/human-oversight`**  
+   Clear escalation tiers and mandatory human review points based on risk level of the change.
+
+8. **`workflows/audit-trail`**  
+   Immutable audit logging of agent decisions, tool calls, and human approvals for later review.
+
+9. **`workflows/red-teaming`**  
+   Internal red-teaming exercises against agents and AI-assisted systems to surface failure modes early.
+
+10. **`workflows/blue-teaming`**  
+   Defensive monitoring and response playbooks when agents behave unexpectedly or maliciously.
+
+11. **`workflows/capability-discovery`**  
+   Safe discovery and documentation of what an agent or MCP server is actually capable of doing.
+
+12. **`workflows/permission-minimization`**  
+   Continuous review and reduction of permissions granted to agents, tools, and service accounts.
+
+13. **`workflows/secret-scanning`**  
+   Pre-commit and continuous secret scanning with automatic blocking and remediation guidance.
+
+14. **`workflows/sbom-generation`**  
+   Automated Software Bill of Materials generation, verification, and update on every release.
+
+15. **`workflows/vulnerability-triage`**  
+   Prioritization and remediation workflow for vulnerabilities found by scanners or agents.
+
+16. **`workflows/patch-management`**  
+   Coordinated patching process for dependencies, models, tools, and infrastructure.
+
+17. **`workflows/config-hardening`**  
+   Baseline hardening of application, container, and infrastructure configurations.
+
+18. **`workflows/network-segmentation`**  
+   Design and enforcement of network and service boundaries for AI and traditional components.
+
+19. **`workflows/identity-federation`**  
+   Secure identity federation and single sign-on patterns across internal and external systems.
+
+20. **`workflows/token-lifecycle`**  
+   Full lifecycle management of access tokens, refresh tokens, and API keys used by agents and services.
+
+21. **`workflows/data-loss-prevention`**  
+   Prevention of sensitive data exfiltration through agent tools, logs, or generated content.
+
+22. **`workflows/encryption-standards`**  
+   Consistent application of encryption requirements (algorithms, key sizes, modes) across the stack.
+
+23. **`workflows/backup-recovery`**  
+   Verified backup and recovery procedures that include AI-generated artifacts and agent state.
+
+24. **`workflows/disaster-recovery`**  
+   End-to-end disaster recovery planning and testing that covers both traditional and AI systems.
+
+25. **`workflows/change-advisory`**  
+   Lightweight change advisory process for high-risk AI or infrastructure changes.
+
+26. **`workflows/post-incident`**  
+   Structured post-incident review focused on both technical root cause and process improvements.
+
+27. **`workflows/security-training`**  
+   Continuous security awareness and hands-on training loop for developers and AI operators.
+
+28. **`workflows/policy-as-code`**  
+   Authoring, testing, and enforcing security and compliance policies as code.
+
+29. **`workflows/continuous-compliance`**  
+   Ongoing evidence collection and automated checks against internal and external compliance requirements.
+
+30. **`workflows/risk-register`**  
+   Living risk register that tracks AI-specific and traditional risks, owners, and mitigation status.
+
+workflows/agent-orchestration
+
+Coordinating multiple specialized agents (planner, coder, reviewer, tester) with clear handoff contracts and shared state.
+workflows/decision-logging
+
+Capturing why an agent or human made a particular technical decision so it can be audited and reused later.
+workflows/rule-compliance
+
+Automated and manual checks that generated or modified code still complies with all linked Augment modules.
+workflows/module-update
+
+Safe process for updating, testing, and rolling out new versions of Augment modules across projects.
+workflows/context-curation
+
+Ongoing curation of the project context that agents receive (what stays, what gets summarized, what is retired).
+workflows/prompt-versioning
+
+Version control, comparison, and rollback of system prompts and agent instructions.
+workflows/eval-driven-development
+
+Treating evaluation datasets and scoring rubrics as first-class artifacts that drive agent improvements.
+workflows/failure-injection
+
+Deliberately injecting failures (tool errors, bad context, model timeouts) to test agent resilience.
+workflows/recovery-playbooks
+
+Pre-defined recovery steps when an agent session becomes stuck, corrupted, or produces unsafe output.
+workflows/cost-attribution
+
+Tracking and attributing token/API costs to specific features, agents, or developers.
+workflows/model-fallback
+
+Automatic and manual fallback strategies when a preferred model is unavailable, slow, or degraded.
+workflows/tool-versioning
+
+Managing compatibility between agents, MCP servers, and the tools they call as versions change.
+workflows/schema-evolution
+
+Safe evolution of data schemas, API contracts, and MCP tool schemas used by agents.
+workflows/contract-testing
+
+Consumer-driven contract testing between agents, services, and external tools.
+workflows/canary-deployment
+
+Gradual rollout of agent behavior or rule changes with automatic rollback on regression.
+workflows/feature-flag-ai
+
+Using feature flags to control which agents or prompt variants are active in production.
+workflows/observability-ai
+
+Instrumenting agent runs with structured traces, decision spans, and cost metrics.
+workflows/anomaly-detection
+
+Detecting unusual agent behavior (excessive tool use, unexpected file writes, high cost spikes).
+workflows/access-review
+
+Periodic review of which agents, tools, and humans still need the permissions they currently hold.
+workflows/data-retention
+
+Enforcing retention and deletion policies for agent conversation history, logs, and generated artifacts.
+workflows/knowledge-distillation
+
+Extracting reusable patterns and decisions from successful agent runs into permanent project knowledge.
+workflows/onboarding-agents
+
+Structured process for introducing a new agent or MCP server into an existing project safely.
+workflows/decommissioning
+
+Clean retirement of agents, tools, models, or modules that are no longer needed.
+workflows/cross-team-handoff
+
+Formal handoff of agent-owned work between teams or between AI and human owners.
+
+workflows/tech-debt-triage
+
+Identifying, prioritizing, and systematically reducing tech debt introduced or revealed by agents.
+workflows/performance-regression
+
+Detecting and investigating performance regressions caused by agent-generated changes.
+workflows/accessibility-regression
+
+Guarding against accessibility regressions when agents modify UI or documentation.
+workflows/localization-pipeline
+
+End-to-end localization workflow that agents can assist with while preserving cultural and technical correctness.
+workflows/release-readiness
+
+Final release checklist that verifies both traditional quality gates and AI-specific concerns (guardrails, cost, audit trail).
+
+
 
 
 examples/token-guardian

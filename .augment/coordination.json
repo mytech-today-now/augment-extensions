@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-30T05:45:53.348Z",
+  "lastUpdated": "2026-12-30T17:06:40.703Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -5101,6 +5101,33 @@
         ".augment/coordination.json",
         "openspec/changes/archive/2026-12-29-add-code-review-workflow/**",
         "openspec/specs/workflows/code-review/spec.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/observability": {
+      "path": "openspec/specs/workflows/observability/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-8ms2"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/observability/**",
+        "tests/observability-module.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".gitattributes",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json",
+        "openspec/changes/archive/*-add-observability-workflow/**",
+        "openspec/specs/workflows/observability/spec.md"
       ],
       "dependencies": []
     }
@@ -13440,6 +13467,46 @@
         "tests/gui-integration.test.ts"
       ],
       "dependencies": []
+    },
+    "bd-8ms2": {
+      "title": "Add observability workflow module",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/observability"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "augment-extensions/workflows/observability/README.md",
+        "augment-extensions/workflows/observability/examples/README.md",
+        "augment-extensions/workflows/observability/examples/synthetic-missing-usage-and-cost.md",
+        "augment-extensions/workflows/observability/examples/synthetic-run-events.md",
+        "augment-extensions/workflows/observability/module.json",
+        "augment-extensions/workflows/observability/rules/00-index.md",
+        "augment-extensions/workflows/observability/rules/01-structured-events.md",
+        "augment-extensions/workflows/observability/rules/02-decision-traces.md",
+        "augment-extensions/workflows/observability/rules/03-usage-and-cost.md",
+        "augment-extensions/workflows/observability/rules/04-privacy-and-operations.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/observability-module.test.ts",
+        "openspec/changes/archive/2026-12-30-add-observability-workflow/.openspec.yaml",
+        "openspec/changes/archive/2026-12-30-add-observability-workflow/design.md",
+        "openspec/changes/archive/2026-12-30-add-observability-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-30-add-observability-workflow/specs/workflows/observability/spec.md",
+        "openspec/changes/archive/2026-12-30-add-observability-workflow/tasks.md",
+        "openspec/specs/workflows/observability/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -15737,7 +15804,8 @@
         "bd-3ghi",
         "bd-1g5h",
         "bd-wg9x",
-        "bd-u4vw"
+        "bd-u4vw",
+        "bd-8ms2"
       ],
       "governedBy": [
         "terminal-manager",
@@ -15788,7 +15856,8 @@
         "workflows/ai-content-pipeline",
         "workflows/experimentation",
         "workflows/release-notes",
-        "workflows/code-review"
+        "workflows/code-review",
+        "workflows/observability"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -16910,7 +16979,8 @@
         "bd-3ghi",
         "bd-1g5h",
         "bd-wg9x",
-        "bd-u4vw"
+        "bd-u4vw",
+        "bd-8ms2"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17013,7 +17083,8 @@
         "workflows/ai-content-pipeline",
         "workflows/experimentation",
         "workflows/release-notes",
-        "workflows/code-review"
+        "workflows/code-review",
+        "workflows/observability"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -17743,7 +17814,8 @@
         "bd-3ghi",
         "bd-1g5h",
         "bd-wg9x",
-        "bd-u4vw"
+        "bd-u4vw",
+        "bd-8ms2"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17838,7 +17910,8 @@
         "workflows/ai-content-pipeline",
         "workflows/experimentation",
         "workflows/release-notes",
-        "workflows/code-review"
+        "workflows/code-review",
+        "workflows/observability"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -17937,7 +18010,8 @@
         "bd-3ghi",
         "bd-1g5h",
         "bd-wg9x",
-        "bd-u4vw"
+        "bd-u4vw",
+        "bd-8ms2"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -17988,7 +18062,8 @@
         "workflows/ai-content-pipeline",
         "workflows/experimentation",
         "workflows/release-notes",
-        "workflows/code-review"
+        "workflows/code-review",
+        "workflows/observability"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -18811,7 +18886,8 @@
         "bd-3ghi",
         "bd-1g5h",
         "bd-wg9x",
-        "bd-u4vw"
+        "bd-u4vw",
+        "bd-8ms2"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18868,7 +18944,8 @@
         "workflows/ai-content-pipeline",
         "workflows/experimentation",
         "workflows/release-notes",
-        "workflows/code-review"
+        "workflows/code-review",
+        "workflows/observability"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -18965,7 +19042,8 @@
         "bd-3ghi",
         "bd-1g5h",
         "bd-wg9x",
-        "bd-u4vw"
+        "bd-u4vw",
+        "bd-8ms2"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -19020,7 +19098,8 @@
         "workflows/ai-content-pipeline",
         "workflows/experimentation",
         "workflows/release-notes",
-        "workflows/code-review"
+        "workflows/code-review",
+        "workflows/observability"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -19550,7 +19629,8 @@
         "bd-h24r",
         "bd-syz2",
         "bd-n3pa",
-        "bd-wg9x"
+        "bd-wg9x",
+        "bd-8ms2"
       ],
       "governedBy": [
         "terminal-manager",
@@ -19588,12 +19668,14 @@
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
         "workflows/ai-content-pipeline",
-        "workflows/release-notes"
+        "workflows/release-notes",
+        "workflows/observability"
       ],
       "rulesApplied": [
         "module-development.md",
         "character-count-management.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "no-em-dash.md"
       ]
     },
     "cli/src/commands/skill.ts": {
@@ -44859,6 +44941,231 @@
       "modifiedBy": [],
       "governedBy": [
         "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/observability/README.md": {
+      "createdBy": "bd-8ms2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/observability"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/observability/examples/README.md": {
+      "createdBy": "bd-8ms2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/observability"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/observability/examples/synthetic-missing-usage-and-cost.md": {
+      "createdBy": "bd-8ms2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/observability"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/observability/examples/synthetic-run-events.md": {
+      "createdBy": "bd-8ms2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/observability"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/observability/module.json": {
+      "createdBy": "bd-8ms2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/observability"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/observability/rules/00-index.md": {
+      "createdBy": "bd-8ms2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/observability"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/observability/rules/01-structured-events.md": {
+      "createdBy": "bd-8ms2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/observability"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/observability/rules/02-decision-traces.md": {
+      "createdBy": "bd-8ms2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/observability"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/observability/rules/03-usage-and-cost.md": {
+      "createdBy": "bd-8ms2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/observability"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/observability/rules/04-privacy-and-operations.md": {
+      "createdBy": "bd-8ms2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/observability"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "tests/observability-module.test.ts": {
+      "createdBy": "bd-8ms2",
+      "modifiedBy": [
+        "bd-8ms2"
+      ],
+      "governedBy": [
+        "workflows/observability"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-30-add-observability-workflow/.openspec.yaml": {
+      "createdBy": "bd-8ms2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/observability"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-30-add-observability-workflow/design.md": {
+      "createdBy": "bd-8ms2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/observability"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-30-add-observability-workflow/proposal.md": {
+      "createdBy": "bd-8ms2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/observability"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-observability-workflow/specs/workflows/observability/spec.md": {
+      "createdBy": "bd-8ms2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/observability"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-30-add-observability-workflow/tasks.md": {
+      "createdBy": "bd-8ms2",
+      "modifiedBy": [
+        "bd-8ms2"
+      ],
+      "governedBy": [
+        "workflows/observability"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/observability/spec.md": {
+      "createdBy": "bd-8ms2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/observability"
       ],
       "rulesApplied": [
         "module-development.md",

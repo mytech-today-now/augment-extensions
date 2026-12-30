@@ -1941,6 +1941,23 @@ augx link workflows/knowledge-sync
 augx link workflows/local-ai-stack
 ```
 
+### Agent Observability Workflow
+- **Module**: `workflows/observability`
+- **Version**: 1.0.0
+- **Character Count**: ~23,201
+- **Description**: Project-agnostic guidance for privacy-conscious structured logs, concise AI decision traces, and honest usage and cost records for agents and long-running harnesses.
+- **Contents**:
+  - 00 index
+  - 01 structured events
+  - 02 decision traces
+  - 03 usage and cost
+  - 04 privacy and operations
+
+**Usage**:
+```bash
+augx link workflows/observability
+```
+
 ### OpenSpec Workflow
 - **Module**: `workflows/openspec`
 - **Version**: 1.0.0
@@ -2217,10 +2234,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 123
+- **Total Modules**: 124
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 22
+- **Workflows**: 23
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~6,847,419
+- **Total Character Count**: ~6,870,620

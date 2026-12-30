@@ -1,0 +1,59 @@
+{
+  "name": "observability",
+  "version": "1.0.0",
+  "displayName": "Agent Observability Workflow",
+  "description": "Project-agnostic guidance for privacy-conscious structured logs, concise AI decision traces, and honest usage and cost records for agents and long-running harnesses.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "observability",
+    "AI agent observability",
+    "structured event logging",
+    "structured logs",
+    "decision trace",
+    "decision summary",
+    "usage provenance",
+    "AI usage tracking",
+    "LLM cost tracking",
+    "harness telemetry",
+    "privacy-aware logging",
+    "run lifecycle events"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 23201,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/observability.",
+      "Read the rule index and adapt only the logging, decision, usage, and privacy guidance relevant to the consuming project."
+    ]
+  },
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/synthetic-missing-usage-and-cost.md",
+    "examples/synthetic-run-events.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-structured-events.md",
+    "rules/02-decision-traces.md",
+    "rules/03-usage-and-cost.md",
+    "rules/04-privacy-and-operations.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/synthetic-missing-usage-and-cost.md",
+    "examples/synthetic-run-events.md",
+    "rules/00-index.md",
+    "rules/01-structured-events.md",
+    "rules/02-decision-traces.md",
+    "rules/03-usage-and-cost.md",
+    "rules/04-privacy-and-operations.md"
+  ]
+}

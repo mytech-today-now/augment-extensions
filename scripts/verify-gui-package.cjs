@@ -80,6 +80,8 @@ const codeReviewId = 'workflows/code-review';
 expected.push(codeReviewId);
 const experimentationId = 'workflows/experimentation';
 expected.push(experimentationId);
+const observabilityId = 'workflows/observability';
+expected.push(observabilityId);
 const releaseNotesId = 'workflows/release-notes';
 expected.push(releaseNotesId);
 const knowledgeSyncId = 'workflows/knowledge-sync';
@@ -5963,6 +5965,111 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display experimentation asset ' + asset);
+    }
+  });
+  const packagedObservability = discoverModules().find(module => module.fullName === observabilityId);
+  check('installed observability inventory, assets, search, show, validation, and safe GUI assets survive packaging', () => {
+    assert(packagedObservability, 'Packaged observability workflow was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedObservability.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'observability');
+    assert.strictEqual(manifest.displayName, 'Agent Observability Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedObservability.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedObservability), manifest.guiAssets.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(packagedObservability.path), manifest.augment.characterCount);
+    assert(command(['validate', observabilityId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(discoverModules().filter(module => module.fullName === observabilityId).length, 1);
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === observabilityId).length, 1);
+    assert(command(['list']).stdout.includes(observabilityId));
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedObservability.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged observability asset was empty: ' + asset);
+      assert(command(['show', observabilityId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged observability asset was not readable: ' + asset);
+    }
+    for (const query of [observabilityId, 'structured event logging', 'decision trace', 'usage provenance', 'harness telemetry']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + observabilityId), 'Packaged observability search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + observabilityId).length - 1, 1,
+        'Packaged observability search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedObservability, query), 'Generic module search did not match ' + query);
+    }
+    assert(!manifest.guiAssets.includes('module.json'), 'Manifest must not be exposed as a browsable guide');
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)), 'Every GUI asset must be declared in files');
+    const unsafeAssets = {
+      ...packagedObservability,
+      metadata: { ...packagedObservability.metadata, guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md'] }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(unsafeAssets), manifest.guiAssets.slice().sort());
+  });
+  const observabilityManifest = JSON.parse(fs.readFileSync(
+    path.join(packagedObservability.path, 'module.json'), 'utf8'
+  ));
+  const observabilityProject = path.join(consumer, 'observability fixture');
+  const observabilityConfig = path.join(observabilityProject, '.augment', 'extensions.json');
+  const observabilityHandwritten = path.join(observabilityProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(observabilityHandwritten), { recursive: true });
+  const observabilityProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'observability fixture' }
+  };
+  fs.writeFileSync(observabilityConfig, JSON.stringify(observabilityProjectState));
+  fs.writeFileSync(observabilityHandwritten, '# Keep this file\n');
+  let observabilitySelectionCount = 0;
+  const observabilityLogStart = logs.length;
+  const observabilityOriginalDirectory = process.cwd();
+  try {
+    process.chdir(observabilityProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'structured event logging' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: observabilityId },
+      ...observabilityManifest.guiAssets.map(asset => ({ asset })),
+      { asset: 'back' },
+      { action: 'link-workflows' }, { selectedModules: [observabilityId, tokenBudgetId] }, { confirm: false },
+      { action: 'link-workflows' }, { selectedModules: [observabilityId, tokenBudgetId] }, { confirm: true },
+      { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
+      { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === observabilityId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of observabilityManifest.guiAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        observabilitySelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === observabilityId));
+        const state = JSON.parse(fs.readFileSync(observabilityConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === observabilityId),
+          observabilitySelectionCount === 3
+        );
+      }
+    });
+  } finally {
+    process.chdir(observabilityOriginalDirectory);
+  }
+  check('installed observability GUI searches, browses every asset, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(observabilityLogStart).join('\n');
+    assert.strictEqual(observabilitySelectionCount, 3);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(observabilityConfig, 'utf8')), observabilityProjectState);
+    assert.strictEqual(fs.readFileSync(observabilityHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + observabilityId));
+    assert(output.includes('Purpose: ' + packagedObservability.metadata.description));
+    for (const asset of observabilityManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedObservability.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display observability asset ' + asset);
     }
   });
   const packagedReleaseNotes = discoverModules().find(module => module.fullName === releaseNotesId);

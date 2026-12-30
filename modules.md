@@ -1668,6 +1668,21 @@ augx show workflows/code-review README.md
 augx link workflows/code-review
 ```
 
+### Agent Observability Workflow
+- **Module**: `workflows/observability`
+- **Version**: 1.0.0
+- **Character Count**: 23,201
+- **Description**: Project-agnostic guidance for privacy-conscious structured logs, concise AI decision traces, and honest usage and cost records for agents and long-running harnesses.
+- **Contents**: Four focused rules, a rule index, an examples index, one synthetic JSON Lines run, and one synthetic missing-usage and estimate review.
+- **Boundaries**: Static guidance only. It does not collect telemetry, enforce schemas, connect to providers, run agents, install tools, or automatically monitor systems.
+
+**Usage**:
+```bash
+augx search observability
+augx show workflows/observability README.md
+augx link workflows/observability
+```
+
 
 ### Agent Engineering Workflow
 - **Module**: `workflows/agent-engineering`

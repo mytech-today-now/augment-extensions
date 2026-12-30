@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-30T18:32:32.000Z",
+  "lastUpdated": "2026-12-30T20:04:13.724Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -937,50 +937,6 @@
       ],
       "dependencies": []
     },
-    "bash-coding-standards": {
-      "path": "openspec/changes/bash-coding-standards/proposal.md",
-      "status": "active",
-      "relatedTasks": [
-        "bd-0bqd",
-        "bd-0bqd.2",
-        "bd-0bqd.3",
-        "bd-0bqd.4",
-        "bd-0bqd.5",
-        "bd-0bqd.6",
-        "bd-0bqd.7"
-      ],
-      "relatedRules": [
-        "module-development.md",
-        "character-count-management.md",
-        "augment-extensions-workflow.md"
-      ],
-      "affectedFiles": [
-        "openspec/changes/bash-coding-standards/**/*",
-        "augment-extensions/coding-standards/bash/**/*",
-        ".augment/coordination.json"
-      ],
-      "dependencies": []
-    },
-    "wordpress-plugin-module/core": {
-      "path": "openspec/specs/wordpress-plugin-module/wordpress-plugin-development-module.md",
-      "status": "active",
-      "relatedTasks": [
-        "bd-wp1",
-        "bd-wp10-1",
-        "bd-wp10-2",
-        "bd-wp10-3"
-      ],
-      "relatedRules": [
-        "module-development.md",
-        "character-count-management.md"
-      ],
-      "affectedFiles": [
-        "augment-extensions/domain-rules/wordpress-plugin/**",
-        "augment-extensions/workflows/wordpress-plugin/**",
-        ".augment/coordination.json"
-      ],
-      "dependencies": []
-    },
     "rename-modules-folder": {
       "path": "openspec/archive/rename-modules-folder/proposal.md",
       "status": "archived",
@@ -1017,7 +973,7 @@
     },
     "beads-prefix-standardization": {
       "path": "openspec/archive/beads-prefix-standardization/proposal.md",
-      "status": "completed",
+      "status": "archived",
       "relatedTasks": [
         "bd-prefix1",
         "bd-prefix1-1",
@@ -1048,41 +1004,6 @@
         "openspec/project-context.md",
         ".beads/issues.jsonl",
         ".augment/coordination.json"
-      ],
-      "dependencies": []
-    },
-    "testing/functional-tests": {
-      "path": "openspec/specs/testing/functional-tests.md",
-      "status": "active",
-      "relatedTasks": [
-        "bd-6dd52bd3"
-      ],
-      "relatedRules": [
-        "module-development.md",
-        "character-count-management.md"
-      ],
-      "affectedFiles": [
-        "tests/functional-tests.ps1",
-        "augment-extensions/**/module.json"
-      ],
-      "dependencies": []
-    },
-    "augment-extensions/spec": {
-      "path": "openspec/specs/augment-extensions/spec.md",
-      "status": "active",
-      "relatedTasks": [
-        "bd-ea81c7d0",
-        "bd-1d5q",
-        "bd-1ko6"
-      ],
-      "relatedRules": [
-        "module-development.md",
-        "augment-extensions-workflow.md"
-      ],
-      "affectedFiles": [
-        "augment-extensions/**/*",
-        "cli/**/*",
-        "package.json"
       ],
       "dependencies": []
     },
@@ -1119,21 +1040,14 @@
       "dependencies": []
     },
     "augment-config/standardized-structure": {
-      "path": "openspec/specs/augment-config/spec.md",
+      "path": "openspec\\specs\\augment-config\\spec.md",
       "status": "active",
       "relatedTasks": [],
       "relatedRules": [
         "character-count-management.md",
-        "module-development.md",
-        "augment-extensions-workflow.md",
-        "no-unnecessary-docs.md",
-        "coordination-system.md"
+        "module-development.md"
       ],
-      "affectedFiles": [
-        ".augment/**/*",
-        ".augment/coordination.json",
-        "scripts/validate-augment-config.ps1"
-      ],
+      "affectedFiles": [],
       "dependencies": []
     },
     "powershell-coding-standards": {
@@ -1167,39 +1081,25 @@
       "dependencies": []
     },
     "cross-platform/export-command": {
-      "path": "openspec/specs/cross-platform/export-command.md",
+      "path": "openspec\\specs\\cross-platform\\export-command.md",
       "status": "active",
       "relatedTasks": [
         "bd-xplat1",
         "bd-xplat1-1",
-        "bd-xplat2",
         "bd-xplat2-1",
         "bd-xplat2-2",
         "bd-xplat2-3",
         "bd-xplat2-4",
         "bd-xplat2-5",
-        "bd-xplat2-6",
-        "bd-5gim",
-        "bd-xjmp"
+        "bd-xplat2-6"
       ],
       "relatedRules": [
         "module-development.md",
         "character-count-management.md",
         "no-em-dash.md"
       ],
-      "affectedFiles": [
-        "cli/src/adapters/**/*.ts",
-        "cli/src/commands/export.ts",
-        "cli/src/lib/export-runner.ts",
-        "cli/src/lib/source-hash.ts",
-        "cli/src/cli.ts",
-        ".beads/issues.jsonl",
-        "tests/export-preflight.test.ts",
-        "openspec/changes/archive/2026-12-13-issue-11-export-preflight/**"
-      ],
-      "dependencies": [
-        "cross-platform/coordination-export-block"
-      ]
+      "affectedFiles": [],
+      "dependencies": []
     },
     "cross-platform/export-configuration": {
       "path": "openspec/specs/cross-platform/export-configuration/spec.md",
@@ -1247,93 +1147,45 @@
       ]
     },
     "cross-platform/mirror-hook": {
-      "path": "openspec/specs/cross-platform/mirror-hook.md",
+      "path": "openspec\\specs\\cross-platform\\mirror-hook.md",
       "status": "active",
       "relatedTasks": [
         "bd-xplat1",
         "bd-xplat1-1",
-        "bd-xplat3",
         "bd-xplat3-1",
         "bd-xplat3-2",
         "bd-xplat3-3",
-        "bd-xplat3-4",
-        "bd-ih26",
-        "bd-kwq6",
-        "bd-teir",
-        "bd-cdas",
-        "bd-wemn",
-        "bd-4tw1"
+        "bd-xplat3-4"
       ],
       "relatedRules": [
         "module-development.md",
         "no-em-dash.md"
       ],
-      "affectedFiles": [
-        "cli/src/commands/link.ts",
-        "cli/src/commands/unlink.ts",
-        "cli/src/lib/mirror-runner.ts",
-        "cli/src/lib/mirror-coordination.ts",
-        "cli/src/cli.ts",
-        "tests/mirror-transaction.test.ts",
-        "tests/unit/modules/link-command.test.ts",
-        "cli/src/utils/extensions-config.ts",
-        "cli/src/commands/__tests__/unlink-self-remove.integration.test.ts",
-        "openspec/specs/cross-platform/mirror-hook.md",
-        "openspec/specs/cross-platform/coordination-export-block.md",
-        "openspec/specs/cross-platform/mirror-unlink/spec.md",
-        ".beads/issues.jsonl",
-        "cli/src/commands/update.ts",
-        "tests/unit/commands/update.test.ts",
-        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/proposal.md",
-        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/specs/automatic-module-context/spec.md",
-        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/design.md",
-        "openspec/changes/archive/2026-12-11-refresh-copy-mirrors-on-module-update/tasks.md",
-        ".augment/coordination.json",
-        "openspec/changes/archive/2026-12-12-link-version-provenance/.openspec.yaml",
-        "openspec/changes/archive/2026-12-12-link-version-provenance/README.md",
-        "openspec/changes/archive/2026-12-12-link-version-provenance/proposal.md",
-        "openspec/changes/archive/2026-12-12-link-version-provenance/design.md",
-        "openspec/changes/archive/2026-12-12-link-version-provenance/specs/automatic-module-context/spec.md",
-        "openspec/changes/archive/2026-12-12-link-version-provenance/tasks.md",
-        "openspec/specs/automatic-module-context/spec.md",
-        "openspec/changes/mirror-crash-recovery/proposal.md",
-        "openspec/changes/mirror-crash-recovery/specs/cross-platform/mirror-operation-recovery/spec.md",
-        "openspec/changes/mirror-crash-recovery/design.md",
-        "openspec/changes/mirror-crash-recovery/tasks.md"
-      ],
-      "dependencies": [
-        "cross-platform/export-command",
-        "cross-platform/coordination-export-block"
-      ]
+      "affectedFiles": [],
+      "dependencies": []
     },
     "cross-platform/coordination-export-block": {
-      "path": "openspec/specs/cross-platform/coordination-export-block.md",
+      "path": "openspec\\specs\\cross-platform\\coordination-export-block.md",
       "status": "active",
       "relatedTasks": [
         "bd-xplat1",
         "bd-xplat1-1",
-        "bd-xplat1-2",
-        "bd-ih26"
+        "bd-xplat1-2"
       ],
       "relatedRules": [
         "coordination-system.md",
         "module-development.md",
         "no-em-dash.md"
       ],
-      "affectedFiles": [
-        "cli/src/types/coordination-export.ts",
-        "cli/src/lib/mirror-coordination.ts",
-        ".augment/coordination.json"
-      ],
+      "affectedFiles": [],
       "dependencies": []
     },
     "cross-platform/mcp-template": {
-      "path": "openspec/specs/cross-platform/mcp-template.md",
+      "path": "openspec\\specs\\cross-platform\\mcp-template.md",
       "status": "active",
       "relatedTasks": [
         "bd-xplat1",
         "bd-xplat1-1",
-        "bd-xplat4",
         "bd-xplat4-1",
         "bd-xplat4-2"
       ],
@@ -1341,14 +1193,8 @@
         "module-development.md",
         "no-em-dash.md"
       ],
-      "affectedFiles": [
-        "augment-extensions/workflows/mcp/templates/beads.md",
-        "cli/src/lib/mcp-detection.ts",
-        "cli/src/adapters/banner.ts"
-      ],
-      "dependencies": [
-        "cross-platform/export-command"
-      ]
+      "affectedFiles": [],
+      "dependencies": []
     },
     "visual-design/guidance": {
       "path": "openspec/archive/visual-design-guidance-refactor/proposal.md",
@@ -1448,7 +1294,8 @@
         "bd-7n3j",
         "bd-cdas",
         "bd-qkm6",
-        "bd-wemn"
+        "bd-wemn",
+        "bd-kd6g"
       ],
       "relatedRules": [
         "module-development.md",
@@ -1670,7 +1517,8 @@
         "bd-nrnb",
         "bd-6q4i",
         "bd-j0mo",
-        "bd-4stf"
+        "bd-4stf",
+        "bd-8aex"
       ],
       "relatedRules": [
         "no-em-dash.md",
@@ -1948,7 +1796,8 @@
       "relatedTasks": [
         "bd-tysx",
         "bd-ncix",
-        "bd-qsua"
+        "bd-qsua",
+        "bd-0wh3"
       ],
       "relatedRules": [
         "module-development.md",
@@ -2136,7 +1985,7 @@
     },
     "module-update-aggregate-outcome": {
       "path": "openspec/changes/archive/2026-12-03-module-update-aggregate-outcome/proposal.md",
-      "status": "complete",
+      "status": "archived",
       "relatedTasks": [
         "bd-km1j"
       ],
@@ -2173,7 +2022,7 @@
     },
     "ci-release-validation-gate": {
       "path": "openspec/changes/archive/2026-12-02-ci-release-validation-gate/proposal.md",
-      "status": "complete",
+      "status": "archived",
       "relatedTasks": [
         "bd-zhgt"
       ],
@@ -2306,7 +2155,7 @@
     },
     "vitest-coverage-thresholds": {
       "path": "openspec/changes/archive/2026-12-03-vitest-coverage-thresholds/proposal.md",
-      "status": "complete",
+      "status": "archived",
       "relatedTasks": [
         "bd-5zpr"
       ],
@@ -3356,7 +3205,7 @@
       "dependencies": []
     },
     "add-nodejs-coding-standards": {
-      "path": "openspec/changes/archive/2026-12-11-add-nodejs-coding-standards/proposal.md",
+      "path": "openspec\\changes\\archive\\2026-12-11-add-nodejs-coding-standards\\proposal.md",
       "status": "archived",
       "relatedTasks": [
         "bd-lvjw"
@@ -3373,7 +3222,7 @@
         "cli/MODULES.md",
         "cli/src/commands/__tests__/nodejs-module.integration.test.ts",
         "modules.md",
-        "openspec/changes/archive/2026-12-11-add-nodejs-coding-standards/**",
+        "openspec/changes/add-nodejs-coding-standards/**",
         "openspec/specs/coding-standards/README.md",
         "openspec/specs/coding-standards/nodejs/spec.md",
         "openspec/specs/terminal-manager/spec.md",
@@ -3408,38 +3257,24 @@
       "dependencies": []
     },
     "extensions-config-persistence": {
-      "path": "openspec/specs/extensions-config-persistence/spec.md",
+      "path": "openspec\\specs\\extensions-config-persistence\\spec.md",
       "status": "active",
       "relatedTasks": [
         "bd-26au"
       ],
       "relatedRules": [],
       "affectedFiles": [
-        "cli/src/commands/__tests__/init.test.ts",
-        "cli/src/commands/__tests__/unlink-self-remove.integration.test.ts",
         "cli/src/commands/init.ts",
         "cli/src/commands/lifecycle.ts",
+        "cli/src/utils/extensions-config.ts",
         "cli/src/commands/link.ts",
+        "cli/src/commands/module-management.ts",
         "cli/src/commands/self-remove.ts",
         "cli/src/commands/unlink.ts",
         "cli/src/commands/update.ts",
         "cli/src/commands/upgrade.ts",
-        "cli/src/utils/extensions-config.ts",
-        "cli/src/utils/lifecycle.ts",
-        "openspec/archive/serialize-extension-config-mutations/.openspec.yaml",
-        "openspec/archive/serialize-extension-config-mutations/design.md",
-        "openspec/archive/serialize-extension-config-mutations/proposal.md",
-        "openspec/archive/serialize-extension-config-mutations/specs/extensions-config-persistence/spec.md",
-        "openspec/archive/serialize-extension-config-mutations/tasks.md",
-        "openspec/specs/extensions-config-persistence/spec.md",
-        "tests/helpers/extensions-config-race-preload.cjs",
-        "tests/integration/cli/extensions-config-concurrency.test.ts",
-        "tests/integration/cli/upgrade.test.ts",
-        "tests/unit/commands/module-management.test.ts",
-        "tests/unit/commands/update.test.ts",
-        "tests/unit/modules/link-command.test.ts",
-        "tests/unit/modules/unlink.test.ts",
-        "tests/unit/utils/extensions-config.test.ts"
+        "cli/src/commands/use.ts",
+        "cli/src/utils/lifecycle.ts"
       ],
       "dependencies": []
     },
@@ -3448,7 +3283,8 @@
       "status": "active",
       "relatedTasks": [
         "bd-l83a",
-        "bd-a984"
+        "bd-a984",
+        "bd-2w67"
       ],
       "relatedRules": [
         "module-development.md",
@@ -3660,7 +3496,9 @@
       "status": "archived",
       "relatedTasks": [
         "bd-kigl",
-        "bd-6ie6"
+        "bd-6ie6",
+        "bd-qftj",
+        "bd-scel"
       ],
       "relatedRules": [
         "coordination-system.md",
@@ -5165,6 +5003,80 @@
         "openspec/specs/terminal-manager/spec.md"
       ],
       "dependencies": []
+    },
+    "beads/naming-convention": {
+      "path": "openspec\\specs\\beads\\naming-convention.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-prefix1-1"
+      ],
+      "relatedRules": [
+        "coordination-system.md",
+        "module-development.md"
+      ],
+      "affectedFiles": [],
+      "dependencies": []
+    },
+    "extend-host-integrations-ollama": {
+      "path": "openspec\\changes\\extend-host-integrations-ollama\\proposal.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-fbf1"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        "cli/src/adapters/**",
+        "cli/src/commands/**",
+        "cli/src/lib/**",
+        "cli/src/types/**",
+        "tests/**",
+        "docs/host-integrations.md",
+        "README.md",
+        "package.json",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/workflows/cross-platform/**",
+        "openspec/changes/extend-host-integrations-ollama/**"
+      ],
+      "dependencies": []
+    },
+    "testing/functional-tests": {
+      "path": "openspec/specs/testing/functional-tests.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-6dd52bd3"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md"
+      ],
+      "affectedFiles": [
+        "tests/functional-tests.ps1",
+        "augment-extensions/**/module.json"
+      ],
+      "dependencies": []
+    },
+    "augment-extensions/spec": {
+      "path": "openspec/specs/augment-extensions/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-ea81c7d0",
+        "bd-1d5q",
+        "bd-1ko6"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "augment-extensions-workflow.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/**/*",
+        "cli/**/*",
+        "package.json"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -6143,7 +6055,7 @@
     },
     "bd-a1b2": {
       "title": "Implement CLI commands",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [],
       "relatedRules": [],
       "outputFiles": [],
@@ -6151,7 +6063,7 @@
     },
     "bd-b2c3": {
       "title": "Add Python coding standards module",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [],
       "relatedRules": [],
       "outputFiles": [],
@@ -6159,7 +6071,7 @@
     },
     "bd-c3d4": {
       "title": "Add React patterns module",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [],
       "relatedRules": [],
       "outputFiles": [],
@@ -6167,7 +6079,7 @@
     },
     "bd-rename1": {
       "title": "Rename modules/ to augment-extensions/",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "rename-modules-folder"
       ],
@@ -6181,7 +6093,7 @@
     },
     "bd-rename1-1": {
       "title": "Phase 1: Preparation - Audit and backup",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "rename-modules-folder"
       ],
@@ -6193,7 +6105,7 @@
     },
     "bd-rename1-2": {
       "title": "Phase 2: Rename physical directory",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "rename-modules-folder"
       ],
@@ -6207,7 +6119,7 @@
     },
     "bd-rename1-3": {
       "title": "Phase 3: Update CLI source code",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "rename-modules-folder"
       ],
@@ -6221,7 +6133,7 @@
     },
     "bd-rename1-4": {
       "title": "Phase 4: Update configuration files",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "rename-modules-folder"
       ],
@@ -6235,7 +6147,7 @@
     },
     "bd-rename1-5": {
       "title": "Phase 5: Update documentation",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "rename-modules-folder"
       ],
@@ -6249,7 +6161,7 @@
     },
     "bd-rename1-6": {
       "title": "Phase 6: Update test files",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "rename-modules-folder"
       ],
@@ -6263,7 +6175,7 @@
     },
     "bd-rename1-7": {
       "title": "Phase 7: Build and validation",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "rename-modules-folder"
       ],
@@ -6280,7 +6192,7 @@
     },
     "bd-rename1-8": {
       "title": "Phase 8: Update coordination system",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "rename-modules-folder"
       ],
@@ -6294,7 +6206,7 @@
     },
     "bd-rename1-9": {
       "title": "Phase 9: Final checks and commit",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "rename-modules-folder"
       ],
@@ -6308,7 +6220,7 @@
     },
     "bd-xz2": {
       "title": "Update coordination manifest",
-      "status": "in_progress",
+      "status": "closed",
       "relatedSpecs": [
         "wordpress-plugin-module/core"
       ],
@@ -6321,7 +6233,7 @@
     },
     "bd-d4n": {
       "title": "Run validation and tests",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "wordpress-plugin-module/core"
       ],
@@ -6333,7 +6245,7 @@
     },
     "bd-bb7": {
       "title": "Commit WordPress Plugin modules",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "wordpress-plugin-module/core"
       ],
@@ -6344,7 +6256,7 @@
     },
     "bd-wp1": {
       "title": "WordPress Development Module - Epic",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "wordpress-plugin-module/core"
       ],
@@ -6384,7 +6296,7 @@
     },
     "bd-wp10-1": {
       "title": "Update coordination manifest",
-      "status": "in_progress",
+      "status": "closed",
       "relatedSpecs": [
         "wordpress-plugin-module/core"
       ],
@@ -6397,7 +6309,7 @@
     },
     "bd-wp10-2": {
       "title": "Run validation and tests",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "wordpress-plugin-module/core"
       ],
@@ -6409,7 +6321,7 @@
     },
     "bd-wp10-3": {
       "title": "Commit WordPress module",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "wordpress-plugin-module/core"
       ],
@@ -6785,7 +6697,7 @@
     },
     "bd-xplat5": {
       "title": "Phase 5: Tests",
-      "status": "in-progress",
+      "status": "in_progress",
       "relatedSpecs": [
         "cross-platform/export-command",
         "cross-platform/mirror-hook",
@@ -6805,7 +6717,7 @@
     },
     "bd-xplat5-1": {
       "title": "Unit: source-hash stability (U1)",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "cross-platform/export-command"
       ],
@@ -6820,7 +6732,7 @@
     },
     "bd-xplat5-2": {
       "title": "Unit: symlink fallback on Windows (U2)",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "cross-platform/mirror-hook"
       ],
@@ -6835,7 +6747,7 @@
     },
     "bd-xplat5-3": {
       "title": "Unit: idempotent re-link and stale prune (U3)",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "cross-platform/mirror-hook"
       ],
@@ -6850,7 +6762,7 @@
     },
     "bd-xplat5-4": {
       "title": "Unit: drift detection refuses overwrite (U4)",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "cross-platform/export-command"
       ],
@@ -6865,7 +6777,7 @@
     },
     "bd-xplat5-5": {
       "title": "Unit: --dry-run writes nothing and reports byte counts (U5)",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "cross-platform/export-command"
       ],
@@ -6880,7 +6792,7 @@
     },
     "bd-xplat5-6": {
       "title": "Integration: end-to-end export against fixture project (I1)",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "cross-platform/export-command",
         "cross-platform/mirror-hook",
@@ -6898,7 +6810,7 @@
     },
     "bd-xplat5-7": {
       "title": "Integration: Claude Code + Cursor parse generated files (I3)",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "cross-platform/export-command"
       ],
@@ -6913,7 +6825,7 @@
     },
     "bd-xplat6": {
       "title": "Phase 6: Documentation",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "cross-platform/export-command",
         "cross-platform/mirror-hook",
@@ -6934,7 +6846,7 @@
     },
     "bd-xplat6-1": {
       "title": "Update AGENTS.md",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "cross-platform/export-command",
         "cross-platform/mirror-hook"
@@ -6952,7 +6864,7 @@
     },
     "bd-xplat6-2": {
       "title": "Update openspec/project-context.md",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "cross-platform/export-command",
         "cross-platform/mirror-hook"
@@ -6969,7 +6881,7 @@
     },
     "bd-xplat6-3": {
       "title": "Author augment-extensions/workflows/cross-platform/ guide",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "cross-platform/export-command",
         "cross-platform/mirror-hook",
@@ -6988,7 +6900,7 @@
     },
     "bd-xplat7": {
       "title": "Phase 7: Finalization",
-      "status": "in-progress",
+      "status": "in_progress",
       "relatedSpecs": [
         "cross-platform/export-command",
         "cross-platform/mirror-hook",
@@ -7008,7 +6920,7 @@
     },
     "bd-xplat7-1": {
       "title": "Coordination manifest update",
-      "status": "in-progress",
+      "status": "closed",
       "relatedSpecs": [
         "cross-platform/export-command",
         "cross-platform/mirror-hook",
@@ -7028,7 +6940,7 @@
     },
     "bd-xplat7-2": {
       "title": "Run full validation suite",
-      "status": "in-progress",
+      "status": "closed",
       "relatedSpecs": [
         "cross-platform/export-command",
         "cross-platform/mirror-hook",
@@ -7047,7 +6959,7 @@
     },
     "bd-xplat7-3": {
       "title": "Archive change",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "cross-platform/export-command",
         "cross-platform/mirror-hook",
@@ -7415,7 +7327,7 @@
     },
     "bd-lprz": {
       "title": "Review stale decision-layer link in this checkout",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "automatic-module-context"
       ],
@@ -8569,7 +8481,7 @@
     },
     "bd-u5h9": {
       "title": "Verify Rust 1.70 MSRV and run Cargo tests on supported targets",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "coding-standards/rust"
       ],
@@ -8910,7 +8822,7 @@
     },
     "bd-2875": {
       "title": "Restore the Vitest release coverage gate",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [
         "ci-release-validation"
       ],
@@ -11160,7 +11072,8 @@
         ".augment/coordination.json",
         ".beads/issues.jsonl"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "status": "closed"
     },
     "bd-uowc": {
       "title": "Implement Kubernetes guidance module",
@@ -11195,7 +11108,8 @@
         ".augment/coordination.json",
         ".beads/issues.jsonl"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "status": "closed"
     },
     "bd-tflq": {
       "title": "Implement Terraform coding standards module",
@@ -12567,7 +12481,7 @@
     },
     "bd-ulqt": {
       "title": "Prepare Augment Extensions 3.10.10 patch and merge eligible branch",
-      "status": "in_progress",
+      "status": "closed",
       "relatedSpecs": [
         "domain-rules/supabase"
       ],
@@ -12960,7 +12874,7 @@
     },
     "bd-9tfk": {
       "title": "Investigate full GUI package verifier timeout",
-      "status": "open",
+      "status": "closed",
       "relatedSpecs": [],
       "relatedRules": [
         "module-development.md",
@@ -13594,6 +13508,4564 @@
       ],
       "dependencies": [],
       "lastUpdated": "2026-12-30T18:32:32.000Z"
+    },
+    "bd-modinsp": {
+      "title": "Module Inspection Commands Enhancement",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-modinsp.1": {
+      "title": "Phase 1: Foundation & Architecture",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-modinsp.1.1": {
+      "title": "Project Setup",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-modinsp.1.2": {
+      "title": "Command Registry",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.1.1"
+      ]
+    },
+    "bd-modinsp.2": {
+      "title": "Phase 2: Language Parsers",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-modinsp.2.1": {
+      "title": "JavaScript/TypeScript Parser",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.1.1"
+      ]
+    },
+    "bd-modinsp.2.2": {
+      "title": "Python Parser",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.1.1"
+      ]
+    },
+    "bd-modinsp.3": {
+      "title": "Phase 3: Inspection Engine",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-modinsp.3.1": {
+      "title": "Content Inspector",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.2.1",
+        "bd-modinsp.2.2",
+        "bd-modinsp.2.3"
+      ]
+    },
+    "bd-modinsp.3.2": {
+      "title": "Dependency Analyzer",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.2.1",
+        "bd-modinsp.2.2",
+        "bd-modinsp.2.3"
+      ]
+    },
+    "bd-modinsp.4.2": {
+      "title": "JSON Formatter",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.3.1"
+      ]
+    },
+    "bd-modinsp.5.1": {
+      "title": "Output Channel Integration",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.4.1"
+      ]
+    },
+    "bd-modinsp.7": {
+      "title": "Phase 7: Testing & Documentation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-modinsp.7.1": {
+      "title": "Unit Tests",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.2.1",
+        "bd-modinsp.2.2",
+        "bd-modinsp.2.3",
+        "bd-modinsp.3.1",
+        "bd-modinsp.4.1",
+        "bd-modinsp.4.2",
+        "bd-modinsp.4.3"
+      ]
+    },
+    "bd-modinsp.7.2": {
+      "title": "Integration Tests",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.1.3",
+        "bd-modinsp.5.1",
+        "bd-modinsp.5.2",
+        "bd-modinsp.6.2"
+      ]
+    },
+    "bd-modinsp.7.3": {
+      "title": "Documentation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.1.2",
+        "bd-modinsp.1.3"
+      ]
+    },
+    "bd-vuwf": {
+      "title": "Task 6.4: Announce module availability",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ardz": {
+      "title": "Task 6.3: Archive OpenSpec change",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-lw5g": {
+      "title": "Task 6.2: Create usage guides",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-8twx": {
+      "title": "Task 6.1: Finalize module documentation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-qcct": {
+      "title": "Task 5.4: Update MODULES.md catalog",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-50j3": {
+      "title": "Task 5.3: Calculate character counts",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-kdjm": {
+      "title": "Task 5.2: Validate JSON schemas",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-y2k8": {
+      "title": "Task 5.1: Test module with real marketing content",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-qjwb": {
+      "title": "Task 4.13: Create content calendar YAML example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-8urq": {
+      "title": "Task 4.12: Create campaign brief YAML example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-k9c6": {
+      "title": "Task 4.11: Create brand kit YAML example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-4s6w": {
+      "title": "Task 4.10: Create PPC ad copy example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ph8m": {
+      "title": "Task 4.9: Create landing page example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-5lhs": {
+      "title": "Task 4.8: Create email newsletter example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-nd5b": {
+      "title": "Task 4.7: Create social media campaign example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-9bdp": {
+      "title": "Task 4.6: Create SEO blog post example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-zajk": {
+      "title": "Task 4.5: Create asset inventory JSON schema",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-zart": {
+      "title": "Task 4.4: Create content template JSON schema",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-i6ii": {
+      "title": "Task 4.3: Create campaign brief JSON schema",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-eisr": {
+      "title": "Task 4.2: Create color palette JSON schema",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-i4j8": {
+      "title": "Task 4.1: Create brand kit JSON schema",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ox6h": {
+      "title": "Task 3.7: Write direct sales rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ejx6": {
+      "title": "Task 3.6: Write affiliate/influencer marketing rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-yx5c": {
+      "title": "Task 3.5: Write PPC/advertising rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-lwpi": {
+      "title": "Task 3.4: Write email marketing rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-h04t": {
+      "title": "Task 3.3: Write social media marketing rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-44y6": {
+      "title": "Task 3.2: Write content marketing rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-58nz": {
+      "title": "Task 3.1: Write SEO optimization rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-slb0": {
+      "title": "Task 2.5: Write conversion optimization rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1zob": {
+      "title": "Task 2.4: Write legal compliance rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-skwb": {
+      "title": "Task 2.3: Write asset management rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-2thc": {
+      "title": "Task 2.2: Write brand consistency rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-2ppg": {
+      "title": "Task 2.1: Write universal marketing standards rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-k78u": {
+      "title": "Task 1.3: Create module README",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-9p9z": {
+      "title": "Task 1.2: Create module.json metadata",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-8v5y": {
+      "title": "Phase 1: Module Structure Setup - Create module directory structure",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-screenplay.3": {
+      "title": "Create module README",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.1"
+      ]
+    },
+    "bd-screenplay.2": {
+      "title": "Create module.json metadata",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.1"
+      ]
+    },
+    "bd-screenplay.1": {
+      "title": "Create module directory structure",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-screenplay": {
+      "title": "Screenplay Writing Standards Extension",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-el98": {
+      "title": "Screenplay Writing Standards Extension",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-94mp": {
+      "title": "Screenplay Writing Standards Extension",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-4vlp": {
+      "title": "Final acceptance criteria validation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-3pqk"
+      ]
+    },
+    "bd-ijg3": {
+      "title": "Validate backward compatibility",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-nisw": {
+      "title": "Ensure VS Code extension compatibility",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-k09w": {
+      "title": "Run scalability tests",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-0prt",
+        "bd-mr11"
+      ]
+    },
+    "bd-v3hz": {
+      "title": "Run token reduction benchmarks",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-7nqf",
+        "bd-8hez",
+        "bd-ibva",
+        "bd-mp4u"
+      ]
+    },
+    "bd-vzii": {
+      "title": "Write end-to-end workflow tests",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-7nqf",
+        "bd-8hez",
+        "bd-cg4e",
+        "bd-lui5",
+        "bd-mp4u"
+      ]
+    },
+    "bd-03rf": {
+      "title": "Write unit tests for CLI execution",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-2p1p",
+        "bd-use5"
+      ]
+    },
+    "bd-675q": {
+      "title": "Write unit tests for skill loading",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-0prt",
+        "bd-mr11"
+      ]
+    },
+    "bd-8hez": {
+      "title": "Convert third MCP to skill + CLI",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-0prt",
+        "bd-2p1p"
+      ]
+    },
+    "bd-7nqf": {
+      "title": "Convert SDK query MCP to skill + CLI",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-0prt",
+        "bd-2p1p"
+      ]
+    },
+    "bd-mp4u": {
+      "title": "Convert context retrieval MCP to skill + CLI",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-0prt",
+        "bd-2p1p"
+      ]
+    },
+    "bd-2p1p": {
+      "title": "Integrate MCP Porter for CLI wrapping",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-use5"
+      ]
+    },
+    "bd-use5": {
+      "title": "Build CLI interface layer",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-94m0"
+      ]
+    },
+    "bd-mr11": {
+      "title": "Implement skill search and discovery",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-0prt"
+      ]
+    },
+    "bd-0prt": {
+      "title": "Implement dynamic skill loader",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-8vlk"
+      ]
+    },
+    "bd-8vlk": {
+      "title": "Implement skill file structure and storage",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-54ci"
+      ]
+    },
+    "bd-ibva": {
+      "title": "Create benchmark suite for token measurement",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-1wyb"
+      ]
+    },
+    "bd-54ci": {
+      "title": "Define skill.md schema and injection logic",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-1wyb"
+      ]
+    },
+    "bd-94m0": {
+      "title": "Research MCP Porter and CLI wrapping tools",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1wyb": {
+      "title": "Review current tool loading mechanisms",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-aua": {
+      "title": "Refactor Augment-Extensions for Token-Efficient Tool Integration Using Skills and CLI (AUG-EXT-001)",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-augext": {
+      "title": "Augment Extensions System - Epic",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-init": {
+      "title": "Augment Extensions Repository Initialized",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-fbf1": {
+      "title": "Extend Augx host integrations and Ollama compatibility reporting",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "extend-host-integrations-ollama"
+      ],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-cli-exp-4.1": {
+      "title": "Quality & Documentation Commands",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-cli-exp-4.1.1": {
+      "title": "Create test-runner.ts utility",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-cli-exp-4.1.2": {
+      "title": "Create linter.ts utility",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-cli-exp-4": {
+      "title": "Phase 4: Quality & Documentation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-cli-exp-3"
+      ]
+    },
+    "bd-cli-exp-3.4": {
+      "title": "Phase 3 Testing & Documentation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-cli-exp-3.1",
+        "bd-cli-exp-3.2",
+        "bd-cli-exp-3.3"
+      ]
+    },
+    "bd-cli-exp-3.4.1": {
+      "title": "Write tests for Phase 3 commands",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-cli-exp-3.1",
+        "bd-cli-exp-3.2",
+        "bd-cli-exp-3.3"
+      ]
+    },
+    "bd-cli-exp-3.4.2": {
+      "title": "Create integration documentation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-cli-exp-3.1",
+        "bd-cli-exp-3.2"
+      ]
+    },
+    "bd-cli-exp-3": {
+      "title": "Phase 3 - Integration Commands",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-cli-exp-3.1": {
+      "title": "Beads Integration",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-cli-exp-3.1.1": {
+      "title": "Create beads-integration.ts utility",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-cli-exp-3.1.4": {
+      "title": "Implement augx beads command group",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-cli-exp-3.1.1",
+        "bd-cli-exp-3.1.2",
+        "bd-cli-exp-3.1.3"
+      ]
+    },
+    "bd-cli-exp-3.1.5": {
+      "title": "Implement augx task command group",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-cli-exp-3.1.1"
+      ]
+    },
+    "bd-cli-exp-3.2": {
+      "title": "OpenSpec Integration",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-cli-exp-3.2.1": {
+      "title": "Create spec-manager.ts utility",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-cli-exp-3.2.2": {
+      "title": "Create change-manager.ts utility",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-cli-exp-3.2.3": {
+      "title": "Implement augx spec command group",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-cli-exp-3.2.1"
+      ]
+    },
+    "bd-cli-exp-3.2.4": {
+      "title": "Implement augx change command group",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-cli-exp-3.2.2"
+      ]
+    },
+    "bd-cli-exp-3.3": {
+      "title": "Collection Integration",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-cli-exp-3.3.1": {
+      "title": "Create collection-manager.ts utility",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-cli-exp-3.3.2": {
+      "title": "Implement augx collection command group",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-cli-exp-3.3.1"
+      ]
+    },
+    "bd-e123": {
+      "title": "Implement Effectiveness Standards - Create effectiveness rules ensuring high-quality task content. Create rules/effectiveness-standards.md with atomicity principles, completeness requirements, clarity standards, testability criteria, maintainability guidelines, effectiveness checklist, and measurement criteria.",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-zlca": {
+      "title": "Create Task Generation Guidelines - Develop comprehensive guidelines for AI-driven task generation. Create rules/task-generation.md with comprehensive task template structure, required sections, quality checklist, minimum detail requirements, task generation examples, and anti-patterns section.",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-0del": {
+      "title": "Implement Core Rules - Create core universal rules that apply to all beads task generation. Create rules/core-rules.md with universal guidelines, task structure requirements, quality standards, versioning and logging requirements, dependency and error handling standards, and examples.",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-nt4d": {
+      "title": "Define Configuration Schema - Create JSON schema for module configuration and default configuration file. Create config/schema.json with configuration structure, define modes (basic, advanced, custom), feature flags, rule settings, and config/defaults.json with sensible defaults.",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-cy92": {
+      "title": "Create Module Structure - Set up the basic directory structure and module metadata for the beads-integration module. Create augment-extensions/workflows/beads-integration/ directory, module.json with metadata, README.md with module overview, subdirectories (rules/, examples/, config/, scripts/), and initialize git tracking.",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-modinsp.1.3": {
+      "title": "Configuration System",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.1.1"
+      ]
+    },
+    "bd-modinsp.2.3": {
+      "title": "PHP Parser",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.1.1"
+      ]
+    },
+    "bd-modinsp.3.3": {
+      "title": "Security Scanner",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.2.1",
+        "bd-modinsp.2.2",
+        "bd-modinsp.2.3"
+      ]
+    },
+    "bd-modinsp.4": {
+      "title": "Phase 4: Report Generation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-modinsp.4.1": {
+      "title": "Text Formatter",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.3.1"
+      ]
+    },
+    "bd-modinsp.4.3": {
+      "title": "Markdown Formatter",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.3.1"
+      ]
+    },
+    "bd-modinsp.5": {
+      "title": "Phase 5: VS Code Integration",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-modinsp.5.2": {
+      "title": "Webview Provider",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.4.4"
+      ]
+    },
+    "bd-modinsp.6": {
+      "title": "Phase 6: AI Integration",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-modinsp.6.1": {
+      "title": "Prompt Template System",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.3.1"
+      ]
+    },
+    "bd-modinsp.6.2": {
+      "title": "AI Summary Generation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.6.1"
+      ]
+    },
+    "bd-modinsp.7.4": {
+      "title": "Performance Testing",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.3.1",
+        "bd-modinsp.3.2",
+        "bd-modinsp.3.3"
+      ]
+    },
+    "bd-screenplay.18": {
+      "title": "Write live TV productions rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.4"
+      ]
+    },
+    "bd-screenplay.17": {
+      "title": "Write streaming content rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.4",
+        "bd-screenplay.5"
+      ]
+    },
+    "bd-screenplay.16": {
+      "title": "Write commercials rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.4",
+        "bd-screenplay.9"
+      ]
+    },
+    "bd-screenplay.15": {
+      "title": "Write news broadcasts rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.4"
+      ]
+    },
+    "bd-screenplay.14": {
+      "title": "Write web content rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.4",
+        "bd-screenplay.5"
+      ]
+    },
+    "bd-screenplay.13": {
+      "title": "Write TV series rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.4",
+        "bd-screenplay.5"
+      ]
+    },
+    "bd-screenplay.12": {
+      "title": "Write independent films rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.4",
+        "bd-screenplay.5"
+      ]
+    },
+    "bd-screenplay.11": {
+      "title": "Write AAA Hollywood films rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.4",
+        "bd-screenplay.5"
+      ]
+    },
+    "bd-screenplay.10": {
+      "title": "Write diversity and inclusion rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.1"
+      ]
+    },
+    "bd-screenplay.9": {
+      "title": "Write pacing and timing rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.1"
+      ]
+    },
+    "bd-screenplay.8": {
+      "title": "Write screen continuity rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.1"
+      ]
+    },
+    "bd-screenplay.7": {
+      "title": "Write dialogue writing rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.1"
+      ]
+    },
+    "bd-screenplay.6": {
+      "title": "Write character development rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.1"
+      ]
+    },
+    "bd-screenplay.5": {
+      "title": "Write narrative structures rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.1"
+      ]
+    },
+    "bd-screenplay.4": {
+      "title": "Write universal formatting standards rule file",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.1"
+      ]
+    },
+    "bd-mq9s": {
+      "title": "Screenplay Writing Standards Extension",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-modgui": {
+      "title": "Modular Extensions and GUI-Based Module Management",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-modgui.1": {
+      "title": "Split HTML module from monolithic html-css-js",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-modgui.10": {
+      "title": "Implement search and filtering",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modgui.8"
+      ]
+    },
+    "bd-modgui.11": {
+      "title": "Implement module linking from GUI",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modgui.8",
+        "bd-modgui.9"
+      ]
+    },
+    "bd-modgui.12": {
+      "title": "Add keyboard shortcuts and accessibility",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modgui.11"
+      ]
+    },
+    "bd-modgui.13": {
+      "title": "Implement unlink command for individual modules",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-modgui.14": {
+      "title": "Implement unlink command for collections",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modgui.13"
+      ]
+    },
+    "bd-modgui.15": {
+      "title": "Add dependency checking for unlink operations",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modgui.14"
+      ]
+    },
+    "bd-modgui.16": {
+      "title": "Implement self-remove command",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modgui.15"
+      ]
+    },
+    "bd-modgui.17": {
+      "title": "Write unit tests for modular architecture",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modgui.5"
+      ]
+    },
+    "bd-modgui.18": {
+      "title": "Write unit tests for GUI components",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modgui.12"
+      ]
+    },
+    "bd-modgui.19": {
+      "title": "Write integration tests for unlink and self-remove",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modgui.16"
+      ]
+    },
+    "bd-modgui.2": {
+      "title": "Split CSS module from monolithic html-css-js",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-modgui.20": {
+      "title": "Update documentation and migration guides",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modgui.17",
+        "bd-modgui.18",
+        "bd-modgui.19"
+      ]
+    },
+    "bd-modgui.3": {
+      "title": "Split JS module from monolithic html-css-js",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-modgui.4": {
+      "title": "Create html-css-js collection",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modgui.1",
+        "bd-modgui.2",
+        "bd-modgui.3"
+      ]
+    },
+    "bd-modgui.5": {
+      "title": "Update module loading logic for modular architecture",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modgui.4"
+      ]
+    },
+    "bd-modgui.6": {
+      "title": "Design GUI architecture and component structure",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-modgui.7": {
+      "title": "Implement main GUI command entry point",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modgui.6"
+      ]
+    },
+    "bd-modgui.8": {
+      "title": "Implement module multi-selection interface",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modgui.7"
+      ]
+    },
+    "bd-modgui.9": {
+      "title": "Implement collection selection interface",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modgui.7"
+      ]
+    },
+    "bd-ps3": {
+      "title": "PowerShell Coding Standards Extension - Category-Specific Rules",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-ps1"
+      ]
+    },
+    "bd-ps3.1": {
+      "title": "Create automation-scripts.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps3.2": {
+      "title": "Create modules-functions.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps3.3": {
+      "title": "Create dsc-configurations.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps3.4": {
+      "title": "Create cloud-orchestration.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps3.5": {
+      "title": "Create administrative-tools.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps3.6": {
+      "title": "Create cross-platform-scripts.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps3.7": {
+      "title": "Create legacy-migrations.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps5": {
+      "title": "PowerShell Coding Standards Extension - Validation and Testing",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-ps4"
+      ]
+    },
+    "bd-ps5.1": {
+      "title": "Calculate character counts",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps5.2": {
+      "title": "Validate module structure",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps5.3": {
+      "title": "Test code examples",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps5.4": {
+      "title": "Test AI integration",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps6": {
+      "title": "PowerShell Coding Standards Extension - Documentation and Finalization",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-ps5"
+      ]
+    },
+    "bd-ps6.1": {
+      "title": "Update MODULES.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps6.3": {
+      "title": "Update coordination manifest",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps6.4": {
+      "title": "Final review and quality check",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps6.5": {
+      "title": "Archive OpenSpec change",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps1": {
+      "title": "PowerShell Coding Standards Extension - Module Setup",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps1.1": {
+      "title": "Create module directory structure",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps1.2": {
+      "title": "Create module.json",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-ps1.1"
+      ]
+    },
+    "bd-ps1.3": {
+      "title": "Create README.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-ps1.1"
+      ]
+    },
+    "bd-ps2": {
+      "title": "PowerShell Coding Standards Extension - Universal Standards",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-ps1"
+      ]
+    },
+    "bd-ps2.1": {
+      "title": "Create universal-standards.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps2.2": {
+      "title": "Create naming-conventions.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps2.3": {
+      "title": "Create error-handling.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps2.4": {
+      "title": "Create security-practices.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps2.5": {
+      "title": "Create performance-optimization.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps2.6": {
+      "title": "Create testing-guidelines.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-z9wm": {
+      "title": "PowerShell Coding Standards Extension - Documentation and Finalization",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-91m1": {
+      "title": "PowerShell Coding Standards Extension - Validation and Testing",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-4w1b": {
+      "title": "PowerShell Coding Standards Extension - Category-Specific Rules",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-kibm": {
+      "title": "PowerShell Coding Standards Extension - Universal Standards",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-4t4f": {
+      "title": "PowerShell Coding Standards Extension - Module Setup",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-3u6m": {
+      "title": "Integrate with OpenSpec and Beads",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-0prt"
+      ]
+    },
+    "bd-8t95": {
+      "title": "Create skill development documentation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-8vlk",
+        "bd-cg4e"
+      ]
+    },
+    "bd-g40o": {
+      "title": "Update README.md with setup instructions",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-n9o8": {
+      "title": "Create migration guide",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-7nqf",
+        "bd-8hez",
+        "bd-mp4u"
+      ]
+    },
+    "bd-cg4e": {
+      "title": "Implement meta-skill automation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-lui5"
+      ]
+    },
+    "bd-lui5": {
+      "title": "Design 'add new MCP skill' meta-skill",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-7nqf",
+        "bd-8hez",
+        "bd-mp4u"
+      ]
+    },
+    "bd-mcp.18": {
+      "title": "Validate module structure",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-mcp.1",
+        "bd-mcp.11",
+        "bd-mcp.12",
+        "bd-mcp.13",
+        "bd-mcp.14",
+        "bd-mcp.15",
+        "bd-mcp.16"
+      ]
+    },
+    "bd-mcp.10": {
+      "title": "Compressed MCP guidelines",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-mcp.2"
+      ]
+    },
+    "bd-mcp.9": {
+      "title": "Graph-augmented MCP guidelines",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-mcp.2"
+      ]
+    },
+    "bd-mcp.6": {
+      "title": "State-based MCP guidelines",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-mcp.2"
+      ]
+    },
+    "bd-mcp.7": {
+      "title": "Vector-based MCP guidelines",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-mcp.2"
+      ]
+    },
+    "bd-mcp.8": {
+      "title": "Hybrid MCP guidelines",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-mcp.2"
+      ]
+    },
+    "bd-mcp.4": {
+      "title": "Set up testing framework",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-mcp.1"
+      ]
+    },
+    "bd-mcp.5": {
+      "title": "Token-based MCP guidelines",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-mcp.2"
+      ]
+    },
+    "bd-mcp.3": {
+      "title": "Design configuration system",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-mcp.1"
+      ]
+    },
+    "bd-mcp.2": {
+      "title": "Implement universal rules",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-mcp.1"
+      ]
+    },
+    "bd-mcp.1": {
+      "title": "Create module structure and metadata",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-mcp": {
+      "title": "Implement Model Context Protocol (MCP) Augment Extension (AUG-5678)",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-tht.4": {
+      "title": "Phase 4: Testing and documentation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-tht.3": {
+      "title": "Phase 3: Implement augx unlink and augx self-remove commands",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-tht.2": {
+      "title": "Phase 2: Implement augx --gui command with multi-selection",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-tht.1": {
+      "title": "Phase 1: Split HTML/CSS/JS into independent modules",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-tht": {
+      "title": "Implement modular extensions and GUI-based module management (AUG-9012)",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1sz.3": {
+      "title": "Write universal PHP rules",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1sz.2": {
+      "title": "Write PSR standards rule files",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1sz.1": {
+      "title": "Create PHP module structure and metadata",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1sz": {
+      "title": "Implement PHP Coding Standards Module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-dbmod": {
+      "title": "Database Design and Development Module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-charcount": {
+      "title": "Character Count Rule Auto-Installation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-charcount.1": {
+      "title": "Implement .augment/ directory creation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-charcount.10": {
+      "title": "Write unit tests for installation logic",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-charcount.1",
+        "bd-charcount.2"
+      ]
+    },
+    "bd-charcount.2": {
+      "title": "Implement character-count-management.md installation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-charcount.1"
+      ]
+    },
+    "bd-charcount.3": {
+      "title": "Implement duplicate rule prevention",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-charcount.2"
+      ]
+    },
+    "bd-charcount.4": {
+      "title": "Implement cross-platform file operations",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-charcount.5": {
+      "title": "Implement comprehensive error handling",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-charcount.8": {
+      "title": "Implement installation trigger hooks",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-augext.1": {
+      "title": "Implement module system core functionality",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-augext.2": {
+      "title": "Implement character count calculation and validation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-augext.4": {
+      "title": "Implement 'augx list' command",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-augext.1"
+      ]
+    },
+    "bd-augext.5": {
+      "title": "Implement 'augx show' command",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-augext.1"
+      ]
+    },
+    "bd-augext.6": {
+      "title": "Implement 'augx link' command",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-augext.1"
+      ]
+    },
+    "bd-6e4": {
+      "title": "Python Coding Standards Module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1cr": {
+      "title": "HTML/CSS/JS Coding Standards Module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-06s": {
+      "title": "Update MODULES.md catalog",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-sy0": {
+      "title": "Calculate character counts for both modules",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-8o1": {
+      "title": "Create best-practices.md workflow",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-jh7": {
+      "title": "Create submission-workflow.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-dtv": {
+      "title": "Create testing-workflow.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-8m0": {
+      "title": "Create development-workflow.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-6uk": {
+      "title": "Create scaffolding-workflow.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-5le": {
+      "title": "Create wordpress-org-submission.md rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-8uh": {
+      "title": "Create documentation-standards.md rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-f1l": {
+      "title": "Create testing-patterns.md rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-xpz": {
+      "title": "Create woocommerce-integration.md rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-5jf": {
+      "title": "Create asset-management.md rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ys9": {
+      "title": "Create internationalization.md rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-am6": {
+      "title": "Create performance-optimization.md rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-4ib": {
+      "title": "Create security-best-practices.md rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-e6l": {
+      "title": "Create cron-jobs.md rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1p1": {
+      "title": "Create database-management.md rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-9k2": {
+      "title": "Create ajax-handlers.md rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-d06": {
+      "title": "Create rest-api.md rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-5sd": {
+      "title": "Create gutenberg-blocks.md rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-dq6": {
+      "title": "Create frontend-functionality.md rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-u7g": {
+      "title": "Create admin-interface.md rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ill": {
+      "title": "Create activation-hooks.md rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-zzj": {
+      "title": "Create plugin-architecture.md rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-56x": {
+      "title": "Create plugin-structure.md rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-qwc": {
+      "title": "Create workflows/wordpress-plugin README.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-vau": {
+      "title": "Create domain-rules/wordpress-plugin README.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-86p": {
+      "title": "Create workflows/wordpress-plugin module.json",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-2r0": {
+      "title": "Create domain-rules/wordpress-plugin module.json",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-kx0": {
+      "title": "Phase 1: Create WordPress Plugin Module Structure",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-7iw": {
+      "title": "WordPress Plugin Development Module - Epic",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp1-1": {
+      "title": "Create WordPress module directory structure",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp1-2": {
+      "title": "Create WordPress module.json metadata",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp1-3": {
+      "title": "Create WordPress module README",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp2-1": {
+      "title": "Create project detection rules",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp2-2": {
+      "title": "Create directory structure patterns",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp2-3": {
+      "title": "Create file patterns guide",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp3-1": {
+      "title": "Create theme development workflow",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp3-2": {
+      "title": "Create plugin development workflow",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp3-3": {
+      "title": "Create Gutenberg block workflow",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp3-4": {
+      "title": "Create WooCommerce customization workflow",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp3-5": {
+      "title": "Create REST API workflow",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp4-1": {
+      "title": "Create security hardening guide",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp4-2": {
+      "title": "Create coding standards guide",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp4-3": {
+      "title": "Create performance optimization guide",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp9-1": {
+      "title": "Calculate module character count",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp9-2": {
+      "title": "Update MODULES.md catalog",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp9-3": {
+      "title": "Test WordPress module with augx CLI",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp9-4": {
+      "title": "Create WordPress module documentation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-c3y": {
+      "title": "Phase 9: Final checks and commit",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-vly"
+      ]
+    },
+    "bd-vly": {
+      "title": "Phase 8: Update coordination system",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-ck2"
+      ]
+    },
+    "bd-ck2": {
+      "title": "Phase 7: Build and validation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-d2c",
+        "bd-hds",
+        "bd-qvp",
+        "bd-xv2"
+      ]
+    },
+    "bd-hds": {
+      "title": "Phase 6: Update test files",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-in9"
+      ]
+    },
+    "bd-d2c": {
+      "title": "Phase 5: Update documentation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-in9"
+      ]
+    },
+    "bd-qvp": {
+      "title": "Phase 4: Update configuration files",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-in9"
+      ]
+    },
+    "bd-xv2": {
+      "title": "Phase 3: Update CLI source code",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-in9"
+      ]
+    },
+    "bd-in9": {
+      "title": "Phase 2: Rename physical directory",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-zlc"
+      ]
+    },
+    "bd-zlc": {
+      "title": "Phase 1: Preparation - Audit and backup",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-coord1": {
+      "title": "Create coordination.json schema",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-coord2": {
+      "title": "Create coordination system rule",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-coord3": {
+      "title": "Update AGENTS.md with coordination info",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-prefix3-1": {
+      "title": "Create validation script",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-prefix3-4": {
+      "title": "Test validation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-prefix5-1": {
+      "title": "Update coordination manifest",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-prefix5-2": {
+      "title": "Run all tests",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-prefix5-3": {
+      "title": "Commit and archive",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-prefix1": {
+      "title": "Beads Prefix Standardization",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-prefix1-1": {
+      "title": "Create naming convention spec",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-prefix1-2": {
+      "title": "Update project context",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-prefix2-1": {
+      "title": "Update coordination system rules",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-prefix2-2": {
+      "title": "Update Beads workflow documentation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-8eyc": {
+      "title": "Investigate intermittent Windows skill-exec Jest temp cleanup EPERM",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-9q0w": {
+      "title": "Resolve GitHub release validation failures",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-tbin": {
+      "title": "Add a provider-neutral React coding skill",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-zbzf": {
+      "title": "Add provider-aware JavaScript VS Code skill",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-zaat": {
+      "title": "Deleted OpenSpec records remain active in coordination",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-xv4l": {
+      "title": "Bump to v3.8.0 and document modules added since Rust",
+      "status": "in_progress",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-cli-exp-4.1.3": {
+      "title": "Create docs-generator.ts utility",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-cli-exp-4.1.4": {
+      "title": "Create help-system.ts utility",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-cli-exp-3.1.2": {
+      "title": "Create beads-reporter.ts utility",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-cli-exp-3.1.1"
+      ]
+    },
+    "bd-cli-exp-3.1.3": {
+      "title": "Create beads-graph.ts utility",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-cli-exp-3.1.1"
+      ]
+    },
+    "bd-modinsp.4.4": {
+      "title": "Webview Integration",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.4.1",
+        "bd-modinsp.4.2",
+        "bd-modinsp.4.3"
+      ]
+    },
+    "bd-modinsp.5.3": {
+      "title": "Context Menu Integration",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.1.2"
+      ]
+    },
+    "bd-modinsp.5.4": {
+      "title": "Status Bar Integration",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.1.2"
+      ]
+    },
+    "bd-modinsp.6.3": {
+      "title": "Optimization Suggestions",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.6.1"
+      ]
+    },
+    "bd-modinsp.6.4": {
+      "title": "Refactoring Recommendations",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-modinsp.3.3",
+        "bd-modinsp.6.1"
+      ]
+    },
+    "bd-screenplay.43": {
+      "title": "Final documentation review",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.40",
+        "bd-screenplay.41",
+        "bd-screenplay.42"
+      ]
+    },
+    "bd-screenplay.42": {
+      "title": "Create trope management guide",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.22"
+      ]
+    },
+    "bd-screenplay.41": {
+      "title": "Create quick reference guide",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.4",
+        "bd-screenplay.5"
+      ]
+    },
+    "bd-screenplay.40": {
+      "title": "Create comprehensive examples documentation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.23",
+        "bd-screenplay.24",
+        "bd-screenplay.25",
+        "bd-screenplay.26",
+        "bd-screenplay.27",
+        "bd-screenplay.28",
+        "bd-screenplay.29",
+        "bd-screenplay.30"
+      ]
+    },
+    "bd-screenplay.39": {
+      "title": "Update MODULES.md catalog",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.35"
+      ]
+    },
+    "bd-screenplay.38": {
+      "title": "Code review and quality check",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.37"
+      ]
+    },
+    "bd-screenplay.37": {
+      "title": "Validate formatting standards",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.36"
+      ]
+    },
+    "bd-screenplay.36": {
+      "title": "Test AI integration",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.35"
+      ]
+    },
+    "bd-screenplay.35": {
+      "title": "Calculate character counts",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.10",
+        "bd-screenplay.11",
+        "bd-screenplay.12",
+        "bd-screenplay.13",
+        "bd-screenplay.14",
+        "bd-screenplay.15",
+        "bd-screenplay.16",
+        "bd-screenplay.17",
+        "bd-screenplay.18",
+        "bd-screenplay.23",
+        "bd-screenplay.24",
+        "bd-screenplay.25",
+        "bd-screenplay.26",
+        "bd-screenplay.27",
+        "bd-screenplay.28",
+        "bd-screenplay.29",
+        "bd-screenplay.30",
+        "bd-screenplay.4",
+        "bd-screenplay.5",
+        "bd-screenplay.6",
+        "bd-screenplay.7",
+        "bd-screenplay.8",
+        "bd-screenplay.9"
+      ]
+    },
+    "bd-screenplay.34": {
+      "title": "Document export formats",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.32"
+      ]
+    },
+    "bd-screenplay.33": {
+      "title": "Document Fountain format integration",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.4"
+      ]
+    },
+    "bd-screenplay.32": {
+      "title": "Document VS Code integration",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.4"
+      ]
+    },
+    "bd-screenplay.31": {
+      "title": "Create configuration schema",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.1"
+      ]
+    },
+    "bd-screenplay.30": {
+      "title": "Create plot outline YAML example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.21"
+      ]
+    },
+    "bd-screenplay.29": {
+      "title": "Create beat sheet YAML example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.20"
+      ]
+    },
+    "bd-screenplay.28": {
+      "title": "Create character profile YAML example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.19"
+      ]
+    },
+    "bd-screenplay.27": {
+      "title": "Create commercial example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.16"
+      ]
+    },
+    "bd-screenplay.26": {
+      "title": "Create news segment example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.15"
+      ]
+    },
+    "bd-screenplay.25": {
+      "title": "Create TV episode teaser example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.13"
+      ]
+    },
+    "bd-screenplay.24": {
+      "title": "Create independent film monologue example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.12"
+      ]
+    },
+    "bd-screenplay.23": {
+      "title": "Create AAA Hollywood scene example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.11"
+      ]
+    },
+    "bd-screenplay.22": {
+      "title": "Create trope inventory JSON schema",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.1"
+      ]
+    },
+    "bd-screenplay.21": {
+      "title": "Create plot outline JSON schema",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.5"
+      ]
+    },
+    "bd-screenplay.20": {
+      "title": "Create beat sheet JSON schema",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.5"
+      ]
+    },
+    "bd-screenplay.19": {
+      "title": "Create character profile JSON schema",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-screenplay.6"
+      ]
+    },
+    "bd-ps4": {
+      "title": "PowerShell Coding Standards Extension - Code Examples",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-ps2",
+        "bd-ps3"
+      ]
+    },
+    "bd-ps4.1": {
+      "title": "Create automation-example.ps1",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps4.2": {
+      "title": "Create module-example.psm1",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps4.3": {
+      "title": "Create dsc-example.ps1",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps4.4": {
+      "title": "Create cloud-example.ps1",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps4.5": {
+      "title": "Create admin-example.ps1",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps4.6": {
+      "title": "Create cross-platform-example.ps1",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps4.7": {
+      "title": "Create legacy-migration-example.ps1",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ps6.2": {
+      "title": "Create configuration schema documentation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-hswe": {
+      "title": "PowerShell Coding Standards Extension - Code Examples",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-my0w": {
+      "title": "Archive OpenSpec change",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-4vlp"
+      ]
+    },
+    "bd-3pqk": {
+      "title": "Update MODULES.md catalog",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-mcp.19": {
+      "title": "Documentation review and polish",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-mcp.18"
+      ]
+    },
+    "bd-mcp.17": {
+      "title": "Update MODULES.md catalog",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-mcp.1",
+        "bd-mcp.11",
+        "bd-mcp.12",
+        "bd-mcp.13",
+        "bd-mcp.14",
+        "bd-mcp.15",
+        "bd-mcp.16"
+      ]
+    },
+    "bd-mcp.16": {
+      "title": "Compressed example (Mobile assistant)",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-mcp.10"
+      ]
+    },
+    "bd-mcp.15": {
+      "title": "Graph-augmented example (Supply chain analysis)",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-mcp.9"
+      ]
+    },
+    "bd-mcp.14": {
+      "title": "Hybrid example (Research assistant)",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-mcp.8"
+      ]
+    },
+    "bd-mcp.13": {
+      "title": "Vector-based example (Knowledge base Q&A)",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-mcp.7"
+      ]
+    },
+    "bd-mcp.12": {
+      "title": "State-based example (Customer support agent)",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-mcp.6"
+      ]
+    },
+    "bd-mcp.11": {
+      "title": "Token-based example (Legal contract analysis)",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-mcp.5"
+      ]
+    },
+    "bd-1sz.7": {
+      "title": "Implement category selection configuration system",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1sz.6": {
+      "title": "Create PHP code examples for all categories",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1sz.5": {
+      "title": "Write category-specific rules (cms, ecommerce, legacy)",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1sz.4": {
+      "title": "Write category-specific rules (web, api, cli)",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-dbmod.1": {
+      "title": "Create module directory structure",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-dbmod.10": {
+      "title": "Write rules/testing-patterns.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.1"
+      ]
+    },
+    "bd-dbmod.11": {
+      "title": "Write rules/documentation-standards.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.1"
+      ]
+    },
+    "bd-dbmod.12": {
+      "title": "Write rules/relational-databases.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.6"
+      ]
+    },
+    "bd-dbmod.13": {
+      "title": "Write rules/relational-schema-design.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.6"
+      ]
+    },
+    "bd-dbmod.14": {
+      "title": "Write rules/relational-indexing.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.6"
+      ]
+    },
+    "bd-dbmod.15": {
+      "title": "Write rules/relational-query-optimization.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.6"
+      ]
+    },
+    "bd-dbmod.16": {
+      "title": "Write rules/relational-transactions.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.6"
+      ]
+    },
+    "bd-dbmod.17": {
+      "title": "Create examples/relational-schema-example.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.13"
+      ]
+    },
+    "bd-dbmod.18": {
+      "title": "Write rules/nosql-databases.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.12"
+      ]
+    },
+    "bd-dbmod.19": {
+      "title": "Write rules/nosql-document-stores.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.12"
+      ]
+    },
+    "bd-dbmod.2": {
+      "title": "Create domain-rules/database module.json",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.1"
+      ]
+    },
+    "bd-dbmod.20": {
+      "title": "Write rules/nosql-key-value-stores.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.12"
+      ]
+    },
+    "bd-dbmod.21": {
+      "title": "Write rules/nosql-graph-databases.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.12"
+      ]
+    },
+    "bd-dbmod.22": {
+      "title": "Create examples/nosql-document-example.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.19"
+      ]
+    },
+    "bd-dbmod.23": {
+      "title": "Create examples/nosql-graph-example.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.21"
+      ]
+    },
+    "bd-dbmod.24": {
+      "title": "Write rules/vector-databases.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.18"
+      ]
+    },
+    "bd-dbmod.25": {
+      "title": "Write rules/vector-embeddings.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.18"
+      ]
+    },
+    "bd-dbmod.26": {
+      "title": "Write rules/vector-indexing.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.18"
+      ]
+    },
+    "bd-dbmod.27": {
+      "title": "Create examples/vector-database-example.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.24"
+      ]
+    },
+    "bd-dbmod.28": {
+      "title": "Write rules/flat-databases.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.24"
+      ]
+    },
+    "bd-dbmod.29": {
+      "title": "Create examples/flat-database-example.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.28"
+      ]
+    },
+    "bd-dbmod.3": {
+      "title": "Create workflows/database module.json",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.1"
+      ]
+    },
+    "bd-dbmod.30": {
+      "title": "Write workflows/database/rules/workflow.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.28"
+      ]
+    },
+    "bd-dbmod.31": {
+      "title": "Write workflows/database/rules/schema-design-workflow.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.28"
+      ]
+    },
+    "bd-dbmod.32": {
+      "title": "Write workflows/database/rules/migration-workflow.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.28"
+      ]
+    },
+    "bd-dbmod.33": {
+      "title": "Write workflows/database/rules/optimization-workflow.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.28"
+      ]
+    },
+    "bd-dbmod.34": {
+      "title": "Create workflow examples",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.30"
+      ]
+    },
+    "bd-dbmod.35": {
+      "title": "Create examples/hybrid-database-example.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.34"
+      ]
+    },
+    "bd-dbmod.36": {
+      "title": "Validate all code examples",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.35"
+      ]
+    },
+    "bd-dbmod.37": {
+      "title": "Test AI prompts and guidance",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.35"
+      ]
+    },
+    "bd-dbmod.38": {
+      "title": "Calculate character counts",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.36"
+      ]
+    },
+    "bd-dbmod.39": {
+      "title": "Update MODULES.md catalog",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.38"
+      ]
+    },
+    "bd-dbmod.4": {
+      "title": "Create domain-rules/database README.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.1"
+      ]
+    },
+    "bd-dbmod.5": {
+      "title": "Create workflows/database README.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.1"
+      ]
+    },
+    "bd-dbmod.6": {
+      "title": "Write rules/universal-best-practices.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.1"
+      ]
+    },
+    "bd-dbmod.7": {
+      "title": "Write rules/security-standards.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.1"
+      ]
+    },
+    "bd-dbmod.8": {
+      "title": "Write rules/performance-optimization.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.1"
+      ]
+    },
+    "bd-dbmod.9": {
+      "title": "Write rules/data-migration.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-dbmod.1"
+      ]
+    },
+    "bd-charcount.11": {
+      "title": "Write integration tests for installation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-charcount.10"
+      ]
+    },
+    "bd-charcount.6": {
+      "title": "Implement user notification system",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-charcount.2"
+      ]
+    },
+    "bd-charcount.7": {
+      "title": "Implement async file I/O operations",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-augext.10": {
+      "title": "Implement MODULES.md catalog auto-update",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-augext.2"
+      ]
+    },
+    "bd-augext.3": {
+      "title": "Implement module category system",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-augext.1"
+      ]
+    },
+    "bd-augext.7": {
+      "title": "Implement semantic versioning validation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-augext.8": {
+      "title": "Implement project-agnostic content validation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-augext.9": {
+      "title": "Implement module documentation validation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-4i0": {
+      "title": "Update MODULES.md catalog with Python standards",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-6e4"
+      ]
+    },
+    "bd-pwb": {
+      "title": "Calculate character count and update module.json",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-6e4"
+      ]
+    },
+    "bd-psz": {
+      "title": "Write examples/best-practices.py",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-6e4"
+      ]
+    },
+    "bd-pti": {
+      "title": "Write rules/tooling.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-6e4"
+      ]
+    },
+    "bd-5v1": {
+      "title": "Write rules/testing.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-6e4"
+      ]
+    },
+    "bd-pr6": {
+      "title": "Write rules/documentation.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-6e4"
+      ]
+    },
+    "bd-l8l": {
+      "title": "Write rules/async-patterns.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-6e4"
+      ]
+    },
+    "bd-4h9": {
+      "title": "Write rules/error-handling.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-6e4"
+      ]
+    },
+    "bd-z5p": {
+      "title": "Write rules/code-organization.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-6e4"
+      ]
+    },
+    "bd-8fx": {
+      "title": "Write rules/type-hints.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-6e4"
+      ]
+    },
+    "bd-1cq": {
+      "title": "Write rules/naming-conventions.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-6e4"
+      ]
+    },
+    "bd-65f": {
+      "title": "Write README.md for Python standards",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-6e4"
+      ]
+    },
+    "bd-4dz": {
+      "title": "Write module.json for Python standards",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-6e4"
+      ]
+    },
+    "bd-lhh": {
+      "title": "Setup Python module structure",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-6e4"
+      ]
+    },
+    "bd-1cr.19": {
+      "title": "Update MODULES.md catalog",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-1cr.18"
+      ]
+    },
+    "bd-1cr.18": {
+      "title": "Calculate character count",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1cr.14": {
+      "title": "Create examples/javascript-examples.js",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1cr.13": {
+      "title": "Create examples/css-examples.css",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1cr.12": {
+      "title": "Create examples/html-examples.html",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1cr.11": {
+      "title": "Write rules/tooling.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1cr.10": {
+      "title": "Write rules/performance.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1cr.9": {
+      "title": "Write rules/async-patterns.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1cr.8": {
+      "title": "Write rules/dom-manipulation.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1cr.7": {
+      "title": "Write rules/javascript-standards.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1cr.6": {
+      "title": "Write rules/css-modern-features.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1cr.5": {
+      "title": "Write rules/css-standards.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-1cr.1"
+      ]
+    },
+    "bd-1cr.4": {
+      "title": "Write rules/html-standards.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-1cr.1"
+      ]
+    },
+    "bd-1cr.3": {
+      "title": "Create module README.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-1cr.1"
+      ]
+    },
+    "bd-1cr.2": {
+      "title": "Create module.json metadata",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-1cr.1"
+      ]
+    },
+    "bd-1cr.1": {
+      "title": "Setup module structure",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-afj": {
+      "title": "Create wordpress-org-submission-workflow example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1h0": {
+      "title": "Create security-audit-workflow example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-d8f": {
+      "title": "Create feature-addition-workflow example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-th0": {
+      "title": "Create plugin-creation-workflow example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-beb": {
+      "title": "Create complete-plugin-example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-eox": {
+      "title": "Create woocommerce-extension example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-123": {
+      "title": "Create ajax-plugin example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-o3m": {
+      "title": "Create settings-page-plugin example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-40f": {
+      "title": "Create rest-api-plugin example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-3yp": {
+      "title": "Create gutenberg-block-plugin example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-mi1": {
+      "title": "Create custom-post-type-plugin example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-303": {
+      "title": "Create singleton-plugin example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-n3b": {
+      "title": "Create mvc-plugin example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-v0c": {
+      "title": "Create object-oriented-plugin example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ll9": {
+      "title": "Create simple-procedural-plugin example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp5-1": {
+      "title": "Create AI prompt templates",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp5-2": {
+      "title": "Create bead decomposition patterns",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp6-1": {
+      "title": "Create custom post type example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp6-2": {
+      "title": "Create secure form handler example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp6-3": {
+      "title": "Create Gutenberg block example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp6-4": {
+      "title": "Create REST endpoint example",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp7-1": {
+      "title": "Create testing guidelines",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp7-2": {
+      "title": "Create migration workflows",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp8-1": {
+      "title": "Create VS Code integration guide",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-wp8-2": {
+      "title": "Create context providers guide",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-coord12": {
+      "title": "Create coordination system tests",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-coord4": {
+      "title": "Extend Beads task format",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-coord5": {
+      "title": "Create Beads ↔ Coordination sync utility",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-coord6": {
+      "title": "Add frontmatter to OpenSpec specs",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-coord7": {
+      "title": "Create OpenSpec ↔ Coordination sync utility",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-d4e5": {
+      "title": "Add API design domain rules module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-e5f6": {
+      "title": "Add security domain rules module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-g7h8": {
+      "title": "Create contribution guidelines",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-prefix3-2": {
+      "title": "Add coordination manifest validation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-prefix3-3": {
+      "title": "Update git hooks",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-prefix4-1": {
+      "title": "Investigate bd doctor warning",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-prefix4-2": {
+      "title": "Fix or document false positive",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-prefix2-3": {
+      "title": "Update AGENTS.md",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-prefix2-4": {
+      "title": "Audit all documentation",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-6976": {
+      "title": "Correct Node.js module character-count metadata",
+      "status": "open",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-uoit": {
+      "title": "Package declares itself as an older dependency",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1sz.8": {
+      "title": "Update MODULES.md catalog with PHP module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-charcount.12": {
+      "title": "Optimize installation performance",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-charcount.9": {
+      "title": "Implement installation configuration options",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-60e": {
+      "title": "Write examples/testing-examples.py (optional)",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-6e4"
+      ]
+    },
+    "bd-fz5": {
+      "title": "Write examples/type-hints-examples.py (optional)",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-6e4"
+      ]
+    },
+    "bd-5be": {
+      "title": "Write examples/async-examples.py (optional)",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [
+        "bd-6e4"
+      ]
+    },
+    "bd-1cr.17": {
+      "title": "Create examples/dom-examples.js (optional)",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1cr.16": {
+      "title": "Create examples/async-examples.js (optional)",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-1cr.15": {
+      "title": "Create examples/responsive-layout.html (optional)",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-coord13": {
+      "title": "Migrate existing data",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-coord8": {
+      "title": "Implement query functions",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-coord9": {
+      "title": "Create CLI commands",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-f6g7": {
+      "title": "Publish to npm",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-h8i9": {
+      "title": "Add design patterns examples module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-coord10": {
+      "title": "Implement file association tracking",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-coord11": {
+      "title": "Implement auto-sync on file changes",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
     }
   },
   "rules": {

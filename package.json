@@ -1,7 +1,7 @@
 {
     "name": "@mytechtoday/augment-extensions",
     "version": "3.10.16",
-    "description": "CLI for managing reusable AI coding rules across Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot",
+    "description": "CLI for managing reusable AI coding guidance across Augment Code and compatible coding hosts",
     "main": "cli/dist/index.js",
     "bin": {
         "augx": "cli/dist/cli.js"
@@ -10,6 +10,7 @@
         "cli/dist/",
         "scripts/check-wsl-augx.sh",
         "augment-extensions/",
+        "docs/host-integrations.md",
         "README.md",
         "LICENSE",
         "AGENTS.md",

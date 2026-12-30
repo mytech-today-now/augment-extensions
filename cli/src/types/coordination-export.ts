@@ -9,11 +9,12 @@
  */
 
 export type MirrorTool = 'claude-code' | 'cursor' | 'windsurf' | 'copilot';
+export type ExportTarget = MirrorTool | 'agents-md' | 'agents-skills' | 'claude-skills';
 
 export type MirrorMode = 'symlink' | 'copy';
 
 export interface ExportBlock {
-  targets?: MirrorTool[];
+  targets?: ExportTarget[];
   ignore?: string[];
   mirror?: boolean;
 }
@@ -41,8 +42,22 @@ export const MIRROR_TOOLS: readonly MirrorTool[] = [
   'copilot',
 ];
 
+export const EXPORT_TARGETS: readonly ExportTarget[] = [
+  'claude-code',
+  'cursor',
+  'windsurf',
+  'copilot',
+  'agents-md',
+  'agents-skills',
+  'claude-skills',
+];
+
 export function isMirrorTool(value: unknown): value is MirrorTool {
   return typeof value === 'string' && (MIRROR_TOOLS as readonly string[]).includes(value);
+}
+
+export function isExportTarget(value: unknown): value is ExportTarget {
+  return typeof value === 'string' && (EXPORT_TARGETS as readonly string[]).includes(value);
 }
 
 function invalidExportTargets(detail: string): Error {
@@ -56,7 +71,7 @@ function invalidExportTargets(detail: string): Error {
  * `undefined` means the optional setting is absent; an empty array is valid
  * here because mirror defaults may intentionally select no tools.
  */
-export function validateExportTargets(value: unknown): MirrorTool[] | undefined {
+export function validateExportTargets(value: unknown): ExportTarget[] | undefined {
   if (value === undefined) {
     return undefined;
   }
@@ -64,11 +79,11 @@ export function validateExportTargets(value: unknown): MirrorTool[] | undefined 
     throw invalidExportTargets('export.targets must be an array');
   }
 
-  const targets: MirrorTool[] = [];
+  const targets: ExportTarget[] = [];
   for (const [index, target] of value.entries()) {
-    if (!isMirrorTool(target)) {
+    if (!isExportTarget(target)) {
       throw invalidExportTargets(
-        `export.targets[${index}] must be one of ${MIRROR_TOOLS.join(', ')}`
+        `export.targets[${index}] must be one of ${EXPORT_TARGETS.join(', ')}`
       );
     }
     if (targets.includes(target)) {

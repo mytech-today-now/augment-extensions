@@ -1,29 +1,37 @@
 /**
  * Adapter registry.
  *
- * Maps a `MirrorTool` id to its concrete `ToolAdapter` and exposes helpers
+ * Maps an `ExportTarget` id to its concrete `ToolAdapter` and exposes helpers
  * for resolving `--target` values, including the special `all` keyword.
  */
 
-import type { MirrorTool } from '../types/coordination-export';
-import { MIRROR_TOOLS, isMirrorTool } from '../types/coordination-export';
+import type { ExportTarget } from '../types/coordination-export';
+import { EXPORT_TARGETS, isExportTarget } from '../types/coordination-export';
 import type { ToolAdapter } from './types';
 import { claudeCodeAdapter } from './claude-code';
 import { cursorAdapter } from './cursor';
 import { windsurfAdapter } from './windsurf';
 import { copilotAdapter } from './copilot';
+import {
+  agentsMdAdapter,
+  agentsSkillsAdapter,
+  claudeSkillsAdapter,
+} from './native-guidance';
 
-/** All adapters indexed by `MirrorTool` id. */
-export const ADAPTERS: Readonly<Record<MirrorTool, ToolAdapter>> = Object.freeze({
+/** All adapters indexed by export target id. */
+export const ADAPTERS: Readonly<Record<ExportTarget, ToolAdapter>> = Object.freeze({
   'claude-code': claudeCodeAdapter,
   cursor: cursorAdapter,
   windsurf: windsurfAdapter,
   copilot: copilotAdapter,
+  'agents-md': agentsMdAdapter,
+  'agents-skills': agentsSkillsAdapter,
+  'claude-skills': claudeSkillsAdapter,
 });
 
 /** Ordered list of every adapter, alphabetical by id for deterministic loops. */
 export function allAdapters(): ToolAdapter[] {
-  return [...MIRROR_TOOLS].sort().map((id) => ADAPTERS[id]);
+  return [...EXPORT_TARGETS].sort().map((id) => ADAPTERS[id]);
 }
 
 /**
@@ -46,9 +54,9 @@ export function resolveTargets(rawTarget: string): ToolAdapter[] {
     .filter((t) => t.length > 0);
   const adapters: ToolAdapter[] = [];
   for (const token of tokens) {
-    if (!isMirrorTool(token)) {
+    if (!isExportTarget(token)) {
       throw new Error(
-        `Unknown --target value: ${token}. Valid: ${MIRROR_TOOLS.join(', ')}, all.`
+        `Unknown --target value: ${token}. Valid: ${EXPORT_TARGETS.join(', ')}, all.`
       );
     }
     adapters.push(ADAPTERS[token]);
@@ -56,4 +64,12 @@ export function resolveTargets(rawTarget: string): ToolAdapter[] {
   return adapters;
 }
 
-export { claudeCodeAdapter, cursorAdapter, windsurfAdapter, copilotAdapter };
+export {
+  claudeCodeAdapter,
+  cursorAdapter,
+  windsurfAdapter,
+  copilotAdapter,
+  agentsMdAdapter,
+  agentsSkillsAdapter,
+  claudeSkillsAdapter,
+};

@@ -4,6 +4,8 @@ import {
   contextHostStatus,
   disableSupportedContextHosts,
   ALL_CONTEXT_HOST_IDS,
+  previewContextHostDisable,
+  previewContextHostSetup,
   resolveContextHost,
   setupSupportedContextHosts,
 } from '../lib/context-hosts';
@@ -18,15 +20,32 @@ import { resolveExtensionsProjectRoot } from '../utils/extensions-config';
 export interface ContextHostOptions {
   host?: string;
   event?: string;
+  project?: string;
+  yes?: boolean;
 }
 
-function projectRoot(): string {
-  return resolveExtensionsProjectRoot(process.cwd());
+function projectRoot(options: ContextHostOptions = {}): string {
+  return resolveExtensionsProjectRoot(options.project ?? process.cwd());
+}
+
+function liveHostsFor(project: string, host: string): ContextRefreshHost[] {
+  if (host.trim().toLowerCase() === 'all') return [...LIVE_CONTEXT_HOSTS];
+  const resolution = resolveContextHost(host);
+  if (resolution.kind !== 'live') {
+    const status = contextHostStatus(project, host);
+    throw new Error(status.message ?? `Automatic context refresh does not support "${host}".`);
+  }
+  return [resolution.host];
 }
 
 export function contextSetupCommand(options: ContextHostOptions = {}): void {
   try {
-    const results = setupSupportedContextHosts(projectRoot(), options.host ?? 'all');
+    const root = projectRoot(options);
+    const host = options.host ?? 'all';
+    const previews = liveHostsFor(root, host).map((item) => previewContextHostSetup(root, item));
+    console.log(JSON.stringify({ action: options.yes ? 'setup-preview-and-apply' : 'setup-preview', project: root, previews }, null, 2));
+    if (!options.yes) return;
+    const results = setupSupportedContextHosts(root, host);
     console.log(JSON.stringify({ action: 'setup', results }, null, 2));
     if (results.some((result) => !result.configured || result.error)) process.exitCode = 1;
   } catch (error) {
@@ -37,7 +56,12 @@ export function contextSetupCommand(options: ContextHostOptions = {}): void {
 
 export function contextDisableCommand(options: ContextHostOptions = {}): void {
   try {
-    const results = disableSupportedContextHosts(projectRoot(), options.host ?? 'all');
+    const root = projectRoot(options);
+    const host = options.host ?? 'all';
+    const previews = liveHostsFor(root, host).map((item) => previewContextHostDisable(root, item));
+    console.log(JSON.stringify({ action: options.yes ? 'disable-preview-and-apply' : 'disable-preview', project: root, previews }, null, 2));
+    if (!options.yes) return;
+    const results = disableSupportedContextHosts(root, host);
     console.log(JSON.stringify({ action: 'disable', results }, null, 2));
     if (results.some((result) => !result.supported || result.configured || result.error)) process.exitCode = 1;
   } catch (error) {
@@ -51,7 +75,8 @@ export function contextStatusCommand(options: ContextHostOptions = {}): void {
   const hosts = targetHost.toLowerCase() === 'all' ? ALL_CONTEXT_HOST_IDS : [targetHost];
   console.log(JSON.stringify({
     action: 'status',
-    results: hosts.map((host) => contextHostStatus(projectRoot(), host)),
+    project: projectRoot(options),
+    results: hosts.map((host) => contextHostStatus(projectRoot(options), host)),
   }, null, 2));
 }
 

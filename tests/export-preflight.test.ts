@@ -58,7 +58,10 @@ import { EXIT } from '@cli/lib/export-runner';
 
 const FIXED_TIMESTAMP = '2026-12-13T00:00:00Z';
 const TARGETS = [
+  { id: 'agents-md', relPath: 'AGENTS.md' },
+  { id: 'agents-skills', relPath: path.join('.agents', 'skills', 'augx-guidance', 'SKILL.md') },
   { id: 'claude-code', relPath: 'CLAUDE.md' },
+  { id: 'claude-skills', relPath: path.join('.claude', 'skills', 'augx-guidance', 'SKILL.md') },
   { id: 'copilot', relPath: path.join('.github', 'copilot-instructions.md') },
   { id: 'cursor', relPath: path.join('.cursor', 'rules', 'augx.mdc') },
   { id: 'windsurf', relPath: '.windsurfrules' },
@@ -276,7 +279,7 @@ describe('augx export target preflight and partial-write reporting', () => {
   });
 
   it('refuses a hand-edited target without --force and replaces it with --force', async () => {
-    const destination = targetPaths()[0];
+    const destination = path.join(tmp, 'CLAUDE.md');
     expect(await exportCommand({ target: 'claude-code' })).toBe(EXIT.OK);
     fs.appendFileSync(destination, 'retained user edit\n', 'utf-8');
     const handEditedBytes = fs.readFileSync(destination);

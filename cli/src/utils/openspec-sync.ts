@@ -162,6 +162,29 @@ export function collectOpenSpecRecords(openspecDir: string): OpenSpecRecord[] {
   return records;
 }
 
+function hasUnclosedLinkedTask(
+  manifest: Record<string, any>,
+  specId: string,
+  spec: Record<string, any>
+): boolean {
+  if (!isRecord(manifest.tasks)) return false;
+  const tasks = manifest.tasks as Record<string, unknown>;
+  const relatedTaskIds = new Set<string>(
+    Array.isArray(spec.relatedTasks)
+      ? spec.relatedTasks.filter((taskId: unknown): taskId is string => typeof taskId === 'string')
+      : []
+  );
+  for (const [taskId, value] of Object.entries(tasks)) {
+    if (isRecord(value) && Array.isArray(value.relatedSpecs) && value.relatedSpecs.includes(specId)) {
+      relatedTaskIds.add(taskId);
+    }
+  }
+  return [...relatedTaskIds].some(taskId => {
+    const task = tasks[taskId];
+    return isRecord(task) && typeof task.status === 'string' && task.status.toLowerCase() !== 'closed';
+  });
+}
+
 export function applyOpenSpecRecords(
   manifest: Record<string, any>,
   records: OpenSpecRecord[],
@@ -204,6 +227,7 @@ export function applyOpenSpecRecords(
     if (!isRecord(existingSpec)) continue;
     if (openspecIds.has(specId)) continue;
     if (isArchivedStatus(existingSpec.status)) continue;
+    if (hasUnclosedLinkedTask(manifest, specId, existingSpec)) continue;
     if (isArchivedOpenSpecPath(existingSpec.path, openspecDir)) {
       if (existingSpec.status !== 'archived') {
         existingSpec.status = 'archived';

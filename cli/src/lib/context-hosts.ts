@@ -2,6 +2,7 @@ import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
 import { LIVE_CONTEXT_HOSTS, type ContextHookEvent, type ContextRefreshHost } from './context-refresh';
+import { assertPathWithinProject } from '../utils/path-safety';
 
 type HostEvent = ContextHookEvent;
 
@@ -39,12 +40,23 @@ export interface ContextHostStatus {
   message?: string;
 }
 
+export interface ContextHostPreview {
+  host: ContextRefreshHost;
+  settingsPath: string;
+  action: 'create' | 'update' | 'unchanged' | 'remove' | 'preserve' | 'none';
+  events: Array<{ event: ContextHookEvent; matcher?: string }>;
+  summary: string;
+  content?: string;
+  deleteFile?: boolean;
+}
+
 const RECEIPT_PATH = path.join('.augment', 'context-refresh', 'receipt.json');
 const SESSION_START_MATCHER = 'compact|resume';
 const REFRESH_STATUS_MESSAGE = 'Refreshing linked Augx module rules';
 const HOST_SETTINGS: Record<ContextRefreshHost, string> = {
   codex: path.join('.codex', 'hooks.json'),
   'claude-code': path.join('.claude', 'settings.json'),
+  droid: path.join('.factory', 'settings.json'),
   'github-copilot': path.join('.github', 'hooks', 'augx-context-refresh.json'),
   'gemini-cli': path.join('.gemini', 'settings.json'),
   'muse-code': path.join('.muse', 'hooks.json'),
@@ -54,6 +66,7 @@ export const CONTEXT_HOST_ALIASES: Readonly<Record<string, ContextRefreshHost>> 
   codex: 'codex',
   'claude-code': 'claude-code',
   claude: 'claude-code',
+  droid: 'droid',
   'github-copilot': 'github-copilot',
   copilot: 'github-copilot',
   'co-pilot': 'github-copilot',
@@ -72,6 +85,46 @@ type NonLiveHostDefinition = {
 };
 
 const NON_LIVE_HOSTS: NonLiveHostDefinition[] = [
+  {
+    canonicalId: 'openclaw', aliases: ['openclaw'], support: 'static-only',
+    message: 'OpenClaw documents plugin prompt hooks, but Augx does not install a project plugin or register a live context hook. Use the documented AGENTS.md and skill exports.',
+  },
+  {
+    canonicalId: 'hermes-agent', aliases: ['hermes-agent', 'hermes'], support: 'static-only',
+    message: 'Hermes Agent supports configurable hooks, but Augx does not add user-level hook configuration or register a Hermes plugin. Use the documented AGENTS.md and skill exports.',
+  },
+  {
+    canonicalId: 'cline', aliases: ['cline'], support: 'static-only',
+    message: 'Cline has native hook and skill surfaces, but Augx has no live Cline refresh adapter. Use AGENTS.md and project skill exports.',
+  },
+  {
+    canonicalId: 'oh-my-pi', aliases: ['oh-my-pi', 'omp'], support: 'static-only',
+    message: 'Oh My Pi supports native extensions and context files, but Augx has no live Oh My Pi refresh adapter. Use AGENTS.md and project skill exports.',
+  },
+  {
+    canonicalId: 'qwen-code', aliases: ['qwen-code', 'qwen'], support: 'static-only',
+    message: 'Qwen Code supports native extensions and context files, but Augx has no live Qwen Code refresh adapter. Use AGENTS.md and project skill exports.',
+  },
+  {
+    canonicalId: 'opencode', aliases: ['opencode'], support: 'static-only',
+    message: 'OpenCode supports native instructions and plugins, but Augx has no live OpenCode refresh adapter. Use AGENTS.md and project skill exports.',
+  },
+  {
+    canonicalId: 'hermes-desktop', aliases: ['hermes-desktop'], support: 'static-only',
+    message: 'Hermes Desktop shares Hermes Agent hooks, but Augx does not register a Hermes plugin or user-level hook. Use AGENTS.md and project skill exports.',
+  },
+  {
+    canonicalId: 'pi', aliases: ['pi'], support: 'static-only',
+    message: 'Pi supports project instructions and extensions, but Augx has no live Pi refresh adapter. Use AGENTS.md and project skill exports.',
+  },
+  {
+    canonicalId: 'deepseek-harness', aliases: ['deepseek-harness', 'dsh'], support: 'static-only',
+    message: 'DeepSeek Harness supports instructions and plugins, but Augx has no live Harness refresh adapter. Use AGENTS.md and project skill exports.',
+  },
+  {
+    canonicalId: 'terminal', aliases: ['terminal'], support: 'unsupported',
+    message: 'A generic terminal has no AI host lifecycle. Augx commands remain usable directly in the shell.',
+  },
   {
     canonicalId: 'augment-code', aliases: ['augment', 'augment-code'], support: 'static-only',
     message: 'Augment Code uses linked .augment rules; this repository has no documented per-turn project hook for live refresh.',
@@ -150,6 +203,7 @@ function hashText(value: string): string {
 const HOST_EVENTS: Record<ContextRefreshHost, { prompt: HostEvent; sessionStart: HostEvent }> = {
   codex: { prompt: 'UserPromptSubmit', sessionStart: 'SessionStart' },
   'claude-code': { prompt: 'UserPromptSubmit', sessionStart: 'SessionStart' },
+  droid: { prompt: 'UserPromptSubmit', sessionStart: 'SessionStart' },
   'github-copilot': { prompt: 'userPromptTransformed', sessionStart: 'sessionStart' },
   'gemini-cli': { prompt: 'BeforeAgent', sessionStart: 'SessionStart' },
   'muse-code': { prompt: 'UserPromptSubmit', sessionStart: 'SessionStart' },
@@ -162,6 +216,7 @@ function inside(projectRoot: string, relativePath: string): string {
   const absolute = path.resolve(projectRoot, relativePath);
   const relative = path.relative(path.resolve(projectRoot), absolute);
   if (relative.startsWith('..') || path.isAbsolute(relative)) throw new Error('Host settings path escaped the project root.');
+  assertPathWithinProject(projectRoot, absolute);
   return absolute;
 }
 
@@ -249,6 +304,19 @@ function cliEntrypoint(): string {
 function expectedHandlers(host: ContextRefreshHost): ManagedHandler[] {
   if (host === 'github-copilot') return [];
   const entrypoint = cliEntrypoint();
+  if (host === 'droid') {
+    const makeHandler = (event: HostEvent) => ({
+      type: 'command',
+      command: `augx context refresh --host ${host} --event ${event}`,
+      timeout: 20,
+    });
+    const promptHandler = makeHandler(HOST_EVENTS[host].prompt);
+    const startHandler = makeHandler(HOST_EVENTS[host].sessionStart);
+    return [
+      { event: HOST_EVENTS[host].prompt, handler: promptHandler, sha256: hash(promptHandler) },
+      { event: HOST_EVENTS[host].sessionStart, matcher: SESSION_START_MATCHER, handler: startHandler, sha256: hash(startHandler) },
+    ];
+  }
   if (host === 'codex' || host === 'claude-code') {
     const command = host === 'codex'
       ? `${shellQuote(process.execPath)} ${shellQuote(entrypoint)} context refresh --host ${host}`
@@ -287,6 +355,21 @@ function expectedHandlers(host: ContextRefreshHost): ManagedHandler[] {
     { event: events.prompt, handler: promptHandler, sha256: hash(promptHandler) },
     { event: events.sessionStart, handler: startHandler, sha256: hash(startHandler) },
   ];
+}
+
+function renderManagedHooksPreview(handlers: ManagedHandler[]): string {
+  const hooks: Record<string, Array<Record<string, unknown>>> = {};
+  for (const item of handlers) {
+    const groups = hooks[item.event] ?? [];
+    const group = groups.find((candidate) => candidate.matcher === item.matcher);
+    if (group) {
+      (group.hooks as unknown[]).push(item.handler);
+    } else {
+      groups.push({ ...(item.matcher ? { matcher: item.matcher } : {}), hooks: [item.handler] });
+    }
+    hooks[item.event] = groups;
+  }
+  return `${JSON.stringify({ hooks }, null, 2)}\n`;
 }
 
 function copilotHookConfiguration(): Record<string, unknown> {
@@ -498,6 +581,119 @@ export function setupContextHost(projectRoot: string, host: ContextRefreshHost):
   };
 }
 
+/** Build a read-only setup preview and run the same conflict checks as setup. */
+export function previewContextHostSetup(projectRoot: string, host: ContextRefreshHost): ContextHostPreview {
+  if (!LIVE_CONTEXT_HOSTS.includes(host)) throw new Error(`Automatic context refresh does not support live setup for ${host}.`);
+  if (host === 'github-copilot') {
+    const root = path.resolve(projectRoot);
+    const receipt = readReceipt(root);
+    const settingsPath = inside(root, COPILOT_HOOK_RELATIVE_PATH);
+    const prior = receipt.hosts['github-copilot'];
+    const exists = fs.existsSync(settingsPath);
+    if (prior && exists && hashText(fs.readFileSync(settingsPath, 'utf8')) !== prior.managedFileSha256) {
+      throw new Error('The Augx Copilot hook file was edited. Host settings were preserved.');
+    }
+    if (!prior && exists) throw new Error('An unowned Copilot hook file already exists at the Augx path. Host settings were preserved.');
+    const content = copilotHookContent();
+    return {
+      host,
+      settingsPath: COPILOT_HOOK_RELATIVE_PATH,
+      action: exists && fs.readFileSync(settingsPath, 'utf8') === content ? 'unchanged' : exists ? 'update' : 'create',
+      events: [{ event: 'userPromptTransformed' }, { event: 'sessionStart' }],
+      summary: `The dedicated Copilot hook file will ${exists ? 'be updated' : 'be created'} with Augx-owned prompt and session handlers.`,
+      content,
+    };
+  }
+  const root = path.resolve(projectRoot);
+  const receipt = readReceipt(root);
+  const settingsPath = inside(root, HOST_SETTINGS[host]);
+  const existedBefore = fs.existsSync(settingsPath);
+  const settings = readJsonObject(settingsPath);
+  const priorHost = receipt.hosts[host];
+  if (priorHost && priorHost.path !== HOST_SETTINGS[host]) throw new Error('The recorded host settings path is unsupported.');
+  const before = JSON.stringify(settings);
+  const expected = expectedHandlers(host);
+  mergeExpectedHandlers(settings, host, priorHost?.handlers ?? []);
+  const after = JSON.stringify(settings);
+  return {
+    host,
+    settingsPath: HOST_SETTINGS[host],
+    action: !existedBefore ? 'create' : before === after ? 'unchanged' : 'update',
+    events: expected.map(({ event, matcher }) => ({ event, ...(matcher ? { matcher } : {}) })),
+    summary: `Project settings will ${!existedBefore ? 'be created' : before === after ? 'remain unchanged' : 'be updated'} with ${expected.length} Augx-owned hook handlers.`,
+    content: renderManagedHooksPreview(expected),
+  };
+}
+
+/** Build a read-only disable preview for a project-scoped live context host. */
+export function previewContextHostDisable(projectRoot: string, host: ContextRefreshHost): ContextHostPreview {
+  if (!LIVE_CONTEXT_HOSTS.includes(host)) throw new Error(`Automatic context refresh does not support live disable for ${host}.`);
+  if (host === 'github-copilot') {
+    const root = path.resolve(projectRoot);
+    const receipt = readReceipt(root);
+    const prior = receipt.hosts['github-copilot'];
+    if (!prior) {
+      return { host, settingsPath: COPILOT_HOOK_RELATIVE_PATH, action: 'none', events: [], summary: 'No Augx ownership record exists for this Copilot hook file.' };
+    }
+    const settingsPath = inside(root, prior.path);
+    if (!fs.existsSync(settingsPath)) {
+      return { host, settingsPath: prior.path, action: 'none', events: [], summary: 'The Augx Copilot hook file is already absent; disable will clear its ownership record.' };
+    }
+    const content = fs.readFileSync(settingsPath, 'utf8');
+    const unchanged = hashText(content) === prior.managedFileSha256;
+    return {
+      host,
+      settingsPath: prior.path,
+      action: unchanged ? 'remove' : 'preserve',
+      events: unchanged ? [{ event: 'userPromptTransformed' }, { event: 'sessionStart' }] : [],
+      summary: unchanged ? 'Augx will remove its unchanged dedicated Copilot hook file.' : 'The Augx Copilot hook file was edited and will be preserved.',
+      ...(unchanged ? { deleteFile: true } : { content }),
+    };
+  }
+  const root = path.resolve(projectRoot);
+  const receipt = readReceipt(root);
+  const priorHost = receipt.hosts[host];
+  if (!priorHost) {
+    return {
+      host,
+      settingsPath: HOST_SETTINGS[host],
+      action: 'none',
+      events: [],
+      summary: 'No Augx ownership record exists for this project host.',
+    };
+  }
+  const settingsPath = inside(root, priorHost.path);
+  const settings = readJsonObject(settingsPath);
+  const before = JSON.stringify(settings);
+  let preserved = 0;
+  const removed: ManagedHandler[] = [];
+  for (const item of priorHost.handlers) {
+    try {
+      if (removeOwnedHandler(settings, item, host)) removed.push(item);
+    } catch {
+      preserved += 1;
+    }
+  }
+  if (priorHost.createdHooksObject && isObject(settings.hooks) && Object.keys(settings.hooks).length === 0) {
+    delete settings.hooks;
+  }
+  const deleteFile = priorHost.createdFile && Object.keys(settings).length === 0;
+  const after = JSON.stringify(settings);
+  const events = priorHost.handlers.map(({ event, matcher }) => ({ event, ...(matcher ? { matcher } : {}) }));
+  return {
+    host,
+    settingsPath: priorHost.path,
+    action: preserved > 0 ? 'preserve' : deleteFile ? 'remove' : before === after ? 'unchanged' : 'update',
+    events,
+    summary: preserved > 0
+      ? `Augx will remove unchanged handlers and preserve ${preserved} edited handler(s).`
+      : deleteFile
+        ? `Augx will remove the settings file it created with ${priorHost.handlers.length} owned hook handler(s).`
+        : `Augx will remove ${priorHost.handlers.length} owned hook handler(s) and preserve unrelated host settings.`,
+    ...(deleteFile ? { deleteFile: true } : removed.length > 0 ? { content: renderManagedHooksPreview(removed) } : {}),
+  };
+}
+
 export function disableContextHost(projectRoot: string, host: ContextRefreshHost): ContextHostStatus {
   if (!LIVE_CONTEXT_HOSTS.includes(host)) throw new Error(`Automatic context refresh does not support live setup for ${host}.`);
   if (host === 'github-copilot') return disableCopilotContextHost(projectRoot);
@@ -639,6 +835,8 @@ function trustStepFor(host: ContextRefreshHost): string {
       return 'Trust the project .codex configuration and review the hook before use.';
     case 'claude-code':
       return 'Review and approve the project hook when Claude Code asks to trust its settings.';
+    case 'droid':
+      return 'Review the project .factory/settings.json hook commands and ensure augx is available on Droid\'s PATH before hooks run.';
     case 'github-copilot':
       return 'Use the Copilot session target in VS Code, the Copilot app, or Copilot CLI with augx available on PATH. Trust the workspace, keep chat.useHooks enabled, and confirm enterprise policy permits hooks. Cloud execution is not verified.';
     case 'gemini-cli':

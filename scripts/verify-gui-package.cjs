@@ -209,7 +209,15 @@ async function verify(consumer, packageRoot) {
   );
   const runCliProcess = (args, success) => {
     const started = process.hrtime.bigint();
-    const result = cp.spawnSync(process.execPath, [cli, ...args], { cwd: consumer, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000 });
+    const result = cp.spawnSync(process.execPath, [cli, ...args], {
+      cwd: consumer,
+      env,
+      encoding: 'utf8',
+      shell: false,
+      windowsHide: true,
+      timeout: 30000,
+      maxBuffer: 16 * 1024 * 1024
+    });
     addCommandTime('process', args[0] || '(empty)', started);
     if (success) assert.strictEqual(result.status, 0, `${args.join(' ')}: ${result.stderr}`);
     return result;
@@ -265,8 +273,26 @@ async function verify(consumer, packageRoot) {
     assert.strictEqual(sourceLock.packages?.['']?.version, sourceVersion, 'Root package-lock.json packages[""] version differs from VERSION');
   });
   check('ordinary startup and declared package engine', () => {
-    assert.match(command(['--help']).stdout, /decision/);
+    const help = command(['--help']).stdout;
+    assert.match(help, /decision/);
+    assert.match(help, /integrations/);
     assert.strictEqual(require(path.join(packageRoot, 'package.json')).engines.node, '>=16.0.0');
+  });
+  check('installed integrations command exposes all requested targets', () => {
+    const integrations = JSON.parse(command(['integrations', '--json']).stdout);
+    assert.deepStrictEqual(integrations.map(item => item.id), [
+      'claude-code', 'openclaw', 'codex-cli', 'hermes-agent', 'droid', 'cline',
+      'oh-my-pi', 'qwen-code', 'opencode', 'hermes-desktop', 'pi',
+      'deepseek-harness', 'terminal'
+    ]);
+    const droid = JSON.parse(command(['integrations', 'droid', '--json']).stdout);
+    assert.strictEqual(droid.contextHost, 'droid');
+    assert(droid.sources.some(source => source.url === 'https://docs.factory.com/harness/hooks'));
+    const supportMatrix = path.join(packageRoot, 'docs/host-integrations.md');
+    assert(fs.existsSync(supportMatrix), 'Packaged host integration support matrix is missing');
+    const matrixText = fs.readFileSync(supportMatrix, 'utf8');
+    assert(matrixText.includes('Checked against official documentation on 2026-12-30'));
+    assert(matrixText.includes('| DeepSeek Harness |'));
   });
   const listed = check('recent canonical additions packaged and discoverable', () => JSON.parse(command(['list', '--json']).stdout));
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
@@ -4520,11 +4546,18 @@ async function verify(consumer, packageRoot) {
   for (const id of expected.slice(1)) command(['link', id]);
   fs.mkdirSync(path.join(consumer, '.augment/mcp'), { recursive: true });
   fs.writeFileSync(path.join(consumer, '.augment/mcp/servers.json'), JSON.stringify({ servers: [{ id: 'beads', command: 'fixture-only' }] }));
+  const nativePreview = command(['export', '--target', 'agents-md', '--preview-content']);
+  assert(nativePreview.stdout.includes('BEGIN AUGX PREVIEW'));
+  assert(nativePreview.stdout.includes('Static linked guidance only'));
+  assert(!fs.existsSync(path.join(consumer, 'AGENTS.md')));
   command(['export', '--target', 'all']);
-  const targets = ['CLAUDE.md', '.cursor/rules/augx.mdc', '.windsurfrules', '.github/copilot-instructions.md'];
+  const targets = [
+    'CLAUDE.md', '.cursor/rules/augx.mdc', '.windsurfrules', '.github/copilot-instructions.md',
+    'AGENTS.md', '.agents/skills/augx-guidance/SKILL.md', '.claude/skills/augx-guidance/SKILL.md'
+  ];
   const before = targets.map(file => fs.readFileSync(path.join(consumer, file), 'utf8'));
   command(['export', '--target', 'all']);
-  check('four exports remain deterministic and static', () => {
+  check('all seven exports remain deterministic and static', () => {
     assert.deepStrictEqual(targets.map(file => fs.readFileSync(path.join(consumer, file), 'utf8')), before);
     assert(before.every(body => !body.includes('deterministic-offline-fixture')));
     assert(before.every(body => body.includes('# Ownership and lifetime') && body.includes('# Concurrency and deterministic lifetime') && body.includes('# Nullability and input contracts') && body.includes('# Async, cancellation and concurrency')));
@@ -4533,7 +4566,7 @@ async function verify(consumer, packageRoot) {
     assert(before.every(body => body.includes('# Data Loading and Chunking') && body.includes('# Security, Privacy, and Reliability')));
     assert(before.every(body => ['tasks/list', 'tasks/get', 'dependencies/list', 'status/get'].every(operation => body.includes(operation))));
   });
-  fs.appendFileSync(path.join(consumer, targets[0]), '\nRetained hand edit\n');
+  fs.appendFileSync(path.join(consumer, 'CLAUDE.md'), '\nRetained hand edit\n');
   check('export hand-edit protection', () => assert.strictEqual(command(['export', '--target', 'claude-code'], false).status, 3));
   command(['link', jestId, '--mirror', 'all']);
   check('installed Jest mirrors include all five rules for all four tools', () => {

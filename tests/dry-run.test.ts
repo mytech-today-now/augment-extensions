@@ -4,8 +4,8 @@
  * Verifies the three behaviors mandated by the cross-platform test plan:
  *   1. `fs.writeFile` and `fs.writeFileSync` are stubbed to fail if invoked
  *      during a dry-run; the run completes without triggering them.
- *   2. `augx export --target all --dry-run` emits exactly four `[dry-run]`
- *      lines on stdout (one per Phase-1 adapter), each carrying the
+ *   2. `augx export --target all --dry-run` emits exactly seven `[dry-run]`
+ *      lines on stdout (one per export adapter), each carrying the
  *      destination path and a numeric byte count.
  *   3. The runner exits with `EXIT.OK` (0) and no destination file is
  *      materialized on disk.
@@ -82,8 +82,10 @@ import { EXIT } from '@cli/lib/export-runner';
 /** Pinned timestamp keeps banner output stable for projected byte-count math. */
 const FIXED_TIMESTAMP = '2026-05-25T12:00:00Z';
 
-/** All four Phase-1 adapter ids. Order matches the alphabetical loop in `allAdapters()`. */
-const ALL_TOOLS: readonly string[] = ['claude-code', 'copilot', 'cursor', 'windsurf'];
+/** All export adapter ids. Order matches the alphabetical loop in `allAdapters()`. */
+const ALL_TOOLS: readonly string[] = [
+  'agents-md', 'agents-skills', 'claude-code', 'claude-skills', 'copilot', 'cursor', 'windsurf',
+];
 
 function makeModule(id: string, ruleBody: string): ResolvedModule {
   return {
@@ -139,7 +141,7 @@ describe('augx export --dry-run (U5)', () => {
     process.exitCode = 0;
   });
 
-  it('emits four [dry-run] lines and performs no writes', async () => {
+  it('emits seven [dry-run] lines and performs no writes', async () => {
     // From this point any write must throw, matching the spec wording.
     fsMocks.blockWrites = true;
     const writeCallsBefore = fsMocks.writeFileSyncSpy!.mock.calls.length;
@@ -157,7 +159,7 @@ describe('augx export --dry-run (U5)', () => {
       .map((args) => String(args[0] ?? ''))
       .filter((line) => line.startsWith('[dry-run]'));
 
-    expect(lines).toHaveLength(4);
+    expect(lines).toHaveLength(7);
     for (const tool of ALL_TOOLS) {
       const hit = lines.find((l) => l.includes(tool));
       expect(hit, `expected a [dry-run] line for ${tool}`).toBeDefined();
@@ -171,5 +173,8 @@ describe('augx export --dry-run (U5)', () => {
     expect(
       fs.existsSync(path.join(tmp, '.github', 'copilot-instructions.md'))
     ).toBe(false);
+    expect(fs.existsSync(path.join(tmp, 'AGENTS.md'))).toBe(false);
+    expect(fs.existsSync(path.join(tmp, '.agents', 'skills', 'augx-guidance', 'SKILL.md'))).toBe(false);
+    expect(fs.existsSync(path.join(tmp, '.claude', 'skills', 'augx-guidance', 'SKILL.md'))).toBe(false);
   });
 });

@@ -17,6 +17,8 @@ import {
   disableContextHost,
   disableSupportedContextHosts,
   resolveContextHost,
+  previewContextHostDisable,
+  previewContextHostSetup,
   setupSupportedContextHosts,
   setupContextHost,
 } from '../cli/src/lib/context-hosts';
@@ -1040,12 +1042,69 @@ describe('automatic context host setup', () => {
     expect(after).toEqual({ enabledPlugins: ['user-plugin'] });
   });
 
+  it('previews and applies Droid project hooks while preserving settings and refreshing current rules', () => {
+    const root = temporaryRoot('droid-context');
+    const settingsPath = path.join(root, '.factory/settings.json');
+    fs.mkdirSync(path.dirname(settingsPath), { recursive: true });
+    fs.writeFileSync(settingsPath, JSON.stringify({
+      model: 'keep-model',
+      hooks: { PreToolUse: [{ matcher: 'Execute', hooks: [{ type: 'command', command: 'echo keep-droid-hook' }] }] },
+    }), 'utf8');
+    const beforePreview = fs.readFileSync(settingsPath, 'utf8');
+    const setupPreview = previewContextHostSetup(root, 'droid');
+    expect(setupPreview).toMatchObject({ host: 'droid', settingsPath: path.join('.factory', 'settings.json'), action: 'update' });
+    expect(setupPreview.content).toContain('UserPromptSubmit');
+    expect(setupPreview.content).toContain('SessionStart');
+    expect(fs.readFileSync(settingsPath, 'utf8')).toBe(beforePreview);
+    expect(fs.existsSync(path.join(root, '.augment/context-refresh/receipt.json'))).toBe(false);
+
+    expect(setupContextHost(root, 'droid').registrationIntact).toBe(true);
+    let settings = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
+    expect(settings.model).toBe('keep-model');
+    expect(settings.hooks.PreToolUse[0].hooks[0].command).toBe('echo keep-droid-hook');
+    expect(settings.hooks.UserPromptSubmit[0].hooks[0]).toMatchObject({
+      type: 'command',
+      command: 'augx context refresh --host droid --event UserPromptSubmit',
+      timeout: 20,
+    });
+    expect(settings.hooks.SessionStart[0]).toMatchObject({ matcher: 'compact|resume' });
+    expect(settings.hooks.SessionStart[0].hooks[0].command).toBe('augx context refresh --host droid --event SessionStart');
+    expect(contextHostStatus(root, 'droid').configured).toBe(true);
+
+    const module = makeModule(root, 'coding-standards/typescript', '1.0.0', {
+      'rules/typescript.md': '# TypeScript\nDROID_CURRENT_RULE_CONTENT',
+    }, ['typescript']);
+    manifest(root, [{ name: module.module.fullName, version: '1.0.0' }]);
+    const options = optionsFor(root, [module.module]);
+    const promptOutput = formatHostHookOutput('droid', hookInput(root, 'droid-session', 'UserPromptSubmit', 'Review src/index.ts'), options);
+    expect((promptOutput.hookSpecificOutput as Record<string, unknown>).hookEventName).toBe('UserPromptSubmit');
+    expect((promptOutput.hookSpecificOutput as Record<string, unknown>).additionalContext).toContain('DROID_CURRENT_RULE_CONTENT');
+    const resumeOutput = formatHostHookOutput('droid', hookInput(root, 'droid-session', 'SessionStart', undefined, 'compact'), options);
+    expect((resumeOutput.hookSpecificOutput as Record<string, unknown>).hookEventName).toBe('SessionStart');
+    expect((resumeOutput.hookSpecificOutput as Record<string, unknown>).additionalContext).toContain('DROID_CURRENT_RULE_CONTENT');
+
+    const disablePreview = previewContextHostDisable(root, 'droid');
+    expect(disablePreview.action).toBe('update');
+    expect(disablePreview.content).toContain('UserPromptSubmit');
+    expect(fs.existsSync(settingsPath)).toBe(true);
+    const disabled = disableContextHost(root, 'droid');
+    expect(disabled.configured).toBe(false);
+    settings = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
+    expect(settings.model).toBe('keep-model');
+    expect(settings.hooks.PreToolUse[0].hooks[0].command).toBe('echo keep-droid-hook');
+    expect(settings.hooks.UserPromptSubmit).toBeUndefined();
+    expect(settings.hooks.SessionStart).toBeUndefined();
+  });
+
   it('sets up every live host idempotently and preserves unrelated Gemini and Muse settings', () => {
     const root = temporaryRoot('all-hosts-setup');
     const geminiPath = path.join(root, '.gemini/settings.json');
     const musePath = path.join(root, '.muse/hooks.json');
+    const droidPath = path.join(root, '.factory/settings.json');
     fs.mkdirSync(path.dirname(geminiPath), { recursive: true });
     fs.mkdirSync(path.dirname(musePath), { recursive: true });
+    fs.mkdirSync(path.dirname(droidPath), { recursive: true });
+    fs.writeFileSync(droidPath, JSON.stringify({ model: 'keep-droid-model' }), 'utf8');
     fs.writeFileSync(geminiPath, JSON.stringify({ model: { name: 'keep-gemini-model' }, hooks: {
       AfterAgent: [{ hooks: [{ type: 'command', command: 'echo keep-gemini-hook' }] }],
     } }), 'utf8');
@@ -1053,7 +1112,7 @@ describe('automatic context host setup', () => {
       PreToolUse: [{ matcher: 'Bash', hooks: [{ type: 'command', command: 'echo keep-muse-hook' }] }],
     } }), 'utf8');
 
-    expect(LIVE_CONTEXT_HOSTS).toEqual(['codex', 'claude-code', 'github-copilot', 'gemini-cli', 'muse-code']);
+    expect(LIVE_CONTEXT_HOSTS).toEqual(['codex', 'claude-code', 'droid', 'github-copilot', 'gemini-cli', 'muse-code']);
     const first = setupSupportedContextHosts(root, 'all');
     expect(first.map((item) => item.host)).toEqual(LIVE_CONTEXT_HOSTS);
     expect(first.every((item) => item.configured && item.registrationIntact)).toBe(true);
@@ -1061,10 +1120,12 @@ describe('automatic context host setup', () => {
     const copilotBefore = fs.readFileSync(copilotPath, 'utf8');
     const geminiBefore = fs.readFileSync(geminiPath, 'utf8');
     const museBefore = fs.readFileSync(musePath, 'utf8');
+    const droidBefore = fs.readFileSync(droidPath, 'utf8');
     setupSupportedContextHosts(root, 'all');
     expect(fs.readFileSync(copilotPath, 'utf8')).toBe(copilotBefore);
     expect(fs.readFileSync(geminiPath, 'utf8')).toBe(geminiBefore);
     expect(fs.readFileSync(musePath, 'utf8')).toBe(museBefore);
+    expect(fs.readFileSync(droidPath, 'utf8')).toBe(droidBefore);
 
     const copilot = JSON.parse(copilotBefore);
     expect(copilot.hooks.userPromptTransformed).toHaveLength(1);
@@ -1077,10 +1138,14 @@ describe('automatic context host setup', () => {
     const muse = JSON.parse(museBefore);
     expect(muse.hooks.PreToolUse[0].hooks[0].command).toBe('echo keep-muse-hook');
     expect(muse.hooks.UserPromptSubmit[0].hooks).toHaveLength(1);
+    const droid = JSON.parse(droidBefore);
+    expect(droid.model).toBe('keep-droid-model');
+    expect(droid.hooks.UserPromptSubmit[0].hooks[0].command).toContain('--host droid --event UserPromptSubmit');
     const disabled = disableSupportedContextHosts(root, 'all');
-    expect(disabled).toHaveLength(5);
+    expect(disabled).toHaveLength(6);
     expect(disabled.every((item) => !item.configured)).toBe(true);
     expect(fs.existsSync(copilotPath)).toBe(false);
+    expect(JSON.parse(fs.readFileSync(droidPath, 'utf8'))).toEqual({ model: 'keep-droid-model' });
     expect(JSON.parse(fs.readFileSync(geminiPath, 'utf8'))).toEqual({
       model: { name: 'keep-gemini-model' },
       hooks: { AfterAgent: [{ hooks: [{ type: 'command', command: 'echo keep-gemini-hook' }] }] },
@@ -1096,6 +1161,7 @@ describe('automatic context host setup', () => {
     expect(copilot.host).toBe('github-copilot');
     expect(copilot.requestedHost).toBe('copilot');
     expect(contextHostStatus(root, 'copilot').host).toBe('github-copilot');
+    expect(resolveContextHost('droid')).toMatchObject({ kind: 'live', host: 'droid' });
     expect(resolveContextHost('co-pilot')).toMatchObject({ kind: 'live', host: 'github-copilot' });
     expect(resolveContextHost('gemini')).toMatchObject({ kind: 'live', host: 'gemini-cli' });
     expect(resolveContextHost('muse')).toMatchObject({ kind: 'live', host: 'muse-code' });

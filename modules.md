@@ -1603,9 +1603,9 @@ augx link workflows/adr-support
 ### Cross-Platform Distribution Workflow
 - **Module**: `workflows/cross-platform`
 - **Version**: 1.0.0
-- **Character Count**: ~40,741
-- **Description**: Static guidance for exports, mirrors, drift resolution, Windows symlink fallback, and MCP-first live task lookup across supported coding tools.
-- **Contents**: Canonical per-tool paths, five rules, and an illustrative session. Linking this guidance does not install software.
+- **Character Count**: ~43,582
+- **Description**: Static guidance for project instruction and Agent Skill exports, existing per-module mirrors, drift protection, preview-first GUI actions, project-scoped hooks, and host-managed Ollama compatibility.
+- **Contents**: Seven export targets, four mirror targets, supported host paths, preview and drift recovery, and the MCP-first task-context contract.
 
 **Usage**:
 ```bash

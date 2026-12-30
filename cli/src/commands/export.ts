@@ -20,6 +20,7 @@ import type { ToolAdapter } from '../adapters/types';
 import { resolveLinkedModules } from '../lib/module-resolver';
 import { resolveExtensionsProjectRoot } from '../utils/extensions-config';
 import { writeFileAtomicallySync } from '../utils/atomic-file';
+import { assertPathWithinProject } from '../utils/path-safety';
 import {
   hasBeadsMcpServer,
   loadBeadsMcpSnippet,
@@ -37,6 +38,11 @@ import {
   validateExportTargets,
 } from '../types/coordination-export';
 import type { ExportBlock } from '../types/coordination-export';
+import {
+  assessManagedBlock,
+  attachGeneratedContentDigest,
+  hasValidGeneratedContentDigest,
+} from '../lib/generated-content-safety';
 
 const COORDINATION_PATH = path.join('.augment', 'coordination.json');
 const COORDINATION_DISPLAY_PATH = '.augment/coordination.json';
@@ -47,6 +53,8 @@ export interface ExportOptions {
   dryRun?: boolean;
   force?: boolean;
   verbose?: boolean;
+  projectRoot?: string;
+  previewContent?: boolean;
 }
 
 /**
@@ -156,24 +164,24 @@ function timestampFactory(): () => string {
  * Normalizes CRLF to LF so byte-comparison against generated content is
  * stable across host operating systems.
  */
-function readExistingTarget(targetPath: string): string | null {
+function readExistingTarget(targetPath: string, preserveLineEndings = false): string | null {
   if (!fs.existsSync(targetPath)) {
     return null;
   }
-  return fs.readFileSync(targetPath, 'utf-8').replace(/\r\n?/g, '\n');
+  const content = fs.readFileSync(targetPath, 'utf-8');
+  return preserveLineEndings ? content : content.replace(/\r\n?/g, '\n');
 }
 
 /**
  * Write `content` to `targetPath` using LF line endings, creating any
  * intermediate directories. Returns the number of bytes written.
  */
-function writeFileLF(targetPath: string, content: string): number {
+function writeFileLF(targetPath: string, content: string, preserveLineEndings = false): number {
   const dir = path.dirname(targetPath);
   fs.mkdirSync(dir, { recursive: true });
-  // Force LF on output regardless of host OS.
-  const lf = content.replace(/\r\n?/g, '\n');
-  writeFileAtomicallySync(targetPath, lf);
-  return Buffer.byteLength(lf, 'utf-8');
+  const output = preserveLineEndings ? content : content.replace(/\r\n?/g, '\n');
+  writeFileAtomicallySync(targetPath, output);
+  return Buffer.byteLength(output, 'utf-8');
 }
 
 /**
@@ -187,6 +195,20 @@ function dryRunLine(
 ): string {
   const formattedBytes = bytes.toLocaleString('en-US').replace(/,/g, '_');
   return `[dry-run] ${tool.padEnd(11)} -> ${destPath} (${formattedBytes} bytes, ${moduleCount} modules)`;
+}
+
+function safePreviewContent(content: string): string {
+  return Array.from(content, (character) => {
+    const codePoint = character.codePointAt(0) ?? 0;
+    const isControl = (codePoint >= 0x00 && codePoint <= 0x08) ||
+      codePoint === 0x0b || codePoint === 0x0c ||
+      (codePoint >= 0x0e && codePoint <= 0x1f) || codePoint === 0x7f;
+    const isBidiControl = (codePoint >= 0x202a && codePoint <= 0x202e) ||
+      (codePoint >= 0x2066 && codePoint <= 0x2069);
+    return isControl || isBidiControl
+      ? `\\u${codePoint.toString(16).padStart(4, '0')}`
+      : character;
+  }).join('');
 }
 
 /**
@@ -224,7 +246,8 @@ interface ExportTargetPlan {
  * numeric exit code.
  */
 export async function exportCommand(options: ExportOptions): Promise<number> {
-  const projectRoot = resolveExtensionsProjectRoot();
+  const projectRoot = resolveExtensionsProjectRoot(options.projectRoot ?? process.cwd());
+  const previewOnly = options.dryRun === true || options.previewContent === true;
 
   let exportBlock: ExportBlock | undefined;
   let configuredIgnore: string[] | undefined;
@@ -292,10 +315,13 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
       return finish(EXIT.USAGE);
     }
 
+    const rendered = aggregate(adapter, meta, modules);
     plans.push({
       adapter,
       targetPath: dest,
-      content: aggregate(adapter, meta, modules),
+      content: adapter.integrityProtected
+        ? attachGeneratedContentDigest(rendered)
+        : rendered,
       writeNeeded: false,
     });
   }
@@ -307,9 +333,26 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
 
   for (const plan of plans) {
     const { adapter, targetPath: dest, content: fresh } = plan;
+    if (adapter.managedBlock || adapter.integrityProtected) {
+      try {
+        assertPathWithinProject(projectRoot, dest);
+      } catch (error) {
+        console.error(chalk.red(`[path error] ${(error as Error).message} No output files were written.`));
+        preflightIoError = true;
+        outcomes.push({
+          tool: adapter.id,
+          targetPath: dest,
+          bytes: 0,
+          moduleCount: meta.modules.length,
+          status: 'io-failed',
+          detail: 'destination path escaped project scope',
+        });
+        continue;
+      }
+    }
     let existing: string | null;
     try {
-      existing = readExistingTarget(dest);
+      existing = readExistingTarget(dest, adapter.managedBlock === true);
     } catch {
       console.error(
         chalk.red(
@@ -328,11 +371,46 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
       continue;
     }
 
-    const drift = assessDrift(existing, fresh, meta.sourceHash);
+    const drift = adapter.managedBlock
+      ? assessManagedBlock(existing, fresh, options.force)
+      : adapter.integrityProtected && existing !== null &&
+          !hasValidGeneratedContentDigest(existing) && !options.force
+        ? {
+            status: 'drift' as const,
+            newContent: fresh,
+            reason: 'existing generated file failed Augx integrity validation',
+          }
+        : (() => {
+            const assessment = assessDrift(existing, fresh, meta.sourceHash);
+            return { ...assessment, content: assessment.newContent };
+          })();
+    const content = 'content' in drift ? drift.content : drift.newContent;
+    plan.content = content;
 
-    if (options.dryRun) {
-      const projected = drift.status === 'equivalent' ? existing!.length : fresh.length;
+    if (previewOnly) {
+      if (drift.status === 'drift' && (!options.force || ('unforceable' in drift && drift.unforceable))) {
+        console.error(chalk.yellow(
+          `[drift] ${adapter.id} -> ${dest}: ${drift.reason ?? 'hand-edited file detected'}. Review and repair the destination before retrying.`
+        ));
+        driftRefused = true;
+        outcomes.push({
+          tool: adapter.id,
+          targetPath: dest,
+          bytes: existing ? Buffer.byteLength(existing, 'utf-8') : 0,
+          moduleCount: meta.modules.length,
+          status: 'drift-refused',
+          detail: drift.reason,
+        });
+        continue;
+      }
+      const finalContent = drift.status === 'equivalent' ? existing! : content;
+      const projected = Buffer.byteLength(finalContent, 'utf-8');
       console.log(dryRunLine(adapter.id, dest, projected, meta.modules.length));
+      if (options.previewContent) {
+        console.log(`----- BEGIN AUGX PREVIEW: ${dest} -----`);
+        console.log(safePreviewContent(finalContent));
+        console.log(`----- END AUGX PREVIEW: ${dest} -----`);
+      }
       outcomes.push({
         tool: adapter.id,
         targetPath: dest,
@@ -357,7 +435,7 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
       continue;
     }
 
-    if (drift.status === 'drift' && !options.force) {
+    if (drift.status === 'drift' && (!options.force || ('unforceable' in drift && drift.unforceable))) {
       console.error(
         chalk.yellow(
           `[drift] ${adapter.id} -> ${dest}: ${drift.reason ?? 'hand-edited file detected'}. Re-run with --force to overwrite.`
@@ -378,8 +456,8 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
     plan.writeNeeded = true;
   }
 
-  if (options.dryRun) {
-    return finish(preflightIoError ? EXIT.IO : EXIT.OK);
+  if (previewOnly) {
+    return finish(preflightIoError ? EXIT.IO : driftRefused ? EXIT.DRIFT : EXIT.OK);
   }
 
   if (preflightIoError || driftRefused) {
@@ -402,7 +480,11 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
     }
 
     try {
-      const bytes = writeFileLF(plan.targetPath, plan.content);
+      const bytes = writeFileLF(
+        plan.targetPath,
+        plan.content,
+        plan.adapter.managedBlock === true
+      );
       if (options.verbose) {
         console.log(
           chalk.green(

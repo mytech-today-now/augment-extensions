@@ -6,12 +6,12 @@
 
 ## Overview
 
-This workflow module is the day-to-day reference for sharing a single set of Augx extension modules across **Claude Code**, **Cursor**, **Windsurf**, **GitHub Copilot**, and **Augment Code**. Two CLI surfaces drive the integration; both are opt-in and safe to run together:
+This workflow module is the day-to-day reference for sharing a single set of Augx extension modules across **Claude Code**, **Cursor**, **Windsurf**, **GitHub Copilot**, **Augment Code**, and hosts that read **AGENTS.md** or **Agent Skills**. Aggregated export and per-module mirroring are separate CLI surfaces:
 
 1. `augx export --target <tool>` - produces the **single aggregated file** each tool expects.
-2. `augx link <module> --mirror <tool>` - produces a **per-module file (or directory)** in the tool's native rules location.
+2. `augx link <module> --mirror <tool>` - produces a **per-module file (or directory)** in the tool's native rules location. Mirroring remains limited to the four existing mirror adapters.
 
-The Augment Code surface (`.augment/` rules and root `AGENTS.md`) is **never modified** by either command. The cross-platform feature is purely additive.
+The Augment Code `.augment/` rules are not modified by export or mirror operations. The `agents-md` export intentionally adds a marked Augx block to the selected project's root `AGENTS.md` and preserves text outside that block.
 
 ## Per-Tool Target Paths
 
@@ -23,6 +23,9 @@ The Augment Code surface (`.augment/` rules and root `AGENTS.md`) is **never mod
 | `cursor` | `.cursor/rules/augx.mdc` | Markdown + YAML frontmatter |
 | `windsurf` | `.windsurfrules` | Markdown |
 | `copilot` | `.github/copilot-instructions.md` | Markdown |
+| `agents-md` | `AGENTS.md` | Augx-owned marked block in Markdown |
+| `agents-skills` | `.agents/skills/augx-guidance/SKILL.md` | Markdown with Agent Skills frontmatter |
+| `claude-skills` | `.claude/skills/augx-guidance/SKILL.md` | Markdown with Claude Code skill frontmatter |
 | `all` | all of the above | per-format |
 
 ### Per-Module Mirror (`augx link --mirror`)
@@ -46,6 +49,9 @@ augx export
 # Preview only (no writes)
 augx export --target all --dry-run
 
+# Show complete proposed file contents without writing
+augx export --target agents-md --preview-content
+
 # Link a module and mirror it into two tools
 augx link coding-standards/typescript --mirror cursor,windsurf
 
@@ -55,7 +61,7 @@ augx unlink coding-standards/typescript
 
 ## When To Use Which
 
-- **Use `augx export`** when the consuming tool reads a single rules file (Cursor's `augx.mdc`, Windsurf's `.windsurfrules`, Copilot's `copilot-instructions.md`, Claude Code's `CLAUDE.md`). Best for one aggregated handoff per checkout.
+- **Use `augx export`** when the consuming host reads a project instruction file or skill. Use `agents-md` for compatible `AGENTS.md` consumers, `agents-skills` for `.agents/skills/` consumers, and `claude-skills` for Claude Code. Existing Cursor, Windsurf, Copilot, and Claude Code aggregate targets remain available.
 - **Use `augx link --mirror`** when you want per-module attribution (one file per module, faster diffs, finer-grained `unlink`). Best for active development where modules change frequently.
 - The two surfaces are complementary; you can run both in the same project. `augx export` writes the aggregate file; `augx link --mirror` writes the per-module files. They never share a target path.
 
@@ -67,10 +73,12 @@ When neither MCP config declares `beads`, the snippet is omitted entirely. See `
 
 ## Drift Refusal (Exit Code 3)
 
-If `augx export` finds the target file has been hand-edited (banner hash does not match recomputed body hash), it **refuses to overwrite** and exits with code 3. Resolve drift either by:
+Legacy full-file exports validate their generated banner and body hash. Skill exports validate a full-file integrity digest. For `AGENTS.md`, Augx validates only its managed block and leaves all surrounding text intact. Edited generated content is refused by default and exits with code 3. Malformed or duplicate `AGENTS.md` ownership markers cannot be forced because their boundary is ambiguous. Resolve known drift by:
 
 - Editing canonical module sources under `augment-extensions/` and re-running `augx export` (preferred), or
-- Re-running with `--force` (discards local edits).
+- Re-running with `--force` after reviewing and saving local edits.
+
+Use `--preview-content` to inspect the complete planned file output. It writes nothing and escapes terminal control characters in displayed content.
 
 See `rules/drift-resolution.md` for the full playbook.
 

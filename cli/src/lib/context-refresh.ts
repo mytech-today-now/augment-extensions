@@ -15,6 +15,7 @@ import { loadExtensionsConfig, resolveExtensionsProjectRoot } from '../utils/ext
 export type ContextRefreshHost =
   | 'codex'
   | 'claude-code'
+  | 'droid'
   | 'github-copilot'
   | 'gemini-cli'
   | 'muse-code';
@@ -23,6 +24,7 @@ export type ContextHookEvent = 'UserPromptSubmit' | 'SessionStart' | 'userPrompt
 export const LIVE_CONTEXT_HOSTS: readonly ContextRefreshHost[] = [
   'codex',
   'claude-code',
+  'droid',
   'github-copilot',
   'gemini-cli',
   'muse-code',
@@ -106,6 +108,7 @@ const DEFAULT_STATE_DIRECTORY = path.join(os.homedir(), '.augx', 'context-refres
 const HOST_CONTEXT_BUDGETS: Record<ContextRefreshHost, number> = {
   codex: 24000,
   'claude-code': 9000,
+  droid: 9000,
   'github-copilot': 9000,
   'gemini-cli': 9000,
   'muse-code': 1800,
@@ -736,6 +739,7 @@ export function refreshContextForHost(
   const promptEventByHost: Record<ContextRefreshHost, string> = {
     codex: 'UserPromptSubmit',
     'claude-code': 'UserPromptSubmit',
+    droid: 'UserPromptSubmit',
     'github-copilot': 'userPromptTransformed',
     'gemini-cli': 'BeforeAgent',
     'muse-code': 'UserPromptSubmit',
@@ -743,6 +747,7 @@ export function refreshContextForHost(
   const sessionStartByHost: Record<ContextRefreshHost, string> = {
     codex: 'SessionStart',
     'claude-code': 'SessionStart',
+    droid: 'SessionStart',
     'github-copilot': 'sessionStart',
     'gemini-cli': 'SessionStart',
     'muse-code': 'SessionStart',
@@ -840,6 +845,7 @@ export function formatHostHookOutput(
   const expectedEvents: Record<ContextRefreshHost, string[]> = {
     codex: ['UserPromptSubmit', 'SessionStart'],
     'claude-code': ['UserPromptSubmit', 'SessionStart'],
+    droid: ['UserPromptSubmit', 'SessionStart'],
     'github-copilot': ['userPromptTransformed', 'sessionStart'],
     'gemini-cli': ['BeforeAgent', 'SessionStart'],
     'muse-code': ['UserPromptSubmit', 'SessionStart'],

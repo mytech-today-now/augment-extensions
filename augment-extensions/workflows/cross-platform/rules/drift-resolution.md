@@ -13,6 +13,8 @@ $ echo $?
 
 `augx export` refuses to overwrite a target file when the banner's recorded `source-hash` does not match a freshly-computed hash of the body. This protects manual edits from being silently clobbered.
 
+The native `agents-skills` and `claude-skills` full-file outputs also verify an Augx integrity digest. The `agents-md` target uses start and end markers plus a digest for only the Augx-managed block. Edits outside that block are preserved. A hand-edited well-formed block can be replaced with `--force` after saving the local changes. Malformed or duplicate block markers cannot be forced because Augx cannot safely identify the owned content boundary.
+
 ## Why Drift Happens
 
 | Cause | How It Got There |
@@ -79,7 +81,7 @@ Should report `(no-op)` or zero bytes changed.
 augx export --target claude-code --force
 ```
 
-`--force` writes regardless of drift. Use only after one of:
+`--force` replaces drifted generated files or a well-formed edited managed block. It does not override malformed or duplicate `AGENTS.md` markers. Use only after one of:
 
 - You have already moved the edits into modules and just want the canonical file to refresh.
 - You are intentionally discarding the local edits.
@@ -107,6 +109,8 @@ If CI hits exit 3, it should fail loudly rather than silently `--force`. Drift i
 | `cursor` (`.cursor/rules/augx.mdc`) | YAML frontmatter being reformatted (key order changes). |
 | `windsurf` (`.windsurfrules`) | Trailing-whitespace fixes from editor save-on-format. |
 | `copilot` (`.github/copilot-instructions.md`) | GitHub's web editor adding a trailing newline. |
+| `agents-md` (`AGENTS.md`) | The digest identifies edits inside the Augx managed block. Text outside the markers remains user-owned. |
+| `agents-skills` and `claude-skills` (`SKILL.md`) | The full-file integrity digest identifies edits to generated skill content or frontmatter. |
 
 The banner is content-stable across whitespace edits **inside the body** (the hash is computed over the body excluding the banner), but a single character change does invalidate the recorded hash. If your editor cannot be told to leave the file alone, consider adding it to `.gitattributes`:
 

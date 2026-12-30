@@ -9,6 +9,15 @@ import { linkModule } from './link';
 import { unlinkModule } from './unlink';
 import { decisionWorkflowInteractive } from './gui-decision';
 import { augxVersion } from '../utils/version';
+import { HOST_INTEGRATIONS, formatHostIntegration } from '../lib/host-integrations';
+import {
+  contextHostStatus,
+  disableContextHost,
+  previewContextHostDisable,
+  previewContextHostSetup,
+  setupContextHost,
+} from '../lib/context-hosts';
+import { exportCommand } from './export';
 
 export interface GuiOptions { project?: string; json?: boolean }
 const pageSize = () => Math.max(3, Math.min(15, (process.stdout.rows || 24) - 8));
@@ -83,6 +92,7 @@ export async function runModuleManager(
         { name: 'Browse Module Details and Usage', value: 'browse-modules' },
         { name: 'Jev / TypeSafe Decision Workflow', value: 'decision' },
         { name: 'Browse Skills', value: 'browse-skills' },
+        { name: 'Host Integrations', value: 'host-integrations' },
         { name: 'Change Project Scope', value: 'project' },
         { name: 'Keyboard Help', value: 'help' }, { name: 'Exit', value: 'exit' }
       ] }]);
@@ -111,6 +121,7 @@ export async function runModuleManager(
         else if (action === 'browse-modules') await browseModulesInteractive(modules, project, prompt);
         else if (action === 'decision') await decisionWorkflowInteractive(prompt, project);
         else if (action === 'browse-skills') await browseSkills(prompt);
+        else if (action === 'host-integrations') await runHostIntegrationsInteractive(project, prompt, configured.length);
         else if (action === 'project') {
           const { directory } = await prompt.prompt([{ type: 'input', name: 'directory', message: 'Project directory (relative to current scope or absolute; blank cancels):' }]);
           if (typeof directory === 'string' && directory.trim()) {
@@ -128,6 +139,166 @@ export async function runModuleManager(
     if (cancelled(error)) { console.log('Cancelled.'); return; }
     console.error(redactDecisionText(`Error: ${error instanceof Error ? error.message : String(error)}`));
     process.exitCode = 1;
+  }
+}
+
+function integrationExportLabel(target: string): string {
+  switch (target) {
+    case 'claude-code': return 'CLAUDE.md static instructions';
+    case 'agents-md': return 'AGENTS.md static instructions';
+    case 'agents-skills': return 'Project Agent Skill';
+    case 'claude-skills': return 'Claude Code project skill';
+    default: return `Static export (${target})`;
+  }
+}
+
+async function runHostExport(
+  project: string,
+  target: string,
+  prompt: InteractivePrompt,
+  productName: string
+): Promise<void> {
+  console.log(`\nHost: ${productName}\nProject: ${project}\nExport target: ${target}`);
+  console.log(`Change: create or update ${integrationExportLabel(target)} using linked module rules. The content is static and does not install hooks, tools, or a model provider.`);
+  const previousExitCode = process.exitCode;
+  let previewCode: number;
+  try {
+    previewCode = await exportCommand({ target, previewContent: true, projectRoot: project });
+  } finally {
+    process.exitCode = previousExitCode;
+  }
+  if (previewCode !== 0) {
+    console.log('Preview did not complete. No export files were written.');
+    return;
+  }
+  const { confirm } = await prompt.prompt([{
+    type: 'confirm',
+    name: 'confirm',
+    message: `Apply this ${target} export to ${project}?`,
+    default: false,
+  }]);
+  if (confirm !== true) {
+    console.log('Cancelled. No export files were written.');
+    return;
+  }
+  let writeCode: number;
+  try {
+    writeCode = await exportCommand({ target, projectRoot: project });
+  } finally {
+    process.exitCode = previousExitCode;
+  }
+  console.log(writeCode === 0 ? 'Export completed.' : `Export failed with code ${writeCode}. Review the destination before retrying.`);
+}
+
+async function runHostContextAction(
+  project: string,
+  host: NonNullable<(typeof HOST_INTEGRATIONS)[number]['contextHost']>,
+  action: 'setup' | 'disable',
+  prompt: InteractivePrompt
+): Promise<void> {
+  const preview = action === 'setup'
+    ? previewContextHostSetup(project, host)
+    : previewContextHostDisable(project, host);
+  console.log(`\nProject: ${project}\nHost: ${host}\nSettings file: ${preview.settingsPath}\nAction: ${preview.action}\n${preview.summary}`);
+  if (preview.deleteFile) {
+    console.log('Preview: remove this settings file.');
+  } else if (preview.content !== undefined) {
+    const label = action === 'setup'
+      ? host === 'github-copilot' ? 'complete dedicated hook file' : 'Augx-owned hook fragment to apply'
+      : host === 'github-copilot' ? 'edited hook file to preserve' : 'Augx-owned hook entries selected for removal';
+    console.log(`Preview: ${label}\n${preview.content}`);
+  }
+  if (preview.events.length > 0) {
+    console.log('Augx-owned hook events:');
+    for (const item of preview.events) {
+      console.log(`  ${item.event}${item.matcher ? ` (matcher: ${item.matcher})` : ''}`);
+    }
+  }
+  if (preview.action === 'none' || preview.action === 'unchanged') return;
+  const { confirm } = await prompt.prompt([{
+    type: 'confirm',
+    name: 'confirm',
+    message: `${action === 'setup' ? 'Apply' : 'Remove'} these Augx-owned context hooks?`,
+    default: false,
+  }]);
+  if (confirm !== true) {
+    console.log('Cancelled. Host settings were not changed.');
+    return;
+  }
+  const result = action === 'setup'
+    ? setupContextHost(project, host)
+    : disableContextHost(project, host);
+  console.log(JSON.stringify(result, null, 2));
+}
+
+export async function runHostIntegrationsInteractive(
+  project: string,
+  prompt: InteractivePrompt,
+  linkedCount = 0
+): Promise<void> {
+  try {
+    for (;;) {
+      const { integrationId } = await prompt.prompt([{
+        type: 'list',
+        name: 'integrationId',
+        message: 'Select a host integration:',
+        pageSize: pageSize(),
+        choices: [
+          ...HOST_INTEGRATIONS.map((item) => ({
+            name: `${item.productName} (${item.category})`,
+            value: item.id,
+          })),
+          { name: 'Back', value: 'back' },
+        ],
+      }]);
+      if (integrationId === 'back') return;
+      const integration = HOST_INTEGRATIONS.find((item) => item.id === integrationId);
+      if (!integration) throw new Error('Selected host integration is unavailable.');
+
+      console.log(`\n${formatHostIntegration(integration)}`);
+      const choices = [
+        ...integration.exportTargets.map((target) => ({
+          name: `Preview and export ${integrationExportLabel(target)}`,
+          value: `export:${target}`,
+        })),
+        { name: 'Show live context status', value: 'context-status' },
+        ...(integration.contextHost ? [
+          { name: 'Preview and set up live context', value: 'context-setup' },
+          { name: 'Preview and disable live context', value: 'context-disable' },
+        ] : []),
+        { name: 'Back to hosts', value: 'back' },
+      ];
+      const { action } = await prompt.prompt([{
+        type: 'list',
+        name: 'action',
+        message: 'Choose an integration action:',
+        pageSize: pageSize(),
+        choices,
+      }]);
+      if (action === 'back') continue;
+      if (typeof action === 'string' && action.startsWith('export:')) {
+        if (linkedCount === 0) {
+          console.log('No linked modules are available in this project. Link modules before exporting guidance.');
+          continue;
+        }
+        await runHostExport(project, action.slice('export:'.length), prompt, integration.productName);
+      } else if (action === 'context-status') {
+        const status = contextHostStatus(project, integration.contextHost ?? integration.id);
+        console.log(JSON.stringify(status, null, 2));
+      } else if (action === 'context-setup' && integration.contextHost) {
+        await runHostContextAction(project, integration.contextHost, 'setup', prompt);
+      } else if (action === 'context-disable' && integration.contextHost) {
+        await runHostContextAction(project, integration.contextHost, 'disable', prompt);
+      } else {
+        throw new Error('Selected action is not supported by this host.');
+      }
+    }
+  } catch (error) {
+    if (cancelled(error)) {
+      console.log('Cancelled.');
+      return;
+    }
+    throw error;
   }
 }
 

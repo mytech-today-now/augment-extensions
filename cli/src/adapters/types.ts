@@ -9,7 +9,7 @@
  * See: openspec/specs/cross-platform/export-command.md
  */
 
-import type { MirrorTool } from '../types/coordination-export';
+import type { ExportTarget } from '../types/coordination-export';
 
 /**
  * A loaded rule (or example) file. Adapters are pure functions, so the
@@ -86,8 +86,14 @@ export interface ExportPaths {
  * no clock reads, no random. All side effects live in the runner.
  */
 export interface ToolAdapter {
-  /** Discriminator matching the `--target` flag and `MirrorTool` union. */
-  readonly id: MirrorTool;
+  /** Discriminator matching the `--target` flag. Some targets are export-only. */
+  readonly id: ExportTarget;
+
+  /** Merge generated content inside markers while preserving the rest of a file. */
+  readonly managedBlock?: boolean;
+
+  /** Refuse edits to an Augx-owned full-file export even when its source hash changes. */
+  readonly integrityProtected?: boolean;
 
   /**
    * Default output destinations for `augx export --target <id>`.

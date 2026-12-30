@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-30
+goal: Expose verified Augx capabilities across the named coding hosts without
+  implying runtime hooks or model connectivity that Augx does not provide.

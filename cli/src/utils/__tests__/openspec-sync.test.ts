@@ -244,6 +244,26 @@ describe('OpenSpec coordination sync', () => {
     expect(updatedManifest.extensionBlock).toEqual(manifest.extensionBlock);
   });
 
+  it('preserves a missing active spec while a linked Beads task is not closed', () => {
+    const fixture = createFixture('specs/current.md', 'id: tracked-spec', {
+      status: 'active',
+      relatedTasks: ['bd-open-task']
+    });
+    fs.rmSync(fixture.specPath);
+    const manifest = readManifest(fixture.manifestPath);
+    manifest.tasks['bd-open-task'] = {
+      status: 'in_progress',
+      relatedSpecs: ['tracked-spec']
+    };
+    writeManifest(fixture.manifestPath, manifest);
+
+    const result = syncOpenSpecToCoordination(fixture.openSpecDir, fixture.manifestPath);
+    const updatedManifest = readManifest(fixture.manifestPath);
+
+    expect(result).toEqual({ added: 0, updated: 0, removed: 0 });
+    expect(updatedManifest.specs['tracked-spec']).toEqual(manifest.specs['tracked-spec']);
+  });
+
   it('marks a moved archived spec and retains its coordination record if the archive file is later removed', () => {
     const fixture = createFixture('changes/completed/proposal.md', 'id: tracked-spec', { status: 'active' });
     const archivedPath = path.join(fixture.openSpecDir, 'archive', 'completed', 'proposal.md');

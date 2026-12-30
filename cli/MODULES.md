@@ -1837,8 +1837,8 @@ augx link workflows/cost-control
 ### Cross-Platform Distribution Workflow
 - **Module**: `workflows/cross-platform`
 - **Version**: 1.0.0
-- **Character Count**: ~40,741
-- **Description**: Day-to-day guide for distributing Augx extension modules into Claude Code, Cursor, Windsurf, and GitHub Copilot via 'augx export' and 'augx link --mirror'. Covers per-tool target paths, drift resolution, Windows symlink fallback, and the MCP-first task-context contract.
+- **Character Count**: ~43,582
+- **Description**: Day-to-day guide for distributing Augx extension modules into Claude Code, Cursor, Windsurf, GitHub Copilot, AGENTS.md consumers, and Agent Skills through static export and per-module mirrors.
 - **Contents**:
   - Drift resolution
   - Export guide
@@ -2259,4 +2259,4 @@ augx link workflows/wordpress-plugin
 - **Workflows**: 23
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~6,913,736
+- **Total Character Count**: ~6,916,577

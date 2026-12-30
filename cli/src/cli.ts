@@ -58,6 +58,7 @@ import {
 } from './commands/mcp';
 import { codeAnalysisCommand } from './commands/code-analysis';
 import { exportCommand } from './commands/export';
+import { integrationsCommand } from './commands/integrations';
 import { registerDecisionCommands } from './commands/decision';
 import {
   contextDisableCommand,
@@ -71,10 +72,16 @@ registerDecisionCommands(program);
 
 program
   .name('augx')
-  .description('Manage reusable AI coding rules for Augment Code, Claude Code, Cursor, Windsurf, and GitHub Copilot')
+  .description('Manage reusable AI coding guidance across Augment Code and compatible coding hosts')
   .version(augxVersion, '-V, --version', 'output the version number (alias: --v)');
 
 program.helpOption('-h, --help', 'display help for command (alias: --h)');
+
+program
+  .command('integrations [host]')
+  .description('Inspect verified host integration and Ollama capabilities')
+  .option('--json', 'Emit the canonical host integration registry as JSON')
+  .action((host, options) => { integrationsCommand(host, options); });
 
 program
   .command('version')
@@ -87,20 +94,25 @@ const contextCommand = program
 
 contextCommand
   .command('setup')
-  .description('Install project lifecycle hooks for hosts with live context injection')
-  .option('--host <host>', 'Live host or alias: codex, claude (claude-code), copilot (github-copilot), gemini (gemini-cli), muse (muse-code), or all', 'all')
+  .description('Preview project lifecycle hooks; apply them only with --yes')
+  .option('--host <host>', 'Live host or alias: codex, claude (claude-code), droid, copilot (github-copilot), gemini (gemini-cli), muse (muse-code), or all', 'all')
+  .option('--project <directory>', 'Project scope; defaults to the nearest configured project')
+  .option('--yes', 'Apply the previewed hook changes')
   .action(contextSetupCommand);
 
 contextCommand
   .command('disable')
-  .description('Remove unchanged Augx context hooks and preserve other host settings')
-  .option('--host <host>', 'Live host or alias: codex, claude (claude-code), copilot (github-copilot), gemini (gemini-cli), muse (muse-code), or all', 'all')
+  .description('Preview removal of Augx context hooks; apply it only with --yes')
+  .option('--host <host>', 'Live host or alias: codex, claude (claude-code), droid, copilot (github-copilot), gemini (gemini-cli), muse (muse-code), or all', 'all')
+  .option('--project <directory>', 'Project scope; defaults to the nearest configured project')
+  .option('--yes', 'Apply the previewed hook changes')
   .action(contextDisableCommand);
 
 contextCommand
   .command('status')
   .description('Inspect live, static-only, unsupported, and unknown context host states')
   .option('--host <host>', 'Host ID or alias, including static-only and unsupported; all lists canonical classifications', 'all')
+  .option('--project <directory>', 'Project scope; defaults to the nearest configured project')
   .action(contextStatusCommand);
 
 contextCommand
@@ -534,26 +546,30 @@ mcpCommand
 program
   .command('export')
   .description(
-    'Aggregate linked Augx modules into native rule files for Claude Code, Cursor, Windsurf, or Copilot'
+    'Export linked Augx guidance to native instruction and skill files'
   )
   .option(
     '--target <tools>',
-    'Target tool(s): claude-code, cursor, windsurf, copilot, all (comma-separated)'
+    'Target(s): claude-code, cursor, windsurf, copilot, agents-md, agents-skills, claude-skills, all'
   )
   .option(
     '--output <path>',
     'Override output path (only valid with a single --target)'
   )
   .option('--dry-run', 'Report projected output without writing')
+  .option('--preview-content', 'Show complete planned file contents and write nothing')
   .option('--force', 'Overwrite even when drift is detected')
+  .option('--project <directory>', 'Use this project scope instead of the current directory')
   .option('--verbose', 'Print per-target write decisions')
   .action((options) => {
     exportCommand({
       target: options.target,
       output: options.output,
       dryRun: options.dryRun,
+      previewContent: options.previewContent,
       force: options.force,
       verbose: options.verbose,
+      projectRoot: options.project,
     });
   });
 

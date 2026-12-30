@@ -78,6 +78,8 @@ const qualityGatesId = 'workflows/quality-gates';
 expected.push(qualityGatesId);
 const experimentationId = 'workflows/experimentation';
 expected.push(experimentationId);
+const releaseNotesId = 'workflows/release-notes';
+expected.push(releaseNotesId);
 const knowledgeSyncId = 'workflows/knowledge-sync';
 expected.push(knowledgeSyncId);
 const localAiStackId = 'workflows/local-ai-stack';
@@ -5854,6 +5856,119 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display experimentation asset ' + asset);
+    }
+  });
+  const packagedReleaseNotes = discoverModules().find(module => module.fullName === releaseNotesId);
+  check('installed release-notes inventory, assets, search, show, validation, and safe GUI assets survive packaging', () => {
+    assert(packagedReleaseNotes, 'Packaged release-notes workflow was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedReleaseNotes.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'release-notes');
+    assert.strictEqual(manifest.displayName, 'Release Notes Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedReleaseNotes.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedReleaseNotes), manifest.guiAssets.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(packagedReleaseNotes.path), manifest.augment.characterCount);
+    assert(command(['validate', releaseNotesId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === releaseNotesId).length, 1);
+    assert(command(['list']).stdout.includes(releaseNotesId));
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedReleaseNotes.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged release-notes asset was empty: ' + asset);
+      assert(command(['show', releaseNotesId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged release-notes asset was not readable: ' + asset);
+    }
+    for (const query of [releaseNotesId, 'release notes', 'changelog', 'version policy', 'release review']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + releaseNotesId), 'Packaged release-notes search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + releaseNotesId).length - 1, 1,
+        'Packaged release-notes search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedReleaseNotes, query), 'Generic module search did not match ' + query);
+    }
+    assert(!manifest.guiAssets.includes('module.json'), 'Module metadata must not be exposed as a browsable guide');
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)), 'Every GUI asset must be declared in files');
+    const unsafeAssets = {
+      ...packagedReleaseNotes,
+      metadata: { ...packagedReleaseNotes.metadata, guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md'] }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(unsafeAssets), manifest.guiAssets.slice().sort());
+  });
+  const releaseNotesManifest = JSON.parse(fs.readFileSync(
+    path.join(packagedReleaseNotes.path, 'module.json'), 'utf8'
+  ));
+  const releaseNotesProject = path.join(consumer, 'release-notes fixture');
+  const releaseNotesConfig = path.join(releaseNotesProject, '.augment', 'extensions.json');
+  const releaseNotesHandwritten = path.join(releaseNotesProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(releaseNotesHandwritten), { recursive: true });
+  const releaseNotesProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'release-notes fixture' }
+  };
+  fs.writeFileSync(releaseNotesConfig, JSON.stringify(releaseNotesProjectState));
+  fs.writeFileSync(releaseNotesHandwritten, '# Keep this file\n');
+  let releaseNotesSelectionCount = 0;
+  let releaseNotesActionCount = 0;
+  const releaseNotesLogStart = logs.length;
+  const releaseNotesOriginalDirectory = process.cwd();
+  try {
+    process.chdir(releaseNotesProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'release notes' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: releaseNotesId },
+      ...releaseNotesManifest.guiAssets.map(asset => ({ asset })),
+      { asset: 'back' },
+      { action: 'link-workflows' }, { selectedModules: [releaseNotesId, tokenBudgetId] }, { confirm: false },
+      { action: 'link-workflows' }, { selectedModules: [releaseNotesId, tokenBudgetId] }, { confirm: true },
+      { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
+      { action: 'exit' }
+    ], questions => {
+      const actionQuestion = questions.find(question => question.name === 'action');
+      if (actionQuestion) {
+        releaseNotesActionCount += 1;
+        const expectedLinkedState = [false, false, false, true, false][releaseNotesActionCount - 1];
+        assert.notStrictEqual(expectedLinkedState, undefined, 'Packaged release-notes GUI requested an unexpected extra menu action');
+        const state = JSON.parse(fs.readFileSync(releaseNotesConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === releaseNotesId),
+          expectedLinkedState,
+          'Packaged release-notes GUI did not preserve the expected state after cancel, link, or unlink'
+        );
+      }
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === releaseNotesId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of releaseNotesManifest.guiAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        releaseNotesSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === releaseNotesId));
+      }
+    });
+  } finally {
+    process.chdir(releaseNotesOriginalDirectory);
+  }
+  check('installed release-notes GUI searches, browses every asset, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(releaseNotesLogStart).join('\n');
+    assert.strictEqual(releaseNotesSelectionCount, 3);
+    assert.strictEqual(releaseNotesActionCount, 5);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(releaseNotesConfig, 'utf8')), releaseNotesProjectState);
+    assert.strictEqual(fs.readFileSync(releaseNotesHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + releaseNotesId));
+    assert(output.includes('Purpose: ' + packagedReleaseNotes.metadata.description));
+    for (const asset of releaseNotesManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedReleaseNotes.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display release-notes asset ' + asset);
     }
   });
   const packagedKnowledgeSync = discoverModules().find(module => module.fullName === knowledgeSyncId);

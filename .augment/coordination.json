@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-29T23:23:36.621Z",
+  "lastUpdated": "2026-12-30T04:05:08.690Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -5048,6 +5048,33 @@
         ".augment/coordination.json",
         "openspec/changes/archive/2026-12-29-add-experimentation-workflow/**",
         "openspec/specs/workflows/experimentation/spec.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/release-notes": {
+      "path": "openspec/specs/workflows/release-notes/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-wg9x"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/release-notes/**",
+        "tests/release-notes-module.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".gitattributes",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json",
+        "openspec/changes/archive/2026-12-29-add-release-notes-workflow/**",
+        "openspec/specs/workflows/release-notes/spec.md"
       ],
       "dependencies": []
     }
@@ -13305,6 +13332,47 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-wg9x": {
+      "title": "Add release-notes workflow module",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/release-notes"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/workflows/release-notes/README.md",
+        "augment-extensions/workflows/release-notes/examples/README.md",
+        "augment-extensions/workflows/release-notes/examples/blocked-release-draft.md",
+        "augment-extensions/workflows/release-notes/examples/successful-release-review.md",
+        "augment-extensions/workflows/release-notes/module.json",
+        "augment-extensions/workflows/release-notes/rules/00-index.md",
+        "augment-extensions/workflows/release-notes/rules/01-evidence-and-scope.md",
+        "augment-extensions/workflows/release-notes/rules/02-version-policy.md",
+        "augment-extensions/workflows/release-notes/rules/03-drafting-and-human-review.md",
+        "augment-extensions/workflows/release-notes/rules/04-changelog-and-export-artifacts.md",
+        "cli/MODULES.md",
+        "modules.md",
+        "openspec/changes/archive/2026-12-29-add-release-notes-workflow/.openspec.yaml",
+        "openspec/changes/archive/2026-12-29-add-release-notes-workflow/README.md",
+        "openspec/changes/archive/2026-12-29-add-release-notes-workflow/design.md",
+        "openspec/changes/archive/2026-12-29-add-release-notes-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-29-add-release-notes-workflow/specs/workflows/release-notes/spec.md",
+        "openspec/changes/archive/2026-12-29-add-release-notes-workflow/tasks.md",
+        "openspec/specs/workflows/release-notes/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/release-notes-module.test.ts"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -15600,7 +15668,8 @@
         "bd-yyjw",
         "bd-s48b",
         "bd-3ghi",
-        "bd-1g5h"
+        "bd-1g5h",
+        "bd-wg9x"
       ],
       "governedBy": [
         "terminal-manager",
@@ -15649,11 +15718,13 @@
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
         "workflows/ai-content-pipeline",
-        "workflows/experimentation"
+        "workflows/experimentation",
+        "workflows/release-notes"
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     },
     "tests/decision-bridge.test.ts": {
@@ -16764,7 +16835,8 @@
         "bd-yyjw",
         "bd-s48b",
         "bd-3ghi",
-        "bd-1g5h"
+        "bd-1g5h",
+        "bd-wg9x"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16865,7 +16937,8 @@
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
         "workflows/ai-content-pipeline",
-        "workflows/experimentation"
+        "workflows/experimentation",
+        "workflows/release-notes"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -17591,7 +17664,8 @@
         "bd-yyjw",
         "bd-s48b",
         "bd-3ghi",
-        "bd-1g5h"
+        "bd-1g5h",
+        "bd-wg9x"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17684,7 +17758,8 @@
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
         "workflows/ai-content-pipeline",
-        "workflows/experimentation"
+        "workflows/experimentation",
+        "workflows/release-notes"
       ],
       "rulesApplied": [
         "coordination-system.md"
@@ -17778,7 +17853,8 @@
         "bd-yyjw",
         "bd-s48b",
         "bd-3ghi",
-        "bd-1g5h"
+        "bd-1g5h",
+        "bd-wg9x"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -17827,12 +17903,14 @@
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
         "workflows/ai-content-pipeline",
-        "workflows/experimentation"
+        "workflows/experimentation",
+        "workflows/release-notes"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/visual-design/metadata.json": {
@@ -18645,7 +18723,8 @@
         "bd-yyjw",
         "bd-s48b",
         "bd-3ghi",
-        "bd-1g5h"
+        "bd-1g5h",
+        "bd-wg9x"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18700,12 +18779,14 @@
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
         "workflows/ai-content-pipeline",
-        "workflows/experimentation"
+        "workflows/experimentation",
+        "workflows/release-notes"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     },
     "cli/MODULES.md": {
@@ -18792,7 +18873,8 @@
         "bd-yyjw",
         "bd-s48b",
         "bd-3ghi",
-        "bd-1g5h"
+        "bd-1g5h",
+        "bd-wg9x"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -18845,12 +18927,14 @@
         "coding-standards/react-native-testing-library",
         "workflows/openspec",
         "workflows/ai-content-pipeline",
-        "workflows/experimentation"
+        "workflows/experimentation",
+        "workflows/release-notes"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/workflows/agent-engineering/examples/contracts.cjs": {
@@ -19371,7 +19455,8 @@
         "bd-ohys",
         "bd-h24r",
         "bd-syz2",
-        "bd-n3pa"
+        "bd-n3pa",
+        "bd-wg9x"
       ],
       "governedBy": [
         "terminal-manager",
@@ -19408,9 +19493,14 @@
         "add-rails-coding-standards",
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
-        "workflows/ai-content-pipeline"
+        "workflows/ai-content-pipeline",
+        "workflows/release-notes"
       ],
-      "rulesApplied": []
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
     },
     "cli/src/commands/skill.ts": {
       "createdBy": "bd-9sta",
@@ -44203,6 +44293,250 @@
       "rulesApplied": [
         "no-em-dash.md",
         "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/release-notes/README.md": {
+      "createdBy": "bd-wg9x",
+      "modifiedBy": [
+        "bd-wg9x"
+      ],
+      "governedBy": [
+        "workflows/release-notes"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/release-notes/examples/README.md": {
+      "createdBy": "bd-wg9x",
+      "modifiedBy": [
+        "bd-wg9x"
+      ],
+      "governedBy": [
+        "workflows/release-notes"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/release-notes/examples/blocked-release-draft.md": {
+      "createdBy": "bd-wg9x",
+      "modifiedBy": [
+        "bd-wg9x"
+      ],
+      "governedBy": [
+        "workflows/release-notes"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/release-notes/examples/successful-release-review.md": {
+      "createdBy": "bd-wg9x",
+      "modifiedBy": [
+        "bd-wg9x"
+      ],
+      "governedBy": [
+        "workflows/release-notes"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/release-notes/module.json": {
+      "createdBy": "bd-wg9x",
+      "modifiedBy": [
+        "bd-wg9x"
+      ],
+      "governedBy": [
+        "workflows/release-notes"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/release-notes/rules/00-index.md": {
+      "createdBy": "bd-wg9x",
+      "modifiedBy": [
+        "bd-wg9x"
+      ],
+      "governedBy": [
+        "workflows/release-notes"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/release-notes/rules/01-evidence-and-scope.md": {
+      "createdBy": "bd-wg9x",
+      "modifiedBy": [
+        "bd-wg9x"
+      ],
+      "governedBy": [
+        "workflows/release-notes"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/release-notes/rules/02-version-policy.md": {
+      "createdBy": "bd-wg9x",
+      "modifiedBy": [
+        "bd-wg9x"
+      ],
+      "governedBy": [
+        "workflows/release-notes"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/release-notes/rules/03-drafting-and-human-review.md": {
+      "createdBy": "bd-wg9x",
+      "modifiedBy": [
+        "bd-wg9x"
+      ],
+      "governedBy": [
+        "workflows/release-notes"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/release-notes/rules/04-changelog-and-export-artifacts.md": {
+      "createdBy": "bd-wg9x",
+      "modifiedBy": [
+        "bd-wg9x"
+      ],
+      "governedBy": [
+        "workflows/release-notes"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-29-add-release-notes-workflow/.openspec.yaml": {
+      "createdBy": "bd-wg9x",
+      "modifiedBy": [
+        "bd-wg9x"
+      ],
+      "governedBy": [
+        "workflows/release-notes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-29-add-release-notes-workflow/README.md": {
+      "createdBy": "bd-wg9x",
+      "modifiedBy": [
+        "bd-wg9x"
+      ],
+      "governedBy": [
+        "workflows/release-notes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-29-add-release-notes-workflow/design.md": {
+      "createdBy": "bd-wg9x",
+      "modifiedBy": [
+        "bd-wg9x"
+      ],
+      "governedBy": [
+        "workflows/release-notes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-29-add-release-notes-workflow/proposal.md": {
+      "createdBy": "bd-wg9x",
+      "modifiedBy": [
+        "bd-wg9x"
+      ],
+      "governedBy": [
+        "workflows/release-notes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-29-add-release-notes-workflow/specs/workflows/release-notes/spec.md": {
+      "createdBy": "bd-wg9x",
+      "modifiedBy": [
+        "bd-wg9x"
+      ],
+      "governedBy": [
+        "workflows/release-notes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-29-add-release-notes-workflow/tasks.md": {
+      "createdBy": "bd-wg9x",
+      "modifiedBy": [
+        "bd-wg9x"
+      ],
+      "governedBy": [
+        "workflows/release-notes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/release-notes/spec.md": {
+      "createdBy": "bd-wg9x",
+      "modifiedBy": [
+        "bd-wg9x"
+      ],
+      "governedBy": [
+        "workflows/release-notes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "tests/release-notes-module.test.ts": {
+      "createdBy": "bd-wg9x",
+      "modifiedBy": [
+        "bd-wg9x"
+      ],
+      "governedBy": [
+        "workflows/release-notes"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     }
   }

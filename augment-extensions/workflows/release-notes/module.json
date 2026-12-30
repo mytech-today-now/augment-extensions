@@ -1,0 +1,60 @@
+{
+  "name": "release-notes",
+  "version": "1.0.0",
+  "displayName": "Release Notes Workflow",
+  "description": "Project-agnostic guidance for evidence-based release notes, local version policy, human review, changelog consistency, and configured export artifacts.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "release notes",
+    "release-notes",
+    "release notes workflow",
+    "changelog",
+    "change log",
+    "release summary",
+    "change summary",
+    "release evidence",
+    "release review",
+    "semver rationale",
+    "version policy",
+    "artifact provenance",
+    "augx export"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 25193,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link static guidance with: augx link workflows/release-notes",
+      "Read the rule index, then apply the rules that match the verified candidate and project policy."
+    ]
+  },
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/blocked-release-draft.md",
+    "examples/successful-release-review.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-evidence-and-scope.md",
+    "rules/02-version-policy.md",
+    "rules/03-drafting-and-human-review.md",
+    "rules/04-changelog-and-export-artifacts.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/blocked-release-draft.md",
+    "examples/successful-release-review.md",
+    "rules/00-index.md",
+    "rules/01-evidence-and-scope.md",
+    "rules/02-version-policy.md",
+    "rules/03-drafting-and-human-review.md",
+    "rules/04-changelog-and-export-artifacts.md"
+  ]
+}

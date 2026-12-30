@@ -1974,6 +1974,23 @@ augx link workflows/prompt-engineering
 augx link workflows/quality-gates
 ```
 
+### Release Notes Workflow
+- **Module**: `workflows/release-notes`
+- **Version**: 1.0.0
+- **Character Count**: ~25,193
+- **Description**: Project-agnostic guidance for evidence-based release notes, local version policy, human review, changelog consistency, and configured export artifacts.
+- **Contents**:
+  - 00 index
+  - 01 evidence and scope
+  - 02 version policy
+  - 03 drafting and human review
+  - 04 changelog and export artifacts
+
+**Usage**:
+```bash
+augx link workflows/release-notes
+```
+
 ### Release Pipeline Workflow
 - **Module**: `workflows/release-pipeline`
 - **Version**: 1.0.0
@@ -2180,10 +2197,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 121
+- **Total Modules**: 122
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 20
+- **Workflows**: 21
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~6,801,660
+- **Total Character Count**: ~6,826,853

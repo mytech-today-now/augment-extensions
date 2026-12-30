@@ -1851,6 +1851,21 @@ augx link workflows/release-pipeline
 augx show workflows/release-pipeline README.md
 ```
 
+### Release Notes Workflow
+- **Module**: `workflows/release-notes`
+- **Version**: 1.0.0
+- **Character Count**: 25,193
+- **Description**: Project-agnostic guidance for evidence-based release-note drafts, local version policy, human review, changelog consistency, and configured export artifacts.
+- **Contents**: Four focused rules, an examples index, and fictional examples for a successful review and a blocked draft.
+- **Boundaries**: Static guidance only. It does not generate releases, change versions, replace exports, create tags, publish, or deploy.
+
+**Usage**:
+```bash
+augx search "release notes"
+augx show workflows/release-notes README.md
+augx link workflows/release-notes
+```
+
 ### Security Review Workflow
 - **Module**: `workflows/security-review`
 - **Version**: 1.0.0

@@ -1775,6 +1775,26 @@ augx link workflows/ai-content-pipeline
 augx link workflows/beads
 ```
 
+### Code Review Workflow
+- **Module**: `workflows/code-review`
+- **Version**: 1.0.0
+- **Character Count**: ~20,566
+- **Description**: Project-agnostic guidance for evidence-based AI-assisted and human code review against repository requirements and applicable rules.
+- **Contents**:
+  - 00 index
+  - 01 scope and preparation
+  - 02 applicable rules
+  - 03 safe ai review
+  - 04 risk based review
+  - 05 findings and evidence
+  - 06 human validation
+  - 07 follow up and freshness
+
+**Usage**:
+```bash
+augx link workflows/code-review
+```
+
 ### AI Workload Cost Control Workflow
 - **Module**: `workflows/cost-control`
 - **Version**: 1.0.0
@@ -2197,10 +2217,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 122
+- **Total Modules**: 123
 - **Coding Standards**: 57
 - **Domain Rules**: 34
-- **Workflows**: 21
+- **Workflows**: 22
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~6,826,853
+- **Total Character Count**: ~6,847,419

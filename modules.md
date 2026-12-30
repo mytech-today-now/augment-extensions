@@ -1653,6 +1653,21 @@ augx show workflows/cost-control README.md
 augx link workflows/cost-control
 ```
 
+### Code Review Workflow
+- **Module**: `workflows/code-review`
+- **Version**: 1.0.0
+- **Character Count**: 20,566
+- **Description**: Project-agnostic guidance for evidence-based AI-assisted and human code review against repository requirements and applicable rules.
+- **Contents**: Seven sequenced rules for scope, applicable rules, safe AI review, risk, findings, human validation, and current evidence, plus one synthetic review record.
+- **Boundaries**: Static guidance only. It does not run reviews, execute checks, approve changes, block commits, or verify fixes.
+
+**Usage**:
+```bash
+augx search "code review"
+augx show workflows/code-review README.md
+augx link workflows/code-review
+```
+
 
 ### Agent Engineering Workflow
 - **Module**: `workflows/agent-engineering`

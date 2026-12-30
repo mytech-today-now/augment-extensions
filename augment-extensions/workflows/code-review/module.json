@@ -1,0 +1,60 @@
+{
+  "name": "code-review",
+  "version": "1.0.0",
+  "displayName": "Code Review Workflow",
+  "description": "Project-agnostic guidance for evidence-based AI-assisted and human code review against repository requirements and applicable rules.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 20566,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/code-review.",
+      "Read the README and the numbered rules that apply to the change.",
+      "Follow the consuming repository's requirements, review policies, rule precedence, data handling, and approval authority."
+    ]
+  },
+  "tags": [
+    "code review",
+    "code-review",
+    "AI code review",
+    "human code review",
+    "evidence-based review",
+    "review findings",
+    "review checklist",
+    "rule compliance",
+    "AI-assisted review",
+    "review evidence"
+  ],
+  "files": [
+    "README.md",
+    "examples/synthetic-review-record.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-scope-and-preparation.md",
+    "rules/02-applicable-rules.md",
+    "rules/03-safe-ai-review.md",
+    "rules/04-risk-based-review.md",
+    "rules/05-findings-and-evidence.md",
+    "rules/06-human-validation.md",
+    "rules/07-follow-up-and-freshness.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/synthetic-review-record.md",
+    "rules/00-index.md",
+    "rules/01-scope-and-preparation.md",
+    "rules/02-applicable-rules.md",
+    "rules/03-safe-ai-review.md",
+    "rules/04-risk-based-review.md",
+    "rules/05-findings-and-evidence.md",
+    "rules/06-human-validation.md",
+    "rules/07-follow-up-and-freshness.md"
+  ]
+}

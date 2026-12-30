@@ -76,6 +76,8 @@ const agentSelfCritiqueId = 'workflows/agent-self-critique';
 expected.push(agentSelfCritiqueId);
 const qualityGatesId = 'workflows/quality-gates';
 expected.push(qualityGatesId);
+const codeReviewId = 'workflows/code-review';
+expected.push(codeReviewId);
 const experimentationId = 'workflows/experimentation';
 expected.push(experimentationId);
 const releaseNotesId = 'workflows/release-notes';
@@ -5753,6 +5755,111 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display quality-gates asset ' + asset);
+    }
+  });
+  const packagedCodeReview = discoverModules().find(module => module.fullName === codeReviewId);
+  check('installed code-review inventory, assets, searches, show, and validation survive packaging', () => {
+    assert(packagedCodeReview, 'Packaged code-review workflow was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedCodeReview.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'code-review');
+    assert.strictEqual(manifest.displayName, 'Code Review Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedCodeReview.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedCodeReview), manifest.guiAssets.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(packagedCodeReview.path), manifest.augment.characterCount);
+    assert(command(['validate', codeReviewId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === codeReviewId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedCodeReview.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged code-review asset was empty: ' + asset);
+      assert(command(['show', codeReviewId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged code-review asset was not readable: ' + asset);
+    }
+    for (const query of [codeReviewId, 'code review', 'AI code review', 'human code review', 'review findings']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + codeReviewId), 'Packaged code-review search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + codeReviewId).length - 1, 1,
+        'Packaged code-review search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedCodeReview, query), 'Generic module search did not match ' + query);
+    }
+    assert(!command(['search', 'synthetic-unlisted-owner-filter-example']).stdout.includes('Module: ' + codeReviewId),
+      'Unsupported search unexpectedly returned the code-review module');
+    assert(!manifest.guiAssets.includes('module.json'), 'Manifest must not be exposed as a browsable guide');
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)), 'Every GUI asset must be declared in files');
+    const unsafeAssets = {
+      ...packagedCodeReview,
+      metadata: { ...packagedCodeReview.metadata, guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md'] }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(unsafeAssets), manifest.guiAssets.slice().sort());
+  });
+  const codeReviewManifest = JSON.parse(fs.readFileSync(
+    path.join(packagedCodeReview.path, 'module.json'), 'utf8'
+  ));
+  const codeReviewProject = path.join(consumer, 'code-review fixture');
+  const codeReviewConfig = path.join(codeReviewProject, '.augment', 'extensions.json');
+  const codeReviewHandwritten = path.join(codeReviewProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(codeReviewHandwritten), { recursive: true });
+  const codeReviewProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'code-review fixture' }
+  };
+  fs.writeFileSync(codeReviewConfig, JSON.stringify(codeReviewProjectState));
+  fs.writeFileSync(codeReviewHandwritten, '# Keep this file\n');
+  let codeReviewSelectionCount = 0;
+  const codeReviewLogStart = logs.length;
+  const codeReviewOriginalDirectory = process.cwd();
+  try {
+    process.chdir(codeReviewProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'code review' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: codeReviewId },
+      ...codeReviewManifest.guiAssets.map(asset => ({ asset })),
+      { asset: 'back' },
+      { action: 'link-workflows' }, { selectedModules: [codeReviewId, tokenBudgetId] }, { confirm: false },
+      { action: 'link-workflows' }, { selectedModules: [codeReviewId, tokenBudgetId] }, { confirm: true },
+      { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
+      { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === codeReviewId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of codeReviewManifest.guiAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        codeReviewSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === codeReviewId));
+        const state = JSON.parse(fs.readFileSync(codeReviewConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === codeReviewId),
+          codeReviewSelectionCount === 3
+        );
+      }
+    });
+  } finally {
+    process.chdir(codeReviewOriginalDirectory);
+  }
+  check('installed code-review GUI searches, browses every asset, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(codeReviewLogStart).join('\n');
+    assert.strictEqual(codeReviewSelectionCount, 3);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(codeReviewConfig, 'utf8')), codeReviewProjectState);
+    assert.strictEqual(fs.readFileSync(codeReviewHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + codeReviewId));
+    assert(output.includes('Purpose: ' + packagedCodeReview.metadata.description));
+    for (const asset of codeReviewManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedCodeReview.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display code-review asset ' + asset);
     }
   });
   const packagedExperimentation = discoverModules().find(module => module.fullName === experimentationId);

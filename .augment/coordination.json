@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-30T04:05:08.690Z",
+  "lastUpdated": "2026-12-30T05:45:53.348Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -5075,6 +5075,32 @@
         ".augment/coordination.json",
         "openspec/changes/archive/2026-12-29-add-release-notes-workflow/**",
         "openspec/specs/workflows/release-notes/spec.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/code-review": {
+      "path": "openspec/specs/workflows/code-review/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-u4vw"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/code-review/**",
+        "tests/gui-integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json",
+        "openspec/changes/archive/2026-12-29-add-code-review-workflow/**",
+        "openspec/specs/workflows/code-review/spec.md"
       ],
       "dependencies": []
     }
@@ -13373,6 +13399,47 @@
         "tests/release-notes-module.test.ts"
       ],
       "dependencies": []
+    },
+    "bd-u4vw": {
+      "title": "Implement code review workflow module",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/code-review"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/workflows/code-review/README.md",
+        "augment-extensions/workflows/code-review/examples/synthetic-review-record.md",
+        "augment-extensions/workflows/code-review/module.json",
+        "augment-extensions/workflows/code-review/rules/00-index.md",
+        "augment-extensions/workflows/code-review/rules/01-scope-and-preparation.md",
+        "augment-extensions/workflows/code-review/rules/02-applicable-rules.md",
+        "augment-extensions/workflows/code-review/rules/03-safe-ai-review.md",
+        "augment-extensions/workflows/code-review/rules/04-risk-based-review.md",
+        "augment-extensions/workflows/code-review/rules/05-findings-and-evidence.md",
+        "augment-extensions/workflows/code-review/rules/06-human-validation.md",
+        "augment-extensions/workflows/code-review/rules/07-follow-up-and-freshness.md",
+        "cli/MODULES.md",
+        "modules.md",
+        "openspec/changes/archive/2026-12-29-add-code-review-workflow/.openspec.yaml",
+        "openspec/changes/archive/2026-12-29-add-code-review-workflow/README.md",
+        "openspec/changes/archive/2026-12-29-add-code-review-workflow/design.md",
+        "openspec/changes/archive/2026-12-29-add-code-review-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-29-add-code-review-workflow/specs/workflows/code-review/spec.md",
+        "openspec/changes/archive/2026-12-29-add-code-review-workflow/tasks.md",
+        "openspec/specs/workflows/code-review/spec.md",
+        "scripts/verify-gui-package.cjs",
+        "tests/gui-integration.test.ts"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -15669,7 +15736,8 @@
         "bd-s48b",
         "bd-3ghi",
         "bd-1g5h",
-        "bd-wg9x"
+        "bd-wg9x",
+        "bd-u4vw"
       ],
       "governedBy": [
         "terminal-manager",
@@ -15719,12 +15787,15 @@
         "workflows/openspec",
         "workflows/ai-content-pipeline",
         "workflows/experimentation",
-        "workflows/release-notes"
+        "workflows/release-notes",
+        "workflows/code-review"
       ],
       "rulesApplied": [
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "character-count-management.md"
       ]
     },
     "tests/decision-bridge.test.ts": {
@@ -15761,10 +15832,12 @@
       "modifiedBy": [
         "bd-lluw",
         "bd-m83j",
-        "bd-yyjw"
+        "bd-yyjw",
+        "bd-u4vw"
       ],
       "governedBy": [
-        "terminal-manager"
+        "terminal-manager",
+        "workflows/code-review"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -16836,7 +16909,8 @@
         "bd-s48b",
         "bd-3ghi",
         "bd-1g5h",
-        "bd-wg9x"
+        "bd-wg9x",
+        "bd-u4vw"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -16938,11 +17012,14 @@
         "workflows/openspec",
         "workflows/ai-content-pipeline",
         "workflows/experimentation",
-        "workflows/release-notes"
+        "workflows/release-notes",
+        "workflows/code-review"
       ],
       "rulesApplied": [
         "character-count-management.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "no-em-dash.md"
       ]
     },
     "augment-extensions/coding-standards/powershell/module.json": {
@@ -17665,7 +17742,8 @@
         "bd-s48b",
         "bd-3ghi",
         "bd-1g5h",
-        "bd-wg9x"
+        "bd-wg9x",
+        "bd-u4vw"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -17759,10 +17837,14 @@
         "workflows/openspec",
         "workflows/ai-content-pipeline",
         "workflows/experimentation",
-        "workflows/release-notes"
+        "workflows/release-notes",
+        "workflows/code-review"
       ],
       "rulesApplied": [
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md"
       ],
       "createdBy": "bd-gvb6"
     },
@@ -17854,7 +17936,8 @@
         "bd-s48b",
         "bd-3ghi",
         "bd-1g5h",
-        "bd-wg9x"
+        "bd-wg9x",
+        "bd-u4vw"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -17904,13 +17987,16 @@
         "workflows/openspec",
         "workflows/ai-content-pipeline",
         "workflows/experimentation",
-        "workflows/release-notes"
+        "workflows/release-notes",
+        "workflows/code-review"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "character-count-management.md"
       ]
     },
     "augment-extensions/visual-design/metadata.json": {
@@ -18724,7 +18810,8 @@
         "bd-s48b",
         "bd-3ghi",
         "bd-1g5h",
-        "bd-wg9x"
+        "bd-wg9x",
+        "bd-u4vw"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -18780,13 +18867,16 @@
         "workflows/openspec",
         "workflows/ai-content-pipeline",
         "workflows/experimentation",
-        "workflows/release-notes"
+        "workflows/release-notes",
+        "workflows/code-review"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "character-count-management.md"
       ]
     },
     "cli/MODULES.md": {
@@ -18874,7 +18964,8 @@
         "bd-s48b",
         "bd-3ghi",
         "bd-1g5h",
-        "bd-wg9x"
+        "bd-wg9x",
+        "bd-u4vw"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -18928,13 +19019,16 @@
         "workflows/openspec",
         "workflows/ai-content-pipeline",
         "workflows/experimentation",
-        "workflows/release-notes"
+        "workflows/release-notes",
+        "workflows/code-review"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md",
+        "character-count-management.md"
       ]
     },
     "augment-extensions/workflows/agent-engineering/examples/contracts.cjs": {
@@ -44535,6 +44629,240 @@
         "workflows/release-notes"
       ],
       "rulesApplied": [
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/code-review/README.md": {
+      "createdBy": "bd-u4vw",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/code-review/examples/synthetic-review-record.md": {
+      "createdBy": "bd-u4vw",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/code-review/module.json": {
+      "createdBy": "bd-u4vw",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/code-review/rules/00-index.md": {
+      "createdBy": "bd-u4vw",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/code-review/rules/01-scope-and-preparation.md": {
+      "createdBy": "bd-u4vw",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/code-review/rules/02-applicable-rules.md": {
+      "createdBy": "bd-u4vw",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/code-review/rules/03-safe-ai-review.md": {
+      "createdBy": "bd-u4vw",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/code-review/rules/04-risk-based-review.md": {
+      "createdBy": "bd-u4vw",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/code-review/rules/05-findings-and-evidence.md": {
+      "createdBy": "bd-u4vw",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/code-review/rules/06-human-validation.md": {
+      "createdBy": "bd-u4vw",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/code-review/rules/07-follow-up-and-freshness.md": {
+      "createdBy": "bd-u4vw",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-29-add-code-review-workflow/.openspec.yaml": {
+      "createdBy": "bd-u4vw",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-29-add-code-review-workflow/README.md": {
+      "createdBy": "bd-u4vw",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-29-add-code-review-workflow/design.md": {
+      "createdBy": "bd-u4vw",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-29-add-code-review-workflow/proposal.md": {
+      "createdBy": "bd-u4vw",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-29-add-code-review-workflow/specs/workflows/code-review/spec.md": {
+      "createdBy": "bd-u4vw",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-29-add-code-review-workflow/tasks.md": {
+      "createdBy": "bd-u4vw",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/code-review/spec.md": {
+      "createdBy": "bd-u4vw",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/code-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
         "no-em-dash.md",
         "coordination-system.md"
       ]

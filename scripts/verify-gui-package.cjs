@@ -54,7 +54,8 @@ const haskellId = 'coding-standards/haskell';
 const tensorflowId = 'coding-standards/tensorflow';
 const matlabId = 'coding-standards/matlab';
 const dataProtectionId = 'coding-standards/data-protection';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, appiumId, aiDevelopmentId, dockerId, elasticsearchId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, supabaseId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, railsId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId, dataProtectionId];
+const privacyEngineeringId = 'domain-rules/data-protection';
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, appiumId, aiDevelopmentId, dockerId, elasticsearchId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, supabaseId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, railsId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId, dataProtectionId, privacyEngineeringId];
 const openSpecId = 'workflows/openspec';
 expected.push(openSpecId);
 const tokenBudgetId = 'workflows/token-budget';
@@ -1142,6 +1143,33 @@ async function verify(consumer, packageRoot) {
         assert(absoluteAsset.startsWith(modulePrefix), `Installed GUI asset escapes ${installedModule.fullName}: ${asset}`);
         assert(fs.statSync(absoluteAsset).isFile(), `Missing installed GUI asset for ${installedModule.fullName}: ${asset}`);
       }
+    }
+  });
+  check('installed privacy engineering module metadata, CLI, and all declared assets survive packaging', () => {
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    const module = discoverModules().find(candidate => candidate.fullName === privacyEngineeringId);
+    assert(module, 'Packaged privacy engineering module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(module.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(module.path, 'metadata.json'), 'utf8'));
+    const actualFiles = listModuleFiles(module.path).sort();
+    assert.deepStrictEqual(manifest.files.slice().sort(), actualFiles, 'Packaged privacy module inventory differs from its files');
+    assert.deepStrictEqual(metadata.guiAssets, manifest.guiAssets);
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(module.path), manifest.augment.characterCount);
+    assert(!manifest.guiAssets.includes('module.json'), 'Privacy module manifest must not be browsable guidance');
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)), 'Privacy GUI assets must be declared in files');
+    assert.deepStrictEqual(getGuiModuleAssets(module), manifest.guiAssets.slice().sort());
+
+    const listed = JSON.parse(command(['list', '--json']).stdout);
+    assert.strictEqual(listed.filter(item => item.name === privacyEngineeringId).length, 1);
+    assert(listed.some(item => item.name === dataProtectionId), 'Coding standards counterpart must remain available');
+    assert(command(['search', privacyEngineeringId]).stdout.includes(privacyEngineeringId));
+    assert(command(['search', 'privacy by design']).stdout.includes(privacyEngineeringId));
+    assert(command(['validate', privacyEngineeringId]).stdout.includes('Character count matches declaration'));
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(module.path, asset), 'utf8').trim();
+      const shown = command(['show', privacyEngineeringId, asset, '--format', 'text']);
+      assert(shown.stdout.includes(content.slice(0, 80)), `Installed CLI could not show privacy asset ${asset}`);
     }
   });
   const jestId = 'coding-standards/jest';

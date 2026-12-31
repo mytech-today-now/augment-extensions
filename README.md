@@ -33,8 +33,8 @@ Four categories cover language and framework standards, domain guidance, repeata
 | Category | Modules | Description |
 | --- | ---: | --- |
 | [Coding standards](#coding-standards) | 58 | Practical guidance for languages, frameworks, platforms, and development tools. |
-| [Domain rules and visual design](#domain-rules) | 34 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms. |
-| [Workflows](#workflows) | 27 | Step-by-step processes and integrations for recurring development and team tasks. |
+| [Domain rules and visual design](#domain-rules) | 35 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms. |
+| [Workflows](#workflows) | 28 | Step-by-step processes and integrations for recurring development and team tasks. |
 | [Examples](#examples) | 7 | Reusable project examples that show how patterns and integrations can fit together. |
 
 Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a plain-text list.
@@ -763,7 +763,7 @@ A module is a directory under `augment-extensions/` with a `module.json` manifes
 Four module categories exist:
 
 - **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Appium, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Data Protection, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, React Native Testing Library, Ruby, Rust, MATLAB, Scala, Spring Framework and Spring Boot, SQL, Swift, TensorFlow, Terraform, TypeScript, Vue.
-- **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), Docker, Kubernetes, MCP, PostgreSQL, Redis, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
+- **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Data Protection and Privacy Engineering, Design (color), Docker, Kubernetes, MCP, PostgreSQL, Redis, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
 - **workflows** - process integration for spec-driven development, task tracking, incident response, code review, release notes, multi-tool distribution, local AI tooling, knowledge management, documentation authoring, observability, cost monitoring, experimentation, quality gates, and human decision gates. Currently shipped: adr-support, agent-engineering, agent-memory, agent-self-critique, ai-content-pipeline, beads, code-review, cost-control, cross-platform, database, decision-layer, documentation, experimentation, human-in-the-loop, incident-response, knowledge-sync, local-ai-stack, observability, openspec, prompt-engineering, quality-gates, release-notes, release-pipeline, security-review, token-budget, tool-calling, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: agent-harness, agent-loop-demo, design-patterns, gutenberg-block-plugin, mcp-server, rest-api-plugin, woocommerce-extension.
 
@@ -1769,7 +1769,7 @@ For faster iteration, run the relevant Vitest subset with `npm run test:unit` or
 
 ## Module Catalog
 
-This inventory covers all 127 module manifests maintained in this repository: 58 coding standards, 34 domain rules, 28 workflow modules, and 7 example modules. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
+This inventory covers all 128 module manifests maintained in this repository: 58 coding standards, 35 domain rules, 28 workflow modules, and 7 example modules. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
 
 <a id="coding-standards"></a>
 ### Coding Standards (58)
@@ -1834,11 +1834,12 @@ This inventory covers all 127 module manifests maintained in this repository: 58
 - [Vue Coding Standards](augment-extensions/coding-standards/vue/README.md) (<code>coding-standards/vue</code>): Project-agnostic Vue framework guidance for SFCs, state tracking, component contracts, accessibility, security, rendering, and testing. Rule topics: Project baselines and SFC boundaries; Component contracts; Reactivity and lifecycle; State, routing, and async flows; Accessibility and interaction; Security boundaries; Performance, SSR, and hydration; Testing and maintenance.
 
 <a id="domain-rules"></a>
-### Domain Rules and Visual Design (34)
+### Domain Rules and Visual Design (35)
 
 - [AI Development](augment-extensions/domain-rules/ai-development/README.md) (<code>domain-rules/ai-development</code>): Cross-language RAG and Hugging Face model guidance for embeddings, tuning, inference, evaluation, and safe AI systems. Rule topics: Data Loading and Chunking; Embeddings and Indexes; Retrieval, Prompting, and Grounded Generation; Hugging Face Ecosystem; Fine-Tuning and Adaptation; Inference, Serving, and Evaluation; Security, Privacy, and Reliability; Project Organization, Testing, and Observability.
 - [API Design Guidelines](augment-extensions/domain-rules/api-design/README.md) (<code>domain-rules/api-design</code>): Comprehensive API design guidelines including REST, GraphQL, versioning, and best practices. Rule topics: API Authentication & Authorization; API Documentation; API Error Handling; GraphQL API Design; RESTful API Design; API Versioning.
 - [Database Design Guidelines](augment-extensions/domain-rules/database/README.md) (<code>domain-rules/database</code>): Comprehensive database design guidelines including schema design, normalization, indexing, and best practices. Rule topics: Flat Database Guidelines; NoSQL Databases; NoSQL Document Stores; NoSQL Graph Databases; NoSQL Key-Value Stores; Database Performance Optimization; Relational Databases; Relational Database Indexing; Relational Query Optimization; Relational Schema Design; Relational Transactions; Database Security Standards; Universal Database Best Practices; Vector Databases; Vector Embeddings; Vector Indexing.
+- [Privacy Engineering and Data Protection](augment-extensions/domain-rules/data-protection/README.md) (<code>domain-rules/data-protection</code>): Project-agnostic privacy engineering and data-governance guidance for purpose, data flows, minimization, personal-data handling, retention, third-party and cross-border review, rights workflows, breach readiness, and evidence. Rule topics: Purpose, Ownership, and Privacy by Design; Data Inventory, Purpose, and Minimization; Classification, Identifiability, and Access; Retention and Defensible Deletion; Sharing, Transfers, and Data-Subject Requests; Breach Readiness and Coordination; Governance, Evidence, and Periodic Review.
 - [Catppuccin Latte Theme](augment-extensions/domain-rules/design/color/themes/catppuccin-latte/README.md) (<code>domain-rules/design/color/themes/catppuccin-latte</code>): Soothing light theme with pastel colors (Latte variant).
 - [Catppuccin Mocha Theme](augment-extensions/domain-rules/design/color/themes/catppuccin-mocha/README.md) (<code>domain-rules/design/color/themes/catppuccin-mocha</code>): Soothing dark theme with pastel colors (Mocha variant).
 - [Dracula Theme](augment-extensions/domain-rules/design/color/themes/dracula/README.md) (<code>domain-rules/design/color/themes/dracula</code>): Dark theme with purple and pink accents inspired by the popular Dracula color scheme.

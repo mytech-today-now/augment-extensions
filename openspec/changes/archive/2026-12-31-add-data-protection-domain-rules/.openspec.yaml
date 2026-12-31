@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-31
+goal: Deliver a source-backed static data protection domain module and verify
+  CLI, GUI, package, catalog, and coordination integration.

@@ -1137,6 +1137,25 @@ augx link domain-rules/ai-development
 augx link domain-rules/api-design
 ```
 
+### Privacy Engineering and Data Protection
+- **Module**: `domain-rules/data-protection`
+- **Version**: 1.0.0
+- **Character Count**: ~40,313
+- **Description**: Project-agnostic privacy engineering guidance for purpose, data flows, minimization, personal-data handling, retention, processors, cross-border review, rights workflows, breach readiness, and governance.
+- **Contents**:
+  - 01 purpose ownership and privacy by design
+  - 02 data inventory purpose and minimization
+  - 03 classification identifiability and access
+  - 04 retention and defensible deletion
+  - 05 sharing transfers and data subject requests
+  - 06 breach readiness and coordination
+  - 07 governance evidence and periodic review
+
+**Usage**:
+```bash
+augx link domain-rules/data-protection
+```
+
 ### Database Design Guidelines
 - **Module**: `domain-rules/database`
 - **Version**: 1.0.0
@@ -2288,10 +2307,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 127
+- **Total Modules**: 128
 - **Coding Standards**: 58
-- **Domain Rules**: 34
+- **Domain Rules**: 35
 - **Workflows**: 25
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~6,984,079
+- **Total Character Count**: ~7,024,392

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-31T05:45:15.274Z",
+  "lastUpdated": "2026-12-31T17:00:33Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -271,7 +271,9 @@
         "bd-0upp",
         "bd-dn2m",
         "bd-hi2k",
-        "bd-ix4q"
+        "bd-ix4q",
+        "bd-dl23",
+        "bd-h9lx"
       ],
       "relatedRules": [
         "module-development.md",
@@ -5107,6 +5109,83 @@
         ".augment/coordination.json",
         "openspec/changes/archive/2026-12-30-add-migration-workflow/**",
         "openspec/specs/workflows/migration/spec.md"
+      ],
+      "dependencies": []
+    },
+    "add-data-protection-domain-rules": {
+      "path": "openspec\\changes\\archive\\2026-12-31-add-data-protection-domain-rules\\proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-h9lx"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/domain-rules/data-protection/",
+        "cli/src/commands/__tests__/privacy-domain-rules-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "docs/marketing/names.txt",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/",
+        "openspec/specs/domain-rules/data-protection/spec.md",
+        "openspec/specs/terminal-manager/spec.md"
+      ],
+      "dependencies": []
+    },
+    "domain-rules/data-protection": {
+      "path": "openspec/specs/domain-rules/data-protection/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-h9lx"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/domain-rules/data-protection/CHANGELOG.md",
+        "augment-extensions/domain-rules/data-protection/README.md",
+        "augment-extensions/domain-rules/data-protection/VERSION",
+        "augment-extensions/domain-rules/data-protection/examples/README.md",
+        "augment-extensions/domain-rules/data-protection/examples/data-flow-inventory-review.md",
+        "augment-extensions/domain-rules/data-protection/examples/privacy-change-review.md",
+        "augment-extensions/domain-rules/data-protection/metadata.json",
+        "augment-extensions/domain-rules/data-protection/module.json",
+        "augment-extensions/domain-rules/data-protection/rules/01-purpose-ownership-and-privacy-by-design.md",
+        "augment-extensions/domain-rules/data-protection/rules/02-data-inventory-purpose-and-minimization.md",
+        "augment-extensions/domain-rules/data-protection/rules/03-classification-identifiability-and-access.md",
+        "augment-extensions/domain-rules/data-protection/rules/04-retention-and-defensible-deletion.md",
+        "augment-extensions/domain-rules/data-protection/rules/05-sharing-transfers-and-data-subject-requests.md",
+        "augment-extensions/domain-rules/data-protection/rules/06-breach-readiness-and-coordination.md",
+        "augment-extensions/domain-rules/data-protection/rules/07-governance-evidence-and-periodic-review.md",
+        "augment-extensions/domain-rules/data-protection/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/privacy-domain-rules-module.integration.test.ts",
+        "docs/marketing/names.txt",
+        "modules.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/.openspec.yaml",
+        "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/README.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/design.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/specs/domain-rules/data-protection/spec.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/tasks.md",
+        "openspec/specs/domain-rules/data-protection/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
     }
@@ -18200,6 +18279,67 @@
         ".augment/coordination.json"
       ],
       "dependencies": []
+    },
+    "bd-h9lx": {
+      "title": "Add privacy engineering domain rules module",
+      "status": "closed",
+      "relatedSpecs": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/domain-rules/data-protection/CHANGELOG.md",
+        "augment-extensions/domain-rules/data-protection/README.md",
+        "augment-extensions/domain-rules/data-protection/VERSION",
+        "augment-extensions/domain-rules/data-protection/examples/README.md",
+        "augment-extensions/domain-rules/data-protection/examples/data-flow-inventory-review.md",
+        "augment-extensions/domain-rules/data-protection/examples/privacy-change-review.md",
+        "augment-extensions/domain-rules/data-protection/metadata.json",
+        "augment-extensions/domain-rules/data-protection/module.json",
+        "augment-extensions/domain-rules/data-protection/rules/01-purpose-ownership-and-privacy-by-design.md",
+        "augment-extensions/domain-rules/data-protection/rules/02-data-inventory-purpose-and-minimization.md",
+        "augment-extensions/domain-rules/data-protection/rules/03-classification-identifiability-and-access.md",
+        "augment-extensions/domain-rules/data-protection/rules/04-retention-and-defensible-deletion.md",
+        "augment-extensions/domain-rules/data-protection/rules/05-sharing-transfers-and-data-subject-requests.md",
+        "augment-extensions/domain-rules/data-protection/rules/06-breach-readiness-and-coordination.md",
+        "augment-extensions/domain-rules/data-protection/rules/07-governance-evidence-and-periodic-review.md",
+        "augment-extensions/domain-rules/data-protection/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/privacy-domain-rules-module.integration.test.ts",
+        "docs/marketing/names.txt",
+        "modules.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/.openspec.yaml",
+        "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/README.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/design.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/specs/domain-rules/data-protection/spec.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/tasks.md",
+        "openspec/specs/domain-rules/data-protection/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "bd-dl23": {
+      "title": "Diagnose installed GUI package verifier failures",
+      "status": "open",
+      "relatedSpecs": [
+        "terminal-manager"
+      ],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
     }
   },
   "rules": {
@@ -20055,7 +20195,8 @@
         "bd-dn2m",
         "bd-ulqt",
         "bd-hi2k",
-        "bd-ix4q"
+        "bd-ix4q",
+        "bd-h9lx"
       ],
       "governedBy": [
         "terminal-manager",
@@ -20094,7 +20235,9 @@
         "add-rails-coding-standards",
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
-        "add-data-protection-coding-standards"
+        "add-data-protection-coding-standards",
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -20513,7 +20656,8 @@
         "bd-8ms2",
         "bd-ix4q",
         "bd-2h8x",
-        "bd-nrau"
+        "bd-nrau",
+        "bd-h9lx"
       ],
       "governedBy": [
         "terminal-manager",
@@ -20567,7 +20711,9 @@
         "workflows/code-review",
         "workflows/observability",
         "add-data-protection-coding-standards",
-        "workflows/migration"
+        "workflows/migration",
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -21694,7 +21840,8 @@
         "bd-ix4q",
         "bd-8bo2",
         "bd-2h8x",
-        "bd-nrau"
+        "bd-nrau",
+        "bd-h9lx"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -21801,7 +21948,9 @@
         "workflows/observability",
         "add-data-protection-coding-standards",
         "coding-standards/data-protection",
-        "workflows/migration"
+        "workflows/migration",
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -22536,7 +22685,8 @@
         "bd-ix4q",
         "bd-8bo2",
         "bd-2h8x",
-        "bd-nrau"
+        "bd-nrau",
+        "bd-h9lx"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -22635,7 +22785,9 @@
         "workflows/observability",
         "add-data-protection-coding-standards",
         "coding-standards/data-protection",
-        "workflows/migration"
+        "workflows/migration",
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -22739,7 +22891,8 @@
         "bd-ix4q",
         "bd-2h8x",
         "bd-vhkw",
-        "bd-nrau"
+        "bd-nrau",
+        "bd-h9lx"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -22794,7 +22947,9 @@
         "workflows/observability",
         "add-data-protection-coding-standards",
         "coding-standards/data-protection",
-        "workflows/migration"
+        "workflows/migration",
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -23621,7 +23776,8 @@
         "bd-8ms2",
         "bd-ix4q",
         "bd-2h8x",
-        "bd-nrau"
+        "bd-nrau",
+        "bd-h9lx"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -23682,7 +23838,9 @@
         "workflows/observability",
         "add-data-protection-coding-standards",
         "coding-standards/data-protection",
-        "workflows/migration"
+        "workflows/migration",
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -23783,7 +23941,8 @@
         "bd-8ms2",
         "bd-ix4q",
         "bd-2h8x",
-        "bd-nrau"
+        "bd-nrau",
+        "bd-h9lx"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -23842,7 +24001,9 @@
         "workflows/observability",
         "add-data-protection-coding-standards",
         "coding-standards/data-protection",
-        "workflows/migration"
+        "workflows/migration",
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -45764,12 +45925,16 @@
         "bd-x0wd",
         "bd-s48b",
         "bd-ix4q",
-        "bd-nrau"
+        "bd-nrau",
+        "bd-h9lx"
       ],
       "governedBy": [
         "workflows/openspec",
         "add-data-protection-coding-standards",
-        "coding-standards/data-protection"
+        "coding-standards/data-protection",
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -50607,6 +50772,381 @@
         "module-development.md",
         "character-count-management.md",
         "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/data-protection/CHANGELOG.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/data-protection/README.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/data-protection/VERSION": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/data-protection/examples/README.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/data-protection/examples/data-flow-inventory-review.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/data-protection/examples/privacy-change-review.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/data-protection/metadata.json": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/data-protection/module.json": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/data-protection/rules/01-purpose-ownership-and-privacy-by-design.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/data-protection/rules/02-data-inventory-purpose-and-minimization.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/data-protection/rules/03-classification-identifiability-and-access.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/data-protection/rules/04-retention-and-defensible-deletion.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/data-protection/rules/05-sharing-transfers-and-data-subject-requests.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/data-protection/rules/06-breach-readiness-and-coordination.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/data-protection/rules/07-governance-evidence-and-periodic-review.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/data-protection/sources.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/privacy-domain-rules-module.integration.test.ts": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/domain-rules/data-protection/spec.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/.openspec.yaml": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/README.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/design.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/proposal.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/specs/domain-rules/data-protection/spec.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/tasks.md": {
+      "createdBy": "bd-h9lx",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-domain-rules",
+        "domain-rules/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
         "coordination-system.md"
       ]
     }

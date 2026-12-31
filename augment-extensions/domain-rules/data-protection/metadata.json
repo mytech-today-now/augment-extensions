@@ -1,0 +1,74 @@
+{
+  "version": "1.0.0",
+  "name": "privacy-engineering",
+  "displayName": "Privacy Engineering and Data Protection",
+  "description": "Project-agnostic privacy engineering guidance for purpose, data flows, minimization, personal-data handling, retention, processors, cross-border review, rights workflows, breach readiness, and governance.",
+  "type": "domain-rules",
+  "tags": [
+    "privacy",
+    "privacy engineering",
+    "data protection",
+    "data governance",
+    "privacy by design",
+    "data minimization",
+    "PII handling",
+    "data subject requests",
+    "data retention",
+    "cross-border data",
+    "privacy impact assessment",
+    "breach readiness",
+    "anonymization",
+    "pseudonymization"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "augment": {
+    "characterCount": 40313,
+    "priority": "high",
+    "category": "domain-rules",
+    "autoLoad": false
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  },
+  "characterCount": 40313,
+  "lastUpdated": "2026-12-31",
+  "files": {
+    "rules": [
+      "01-purpose-ownership-and-privacy-by-design.md",
+      "02-data-inventory-purpose-and-minimization.md",
+      "03-classification-identifiability-and-access.md",
+      "04-retention-and-defensible-deletion.md",
+      "05-sharing-transfers-and-data-subject-requests.md",
+      "06-breach-readiness-and-coordination.md",
+      "07-governance-evidence-and-periodic-review.md"
+    ],
+    "examples": [
+      "README.md",
+      "data-flow-inventory-review.md",
+      "privacy-change-review.md"
+    ],
+    "documentation": [
+      "CHANGELOG.md",
+      "README.md",
+      "sources.md"
+    ]
+  },
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/data-flow-inventory-review.md",
+    "examples/privacy-change-review.md",
+    "rules/01-purpose-ownership-and-privacy-by-design.md",
+    "rules/02-data-inventory-purpose-and-minimization.md",
+    "rules/03-classification-identifiability-and-access.md",
+    "rules/04-retention-and-defensible-deletion.md",
+    "rules/05-sharing-transfers-and-data-subject-requests.md",
+    "rules/06-breach-readiness-and-coordination.md",
+    "rules/07-governance-evidence-and-periodic-review.md",
+    "sources.md"
+  ]
+}

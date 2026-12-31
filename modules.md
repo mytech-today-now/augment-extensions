@@ -1204,6 +1204,26 @@ See the [AI Development guide](augment-extensions/domain-rules/ai-development/RE
 augx link domain-rules/database
 ```
 
+### Privacy Engineering and Data Protection
+- **Module**: `domain-rules/data-protection`
+- **Version**: 1.0.0
+- **Character Count**: ~40,313
+- **Description**: Project-agnostic privacy engineering and data-governance guidance for purpose, data flows, minimization, personal-data handling, retention, third-party and cross-border review, rights workflows, breach readiness, and evidence.
+- **Contents**:
+  - Seven lifecycle rules for privacy by design, inventories, minimization, classification, access, retention, sharing, rights workflows, incidents, and governance
+  - Dated official legal, regulator, framework, and technical sources with scoped status and applicability notes
+  - Static fictional examples with synthetic identifiers and no executable actions
+
+**Usage**:
+```sh
+augx search privacy engineering
+augx show domain-rules/data-protection
+augx link domain-rules/data-protection
+augx gui
+```
+
+The module complements [`coding-standards/data-protection`](augment-extensions/coding-standards/data-protection/README.md), `domain-rules/security`, and `domain-rules/database`. It covers privacy purpose and governance without setting legal requirements, retention durations, or incident deadlines for consuming projects.
+
 ### MongoDB Guidance
 - **Module**: `domain-rules/mongodb`
 - **Version**: 1.0.0

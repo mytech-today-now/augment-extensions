@@ -35,6 +35,7 @@ api-design	one-light
 catppuccin-latte	postgresql
 catppuccin-mocha	pricing
 database	redis
+data-protection
 docker	sales
 dracula	security
 elasticsearch	seo

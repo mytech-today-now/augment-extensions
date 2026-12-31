@@ -62,8 +62,8 @@ Or ask your AI:
 
 ```chat
 link the Augx modules that are appropriate for this repo.
-Then inspect "augx export --target agents-md --preview-content" and
-"augx context setup --host droid". Apply only the changes I approve.
+Then inspect "augx export --target agents-md" and
+"augx context setup --host all".
 ```
 
 Then start vibe coding.

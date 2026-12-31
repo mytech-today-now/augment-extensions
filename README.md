@@ -118,6 +118,7 @@ Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#c
 - [Authoring Modules](#authoring-modules)
 - [Operability](#operability)
 - [Project Layout](#project-layout)
+- [Testing and Validation](#testing-and-validation)
 - [Module Catalog](#module-catalog)
 - [Per-Tool Consumer Notes](#per-tool-consumer-notes)
 - [Contributing](#contributing)
@@ -1678,24 +1679,7 @@ The repository's `no-em-dash.md` rule forbids the em-dash character in all gener
 
 ### Testing
 
-Unit and integration tests live under `tests/`, `__tests__/`, and the CLI's own `cli/src/__tests__/`. Vitest is the primary runner.
-
-```bash
-npm test                         # full suite
-npm run test:unit                # unit tests only
-npm run test:integration         # integration tests
-npm run test:coverage            # with coverage
-```
-
-Cross-platform-specific suites:
-
-- `tests/export-e2e.test.ts` - end-to-end `augx export` runs.
-- `tests/drift-detection.test.ts` - hash-based drift refusal.
-- `tests/dry-run.test.ts` - `--dry-run` writes nothing.
-- `tests/mirror-idempotent.test.ts` - mirror is idempotent across runs.
-- `tests/mirror-symlink-fallback.test.ts` - Windows EPERM fallback.
-- `tests/source-hash.test.ts` - canonical hash properties.
-- `tests/tool-parse.test.ts` - `--target` and `--mirror` parsing.
+The repository uses Jest, Vitest, and installed-package checks. See [Testing and Validation](#testing-and-validation) for their scope, CI matrices, and commands.
 
 ### Logging and debugging
 
@@ -1732,6 +1716,56 @@ augment-extensions/
 ├── docs/                      # Operator-facing documentation
 └── scripts/                   # Repository automation
 ```
+
+## Testing and Validation
+
+Augment Extensions uses complementary test layers for source behavior, code quality, runtime compatibility, and the package that users install. Jest and Vitest are separate suites with different file inventories; passing one does not replace running the other.
+
+### Frameworks and test scope
+
+| Layer | Command | Scope |
+| --- | --- | --- |
+| Jest | `npm test -- --runInBand` | TypeScript tests discovered under `cli/src`, `augment-extensions`, and root `__tests__` directories. Jest uses `ts-jest` and the Node environment. |
+| Vitest | `npm run test:vitest` | Repository tests under `tests/` and selected CLI utility tests. Vitest uses the Node environment and shared setup in `tests/setup.ts`; Jest-specific fixtures are excluded from this inventory. |
+| Vitest unit tests | `npm run test:unit` | The `tests/unit` subset. |
+| Vitest integration tests | `npm run test:integration` | The `tests/integration` subset. |
+| Installed-package verification | `npm run verify:gui-package` | Builds and exercises the packaged CLI in a disposable consumer project, including module discovery, declared assets, search, show, validation, and GUI manager behavior. |
+
+### Coverage and quality gates
+
+`npm run test:vitest:coverage` runs Vitest with V8 coverage against the explicit inventory in `scripts/vitest-coverage-inventory.json`. The gate checks that the report contains exactly the expected source files and valid totals. The configured minimums are 80% lines, 70% branches, 75% functions, and 80% statements. Reports are written to unique directories under `test-artifacts/vitest-coverage/` so concurrent or earlier runs do not replace one another.
+
+The CI validation job also runs ESLint over `cli/src`, builds the TypeScript CLI, type-checks it, and verifies the packed consumer and CLI help path. `npm run verify:dist` combines linting, build, installed-package verification, and a CLI startup check. On Ubuntu with Node 22, CI also runs `npm run test:vitest:coverage:rehearsal` to check that the coverage thresholds reject an intentionally under-covered fixture.
+
+### Test methodology
+
+Tests are organized by boundary: unit suites cover focused behavior, integration suites exercise repository workflows, and the package verifier runs `npm pack` then installs the tarball in a disposable consumer before checking CLI commands, module files, and GUI behavior. This catches missing packaged files and installed-path issues that source-tree tests cannot detect. In CI, the build/package check, CLI type-check, Jest inventory, and Vitest coverage inventory run as separate steps after dependency installation, so a failure in one still leaves results from the other gates available. The coverage rehearsal checks both under-covered and fully covered fixtures, plus missing or unexpected inventory files.
+
+### Continuous integration matrices
+
+The [release-validation workflow](.github/workflows/release-validation.yml) is triggered by pushes, pull requests, manual dispatch, and a daily schedule. The source and runtime matrix jobs skip scheduled runs. On pushes, pull requests, and manual dispatch, those jobs use these matrices:
+
+| Lane | Operating systems | Node.js versions | Checks |
+| --- | --- | --- | --- |
+| Minimum runtime | Ubuntu and Windows | 16.x | Installs locked dependencies on Node 24, builds on Node 24 and Node 16, then checks representative packed-consumer commands and sync watch behavior on Node 16. |
+| Main validation | Ubuntu and Windows | 22.x, 24.x, and 26.x | Lint, build, packed-consumer verification, CLI type-check, Jest, and Vitest coverage gate on all six OS/version combinations. |
+| Coverage-threshold rehearsal | Ubuntu | 22.x | Exercises the coverage threshold failure path once in the main matrix. |
+
+When the workflow prepares release candidates, it repeats the main checks on each exact candidate commit across the same Ubuntu/Windows and Node 22/24/26 matrix before publishing release assets. The published npm package is a separate manual release action. macOS is not included in the current CI validation matrix.
+
+### Recommended local sequence
+
+Install the lockfile dependencies, then run the same core gates used by CI:
+
+```bash
+npm ci
+npm run verify:dist
+npm exec -- tsc --noEmit --project cli/tsconfig.json
+npm test -- --runInBand
+npm run test:vitest:coverage -- --maxWorkers=1 --no-file-parallelism
+```
+
+For faster iteration, run the relevant Vitest subset with `npm run test:unit` or `npm run test:integration`, and run the matching Jest test with `npm test -- --runInBand <path>`. Coverage collection and the installed-package verifier complement source tests; they do not establish manual terminal interaction, hosted-provider behavior, or macOS compatibility.
 
 ## Module Catalog
 

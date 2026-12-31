@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-31T03:08:16.435Z",
+  "lastUpdated": "2026-12-31T04:37:53.347Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -1091,7 +1091,8 @@
         "bd-xplat2-3",
         "bd-xplat2-4",
         "bd-xplat2-5",
-        "bd-xplat2-6"
+        "bd-xplat2-6",
+        "bd-xjmp"
       ],
       "relatedRules": [
         "module-development.md",
@@ -1155,7 +1156,9 @@
         "bd-xplat3-1",
         "bd-xplat3-2",
         "bd-xplat3-3",
-        "bd-xplat3-4"
+        "bd-xplat3-4",
+        "bd-teir",
+        "bd-kwq6"
       ],
       "relatedRules": [
         "module-development.md",
@@ -2072,7 +2075,8 @@
         "bd-wk70",
         "bd-m0po",
         "bd-87re",
-        "bd-vpvi"
+        "bd-vpvi",
+        "bd-vhkw"
       ],
       "relatedRules": [
         "no-em-dash.md",
@@ -18152,6 +18156,18 @@
         "openspec/specs/workflows/migration/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-vhkw": {
+      "title": "Document repository testing framework and CI matrix in README",
+      "status": "closed",
+      "relatedSpecs": [
+        "ci-release-validation"
+      ],
+      "relatedRules": [],
+      "outputFiles": [
+        "README.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -22686,7 +22702,8 @@
         "bd-u4vw",
         "bd-8ms2",
         "bd-ix4q",
-        "bd-2h8x"
+        "bd-2h8x",
+        "bd-vhkw"
       ],
       "governedBy": [
         "first-chat-jev-check",

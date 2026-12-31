@@ -6,11 +6,11 @@ Augment Extensions brings reusable, versioned coding standards, domain rules, wo
 
 [Get the npm package](https://www.npmjs.com/package/@mytechtoday/augment-extensions) · [Start the quickstart](#quickstart) · [Browse the module catalog](#module-catalog) · [See npm downloads](https://mytech.today/tools/augx.html#npm-downloads)
 
-[![Version](https://img.shields.io/badge/version-3.10.16-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.10.17-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
 MIT licensed · Install with npm · Add modules as your project grows.
 
-Current version: **3.10.16**. This release adds the deterministic agent-loop demo and nine workflow modules, extends packaged GUI verification, and refreshes module catalogs. See the [3.10.16 release notes](CHANGELOG.md#31016---2026-12-29).
+Current version: **3.10.17**. This release adds five guidance modules, expands host and Ollama reporting, and adds preview-first host actions to the GUI Manager. See the [3.10.17 release notes](CHANGELOG.md#31017---2026-12-30).
 
 **Distribution surfaces:** Augment Code · Claude Code · Cursor · Windsurf · GitHub Copilot · `AGENTS.md` · Agent Skills
 
@@ -34,7 +34,7 @@ Four categories cover language and framework standards, domain guidance, repeata
 | --- | ---: | --- |
 | [Coding standards](#coding-standards) | 58 | Practical guidance for languages, frameworks, platforms, and development tools. |
 | [Domain rules and visual design](#domain-rules) | 34 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms. |
-| [Workflows](#workflows) | 23 | Step-by-step processes and integrations for recurring development and team tasks. |
+| [Workflows](#workflows) | 26 | Step-by-step processes and integrations for recurring development and team tasks. |
 | [Examples](#examples) | 7 | Reusable project examples that show how patterns and integrations can fit together. |
 
 Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a plain-text list.
@@ -68,7 +68,7 @@ Then inspect "augx export --target agents-md --preview-content" and
 
 Then start vibe coding.
 
-Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [Latest release](./CHANGELOG.md#31016---2026-12-29). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
+Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [Latest release](./CHANGELOG.md#31017---2026-12-30). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
 ## Table of Contents
 
 - [How it works](#how-it-works)
@@ -80,6 +80,7 @@ Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#c
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
+- [Changes Since npm v3.10.16](#changes-since-npm-v31016)
 - [Changes Since npm v3.10.13](#changes-since-npm-v31013)
 - [Changes Since npm v3.10.11](#changes-since-npm-v31011)
 - [Changes Since npm v3.10.10](#changes-since-npm-v31010)
@@ -316,9 +317,29 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
 
+## Changes Since npm v3.10.16
+
+The npm v3.10.16 package was published from source commit [49fe3c5](https://github.com/mytech-today-now/augment-extensions/commit/49fe3c5420c3bdd3cefedb8c44c85f860e71defa). Since that publication, Augx has added:
+
+### New guidance modules
+
+- Data Protection Coding Standards for classification, encryption, key management, tokenization, retention, secure deletion, and logging hygiene.
+- Four workflows for AI agent incident response, evidence-based code review, privacy-conscious observability, and release notes.
+
+### Host integrations and GUI Manager
+
+- Add host capability reporting with `augx integrations`, the host support matrix, and Ollama diagnostics.
+- Add a Host Integrations area to `augx gui` for host details, static export previews, and preview-first context hook setup or removal.
+- Extend static exports to project AGENTS.md files and Agent Skills, with generated-content and path-safety checks.
+
+### Package and repository updates
+
+- Extend packed-consumer checks and module catalogs for the new integrations and modules. The repository inventory now covers 125 modules.
+- Refresh checked-in native rule exports and add implementation prompts and reports. These repository-only artifacts are not included in the npm package.
+
 ## Changes Since npm v3.10.13
 
-The npm v3.10.13 package was published from source commit [41c87b8](https://github.com/mytech-today-now/augment-extensions/commit/41c87b8a7d1cc1867dac0b991fada1f18f89feb5). The 3.10.16 source includes those examples, 14 workflow modules, an interactive npm downloads chart, and refreshed multi-tool exports.
+The npm v3.10.13 package was published from source commit [41c87b8](https://github.com/mytech-today-now/augment-extensions/commit/41c87b8a7d1cc1867dac0b991fada1f18f89feb5). The 3.10.16 release added those examples, 14 workflow modules, an interactive npm downloads chart, and refreshed multi-tool exports. The newer changes are summarized in [Changes Since npm v3.10.16](#changes-since-npm-v31016).
 
 ### Modules and package integration
 
@@ -740,9 +761,9 @@ A module is a directory under `augment-extensions/` with a `module.json` manifes
 
 Four module categories exist:
 
-- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Appium, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, React Native Testing Library, Ruby, Rust, MATLAB, Scala, Spring Framework and Spring Boot, SQL, Swift, TensorFlow, Terraform, TypeScript, Vue.
+- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Appium, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Data Protection, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, React Native Testing Library, Ruby, Rust, MATLAB, Scala, Spring Framework and Spring Boot, SQL, Swift, TensorFlow, Terraform, TypeScript, Vue.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Design (color), Docker, Kubernetes, MCP, PostgreSQL, Redis, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
-- **workflows** - process integration for spec-driven development, task tracking, code review, multi-tool distribution, local AI tooling, knowledge management, observability, cost monitoring, experimentation, quality gates, and human decision gates. Currently shipped: adr-support, agent-engineering, agent-memory, agent-self-critique, ai-content-pipeline, beads, code-review, cost-control, cross-platform, database, decision-layer, experimentation, human-in-the-loop, knowledge-sync, local-ai-stack, observability, openspec, prompt-engineering, quality-gates, release-pipeline, security-review, token-budget, tool-calling, wordpress-plugin.
+- **workflows** - process integration for spec-driven development, task tracking, incident response, code review, release notes, multi-tool distribution, local AI tooling, knowledge management, observability, cost monitoring, experimentation, quality gates, and human decision gates. Currently shipped: adr-support, agent-engineering, agent-memory, agent-self-critique, ai-content-pipeline, beads, code-review, cost-control, cross-platform, database, decision-layer, experimentation, human-in-the-loop, incident-response, knowledge-sync, local-ai-stack, observability, openspec, prompt-engineering, quality-gates, release-notes, release-pipeline, security-review, token-budget, tool-calling, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: agent-harness, agent-loop-demo, design-patterns, gutenberg-block-plugin, mcp-server, rest-api-plugin, woocommerce-extension.
 
 The [Agent Engineering workflow](augment-extensions/workflows/agent-engineering/README.md) covers scoped agents, harnesses, bounded loops, and dependency graphs with validated contracts and runnable deterministic local examples. Link it with `augx link workflows/agent-engineering` from a checkout or package that contains the module.

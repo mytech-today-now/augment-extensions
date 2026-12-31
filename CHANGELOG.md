@@ -8,6 +8,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.17] - 2026-12-30
+
+### Added
+
+- Add Data Protection Coding Standards and workflows for AI agent incident response, code review, observability, and release notes.
+- Add host integration capability reporting, Ollama support details, and host-context lifecycle operations.
+
+### Changed
+
+- Add Host Integrations browsing to the GUI Manager, with previews and confirmation before static exports or context hook changes.
+- Extend static exports for project AGENTS.md files and Agent Skills, and strengthen generated-content and path-safety checks.
+- Refresh module inventories and packed-consumer checks for the new modules and host integrations.
+- Bump the workspace version to 3.10.17 and synchronize package metadata, README version references, and GUI Manager display.
+
+### Repository-only
+
+- Refresh checked-in native rule exports and add implementation prompts and reports. These repository-only artifacts are not included in the npm package.
+
 ## [3.10.16] - 2026-12-29
 
 ### Added

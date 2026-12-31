@@ -1,0 +1,7 @@
+schema: spec-driven
+created: 2026-12-31
+goal: Add static information architecture guidance and integrate generic discovery, catalogs, and package checks.
+affected_areas:
+  - workflows/information-architecture
+  - CLI discovery and GUI integration coverage
+  - Maintained catalogs and package verification

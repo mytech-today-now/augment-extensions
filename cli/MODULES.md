@@ -2034,6 +2034,26 @@ augx link workflows/human-in-the-loop
 augx link workflows/incident-response
 ```
 
+### Information Architecture Workflow
+- **Module**: `workflows/information-architecture`
+- **Version**: 1.0.0
+- **Character Count**: ~40,360
+- **Description**: Project-agnostic workflow for structuring content and navigation, defining taxonomies, mapping user tasks to information, and planning pre-UI findability validation.
+- **Contents**:
+  - 00 index
+  - 01 frame outcomes and evidence
+  - 02 inventory content
+  - 03 model concepts and labels
+  - 04 propose a structure
+  - 05 compare options and record decisions
+  - 06 validate before ui work
+  - 07 prepare handoff and maintenance
+
+**Usage**:
+```bash
+augx link workflows/information-architecture
+```
+
 ### Knowledge Sync Workflow
 - **Module**: `workflows/knowledge-sync`
 - **Version**: 1.0.0
@@ -2418,10 +2438,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 134
+- **Total Modules**: 135
 - **Coding Standards**: 59
 - **Domain Rules**: 36
-- **Workflows**: 29
+- **Workflows**: 30
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~7,196,090
+- **Total Character Count**: ~7,275,176

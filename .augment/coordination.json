@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-31T22:30:24.613Z",
+  "lastUpdated": "2026-12-31T22:38:17.374Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -5344,6 +5344,33 @@
         ".beads/issues.jsonl",
         "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/**",
         "openspec/specs/workflows/accessibility-design/spec.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/information-architecture": {
+      "path": "openspec/specs/workflows/information-architecture/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-49q2"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/information-architecture/**",
+        "cli/src/commands/__tests__/information-architecture-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".gitattributes",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/specs/workflows/information-architecture/spec.md",
+        "openspec/changes/archive/2026-12-31-add-information-architecture-workflow/**"
       ],
       "dependencies": []
     }
@@ -18824,6 +18851,50 @@
         "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/.openspec.yaml",
         "openspec/specs/workflows/accessibility-design/spec.md"
       ]
+    },
+    "bd-49q2": {
+      "title": "Add information architecture workflow module",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/information-architecture"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/information-architecture/README.md",
+        "augment-extensions/workflows/information-architecture/examples/README.md",
+        "augment-extensions/workflows/information-architecture/examples/information-architecture-brief-template.md",
+        "augment-extensions/workflows/information-architecture/examples/synthetic-learning-resource-hub.md",
+        "augment-extensions/workflows/information-architecture/module.json",
+        "augment-extensions/workflows/information-architecture/rules/00-index.md",
+        "augment-extensions/workflows/information-architecture/rules/01-frame-outcomes-and-evidence.md",
+        "augment-extensions/workflows/information-architecture/rules/02-inventory-content.md",
+        "augment-extensions/workflows/information-architecture/rules/03-model-concepts-and-labels.md",
+        "augment-extensions/workflows/information-architecture/rules/04-propose-a-structure.md",
+        "augment-extensions/workflows/information-architecture/rules/05-compare-options-and-record-decisions.md",
+        "augment-extensions/workflows/information-architecture/rules/06-validate-before-ui-work.md",
+        "augment-extensions/workflows/information-architecture/rules/07-prepare-handoff-and-maintenance.md",
+        "cli/src/commands/__tests__/information-architecture-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".gitattributes",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/archive/2026-12-31-add-information-architecture-workflow/.openspec.yaml",
+        "openspec/changes/archive/2026-12-31-add-information-architecture-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-information-architecture-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-information-architecture-workflow/tasks.md",
+        "openspec/changes/archive/2026-12-31-add-information-architecture-workflow/README.md",
+        "openspec/changes/archive/2026-12-31-add-information-architecture-workflow/specs/workflows/information-architecture/spec.md",
+        "openspec/specs/workflows/information-architecture/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -21149,7 +21220,8 @@
         "bd-h9lx",
         "bd-2ls3",
         "bd-zrvt",
-        "bd-n3n4"
+        "bd-n3n4",
+        "bd-49q2"
       ],
       "governedBy": [
         "terminal-manager",
@@ -21208,7 +21280,8 @@
         "domain-rules/data-protection",
         "add-domain-rules-access-control",
         "workflows/responsive-design",
-        "workflows/accessibility-design"
+        "workflows/accessibility-design",
+        "workflows/information-architecture"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -22340,7 +22413,8 @@
         "bd-go57",
         "bd-qpks",
         "bd-2ls3",
-        "bd-n3n4"
+        "bd-n3n4",
+        "bd-49q2"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -22452,7 +22526,8 @@
         "domain-rules/data-protection",
         "workflows/access-control-review",
         "add-domain-rules-access-control",
-        "workflows/accessibility-design"
+        "workflows/accessibility-design",
+        "workflows/information-architecture"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -23193,7 +23268,8 @@
         "bd-qpks",
         "bd-2ls3",
         "bd-zrvt",
-        "bd-n3n4"
+        "bd-n3n4",
+        "bd-49q2"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -23298,7 +23374,8 @@
         "workflows/access-control-review",
         "add-domain-rules-access-control",
         "workflows/responsive-design",
-        "workflows/accessibility-design"
+        "workflows/accessibility-design",
+        "workflows/information-architecture"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -23407,7 +23484,8 @@
         "bd-qpks",
         "bd-2ls3",
         "bd-zrvt",
-        "bd-n3n4"
+        "bd-n3n4",
+        "bd-49q2"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -23469,7 +23547,8 @@
         "add-domain-rules-access-control",
         "domain-rules/access-control",
         "workflows/responsive-design",
-        "workflows/accessibility-design"
+        "workflows/accessibility-design",
+        "workflows/information-architecture"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -24301,7 +24380,8 @@
         "bd-qpks",
         "bd-2ls3",
         "bd-zrvt",
-        "bd-n3n4"
+        "bd-n3n4",
+        "bd-49q2"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -24369,7 +24449,8 @@
         "add-domain-rules-access-control",
         "domain-rules/access-control",
         "workflows/responsive-design",
-        "workflows/accessibility-design"
+        "workflows/accessibility-design",
+        "workflows/information-architecture"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -24475,7 +24556,8 @@
         "bd-qpks",
         "bd-2ls3",
         "bd-zrvt",
-        "bd-n3n4"
+        "bd-n3n4",
+        "bd-49q2"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -24541,7 +24623,8 @@
         "add-domain-rules-access-control",
         "domain-rules/access-control",
         "workflows/responsive-design",
-        "workflows/accessibility-design"
+        "workflows/accessibility-design",
+        "workflows/information-architecture"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -25074,7 +25157,8 @@
         "bd-wg9x",
         "bd-8ms2",
         "bd-2ls3",
-        "bd-zrvt"
+        "bd-zrvt",
+        "bd-49q2"
       ],
       "governedBy": [
         "terminal-manager",
@@ -25115,7 +25199,8 @@
         "workflows/release-notes",
         "workflows/observability",
         "add-domain-rules-access-control",
-        "workflows/responsive-design"
+        "workflows/responsive-design",
+        "workflows/information-architecture"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -52759,6 +52844,188 @@
       ],
       "governedBy": [
         "workflows/accessibility-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/README.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/examples/README.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/examples/information-architecture-brief-template.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/examples/synthetic-learning-resource-hub.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/module.json": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/rules/00-index.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/rules/01-frame-outcomes-and-evidence.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/rules/02-inventory-content.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/rules/03-model-concepts-and-labels.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/rules/04-propose-a-structure.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/rules/05-compare-options-and-record-decisions.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/rules/06-validate-before-ui-work.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/rules/07-prepare-handoff-and-maintenance.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/information-architecture-workflow-module.integration.test.ts": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
       ],
       "rulesApplied": [
         "module-development.md",

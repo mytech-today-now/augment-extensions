@@ -1861,6 +1861,22 @@ augx show workflows/human-in-the-loop README.md
 augx link workflows/human-in-the-loop
 ```
 
+
+### Information Architecture Workflow
+- **Module**: `workflows/information-architecture`
+- **Version**: 1.0.0
+- **Character Count**: 40,360
+- **Description**: Project-agnostic guidance for framing information needs, inventorying content, modeling concepts and labels, proposing navigation structures, and validating findability before substantial UI work.
+- **Contents**: Eight focused rules, a reusable project brief template, and a clearly synthetic learning-resource example.
+- **Boundaries**: Static guidance only. It does not run research, implement a product interface, approve decisions, or claim usability without appropriate evidence.
+
+**Usage**:
+```bash
+augx search "information architecture"
+augx show workflows/information-architecture README.md
+augx link workflows/information-architecture
+```
+
 ### Knowledge Sync Workflow
 - **Module**: `workflows/knowledge-sync`
 - **Version**: 1.0.0
@@ -2325,11 +2341,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 124
+- **Total Modules**: 125
 - **Coding Standards**: 57
 - **Domain Rules**: 35
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 26
+- **Workflows**: 27
 - **Examples**: 7
 - **Total Skills**: 4
 - **Total Character Count**: ~6,854,779

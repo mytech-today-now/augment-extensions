@@ -106,6 +106,8 @@ const incidentResponseId = 'workflows/incident-response';
 expected.push(incidentResponseId);
 const humanInLoopId = 'workflows/human-in-the-loop';
 expected.push(humanInLoopId);
+const informationArchitectureId = 'workflows/information-architecture';
+expected.push(informationArchitectureId);
 expected.push(responsiveDesignId);
 const accessibilityDesignId = "workflows/accessibility-design";
 expected.push(accessibilityDesignId);
@@ -1894,6 +1896,7 @@ async function verify(consumer, packageRoot) {
   const logs = [], errors = [];
   const originalLog = console.log, originalError = console.error;
   const session = async (answers, inspect) => {
+    const sessionProject = process.cwd();
     console.log = (...args) => logs.push(args.join(' ')); console.error = (...args) => errors.push(args.join(' '));
     try {
       await guiCommand({}, { prompt: async questions => {
@@ -1902,7 +1905,7 @@ async function verify(consumer, packageRoot) {
         return answers.shift();
       } });
       assert.strictEqual(answers.length, 0, 'Manager returned before consuming the intended flow');
-      assert.deepStrictEqual(errors, [], `Installed manager diagnostics: ${errors.join('\n')}`);
+      assert.deepStrictEqual(errors, [], `Installed manager diagnostics for ${sessionProject}: ${errors.join('\n')}`);
     } finally { console.log = originalLog; console.error = originalError; }
   };
   const accessibilityDesignGuiManifest = JSON.parse(fs.readFileSync(path.join(accessibilityDesign.path, 'module.json'), 'utf8'));
@@ -2072,6 +2075,120 @@ async function verify(consumer, packageRoot) {
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display human-in-the-loop asset ' + asset);
     }
+  });
+  const packagedInformationArchitecture = discoverModules().find(module => module.fullName === informationArchitectureId);
+  check('installed information-architecture metadata, inventory, assets, search, and validation survive packaging', () => {
+    assert(packagedInformationArchitecture, 'Packaged information-architecture workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === informationArchitectureId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedInformationArchitecture.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'information-architecture');
+    assert.strictEqual(manifest.displayName, 'Information Architecture Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedInformationArchitecture.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedInformationArchitecture), manifest.guiAssets.slice().sort());
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)));
+    assert(manifest.guiAssets.every(asset => asset.endsWith('.md')));
+    assert(!manifest.guiAssets.includes('module.json'), 'Information-architecture GUI assets exposed module metadata');
+    assert.strictEqual(calculateModuleCharacterCount(packagedInformationArchitecture.path), manifest.augment.characterCount);
+    assert(command(['validate', informationArchitectureId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === informationArchitectureId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedInformationArchitecture.path, asset), 'utf8');
+      assert(content.trim().length > 0, 'Packaged information-architecture asset was empty: ' + asset);
+      assert(command(['show', informationArchitectureId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged information-architecture asset was not readable: ' + asset);
+    }
+    for (const query of [informationArchitectureId, manifest.displayName, 'content inventory', 'tree testing', 'findability validation']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + informationArchitectureId), 'Packaged information-architecture search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + informationArchitectureId).length - 1, 1,
+        'Packaged information-architecture search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedInformationArchitecture, query), 'Generic module search did not match ' + query);
+    }
+    for (const query of ['interaction states', 'visual design', 'API design', 'unrelated strawberry query']) {
+      assert(!command(['search', query]).stdout.includes('Module: ' + informationArchitectureId),
+        'Unrelated search unexpectedly returned information-architecture for ' + query);
+    }
+    const malformed = {
+      ...packagedInformationArchitecture,
+      metadata: { ...packagedInformationArchitecture.metadata, guiAssets: 'README.md' }
+    };
+    assert.strictEqual(filterModulesForGui([malformed]).length, 0,
+      'Malformed information-architecture GUI metadata remained browseable');
+    const outsideAssets = {
+      ...packagedInformationArchitecture,
+      metadata: {
+        ...packagedInformationArchitecture.metadata,
+        guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md', 'not-listed.md']
+      }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(outsideAssets), manifest.guiAssets.slice().sort());
+  });
+  const informationArchitectureManifest = JSON.parse(fs.readFileSync(
+    path.join(packagedInformationArchitecture.path, 'module.json'), 'utf8'
+  ));
+  const informationArchitectureProject = path.join(consumer, 'information-architecture fixture');
+  const informationArchitectureConfig = path.join(informationArchitectureProject, '.augment', 'extensions.json');
+  const informationArchitectureHandwritten = path.join(informationArchitectureProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(informationArchitectureHandwritten), { recursive: true });
+  const informationArchitectureProjectState = {
+    version: 'fixture',
+    modules: [{ name: pythonId, version: '1.0.0', pinnedAt: 'preserve', custom: 7 }],
+    settings: { custom: true },
+    custom: { source: 'information-architecture fixture' }
+  };
+  fs.writeFileSync(informationArchitectureConfig, JSON.stringify(informationArchitectureProjectState));
+  fs.writeFileSync(informationArchitectureHandwritten, '# Keep this file\n');
+  const informationArchitectureAssets = getGuiModuleAssets(packagedInformationArchitecture);
+  let informationArchitectureSelectionCount = 0;
+  const informationArchitectureLogStart = logs.length;
+  const informationArchitectureOriginalDirectory = process.cwd();
+  try {
+    process.chdir(informationArchitectureProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'information architecture' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: informationArchitectureId }, ...informationArchitectureAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [informationArchitectureId] }, { confirm: false },
+      { asset: 'manage' }, { selectedModules: [informationArchitectureId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert.strictEqual(moduleQuestion.choices.filter(choice => choice.value === informationArchitectureId).length, 1);
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of informationArchitectureAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        informationArchitectureSelectionCount += 1;
+        const state = JSON.parse(fs.readFileSync(informationArchitectureConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === informationArchitectureId),
+          informationArchitectureSelectionCount === 3
+        );
+        assert(selectionQuestion.choices.some(choice => choice.value === informationArchitectureId));
+      }
+    });
+  } finally {
+    process.chdir(informationArchitectureOriginalDirectory);
+  }
+  check('installed information-architecture GUI searches, browses, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(informationArchitectureLogStart).join('\n');
+    assert.strictEqual(informationArchitectureSelectionCount, 3);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(informationArchitectureConfig, 'utf8')), informationArchitectureProjectState);
+    assert.strictEqual(fs.readFileSync(informationArchitectureHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + informationArchitectureId));
+    assert(output.includes('Purpose: ' + informationArchitectureManifest.description));
+    for (const asset of informationArchitectureAssets) {
+      const content = fs.readFileSync(path.join(packagedInformationArchitecture.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display information-architecture asset ' + asset);
+    }
+    assertDependenciesUnchanged();
   });
   const packagedLocalAiStack = discoverModules().find(module => module.fullName === localAiStackId);
   check('installed local-ai-stack workflow metadata, inventory, assets, search, and CLI use survive packaging', () => {

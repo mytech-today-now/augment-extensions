@@ -1,0 +1,65 @@
+{
+  "name": "information-architecture",
+  "version": "1.0.0",
+  "displayName": "Information Architecture Workflow",
+  "description": "Project-agnostic workflow for structuring content and navigation, defining taxonomies, mapping user tasks to information, and planning pre-UI findability validation.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 40360,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/information-architecture.",
+      "Read the workflow index and the rules for the information structure decision.",
+      "Replace illustrative content with project evidence and decisions from authorized local owners."
+    ]
+  },
+  "tags": [
+    "information architecture",
+    "content inventory",
+    "navigation structure",
+    "content structure",
+    "taxonomy and labels",
+    "sitemap",
+    "task-to-content mapping",
+    "card sorting",
+    "tree testing",
+    "findability validation",
+    "pre-UI validation"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/information-architecture-brief-template.md",
+    "examples/synthetic-learning-resource-hub.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-frame-outcomes-and-evidence.md",
+    "rules/02-inventory-content.md",
+    "rules/03-model-concepts-and-labels.md",
+    "rules/04-propose-a-structure.md",
+    "rules/05-compare-options-and-record-decisions.md",
+    "rules/06-validate-before-ui-work.md",
+    "rules/07-prepare-handoff-and-maintenance.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/information-architecture-brief-template.md",
+    "examples/synthetic-learning-resource-hub.md",
+    "rules/00-index.md",
+    "rules/01-frame-outcomes-and-evidence.md",
+    "rules/02-inventory-content.md",
+    "rules/03-model-concepts-and-labels.md",
+    "rules/04-propose-a-structure.md",
+    "rules/05-compare-options-and-record-decisions.md",
+    "rules/06-validate-before-ui-work.md",
+    "rules/07-prepare-handoff-and-maintenance.md"
+  ]
+}

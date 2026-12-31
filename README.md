@@ -324,6 +324,7 @@ The npm v3.10.16 package was published from source commit [49fe3c5](https://gith
 
 ### New guidance modules
 
+- Access Control Review Workflow for authorization design, implementation review, automated and manual assessment, monitoring, and reassessment.
 - Data Protection Coding Standards for classification, encryption, key management, tokenization, retention, secure deletion, and logging hygiene.
 - Four workflows for AI agent incident response, evidence-based code review, privacy-conscious observability, and release notes.
 
@@ -335,7 +336,7 @@ The npm v3.10.16 package was published from source commit [49fe3c5](https://gith
 
 ### Package and repository updates
 
-- Extend packed-consumer checks and module catalogs for the new integrations and modules. The repository inventory now covers 125 modules.
+- Extend packed-consumer checks and module catalogs for the new integrations and modules. The repository inventory now covers 129 modules.
 - Refresh checked-in native rule exports and add implementation prompts and reports. These repository-only artifacts are not included in the npm package.
 
 ## Changes Since npm v3.10.13
@@ -764,7 +765,7 @@ Four module categories exist:
 
 - **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Appium, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Data Protection, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, React Native Testing Library, Ruby, Rust, MATLAB, Scala, Spring Framework and Spring Boot, SQL, Swift, TensorFlow, Terraform, TypeScript, Vue.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Data Protection and Privacy Engineering, Design (color), Docker, Kubernetes, MCP, PostgreSQL, Redis, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
-- **workflows** - process integration for spec-driven development, task tracking, incident response, code review, release notes, multi-tool distribution, local AI tooling, knowledge management, documentation authoring, observability, cost monitoring, experimentation, quality gates, and human decision gates. Currently shipped: adr-support, agent-engineering, agent-memory, agent-self-critique, ai-content-pipeline, beads, code-review, cost-control, cross-platform, database, decision-layer, documentation, experimentation, human-in-the-loop, incident-response, knowledge-sync, local-ai-stack, observability, openspec, prompt-engineering, quality-gates, release-notes, release-pipeline, security-review, token-budget, tool-calling, wordpress-plugin.
+- **workflows** - process integration for authorization review, spec-driven development, task tracking, incident response, code review, release notes, multi-tool distribution, local AI tooling, knowledge management, documentation authoring, observability, cost monitoring, experimentation, quality gates, and human decision gates. Currently shipped: access-control-review, adr-support, agent-engineering, agent-memory, agent-self-critique, ai-content-pipeline, beads, code-review, cost-control, cross-platform, database, decision-layer, documentation, experimentation, human-in-the-loop, incident-response, knowledge-sync, local-ai-stack, observability, openspec, prompt-engineering, quality-gates, release-notes, release-pipeline, security-review, token-budget, tool-calling, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: agent-harness, agent-loop-demo, design-patterns, gutenberg-block-plugin, mcp-server, rest-api-plugin, woocommerce-extension.
 
 The [Agent Engineering workflow](augment-extensions/workflows/agent-engineering/README.md) covers scoped agents, harnesses, bounded loops, and dependency graphs with validated contracts and runnable deterministic local examples. Link it with `augx link workflows/agent-engineering` from a checkout or package that contains the module.
@@ -1769,7 +1770,7 @@ For faster iteration, run the relevant Vitest subset with `npm run test:unit` or
 
 ## Module Catalog
 
-This inventory covers all 128 module manifests maintained in this repository: 58 coding standards, 35 domain rules, 28 workflow modules, and 7 example modules. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
+This inventory covers all 129 module manifests maintained in this repository: 58 coding standards, 35 domain rules, 29 workflow modules, and 7 example modules. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
 
 <a id="coding-standards"></a>
 ### Coding Standards (58)
@@ -1873,7 +1874,9 @@ This inventory covers all 128 module manifests maintained in this repository: 58
 - [Visual Design System](augment-extensions/visual-design/README.md) (<code>visual-design</code>): Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation. Rule topics: Accessibility, Color, Typography, and Motion Rules; Design Practice Rules; Visual Design Guidance Index; Platform and Layout Guidance.
 
 <a id="workflows"></a>
-### Workflows (28)
+### Workflows (29)
+
+- [Access Control Review Workflow](augment-extensions/workflows/access-control-review/README.md) (<code>workflows/access-control-review</code>): Project-agnostic guidance for authorization design, implementation review, automated and manual assessment, monitoring, and reassessment. Rule topics: Scope and Authorization Design; Implementation Review; Automated Review and Testing; Manual Review; Monitoring and Reassessment.
 
 - [ADR Support Module](augment-extensions/workflows/adr-support/README.md) (<code>workflows/adr-support</code>): Automatic Architecture Decision Record (ADR) management with decision detection, lifecycle tracking, templates, and integration with OpenSpec and Beads workflows. Rule topics: ADR Creation Guidelines; Beads Integration Rules; Conflict Detection Rules; Decision Detection Rules; ADR Lifecycle Management; OpenSpec Integration Rules; Template Selection Rules; ADR Validation Rules.
 - [Agent Engineering Workflow](augment-extensions/workflows/agent-engineering/README.md) (<code>workflows/agent-engineering</code>): Create scoped agents, protected harnesses, bounded loops, and durable dependency graphs with validated contracts and deterministic local examples. Rule topics: Responsibilities and Adoption; Agent Creation, Delegation, and Ownership; Contracts, Tools, Evidence, and Trust; Bounded Execution and Recovery; Graphs, Checkpoints, and Effects; Controlled Improvement and Evaluation.

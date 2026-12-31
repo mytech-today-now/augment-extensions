@@ -1,0 +1,60 @@
+{
+  "name": "access-control-review",
+  "version": "1.0.0",
+  "displayName": "Access Control Review Workflow",
+  "description": "Project-agnostic workflow for authorization design, implementation review, automated and manual assessment, monitoring, and reassessment.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 23279,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/access-control-review.",
+      "Read README.md and the rules that match the authorization change or review.",
+      "Follow the consuming project's authorization, security review, monitoring, and approval policies."
+    ]
+  },
+  "tags": [
+    "access control review",
+    "access-control-review",
+    "authorization workflow",
+    "authorization design",
+    "authorization review",
+    "authorization testing",
+    "access control",
+    "RBAC",
+    "ABAC",
+    "ReBAC",
+    "manual security review",
+    "continuous monitoring",
+    "reassessment",
+    "workflow"
+  ],
+  "files": [
+    "README.md",
+    "examples/authorization-review-record.md",
+    "module.json",
+    "rules/01-scope-and-authorization-design.md",
+    "rules/02-implementation-review.md",
+    "rules/03-automated-review-and-testing.md",
+    "rules/04-manual-review.md",
+    "rules/05-monitoring-and-reassessment.md",
+    "sources.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/authorization-review-record.md",
+    "rules/01-scope-and-authorization-design.md",
+    "rules/02-implementation-review.md",
+    "rules/03-automated-review-and-testing.md",
+    "rules/04-manual-review.md",
+    "rules/05-monitoring-and-reassessment.md",
+    "sources.md"
+  ]
+}

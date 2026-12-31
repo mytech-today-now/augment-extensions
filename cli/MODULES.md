@@ -1729,6 +1729,23 @@ augx link visual-design
 
 ## Workflows
 
+### Access Control Review Workflow
+- **Module**: `workflows/access-control-review`
+- **Version**: 1.0.0
+- **Character Count**: ~23,279
+- **Description**: Project-agnostic workflow for authorization design, implementation review, automated and manual assessment, monitoring, and reassessment.
+- **Contents**:
+  - 01 scope and authorization design
+  - 02 implementation review
+  - 03 automated review and testing
+  - 04 manual review
+  - 05 monitoring and reassessment
+
+**Usage**:
+```bash
+augx link workflows/access-control-review
+```
+
 ### Agent Engineering Workflow
 - **Module**: `workflows/agent-engineering`
 - **Version**: 1.0.0
@@ -2307,10 +2324,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 128
+- **Total Modules**: 129
 - **Coding Standards**: 58
 - **Domain Rules**: 35
-- **Workflows**: 25
+- **Workflows**: 26
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~7,024,392
+- **Total Character Count**: ~7,047,671

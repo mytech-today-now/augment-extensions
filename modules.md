@@ -1976,6 +1976,21 @@ augx show workflows/security-review README.md
 augx link workflows/security-review
 ```
 
+### Access Control Review Workflow
+- **Module**: `workflows/access-control-review`
+- **Version**: 1.0.0
+- **Character Count**: ~23,279
+- **Description**: Project-agnostic workflow for authorization design, implementation review, automated and manual assessment, monitoring, and reassessment.
+- **Contents**: Five lifecycle rules, a synthetic authorization decision and review record, and optional OWASP references.
+- **Boundaries**: Static guidance only. It does not enforce authorization, change permissions, run scanners, monitor live services, or guarantee security or compliance.
+
+**Usage**:
+```bash
+augx search authorization
+augx show workflows/access-control-review README.md
+augx link workflows/access-control-review
+```
+
 ### Token Budget Workflow
 - **Module**: `workflows/token-budget`
 - **Version**: 1.0.0
@@ -2229,11 +2244,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 121
+- **Total Modules**: 122
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 23
+- **Workflows**: 24
 - **Examples**: 7
 - **Total Skills**: 4
 - **Total Character Count**: ~6,801,708

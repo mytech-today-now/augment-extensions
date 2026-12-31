@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-31T17:00:33Z",
+  "lastUpdated": "2026-12-31T18:24:22.977Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -5186,6 +5186,31 @@
         "openspec/specs/domain-rules/data-protection/spec.md",
         "openspec/specs/terminal-manager/spec.md",
         "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "workflows/access-control-review": {
+      "path": "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-qpks"
+      ],
+      "relatedRules": [
+        "AGENTS.md",
+        "module-development.md",
+        ".beads/README.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/access-control-review/**",
+        "cli/src/commands/__tests__/access-control-review-module.integration.test.ts",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/archive/**/add-access-control-review-workflow/**",
+        "openspec/specs/workflows/access-control-review/spec.md",
+        "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/**"
       ],
       "dependencies": []
     }
@@ -18348,6 +18373,42 @@
       "relatedRules": [],
       "outputFiles": [],
       "dependencies": []
+    },
+    "bd-qpks": {
+      "title": "Add access control review workflow module",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/access-control-review"
+      ],
+      "relatedRules": [
+        "AGENTS.md",
+        "module-development.md",
+        ".beads/README.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/access-control-review/README.md",
+        "augment-extensions/workflows/access-control-review/module.json",
+        "augment-extensions/workflows/access-control-review/sources.md",
+        "augment-extensions/workflows/access-control-review/examples/authorization-review-record.md",
+        "augment-extensions/workflows/access-control-review/rules/01-scope-and-authorization-design.md",
+        "augment-extensions/workflows/access-control-review/rules/02-implementation-review.md",
+        "augment-extensions/workflows/access-control-review/rules/03-automated-review-and-testing.md",
+        "augment-extensions/workflows/access-control-review/rules/04-manual-review.md",
+        "augment-extensions/workflows/access-control-review/rules/05-monitoring-and-reassessment.md",
+        "cli/src/commands/__tests__/access-control-review-module.integration.test.ts",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json",
+        "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/.openspec.yaml",
+        "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/tasks.md",
+        "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/specs/workflows/access-control-review/spec.md",
+        "openspec/specs/workflows/access-control-review/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -21850,7 +21911,8 @@
         "bd-2h8x",
         "bd-nrau",
         "bd-h9lx",
-        "bd-go57"
+        "bd-go57",
+        "bd-qpks"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -21959,7 +22021,8 @@
         "coding-standards/data-protection",
         "workflows/migration",
         "add-data-protection-domain-rules",
-        "domain-rules/data-protection"
+        "domain-rules/data-protection",
+        "workflows/access-control-review"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -22696,7 +22759,8 @@
         "bd-2h8x",
         "bd-nrau",
         "bd-h9lx",
-        "bd-go57"
+        "bd-go57",
+        "bd-qpks"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -22797,7 +22861,8 @@
         "coding-standards/data-protection",
         "workflows/migration",
         "add-data-protection-domain-rules",
-        "domain-rules/data-protection"
+        "domain-rules/data-protection",
+        "workflows/access-control-review"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -22902,7 +22967,8 @@
         "bd-2h8x",
         "bd-vhkw",
         "bd-nrau",
-        "bd-h9lx"
+        "bd-h9lx",
+        "bd-qpks"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -22959,7 +23025,8 @@
         "coding-standards/data-protection",
         "workflows/migration",
         "add-data-protection-domain-rules",
-        "domain-rules/data-protection"
+        "domain-rules/data-protection",
+        "workflows/access-control-review"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -23787,7 +23854,8 @@
         "bd-ix4q",
         "bd-2h8x",
         "bd-nrau",
-        "bd-h9lx"
+        "bd-h9lx",
+        "bd-qpks"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -23850,7 +23918,8 @@
         "coding-standards/data-protection",
         "workflows/migration",
         "add-data-protection-domain-rules",
-        "domain-rules/data-protection"
+        "domain-rules/data-protection",
+        "workflows/access-control-review"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -23952,7 +24021,8 @@
         "bd-ix4q",
         "bd-2h8x",
         "bd-nrau",
-        "bd-h9lx"
+        "bd-h9lx",
+        "bd-qpks"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -24013,7 +24083,8 @@
         "coding-standards/data-protection",
         "workflows/migration",
         "add-data-protection-domain-rules",
-        "domain-rules/data-protection"
+        "domain-rules/data-protection",
+        "workflows/access-control-review"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -51224,6 +51295,229 @@
       "governedBy": [],
       "rulesApplied": [
         "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/access-control-review/README.md": {
+      "createdBy": "bd-qpks",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/access-control-review"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/access-control-review/module.json": {
+      "createdBy": "bd-qpks",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "testing/functional-tests",
+        "augment-extensions/spec",
+        "workflows/access-control-review"
+      ],
+      "rulesApplied": [
+        "character-count-management.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/access-control-review/sources.md": {
+      "createdBy": "bd-qpks",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/access-control-review"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/access-control-review/examples/authorization-review-record.md": {
+      "createdBy": "bd-qpks",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/access-control-review"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/access-control-review/rules/01-scope-and-authorization-design.md": {
+      "createdBy": "bd-qpks",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/access-control-review"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/access-control-review/rules/02-implementation-review.md": {
+      "createdBy": "bd-qpks",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/access-control-review"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/access-control-review/rules/03-automated-review-and-testing.md": {
+      "createdBy": "bd-qpks",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/access-control-review"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/access-control-review/rules/04-manual-review.md": {
+      "createdBy": "bd-qpks",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/access-control-review"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/access-control-review/rules/05-monitoring-and-reassessment.md": {
+      "createdBy": "bd-qpks",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/access-control-review"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "cli/src/commands/__tests__/access-control-review-module.integration.test.ts": {
+      "createdBy": "bd-qpks",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "add-jenkins-coding-standards",
+        "extend-host-integrations-ollama",
+        "augment-extensions/spec",
+        "workflows/access-control-review"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/.openspec.yaml": {
+      "createdBy": "bd-qpks",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": []
+    },
+    "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/design.md": {
+      "createdBy": "bd-qpks",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/access-control-review"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/proposal.md": {
+      "createdBy": "bd-qpks",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/access-control-review"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/tasks.md": {
+      "createdBy": "bd-qpks",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/access-control-review"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/specs/workflows/access-control-review/spec.md": {
+      "createdBy": "bd-qpks",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/access-control-review"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/access-control-review/spec.md": {
+      "createdBy": "bd-qpks",
+      "modifiedBy": [],
+      "governedBy": [
+        "harmonize-workflows",
+        "workflows/access-control-review"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     }
   }

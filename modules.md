@@ -1796,6 +1796,21 @@ augx show workflows/incident-response README.md
 augx link workflows/incident-response
 ```
 
+### Data Protection Lifecycle Workflow
+- **Module**: `workflows/data-protection`
+- **Version**: 1.0.0
+- **Character Count**: ~36,110
+- **Description**: Project-agnostic guidance for applying an approved classification scheme, mapping and minimizing data flows, selecting safeguards, recording evidence and exceptions, and coordinating a suspected data leak.
+- **Contents**: An index, six lifecycle rules, a practical review worksheet, and a fabricated end-to-end support-data leak scenario.
+- **Boundaries**: Static workflow guidance only. It does not enforce controls, monitor systems, determine legal obligations, or provide an incident-response service. Local policy, owner decisions, control operation, and external obligations remain with authorized people.
+
+**Usage**:
+```bash
+augx search "data classification"
+augx show workflows/data-protection README.md
+augx link workflows/data-protection
+```
+
 ### Experimentation Workflow
 - **Module**: `workflows/experimentation`
 - **Version**: 1.0.0
@@ -2229,11 +2244,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 121
+- **Total Modules**: 122
 - **Coding Standards**: 57
 - **Domain Rules**: 34
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 23
+- **Workflows**: 24
 - **Examples**: 7
 - **Total Skills**: 4
-- **Total Character Count**: ~6,801,708
+- **Total Character Count**: ~6,837,818

@@ -1870,6 +1870,24 @@ augx link workflows/cost-control
 augx link workflows/cross-platform
 ```
 
+### Data Protection Lifecycle Workflow
+- **Module**: `workflows/data-protection`
+- **Version**: 1.0.0
+- **Character Count**: ~36,110
+- **Description**: Project-agnostic workflow for assigning data ownership, applying an approved classification scheme, mapping data flows, selecting and verifying safeguards, and escalating suspected data leaks.
+- **Contents**:
+  - 00 index
+  - 01 ownership and classification
+  - 02 purpose minimization and flows
+  - 03 control selection and exceptions
+  - 04 control verification and review
+  - 05 suspected data leaks
+
+**Usage**:
+```bash
+augx link workflows/data-protection
+```
+
 ### Decision Layer Workflow
 - **Module**: `workflows/decision-layer`
 - **Version**: 1.3.0
@@ -2307,10 +2325,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 128
+- **Total Modules**: 129
 - **Coding Standards**: 58
 - **Domain Rules**: 35
-- **Workflows**: 25
+- **Workflows**: 26
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~7,024,392
+- **Total Character Count**: ~7,060,502

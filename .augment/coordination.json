@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-31T17:00:33Z",
+  "lastUpdated": "2026-12-31T18:11:41.120Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -273,7 +273,8 @@
         "bd-hi2k",
         "bd-ix4q",
         "bd-dl23",
-        "bd-h9lx"
+        "bd-h9lx",
+        "bd-v5um"
       ],
       "relatedRules": [
         "module-development.md",
@@ -875,7 +876,25 @@
         "augment-extensions/coding-standards/data-protection/**",
         "cli/src/commands/__tests__/data-protection-module.integration.test.ts",
         "openspec/changes/archive/2026-12-30-add-data-protection-coding-standards/**",
-        "openspec/specs/coding-standards/data-protection/spec.md"
+        "openspec/specs/coding-standards/data-protection/spec.md",
+        "augment-extensions/workflows/data-protection/README.md",
+        "augment-extensions/workflows/data-protection/examples/README.md",
+        "augment-extensions/workflows/data-protection/examples/data-protection-review-template.md",
+        "augment-extensions/workflows/data-protection/examples/synthetic-support-data-leak.md",
+        "augment-extensions/workflows/data-protection/module.json",
+        "augment-extensions/workflows/data-protection/rules/00-index.md",
+        "augment-extensions/workflows/data-protection/rules/01-ownership-and-classification.md",
+        "augment-extensions/workflows/data-protection/rules/02-purpose-minimization-and-flows.md",
+        "augment-extensions/workflows/data-protection/rules/03-control-selection-and-exceptions.md",
+        "augment-extensions/workflows/data-protection/rules/04-control-verification-and-review.md",
+        "augment-extensions/workflows/data-protection/rules/05-suspected-data-leaks.md",
+        "cli/src/commands/__tests__/data-protection-workflow-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/specs/workflows/data-protection/spec.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/tasks.md",
+        "openspec/specs/workflows/data-protection/spec.md"
       ]
     },
     "workflows/decision-layer": {
@@ -5185,6 +5204,90 @@
         "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/tasks.md",
         "openspec/specs/domain-rules/data-protection/spec.md",
         "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "add-data-protection-workflow": {
+      "path": "openspec/changes/archive/2026-12-31-add-data-protection-workflow/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-v5um"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/workflows/data-protection/README.md",
+        "augment-extensions/workflows/data-protection/examples/README.md",
+        "augment-extensions/workflows/data-protection/examples/data-protection-review-template.md",
+        "augment-extensions/workflows/data-protection/examples/synthetic-support-data-leak.md",
+        "augment-extensions/workflows/data-protection/module.json",
+        "augment-extensions/workflows/data-protection/rules/00-index.md",
+        "augment-extensions/workflows/data-protection/rules/01-ownership-and-classification.md",
+        "augment-extensions/workflows/data-protection/rules/02-purpose-minimization-and-flows.md",
+        "augment-extensions/workflows/data-protection/rules/03-control-selection-and-exceptions.md",
+        "augment-extensions/workflows/data-protection/rules/04-control-verification-and-review.md",
+        "augment-extensions/workflows/data-protection/rules/05-suspected-data-leaks.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/data-protection-workflow-module.integration.test.ts",
+        "docs/marketing/names.txt",
+        "modules.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/specs/workflows/data-protection/spec.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/tasks.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/specs/workflows/data-protection/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "workflows/data-protection": {
+      "path": "openspec/specs/workflows/data-protection/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-v5um"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/workflows/data-protection/README.md",
+        "augment-extensions/workflows/data-protection/examples/README.md",
+        "augment-extensions/workflows/data-protection/examples/data-protection-review-template.md",
+        "augment-extensions/workflows/data-protection/examples/synthetic-support-data-leak.md",
+        "augment-extensions/workflows/data-protection/module.json",
+        "augment-extensions/workflows/data-protection/rules/00-index.md",
+        "augment-extensions/workflows/data-protection/rules/01-ownership-and-classification.md",
+        "augment-extensions/workflows/data-protection/rules/02-purpose-minimization-and-flows.md",
+        "augment-extensions/workflows/data-protection/rules/03-control-selection-and-exceptions.md",
+        "augment-extensions/workflows/data-protection/rules/04-control-verification-and-review.md",
+        "augment-extensions/workflows/data-protection/rules/05-suspected-data-leaks.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/data-protection-workflow-module.integration.test.ts",
+        "docs/marketing/names.txt",
+        "modules.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/specs/workflows/data-protection/spec.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/tasks.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/specs/workflows/data-protection/spec.md",
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
@@ -18340,6 +18443,50 @@
       "relatedRules": [],
       "outputFiles": [],
       "dependencies": []
+    },
+    "bd-v5um": {
+      "title": "Add Data Protection Lifecycle Workflow module",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/workflows/data-protection/README.md",
+        "augment-extensions/workflows/data-protection/examples/README.md",
+        "augment-extensions/workflows/data-protection/examples/data-protection-review-template.md",
+        "augment-extensions/workflows/data-protection/examples/synthetic-support-data-leak.md",
+        "augment-extensions/workflows/data-protection/module.json",
+        "augment-extensions/workflows/data-protection/rules/00-index.md",
+        "augment-extensions/workflows/data-protection/rules/01-ownership-and-classification.md",
+        "augment-extensions/workflows/data-protection/rules/02-purpose-minimization-and-flows.md",
+        "augment-extensions/workflows/data-protection/rules/03-control-selection-and-exceptions.md",
+        "augment-extensions/workflows/data-protection/rules/04-control-verification-and-review.md",
+        "augment-extensions/workflows/data-protection/rules/05-suspected-data-leaks.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/data-protection-workflow-module.integration.test.ts",
+        "docs/marketing/names.txt",
+        "modules.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/specs/workflows/data-protection/spec.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/tasks.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/specs/workflows/data-protection/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -20196,7 +20343,8 @@
         "bd-ulqt",
         "bd-hi2k",
         "bd-ix4q",
-        "bd-h9lx"
+        "bd-h9lx",
+        "bd-v5um"
       ],
       "governedBy": [
         "terminal-manager",
@@ -20237,7 +20385,9 @@
         "coding-standards/react-native-testing-library",
         "add-data-protection-coding-standards",
         "add-data-protection-domain-rules",
-        "domain-rules/data-protection"
+        "domain-rules/data-protection",
+        "add-data-protection-workflow",
+        "workflows/data-protection"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -20657,7 +20807,8 @@
         "bd-ix4q",
         "bd-2h8x",
         "bd-nrau",
-        "bd-h9lx"
+        "bd-h9lx",
+        "bd-v5um"
       ],
       "governedBy": [
         "terminal-manager",
@@ -20713,7 +20864,9 @@
         "add-data-protection-coding-standards",
         "workflows/migration",
         "add-data-protection-domain-rules",
-        "domain-rules/data-protection"
+        "domain-rules/data-protection",
+        "add-data-protection-workflow",
+        "workflows/data-protection"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -21841,7 +21994,8 @@
         "bd-8bo2",
         "bd-2h8x",
         "bd-nrau",
-        "bd-h9lx"
+        "bd-h9lx",
+        "bd-v5um"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -21950,7 +22104,9 @@
         "coding-standards/data-protection",
         "workflows/migration",
         "add-data-protection-domain-rules",
-        "domain-rules/data-protection"
+        "domain-rules/data-protection",
+        "add-data-protection-workflow",
+        "workflows/data-protection"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -22686,7 +22842,8 @@
         "bd-8bo2",
         "bd-2h8x",
         "bd-nrau",
-        "bd-h9lx"
+        "bd-h9lx",
+        "bd-v5um"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -22787,7 +22944,9 @@
         "coding-standards/data-protection",
         "workflows/migration",
         "add-data-protection-domain-rules",
-        "domain-rules/data-protection"
+        "domain-rules/data-protection",
+        "add-data-protection-workflow",
+        "workflows/data-protection"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -22892,7 +23051,8 @@
         "bd-2h8x",
         "bd-vhkw",
         "bd-nrau",
-        "bd-h9lx"
+        "bd-h9lx",
+        "bd-v5um"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -22949,7 +23109,9 @@
         "coding-standards/data-protection",
         "workflows/migration",
         "add-data-protection-domain-rules",
-        "domain-rules/data-protection"
+        "domain-rules/data-protection",
+        "add-data-protection-workflow",
+        "workflows/data-protection"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -23777,7 +23939,8 @@
         "bd-ix4q",
         "bd-2h8x",
         "bd-nrau",
-        "bd-h9lx"
+        "bd-h9lx",
+        "bd-v5um"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -23840,7 +24003,9 @@
         "coding-standards/data-protection",
         "workflows/migration",
         "add-data-protection-domain-rules",
-        "domain-rules/data-protection"
+        "domain-rules/data-protection",
+        "add-data-protection-workflow",
+        "workflows/data-protection"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -23942,7 +24107,8 @@
         "bd-ix4q",
         "bd-2h8x",
         "bd-nrau",
-        "bd-h9lx"
+        "bd-h9lx",
+        "bd-v5um"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -24003,7 +24169,9 @@
         "coding-standards/data-protection",
         "workflows/migration",
         "add-data-protection-domain-rules",
-        "domain-rules/data-protection"
+        "domain-rules/data-protection",
+        "add-data-protection-workflow",
+        "workflows/data-protection"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -45926,7 +46094,8 @@
         "bd-s48b",
         "bd-ix4q",
         "bd-nrau",
-        "bd-h9lx"
+        "bd-h9lx",
+        "bd-v5um"
       ],
       "governedBy": [
         "workflows/openspec",
@@ -45934,7 +46103,9 @@
         "coding-standards/data-protection",
         "add-data-protection-domain-rules",
         "domain-rules/data-protection",
-        "terminal-manager"
+        "terminal-manager",
+        "add-data-protection-workflow",
+        "workflows/data-protection"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -51147,6 +51318,276 @@
         "module-development.md",
         "no-em-dash.md",
         "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/data-protection/README.md": {
+      "createdBy": "bd-v5um",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/data-protection/examples/README.md": {
+      "createdBy": "bd-v5um",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/data-protection/examples/data-protection-review-template.md": {
+      "createdBy": "bd-v5um",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/data-protection/examples/synthetic-support-data-leak.md": {
+      "createdBy": "bd-v5um",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/data-protection/module.json": {
+      "createdBy": "bd-v5um",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/data-protection/rules/00-index.md": {
+      "createdBy": "bd-v5um",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/data-protection/rules/01-ownership-and-classification.md": {
+      "createdBy": "bd-v5um",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/data-protection/rules/02-purpose-minimization-and-flows.md": {
+      "createdBy": "bd-v5um",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/data-protection/rules/03-control-selection-and-exceptions.md": {
+      "createdBy": "bd-v5um",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/data-protection/rules/04-control-verification-and-review.md": {
+      "createdBy": "bd-v5um",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/data-protection/rules/05-suspected-data-leaks.md": {
+      "createdBy": "bd-v5um",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/data-protection-workflow-module.integration.test.ts": {
+      "createdBy": "bd-v5um",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-data-protection-workflow/design.md": {
+      "createdBy": "bd-v5um",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-data-protection-workflow/proposal.md": {
+      "createdBy": "bd-v5um",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-data-protection-workflow/specs/terminal-manager/spec.md": {
+      "createdBy": "bd-v5um",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-data-protection-workflow/specs/workflows/data-protection/spec.md": {
+      "createdBy": "bd-v5um",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-data-protection-workflow/tasks.md": {
+      "createdBy": "bd-v5um",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/data-protection/spec.md": {
+      "createdBy": "bd-v5um",
+      "modifiedBy": [],
+      "governedBy": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     }

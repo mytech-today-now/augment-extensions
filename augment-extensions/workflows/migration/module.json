@@ -1,0 +1,66 @@
+{
+  "name": "migration",
+  "version": "1.0.0",
+  "displayName": "Migration Workflow",
+  "description": "Project-agnostic guidance for planning and validating framework migrations, language or runtime upgrades, and AI coding-tool changes with explicit compatibility evidence and recovery gates.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "migration",
+    "migration workflow",
+    "framework migration",
+    "framework upgrade",
+    "language migration",
+    "runtime upgrade",
+    "version compatibility",
+    "incremental migration",
+    "migration planning",
+    "rollback and recovery",
+    "AI coding tool migration",
+    "AI agent migration",
+    "Cursor to Claude Code",
+    "Next.js Pages Router",
+    "Next.js App Router"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 47865,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link static guidance with: augx link workflows/migration",
+      "Read the rule index and apply the lifecycle guidance relevant to the migration."
+    ]
+  },
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/cursor-to-claude-code.md",
+    "examples/nextjs-pages-to-app-router.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-scope-and-inventory.md",
+    "rules/02-compatibility-and-strategy.md",
+    "rules/03-phases-and-validation.md",
+    "rules/04-cutover-recovery-and-cleanup.md",
+    "rules/05-ai-coding-tool-migration.md",
+    "sources.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/cursor-to-claude-code.md",
+    "examples/nextjs-pages-to-app-router.md",
+    "rules/00-index.md",
+    "rules/01-scope-and-inventory.md",
+    "rules/02-compatibility-and-strategy.md",
+    "rules/03-phases-and-validation.md",
+    "rules/04-cutover-recovery-and-cleanup.md",
+    "rules/05-ai-coding-tool-migration.md",
+    "sources.md"
+  ]
+}

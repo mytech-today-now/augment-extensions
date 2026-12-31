@@ -363,6 +363,32 @@ describe('validateProjectAgnostic', () => {
     );
   });
 
+  it('allows exact official Cursor and Claude Code documentation hosts but warns about unknown and lookalike hosts', () => {
+    withModuleFixture(
+      {
+        'docs/sources.md': [
+          'https://cursor.com/guides/coding-agent-mcp',
+          'https://code.claude.com/docs/en/mcp',
+          'https://unrecognized.example/project/'
+        ].join('\n'),
+        'docs/cursor-lookalike.md': 'https://cursor.com.attacker.example/project/\n',
+        'docs/claude-lookalike.md': 'https://code.claude.com.attacker.example/docs/\n'
+      },
+      modulePath => {
+        const result = validateProjectAgnostic(modulePath);
+
+        expect(result.valid).toBe(true);
+        expect(result.errors).toEqual([]);
+        expect(result.warnings).toHaveLength(3);
+        expect(result.warnings).toEqual(expect.arrayContaining([
+          'Potential project-specific URL in sources.md: https://unrecognized.example',
+          'Potential project-specific URL in cursor-lookalike.md: https://cursor.com.attacker.example',
+          'Potential project-specific URL in claude-lookalike.md: https://code.claude.com.attacker.example'
+        ]));
+      }
+    );
+  });
+
   it('allows exact official Dart documentation and package hosts but warns about lookalikes', () => {
     withModuleFixture(
       {

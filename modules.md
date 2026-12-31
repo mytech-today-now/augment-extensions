@@ -1821,6 +1821,21 @@ augx show workflows/knowledge-sync README.md
 augx link workflows/knowledge-sync
 ```
 
+### Migration Workflow
+- **Module**: `workflows/migration`
+- **Version**: 1.0.0
+- **Character Count**: 47,865
+- **Description**: Project-agnostic guidance for planning framework migrations, language or runtime upgrades, and AI coding-tool changes with compatibility evidence, staged validation, owner decisions, and recovery gates.
+- **Contents**: Six focused rules, official references checked on 2026-12-30, and synthetic Cursor-to-Claude-Code and Next.js Pages-Router-to-App-Router examples.
+- **Boundaries**: Static guidance only. It does not run migrations, install tools, change project or provider settings, claim feature parity, or report fictional checks as completed.
+
+**Usage**:
+```bash
+augx search migration
+augx show workflows/migration README.md
+augx link workflows/migration
+```
+
 ### Beads Workflow
 - **Module**: `workflows/beads`
 - **Version**: 1.0.0

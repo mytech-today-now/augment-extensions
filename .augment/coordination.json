@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-31T02:08:18.962Z",
+  "lastUpdated": "2026-12-31T03:08:16.435Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -5075,6 +5075,34 @@
         "augment-extensions/**/*",
         "cli/**/*",
         "package.json"
+      ],
+      "dependencies": []
+    },
+    "workflows/migration": {
+      "path": "openspec/specs/workflows/migration/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-2h8x"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/migration/**",
+        "cli/src/commands/__tests__/migration-module.integration.test.ts",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "cli/src/utils/module-system.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json",
+        "openspec/changes/archive/2026-12-30-add-migration-workflow/**",
+        "openspec/specs/workflows/migration/spec.md"
       ],
       "dependencies": []
     }
@@ -18082,6 +18110,48 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-2h8x": {
+      "title": "Add project-agnostic migration workflow module",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/migration"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/migration/README.md",
+        "augment-extensions/workflows/migration/examples/README.md",
+        "augment-extensions/workflows/migration/examples/cursor-to-claude-code.md",
+        "augment-extensions/workflows/migration/examples/nextjs-pages-to-app-router.md",
+        "augment-extensions/workflows/migration/module.json",
+        "augment-extensions/workflows/migration/rules/00-index.md",
+        "augment-extensions/workflows/migration/rules/01-scope-and-inventory.md",
+        "augment-extensions/workflows/migration/rules/02-compatibility-and-strategy.md",
+        "augment-extensions/workflows/migration/rules/03-phases-and-validation.md",
+        "augment-extensions/workflows/migration/rules/04-cutover-recovery-and-cleanup.md",
+        "augment-extensions/workflows/migration/rules/05-ai-coding-tool-migration.md",
+        "augment-extensions/workflows/migration/sources.md",
+        "cli/src/commands/__tests__/migration-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-30-add-migration-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-30-add-migration-workflow/design.md",
+        "openspec/changes/archive/2026-12-30-add-migration-workflow/specs/workflows/migration/spec.md",
+        "openspec/changes/archive/2026-12-30-add-migration-workflow/tasks.md",
+        "cli/src/utils/module-system.ts",
+        "cli/src/__tests__/utils/module-system.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json",
+        "openspec/specs/workflows/migration/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -18101,7 +18171,8 @@
           "coding-standards/cordova",
           "coding-standards/r",
           "domain-rules/postgresql",
-          "coding-standards/nestjs"
+          "coding-standards/nestjs",
+          "workflows/migration"
         ],
         "tasks": [
           "bd-k0z6",
@@ -18112,7 +18183,8 @@
           "bd-36ge",
           "bd-qd32",
           "bd-gqmx",
-          "bd-8rnl"
+          "bd-8rnl",
+          "bd-2h8x"
         ]
       },
       "priority": "high"
@@ -18148,7 +18220,8 @@
           "coding-standards/r",
           "mcp-process-lifecycle",
           "domain-rules/postgresql",
-          "coding-standards/nestjs"
+          "coding-standards/nestjs",
+          "workflows/migration"
         ],
         "tasks": [
           "bd-k0z6",
@@ -18161,7 +18234,8 @@
           "bd-pnp9",
           "bd-qd32",
           "bd-gqmx",
-          "bd-8rnl"
+          "bd-8rnl",
+          "bd-2h8x"
         ]
       },
       "priority": "medium"
@@ -18184,7 +18258,8 @@
           "coding-standards/r",
           "mcp-process-lifecycle",
           "domain-rules/postgresql",
-          "coding-standards/nestjs"
+          "coding-standards/nestjs",
+          "workflows/migration"
         ],
         "tasks": [
           "bd-k0z6",
@@ -18202,7 +18277,8 @@
           "bd-x7j8",
           "bd-0e43",
           "bd-go57",
-          "bd-8rnl"
+          "bd-8rnl",
+          "bd-2h8x"
         ]
       },
       "priority": "high"
@@ -18237,7 +18313,8 @@
           "automatic-module-context",
           "mcp-process-lifecycle",
           "domain-rules/postgresql",
-          "coding-standards/nestjs"
+          "coding-standards/nestjs",
+          "workflows/migration"
         ],
         "tasks": [
           "bd-2875",
@@ -18247,7 +18324,8 @@
           "bd-pnp9",
           "bd-qd32",
           "bd-gqmx",
-          "bd-8rnl"
+          "bd-8rnl",
+          "bd-2h8x"
         ]
       },
       "priority": "high"
@@ -20210,7 +20288,8 @@
         "bd-dn2m",
         "bd-ulqt",
         "bd-hi2k",
-        "bd-w7nb"
+        "bd-w7nb",
+        "bd-2h8x"
       ],
       "governedBy": [
         "terminal-manager",
@@ -20232,7 +20311,8 @@
         "add-rails-coding-standards",
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
-        "examples/agent-harness"
+        "examples/agent-harness",
+        "workflows/migration"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -20383,7 +20463,8 @@
         "bd-wg9x",
         "bd-u4vw",
         "bd-8ms2",
-        "bd-ix4q"
+        "bd-ix4q",
+        "bd-2h8x"
       ],
       "governedBy": [
         "terminal-manager",
@@ -20436,7 +20517,8 @@
         "workflows/release-notes",
         "workflows/code-review",
         "workflows/observability",
-        "add-data-protection-coding-standards"
+        "add-data-protection-coding-standards",
+        "workflows/migration"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -21561,7 +21643,8 @@
         "bd-u4vw",
         "bd-8ms2",
         "bd-ix4q",
-        "bd-8bo2"
+        "bd-8bo2",
+        "bd-2h8x"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -21667,7 +21750,8 @@
         "workflows/code-review",
         "workflows/observability",
         "add-data-protection-coding-standards",
-        "coding-standards/data-protection"
+        "coding-standards/data-protection",
+        "workflows/migration"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -22400,7 +22484,8 @@
         "bd-u4vw",
         "bd-8ms2",
         "bd-ix4q",
-        "bd-8bo2"
+        "bd-8bo2",
+        "bd-2h8x"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -22498,7 +22583,8 @@
         "workflows/code-review",
         "workflows/observability",
         "add-data-protection-coding-standards",
-        "coding-standards/data-protection"
+        "coding-standards/data-protection",
+        "workflows/migration"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -22599,7 +22685,8 @@
         "bd-wg9x",
         "bd-u4vw",
         "bd-8ms2",
-        "bd-ix4q"
+        "bd-ix4q",
+        "bd-2h8x"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -22653,7 +22740,8 @@
         "workflows/code-review",
         "workflows/observability",
         "add-data-protection-coding-standards",
-        "coding-standards/data-protection"
+        "coding-standards/data-protection",
+        "workflows/migration"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -23478,7 +23566,8 @@
         "bd-wg9x",
         "bd-u4vw",
         "bd-8ms2",
-        "bd-ix4q"
+        "bd-ix4q",
+        "bd-2h8x"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -23538,7 +23627,8 @@
         "workflows/code-review",
         "workflows/observability",
         "add-data-protection-coding-standards",
-        "coding-standards/data-protection"
+        "coding-standards/data-protection",
+        "workflows/migration"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -23637,7 +23727,8 @@
         "bd-wg9x",
         "bd-u4vw",
         "bd-8ms2",
-        "bd-ix4q"
+        "bd-ix4q",
+        "bd-2h8x"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -23695,7 +23786,8 @@
         "workflows/code-review",
         "workflows/observability",
         "add-data-protection-coding-standards",
-        "coding-standards/data-protection"
+        "coding-standards/data-protection",
+        "workflows/migration"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -32008,7 +32100,8 @@
         "bd-z1hn",
         "bd-0upp",
         "bd-hi2k",
-        "bd-w7nb"
+        "bd-w7nb",
+        "bd-2h8x"
       ],
       "governedBy": [
         "coding-standards/ruby",
@@ -32024,7 +32117,8 @@
         "coding-standards/haskell",
         "add-rails-coding-standards",
         "coding-standards/react-native-testing-library",
-        "examples/agent-harness"
+        "examples/agent-harness",
+        "workflows/migration"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -50121,6 +50215,240 @@
       "rulesApplied": [
         "html-standards.md",
         "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/migration/README.md": {
+      "createdBy": "bd-2h8x",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/migration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/migration/examples/README.md": {
+      "createdBy": "bd-2h8x",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/migration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/migration/examples/cursor-to-claude-code.md": {
+      "createdBy": "bd-2h8x",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/migration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/migration/examples/nextjs-pages-to-app-router.md": {
+      "createdBy": "bd-2h8x",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/migration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/migration/module.json": {
+      "createdBy": "bd-2h8x",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/migration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/migration/rules/00-index.md": {
+      "createdBy": "bd-2h8x",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/migration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/migration/rules/01-scope-and-inventory.md": {
+      "createdBy": "bd-2h8x",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/migration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/migration/rules/02-compatibility-and-strategy.md": {
+      "createdBy": "bd-2h8x",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/migration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/migration/rules/03-phases-and-validation.md": {
+      "createdBy": "bd-2h8x",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/migration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/migration/rules/04-cutover-recovery-and-cleanup.md": {
+      "createdBy": "bd-2h8x",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/migration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/migration/rules/05-ai-coding-tool-migration.md": {
+      "createdBy": "bd-2h8x",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/migration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/migration/sources.md": {
+      "createdBy": "bd-2h8x",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/migration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/migration-module.integration.test.ts": {
+      "createdBy": "bd-2h8x",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/migration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-30-add-migration-workflow/proposal.md": {
+      "createdBy": "bd-2h8x",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/migration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-30-add-migration-workflow/design.md": {
+      "createdBy": "bd-2h8x",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/migration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-30-add-migration-workflow/specs/workflows/migration/spec.md": {
+      "createdBy": "bd-2h8x",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/migration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-30-add-migration-workflow/tasks.md": {
+      "createdBy": "bd-2h8x",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/migration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/migration/spec.md": {
+      "createdBy": "bd-2h8x",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/migration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     }
   }

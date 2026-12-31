@@ -1960,6 +1960,24 @@ augx link workflows/knowledge-sync
 augx link workflows/local-ai-stack
 ```
 
+### Migration Workflow
+- **Module**: `workflows/migration`
+- **Version**: 1.0.0
+- **Character Count**: ~47,865
+- **Description**: Project-agnostic guidance for planning and validating framework migrations, language or runtime upgrades, and AI coding-tool changes with explicit compatibility evidence and recovery gates.
+- **Contents**:
+  - 00 index
+  - 01 scope and inventory
+  - 02 compatibility and strategy
+  - 03 phases and validation
+  - 04 cutover recovery and cleanup
+  - 05 ai coding tool migration
+
+**Usage**:
+```bash
+augx link workflows/migration
+```
+
 ### Agent Observability Workflow
 - **Module**: `workflows/observability`
 - **Version**: 1.0.0
@@ -2253,10 +2271,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 125
+- **Total Modules**: 126
 - **Coding Standards**: 58
 - **Domain Rules**: 34
-- **Workflows**: 23
+- **Workflows**: 24
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~6,916,577
+- **Total Character Count**: ~6,964,442

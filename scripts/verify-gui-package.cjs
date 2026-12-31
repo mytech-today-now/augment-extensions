@@ -87,6 +87,8 @@ const releaseNotesId = 'workflows/release-notes';
 expected.push(releaseNotesId);
 const knowledgeSyncId = 'workflows/knowledge-sync';
 expected.push(knowledgeSyncId);
+const migrationId = 'workflows/migration';
+expected.push(migrationId);
 const localAiStackId = 'workflows/local-ai-stack';
 expected.push(localAiStackId);
 const costControlId = 'workflows/cost-control';
@@ -6436,6 +6438,118 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display knowledge-sync asset ' + asset);
+    }
+  });
+  const packagedMigration = discoverModules().find(module => module.fullName === migrationId);
+  check('installed migration inventory, assets, searches, show, and validation survive packaging', () => {
+    assert(packagedMigration, 'Packaged migration workflow was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedMigration.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'migration');
+    assert.strictEqual(manifest.displayName, 'Migration Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedMigration.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedMigration), manifest.guiAssets.slice().sort());
+    assert(!manifest.guiAssets.includes('module.json'), 'GUI assets must not expose module metadata as guidance');
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)), 'Every GUI asset must be declared in the file inventory');
+    assert.strictEqual(calculateModuleCharacterCount(packagedMigration.path), manifest.augment.characterCount);
+    assert(command(['validate', migrationId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === migrationId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedMigration.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged migration asset was empty: ' + asset);
+      assert(command(['show', migrationId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged migration asset was not readable: ' + asset);
+    }
+    for (const query of [
+      migrationId, 'framework migration', 'language migration', 'runtime upgrade',
+      'Cursor to Claude Code', 'Next.js App Router'
+    ]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + migrationId), 'Packaged migration search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + migrationId).length - 1, 1,
+        'Packaged migration search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedMigration, query), 'Generic module search did not match ' + query);
+    }
+    const unsafeAssets = {
+      ...packagedMigration,
+      metadata: {
+        ...packagedMigration.metadata,
+        guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md', 'not-listed.md']
+      }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(unsafeAssets), manifest.guiAssets.slice().sort());
+  });
+  const migrationManifest = JSON.parse(fs.readFileSync(
+    path.join(packagedMigration.path, 'module.json'), 'utf8'
+  ));
+  const migrationProject = path.join(consumer, 'migration fixture');
+  const migrationConfig = path.join(migrationProject, '.augment', 'extensions.json');
+  const migrationHandwritten = path.join(migrationProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(migrationHandwritten), { recursive: true });
+  const migrationProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'migration fixture' }
+  };
+  fs.writeFileSync(migrationConfig, JSON.stringify(migrationProjectState));
+  fs.writeFileSync(migrationHandwritten, '# Keep this file\n');
+  let migrationSelectionCount = 0;
+  const migrationLogStart = logs.length;
+  const migrationOriginalDirectory = process.cwd();
+  try {
+    process.chdir(migrationProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'framework migration' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: migrationId },
+      ...migrationManifest.guiAssets.map(asset => ({ asset })),
+      { asset: 'back' },
+      { action: 'link-workflows' }, { selectedModules: [migrationId, tokenBudgetId] }, { confirm: false },
+      { action: 'link-workflows' }, { selectedModules: [migrationId, tokenBudgetId] }, { confirm: true },
+      { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
+      { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === migrationId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of migrationManifest.guiAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        migrationSelectionCount += 1;
+        const migrationChoice = selectionQuestion.choices.find(choice => choice.value === migrationId);
+        assert(migrationChoice, 'Installed GUI omitted migration from workflow selections');
+        assert.strictEqual(migrationChoice.checked, migrationSelectionCount === 3,
+          'Installed GUI did not show the prior migration link state');
+        const state = JSON.parse(fs.readFileSync(migrationConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === migrationId),
+          migrationSelectionCount === 3
+        );
+      }
+    });
+  } finally {
+    process.chdir(migrationOriginalDirectory);
+  }
+  check('installed migration GUI searches, browses every asset, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(migrationLogStart).join('\n');
+    assert.strictEqual(migrationSelectionCount, 3);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(migrationConfig, 'utf8')), migrationProjectState);
+    assert.strictEqual(fs.readFileSync(migrationHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + migrationId));
+    assert(output.includes('Purpose: ' + packagedMigration.metadata.description));
+    for (const asset of migrationManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedMigration.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display migration asset ' + asset);
     }
   });
   assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');

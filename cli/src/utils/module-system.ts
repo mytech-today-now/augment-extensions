@@ -1414,7 +1414,10 @@ export function validateProjectAgnostic(modulePath: string): ValidationResult {
     for (const pattern of urlPatterns) {
       const matches = content.match(pattern);
       if (matches) {
-        const documentationHosts = new Set(['supabase.com', 'www.supabase.com', 'postgresql.org', 'www.postgresql.org']);
+        const documentationHosts = new Set([
+          'supabase.com', 'www.supabase.com', 'postgresql.org', 'www.postgresql.org',
+          'cursor.com', 'code.claude.com'
+        ]);
         const projectSpecificMatches = matches.filter(match => {
           const hostname = new URL(match).hostname.toLowerCase();
           return !documentationHosts.has(hostname) && hostname !== 'invalid' && !hostname.endsWith('.invalid');

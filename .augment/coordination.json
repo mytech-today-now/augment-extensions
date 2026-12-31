@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-31T05:01:03.557Z",
+  "lastUpdated": "2026-12-31T05:45:15.274Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -18171,7 +18171,7 @@
     },
     "bd-nrau": {
       "title": "Add documentation workflow module",
-      "status": "in_progress",
+      "status": "closed",
       "relatedSpecs": [],
       "relatedRules": [
         "module-development.md",

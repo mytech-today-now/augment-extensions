@@ -18566,6 +18566,22 @@
         "openspec/specs/coding-standards/access-control/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-28re": {
+      "title": "Create interaction-design workflow implementation prompt",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "ai-prompts/workflows-interaction-design.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {

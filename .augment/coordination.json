@@ -18409,6 +18409,22 @@
         "openspec/specs/workflows/access-control-review/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-f2p8": {
+      "title": "Prepare Augx Reddit post drafts",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "augment-extensions/domain-rules/marketing/rules/04-social-media-marketing.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "docs/marketing/reddit-posts.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": [],
+      "lastUpdated": "2026-12-31T18:35:48.000Z"
     }
   },
   "rules": {
@@ -51517,6 +51533,16 @@
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "docs/marketing/reddit-posts.md": {
+      "createdBy": "bd-f2p8",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "augment-extensions/domain-rules/marketing/rules/04-social-media-marketing.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     }

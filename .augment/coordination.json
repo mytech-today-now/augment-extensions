@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-31T20:47:51.729Z",
+  "lastUpdated": "2026-12-31T20:52:57.486Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -18615,7 +18615,7 @@
     },
     "bd-2ls3": {
       "title": "Add domain-rules/access-control module",
-      "status": "in_progress",
+      "status": "closed",
       "relatedSpecs": [
         "add-domain-rules-access-control"
       ],
@@ -18663,7 +18663,7 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": [],
-      "lastUpdated": "2026-12-31T20:47:51.727Z"
+      "lastUpdated": "2026-12-31T20:52:57.484Z"
     }
   },
   "rules": {

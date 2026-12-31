@@ -21,4 +21,4 @@
 
 - [x] 4.1 Run module validation, focused source tests, atomic-config retry tests, neighboring search regressions, catalog check, strict OpenSpec validation, lint, and the required package verifier; record each actual command and result.
 - [x] 4.2 Sync the validated capability deltas into canonical specs and archive the completed OpenSpec change; verify the archived capability and terminal-manager scenarios with strict validation.
-- [ ] 4.3 Close `bd-2ls3` through native Beads and synchronize Beads; stage only task-owned changes, commit, pull with rebase, push the intended branch, and verify Git and remote status.
+- [x] 4.3 Close `bd-2ls3` through native Beads and synchronize Beads; stage only task-owned changes, commit, pull with rebase, push the intended branch, and verify Git and remote status.

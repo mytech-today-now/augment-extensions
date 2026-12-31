@@ -5213,6 +5213,56 @@
         "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/**"
       ],
       "dependencies": []
+    },
+    "coding-standards/access-control": {
+      "path": "openspec/specs/coding-standards/access-control/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-4en2"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/coding-standards/access-control/CHANGELOG.md",
+        "augment-extensions/coding-standards/access-control/README.md",
+        "augment-extensions/coding-standards/access-control/VERSION",
+        "augment-extensions/coding-standards/access-control/examples/README.md",
+        "augment-extensions/coding-standards/access-control/examples/authorization-code-review-checklist.md",
+        "augment-extensions/coding-standards/access-control/examples/policy-test-matrix.md",
+        "augment-extensions/coding-standards/access-control/examples/resource-access-review.md",
+        "augment-extensions/coding-standards/access-control/metadata.json",
+        "augment-extensions/coding-standards/access-control/module.json",
+        "augment-extensions/coding-standards/access-control/rules/00-index.md",
+        "augment-extensions/coding-standards/access-control/rules/01-authorization-foundations.md",
+        "augment-extensions/coding-standards/access-control/rules/02-rbac.md",
+        "augment-extensions/coding-standards/access-control/rules/03-abac.md",
+        "augment-extensions/coding-standards/access-control/rules/04-rebac.md",
+        "augment-extensions/coding-standards/access-control/rules/05-policy-as-code.md",
+        "augment-extensions/coding-standards/access-control/rules/06-object-and-tenant-authorization.md",
+        "augment-extensions/coding-standards/access-control/rules/07-privileged-actions.md",
+        "augment-extensions/coding-standards/access-control/rules/08-caching-revocation-and-operations.md",
+        "augment-extensions/coding-standards/access-control/rules/09-review-and-testing.md",
+        "augment-extensions/coding-standards/access-control/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/access-control-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/specs/coding-standards/access-control/spec.md",
+        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/access-control/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -18425,6 +18475,56 @@
       ],
       "dependencies": [],
       "lastUpdated": "2026-12-31T18:35:48.000Z"
+    },
+    "bd-4en2": {
+      "title": "Implement coding-standards/access-control module",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "coding-standards/access-control"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/coding-standards/access-control/CHANGELOG.md",
+        "augment-extensions/coding-standards/access-control/README.md",
+        "augment-extensions/coding-standards/access-control/VERSION",
+        "augment-extensions/coding-standards/access-control/examples/README.md",
+        "augment-extensions/coding-standards/access-control/examples/authorization-code-review-checklist.md",
+        "augment-extensions/coding-standards/access-control/examples/policy-test-matrix.md",
+        "augment-extensions/coding-standards/access-control/examples/resource-access-review.md",
+        "augment-extensions/coding-standards/access-control/metadata.json",
+        "augment-extensions/coding-standards/access-control/module.json",
+        "augment-extensions/coding-standards/access-control/rules/00-index.md",
+        "augment-extensions/coding-standards/access-control/rules/01-authorization-foundations.md",
+        "augment-extensions/coding-standards/access-control/rules/02-rbac.md",
+        "augment-extensions/coding-standards/access-control/rules/03-abac.md",
+        "augment-extensions/coding-standards/access-control/rules/04-rebac.md",
+        "augment-extensions/coding-standards/access-control/rules/05-policy-as-code.md",
+        "augment-extensions/coding-standards/access-control/rules/06-object-and-tenant-authorization.md",
+        "augment-extensions/coding-standards/access-control/rules/07-privileged-actions.md",
+        "augment-extensions/coding-standards/access-control/rules/08-caching-revocation-and-operations.md",
+        "augment-extensions/coding-standards/access-control/rules/09-review-and-testing.md",
+        "augment-extensions/coding-standards/access-control/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/access-control-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/specs/coding-standards/access-control/spec.md",
+        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/access-control/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {

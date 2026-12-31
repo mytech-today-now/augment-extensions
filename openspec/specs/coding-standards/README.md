@@ -16,6 +16,15 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 
 ## Specifications
 
+### [Access Control Coding Standards](./access-control/spec.md)
+- **Module**: `augment-extensions/coding-standards/access-control/`
+- **Canonical ID**: `coding-standards/access-control`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic cross-language guidance for authorization foundations, RBAC, ABAC, ReBAC, policy-as-code, object and tenant checks, privileged actions, caching, and revocation.
+- **Compatibility**: The consuming project's identity, policy, framework, provider, and authorization engine remain authoritative. The module adds no Augx enforcement.
+- **Examples**: Static fictional review material with labeled pseudocode and both permitted and denied cases.
+
+
 ### [MATLAB Coding Standards](./matlab/spec.md)
 - **Module**: `augment-extensions/coding-standards/matlab/`
 - **Canonical ID**: `coding-standards/matlab`

@@ -19,6 +19,21 @@ Use `augx gui` to search canonical module metadata, inspect guidance and templat
 
 ## Coding Standards
 
+### Access Control Coding Standards
+- **Module**: `coding-standards/access-control`
+- **Version**: 1.0.0
+- **Character Count**: ~48,524
+- **Description**: Cross-language guidance for RBAC, ABAC, ReBAC, policy-as-code, object and tenant access, privilege boundaries, and revocation.
+- **Contents**: Authorization foundations, role and attribute models, relationships, policy lifecycle, object checks, privileged actions, caching, revocation, review, and tests.
+
+**Usage**:
+
+```sh
+augx search authorization
+augx show coding-standards/access-control
+augx link coding-standards/access-control
+```
+
 ### Angular Coding Standards
 - **Module**: `coding-standards/angular`
 - **Version**: 1.0.0

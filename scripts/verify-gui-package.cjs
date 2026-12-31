@@ -54,8 +54,9 @@ const haskellId = 'coding-standards/haskell';
 const tensorflowId = 'coding-standards/tensorflow';
 const matlabId = 'coding-standards/matlab';
 const dataProtectionId = 'coding-standards/data-protection';
+const accessControlId = 'coding-standards/access-control';
 const privacyEngineeringId = 'domain-rules/data-protection';
-const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, appiumId, aiDevelopmentId, dockerId, elasticsearchId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, supabaseId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, railsId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId, dataProtectionId, privacyEngineeringId];
+const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, appiumId, aiDevelopmentId, dockerId, elasticsearchId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, supabaseId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, railsId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId, dataProtectionId, accessControlId, privacyEngineeringId];
 const openSpecId = 'workflows/openspec';
 expected.push(openSpecId);
 const tokenBudgetId = 'workflows/token-budget';
@@ -109,7 +110,7 @@ const requestedCodingStandards = [
   'coding-standards/html', 'coding-standards/html-css-js', 'coding-standards/java', 'coding-standards/jest', jenkinsId, nestjsId,
   'coding-standards/js', 'coding-standards/nodejs', 'coding-standards/perl', 'coding-standards/php', 'coding-standards/playwright',
   powershellId, pythonId, pythonMlAiId, 'coding-standards/q', leanId, rId, 'coding-standards/react',
-  rustId, rubyId, railsId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, ansibleId, vueId, nextjsId, assemblyId, graphqlId, matlabId, dataProtectionId
+  rustId, rubyId, railsId, 'coding-standards/spring', 'coding-standards/swift', 'coding-standards/typescript', angularId, ansibleId, vueId, nextjsId, assemblyId, graphqlId, matlabId, dataProtectionId, accessControlId
 ];
 expected.push(haskellId);
 requestedCodingStandards.push(haskellId);
@@ -5712,6 +5713,121 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display Data Protection asset ' + asset);
+    }
+  });
+  const packagedAccessControl = discoverModules().find(module => module.fullName === accessControlId);
+  check('installed Access Control metadata, inventory, assets, searches, and validation survive packaging', () => {
+    assert(packagedAccessControl, 'Packaged Access Control module was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === accessControlId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedAccessControl.path, 'module.json'), 'utf8'));
+    const metadata = packagedAccessControl.metadata;
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'access-control-standards');
+    assert.strictEqual(manifest.displayName, 'Access Control Coding Standards');
+    assert.strictEqual(manifest.type, 'coding-standards');
+    assert.strictEqual(manifest.augment.category, 'coding-standards');
+    assert.strictEqual(metadata.name, manifest.name);
+    assert.strictEqual(metadata.displayName, manifest.displayName);
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedAccessControl.path).sort());
+    assert.deepStrictEqual(manifest.guiAssets, manifest.guiAssets.slice().sort());
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)));
+    assert(manifest.guiAssets.every(asset => asset.endsWith('.md')));
+    assert(!manifest.guiAssets.includes('module.json'));
+    assert(!manifest.guiAssets.includes('metadata.json'));
+    assert.strictEqual(manifest.augment.characterCount, calculateModuleCharacterCount(packagedAccessControl.path));
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert(command(['validate', accessControlId]).stdout.includes('Character count matches declaration'));
+    const guiMatches = filterModulesForGui(discoverModules()).filter(module => module.fullName === accessControlId);
+    assert.strictEqual(guiMatches.length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedAccessControl.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged Access Control asset was empty: ' + asset);
+      assert(command(['show', accessControlId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged Access Control asset was not readable: ' + asset);
+    }
+    for (const query of [accessControlId, manifest.displayName, 'access-control-standards', 'RBAC', 'object-level-authorization']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + accessControlId), 'Packaged Access Control search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + accessControlId).length - 1, 1,
+        'Packaged Access Control search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedAccessControl, query), 'Generic module search did not match ' + query);
+    }
+  });
+  const accessControlProject = path.join(consumer, 'access-control fixture');
+  const accessControlConfig = path.join(accessControlProject, '.augment', 'extensions.json');
+  const accessControlHandwritten = path.join(accessControlProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(accessControlHandwritten), { recursive: true });
+  const accessControlProjectState = {
+    version: 'fixture',
+    modules: [{ name: 'coding-standards/java', version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true },
+    custom: { source: 'fixture' }
+  };
+  fs.writeFileSync(accessControlConfig, JSON.stringify(accessControlProjectState));
+  fs.writeFileSync(accessControlHandwritten, '# Keep this file\n');
+  const accessControlLink = cp.spawnSync(process.execPath, [cli, 'link', accessControlId], {
+    cwd: accessControlProject, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000
+  });
+  assert.strictEqual(accessControlLink.status, 0,
+    'Installed Access Control CLI link failed: ' + accessControlLink.stderr);
+  assert(JSON.parse(fs.readFileSync(accessControlConfig, 'utf8')).modules.some(module => module.name === accessControlId),
+    'Installed Access Control CLI did not link the module');
+  const accessControlUnlink = cp.spawnSync(process.execPath, [cli, 'unlink', accessControlId], {
+    cwd: accessControlProject, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000
+  });
+  assert.strictEqual(accessControlUnlink.status, 0,
+    'Installed Access Control CLI unlink failed: ' + accessControlUnlink.stderr);
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(accessControlConfig, 'utf8')), accessControlProjectState,
+    'Installed Access Control CLI lifecycle changed unrelated project configuration');
+  assert.strictEqual(fs.readFileSync(accessControlHandwritten, 'utf8'), '# Keep this file\n');
+  const accessControlAssets = getGuiModuleAssets(packagedAccessControl);
+  let accessControlSelectionCount = 0;
+  const accessControlLogStart = logs.length;
+  const accessControlOriginalDirectory = process.cwd();
+  try {
+    process.chdir(accessControlProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'authorization' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: accessControlId }, ...accessControlAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [accessControlId] }, { confirm: false },
+      { asset: 'manage' }, { selectedModules: [accessControlId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === accessControlId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of accessControlAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        accessControlSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === accessControlId));
+        const state = JSON.parse(fs.readFileSync(accessControlConfig, 'utf8'));
+        const expectedLinkedState = [false, false, true][accessControlSelectionCount - 1];
+        assert.strictEqual(state.modules.some(module => module.name === accessControlId), expectedLinkedState);
+      }
+    });
+  } finally {
+    process.chdir(accessControlOriginalDirectory);
+  }
+  check('installed Access Control GUI searches, browses every asset, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(accessControlLogStart).join('\n');
+    assert.strictEqual(accessControlSelectionCount, 3);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(accessControlConfig, 'utf8')), accessControlProjectState);
+    assert.strictEqual(fs.readFileSync(accessControlHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + accessControlId));
+    assert(output.includes('Purpose: ' + packagedAccessControl.metadata.description));
+    assert(output.includes('Linked version: (not linked)'));
+    assert(output.includes('Linked version: 1.0.0'));
+    for (const asset of accessControlAssets) {
+      const content = fs.readFileSync(path.join(packagedAccessControl.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display Access Control asset ' + asset);
     }
   });
   const packagedAgentSelfCritique = discoverModules().find(module => module.fullName === agentSelfCritiqueId);

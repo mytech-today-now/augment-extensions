@@ -17,6 +17,28 @@ augx link <module-name>
 
 ## Coding Standards
 
+### Access Control Coding Standards
+- **Module**: `coding-standards/access-control`
+- **Version**: 1.0.0
+- **Character Count**: ~48,524
+- **Description**: Project-agnostic, cross-language guidance for authorization models, policy lifecycle, object and tenant access, privilege boundaries, and revocation.
+- **Contents**:
+  - 00 index
+  - 01 authorization foundations
+  - 02 rbac
+  - 03 abac
+  - 04 rebac
+  - 05 policy as code
+  - 06 object and tenant authorization
+  - 07 privileged actions
+  - 08 caching revocation and operations
+  - 09 review and testing
+
+**Usage**:
+```bash
+augx link coding-standards/access-control
+```
+
 ### Angular Coding Standards
 - **Module**: `coding-standards/angular`
 - **Version**: 1.0.0
@@ -2324,10 +2346,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 129
-- **Coding Standards**: 58
+- **Total Modules**: 130
+- **Coding Standards**: 59
 - **Domain Rules**: 35
 - **Workflows**: 26
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~7,047,671
+- **Total Character Count**: ~7,096,195

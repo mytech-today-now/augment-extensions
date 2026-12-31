@@ -325,6 +325,7 @@ The npm v3.10.16 package was published from source commit [49fe3c5](https://gith
 ### New guidance modules
 
 - Access Control Review Workflow for authorization design, implementation review, automated and manual assessment, monitoring, and reassessment.
+- Access Control Coding Standards for RBAC, ABAC, ReBAC, policy-as-code, tenant and object authorization, privilege boundaries, and revocation.
 - Data Protection Coding Standards for classification, encryption, key management, tokenization, retention, secure deletion, and logging hygiene.
 - Four workflows for AI agent incident response, evidence-based code review, privacy-conscious observability, and release notes.
 
@@ -336,7 +337,7 @@ The npm v3.10.16 package was published from source commit [49fe3c5](https://gith
 
 ### Package and repository updates
 
-- Extend packed-consumer checks and module catalogs for the new integrations and modules. The repository inventory now covers 129 modules.
+- Extend packed-consumer checks and module catalogs for the new integrations and modules. The repository inventory now covers 130 modules.
 - Refresh checked-in native rule exports and add implementation prompts and reports. These repository-only artifacts are not included in the npm package.
 
 ## Changes Since npm v3.10.13
@@ -763,7 +764,7 @@ A module is a directory under `augment-extensions/` with a `module.json` manifes
 
 Four module categories exist:
 
-- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Angular, Appium, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Data Protection, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, React Native Testing Library, Ruby, Rust, MATLAB, Scala, Spring Framework and Spring Boot, SQL, Swift, TensorFlow, Terraform, TypeScript, Vue.
+- **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Access Control, Angular, Appium, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Data Protection, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, React Native Testing Library, Ruby, Rust, MATLAB, Scala, Spring Framework and Spring Boot, SQL, Swift, TensorFlow, Terraform, TypeScript, Vue.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Data Protection and Privacy Engineering, Design (color), Docker, Kubernetes, MCP, PostgreSQL, Redis, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
 - **workflows** - process integration for authorization review, spec-driven development, task tracking, incident response, code review, release notes, multi-tool distribution, local AI tooling, knowledge management, documentation authoring, observability, cost monitoring, experimentation, quality gates, and human decision gates. Currently shipped: access-control-review, adr-support, agent-engineering, agent-memory, agent-self-critique, ai-content-pipeline, beads, code-review, cost-control, cross-platform, database, decision-layer, documentation, experimentation, human-in-the-loop, incident-response, knowledge-sync, local-ai-stack, observability, openspec, prompt-engineering, quality-gates, release-notes, release-pipeline, security-review, token-budget, tool-calling, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: agent-harness, agent-loop-demo, design-patterns, gutenberg-block-plugin, mcp-server, rest-api-plugin, woocommerce-extension.
@@ -783,6 +784,8 @@ The [Haskell Coding Standards](augment-extensions/coding-standards/haskell/READM
 The [AWS Coding Standards](augment-extensions/coding-standards/aws/README.md) module provides cross-language guidance for AWS identity, SDKs, data protection, resilience, infrastructure changes, operations, and cost. AWS is not mapped to a source extension. Its declared metadata tags make it searchable and eligible for automatic context when linked and relevant. Search AWS or Amazon Web Services in `augx gui`, or link `coding-standards/aws`.
 
 The [Azure Coding Standards](augment-extensions/coding-standards/azure/README.md) module provides cross-language guidance for Microsoft Entra identity, Azure RBAC, SDK reliability, data and network protection, resilience, infrastructure changes, observability, and cost. Azure is a cloud platform, not a programming language, and has no source extension mapping. Pair it with the standards for the project's actual language and framework. Search Azure, Microsoft Azure, Azure SDK, Azure RBAC, or Azure security in `augx gui`, or link `coding-standards/azure`. Its examples are static review material and require no Azure tools or credentials.
+
+The [Access Control Coding Standards](augment-extensions/coding-standards/access-control/README.md) module provides project-agnostic application authorization guidance for RBAC, ABAC, ReBAC, policy-as-code, object and tenant checks, privileged actions, and revocation. Use it with [Security Guidelines](augment-extensions/domain-rules/security/README.md) for general secure coding. It adds no Augx enforcement, provider, or policy engine. Search Access Control or authorization in `augx gui`, or link `coding-standards/access-control`.
 
 The [Google Cloud Coding Standards](augment-extensions/coding-standards/google-cloud/README.md) module provides cross-language Google Cloud platform guidance for resource hierarchy, IAM, workload identity, API reliability, data protection, resilience, infrastructure changes, observability, and cost. Google Cloud is not a programming language and has no source extension mapping. Search Google Cloud, Google Cloud Services, GCP, or GCS in `augx gui`, or link `coding-standards/google-cloud`. GCS is an alias for this platform module; Cloud Storage is one service-specific static example. Reading and linking require no Google account, credentials, SDK, or billable project.
 
@@ -1770,11 +1773,12 @@ For faster iteration, run the relevant Vitest subset with `npm run test:unit` or
 
 ## Module Catalog
 
-This inventory covers all 129 module manifests maintained in this repository: 58 coding standards, 35 domain rules, 29 workflow modules, and 7 example modules. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
+This inventory covers all 130 module manifests maintained in this repository: 59 coding standards, 35 domain rules, 29 workflow modules, and 7 example modules. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
 
 <a id="coding-standards"></a>
-### Coding Standards (58)
+### Coding Standards (59)
 
+- [Access Control Coding Standards](augment-extensions/coding-standards/access-control/README.md) (<code>coding-standards/access-control</code>): Project-agnostic cross-language guidance for authorization, RBAC, ABAC, ReBAC, policy-as-code, object and tenant access, privilege boundaries, and revocation. Rule topics: Authorization foundations; RBAC; ABAC; ReBAC; Policy as code; Object and tenant authorization; Privileged actions; Caching, revocation, and operations; Review and testing.
 - [Angular Coding Standards](augment-extensions/coding-standards/angular/README.md) (<code>coding-standards/angular</code>): Version-aware Angular application guidance for components, templates, dependency injection, state, forms, HTTP, security, accessibility, testing, and rendering. Rule topics: Project structure and compatibility; Components and templates; Dependency injection and lifecycle; State, signals, and RxJS; Forms, routing, and accessibility; HTTP, validation, and errors; Security and DOM boundaries; Testing, performance, and rendering.
 - [Ansible Coding Standards](augment-extensions/coding-standards/ansible/README.md) (<code>coding-standards/ansible</code>): Project-agnostic Ansible automation guidance for playbooks, roles, variables, safe execution, secrets, validation, and maintenance. Rule topics: YAML, Playbooks, and Compatibility; Content Structure and Roles; Variables and Control Flow; Idempotency and Command Tasks; Targeting, Execution, and Recovery; Secrets, Security, and Provenance; Validation, Debugging, and Maintenance.
 - [Appium Coding Standards](augment-extensions/coding-standards/appium/README.md) (<code>coding-standards/appium</code>): Project-agnostic Appium guidance for compatibility, sessions, locators, waits, native and hybrid contexts, isolation, diagnostics, accessibility, and CI. Rule topics: Baseline, Compatibility, and Setup; Sessions, Capabilities, and Lifecycle; Locators, Waits, and Test Design; Contexts, Gestures, and Accessibility; Isolation and Parallel Execution; Diagnostics, Privacy, Performance, and CI.

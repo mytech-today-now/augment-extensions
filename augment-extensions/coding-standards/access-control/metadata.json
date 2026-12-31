@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "name": "access-control-standards",
+  "displayName": "Access Control Coding Standards",
+  "description": "Project-agnostic, cross-language guidance for authorization models, policy lifecycle, object and tenant access, privilege boundaries, and revocation.",
+  "type": "coding-standards",
+  "tags": [
+    "access-control",
+    "authorization",
+    "authentication",
+    "rbac",
+    "abac",
+    "rebac",
+    "policy-as-code",
+    "object-level-authorization",
+    "tenant-isolation",
+    "least-privilege",
+    "deny-by-default",
+    "coding-standards",
+    "cross-language"
+  ],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0",
+    "consumerBaselinePolicy": "Use the consuming project's identity, policy, resource, tenant, runtime, and security decisions. This module defines no provider or authorization engine baseline.",
+    "documentationChecked": "2026-12-31"
+  },
+  "characterCount": 48524,
+  "lastUpdated": "2026-12-31",
+  "files": {
+    "rules": [
+      "00-index.md",
+      "01-authorization-foundations.md",
+      "02-rbac.md",
+      "03-abac.md",
+      "04-rebac.md",
+      "05-policy-as-code.md",
+      "06-object-and-tenant-authorization.md",
+      "07-privileged-actions.md",
+      "08-caching-revocation-and-operations.md",
+      "09-review-and-testing.md"
+    ],
+    "examples": [
+      "README.md",
+      "authorization-code-review-checklist.md",
+      "policy-test-matrix.md",
+      "resource-access-review.md"
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "sources.md"
+    ]
+  }
+}

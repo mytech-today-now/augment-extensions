@@ -364,13 +364,32 @@ Lightweight Architecture Decision Record (ADR) process optimized for AI-assisted
 
 The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\release-notes.md""
 
+generate a 'new prompt' that refactors augx repo so that the module for ""workflows/code-review
+
+AI-assisted + human code review checklist and process tailored for projects that consume Augment modules (focus on rule compliance, not just style).
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\code-review.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""workflows/observability
+
+Lightweight observability and logging standards for AI agents and long-running harnesses (structured logs, decision traces, cost tracking).
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\observability.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""coding-standards/data-protection
+coding-standards
+Encryption at rest/in transit, key management, data classification, tokenization, secure deletion, logging hygiene
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\coding-standards-data-protection.md""
+
+
 
 
 
 Unprocessed Prompts:
-
-
-
 
 
 
@@ -390,19 +409,6 @@ The new prompt will be post-processed through the prompt template:""https://raw.
 
 
 
-generate a 'new prompt' that refactors augx repo so that the module for ""workflows/code-review
-
-AI-assisted + human code review checklist and process tailored for projects that consume Augment modules (focus on rule compliance, not just style).
-"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
-
-The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\code-review.md""
-
-
-
-
-
-
-
 
 generate a 'new prompt' that refactors augx repo so that the module for ""workflows/migration
 
@@ -410,22 +416,6 @@ Safe migration playbooks when moving between frameworks, language versions, or A
 "" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
 
 The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\migration.md""
-
-
-
-
-
-
-
-
-
-
-generate a 'new prompt' that refactors augx repo so that the module for ""workflows/observability
-
-Lightweight observability and logging standards for AI agents and long-running harnesses (structured logs, decision traces, cost tracking).
-"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
-
-The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\observability.md""
 
 
 
@@ -455,7 +445,7 @@ coding-standards
 Encryption at rest/in transit, key management, data classification, tokenization, secure deletion, logging hygiene
 "" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
 
-The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\data-protection.md""
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\coding-standards-data-protection.md""
 
 
 

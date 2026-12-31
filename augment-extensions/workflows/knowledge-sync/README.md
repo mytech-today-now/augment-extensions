@@ -45,6 +45,7 @@ Start with the [knowledge map](rules/01-knowledge-map.md), then follow the [chan
 
 ## Related Workflows
 
+- [Documentation](../documentation/README.md) focuses on authoring, evidence-checking, and validating selected README, module guide, example, and decision-record updates. Use Knowledge Sync for the broader source map and cross-record reconciliation.
 - [ADR Support](../adr-support/README.md) and [Decision Layer](../decision-layer/README.md) can help with durable decision records or typed judgments. Use them only when the project needs those practices. A judgment does not establish source authority or approve a change.
 - [OpenSpec](../openspec/README.md) records proposed and specified behavior when a consuming project uses OpenSpec. It does not replace that project's documentation inventory or task tracker.
 - [Beads](../beads/README.md) tracks live tasks when configured by the consuming project. Do not infer current task state from static documentation.
@@ -72,7 +73,7 @@ Keep sensitive information out of review notes unless the project explicitly req
 
 ## Character Count
 
-Character Count: 34,268 characters across all module files. This value is maintained with `augment.characterCount` in [module.json](module.json).
+Character Count: 34,518 characters across all module files. This value is maintained with `augment.characterCount` in [module.json](module.json).
 
 ## Version
 

@@ -392,6 +392,12 @@ Safe migration playbooks when moving between frameworks, language versions, or A
 
 The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\migration.md""
 
+generate a 'new prompt' that refactors augx repo so that the module for ""workflows/documentation
+
+Living documentation workflow: how to keep READMEs, module guides, and decision records in sync with code and rules.
+"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\documentation.md""
 
 
 
@@ -402,12 +408,6 @@ Unprocessed Prompts:
 
 
 
-generate a 'new prompt' that refactors augx repo so that the module for ""workflows/documentation
-
-Living documentation workflow: how to keep READMEs, module guides, and decision records in sync with code and rules.
-"" exists with all of the necessary files and accompanyment similar to the other modules.  Be sure it's correctly integrated into 'augx gui' as well.
-
-The new prompt will be post-processed through the prompt template:""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  The post-processed prompt will be written to the file:""C:\GitHub\augx\augment-extensions\ai-prompts\documentation.md""
 
 
 

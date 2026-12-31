@@ -1866,6 +1866,23 @@ augx link workflows/cross-platform
 augx link workflows/decision-layer
 ```
 
+### Documentation Workflow
+- **Module**: `workflows/documentation`
+- **Version**: 1.0.0
+- **Character Count**: ~19,387
+- **Description**: Project-agnostic workflow for authoring and validating READMEs, module guides, examples, and decision records against verified evidence.
+- **Contents**:
+  - 01 map documentation impact
+  - 02 verify claims and authority
+  - 03 author docs and decisions
+  - 04 validate documentation
+  - 05 review and close
+
+**Usage**:
+```bash
+augx link workflows/documentation
+```
+
 ### Experimentation Workflow
 - **Module**: `workflows/experimentation`
 - **Version**: 1.0.0
@@ -1926,7 +1943,7 @@ augx link workflows/incident-response
 ### Knowledge Sync Workflow
 - **Module**: `workflows/knowledge-sync`
 - **Version**: 1.0.0
-- **Character Count**: ~34,268
+- **Character Count**: ~34,518
 - **Description**: Project-agnostic guidance to map, reconcile, and maintain documentation, decision records, knowledge bases, and linked Augment modules after meaningful changes.
 - **Contents**:
   - 01 knowledge map
@@ -2271,10 +2288,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 126
+- **Total Modules**: 127
 - **Coding Standards**: 58
 - **Domain Rules**: 34
-- **Workflows**: 24
+- **Workflows**: 25
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~6,964,442
+- **Total Character Count**: ~6,984,079

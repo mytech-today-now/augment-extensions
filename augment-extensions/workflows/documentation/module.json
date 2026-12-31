@@ -1,0 +1,53 @@
+{
+  "name": "documentation",
+  "version": "1.0.0",
+  "displayName": "Documentation Workflow",
+  "description": "Project-agnostic workflow for authoring and validating READMEs, module guides, examples, and decision records against verified evidence.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "documentation",
+    "documentation-authoring",
+    "documentation-review",
+    "readme",
+    "module-guides",
+    "decision-records",
+    "example-validation",
+    "link-validation",
+    "project-agnostic"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 19387,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/documentation.",
+      "Read the impact, evidence, authoring, and validation rules that apply to your change.",
+      "Follow the consuming project's source authority, ownership, and approval process."
+    ]
+  },
+  "files": [
+    "README.md",
+    "examples/documentation-change-review.md",
+    "module.json",
+    "rules/01-map-documentation-impact.md",
+    "rules/02-verify-claims-and-authority.md",
+    "rules/03-author-docs-and-decisions.md",
+    "rules/04-validate-documentation.md",
+    "rules/05-review-and-close.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/documentation-change-review.md",
+    "rules/01-map-documentation-impact.md",
+    "rules/02-verify-claims-and-authority.md",
+    "rules/03-author-docs-and-decisions.md",
+    "rules/04-validate-documentation.md",
+    "rules/05-review-and-close.md"
+  ]
+}

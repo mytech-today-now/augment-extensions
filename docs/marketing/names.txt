@@ -53,6 +53,7 @@ adr-support	database
 agent-engineering	openspec
 cross-platform	wordpress-plugin
 database	knowledge-sync
+documentation
 
 Examples
 design-patterns	rest-api-plugin

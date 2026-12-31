@@ -1809,7 +1809,7 @@ augx link workflows/human-in-the-loop
 ### Knowledge Sync Workflow
 - **Module**: `workflows/knowledge-sync`
 - **Version**: 1.0.0
-- **Character Count**: 34,268
+- **Character Count**: 34,518
 - **Description**: Project-agnostic workflow for mapping authoritative knowledge sources, reviewing change impact, reconciling evidence, preserving decision history, updating generated records safely, and reviewing linked Augment modules.
 - **Contents**: Seven focused rules, a synthetic partial review, and a reusable synchronization record template.
 - **Boundaries**: Static guidance only. It does not scan or modify project files, refresh linked modules, or synchronize external services.
@@ -1819,6 +1819,21 @@ augx link workflows/human-in-the-loop
 augx search knowledge-sync
 augx show workflows/knowledge-sync README.md
 augx link workflows/knowledge-sync
+```
+
+### Documentation Workflow
+- **Module**: `workflows/documentation`
+- **Version**: 1.0.0
+- **Character Count**: 19,387
+- **Description**: Project-agnostic workflow for authoring and validating READMEs, module guides, examples, and decision records against verified evidence.
+- **Contents**: Five focused rules and a synthetic documentation change review.
+- **Boundaries**: Static guidance only. It does not scan, generate, synchronize, approve, or enforce documentation. Knowledge Sync covers broader source mapping and cross-record reconciliation.
+
+**Usage**:
+```bash
+augx search documentation
+augx show workflows/documentation README.md
+augx link workflows/documentation
 ```
 
 ### Migration Workflow

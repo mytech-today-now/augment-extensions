@@ -87,6 +87,8 @@ const releaseNotesId = 'workflows/release-notes';
 expected.push(releaseNotesId);
 const knowledgeSyncId = 'workflows/knowledge-sync';
 expected.push(knowledgeSyncId);
+const documentationId = 'workflows/documentation';
+expected.push(documentationId);
 const migrationId = 'workflows/migration';
 expected.push(migrationId);
 const localAiStackId = 'workflows/local-ai-stack';
@@ -6438,6 +6440,115 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display knowledge-sync asset ' + asset);
+    }
+  });
+  const packagedDocumentation = discoverModules().find(module => module.fullName === documentationId);
+  check('installed documentation inventory, assets, searches, show, and validation survive packaging', () => {
+    assert(packagedDocumentation, 'Packaged documentation workflow was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedDocumentation.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'documentation');
+    assert.strictEqual(manifest.displayName, 'Documentation Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedDocumentation.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedDocumentation), manifest.guiAssets.slice().sort());
+    assert(!manifest.guiAssets.includes('module.json'), 'GUI assets must not expose module metadata as guidance');
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)), 'Every GUI asset must be declared in the file inventory');
+    assert.strictEqual(calculateModuleCharacterCount(packagedDocumentation.path), manifest.augment.characterCount);
+    assert(command(['validate', documentationId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === documentationId).length, 1);
+    const listed = command(['list']).stdout;
+    assert(listed.includes(documentationId), 'Packaged augx list omitted the documentation workflow');
+    assert.strictEqual(listed.split(documentationId).length - 1, 1, 'Packaged augx list returned a duplicate documentation workflow');
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedDocumentation.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged documentation asset was empty: ' + asset);
+      assert(command(['show', documentationId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged documentation asset was not readable: ' + asset);
+    }
+    for (const query of [documentationId, 'module guides', 'decision records', 'readme']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + documentationId), 'Packaged documentation search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + documentationId).length - 1, 1,
+        'Packaged documentation search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedDocumentation, query), 'Generic module search did not match ' + query);
+    }
+    const unsafeAssets = {
+      ...packagedDocumentation,
+      metadata: {
+        ...packagedDocumentation.metadata,
+        guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md', 'not-listed.md']
+      }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(unsafeAssets), manifest.guiAssets.slice().sort());
+  });
+  const documentationManifest = JSON.parse(fs.readFileSync(
+    path.join(packagedDocumentation.path, 'module.json'), 'utf8'
+  ));
+  const documentationProject = path.join(consumer, 'documentation fixture');
+  const documentationConfig = path.join(documentationProject, '.augment', 'extensions.json');
+  const documentationHandwritten = path.join(documentationProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(documentationHandwritten), { recursive: true });
+  const documentationProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'documentation fixture' }
+  };
+  fs.writeFileSync(documentationConfig, JSON.stringify(documentationProjectState));
+  fs.writeFileSync(documentationHandwritten, '# Keep this file\n');
+  let documentationSelectionCount = 0;
+  const documentationLogStart = logs.length;
+  const documentationOriginalDirectory = process.cwd();
+  try {
+    process.chdir(documentationProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'module guides' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: documentationId },
+      ...documentationManifest.guiAssets.map(asset => ({ asset })),
+      { asset: 'back' },
+      { action: 'link-workflows' }, { selectedModules: [documentationId, tokenBudgetId] }, { confirm: false },
+      { action: 'link-workflows' }, { selectedModules: [documentationId, tokenBudgetId] }, { confirm: true },
+      { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
+      { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === documentationId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of documentationManifest.guiAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        documentationSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === documentationId));
+        const state = JSON.parse(fs.readFileSync(documentationConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === documentationId),
+          documentationSelectionCount === 3
+        );
+      }
+    });
+  } finally {
+    process.chdir(documentationOriginalDirectory);
+  }
+  check('installed documentation GUI searches, browses every asset, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(documentationLogStart).join('\n');
+    assert.strictEqual(documentationSelectionCount, 3);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(documentationConfig, 'utf8')), documentationProjectState);
+    assert.strictEqual(fs.readFileSync(documentationHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + documentationId));
+    assert(output.includes('Purpose: ' + packagedDocumentation.metadata.description));
+    for (const asset of documentationManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedDocumentation.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display documentation asset ' + asset);
     }
   });
   const packagedMigration = discoverModules().find(module => module.fullName === migrationId);

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-31T04:37:53.347Z",
+  "lastUpdated": "2026-12-31T05:01:03.557Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -18168,6 +18168,38 @@
         "README.md"
       ],
       "dependencies": []
+    },
+    "bd-nrau": {
+      "title": "Add documentation workflow module",
+      "status": "in_progress",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/documentation/README.md",
+        "augment-extensions/workflows/documentation/examples/documentation-change-review.md",
+        "augment-extensions/workflows/documentation/module.json",
+        "augment-extensions/workflows/documentation/rules/01-map-documentation-impact.md",
+        "augment-extensions/workflows/documentation/rules/02-verify-claims-and-authority.md",
+        "augment-extensions/workflows/documentation/rules/03-author-docs-and-decisions.md",
+        "augment-extensions/workflows/documentation/rules/04-validate-documentation.md",
+        "augment-extensions/workflows/documentation/rules/05-review-and-close.md",
+        "augment-extensions/workflows/knowledge-sync/README.md",
+        "augment-extensions/workflows/knowledge-sync/module.json",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "docs/marketing/names.txt",
+        "cli/src/commands/__tests__/documentation-module.integration.test.ts",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -20480,7 +20512,8 @@
         "bd-u4vw",
         "bd-8ms2",
         "bd-ix4q",
-        "bd-2h8x"
+        "bd-2h8x",
+        "bd-nrau"
       ],
       "governedBy": [
         "terminal-manager",
@@ -21660,7 +21693,8 @@
         "bd-8ms2",
         "bd-ix4q",
         "bd-8bo2",
-        "bd-2h8x"
+        "bd-2h8x",
+        "bd-nrau"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -22501,7 +22535,8 @@
         "bd-8ms2",
         "bd-ix4q",
         "bd-8bo2",
-        "bd-2h8x"
+        "bd-2h8x",
+        "bd-nrau"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -22703,7 +22738,8 @@
         "bd-8ms2",
         "bd-ix4q",
         "bd-2h8x",
-        "bd-vhkw"
+        "bd-vhkw",
+        "bd-nrau"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -23584,7 +23620,8 @@
         "bd-u4vw",
         "bd-8ms2",
         "bd-ix4q",
-        "bd-2h8x"
+        "bd-2h8x",
+        "bd-nrau"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -23745,7 +23782,8 @@
         "bd-u4vw",
         "bd-8ms2",
         "bd-ix4q",
-        "bd-2h8x"
+        "bd-2h8x",
+        "bd-nrau"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -45725,7 +45763,8 @@
         "bd-ulqt",
         "bd-x0wd",
         "bd-s48b",
-        "bd-ix4q"
+        "bd-ix4q",
+        "bd-nrau"
       ],
       "governedBy": [
         "workflows/openspec",
@@ -48627,7 +48666,9 @@
     },
     "augment-extensions/workflows/knowledge-sync/module.json": {
       "createdBy": "bd-s48b",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-nrau"
+      ],
       "governedBy": [],
       "rulesApplied": [
         "module-development.md",
@@ -48638,7 +48679,9 @@
     },
     "augment-extensions/workflows/knowledge-sync/README.md": {
       "createdBy": "bd-s48b",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-nrau"
+      ],
       "governedBy": [],
       "rulesApplied": [
         "module-development.md",
@@ -50461,6 +50504,105 @@
       "governedBy": [
         "workflows/migration"
       ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/documentation/README.md": {
+      "createdBy": "bd-nrau",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/documentation/examples/documentation-change-review.md": {
+      "createdBy": "bd-nrau",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/documentation/module.json": {
+      "createdBy": "bd-nrau",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/documentation/rules/01-map-documentation-impact.md": {
+      "createdBy": "bd-nrau",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/documentation/rules/02-verify-claims-and-authority.md": {
+      "createdBy": "bd-nrau",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/documentation/rules/03-author-docs-and-decisions.md": {
+      "createdBy": "bd-nrau",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/documentation/rules/04-validate-documentation.md": {
+      "createdBy": "bd-nrau",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/documentation/rules/05-review-and-close.md": {
+      "createdBy": "bd-nrau",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/documentation-module.integration.test.ts": {
+      "createdBy": "bd-nrau",
+      "modifiedBy": [],
+      "governedBy": [],
       "rulesApplied": [
         "module-development.md",
         "character-count-management.md",

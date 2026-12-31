@@ -80,6 +80,9 @@
     .button-secondary { color: var(--ink); border-color: var(--line); background: transparent; }
     .button-secondary:hover { color: var(--ink); background: #fff; }
     .hero-note { margin: 16px 0 0; color: #677487; font-size: .87rem; }
+    .npm-version { display: inline-block; padding: 2px 8px; border-radius: 999px; color: var(--blue-dark); background: var(--blue-soft); font-variant-numeric: tabular-nums; font-weight: 720; }
+    .npm-version-status { display: block; min-height: 1.2em; margin-top: 4px; font-size: .78rem; }
+    .npm-version-status[data-state="error"] { color: #a32b34; }
     .terminal { position: relative; padding: 24px; color: var(--code); background: var(--night); border: 1px solid #26344a; border-radius: 22px; box-shadow: 0 26px 70px rgba(22,36,59,.16); overflow: hidden; }
     .terminal::after { position: absolute; right: -72px; bottom: -100px; width: 240px; height: 240px; content: ""; border: 1px solid rgba(185,242,219,.16); border-radius: 50%; box-shadow: 0 0 0 25px rgba(185,242,219,.035), 0 0 0 50px rgba(185,242,219,.025); pointer-events: none; }
     .terminal-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 19px; border-bottom: 1px solid #29364a; color: #9baac0; font: 600 .75rem/1.2 "SFMono-Regular", Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }
@@ -197,6 +200,8 @@
     .install-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(36px, 7vw, 90px); }
     .install-section h2 { max-width: 500px; margin-bottom: 18px; color: #fff; font-size: clamp(2rem, 3.6vw, 3rem); letter-spacing: -.05em; line-height: 1.08; }
     .install-section p { max-width: 500px; color: #b6c1d1; }
+    .install-section .install-version { margin: 0 0 14px; color: #d7e0ee; }
+    .install-section .install-version .npm-version { color: #e1eaff; background: #25334a; }
     .install-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 23px; }
     .install-links a { color: #c7d4ff; }
     .install-box { min-width: 0; max-width: 100%; padding: 22px; border: 1px solid #34435a; border-radius: 16px; background: #141f31; }
@@ -308,7 +313,13 @@
             <a class="button button-primary" href="https://www.npmjs.com/package/@mytechtoday/augment-extensions" target="_blank" rel="noopener">Get the npm package</a>
             <a class="button button-secondary" href="https://github.com/mytech-today-now/augment-extensions/blob/main/README.md" target="_blank" rel="noopener">Read the quickstart</a>
           </div>
-          <p class="hero-note">MIT licensed · Install with npm · Select modules as your project grows</p>
+          <p class="hero-note">
+            Latest npm version:
+            <a href="https://www.npmjs.com/package/@mytechtoday/augment-extensions" target="_blank" rel="noopener"><strong class="npm-version" data-npm-version aria-live="polite">Checking…</strong></a>
+            · MIT licensed · Install with npm · Select modules as your project grows
+            <span class="npm-version-status" id="npm-version-status" role="status">Checking the npm registry…</span>
+          </p>
+          <noscript><p class="hero-note">JavaScript is disabled. <a href="https://www.npmjs.com/package/@mytechtoday/augment-extensions" target="_blank" rel="noopener">Check npm for the current version.</a></p></noscript>
         </div>
         <div class="terminal" aria-label="Example Augment Extensions commands">
           <div class="terminal-top"><span>Project terminal</span><span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
@@ -399,6 +410,7 @@
         <div>
           <h2 id="install-title">Start with one module. Add more when you need them.</h2>
           <p>Install the CLI, initialize Augx in your project, then choose the guidance that fits. The repository README has platform-specific setup notes and the full command reference.</p>
+          <p class="install-version">Latest npm version: <a href="https://www.npmjs.com/package/@mytechtoday/augment-extensions" target="_blank" rel="noopener"><strong class="npm-version" data-npm-version>Checking…</strong></a></p>
           <div class="install-links">
             <a href="https://www.npmjs.com/package/@mytechtoday/augment-extensions" target="_blank" rel="noopener">Package on npm</a>
             <a href="https://github.com/mytech-today-now/augment-extensions/blob/main/README.md" target="_blank" rel="noopener">Full README</a>
@@ -407,7 +419,7 @@
         </div>
         <div class="install-box">
           <div class="install-box-head"><span>First run</span><button class="copy-button" id="copy-install" type="button">Copy commands</button></div>
-          <pre><code id="install-command">npm install --global @mytechtoday/augment-extensions
+          <pre><code id="install-command">npm install --global @mytechtoday/augment-extensions@latest
 augx init
 augx search typescript
 augx link coding-standards/typescript
@@ -794,6 +806,70 @@ augx list --linked</code></pre>
       });
 
       const packageName = "@mytechtoday/augment-extensions";
+      const npmLatestEndpoint = `https://registry.npmjs.org/${encodeURIComponent(packageName)}/latest`;
+      const npmVersionElements = document.querySelectorAll("[data-npm-version]");
+      const npmVersionStatus = document.getElementById("npm-version-status");
+      let latestNpmVersion = null;
+      let latestNpmVersionCheckedAt = null;
+      let npmVersionRequestActive = false;
+      const npmVersionPattern = /^v?(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
+
+      function formatNpmVersionCheckTime(date) {
+        return new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "UTC" }).format(date) + " UTC";
+      }
+
+      async function refreshNpmVersion() {
+        if (npmVersionRequestActive || !npmVersionElements.length || !npmVersionStatus) return;
+        npmVersionRequestActive = true;
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 15000);
+        try {
+          const response = await fetch(npmLatestEndpoint, {
+            cache: "no-store",
+            headers: { Accept: "application/vnd.npm.install-v1+json" },
+            signal: controller.signal
+          });
+          if (!response.ok) throw new Error(`npm registry returned HTTP ${response.status}.`);
+          const packageData = await response.json();
+          if (packageData.name !== packageName || typeof packageData.version !== "string" || !npmVersionPattern.test(packageData.version)) {
+            throw new Error("npm returned invalid package version data.");
+          }
+          latestNpmVersion = packageData.version.replace(/^v/, "");
+          latestNpmVersionCheckedAt = new Date();
+          npmVersionElements.forEach(element => {
+            element.textContent = `v${latestNpmVersion}`;
+            element.dataset.state = "available";
+          });
+          npmVersionStatus.dataset.state = "available";
+          npmVersionStatus.textContent = `Checked npm at ${formatNpmVersionCheckTime(latestNpmVersionCheckedAt)}.`;
+        } catch (error) {
+          npmVersionStatus.dataset.state = "error";
+          const reason = error.name === "AbortError" ? "The npm version check timed out." : error.message;
+          if (latestNpmVersion) {
+            npmVersionStatus.textContent = `${reason} Showing the version last confirmed at ${formatNpmVersionCheckTime(latestNpmVersionCheckedAt)}.`;
+          } else {
+            npmVersionElements.forEach(element => {
+              element.textContent = "Unavailable";
+              element.dataset.state = "unavailable";
+            });
+            npmVersionStatus.textContent = `${reason} The page will try again automatically.`;
+          }
+        } finally {
+          window.clearTimeout(timeout);
+          npmVersionRequestActive = false;
+        }
+      }
+
+      refreshNpmVersion();
+      window.setInterval(() => {
+        if (document.visibilityState === "visible") refreshNpmVersion();
+      }, 300000);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && (!latestNpmVersionCheckedAt || Date.now() - latestNpmVersionCheckedAt.getTime() >= 300000)) {
+          refreshNpmVersion();
+        }
+      });
+
       const downloadsApi = "https://api.npmjs.org/downloads/range";
       const latestWeekEndpoint = `${downloadsApi}/last-week/${encodeURIComponent(packageName)}`;
       const refreshButton = document.getElementById("refresh-downloads");

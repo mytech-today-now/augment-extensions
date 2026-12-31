@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-30T20:04:13.724Z",
+  "lastUpdated": "2026-12-31T02:08:18.962Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -18066,6 +18066,22 @@
       "relatedRules": [],
       "outputFiles": [],
       "dependencies": []
+    },
+    "bd-8bo2": {
+      "title": "Show the current npm latest version on the marketing page",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "html-standards.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "docs/marketing/augx.html",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -21544,7 +21560,8 @@
         "bd-wg9x",
         "bd-u4vw",
         "bd-8ms2",
-        "bd-ix4q"
+        "bd-ix4q",
+        "bd-8bo2"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -22382,7 +22399,8 @@
         "bd-wg9x",
         "bd-u4vw",
         "bd-8ms2",
-        "bd-ix4q"
+        "bd-ix4q",
+        "bd-8bo2"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -50092,6 +50110,17 @@
         "no-em-dash.md",
         "character-count-management.md",
         "coordination-system.md"
+      ]
+    },
+    "docs/marketing/augx.html": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-8bo2"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "html-standards.md",
+        "no-em-dash.md"
       ]
     }
   }

@@ -56,6 +56,9 @@ interface ExtensionsConfigLockOwner {
 const EXTENSIONS_CONFIG_LOCK_TIMEOUT_MS = 10_000;
 const EXTENSIONS_CONFIG_LOCK_RETRY_MS = 20;
 const EXTENSIONS_CONFIG_LOCK_WAIT = new Int32Array(new SharedArrayBuffer(4));
+const EXTENSIONS_CONFIG_RENAME_RETRY_CODES = new Set(['EACCES', 'EBUSY', 'EPERM']);
+const EXTENSIONS_CONFIG_RENAME_MAX_RETRIES = 5;
+const EXTENSIONS_CONFIG_RENAME_RETRY_MS = 25;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -368,6 +371,22 @@ function createExtensionsConfigTransaction(configPath: string): ExtensionsConfig
   };
 }
 
+function renameExtensionsConfigWithRetry(sourcePath: string, destinationPath: string): void {
+  for (let retry = 0; ; retry += 1) {
+    try {
+      fs.renameSync(sourcePath, destinationPath);
+      return;
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (process.platform !== 'win32' || retry >= EXTENSIONS_CONFIG_RENAME_MAX_RETRIES ||
+          !EXTENSIONS_CONFIG_RENAME_RETRY_CODES.has(code || '')) {
+        throw error;
+      }
+      Atomics.wait(EXTENSIONS_CONFIG_LOCK_WAIT, 0, 0, EXTENSIONS_CONFIG_RENAME_RETRY_MS * (retry + 1));
+    }
+  }
+}
+
 export function withExtensionsConfigTransaction<T>(
   projectRoot: string,
   operation: (transaction: ExtensionsConfigTransaction) => T,
@@ -469,7 +488,7 @@ export function writeExtensionsConfigContentsAtomically(
   try {
     fs.writeFileSync(temporaryPath, contents, { encoding: 'utf-8', mode });
     if (preserveExistingMode) fs.chmodSync(temporaryPath, mode);
-    fs.renameSync(temporaryPath, configPath);
+    renameExtensionsConfigWithRetry(temporaryPath, configPath);
   } catch (error) {
     try {
       fs.rmSync(temporaryDirectory, { recursive: true, force: true });

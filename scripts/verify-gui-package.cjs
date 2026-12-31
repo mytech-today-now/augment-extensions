@@ -56,7 +56,9 @@ const matlabId = 'coding-standards/matlab';
 const dataProtectionId = 'coding-standards/data-protection';
 const accessControlId = 'coding-standards/access-control';
 const privacyEngineeringId = 'domain-rules/data-protection';
+const domainAccessControlId = 'domain-rules/access-control';
 const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, appiumId, aiDevelopmentId, dockerId, elasticsearchId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, supabaseId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, railsId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId, dataProtectionId, accessControlId, privacyEngineeringId];
+expected.push(domainAccessControlId);
 const openSpecId = 'workflows/openspec';
 expected.push(openSpecId);
 const tokenBudgetId = 'workflows/token-budget';
@@ -3640,6 +3642,118 @@ async function verify(consumer, packageRoot) {
     assert.deepStrictEqual(read(), supabaseBeforeGui);
     assertDependenciesUnchanged();
   });
+  const packagedDomainAccessControl = discoverModules().find(module => module.fullName === domainAccessControlId);
+  const domainAccessControlBeforeGui = read();
+  check('installed Access Control domain guidance metadata, inventory, assets, count, validation, and searches survive packaging', () => {
+    assert(packagedDomainAccessControl, 'Packaged Access Control domain module was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedDomainAccessControl.path, 'module.json'), 'utf8'));
+    const metadata = JSON.parse(fs.readFileSync(path.join(packagedDomainAccessControl.path, 'metadata.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    const actualFiles = listModuleFiles(packagedDomainAccessControl.path).sort();
+    assert.strictEqual(manifest.name, 'access-control');
+    assert.strictEqual(manifest.displayName, 'Access Control and Authorization Guidance');
+    assert.strictEqual(manifest.type, 'domain-rules');
+    assert.strictEqual(manifest.augment.category, 'domain-rules');
+    assert.strictEqual(manifest.augment.autoLoad, false);
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.deepStrictEqual(manifest.installation, { required: false, dependencies: [] });
+    for (const key of ['name', 'version', 'displayName', 'description', 'type', 'tags', 'dependencies', 'compatibility']) {
+      assert.deepStrictEqual(metadata[key], manifest[key], `Access Control domain metadata differs for ${key}`);
+    }
+    assert.deepStrictEqual([...manifest.files].sort(), actualFiles, 'Packaged Access Control domain inventory differs from its manifest');
+    assert.deepStrictEqual([...metadata.files.rules].sort(), listModuleFiles(path.join(packagedDomainAccessControl.path, 'rules')).sort());
+    assert.deepStrictEqual([...metadata.files.examples].sort(), listModuleFiles(path.join(packagedDomainAccessControl.path, 'examples')).sort());
+    assert.deepStrictEqual([...metadata.files.documentation].sort(), ['CHANGELOG.md', 'README.md', 'sources.md'].sort());
+    assert.strictEqual(metadata.characterCount, manifest.augment.characterCount);
+    assert.strictEqual(calculateModuleCharacterCount(packagedDomainAccessControl.path), manifest.augment.characterCount);
+    assert(manifest.augment.characterCount < 50000, 'Access Control domain module exceeds the module character limit');
+    assert.strictEqual(fs.readFileSync(path.join(packagedDomainAccessControl.path, 'VERSION'), 'utf8').trim(), manifest.version);
+    assert(fs.readFileSync(path.join(packagedDomainAccessControl.path, 'sources.md'), 'utf8').includes('checked on 2026-12-31'));
+    for (const file of manifest.files) {
+      assert(fs.statSync(path.join(packagedDomainAccessControl.path, file)).isFile(), `Missing Access Control domain file: ${file}`);
+      assert(!fs.readFileSync(path.join(packagedDomainAccessControl.path, file), 'utf8').includes(String.fromCharCode(0x2014)),
+        `Unexpected em dash in Access Control domain file ${file}`);
+    }
+    const assets = getGuiModuleAssets(packagedDomainAccessControl);
+    assert.deepStrictEqual(assets, [...manifest.guiAssets].sort());
+    assert(command(['validate', domainAccessControlId]).stdout.includes('Character count matches declaration'));
+    assert(command(['show', domainAccessControlId, 'README.md', '--format', 'text']).stdout.includes('# Access Control and Authorization Guidance'));
+    assert(command(['show', domainAccessControlId, 'rules/01-authorization-foundations-and-policy-design.md', '--format', 'text']).stdout.includes('Deny by default'));
+    assert(command(['show', domainAccessControlId, 'examples/policy-decision-table.md', '--format', 'text']).stdout.includes('Static example'));
+    const exactSearch = command(['search', domainAccessControlId]).stdout;
+    assert.strictEqual(exactSearch.split(`Module: ${domainAccessControlId}`).length - 1, 1);
+    for (const [query, neighbor] of [
+      ['security', 'domain-rules/security'],
+      ['API design', 'domain-rules/api-design'],
+      ['database', 'domain-rules/database'],
+      ['PostgreSQL', 'domain-rules/postgresql'],
+      ['Supabase', 'domain-rules/supabase']
+    ]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes(`Module: ${neighbor}`), `Packaged search missed ${neighbor} for ${query}`);
+      assert(!result.includes(`Module: ${domainAccessControlId}`), `Packaged search merged Access Control into ${query}`);
+    }
+    const curatedCatalog = fs.readFileSync(path.join(packageRoot, 'modules.md'), 'utf8');
+    assert.strictEqual(curatedCatalog.split(`- **Module**: \`${domainAccessControlId}\``).length - 1, 1);
+    assert(!domainAccessControlBeforeGui.modules.some(record => record.name === domainAccessControlId),
+      'Access Control domain guidance was linked before GUI selection');
+    assertDependenciesUnchanged();
+  });
+  const packagedDomainAccessControlAssets = getGuiModuleAssets(packagedDomainAccessControl);
+  const domainAccessControlGuiLogStart = logs.length;
+  let domainAccessControlChoiceCount = 0;
+  await session([
+    { action: 'search' }, { searchTerm: domainAccessControlId }, { linkNow: false }, { viewDetails: true },
+    { moduleId: domainAccessControlId },
+    ...packagedDomainAccessControlAssets.map(asset => ({ asset })),
+    { asset: 'manage' }, { selectedModules: [domainAccessControlId] }, { confirm: true },
+    { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const selector = questions.find(question => question.name === 'moduleId');
+    if (selector) domainAccessControlChoiceCount = selector.choices.filter(choice => choice.value === domainAccessControlId).length;
+  });
+  check('installed Access Control domain GUI searches, browses every static asset, and links without changing sibling settings', () => {
+    const output = logs.slice(domainAccessControlGuiLogStart).join('\n');
+    assert.strictEqual(domainAccessControlChoiceCount, 1, 'Access Control domain guidance is not a unique installed GUI result');
+    for (const asset of packagedDomainAccessControlAssets) {
+      const content = fs.readFileSync(path.join(packagedDomainAccessControl.path, asset), 'utf8').trim();
+      assert(content.length > 0, `Empty Access Control domain asset ${asset}`);
+      assert(output.includes(content.slice(0, Math.min(content.length, 100))), `GUI did not display Access Control domain asset ${asset}`);
+    }
+    for (const text of ['ID: ' + domainAccessControlId, 'Manifest name: access-control', '# Access Control and Authorization Guidance']) {
+      assert(output.includes(text), `Installed GUI did not show ${text}`);
+    }
+    assert.strictEqual(read().modules.filter(record => record.name === domainAccessControlId).length, 1);
+    for (const existing of domainAccessControlBeforeGui.modules) {
+      assert.deepStrictEqual(read().modules.find(record => record.name === existing.name), existing,
+        `Access Control domain GUI changed sibling module ${existing.name}`);
+    }
+    assert.deepStrictEqual(read().settings, domainAccessControlBeforeGui.settings);
+    assert.deepStrictEqual(read().custom, domainAccessControlBeforeGui.custom);
+    assertDependenciesUnchanged();
+  });
+  const domainAccessControlAfterLink = read();
+  await session([
+    { action: 'browse-modules' }, { moduleId: domainAccessControlId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: false }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  check('installed Access Control domain GUI cancellation makes no change', () => {
+    assert.deepStrictEqual(read(), domainAccessControlAfterLink);
+    assertDependenciesUnchanged();
+  });
+  await session([
+    { action: 'browse-modules' }, { moduleId: domainAccessControlId }, { asset: 'manage' },
+    { selectedModules: [] }, { confirm: true }, { asset: 'back' }, { action: 'exit' }
+  ]);
+  command(['link', domainAccessControlId]);
+  command(['link', domainAccessControlId]);
+  command(['unlink', domainAccessControlId]);
+  command(['unlink', domainAccessControlId]);
+  check('installed Access Control domain GUI unlink and repeat CLI link operations restore the exact prior consumer state', () => {
+    assert.strictEqual(domainAccessControlAfterLink.modules.filter(record => record.name === domainAccessControlId).length, 1);
+    assert.deepStrictEqual(read(), domainAccessControlBeforeGui);
+    assertDependenciesUnchanged();
+  });
   const packagedSeo = discoverModules().find(module => module.fullName === seoId);
   const seoBeforeGui = read();
   check('installed SEO module metadata, complete assets, exact count, validation, and CLI discovery survive packaging', () => {
@@ -4910,6 +5024,8 @@ async function verify(consumer, packageRoot) {
   command(['link', awsId]);
   command(['link', googleCloudId]);
   command(['link', terraformId]);
+  const automaticContextConfigBefore = fs.readFileSync(config, 'utf8');
+  const automaticContextBase = JSON.parse(automaticContextConfigBefore);
   const { refreshContextForHost } = require(path.join(packageRoot, 'cli/dist/lib/context-refresh.js'));
   const automaticContextCases = [
     ['coding-standards/cpp', 'Review src/engine.cpp resource ownership.'],
@@ -4938,6 +5054,13 @@ async function verify(consumer, packageRoot) {
     [terraformId, 'Review the HCL module interface.']
   ];
   for (const [id, prompt, suffix] of automaticContextCases) {
+    const module = discoverModules().find(item => item.fullName === id);
+    assert(module, `Packaged automatic-context module is missing: ${id}`);
+    const existingRecord = automaticContextBase.modules.find(record => record.name === id);
+    fs.writeFileSync(config, JSON.stringify({
+      ...automaticContextBase,
+      modules: [existingRecord || { name: id, version: module.metadata.version }]
+    }, null, 2));
     const sessionId = `installed-${id}-${suffix || prompt.replace(/[^a-z0-9]+/gi, '-')}`;
     const refreshOptions = { stateDirectory: path.join(consumer, '.context-refresh-state'), maxChars: 250000 };
     const selected = refreshContextForHost('codex', {
@@ -4949,6 +5072,10 @@ async function verify(consumer, packageRoot) {
     }, refreshOptions);
     check(`installed automatic context restores ${id} after compaction`, () => assert(restored.modules.some(module => module.id === id), `Compaction context omitted ${id}`));
   }
+  fs.writeFileSync(config, automaticContextConfigBefore);
+  check('installed automatic context fixture restores exact consumer config', () => {
+    assert.strictEqual(fs.readFileSync(config, 'utf8'), automaticContextConfigBefore);
+  });
   const genericJsonContext = refreshContextForHost('codex', {
     session_id: 'installed-generic-json-without-terraform', cwd: consumer,
     hook_event_name: 'UserPromptSubmit', prompt: 'Review infra/config.json'
@@ -7083,7 +7210,7 @@ async function verifyTarball(tarball, additionalNode, offline = false) {
     assert.strictEqual(install.status, 0, install.stderr);
     const packageRoot = path.join(consumer, 'node_modules/@mytechtoday/augment-extensions');
     const consumerStarted = process.hrtime.bigint();
-    const result = cp.spawnSync(executable, [__filename, '--consumer', consumer, packageRoot], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 1200000, maxBuffer: 10485760 });
+    const result = cp.spawnSync(executable, [__filename, '--consumer', consumer, packageRoot], { env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 2400000, maxBuffer: 10485760 });
     const consumerMilliseconds = Number(process.hrtime.bigint() - consumerStarted) / 1e6;
     if (result.status !== 0) {
       const failure = [

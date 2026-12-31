@@ -1136,6 +1136,26 @@ augx link coding-standards/js
 
 ## Domain Rules
 
+### Access Control and Authorization Guidance
+- **Module**: `domain-rules/access-control`
+- **Version**: 1.0.0
+- **Character Count**: 46,824
+- **Description**: Project-agnostic guidance for authorization policy design, threat modeling, zero-trust access, session and token security, enforcement, testing, and operations.
+- **Contents**:
+  - Six numbered rules for authorization foundations, threat modeling, zero-trust patterns, session lifecycle, token binding, and enforcement operations
+  - Dated primary sources from OWASP, NIST, IETF RFCs, and USENIX
+  - Synthetic multi-tenant threat notes, a policy decision table, and an authorization test matrix
+
+**Usage**:
+```bash
+augx search authorization
+augx show domain-rules/access-control
+augx link domain-rules/access-control
+augx gui
+```
+
+See the [Access Control and Authorization guide](augment-extensions/domain-rules/access-control/README.md) for scope, examples, sources, and limitations. Use it with broad security, API, and database guidance where those boundaries apply.
+
 ### Visual Design System
 - **Module**: `visual-design`
 - **Version**: 1.1.0
@@ -2261,7 +2281,7 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 - **Total Modules**: 122
 - **Coding Standards**: 57
-- **Domain Rules**: 34
+- **Domain Rules**: 35
 - **Visual Design**: 1 (included in Domain Rules)
 - **Workflows**: 24
 - **Examples**: 7

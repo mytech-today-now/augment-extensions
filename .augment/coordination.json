@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-31T19:18:44.497Z",
+  "lastUpdated": "2026-12-31T20:47:51.729Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -5261,6 +5261,36 @@
         "openspec/specs/coding-standards/README.md",
         "scripts/verify-gui-package.cjs",
         "openspec/specs/coding-standards/access-control/spec.md"
+      ],
+      "dependencies": []
+    },
+    "add-domain-rules-access-control": {
+      "path": "openspec\\changes\\archive\\2026-12-31-add-domain-rules-access-control\\proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-2ls3"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/domain-rules/access-control/",
+        "cli/src/commands/__tests__/domain-rules-access-control.integration.test.ts",
+        "cli/src/utils/extensions-config.ts",
+        "cli/src/utils/__tests__/extensions-config.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".gitattributes",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/",
+        "openspec/specs/domain-rules/access-control/spec.md",
+        "openspec/specs/terminal-manager/spec.md"
       ],
       "dependencies": []
     }
@@ -18582,6 +18612,58 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-2ls3": {
+      "title": "Add domain-rules/access-control module",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "add-domain-rules-access-control"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".gitattributes",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/domain-rules/access-control/CHANGELOG.md",
+        "augment-extensions/domain-rules/access-control/README.md",
+        "augment-extensions/domain-rules/access-control/VERSION",
+        "augment-extensions/domain-rules/access-control/examples/README.md",
+        "augment-extensions/domain-rules/access-control/examples/authorization-test-matrix.md",
+        "augment-extensions/domain-rules/access-control/examples/policy-decision-table.md",
+        "augment-extensions/domain-rules/access-control/examples/threat-model-tenant-notes.md",
+        "augment-extensions/domain-rules/access-control/metadata.json",
+        "augment-extensions/domain-rules/access-control/module.json",
+        "augment-extensions/domain-rules/access-control/rules/01-authorization-foundations-and-policy-design.md",
+        "augment-extensions/domain-rules/access-control/rules/02-authorization-threat-modeling.md",
+        "augment-extensions/domain-rules/access-control/rules/03-zero-trust-access-patterns.md",
+        "augment-extensions/domain-rules/access-control/rules/04-session-lifecycle-and-context-binding.md",
+        "augment-extensions/domain-rules/access-control/rules/05-token-security-and-binding.md",
+        "augment-extensions/domain-rules/access-control/rules/06-enforcement-testing-and-operations.md",
+        "augment-extensions/domain-rules/access-control/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/domain-rules-access-control.integration.test.ts",
+        "cli/src/utils/extensions-config.ts",
+        "cli/src/utils/__tests__/extensions-config.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/.openspec.yaml",
+        "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/README.md",
+        "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/design.md",
+        "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/specs/domain-rules/access-control/spec.md",
+        "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/tasks.md",
+        "openspec/specs/domain-rules/access-control/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": [],
+      "lastUpdated": "2026-12-31T20:47:51.727Z"
     }
   },
   "rules": {
@@ -20039,19 +20121,22 @@
         "bd-dhqc",
         "bd-teir",
         "bd-26au",
-        "bd-qftj"
+        "bd-qftj",
+        "bd-2ls3"
       ],
       "governedBy": [
         "terminal-manager",
         "cross-platform/mirror-unlink",
         "extensions-config-persistence",
         "issue-04-lifecycle-backup-restore-transaction",
-        "lifecycle-backup-restoration"
+        "lifecycle-backup-restoration",
+        "add-domain-rules-access-control"
       ],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "character-count-management.md"
       ]
     },
     ".beads/config.yaml": {
@@ -20438,7 +20523,8 @@
         "bd-ulqt",
         "bd-hi2k",
         "bd-ix4q",
-        "bd-h9lx"
+        "bd-h9lx",
+        "bd-2ls3"
       ],
       "governedBy": [
         "terminal-manager",
@@ -20479,7 +20565,8 @@
         "coding-standards/react-native-testing-library",
         "add-data-protection-coding-standards",
         "add-data-protection-domain-rules",
-        "domain-rules/data-protection"
+        "domain-rules/data-protection",
+        "add-domain-rules-access-control"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -20899,7 +20986,8 @@
         "bd-ix4q",
         "bd-2h8x",
         "bd-nrau",
-        "bd-h9lx"
+        "bd-h9lx",
+        "bd-2ls3"
       ],
       "governedBy": [
         "terminal-manager",
@@ -20955,7 +21043,8 @@
         "add-data-protection-coding-standards",
         "workflows/migration",
         "add-data-protection-domain-rules",
-        "domain-rules/data-protection"
+        "domain-rules/data-protection",
+        "add-domain-rules-access-control"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -22085,7 +22174,8 @@
         "bd-nrau",
         "bd-h9lx",
         "bd-go57",
-        "bd-qpks"
+        "bd-qpks",
+        "bd-2ls3"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -22195,7 +22285,8 @@
         "workflows/migration",
         "add-data-protection-domain-rules",
         "domain-rules/data-protection",
-        "workflows/access-control-review"
+        "workflows/access-control-review",
+        "add-domain-rules-access-control"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -22933,7 +23024,8 @@
         "bd-nrau",
         "bd-h9lx",
         "bd-go57",
-        "bd-qpks"
+        "bd-qpks",
+        "bd-2ls3"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -23035,7 +23127,8 @@
         "workflows/migration",
         "add-data-protection-domain-rules",
         "domain-rules/data-protection",
-        "workflows/access-control-review"
+        "workflows/access-control-review",
+        "add-domain-rules-access-control"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -23141,7 +23234,8 @@
         "bd-vhkw",
         "bd-nrau",
         "bd-h9lx",
-        "bd-qpks"
+        "bd-qpks",
+        "bd-2ls3"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -23199,7 +23293,9 @@
         "workflows/migration",
         "add-data-protection-domain-rules",
         "domain-rules/data-protection",
-        "workflows/access-control-review"
+        "workflows/access-control-review",
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -24028,7 +24124,8 @@
         "bd-2h8x",
         "bd-nrau",
         "bd-h9lx",
-        "bd-qpks"
+        "bd-qpks",
+        "bd-2ls3"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -24092,7 +24189,9 @@
         "workflows/migration",
         "add-data-protection-domain-rules",
         "domain-rules/data-protection",
-        "workflows/access-control-review"
+        "workflows/access-control-review",
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -24195,7 +24294,8 @@
         "bd-2h8x",
         "bd-nrau",
         "bd-h9lx",
-        "bd-qpks"
+        "bd-qpks",
+        "bd-2ls3"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -24257,7 +24357,9 @@
         "workflows/migration",
         "add-data-protection-domain-rules",
         "domain-rules/data-protection",
-        "workflows/access-control-review"
+        "workflows/access-control-review",
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -24788,7 +24890,8 @@
         "bd-syz2",
         "bd-n3pa",
         "bd-wg9x",
-        "bd-8ms2"
+        "bd-8ms2",
+        "bd-2ls3"
       ],
       "governedBy": [
         "terminal-manager",
@@ -24827,7 +24930,8 @@
         "coding-standards/react-native-testing-library",
         "workflows/ai-content-pipeline",
         "workflows/release-notes",
-        "workflows/observability"
+        "workflows/observability",
+        "add-domain-rules-access-control"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -51707,6 +51811,362 @@
       "rulesApplied": [
         "augment-extensions/domain-rules/marketing/rules/04-social-media-marketing.md",
         "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/access-control/CHANGELOG.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/access-control/README.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/access-control/VERSION": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/access-control/examples/README.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/access-control/examples/authorization-test-matrix.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/access-control/examples/policy-decision-table.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/access-control/examples/threat-model-tenant-notes.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/access-control/metadata.json": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/access-control/module.json": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/access-control/rules/01-authorization-foundations-and-policy-design.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/access-control/rules/02-authorization-threat-modeling.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/access-control/rules/03-zero-trust-access-patterns.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/access-control/rules/04-session-lifecycle-and-context-binding.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/access-control/rules/05-token-security-and-binding.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/access-control/rules/06-enforcement-testing-and-operations.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/domain-rules/access-control/sources.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control",
+        "domain-rules/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/domain-rules-access-control.integration.test.ts": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/utils/__tests__/extensions-config.test.ts": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/.openspec.yaml": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/README.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/design.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/proposal.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/specs/domain-rules/access-control/spec.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/specs/terminal-manager/spec.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control",
+        "terminal-manager"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/tasks.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/domain-rules/access-control/spec.md": {
+      "modifiedBy": [],
+      "createdBy": "bd-2ls3",
+      "governedBy": [
+        "add-domain-rules-access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "no-em-dash.md",
+        "character-count-management.md",
         "coordination-system.md"
       ]
     }

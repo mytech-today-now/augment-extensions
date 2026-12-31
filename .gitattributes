@@ -61,3 +61,5 @@ augment-extensions/coding-standards/rails/** text eol=lf
 augment-extensions/coding-standards/react-native-testing-library/** text eol=lf
 cli/MODULES.md text eol=lf
 augment-extensions/workflows/tool-calling/** text eol=lf
+
+augment-extensions/domain-rules/access-control/** text eol=lf

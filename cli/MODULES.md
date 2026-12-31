@@ -1121,6 +1121,24 @@ augx link coding-standards/vue
 
 ## Domain Rules
 
+### Access Control and Authorization Guidance
+- **Module**: `domain-rules/access-control`
+- **Version**: 1.0.0
+- **Character Count**: ~46,824
+- **Description**: Project-agnostic guidance for authorization policy design, access-control threat modeling, zero-trust patterns, sessions, and token binding.
+- **Contents**:
+  - 01 authorization foundations and policy design
+  - 02 authorization threat modeling
+  - 03 zero trust access patterns
+  - 04 session lifecycle and context binding
+  - 05 token security and binding
+  - 06 enforcement testing and operations
+
+**Usage**:
+```bash
+augx link domain-rules/access-control
+```
+
 ### AI Development
 - **Module**: `domain-rules/ai-development`
 - **Version**: 1.0.0
@@ -2346,10 +2364,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 130
+- **Total Modules**: 131
 - **Coding Standards**: 59
-- **Domain Rules**: 35
+- **Domain Rules**: 36
 - **Workflows**: 26
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~7,096,195
+- **Total Character Count**: ~7,143,019

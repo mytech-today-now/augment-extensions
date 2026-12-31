@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "name": "access-control",
+  "displayName": "Access Control and Authorization Guidance",
+  "description": "Project-agnostic guidance for authorization policy design, access-control threat modeling, zero-trust patterns, sessions, and token binding.",
+  "type": "domain-rules",
+  "tags": [
+    "access control",
+    "access-control",
+    "authorization",
+    "authorization design",
+    "authorization policy",
+    "authorization threat modeling",
+    "RBAC",
+    "ABAC",
+    "ReBAC",
+    "zero trust",
+    "session management",
+    "session binding",
+    "OAuth token binding",
+    "token binding",
+    "DPoP",
+    "mutual TLS"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "augment": {
+    "characterCount": 46824,
+    "priority": "high",
+    "category": "domain-rules",
+    "autoLoad": false
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  },
+  "characterCount": 46824,
+  "lastUpdated": "2026-12-31",
+  "files": {
+    "rules": [
+      "01-authorization-foundations-and-policy-design.md",
+      "02-authorization-threat-modeling.md",
+      "03-zero-trust-access-patterns.md",
+      "04-session-lifecycle-and-context-binding.md",
+      "05-token-security-and-binding.md",
+      "06-enforcement-testing-and-operations.md"
+    ],
+    "examples": [
+      "README.md",
+      "authorization-test-matrix.md",
+      "policy-decision-table.md",
+      "threat-model-tenant-notes.md"
+    ],
+    "documentation": [
+      "CHANGELOG.md",
+      "README.md",
+      "sources.md"
+    ]
+  },
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/authorization-test-matrix.md",
+    "examples/policy-decision-table.md",
+    "examples/threat-model-tenant-notes.md",
+    "rules/01-authorization-foundations-and-policy-design.md",
+    "rules/02-authorization-threat-modeling.md",
+    "rules/03-zero-trust-access-patterns.md",
+    "rules/04-session-lifecycle-and-context-binding.md",
+    "rules/05-token-security-and-binding.md",
+    "rules/06-enforcement-testing-and-operations.md",
+    "sources.md"
+  ]
+}

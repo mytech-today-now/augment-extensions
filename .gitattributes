@@ -63,3 +63,4 @@ cli/MODULES.md text eol=lf
 augment-extensions/workflows/tool-calling/** text eol=lf
 
 augment-extensions/domain-rules/access-control/** text eol=lf
+augment-extensions/workflows/responsive-design/** text eol=lf

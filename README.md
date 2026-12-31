@@ -329,6 +329,7 @@ The npm v3.10.16 package was published from source commit [49fe3c5](https://gith
 - Access Control Coding Standards for RBAC, ABAC, ReBAC, policy-as-code, tenant and object authorization, privilege boundaries, and revocation.
 - Data Protection Coding Standards for classification, encryption, key management, tokenization, retention, secure deletion, and logging hygiene.
 - Four workflows for AI agent incident response, evidence-based code review, privacy-conscious observability, and release notes.
+- Responsive Design Workflow for content-driven layout, adaptable components, accessibility, and verification across real content and interaction states.
 
 ### Host integrations and GUI Manager
 
@@ -338,7 +339,7 @@ The npm v3.10.16 package was published from source commit [49fe3c5](https://gith
 
 ### Package and repository updates
 
-- Extend packed-consumer checks and module catalogs for the new integrations and modules. The repository inventory now covers 130 modules.
+- Extend packed-consumer checks and module catalogs for the new integrations and modules. The repository inventory now covers 131 modules.
 - Refresh checked-in native rule exports and add implementation prompts and reports. These repository-only artifacts are not included in the npm package.
 
 ## Changes Since npm v3.10.13
@@ -767,7 +768,7 @@ Four module categories exist:
 
 - **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Access Control, Angular, Appium, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Data Protection, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, React Native Testing Library, Ruby, Rust, MATLAB, Scala, Spring Framework and Spring Boot, SQL, Swift, TensorFlow, Terraform, TypeScript, Vue.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: Access Control and Authorization, API Design, Database, Data Protection and Privacy Engineering, Design (color), Docker, Kubernetes, MCP, PostgreSQL, Redis, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
-- **workflows** - process integration for authorization review, spec-driven development, task tracking, incident response, code review, release notes, multi-tool distribution, local AI tooling, knowledge management, documentation authoring, observability, cost monitoring, experimentation, quality gates, and human decision gates. Currently shipped: access-control-review, adr-support, agent-engineering, agent-memory, agent-self-critique, ai-content-pipeline, beads, code-review, cost-control, cross-platform, database, decision-layer, documentation, experimentation, human-in-the-loop, incident-response, knowledge-sync, local-ai-stack, observability, openspec, prompt-engineering, quality-gates, release-notes, release-pipeline, security-review, token-budget, tool-calling, wordpress-plugin.
+- **workflows** - process integration for authorization review, spec-driven development, task tracking, incident response, code review, release notes, multi-tool distribution, local AI tooling, knowledge management, documentation authoring, observability, cost monitoring, experimentation, quality gates, responsive design, and human decision gates. Currently shipped: access-control-review, adr-support, agent-engineering, agent-memory, agent-self-critique, ai-content-pipeline, beads, code-review, cost-control, cross-platform, database, decision-layer, documentation, experimentation, human-in-the-loop, incident-response, knowledge-sync, local-ai-stack, observability, openspec, prompt-engineering, quality-gates, release-notes, release-pipeline, responsive-design, security-review, token-budget, tool-calling, wordpress-plugin.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: agent-harness, agent-loop-demo, design-patterns, gutenberg-block-plugin, mcp-server, rest-api-plugin, woocommerce-extension.
 
 The [Agent Engineering workflow](augment-extensions/workflows/agent-engineering/README.md) covers scoped agents, harnesses, bounded loops, and dependency graphs with validated contracts and runnable deterministic local examples. Link it with `augx link workflows/agent-engineering` from a checkout or package that contains the module.
@@ -1774,7 +1775,7 @@ For faster iteration, run the relevant Vitest subset with `npm run test:unit` or
 
 ## Module Catalog
 
-This inventory covers all 131 module manifests maintained in this repository: 59 coding standards, 36 domain rules, 29 workflow modules, and 7 example modules. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
+This inventory covers all 132 module manifests maintained in this repository: 59 coding standards, 36 domain rules, 30 workflow modules, and 7 example modules. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
 
 <a id="coding-standards"></a>
 ### Coding Standards (59)
@@ -1880,7 +1881,7 @@ This inventory covers all 131 module manifests maintained in this repository: 59
 - [Visual Design System](augment-extensions/visual-design/README.md) (<code>visual-design</code>): Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation. Rule topics: Accessibility, Color, Typography, and Motion Rules; Design Practice Rules; Visual Design Guidance Index; Platform and Layout Guidance.
 
 <a id="workflows"></a>
-### Workflows (29)
+### Workflows (30)
 
 - [Access Control Review Workflow](augment-extensions/workflows/access-control-review/README.md) (<code>workflows/access-control-review</code>): Project-agnostic guidance for authorization design, implementation review, automated and manual assessment, monitoring, and reassessment. Rule topics: Scope and Authorization Design; Implementation Review; Automated Review and Testing; Manual Review; Monitoring and Reassessment.
 
@@ -1908,6 +1909,7 @@ This inventory covers all 131 module manifests maintained in this repository: 59
 - [Quality Gates Workflow](augment-extensions/workflows/quality-gates/README.md) (<code>workflows/quality-gates</code>): Project-agnostic evidence-based checks for linting, tests, type checking, security scanning, and compliance with project rules before commit or export. Rule topics: Plan and Scope; Lint; Tests; Type Checking; Security Scanning; Rule Compliance; Recording, Stops, and Exceptions.
 - [Release Pipeline Workflow](augment-extensions/workflows/release-pipeline/README.md) (<code>workflows/release-pipeline</code>): Project-agnostic guidance for release readiness, CI gates, SemVer and changelog decisions, artifact verification, Augx exports, approvals, and recovery. Rule topics: Release readiness and CI gates; Versioning and changelog; Build and artifact integrity; Cross-platform exports; Approval and recovery.
 - [Release Notes Workflow](augment-extensions/workflows/release-notes/README.md) (<code>workflows/release-notes</code>): Project-agnostic guidance for evidence-based release-note drafts, local version policy, human review, changelog consistency, and configured export artifacts. Rule topics: Release Notes Rule Index; Establish Release Evidence and Scope; Follow Version Policy; Draft and Review With the Owner; Check Changelogs and Export Artifacts.
+- [Responsive Design Workflow](augment-extensions/workflows/responsive-design/README.md) (<code>workflows/responsive-design</code>): Project-agnostic workflow for choosing responsive layout behavior from content and interaction needs, then verifying breakpoints, variable content, accessibility, and common failures. Rule topics: Layout and Breakpoints; Components and Content; Accessibility and Interaction; Verification and Failure Modes.
 - [Security Review Workflow](augment-extensions/workflows/security-review/README.md) (<code>workflows/security-review</code>): Project-agnostic review guidance for threat modeling, secret-scanning gates, dependency changes, and AI-generated code. Rule topics: Scope and threat modeling; Secret-scanning review; Dependency review; Reviewing AI-generated code.
 - [Token Budget Workflow](augment-extensions/workflows/token-budget/README.md) (<code>workflows/token-budget</code>): Project-agnostic guidance for token-aware planning, usage tracking, context compaction, safe stops, scope reduction, and budget-aware review. Rule topics: Budget-aware planning; Usage tracking; Context compaction; Safe stops and handoffs.
 - [Tool Calling Workflow](augment-extensions/workflows/tool-calling/README.md) (<code>workflows/tool-calling</code>): Project-agnostic guidance for tool contracts, proposal validation, trusted authorization, bounded execution, error recovery, privacy-aware observability, and testing. Rule topics: Contracts and selection; Validation and authorization; Safe execution and control flow; Errors and recovery; Observability and privacy; Testing and evaluation.

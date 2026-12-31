@@ -1996,6 +1996,22 @@ augx show workflows/release-notes README.md
 augx link workflows/release-notes
 ```
 
+### Responsive Design Workflow
+- **Module**: <code>workflows/responsive-design</code>
+- **Version**: 1.0.0
+- **Character Count**: 28,424
+- **Description**: Project-agnostic workflow for planning and verifying layouts and components across content-driven breakpoints, interaction modes, and variable content.
+- **Contents**: Four focused rules, a synthetic layout decision, and a verification matrix for content variation, breakpoint boundaries, accessibility, and common failure modes.
+- **Boundaries**: Static guidance only. It does not inspect projects, change CSS, run browser checks, or certify accessibility.
+
+**Usage**:
+
+~~~bash
+augx search "responsive design"
+augx show workflows/responsive-design README.md
+augx link workflows/responsive-design
+~~~
+
 ### Security Review Workflow
 - **Module**: `workflows/security-review`
 - **Version**: 1.0.0
@@ -2279,11 +2295,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 122
+- **Total Modules**: 123
 - **Coding Standards**: 57
 - **Domain Rules**: 35
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 24
+- **Workflows**: 25
 - **Examples**: 7
 - **Total Skills**: 4
-- **Total Character Count**: ~6,801,708
+- **Total Character Count**: ~6,830,132

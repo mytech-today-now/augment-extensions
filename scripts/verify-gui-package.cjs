@@ -57,6 +57,7 @@ const dataProtectionId = 'coding-standards/data-protection';
 const accessControlId = 'coding-standards/access-control';
 const privacyEngineeringId = 'domain-rules/data-protection';
 const domainAccessControlId = 'domain-rules/access-control';
+const responsiveDesignId = 'workflows/responsive-design';
 const expected = ['coding-standards/java', 'coding-standards/spring', 'workflows/decision-layer', 'workflows/agent-engineering', 'workflows/cross-platform', 'coding-standards/cpp', 'coding-standards/csharp', 'coding-standards/swift', 'coding-standards/jest', jenkinsId, 'coding-standards/playwright', 'coding-standards/django', flaskId, 'coding-standards/fortran', rustId, awsId, azureId, googleCloudId, graphqlId, terraformId, cordovaId, appiumId, aiDevelopmentId, dockerId, elasticsearchId, kubernetesId, mongodbId, postgresqlId, redisId, seoId, supabaseId, sqlId, pythonMlAiId, angularId, ansibleId, vueId, nodejsId, nextjsId, nestjsId, assemblyId, rubyId, railsId, dartId, flutterId, svelteId, scalaId, kotlinId, rId, fsharpId, luaId, leanId, matlabId, dataProtectionId, accessControlId, privacyEngineeringId];
 expected.push(domainAccessControlId);
 const openSpecId = 'workflows/openspec';
@@ -103,6 +104,7 @@ const incidentResponseId = 'workflows/incident-response';
 expected.push(incidentResponseId);
 const humanInLoopId = 'workflows/human-in-the-loop';
 expected.push(humanInLoopId);
+expected.push(responsiveDesignId);
 const mcpServerId = 'examples/mcp-server';
 expected.push(mcpServerId);
 const requestedCodingStandards = [
@@ -465,6 +467,33 @@ async function verify(consumer, packageRoot) {
   const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
   const { filterModulesForGui, getGuiModuleAssets } = require(path.join(packageRoot, 'cli/dist/commands/gui-module-manager.js'));
   const { discoverModules } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+  const responsiveDesign = discoverModules().find(module => module.fullName === responsiveDesignId);
+  check('installed responsive-design workflow metadata, assets, and CLI reads survive packaging', () => {
+    assert(responsiveDesign, 'Packaged responsive-design workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === responsiveDesignId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(responsiveDesign.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(responsiveDesign.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(responsiveDesign), manifest.guiAssets.slice().sort());
+    assert(!manifest.guiAssets.includes('module.json'), 'Responsive-design GUI assets exposed module metadata');
+    assert.strictEqual(calculateModuleCharacterCount(responsiveDesign.path), manifest.augment.characterCount);
+    assert(command(['validate', responsiveDesignId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === responsiveDesignId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(responsiveDesign.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged responsive-design asset was empty: ' + asset);
+      assert(command(['show', responsiveDesignId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged responsive-design asset was not readable: ' + asset);
+    }
+    for (const query of [responsiveDesignId, manifest.displayName, 'breakpoints', 'content reflow']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + responsiveDesignId), 'Packaged responsive-design search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + responsiveDesignId).length - 1, 1,
+        'Packaged responsive-design search returned a duplicate for ' + query);
+    }
+  });
   const toolCallingModule = discoverModules().find(module => module.fullName === toolCallingId);
   check('installed tool-calling manifest, inventory, GUI assets, search, show, and validation survive packaging', () => {
     assert(toolCallingModule, 'Packaged tool-calling workflow module was not discovered');

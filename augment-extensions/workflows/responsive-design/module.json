@@ -1,0 +1,59 @@
+{
+  "name": "responsive-design",
+  "version": "1.0.0",
+  "displayName": "Responsive Design Workflow",
+  "description": "Project-agnostic workflow for planning and verifying layouts and components across content-driven breakpoints, interaction modes, and variable content.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 28424,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/responsive-design.",
+      "Read the index and apply the layout, component, accessibility, and verification rules that fit the change.",
+      "Follow the consuming project's supported viewports, design tokens, content needs, browser targets, and accessibility requirements."
+    ]
+  },
+  "tags": [
+    "responsive design",
+    "responsive-design",
+    "responsive layout",
+    "breakpoints",
+    "fluid layout",
+    "content reflow",
+    "viewport",
+    "CSS Grid",
+    "Flexbox",
+    "accessibility",
+    "project-agnostic"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/searchable-directory-decision.md",
+    "examples/verification-matrix.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-layout-and-breakpoints.md",
+    "rules/02-components-and-content.md",
+    "rules/03-accessibility-and-interaction.md",
+    "rules/04-verification-and-failure-modes.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/searchable-directory-decision.md",
+    "examples/verification-matrix.md",
+    "rules/00-index.md",
+    "rules/01-layout-and-breakpoints.md",
+    "rules/02-components-and-content.md",
+    "rules/03-accessibility-and-interaction.md",
+    "rules/04-verification-and-failure-modes.md"
+  ]
+}

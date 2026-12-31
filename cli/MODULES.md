@@ -2175,6 +2175,23 @@ augx link workflows/release-notes
 augx link workflows/release-pipeline
 ```
 
+### Responsive Design Workflow
+- **Module**: `workflows/responsive-design`
+- **Version**: 1.0.0
+- **Character Count**: ~28,424
+- **Description**: Project-agnostic workflow for planning and verifying layouts and components across content-driven breakpoints, interaction modes, and variable content.
+- **Contents**:
+  - 00 index
+  - 01 layout and breakpoints
+  - 02 components and content
+  - 03 accessibility and interaction
+  - 04 verification and failure modes
+
+**Usage**:
+```bash
+augx link workflows/responsive-design
+```
+
 ### Security Review Workflow
 - **Module**: `workflows/security-review`
 - **Version**: 1.0.0
@@ -2364,10 +2381,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 131
+- **Total Modules**: 132
 - **Coding Standards**: 59
 - **Domain Rules**: 36
-- **Workflows**: 26
+- **Workflows**: 27
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~7,143,019
+- **Total Character Count**: ~7,171,443

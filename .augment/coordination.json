@@ -18664,6 +18664,38 @@
       ],
       "dependencies": [],
       "lastUpdated": "2026-12-31T20:52:57.484Z"
+    },
+    "bd-zrvt": {
+      "title": "Add Responsive Design workflow module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/responsive-design/README.md",
+        "augment-extensions/workflows/responsive-design/examples/README.md",
+        "augment-extensions/workflows/responsive-design/examples/searchable-directory-decision.md",
+        "augment-extensions/workflows/responsive-design/examples/verification-matrix.md",
+        "augment-extensions/workflows/responsive-design/module.json",
+        "augment-extensions/workflows/responsive-design/rules/00-index.md",
+        "augment-extensions/workflows/responsive-design/rules/01-layout-and-breakpoints.md",
+        "augment-extensions/workflows/responsive-design/rules/02-components-and-content.md",
+        "augment-extensions/workflows/responsive-design/rules/03-accessibility-and-interaction.md",
+        "augment-extensions/workflows/responsive-design/rules/04-verification-and-failure-modes.md",
+        "cli/src/commands/__tests__/responsive-design-module.integration.test.ts",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -20987,7 +21019,8 @@
         "bd-2h8x",
         "bd-nrau",
         "bd-h9lx",
-        "bd-2ls3"
+        "bd-2ls3",
+        "bd-zrvt"
       ],
       "governedBy": [
         "terminal-manager",
@@ -21044,7 +21077,8 @@
         "workflows/migration",
         "add-data-protection-domain-rules",
         "domain-rules/data-protection",
-        "add-domain-rules-access-control"
+        "add-domain-rules-access-control",
+        "workflows/responsive-design"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -23025,7 +23059,8 @@
         "bd-h9lx",
         "bd-go57",
         "bd-qpks",
-        "bd-2ls3"
+        "bd-2ls3",
+        "bd-zrvt"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -23128,7 +23163,8 @@
         "add-data-protection-domain-rules",
         "domain-rules/data-protection",
         "workflows/access-control-review",
-        "add-domain-rules-access-control"
+        "add-domain-rules-access-control",
+        "workflows/responsive-design"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -23235,7 +23271,8 @@
         "bd-nrau",
         "bd-h9lx",
         "bd-qpks",
-        "bd-2ls3"
+        "bd-2ls3",
+        "bd-zrvt"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -23295,7 +23332,8 @@
         "domain-rules/data-protection",
         "workflows/access-control-review",
         "add-domain-rules-access-control",
-        "domain-rules/access-control"
+        "domain-rules/access-control",
+        "workflows/responsive-design"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -24125,7 +24163,8 @@
         "bd-nrau",
         "bd-h9lx",
         "bd-qpks",
-        "bd-2ls3"
+        "bd-2ls3",
+        "bd-zrvt"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -24191,7 +24230,8 @@
         "domain-rules/data-protection",
         "workflows/access-control-review",
         "add-domain-rules-access-control",
-        "domain-rules/access-control"
+        "domain-rules/access-control",
+        "workflows/responsive-design"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -24295,7 +24335,8 @@
         "bd-nrau",
         "bd-h9lx",
         "bd-qpks",
-        "bd-2ls3"
+        "bd-2ls3",
+        "bd-zrvt"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -24359,7 +24400,8 @@
         "domain-rules/data-protection",
         "workflows/access-control-review",
         "add-domain-rules-access-control",
-        "domain-rules/access-control"
+        "domain-rules/access-control",
+        "workflows/responsive-design"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -24891,7 +24933,8 @@
         "bd-n3pa",
         "bd-wg9x",
         "bd-8ms2",
-        "bd-2ls3"
+        "bd-2ls3",
+        "bd-zrvt"
       ],
       "governedBy": [
         "terminal-manager",
@@ -24931,7 +24974,8 @@
         "workflows/ai-content-pipeline",
         "workflows/release-notes",
         "workflows/observability",
-        "add-domain-rules-access-control"
+        "add-domain-rules-access-control",
+        "workflows/responsive-design"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -52167,6 +52211,149 @@
         "module-development.md",
         "no-em-dash.md",
         "character-count-management.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/responsive-design/README.md": {
+      "createdBy": "bd-zrvt",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/responsive-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/responsive-design/examples/README.md": {
+      "createdBy": "bd-zrvt",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/responsive-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/responsive-design/examples/searchable-directory-decision.md": {
+      "createdBy": "bd-zrvt",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/responsive-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/responsive-design/examples/verification-matrix.md": {
+      "createdBy": "bd-zrvt",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/responsive-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/responsive-design/module.json": {
+      "createdBy": "bd-zrvt",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/responsive-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/responsive-design/rules/00-index.md": {
+      "createdBy": "bd-zrvt",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/responsive-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/responsive-design/rules/01-layout-and-breakpoints.md": {
+      "createdBy": "bd-zrvt",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/responsive-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/responsive-design/rules/02-components-and-content.md": {
+      "createdBy": "bd-zrvt",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/responsive-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/responsive-design/rules/03-accessibility-and-interaction.md": {
+      "createdBy": "bd-zrvt",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/responsive-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/responsive-design/rules/04-verification-and-failure-modes.md": {
+      "createdBy": "bd-zrvt",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/responsive-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/responsive-design-module.integration.test.ts": {
+      "createdBy": "bd-zrvt",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/responsive-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     }

@@ -4,7 +4,7 @@
 
 Augment Extensions brings reusable, versioned coding standards, domain rules, workflows, and examples into one module library. Choose the guidance your project needs and manage it with the `augx` CLI.
 
-[Get the npm package](https://www.npmjs.com/package/@mytechtoday/augment-extensions) · [Start the quickstart](#quickstart) · [Browse the module catalog](#module-catalog) · [See npm downloads](https://mytech.today/tools/augx.html#npm-downloads)
+[Get the npm package](https://www.npmjs.com/package/@mytechtoday/augment-extensions) · [Start the quickstart](#quickstart) · [Browse the module catalog](#module-catalog) · [Augx website](https://mytech.today/tools/augx/augx.html) · [Media kit](https://mytech.today/tools/augx/media-kit.html) · [See npm downloads](https://mytech.today/tools/augx.html#npm-downloads)
 
 [![Version](https://img.shields.io/badge/version-3.10.17-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 

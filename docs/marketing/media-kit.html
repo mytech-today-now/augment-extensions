@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2a">
+  <meta name="description" content="Download the Augment Extensions logo, social image, and product information.">
+  <link rel="canonical" href="https://mytech.today/tools/media-kit.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Augment Extensions Media Kit">
+  <meta property="og:description" content="Download the Augment Extensions logo, social image, and product information.">
+  <meta property="og:url" content="https://mytech.today/tools/media-kit.html">
+  <meta property="og:image" content="https://mytech.today/tools/augx-social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="augx-mark.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="augx-favicon.png">
+  <link rel="alternate icon" href="augx-favicon.ico">
+  <link rel="apple-touch-icon" href="augx-touch-icon.png">
+  <title>Augment Extensions Media Kit | Augx</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #15202c;
+      --muted: #586575;
+      --line: #dce2e8;
+      --paper: #fff;
+      --canvas: #f7f8fa;
+      --blue: #3156d8;
+      --blue-dark: #203da8;
+      --mint: #b9f2db;
+      --night: #101a2a;
+      --content: 1080px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); font-size: 17px; line-height: 1.65; }
+    a { color: var(--blue-dark); text-underline-offset: 3px; }
+    a:hover { color: var(--blue); }
+    a:focus-visible { outline: 3px solid #80a1ff; outline-offset: 3px; }
+    img { max-width: 100%; }
+    .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .topbar { border-bottom: 1px solid var(--line); background: rgba(247,248,250,.96); }
+    .topbar-inner { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-size: 1rem; font-weight: 750; letter-spacing: -.03em; text-decoration: none; }
+    .brand img { width: 44px; height: 44px; border-radius: 12px; }
+    .top-link { font-size: .9rem; font-weight: 650; }
+    main { overflow: hidden; }
+    .hero { padding: 64px 0 70px; color: #f5f7fb; background: var(--night); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); align-items: center; gap: clamp(36px, 6vw, 74px); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 540px; margin-bottom: 20px; font-size: clamp(2.6rem, 5.6vw, 4.4rem); letter-spacing: -.065em; line-height: 1.02; }
+    .hero-copy { max-width: 510px; margin-bottom: 26px; color: #bfcbda; font-size: 1.12rem; line-height: 1.7; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 17px; color: #fff; border: 1px solid #53647c; border-radius: 8px; background: transparent; font-size: .9rem; font-weight: 680; text-decoration: none; }
+    .button-primary { color: #101a2a; border-color: var(--mint); background: var(--mint); }
+    .button:hover { color: #fff; background: #273952; }
+    .button-primary:hover { color: #101a2a; background: #d4fae9; }
+    .hero-image { display: block; width: 100%; border: 1px solid #34435a; border-radius: 18px; box-shadow: 0 22px 58px rgba(0,0,0,.24); }
+    .section { padding: 62px 0; border-bottom: 1px solid var(--line); }
+    .section-heading { max-width: 740px; margin-bottom: 26px; }
+    h2 { margin-bottom: 8px; font-size: clamp(1.8rem, 3.3vw, 2.5rem); letter-spacing: -.05em; line-height: 1.13; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .intro-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(260px, .72fr); gap: 38px; align-items: start; }
+    .intro-grid p { color: #344358; }
+    .facts { margin: 0; border-top: 1px solid var(--line); }
+    .facts div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .facts dt { color: var(--muted); font-size: .86rem; font-weight: 650; }
+    .facts dd { margin: 0; font-size: .9rem; font-weight: 620; }
+    .asset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .asset { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: 22px; min-height: 192px; padding: 22px; border: 1px solid var(--line); border-radius: 15px; background: #fff; }
+    .asset-preview { display: grid; place-items: center; min-height: 126px; border-radius: 10px; background: #f0f3f8; }
+    .asset-preview img { display: block; max-width: 100%; }
+    .asset-logo img { width: 88px; height: 88px; }
+    .asset-icon img { width: 80px; height: 80px; }
+    .asset-social { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.7fr) minmax(190px, 1fr); }
+    .asset-social .asset-preview { min-height: auto; overflow: hidden; background: var(--night); }
+    .asset-social .asset-preview img { width: 100%; }
+    .asset h3 { margin-bottom: 5px; font-size: 1.05rem; letter-spacing: -.02em; }
+    .asset p { margin-bottom: 12px; color: var(--muted); font-size: .85rem; line-height: 1.55; }
+    .asset-links { display: flex; flex-wrap: wrap; gap: 7px 14px; font-size: .84rem; font-weight: 650; }
+    .asset-links a { white-space: nowrap; }
+    .color-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 13px; }
+    .color-swatch { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .color-chip { height: 82px; border-bottom: 1px solid rgba(21,32,44,.12); }
+    .color-label { padding: 10px 12px 12px; }
+    .color-label strong, .color-label code { display: block; }
+    .color-label strong { margin-bottom: 2px; font-size: .85rem; }
+    .color-label code { color: var(--muted); font-size: .78rem; }
+    .voice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .voice-grid article { padding-top: 16px; border-top: 2px solid var(--blue); }
+    .voice-grid h3 { margin-bottom: 6px; font-size: 1.04rem; }
+    .voice-grid p { margin: 0; color: var(--muted); font-size: .91rem; }
+    .copy-block { margin: 0 0 16px; padding: 18px 20px; border-left: 3px solid var(--blue); background: #fff; }
+    .copy-block h3 { margin-bottom: 5px; font-size: .9rem; }
+    .copy-block p { margin: 0; color: #344358; }
+    .usage-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+    .usage-grid h3 { margin-bottom: 8px; font-size: 1.05rem; }
+    .usage-grid ul { margin: 0; padding-left: 21px; color: var(--muted); }
+    .usage-grid li + li { margin-top: 6px; }
+    .links-row { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+    footer { padding: 25px 0; color: var(--muted); font-size: .85rem; }
+    footer p { margin: 0; }
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--content), calc(100% - 36px)); }
+      .hero { padding: 48px 0 52px; }
+      .hero-grid, .intro-grid { grid-template-columns: 1fr; gap: 30px; }
+      .asset-grid { grid-template-columns: 1fr; }
+      .asset-social { grid-column: auto; grid-template-columns: 1fr; }
+      .color-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .voice-grid { grid-template-columns: 1fr; gap: 18px; }
+      .section { padding: 48px 0; }
+    }
+    @media (max-width: 500px) {
+      body { font-size: 16px; }
+      .wrap { width: min(var(--content), calc(100% - 28px)); }
+      .topbar-inner { min-height: 66px; }
+      .brand { font-size: .91rem; }
+      .brand img { width: 38px; height: 38px; }
+      .top-link { font-size: .81rem; }
+      h1 { font-size: clamp(2.4rem, 12vw, 3.5rem); }
+      .asset { grid-template-columns: 86px minmax(0, 1fr); gap: 15px; padding: 16px; }
+      .asset-preview { min-height: 94px; }
+      .asset-logo img { width: 70px; height: 70px; }
+      .color-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .usage-grid { grid-template-columns: 1fr; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="augx.html" aria-label="Augment Extensions home">
+        <img src="augx-mark.svg" alt="">
+        <span>Augment Extensions</span>
+      </a>
+      <a class="top-link" href="augx.html">Return to Augx</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="kit-title">
+      <div class="wrap hero-grid">
+        <div>
+          <h1 id="kit-title">Augment Extensions media kit</h1>
+          <p class="hero-copy">Brand artwork and clear product information for Augx, a library of reusable instructions for AI coding helpers.</p>
+          <div class="hero-links">
+            <a class="button button-primary" href="augx-media-kit.zip" download>Download the media kit</a>
+            <a class="button" href="#assets">Browse individual files</a>
+          </div>
+        </div>
+        <img class="hero-image" src="augx-social-preview.png" alt="Augx social card: choose project notes, share them with supported tools, and stay in charge of the work.">
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="overview-title">
+      <div class="wrap intro-grid">
+        <div>
+          <div class="section-heading">
+            <h2 id="overview-title">What Augx does</h2>
+          </div>
+          <p>Augment Extensions, or Augx, is an open source library and command line tool for reusable guidance used in AI-assisted software work. A project team chooses notes about its standards, work steps, or examples, then links or exports that guidance for supported AI coding tools.</p>
+          <p>Augx helps an assistant begin with more project context. People choose the guidance and review the assistant’s work.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Name</dt><dd>Augment Extensions (Augx)</dd></div>
+          <div><dt>Maintained by</dt><dd>myTech.Today</dd></div>
+          <div><dt>License</dt><dd>MIT open source license</dd></div>
+          <div><dt>Project page</dt><dd><a href="https://mytech.today/tools/augx.html">mytech.today/tools/augx.html</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="assets" aria-labelledby="assets-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="assets-title">Download the artwork</h2>
+          <p>Use the vector files when you need to resize or adapt the artwork. Use PNG for social posts and platforms that do not accept SVG.</p>
+        </div>
+        <div class="asset-grid">
+          <article class="asset">
+            <div class="asset-preview asset-logo"><img src="augx-mark.svg" alt="Augx open guidebook and spark logo mark"></div>
+            <div>
+              <h3>Logo mark</h3>
+              <p>Square brand symbol for the website, app listing, or compact profile image. The SVG is the scalable source.</p>
+              <div class="asset-links">
+                <a href="augx-mark.svg" download>SVG logo</a>
+              </div>
+            </div>
+          </article>
+          <article class="asset">
+            <div class="asset-preview asset-icon"><img src="augx-favicon.png" alt="Augx app icon"></div>
+            <div>
+              <h3>Website icon</h3>
+              <p>Ready-made browser icon sizes. Use the PNG for touch icons and the ICO for older browser surfaces.</p>
+              <div class="asset-links">
+                <a href="augx-favicon.png" download>192 px PNG</a>
+                <a href="augx-touch-icon.png" download>180 px touch icon</a>
+                <a href="augx-favicon.ico" download>ICO favicon</a>
+              </div>
+            </div>
+          </article>
+          <article class="asset asset-social">
+            <div class="asset-preview"><img src="augx-social-preview.png" alt=""></div>
+            <div>
+              <h3>Social sharing card</h3>
+              <p>Landscape artwork at 1200 by 630 pixels, suited to Open Graph and large social previews.</p>
+              <div class="asset-links">
+                <a href="augx-social-preview.png" download>PNG social image</a>
+                <a href="augx-social-preview.svg" download>SVG source</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="copy-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="copy-title">Ready-to-use descriptions</h2>
+          <p>Copy can be shortened to fit a post while keeping the product description accurate.</p>
+        </div>
+        <div class="copy-block">
+          <h3>One sentence</h3>
+          <p>Augx is a library of reusable project instructions that helps AI coding assistants work with a team’s chosen guidance.</p>
+        </div>
+        <div class="copy-block">
+          <h3>Short description</h3>
+          <p>Augment Extensions (Augx) helps teams choose, organize, and share reusable instructions with supported AI coding tools. People stay in charge of the guidance and review the AI’s work.</p>
+        </div>
+        <div class="copy-block">
+          <h3>Sample social post</h3>
+          <p>Think of Augx as a folder of helpful notes for an AI coding helper. Pick the guidance that fits a project, share it with a supported tool, and review the work together. Augx is open source and maintained by myTech.Today.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="colors-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="colors-title">Color and type</h2>
+          <p>Use the same dark navy, clear blue, and mint accent across new Augx materials.</p>
+        </div>
+        <div class="color-grid" aria-label="Augx brand colors">
+          <div class="color-swatch"><div class="color-chip" style="background:#101a2a"></div><div class="color-label"><strong>Night navy</strong><code>#101A2A</code></div></div>
+          <div class="color-swatch"><div class="color-chip" style="background:#3156d8"></div><div class="color-label"><strong>Augx blue</strong><code>#3156D8</code></div></div>
+          <div class="color-swatch"><div class="color-chip" style="background:#b9f2db"></div><div class="color-label"><strong>Mint</strong><code>#B9F2DB</code></div></div>
+          <div class="color-swatch"><div class="color-chip" style="background:#f7f8fa"></div><div class="color-label"><strong>Canvas gray</strong><code>#F7F8FA</code></div></div>
+          <div class="color-swatch"><div class="color-chip" style="background:#15202c"></div><div class="color-label"><strong>Ink</strong><code>#15202C</code></div></div>
+        </div>
+        <p style="margin:22px 0 0;color:#586575">Typography: use a clear sans-serif for headings and body copy. Use a monospace face only for command examples or file names.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="voice-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="voice-title">How to describe Augx</h2>
+        </div>
+        <div class="voice-grid">
+          <article><h3>Start with the benefit</h3><p>Explain that Augx helps a coding assistant use the project’s chosen instructions.</p></article>
+          <article><h3>Use plain words</h3><p>Say “AI coding helper” or “assistant” for a general audience. Explain “module” as a named group of reusable notes.</p></article>
+          <article><h3>Keep people in control</h3><p>Augx organizes and shares guidance. People choose what applies and decide whether to accept the assistant’s work.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="usage-title">
+      <div class="wrap usage-grid">
+        <div>
+          <h2 id="usage-title">Using the brand</h2>
+          <ul>
+            <li>On first mention, write “Augment Extensions (Augx).” After that, “Augx” is fine.</li>
+            <li>Keep clear space around the logo. Do not stretch, recolor, or add effects to the supplied mark.</li>
+            <li>Credit the project as “Augment Extensions by myTech.Today” when attribution is useful.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Project links</h3>
+          <div class="links-row">
+            <a href="augx.html">Product page</a>
+            <a href="https://github.com/mytech-today-now/augment-extensions">GitHub repository</a>
+            <a href="https://www.npmjs.com/package/@mytechtoday/augment-extensions">npm package</a>
+            <a href="https://mytech.today">myTech.Today</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><p>Augment Extensions · Maintained by myTech.Today · MIT licensed</p></div>
+  </footer>
+</body>
+</html>

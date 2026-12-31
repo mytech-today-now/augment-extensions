@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Augment Extensions social preview</title>
+  <desc id="desc">Reusable project notes flow into an AI coding helper. Augx helps teams share selected guidance with supported assistants.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101a2a"/>
+      <stop offset="1" stop-color="#182942"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#eaf0ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#050b14" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <circle cx="1110" cy="70" r="260" fill="none" stroke="#b9f2db" stroke-opacity=".09" stroke-width="1"/>
+  <circle cx="1110" cy="70" r="215" fill="none" stroke="#b9f2db" stroke-opacity=".06" stroke-width="1"/>
+  <path d="M0 525h1200" stroke="#dce8ff" stroke-opacity=".1"/>
+  <g transform="translate(76 58)">
+    <rect width="54" height="54" rx="15" fill="#3156d8"/>
+    <path d="M27 17c-5-3-10-4-17-2v24c6-2 12-1 17 3V17Zm0 0c5-3 10-4 17-2v24c-6-2-12-1-17 3V17Z" fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="2.4"/>
+    <path d="M27 17v25" stroke="#fff" stroke-width="2.2"/>
+    <path d="M42 8c1.5 4.8 3 6.3 7.8 7.8-4.8 1.5-6.3 3-7.8 7.8-1.5-4.8-3-6.3-7.8-7.8C39 14.3 40.5 12.8 42 8Z" fill="#b9f2db"/>
+    <text x="70" y="22" fill="#aebbd0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">AUGMENT EXTENSIONS</text>
+    <text x="70" y="44" fill="#f4f7fb" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="650">Augx</text>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="76" y="235" fill="#f8faff" font-size="56" font-weight="720" letter-spacing="-2.4">A shared guidebook</text>
+    <text x="76" y="302" fill="#f8faff" font-size="56" font-weight="720" letter-spacing="-2.4">for AI coding helpers.</text>
+    <text x="79" y="363" fill="#b9c7d9" font-size="21" font-weight="400">Choose project notes, share them with supported tools,</text>
+    <text x="79" y="393" fill="#b9c7d9" font-size="21" font-weight="400">and stay in charge of the work.</text>
+    <text x="79" y="561" fill="#b9f2db" font-size="14" font-weight="700" letter-spacing="1.6">REUSABLE GUIDANCE  ·  HUMAN REVIEW  ·  OPEN SOURCE</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="716" y="155" width="348" height="88" rx="17" fill="#22334c" stroke="#53647c"/>
+    <rect x="742" y="181" width="38" height="38" rx="11" fill="#354b70"/>
+    <text x="761" y="205" fill="#dce8ff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">01</text>
+    <text x="801" y="190" fill="#f5f7fb" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="650">Project standards</text>
+    <text x="801" y="215" fill="#aebbd0" font-family="Segoe UI, Arial, sans-serif" font-size="13">How the team likes work done</text>
+    <rect x="737" y="256" width="348" height="88" rx="17" fill="#253953" stroke="#53647c"/>
+    <rect x="763" y="282" width="38" height="38" rx="11" fill="#354b70"/>
+    <text x="782" y="306" fill="#dce8ff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">02</text>
+    <text x="822" y="291" fill="#f5f7fb" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="650">Careful workflows</text>
+    <text x="822" y="316" fill="#aebbd0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Steps and checks for common tasks</text>
+    <rect x="758" y="357" width="348" height="88" rx="17" fill="url(#paper)"/>
+    <rect x="784" y="383" width="38" height="38" rx="11" fill="#d9e3ff"/>
+    <text x="803" y="407" fill="#203da8" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">03</text>
+    <text x="843" y="392" fill="#172944" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Examples to learn from</text>
+    <text x="843" y="417" fill="#586575" font-family="Segoe UI, Arial, sans-serif" font-size="13">Patterns the assistant can refer to</text>
+  </g>
+  <path d="M933 463v43" fill="none" stroke="#b9f2db" stroke-linecap="round" stroke-width="3"/>
+  <path d="m923 497 10 10 10-10" fill="none" stroke="#b9f2db" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g transform="translate(1040 525)">
+    <circle r="35" fill="#3156d8" stroke="#b9f2db" stroke-width="2"/>
+    <path d="M0-19c4 12 7 15 19 19C7 4 4 7 0 19-4 7-7 4-19 0-7-4-4-7 0-19Z" fill="#b9f2db"/>
+  </g>
+  <text x="937" y="586" fill="#f4f7fb" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="650" text-anchor="middle">AI CODING HELPER</text>
+</svg>

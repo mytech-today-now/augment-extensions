@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Augx mark</title>
+  <desc id="desc">An open guidebook with lines of guidance and a small spark.</desc>
+  <rect width="512" height="512" rx="116" fill="#101a2a"/>
+  <path d="M256 169c-42-26-91-34-148-20v191c54-13 104-6 148 22V169Z" fill="#1a2a43" stroke="#dce8ff" stroke-linejoin="round" stroke-width="15"/>
+  <path d="M256 169c42-26 91-34 148-20v191c-54-13-104-6-148 22V169Z" fill="#203653" stroke="#dce8ff" stroke-linejoin="round" stroke-width="15"/>
+  <path d="M256 169v193" fill="none" stroke="#dce8ff" stroke-linecap="round" stroke-width="12"/>
+  <path d="M148 211c32-6 61-3 83 5M148 249c32-6 61-3 83 5M281 216c28-10 54-13 82-10M281 255c28-10 54-13 82-10" fill="none" stroke="#7ea0ff" stroke-linecap="round" stroke-width="13"/>
+  <path d="M386 98c9 29 18 38 47 47-29 9-38 18-47 47-9-29-18-38-47-47 29-9 38-18 47-47Z" fill="#b9f2db"/>
+  <circle cx="421" cy="219" r="10" fill="#b9f2db"/>
+</svg>

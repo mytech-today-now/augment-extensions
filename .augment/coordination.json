@@ -12252,18 +12252,26 @@
     },
     "bd-go57": {
       "title": "Add Open Graph metadata and social image for marketing page",
-      "status": "in_progress",
+      "status": "closed",
       "relatedSpecs": [],
       "relatedRules": [
         "no-em-dash.md"
       ],
       "outputFiles": [
-        "docs/marketing/index.html",
+        "docs/marketing/augx.html",
+        "docs/marketing/media-kit.html",
+        "docs/marketing/augx-mark.svg",
+        "docs/marketing/augx-social-preview.svg",
+        "docs/marketing/augx-social-preview.png",
+        "docs/marketing/augx-favicon.png",
+        "docs/marketing/augx-favicon.ico",
+        "docs/marketing/augx-touch-icon.png",
+        "docs/marketing/augx-media-kit.zip",
         ".augment/coordination.json",
         ".beads/issues.jsonl"
       ],
       "dependencies": [],
-      "lastUpdated": "2026-12-24T22:02:57.000Z"
+      "lastUpdated": "2026-12-31T17:41:43.889Z"
     },
     "bd-8rnl": {
       "title": "Add Jenkins coding standards module and verify GUI package lifecycle",
@@ -21841,7 +21849,8 @@
         "bd-8bo2",
         "bd-2h8x",
         "bd-nrau",
-        "bd-h9lx"
+        "bd-h9lx",
+        "bd-go57"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -22686,7 +22695,8 @@
         "bd-8bo2",
         "bd-2h8x",
         "bd-nrau",
-        "bd-h9lx"
+        "bd-h9lx",
+        "bd-go57"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -50434,7 +50444,8 @@
     "docs/marketing/augx.html": {
       "createdBy": null,
       "modifiedBy": [
-        "bd-8bo2"
+        "bd-8bo2",
+        "bd-go57"
       ],
       "governedBy": [],
       "rulesApplied": [
@@ -51148,6 +51159,71 @@
         "no-em-dash.md",
         "character-count-management.md",
         "coordination-system.md"
+      ]
+    },
+    "docs/marketing/media-kit.html": {
+      "createdBy": "bd-go57",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "html-standards.md",
+        "no-em-dash.md"
+      ]
+    },
+    "docs/marketing/augx-mark.svg": {
+      "createdBy": "bd-go57",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "docs/marketing/augx-social-preview.svg": {
+      "createdBy": "bd-go57",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "docs/marketing/augx-social-preview.png": {
+      "createdBy": "bd-go57",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "docs/marketing/augx-favicon.png": {
+      "createdBy": "bd-go57",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "docs/marketing/augx-favicon.ico": {
+      "createdBy": "bd-go57",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "docs/marketing/augx-touch-icon.png": {
+      "createdBy": "bd-go57",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "docs/marketing/augx-media-kit.zip": {
+      "createdBy": "bd-go57",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md"
       ]
     }
   }

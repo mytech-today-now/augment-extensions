@@ -2,6 +2,8 @@
 
 Publish these four posts in order as a connected launch thread.
 
+The canonical landing page is <https://mytech.today/tools/augx/augx.html>. All files in `docs/marketing/` publish under <https://mytech.today/tools/augx/>. Keep future page, media-kit, and asset URLs under this directory.
+
 ## Post 1: The pitch
 
 ```text
@@ -23,7 +25,8 @@ Publish these four posts in order as a connected launch thread.
 ## Post 4: Call to action
 
 ```text
-4/4 Install the npm CLI: https://www.npmjs.com/package/@mytechtoday/augment-extensions
-Browse the repo, module catalog and quickstart: https://github.com/mytech-today-now/augment-extensions
-Reuse AI coding rules in your next project. #AICoding #DevTools
+4/4 Install Augx: https://www.npmjs.com/package/@mytechtoday/augment-extensions
+Product page: https://mytech.today/tools/augx/augx.html
+Source and quickstart: https://github.com/mytech-today-now/augment-extensions
+#AICoding #DevTools
 ```

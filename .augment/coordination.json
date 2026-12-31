@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-31T18:24:22.977Z",
+  "lastUpdated": "2026-12-31T19:11:12.000Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -18475,6 +18475,29 @@
       ],
       "dependencies": [],
       "lastUpdated": "2026-12-31T18:35:48.000Z"
+    },
+    "bd-fq6n": {
+      "title": "Align Augx marketing URLs with the tools/augx directory",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "html-standards.md",
+        "augment-extensions/domain-rules/marketing/rules/04-social-media-marketing.md",
+        "no-em-dash.md",
+        "coordination-system.md",
+        "no-unnecessary-docs.md",
+        "augment-extensions-workflow.md"
+      ],
+      "outputFiles": [
+        "docs/marketing/augx.html",
+        "docs/marketing/media-kit.html",
+        "docs/marketing/reddit-posts.md",
+        "docs/marketing/x-augment-extensions.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": [],
+      "lastUpdated": "2026-12-31T19:11:12.000Z"
     },
     "bd-4en2": {
       "title": "Implement coding-standards/access-control module",
@@ -44166,7 +44189,9 @@
     },
     "docs/marketing/x-augment-extensions.md": {
       "createdBy": "bd-s2tf",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-fq6n"
+      ],
       "governedBy": [
         "rename-modules-folder"
       ],
@@ -50632,7 +50657,8 @@
       "createdBy": null,
       "modifiedBy": [
         "bd-8bo2",
-        "bd-go57"
+        "bd-go57",
+        "bd-fq6n"
       ],
       "governedBy": [],
       "rulesApplied": [
@@ -51350,7 +51376,9 @@
     },
     "docs/marketing/media-kit.html": {
       "createdBy": "bd-go57",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-fq6n"
+      ],
       "governedBy": [],
       "rulesApplied": [
         "html-standards.md",
@@ -51638,7 +51666,9 @@
     },
     "docs/marketing/reddit-posts.md": {
       "createdBy": "bd-f2p8",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-fq6n"
+      ],
       "governedBy": [],
       "rulesApplied": [
         "augment-extensions/domain-rules/marketing/rules/04-social-media-marketing.md",

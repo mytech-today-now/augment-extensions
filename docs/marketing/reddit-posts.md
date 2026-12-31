@@ -2,6 +2,10 @@
 
 **Status:** Draft copy, not submitted
 
+**Canonical Augx page:** <https://mytech.today/tools/augx/augx.html>
+
+All files in `docs/marketing/` publish under <https://mytech.today/tools/augx/>. Keep future page, media-kit, and asset URLs under this directory.
+
 **Community and page check:** December 31, 2026
 
 These drafts introduce Augment Extensions (Augx) in a maintainer voice. Keep the affiliation disclosure if the post comes from the maintainer. Tailor each post to its subreddit, check the current rules and pinned threads, and be ready to answer comments. Reddit's guidance recommends learning each community's norms before promoting a project.[^reddit-business]
@@ -83,10 +87,10 @@ Post this as a comment in the weekly thread, not as a standalone promotion post.
 
 ## Social preview status
 
-- The local marketing page has a canonical URL, standard Open Graph fields, and an X large-image card with title, description, image, and alt text.
-- The social image is a 1200 by 630 PNG. The verified public image URL is <https://mytech.today/tools/augx/augx-social-preview.png>.
-- Commit `1a8b7130` updates the page source to use that working image URL. It was pushed to `codex/marketing-download-chart`.
-- At the last live check, <https://mytech.today/tools/augx.html> still referenced `https://mytech.today/tools/augx-social-preview.png`, which returned HTTP 404. The live page metadata therefore still needs to be updated and recrawled before its rich preview can be considered verified.
+- The canonical landing page is <https://mytech.today/tools/augx/augx.html>; its social image is <https://mytech.today/tools/augx/augx-social-preview.png>.
+- The checked-in landing page and media-kit metadata use the `/tools/augx/` directory for the pages and their assets.
+- On December 31, 2026, the new landing page, media-kit page, and linked artwork URLs responded with HTTP 200. The hosted HTML still advertised the previous `/tools/augx.html`, `/tools/media-kit.html`, and `/tools/augx-social-preview.png` URLs.
+- Recheck the hosted metadata after publishing these source updates. A social crawler refresh has not been verified.
 
 ## References
 

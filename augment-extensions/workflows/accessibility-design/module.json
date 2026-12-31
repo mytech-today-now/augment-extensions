@@ -1,0 +1,64 @@
+{
+  "name": "accessibility-design",
+  "version": "1.0.0",
+  "displayName": "Accessibility Design Workflow",
+  "description": "Project-agnostic guidance for bringing accessibility and inclusion into discovery, requirements, interface design, handoff, and evidence-based review.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 38726,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/accessibility-design.",
+      "Read rules/00-index.md and the rules relevant to the design change.",
+      "Use the adopting project's requirements, standards, platforms, owners, and review process.",
+      "Replace example placeholders with project evidence and do not present a checklist as proof of conformance."
+    ]
+  },
+  "tags": [
+    "accessibility design",
+    "accessible design",
+    "inclusive design",
+    "inclusive product design",
+    "accessibility requirements",
+    "accessibility workflow",
+    "disability inclusion",
+    "WCAG",
+    "WCAG 2.2",
+    "user needs",
+    "design handoff",
+    "accessibility review",
+    "workflows"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/accessibility-design-record-template.md",
+    "examples/fictional-appointment-flow.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-project-scope-and-people.md",
+    "rules/02-requirements-and-acceptance.md",
+    "rules/03-design-decisions.md",
+    "rules/04-specification-and-handoff.md",
+    "rules/05-review-evidence-and-follow-up.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/accessibility-design-record-template.md",
+    "examples/fictional-appointment-flow.md",
+    "rules/00-index.md",
+    "rules/01-project-scope-and-people.md",
+    "rules/02-requirements-and-acceptance.md",
+    "rules/03-design-decisions.md",
+    "rules/04-specification-and-handoff.md",
+    "rules/05-review-evidence-and-follow-up.md"
+  ]
+}

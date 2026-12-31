@@ -107,6 +107,8 @@ expected.push(incidentResponseId);
 const humanInLoopId = 'workflows/human-in-the-loop';
 expected.push(humanInLoopId);
 expected.push(responsiveDesignId);
+const accessibilityDesignId = "workflows/accessibility-design";
+expected.push(accessibilityDesignId);
 const mcpServerId = 'examples/mcp-server';
 expected.push(mcpServerId);
 const requestedCodingStandards = [
@@ -470,6 +472,74 @@ async function verify(consumer, packageRoot) {
   const { filterModulesForGui, getGuiModuleAssets } = require(path.join(packageRoot, 'cli/dist/commands/gui-module-manager.js'));
   const { discoverModules } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
   const responsiveDesign = discoverModules().find(module => module.fullName === responsiveDesignId);
+  const accessibilityDesign = discoverModules().find(module => module.fullName === accessibilityDesignId);
+  check('installed accessibility-design workflow metadata, assets, search, details, and validation survive packaging', () => {
+    assert(accessibilityDesign, 'Packaged accessibility-design workflow was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(accessibilityDesign.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(discoverModules().filter(module => module.fullName === accessibilityDesignId).length, 1);
+    assert.strictEqual(manifest.name, 'accessibility-design');
+    assert.strictEqual(manifest.displayName, 'Accessibility Design Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.strictEqual(accessibilityDesign.metadata.name, manifest.name);
+    assert.strictEqual(accessibilityDesign.metadata.description, manifest.description);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(accessibilityDesign.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(accessibilityDesign), manifest.guiAssets.slice().sort());
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)));
+    assert(!manifest.guiAssets.includes('module.json'), 'Accessibility-design GUI assets exposed module metadata');
+    assert(manifest.guiAssets.every(asset => asset.endsWith('.md')));
+    assert.strictEqual(calculateModuleCharacterCount(accessibilityDesign.path), manifest.augment.characterCount);
+    assert(command(['validate', accessibilityDesignId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === accessibilityDesignId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(accessibilityDesign.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged accessibility-design asset was empty: ' + asset);
+      assert(command(['show', accessibilityDesignId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged accessibility-design asset was not readable: ' + asset);
+    }
+    for (const query of [accessibilityDesignId, manifest.displayName, 'inclusive design', 'WCAG 2.2', 'design handoff']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + accessibilityDesignId), 'Packaged accessibility-design search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + accessibilityDesignId).length - 1, 1,
+        'Packaged accessibility-design search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(accessibilityDesign, query), 'Generic module search did not match ' + query);
+    }
+    const details = JSON.parse(command(['show', accessibilityDesignId, '--json']).stdout);
+    assert.strictEqual(details.name, accessibilityDesignId);
+    assertDependenciesUnchanged();
+  });
+  check('installed accessibility-design link and unlink preserve consumer configuration', () => {
+    const project = path.join(consumer, 'accessibility design fixture');
+    const configPath = path.join(project, '.augment', 'extensions.json');
+    const handwrittenPath = path.join(project, '.augment', 'rules', 'handwritten.md');
+    const before = {
+      version: 'fixture',
+      modules: [{ name: pythonId, version: '1.0.0', pinnedAt: 'preserve', custom: 7 }],
+      settings: { custom: true },
+      custom: { source: 'accessibility design fixture' }
+    };
+    fs.mkdirSync(path.dirname(handwrittenPath), { recursive: true });
+    fs.writeFileSync(configPath, JSON.stringify(before));
+    fs.writeFileSync(handwrittenPath, '# Keep this file\n');
+    const run = args => cp.spawnSync(process.execPath, [cli, ...args], {
+      cwd: project, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000
+    });
+    const link = run(['link', accessibilityDesignId]);
+    assert.strictEqual(link.status, 0, 'Installed accessibility-design link failed: ' + link.stderr);
+    let state = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+    assert.strictEqual(state.modules.filter(module => module.name === accessibilityDesignId).length, 1);
+    assert.deepStrictEqual(state.modules.slice(0, before.modules.length), before.modules);
+    const repeated = run(['link', accessibilityDesignId]);
+    assert.strictEqual(repeated.status, 0, 'Repeated installed accessibility-design link failed: ' + repeated.stderr);
+    state = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+    assert.strictEqual(state.modules.filter(module => module.name === accessibilityDesignId).length, 1);
+    const unlink = run(['unlink', accessibilityDesignId]);
+    assert.strictEqual(unlink.status, 0, 'Installed accessibility-design unlink failed: ' + unlink.stderr);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(configPath, 'utf8')), before);
+    assert.strictEqual(fs.readFileSync(handwrittenPath, 'utf8'), '# Keep this file\n');
+    assertDependenciesUnchanged();
+  });
   check('installed responsive-design workflow metadata, assets, and CLI reads survive packaging', () => {
     assert(responsiveDesign, 'Packaged responsive-design workflow was not discovered');
     assert.strictEqual(discoverModules().filter(module => module.fullName === responsiveDesignId).length, 1);
@@ -1835,6 +1905,68 @@ async function verify(consumer, packageRoot) {
       assert.deepStrictEqual(errors, [], `Installed manager diagnostics: ${errors.join('\n')}`);
     } finally { console.log = originalLog; console.error = originalError; }
   };
+  const accessibilityDesignGuiManifest = JSON.parse(fs.readFileSync(path.join(accessibilityDesign.path, 'module.json'), 'utf8'));
+  const accessibilityDesignGuiProject = path.join(consumer, 'accessibility design GUI fixture');
+  const accessibilityDesignGuiConfig = path.join(accessibilityDesignGuiProject, '.augment', 'extensions.json');
+  const accessibilityDesignGuiHandwritten = path.join(accessibilityDesignGuiProject, '.augment', 'rules', 'handwritten.md');
+  const accessibilityDesignGuiBefore = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'accessibility design GUI fixture' }
+  };
+  fs.mkdirSync(path.dirname(accessibilityDesignGuiHandwritten), { recursive: true });
+  fs.writeFileSync(accessibilityDesignGuiConfig, JSON.stringify(accessibilityDesignGuiBefore));
+  fs.writeFileSync(accessibilityDesignGuiHandwritten, '# Keep this file\n');
+  const accessibilityDesignGuiAssets = getGuiModuleAssets(accessibilityDesign);
+  let accessibilityDesignGuiSelectionCount = 0;
+  const accessibilityDesignGuiLogStart = logs.length;
+  const accessibilityDesignGuiOriginalDirectory = process.cwd();
+  try {
+    process.chdir(accessibilityDesignGuiProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'accessibility design' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: accessibilityDesignId }, ...accessibilityDesignGuiAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [accessibilityDesignId] }, { confirm: false },
+      { asset: 'manage' }, { selectedModules: [accessibilityDesignId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert.strictEqual(moduleQuestion.choices.filter(choice => choice.value === accessibilityDesignId).length, 1);
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of accessibilityDesignGuiAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset), 'Installed GUI omitted accessibility-design asset ' + asset);
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        accessibilityDesignGuiSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === accessibilityDesignId));
+      }
+    });
+  } finally {
+    process.chdir(accessibilityDesignGuiOriginalDirectory);
+  }
+  check('installed accessibility-design GUI searches, browses, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(accessibilityDesignGuiLogStart).join('\n');
+    assert.strictEqual(accessibilityDesignGuiSelectionCount, 3);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(accessibilityDesignGuiConfig, 'utf8')), accessibilityDesignGuiBefore);
+    assert.strictEqual(fs.readFileSync(accessibilityDesignGuiHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('Cancelled.'), 'Installed accessibility-design GUI did not report the declined change');
+    assert.strictEqual((output.match(/Module operations: 1 succeeded, 0 failed\./g) || []).length, 2,
+      'Installed accessibility-design GUI did not successfully apply both link and unlink changes');
+    assert(output.includes('ID: ' + accessibilityDesignId));
+    for (const asset of accessibilityDesignGuiManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(accessibilityDesign.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed accessibility-design GUI did not display asset ' + asset);
+    }
+    assertDependenciesUnchanged();
+  });
   const packagedHumanInLoop = discoverModules().find(module => module.fullName === humanInLoopId);
   check('installed human-in-the-loop manifest, inventory, assets, searches, and validation survive packaging', () => {
     assert(packagedHumanInLoop, 'Packaged human-in-the-loop workflow was not discovered');

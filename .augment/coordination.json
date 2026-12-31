@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-31T20:52:57.486Z",
+  "lastUpdated": "2026-12-31T22:30:24.613Z",
   "specs": {
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
@@ -5318,6 +5318,32 @@
         ".beads/issues.jsonl",
         "openspec/changes/archive/2026-12-31-add-ui-design-review-workflow/**",
         "openspec/specs/workflows/ui-design-review/spec.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/accessibility-design": {
+      "path": "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-n3n4"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/accessibility-design/**",
+        "cli/src/commands/__tests__/accessibility-design-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/**",
+        "openspec/specs/workflows/accessibility-design/spec.md"
       ],
       "dependencies": []
     }
@@ -18759,6 +18785,45 @@
         "openspec/specs/workflows/ui-design-review/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-n3n4": {
+      "title": "Implement accessibility-design workflow module and Augx integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/accessibility-design"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/accessibility-design/README.md",
+        "augment-extensions/workflows/accessibility-design/module.json",
+        "augment-extensions/workflows/accessibility-design/rules/00-index.md",
+        "augment-extensions/workflows/accessibility-design/rules/01-project-scope-and-people.md",
+        "augment-extensions/workflows/accessibility-design/rules/02-requirements-and-acceptance.md",
+        "augment-extensions/workflows/accessibility-design/rules/03-design-decisions.md",
+        "augment-extensions/workflows/accessibility-design/rules/04-specification-and-handoff.md",
+        "augment-extensions/workflows/accessibility-design/rules/05-review-evidence-and-follow-up.md",
+        "augment-extensions/workflows/accessibility-design/examples/README.md",
+        "augment-extensions/workflows/accessibility-design/examples/accessibility-design-record-template.md",
+        "augment-extensions/workflows/accessibility-design/examples/fictional-appointment-flow.md",
+        "cli/src/commands/__tests__/accessibility-design-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/tasks.md",
+        "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/specs/workflows/accessibility-design/spec.md",
+        "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/.openspec.yaml",
+        "openspec/specs/workflows/accessibility-design/spec.md"
+      ]
     }
   },
   "rules": {
@@ -21083,7 +21148,8 @@
         "bd-nrau",
         "bd-h9lx",
         "bd-2ls3",
-        "bd-zrvt"
+        "bd-zrvt",
+        "bd-n3n4"
       ],
       "governedBy": [
         "terminal-manager",
@@ -21141,7 +21207,8 @@
         "add-data-protection-domain-rules",
         "domain-rules/data-protection",
         "add-domain-rules-access-control",
-        "workflows/responsive-design"
+        "workflows/responsive-design",
+        "workflows/accessibility-design"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -22272,7 +22339,8 @@
         "bd-h9lx",
         "bd-go57",
         "bd-qpks",
-        "bd-2ls3"
+        "bd-2ls3",
+        "bd-n3n4"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -22383,7 +22451,8 @@
         "add-data-protection-domain-rules",
         "domain-rules/data-protection",
         "workflows/access-control-review",
-        "add-domain-rules-access-control"
+        "add-domain-rules-access-control",
+        "workflows/accessibility-design"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -23123,7 +23192,8 @@
         "bd-go57",
         "bd-qpks",
         "bd-2ls3",
-        "bd-zrvt"
+        "bd-zrvt",
+        "bd-n3n4"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -23227,7 +23297,8 @@
         "domain-rules/data-protection",
         "workflows/access-control-review",
         "add-domain-rules-access-control",
-        "workflows/responsive-design"
+        "workflows/responsive-design",
+        "workflows/accessibility-design"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -23335,7 +23406,8 @@
         "bd-h9lx",
         "bd-qpks",
         "bd-2ls3",
-        "bd-zrvt"
+        "bd-zrvt",
+        "bd-n3n4"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -23396,7 +23468,8 @@
         "workflows/access-control-review",
         "add-domain-rules-access-control",
         "domain-rules/access-control",
-        "workflows/responsive-design"
+        "workflows/responsive-design",
+        "workflows/accessibility-design"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -24227,7 +24300,8 @@
         "bd-h9lx",
         "bd-qpks",
         "bd-2ls3",
-        "bd-zrvt"
+        "bd-zrvt",
+        "bd-n3n4"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -24294,7 +24368,8 @@
         "workflows/access-control-review",
         "add-domain-rules-access-control",
         "domain-rules/access-control",
-        "workflows/responsive-design"
+        "workflows/responsive-design",
+        "workflows/accessibility-design"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -24399,7 +24474,8 @@
         "bd-h9lx",
         "bd-qpks",
         "bd-2ls3",
-        "bd-zrvt"
+        "bd-zrvt",
+        "bd-n3n4"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -24464,7 +24540,8 @@
         "workflows/access-control-review",
         "add-domain-rules-access-control",
         "domain-rules/access-control",
-        "workflows/responsive-design"
+        "workflows/responsive-design",
+        "workflows/accessibility-design"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -52412,6 +52489,276 @@
       "modifiedBy": [],
       "governedBy": [
         "workflows/responsive-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-design/README.md": {
+      "createdBy": "bd-n3n4",
+      "modifiedBy": [
+        "bd-n3n4"
+      ],
+      "governedBy": [
+        "workflows/accessibility-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-design/module.json": {
+      "createdBy": "bd-n3n4",
+      "modifiedBy": [
+        "bd-n3n4"
+      ],
+      "governedBy": [
+        "workflows/accessibility-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-design/rules/00-index.md": {
+      "createdBy": "bd-n3n4",
+      "modifiedBy": [
+        "bd-n3n4"
+      ],
+      "governedBy": [
+        "workflows/accessibility-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-design/rules/01-project-scope-and-people.md": {
+      "createdBy": "bd-n3n4",
+      "modifiedBy": [
+        "bd-n3n4"
+      ],
+      "governedBy": [
+        "workflows/accessibility-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-design/rules/02-requirements-and-acceptance.md": {
+      "createdBy": "bd-n3n4",
+      "modifiedBy": [
+        "bd-n3n4"
+      ],
+      "governedBy": [
+        "workflows/accessibility-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-design/rules/03-design-decisions.md": {
+      "createdBy": "bd-n3n4",
+      "modifiedBy": [
+        "bd-n3n4"
+      ],
+      "governedBy": [
+        "workflows/accessibility-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-design/rules/04-specification-and-handoff.md": {
+      "createdBy": "bd-n3n4",
+      "modifiedBy": [
+        "bd-n3n4"
+      ],
+      "governedBy": [
+        "workflows/accessibility-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-design/rules/05-review-evidence-and-follow-up.md": {
+      "createdBy": "bd-n3n4",
+      "modifiedBy": [
+        "bd-n3n4"
+      ],
+      "governedBy": [
+        "workflows/accessibility-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-design/examples/README.md": {
+      "createdBy": "bd-n3n4",
+      "modifiedBy": [
+        "bd-n3n4"
+      ],
+      "governedBy": [
+        "workflows/accessibility-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-design/examples/accessibility-design-record-template.md": {
+      "createdBy": "bd-n3n4",
+      "modifiedBy": [
+        "bd-n3n4"
+      ],
+      "governedBy": [
+        "workflows/accessibility-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-design/examples/fictional-appointment-flow.md": {
+      "createdBy": "bd-n3n4",
+      "modifiedBy": [
+        "bd-n3n4"
+      ],
+      "governedBy": [
+        "workflows/accessibility-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/accessibility-design-workflow-module.integration.test.ts": {
+      "createdBy": "bd-n3n4",
+      "modifiedBy": [
+        "bd-n3n4"
+      ],
+      "governedBy": [
+        "workflows/accessibility-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/proposal.md": {
+      "createdBy": "bd-n3n4",
+      "modifiedBy": [
+        "bd-n3n4"
+      ],
+      "governedBy": [
+        "workflows/accessibility-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/design.md": {
+      "createdBy": "bd-n3n4",
+      "modifiedBy": [
+        "bd-n3n4"
+      ],
+      "governedBy": [
+        "workflows/accessibility-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/tasks.md": {
+      "createdBy": "bd-n3n4",
+      "modifiedBy": [
+        "bd-n3n4"
+      ],
+      "governedBy": [
+        "workflows/accessibility-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/specs/workflows/accessibility-design/spec.md": {
+      "createdBy": "bd-n3n4",
+      "modifiedBy": [
+        "bd-n3n4"
+      ],
+      "governedBy": [
+        "workflows/accessibility-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/.openspec.yaml": {
+      "createdBy": "bd-n3n4",
+      "modifiedBy": [
+        "bd-n3n4"
+      ],
+      "governedBy": [
+        "workflows/accessibility-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/accessibility-design/spec.md": {
+      "createdBy": "bd-n3n4",
+      "modifiedBy": [
+        "bd-n3n4"
+      ],
+      "governedBy": [
+        "workflows/accessibility-design"
       ],
       "rulesApplied": [
         "module-development.md",

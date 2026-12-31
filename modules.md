@@ -2042,6 +2042,21 @@ augx show workflows/access-control-review README.md
 augx link workflows/access-control-review
 ```
 
+### Accessibility Design Workflow
+- **Module**: <code>workflows/accessibility-design</code>
+- **Version**: 1.0.0
+- **Character Count**: 38,726
+- **Description**: Project-agnostic guidance for integrating accessibility and inclusion into discovery, requirements, interface design, handoff, and evidence-based review.
+- **Contents**: Five focused rules, a reusable accessibility design record template, and a fictional appointment flow example.
+- **Boundaries**: Static guidance only. It does not choose a project's policy, standard, conformance target, platform, or review process, and it does not evaluate or certify a product.
+
+**Usage**:
+```bash
+augx search "accessibility design"
+augx show workflows/accessibility-design README.md
+augx link workflows/accessibility-design
+```
+
 ### Token Budget Workflow
 - **Module**: `workflows/token-budget`
 - **Version**: 1.0.0

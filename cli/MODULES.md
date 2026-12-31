@@ -1786,6 +1786,24 @@ augx link visual-design
 augx link workflows/access-control-review
 ```
 
+### Accessibility Design Workflow
+- **Module**: `workflows/accessibility-design`
+- **Version**: 1.0.0
+- **Character Count**: ~38,726
+- **Description**: Project-agnostic guidance for bringing accessibility and inclusion into discovery, requirements, interface design, handoff, and evidence-based review.
+- **Contents**:
+  - 00 index
+  - 01 project scope and people
+  - 02 requirements and acceptance
+  - 03 design decisions
+  - 04 specification and handoff
+  - 05 review evidence and follow up
+
+**Usage**:
+```bash
+augx link workflows/accessibility-design
+```
+
 ### Agent Engineering Workflow
 - **Module**: `workflows/agent-engineering`
 - **Version**: 1.0.0
@@ -2400,10 +2418,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 133
+- **Total Modules**: 134
 - **Coding Standards**: 59
 - **Domain Rules**: 36
-- **Workflows**: 28
+- **Workflows**: 29
 - **Examples**: 7
 - **Workflow**: 3
 - **Total Character Count**: ~7,196,090

@@ -86,6 +86,8 @@ const codeReviewId = 'workflows/code-review';
 expected.push(codeReviewId);
 const experimentationId = 'workflows/experimentation';
 expected.push(experimentationId);
+const uiDesignReviewId = 'workflows/ui-design-review';
+expected.push(uiDesignReviewId);
 const observabilityId = 'workflows/observability';
 expected.push(observabilityId);
 const releaseNotesId = 'workflows/release-notes';
@@ -6313,6 +6315,112 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display code-review asset ' + asset);
+    }
+  });
+  const packagedUiDesignReview = discoverModules().find(module => module.fullName === uiDesignReviewId);
+  check('installed UI Design Review manifest, assets, searches, show, validation, and safe paths survive packaging', () => {
+    assert(packagedUiDesignReview, 'Packaged UI Design Review workflow was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedUiDesignReview.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(discoverModules().filter(module => module.fullName === uiDesignReviewId).length, 1);
+    assert.strictEqual(manifest.name, 'ui-design-review');
+    assert.strictEqual(manifest.displayName, 'UI Design Review Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedUiDesignReview.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedUiDesignReview), manifest.guiAssets.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(packagedUiDesignReview.path), manifest.augment.characterCount);
+    assert.strictEqual(packagedUiDesignReview.metadata.augment.characterCount, manifest.augment.characterCount);
+    assert(command(['validate', uiDesignReviewId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === uiDesignReviewId).length, 1);
+    assert(!manifest.guiAssets.includes('module.json'), 'Manifest must not be exposed as a browsable guide');
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)), 'Every GUI asset must be declared in files');
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedUiDesignReview.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged UI Design Review asset was empty: ' + asset);
+      assert(command(['show', uiDesignReviewId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged UI Design Review asset was not readable: ' + asset);
+    }
+    for (const query of [uiDesignReviewId, manifest.displayName, 'ui design review', 'accessibility review', 'design system review']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + uiDesignReviewId), 'Packaged UI Design Review search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + uiDesignReviewId).length - 1, 1,
+        'Packaged UI Design Review search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedUiDesignReview, query), 'Generic module search did not match ' + query);
+    }
+    assert(!command(['search', 'synthetic-unlisted-astronomy-query']).stdout.includes('Module: ' + uiDesignReviewId),
+      'Unsupported search unexpectedly returned the UI Design Review module');
+    const unsafeAssets = {
+      ...packagedUiDesignReview,
+      metadata: { ...packagedUiDesignReview.metadata, guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md'] }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(unsafeAssets), manifest.guiAssets.slice().sort());
+  });
+  const uiDesignReviewManifest = JSON.parse(fs.readFileSync(
+    path.join(packagedUiDesignReview.path, 'module.json'), 'utf8'
+  ));
+  const uiDesignReviewProject = path.join(consumer, 'ui-design-review fixture');
+  const uiDesignReviewConfig = path.join(uiDesignReviewProject, '.augment', 'extensions.json');
+  const uiDesignReviewHandwritten = path.join(uiDesignReviewProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(uiDesignReviewHandwritten), { recursive: true });
+  const uiDesignReviewProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'ui-design-review fixture' }
+  };
+  fs.writeFileSync(uiDesignReviewConfig, JSON.stringify(uiDesignReviewProjectState));
+  fs.writeFileSync(uiDesignReviewHandwritten, '# Keep this file\n');
+  let uiDesignReviewSelectionCount = 0;
+  const uiDesignReviewLogStart = logs.length;
+  const uiDesignReviewOriginalDirectory = process.cwd();
+  try {
+    process.chdir(uiDesignReviewProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'accessibility review' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: uiDesignReviewId }, ...uiDesignReviewManifest.guiAssets.map(asset => ({ asset })),
+      { asset: 'back' },
+      { action: 'link-workflows' }, { selectedModules: [uiDesignReviewId, tokenBudgetId] }, { confirm: false },
+      { action: 'link-workflows' }, { selectedModules: [uiDesignReviewId, tokenBudgetId] }, { confirm: true },
+      { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
+      { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === uiDesignReviewId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of uiDesignReviewManifest.guiAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        uiDesignReviewSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === uiDesignReviewId));
+        const state = JSON.parse(fs.readFileSync(uiDesignReviewConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === uiDesignReviewId),
+          uiDesignReviewSelectionCount === 3
+        );
+      }
+    });
+  } finally {
+    process.chdir(uiDesignReviewOriginalDirectory);
+  }
+  check('installed UI Design Review GUI searches, browses every asset, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(uiDesignReviewLogStart).join('\n');
+    assert.strictEqual(uiDesignReviewSelectionCount, 3);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(uiDesignReviewConfig, 'utf8')), uiDesignReviewProjectState);
+    assert.strictEqual(fs.readFileSync(uiDesignReviewHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + uiDesignReviewId));
+    assert(output.includes('Purpose: ' + uiDesignReviewManifest.description));
+    for (const asset of uiDesignReviewManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedUiDesignReview.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display UI Design Review asset ' + asset);
     }
   });
   const packagedExperimentation = discoverModules().find(module => module.fullName === experimentationId);

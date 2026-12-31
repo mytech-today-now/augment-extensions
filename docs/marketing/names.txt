@@ -55,6 +55,7 @@ agent-engineering	openspec
 cross-platform	wordpress-plugin
 database	knowledge-sync
 documentation
+ui-design-review
 
 Examples
 design-patterns	rest-api-plugin

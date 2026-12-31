@@ -2243,6 +2243,25 @@ augx link workflows/token-budget
 augx link workflows/tool-calling
 ```
 
+### UI Design Review Workflow
+- **Module**: `workflows/ui-design-review`
+- **Version**: 1.0.0
+- **Character Count**: ~24,647
+- **Description**: Project-agnostic workflow for reviewing UI changes against user goals, established design systems, applicable accessibility expectations, interaction behavior, and observed evidence.
+- **Contents**:
+  - 00 index
+  - 01 scope and evidence
+  - 02 authority and hierarchy
+  - 03 accessibility and interaction
+  - 04 states and variations
+  - 05 findings and evidence
+  - 06 human validation and follow up
+
+**Usage**:
+```bash
+augx link workflows/ui-design-review
+```
+
 ## Examples
 
 ### Agent Harness Example
@@ -2381,10 +2400,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 132
+- **Total Modules**: 133
 - **Coding Standards**: 59
 - **Domain Rules**: 36
-- **Workflows**: 27
+- **Workflows**: 28
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~7,171,443
+- **Total Character Count**: ~7,196,090

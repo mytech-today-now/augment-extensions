@@ -5293,6 +5293,33 @@
         "openspec/specs/terminal-manager/spec.md"
       ],
       "dependencies": []
+    },
+    "workflows/ui-design-review": {
+      "path": "openspec/changes/archive/2026-12-31-add-ui-design-review-workflow/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-shcm"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/ui-design-review/**",
+        "cli/src/commands/__tests__/ui-design-review-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "docs/marketing/names.txt",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/archive/2026-12-31-add-ui-design-review-workflow/**",
+        "openspec/specs/workflows/ui-design-review/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -18694,6 +18721,42 @@
         "scripts/verify-gui-package.cjs",
         ".beads/issues.jsonl",
         ".augment/coordination.json"
+      ],
+      "dependencies": []
+    },
+    "bd-shcm": {
+      "title": "Implement workflows/ui-design-review module",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/ui-design-review"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "docs/marketing/names.txt",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/workflows/ui-design-review/module.json",
+        "augment-extensions/workflows/ui-design-review/README.md",
+        "augment-extensions/workflows/ui-design-review/rules/00-index.md",
+        "augment-extensions/workflows/ui-design-review/rules/01-scope-and-evidence.md",
+        "augment-extensions/workflows/ui-design-review/rules/02-authority-and-hierarchy.md",
+        "augment-extensions/workflows/ui-design-review/rules/03-accessibility-and-interaction.md",
+        "augment-extensions/workflows/ui-design-review/rules/04-states-and-variations.md",
+        "augment-extensions/workflows/ui-design-review/rules/05-findings-and-evidence.md",
+        "augment-extensions/workflows/ui-design-review/rules/06-human-validation-and-follow-up.md",
+        "augment-extensions/workflows/ui-design-review/examples/synthetic-ui-review.md",
+        "cli/src/commands/__tests__/ui-design-review-workflow-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-31-add-ui-design-review-workflow/**",
+        "openspec/specs/workflows/ui-design-review/spec.md"
       ],
       "dependencies": []
     }

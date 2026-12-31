@@ -2072,6 +2072,21 @@ augx show workflows/tool-calling rules/00-index.md
 augx link workflows/tool-calling
 ```
 
+### UI Design Review Workflow
+- **Module**: `workflows/ui-design-review`
+- **Version**: 1.0.0
+- **Character Count**: ~24,647
+- **Description**: Project-agnostic guidance for reviewing UI changes against user goals, established design systems, applicable accessibility expectations, interaction behavior, and observed evidence.
+- **Contents**: Six focused review rules and a synthetic review record covering scope, authority, accessibility, interface states, evidence, findings, and human validation.
+- **Boundaries**: Static review guidance only. It does not run visual or accessibility audits, set a universal conformance target, approve designs, or claim human validation that did not occur.
+
+**Usage**:
+```bash
+augx search "ui design review"
+augx show workflows/ui-design-review README.md
+augx link workflows/ui-design-review
+```
+
 ### WordPress Plugin Development Workflow
 - **Module**: `workflows/wordpress-plugin`
 - **Version**: 1.2.0
@@ -2295,11 +2310,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 123
+- **Total Modules**: 124
 - **Coding Standards**: 57
 - **Domain Rules**: 35
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 25
+- **Workflows**: 26
 - **Examples**: 7
 - **Total Skills**: 4
-- **Total Character Count**: ~6,830,132
+- **Total Character Count**: ~6,854,779

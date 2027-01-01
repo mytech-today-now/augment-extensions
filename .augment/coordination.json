@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-01T03:06:32.932Z",
+  "lastUpdated": "2027-01-01T16:50:55.412Z",
   "specs": {
     "workflows/design-critique": {
       "path": "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
@@ -1132,7 +1132,8 @@
         "bd-xplat2-3",
         "bd-xplat2-4",
         "bd-xplat2-5",
-        "bd-xplat2-6"
+        "bd-xplat2-6",
+        "bd-xjmp"
       ],
       "relatedRules": [
         "module-development.md",
@@ -1196,7 +1197,9 @@
         "bd-xplat3-1",
         "bd-xplat3-2",
         "bd-xplat3-3",
-        "bd-xplat3-4"
+        "bd-xplat3-4",
+        "bd-teir",
+        "bd-kwq6"
       ],
       "relatedRules": [
         "module-development.md",
@@ -1336,7 +1339,8 @@
         "bd-cdas",
         "bd-qkm6",
         "bd-wemn",
-        "bd-kd6g"
+        "bd-kd6g",
+        "bd-vd5a"
       ],
       "relatedRules": [
         "module-development.md",
@@ -19835,7 +19839,7 @@
         "no-em-dash.md",
         "coordination-system.md"
       ],
-      "status": "in_progress"
+      "status": "closed"
     },
     "bd-mhfg": {
       "title": "Add flaky-test workflow module",
@@ -20003,6 +20007,16 @@
       "title": "Add mutation-testing workflow module",
       "status": "closed",
       "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-vd5a": {
+      "title": "Correct Copilot context setup preview summary",
+      "status": "open",
+      "relatedSpecs": [
+        "automatic-module-context"
+      ],
       "relatedRules": [],
       "outputFiles": [],
       "dependencies": []

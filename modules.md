@@ -2088,6 +2088,21 @@ augx show workflows/accessibility-design README.md
 augx link workflows/accessibility-design
 ```
 
+### Test Review Workflow
+- **Module**: `workflows/test-review`
+- **Version**: 1.0.0
+- **Character Count**: 24,691
+- **Description**: Project-agnostic guidance for reviewing specific human-written and AI-generated tests for behavior coverage, assertion strength, flakiness risk, and maintainability.
+- **Contents**: Seven focused rules, an examples index, and a synthetic test review showing a weak assertion and plausible timing risk without claiming execution or observed flakiness.
+- **Boundaries**: Static guidance only. It does not run tests, inspect repositories automatically, enforce approvals, block commits, change project policy, or decide test portfolio and gate requirements. Test Strategy, Code Review, and Quality Gates keep their separate purposes.
+
+**Usage**:
+`@bash
+augx search workflows/test-review
+augx show workflows/test-review README.md
+augx link workflows/test-review
+```
+
 ### Token Budget Workflow
 - **Module**: `workflows/token-budget`
 - **Version**: 1.0.0
@@ -2356,11 +2371,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 126
+- **Total Modules**: 127
 - **Coding Standards**: 57
 - **Domain Rules**: 35
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 28
+- **Workflows**: 29
 - **Examples**: 7
 - **Total Skills**: 4
-- **Total Character Count**: ~6,893,115
+- **Total Character Count**: ~6,917,806

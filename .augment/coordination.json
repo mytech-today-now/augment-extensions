@@ -5412,6 +5412,47 @@
         "openspec/changes/archive/2026-12-31-add-information-architecture-workflow/**"
       ],
       "dependencies": []
+    },
+    "workflows/test-review": {
+      "path": "openspec/changes/archive/2026-12-31-add-test-review-workflow/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-zpey"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/test-review/README.md",
+        "augment-extensions/workflows/test-review/module.json",
+        "augment-extensions/workflows/test-review/examples/README.md",
+        "augment-extensions/workflows/test-review/examples/synthetic-test-review.md",
+        "augment-extensions/workflows/test-review/rules/00-index.md",
+        "augment-extensions/workflows/test-review/rules/01-prepare-the-review.md",
+        "augment-extensions/workflows/test-review/rules/02-coverage-and-assertions.md",
+        "augment-extensions/workflows/test-review/rules/03-determinism-and-flakiness.md",
+        "augment-extensions/workflows/test-review/rules/04-maintainability.md",
+        "augment-extensions/workflows/test-review/rules/05-evidence-and-privacy.md",
+        "augment-extensions/workflows/test-review/rules/06-findings-and-disposition.md",
+        "augment-extensions/workflows/test-review/rules/07-follow-up-and-boundaries.md",
+        "cli/src/commands/__tests__/test-review-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/archive/2026-12-31-add-test-review-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-test-review-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-test-review-workflow/tasks.md",
+        "openspec/changes/archive/2026-12-31-add-test-review-workflow/specs/workflows/test-review/spec.md",
+        "openspec/specs/workflows/test-review/spec.md",
+        "openspec/changes/archive/2026-12-31-add-test-review-workflow/.openspec.yaml"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -18973,6 +19014,47 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-zpey": {
+      "title": "Add Test Review workflow module",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/test-review"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/test-review/README.md",
+        "augment-extensions/workflows/test-review/module.json",
+        "augment-extensions/workflows/test-review/examples/README.md",
+        "augment-extensions/workflows/test-review/examples/synthetic-test-review.md",
+        "augment-extensions/workflows/test-review/rules/00-index.md",
+        "augment-extensions/workflows/test-review/rules/01-prepare-the-review.md",
+        "augment-extensions/workflows/test-review/rules/02-coverage-and-assertions.md",
+        "augment-extensions/workflows/test-review/rules/03-determinism-and-flakiness.md",
+        "augment-extensions/workflows/test-review/rules/04-maintainability.md",
+        "augment-extensions/workflows/test-review/rules/05-evidence-and-privacy.md",
+        "augment-extensions/workflows/test-review/rules/06-findings-and-disposition.md",
+        "augment-extensions/workflows/test-review/rules/07-follow-up-and-boundaries.md",
+        "cli/src/commands/__tests__/test-review-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/archive/2026-12-31-add-test-review-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-test-review-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-test-review-workflow/tasks.md",
+        "openspec/changes/archive/2026-12-31-add-test-review-workflow/specs/workflows/test-review/spec.md",
+        "openspec/specs/workflows/test-review/spec.md",
+        "openspec/changes/archive/2026-12-31-add-test-review-workflow/.openspec.yaml"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -21299,7 +21381,8 @@
         "bd-2ls3",
         "bd-zrvt",
         "bd-n3n4",
-        "bd-49q2"
+        "bd-49q2",
+        "bd-zpey"
       ],
       "governedBy": [
         "terminal-manager",
@@ -21359,7 +21442,8 @@
         "add-domain-rules-access-control",
         "workflows/responsive-design",
         "workflows/accessibility-design",
-        "workflows/information-architecture"
+        "workflows/information-architecture",
+        "workflows/test-review"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -22492,7 +22576,8 @@
         "bd-qpks",
         "bd-2ls3",
         "bd-n3n4",
-        "bd-49q2"
+        "bd-49q2",
+        "bd-zpey"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -22605,7 +22690,8 @@
         "workflows/access-control-review",
         "add-domain-rules-access-control",
         "workflows/accessibility-design",
-        "workflows/information-architecture"
+        "workflows/information-architecture",
+        "workflows/test-review"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -23347,7 +23433,8 @@
         "bd-2ls3",
         "bd-zrvt",
         "bd-n3n4",
-        "bd-49q2"
+        "bd-49q2",
+        "bd-zpey"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -23453,7 +23540,8 @@
         "add-domain-rules-access-control",
         "workflows/responsive-design",
         "workflows/accessibility-design",
-        "workflows/information-architecture"
+        "workflows/information-architecture",
+        "workflows/test-review"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -23563,7 +23651,8 @@
         "bd-2ls3",
         "bd-zrvt",
         "bd-n3n4",
-        "bd-49q2"
+        "bd-49q2",
+        "bd-zpey"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -23626,7 +23715,8 @@
         "domain-rules/access-control",
         "workflows/responsive-design",
         "workflows/accessibility-design",
-        "workflows/information-architecture"
+        "workflows/information-architecture",
+        "workflows/test-review"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -24459,7 +24549,8 @@
         "bd-2ls3",
         "bd-zrvt",
         "bd-n3n4",
-        "bd-49q2"
+        "bd-49q2",
+        "bd-zpey"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -24528,7 +24619,8 @@
         "domain-rules/access-control",
         "workflows/responsive-design",
         "workflows/accessibility-design",
-        "workflows/information-architecture"
+        "workflows/information-architecture",
+        "workflows/test-review"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -24635,7 +24727,8 @@
         "bd-2ls3",
         "bd-zrvt",
         "bd-n3n4",
-        "bd-49q2"
+        "bd-49q2",
+        "bd-zpey"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -24702,7 +24795,8 @@
         "domain-rules/access-control",
         "workflows/responsive-design",
         "workflows/accessibility-design",
-        "workflows/information-architecture"
+        "workflows/information-architecture",
+        "workflows/test-review"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -53104,6 +53198,253 @@
       "modifiedBy": [],
       "governedBy": [
         "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-review/README.md": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-review/module.json": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-review/examples/README.md": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-review/examples/synthetic-test-review.md": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-review/rules/00-index.md": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-review/rules/01-prepare-the-review.md": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-review/rules/02-coverage-and-assertions.md": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-review/rules/03-determinism-and-flakiness.md": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-review/rules/04-maintainability.md": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-review/rules/05-evidence-and-privacy.md": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-review/rules/06-findings-and-disposition.md": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-review/rules/07-follow-up-and-boundaries.md": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/test-review-workflow-module.integration.test.ts": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-test-review-workflow/proposal.md": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-test-review-workflow/design.md": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-test-review-workflow/tasks.md": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-test-review-workflow/specs/workflows/test-review/spec.md": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/test-review/spec.md": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-test-review-workflow/.openspec.yaml": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
       ],
       "rulesApplied": [
         "module-development.md",

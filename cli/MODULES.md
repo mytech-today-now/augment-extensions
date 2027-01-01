@@ -2264,6 +2264,26 @@ augx link workflows/responsive-design
 augx link workflows/security-review
 ```
 
+### Test Review Workflow
+- **Module**: `workflows/test-review`
+- **Version**: 1.0.0
+- **Character Count**: ~24,691
+- **Description**: Project-agnostic guidance for reviewing specific human-written or AI-generated tests for behavior coverage, assertion strength, determinism, and maintainability.
+- **Contents**:
+  - 00 index
+  - 01 prepare the review
+  - 02 coverage and assertions
+  - 03 determinism and flakiness
+  - 04 maintainability
+  - 05 evidence and privacy
+  - 06 findings and disposition
+  - 07 follow up and boundaries
+
+**Usage**:
+```bash
+augx link workflows/test-review
+```
+
 ### Token Budget Workflow
 - **Module**: `workflows/token-budget`
 - **Version**: 1.0.0
@@ -2456,10 +2476,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 136
+- **Total Modules**: 137
 - **Coding Standards**: 59
 - **Domain Rules**: 36
-- **Workflows**: 31
+- **Workflows**: 32
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~7,313,512
+- **Total Character Count**: ~7,338,203

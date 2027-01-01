@@ -1,0 +1,63 @@
+{
+  "name": "test-review",
+  "version": "1.0.0",
+  "displayName": "Test Review Workflow",
+  "description": "Project-agnostic guidance for reviewing specific human-written or AI-generated tests for behavior coverage, assertion strength, determinism, and maintainability.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 24691,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/test-review.",
+      "Read README.md and the numbered rules relevant to the tests under review.",
+      "Follow the consuming project's requirements, test conventions, privacy rules, review process, and approval authority."
+    ]
+  },
+  "tags": [
+    "test review",
+    "test-review",
+    "AI-generated tests",
+    "human-written tests",
+    "test coverage",
+    "assertion quality",
+    "regression testing",
+    "test flakiness",
+    "test maintainability",
+    "review evidence",
+    "synthetic test data"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/synthetic-test-review.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-prepare-the-review.md",
+    "rules/02-coverage-and-assertions.md",
+    "rules/03-determinism-and-flakiness.md",
+    "rules/04-maintainability.md",
+    "rules/05-evidence-and-privacy.md",
+    "rules/06-findings-and-disposition.md",
+    "rules/07-follow-up-and-boundaries.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/synthetic-test-review.md",
+    "rules/00-index.md",
+    "rules/01-prepare-the-review.md",
+    "rules/02-coverage-and-assertions.md",
+    "rules/03-determinism-and-flakiness.md",
+    "rules/04-maintainability.md",
+    "rules/05-evidence-and-privacy.md",
+    "rules/06-findings-and-disposition.md",
+    "rules/07-follow-up-and-boundaries.md"
+  ]
+}

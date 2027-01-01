@@ -1,0 +1,67 @@
+{
+  "name": "design-debt",
+  "version": "1.0.0",
+  "displayName": "Design Debt Workflow",
+  "description": "Project-agnostic guidance for finding, assessing, prioritizing, resolving, verifying, and preventing design debt and harmful product inconsistency with evidence and local decision authority.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 43244,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/design-debt.",
+      "Read the README and rules that apply to the audit or finding.",
+      "Use the consuming project's sources of truth, ownership, privacy rules, approval routes, and verification policy."
+    ]
+  },
+  "tags": [
+    "design debt",
+    "design-debt",
+    "design inconsistency",
+    "product inconsistency",
+    "interface drift",
+    "design audit",
+    "design findings",
+    "design debt assessment",
+    "design remediation",
+    "design governance",
+    "design system drift",
+    "evidence-based design review",
+    "intentional variation"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/design-debt-record-template.md",
+    "examples/fictional-platform-variation.md",
+    "examples/fictional-save-action-finding.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-define-scope-and-find-debt.md",
+    "rules/02-record-findings.md",
+    "rules/03-classify-and-assess.md",
+    "rules/04-prioritize-and-decide.md",
+    "rules/05-plan-and-deliver-remediation.md",
+    "rules/06-verify-close-and-prevent.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/design-debt-record-template.md",
+    "examples/fictional-platform-variation.md",
+    "examples/fictional-save-action-finding.md",
+    "rules/00-index.md",
+    "rules/01-define-scope-and-find-debt.md",
+    "rules/02-record-findings.md",
+    "rules/03-classify-and-assess.md",
+    "rules/04-prioritize-and-decide.md",
+    "rules/05-plan-and-deliver-remediation.md",
+    "rules/06-verify-close-and-prevent.md"
+  ]
+}

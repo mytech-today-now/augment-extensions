@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.18] - 2026-12-31
+
+### Added
+
+- Add 27 modules covering access control, OWASP security guidance, privacy engineering, secure coding examples, and workflows for design, documentation, migration, and testing.
+
+### Changed
+
+- Recognize exact official Cursor and Claude Code documentation hosts in project-agnostic validation while retaining warnings for unknown and lookalike hosts.
+- Retry transient Windows rename failures when atomically replacing the Augx extensions configuration.
+- Extend module integration tests and packed-package GUI checks for the added module manifests and assets; update the documented library total to 152.
+- Include CHANGELOG.md in the npm package so the release notes linked from README.md are available to package users.
+
+### Repository-only
+
+- Refresh Augx marketing pages, the npm downloads chart, media kit, social assets, module catalogs, implementation prompts, OpenSpec changes, and coordination and Beads records. These repository materials are not all part of the npm package.
+
 ## [3.10.17] - 2026-12-30
 
 ### Added

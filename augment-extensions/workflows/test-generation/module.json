@@ -1,0 +1,63 @@
+{
+  "name": "test-generation",
+  "version": "1.0.0",
+  "displayName": "Test Generation Workflow",
+  "description": "Project-agnostic guidance for planning and drafting observable unit, integration, and property-based tests from requirements and risks.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 26546,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/test-generation.",
+      "Read README.md and the rules that apply to the change.",
+      "Use the consuming project's own requirements, tools, test conventions, and policies."
+    ]
+  },
+  "tags": [
+    "test generation",
+    "test planning",
+    "coverage matrix",
+    "acceptance criteria",
+    "unit tests",
+    "integration tests",
+    "property-based testing",
+    "test case design",
+    "invariants",
+    "test data",
+    "deterministic tests",
+    "coverage evidence",
+    "AI-assisted testing"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/fictional-text-normalization-plan.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-scope-and-coverage-goals.md",
+    "rules/02-unit-tests.md",
+    "rules/03-integration-tests.md",
+    "rules/04-property-based-tests.md",
+    "rules/05-test-data-and-isolation.md",
+    "rules/06-review-and-report.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/fictional-text-normalization-plan.md",
+    "rules/00-index.md",
+    "rules/01-scope-and-coverage-goals.md",
+    "rules/02-unit-tests.md",
+    "rules/03-integration-tests.md",
+    "rules/04-property-based-tests.md",
+    "rules/05-test-data-and-isolation.md",
+    "rules/06-review-and-report.md"
+  ]
+}

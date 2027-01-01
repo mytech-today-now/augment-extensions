@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-31
+goal: Create canonical static guidance and verify generic CLI, GUI, catalog, and
+  installed-package integration

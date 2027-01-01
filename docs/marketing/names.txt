@@ -52,6 +52,7 @@ nord	wordpress-plugin
 Workflows
 adr-support	database
 agent-engineering	openspec
+brand-consistency
 cross-platform	wordpress-plugin
 database	knowledge-sync
 documentation

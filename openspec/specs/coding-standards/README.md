@@ -24,6 +24,13 @@ Coding standards modules provide comprehensive guidelines for writing clean, mai
 - **Compatibility**: The consuming project's identity, policy, framework, provider, and authorization engine remain authoritative. The module adds no Augx enforcement.
 - **Examples**: Static fictional review material with labeled pseudocode and both permitted and denied cases.
 
+### [OWASP Secure Coding Standards](./owasp/spec.md)
+- **Module**: `augment-extensions/coding-standards/owasp/`
+- **Canonical ID**: `coding-standards/owasp`
+- **Version**: 1.0.0
+- **Scope**: Project-agnostic secure implementation guidance mapped to OWASP Top 10:2025 and version-qualified ASVS 5.0.0 requirements.
+- **Compatibility**: The consuming project's supported technologies, deployment settings, and security policy remain authoritative. The module adds no runtime enforcement or certification claim.
+- **Examples**: Static TypeScript, JavaScript, and Python examples for parameterized queries, process arguments, and safe output boundaries.
 
 ### [MATLAB Coding Standards](./matlab/spec.md)
 - **Module**: `augment-extensions/coding-standards/matlab/`

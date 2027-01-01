@@ -691,6 +691,29 @@ augx link coding-standards/nextjs
 augx link coding-standards/nodejs
 ```
 
+### OWASP Secure Coding Standards
+- **Module**: `coding-standards/owasp`
+- **Version**: 1.0.0
+- **Character Count**: ~45,475
+- **Description**: Project-agnostic secure implementation guidance mapped to OWASP Top 10:2025 and version-qualified ASVS 5.0.0 requirements.
+- **Contents**:
+  - 00 index
+  - 01 access control
+  - 02 secure configuration
+  - 03 software supply chain
+  - 04 cryptography and secrets
+  - 05 injection and output
+  - 06 secure design
+  - 07 authentication and sessions
+  - 08 integrity
+  - 09 security logging and alerting
+  - 10 exceptional conditions
+
+**Usage**:
+```bash
+augx link coding-standards/owasp
+```
+
 ### Perl Coding Standards
 - **Module**: `coding-standards/perl`
 - **Version**: 1.0.0
@@ -1492,6 +1515,23 @@ augx link domain-rules/mcp
 augx link domain-rules/mongodb
 ```
 
+### OWASP ASVS Review Guidance
+- **Module**: `domain-rules/owasp-asvs`
+- **Version**: 1.0.0
+- **Character Count**: ~34,982
+- **Description**: Project-agnostic guidance for scoped, evidence-based application security reviews using version-qualified OWASP ASVS references.
+- **Contents**:
+  - 01 scope the review
+  - 02 select release level and applicability
+  - 03 map evidence and record results
+  - 04 navigate asvs v5 control areas
+  - 05 write findings and report limits
+
+**Usage**:
+```bash
+augx link domain-rules/owasp-asvs
+```
+
 ### PostgreSQL Guidance
 - **Module**: `domain-rules/postgresql`
 - **Version**: 1.0.0
@@ -1888,6 +1928,25 @@ augx link workflows/ai-content-pipeline
 augx link workflows/beads
 ```
 
+### Brand Consistency Workflow
+- **Module**: `workflows/brand-consistency`
+- **Version**: 1.0.0
+- **Character Count**: ~33,195
+- **Description**: Project-agnostic workflow for finding and applying documented brand guidance, reviewing human and AI-created interfaces and content, and recording sources, owners, evidence, and unresolved decisions.
+- **Contents**:
+  - 00 index
+  - 01 authority and context
+  - 02 voice tone and content
+  - 03 visual identity
+  - 04 ai assisted work
+  - 05 review and records
+  - 06 maintenance
+
+**Usage**:
+```bash
+augx link workflows/brand-consistency
+```
+
 ### Code Review Workflow
 - **Module**: `workflows/code-review`
 - **Version**: 1.0.0
@@ -1906,6 +1965,24 @@ augx link workflows/beads
 **Usage**:
 ```bash
 augx link workflows/code-review
+```
+
+### Component Design Workflow
+- **Module**: `workflows/component-design`
+- **Version**: 1.0.0
+- **Character Count**: ~43,613
+- **Description**: Project-agnostic guidance for reusable component boundaries, public APIs, variants, applicable states, accessibility, and implementation handoff.
+- **Contents**:
+  - 00 index
+  - 01 purpose and boundaries
+  - 02 api and variants
+  - 03 states and transitions
+  - 04 accessibility and interaction
+  - 05 documentation and handoff
+
+**Usage**:
+```bash
+augx link workflows/component-design
 ```
 
 ### AI Workload Cost Control Workflow
@@ -1945,6 +2022,24 @@ augx link workflows/cost-control
 augx link workflows/cross-platform
 ```
 
+### Data Protection Lifecycle Workflow
+- **Module**: `workflows/data-protection`
+- **Version**: 1.0.0
+- **Character Count**: ~36,110
+- **Description**: Project-agnostic workflow for assigning data ownership, applying an approved classification scheme, mapping data flows, selecting and verifying safeguards, and escalating suspected data leaks.
+- **Contents**:
+  - 00 index
+  - 01 ownership and classification
+  - 02 purpose minimization and flows
+  - 03 control selection and exceptions
+  - 04 control verification and review
+  - 05 suspected data leaks
+
+**Usage**:
+```bash
+augx link workflows/data-protection
+```
+
 ### Decision Layer Workflow
 - **Module**: `workflows/decision-layer`
 - **Version**: 1.3.0
@@ -1978,6 +2073,43 @@ augx link workflows/decision-layer
 augx link workflows/design-critique
 ```
 
+### Design Debt Workflow
+- **Module**: `workflows/design-debt`
+- **Version**: 1.0.0
+- **Character Count**: ~43,244
+- **Description**: Project-agnostic guidance for finding, assessing, prioritizing, resolving, verifying, and preventing design debt and harmful product inconsistency with evidence and local decision authority.
+- **Contents**:
+  - 00 index
+  - 01 define scope and find debt
+  - 02 record findings
+  - 03 classify and assess
+  - 04 prioritize and decide
+  - 05 plan and deliver remediation
+  - 06 verify close and prevent
+
+**Usage**:
+```bash
+augx link workflows/design-debt
+```
+
+### Design System Workflow
+- **Module**: `workflows/design-system`
+- **Version**: 1.0.0
+- **Character Count**: ~34,378
+- **Description**: Project-agnostic guidance for governing shared design tokens, reusable components, interface patterns, accessibility review, and evolution.
+- **Contents**:
+  - 00 index
+  - 01 authority and tokens
+  - 02 components and patterns
+  - 03 accessibility and content
+  - 04 governance and change
+  - 05 agent guidance
+
+**Usage**:
+```bash
+augx link workflows/design-system
+```
+
 ### Documentation Workflow
 - **Module**: `workflows/documentation`
 - **Version**: 1.0.0
@@ -1993,6 +2125,25 @@ augx link workflows/design-critique
 **Usage**:
 ```bash
 augx link workflows/documentation
+```
+
+### End-to-End Test Orchestration Workflow
+- **Module**: `workflows/e2e-orchestration`
+- **Version**: 1.0.0
+- **Character Count**: ~43,739
+- **Description**: Project-agnostic guidance for planning, stabilizing, and maintaining focused end-to-end browser and API test suites.
+- **Contents**:
+  - 00 index
+  - 01 plan by journey and risk
+  - 02 browser flows
+  - 03 api flows
+  - 04 data and environments
+  - 05 reliability and flake control
+  - 06 maintenance and ci
+
+**Usage**:
+```bash
+augx link workflows/e2e-orchestration
 ```
 
 ### Experimentation Workflow
@@ -2012,6 +2163,23 @@ augx link workflows/documentation
 **Usage**:
 ```bash
 augx link workflows/experimentation
+```
+
+### Flaky Test Workflow
+- **Module**: `workflows/flaky-test`
+- **Version**: 1.0.0
+- **Character Count**: ~24,917
+- **Description**: Project-agnostic guidance for triaging intermittent test failures, recording evidence, bounding quarantine, investigating causes, and verifying permanent fixes.
+- **Contents**:
+  - 00 index
+  - 01 confirm and classify
+  - 02 capture and investigate
+  - 03 bound quarantine
+  - 04 fix and close
+
+**Usage**:
+```bash
+augx link workflows/flaky-test
 ```
 
 ### Human-in-the-Loop Workflow
@@ -2070,6 +2238,25 @@ augx link workflows/incident-response
 **Usage**:
 ```bash
 augx link workflows/information-architecture
+```
+
+### Interaction Design Workflow
+- **Module**: `workflows/interaction-design`
+- **Version**: 1.0.0
+- **Character Count**: ~39,638
+- **Description**: Project-agnostic guidance for specifying user interaction states, transitions, feedback, accessibility, asynchronous behavior, and recovery.
+- **Contents**:
+  - 00 index
+  - 01 model and transitions
+  - 02 states and patterns
+  - 03 feedback and motion
+  - 04 accessible input and focus
+  - 05 async failure and recovery
+  - 06 review and product decisions
+
+**Usage**:
+```bash
+augx link workflows/interaction-design
 ```
 
 ### Knowledge Sync Workflow
@@ -2285,6 +2472,25 @@ augx link workflows/responsive-design
 augx link workflows/security-review
 ```
 
+### Test Generation Workflow
+- **Module**: `workflows/test-generation`
+- **Version**: 1.0.0
+- **Character Count**: ~26,546
+- **Description**: Project-agnostic guidance for planning and drafting observable unit, integration, and property-based tests from requirements and risks.
+- **Contents**:
+  - 00 index
+  - 01 scope and coverage goals
+  - 02 unit tests
+  - 03 integration tests
+  - 04 property based tests
+  - 05 test data and isolation
+  - 06 review and report
+
+**Usage**:
+```bash
+augx link workflows/test-generation
+```
+
 ### Test Review Workflow
 - **Module**: `workflows/test-review`
 - **Version**: 1.0.0
@@ -2303,6 +2509,23 @@ augx link workflows/security-review
 **Usage**:
 ```bash
 augx link workflows/test-review
+```
+
+### Test Strategy Workflow
+- **Module**: `workflows/test-strategy`
+- **Version**: 1.0.0
+- **Character Count**: ~28,455
+- **Description**: Project-agnostic guidance for selecting, owning, and reviewing a risk-based testing portfolio and its evidence.
+- **Contents**:
+  - 00 index
+  - 01 plan and select evidence
+  - 02 assign lifecycle ownership
+  - 03 safe environments and data
+  - 04 review evidence and maintain
+
+**Usage**:
+```bash
+augx link workflows/test-strategy
 ```
 
 ### Token Budget Workflow
@@ -2357,6 +2580,23 @@ augx link workflows/tool-calling
 **Usage**:
 ```bash
 augx link workflows/ui-design-review
+```
+
+### Visual Design Workflow
+- **Module**: `workflows/visual-design`
+- **Version**: 1.0.0
+- **Character Count**: ~26,461
+- **Description**: Project-agnostic workflow for applying and reviewing visual design against goals, constraints, project design systems, and available evidence.
+- **Contents**:
+  - 00 index
+  - 01 context and evidence
+  - 02 apply visual principles
+  - 03 review designs
+  - 04 reporting and limitations
+
+**Usage**:
+```bash
+augx link workflows/visual-design
 ```
 
 ## Examples
@@ -2414,6 +2654,17 @@ augx link examples/gutenberg-block-plugin
 **Usage**:
 ```bash
 augx link examples/mcp-server
+```
+
+### OWASP Vulnerable and Fixed Examples
+- **Module**: `examples/owasp-vulnerable-fixed`
+- **Version**: 1.0.0
+- **Character Count**: ~20,127
+- **Description**: Static, source-backed vulnerable-to-fixed examples for SQL injection, command injection, object access control, and XSS.
+
+**Usage**:
+```bash
+augx link examples/owasp-vulnerable-fixed
 ```
 
 ### REST API Plugin Examples
@@ -2497,10 +2748,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 137
-- **Coding Standards**: 59
-- **Domain Rules**: 36
-- **Workflows**: 32
-- **Examples**: 7
+- **Total Modules**: 152
+- **Coding Standards**: 60
+- **Domain Rules**: 37
+- **Workflows**: 44
+- **Examples**: 8
 - **Workflow**: 3
-- **Total Character Count**: ~7,338,203
+- **Total Character Count**: ~7,844,579

@@ -1,0 +1,61 @@
+{
+  "name": "design-system",
+  "version": "1.0.0",
+  "displayName": "Design System Workflow",
+  "description": "Project-agnostic guidance for governing shared design tokens, reusable components, interface patterns, accessibility review, and evolution.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 34378,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/design-system.",
+      "Read rules/00-index.md and the lifecycle rules that apply.",
+      "Follow the consuming project's documented design-system source, policies, owners, and approvals."
+    ]
+  },
+  "tags": [
+    "design system",
+    "design-system",
+    "design tokens",
+    "design foundations",
+    "component library",
+    "reusable components",
+    "interface patterns",
+    "accessibility",
+    "design governance",
+    "project-agnostic",
+    "workflow"
+  ],
+  "files": [
+    "examples/README.md",
+    "examples/design-system-change-proposal.md",
+    "examples/token-deprecation-migration.md",
+    "module.json",
+    "README.md",
+    "rules/00-index.md",
+    "rules/01-authority-and-tokens.md",
+    "rules/02-components-and-patterns.md",
+    "rules/03-accessibility-and-content.md",
+    "rules/04-governance-and-change.md",
+    "rules/05-agent-guidance.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/design-system-change-proposal.md",
+    "examples/token-deprecation-migration.md",
+    "rules/00-index.md",
+    "rules/01-authority-and-tokens.md",
+    "rules/02-components-and-patterns.md",
+    "rules/03-accessibility-and-content.md",
+    "rules/04-governance-and-change.md",
+    "rules/05-agent-guidance.md"
+  ]
+}

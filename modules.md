@@ -349,6 +349,24 @@ augx gui
 
 The examples are static guidance and use only built-in Node.js modules.
 
+### OWASP Secure Coding Standards
+- **Module**: `coding-standards/owasp`
+- **Version**: 1.0.0
+- **Character Count**: ~45,475 characters
+- **Description**: Project-agnostic implementation guidance mapped to OWASP Top 10:2025 and version-qualified ASVS 5.0.0 requirements.
+- **Contents**: Ten actionable secure coding rules, a complete category coverage map, official source record, and illustrative TypeScript, JavaScript, and Python boundary patterns. The module is static guidance and does not claim certification or security proof.
+
+**Usage**:
+
+```sh
+augx search owasp
+augx show coding-standards/owasp
+augx link coding-standards/owasp
+augx gui
+```
+
+See the [OWASP coding standards guide](augment-extensions/coding-standards/owasp/README.md) for its boundaries, ASVS review cross-reference, source versions, and validation limits.
+
 ### Playwright Testing Standards
 - **Module**: `coding-standards/playwright`
 - **Version**: 1.0.0
@@ -1259,6 +1277,26 @@ augx gui
 
 The module complements [`coding-standards/data-protection`](augment-extensions/coding-standards/data-protection/README.md), `domain-rules/security`, and `domain-rules/database`. It covers privacy purpose and governance without setting legal requirements, retention durations, or incident deadlines for consuming projects.
 
+### OWASP ASVS Review Guidance
+- **Module**: `domain-rules/owasp-asvs`
+- **Version**: 1.0.0
+- **Character Count**: ~34,982
+- **Description**: Project-agnostic guidance for scoped, evidence-based application security reviews using version-qualified OWASP ASVS references.
+- **Contents**:
+  - Scope the review, select a stable release and verification level, and record applicability decisions
+  - Map version-qualified expectations to evidence with explicit verified, needs-evidence, not-applicable, and not-reviewed outcomes
+  - Use a v5.0.0 chapter navigation map, synthetic worksheets, and actionable finding records without asserting compliance
+
+**Usage**:
+```sh
+augx search ASVS
+augx show domain-rules/owasp-asvs
+augx link domain-rules/owasp-asvs
+augx gui
+```
+
+See the [OWASP ASVS review guide](augment-extensions/domain-rules/owasp-asvs/README.md) for the current checked stable-release record, sources, and review limits.
+
 ### MongoDB Guidance
 - **Module**: `domain-rules/mongodb`
 - **Version**: 1.0.0
@@ -1816,6 +1854,21 @@ augx show workflows/ai-content-pipeline README.md
 augx link workflows/ai-content-pipeline
 ```
 
+### Brand Consistency Workflow
+- **Module**: <code>workflows/brand-consistency</code>
+- **Version**: 1.0.0
+- **Character Count**: ~33,195
+- **Description**: Project-agnostic workflow for locating and applying documented brand guidance, then reviewing human-created and AI-assisted interfaces and content.
+- **Contents**: Seven lifecycle rules, a reusable brief, a fictional review record, and an AI generation and review checklist.
+- **Boundaries**: Static guidance only. The consuming project remains authoritative for its brand sources, requirements, owners, and approval process.
+
+**Usage**:
+```bash
+augx search "brand consistency workflow"
+augx show workflows/brand-consistency README.md
+augx link workflows/brand-consistency
+```
+
 ### AI Agent Incident Response Workflow
 - **Module**: `workflows/incident-response`
 - **Version**: 1.0.0
@@ -1861,7 +1914,6 @@ augx show workflows/human-in-the-loop README.md
 augx link workflows/human-in-the-loop
 ```
 
-
 ### Information Architecture Workflow
 - **Module**: `workflows/information-architecture`
 - **Version**: 1.0.0
@@ -1877,19 +1929,49 @@ augx show workflows/information-architecture README.md
 augx link workflows/information-architecture
 ```
 
-### Knowledge Sync Workflow
-- **Module**: `workflows/knowledge-sync`
+### Interaction Design Workflow
+- **Module**: `workflows/interaction-design`
 - **Version**: 1.0.0
-- **Character Count**: 34,518
-- **Description**: Project-agnostic workflow for mapping authoritative knowledge sources, reviewing change impact, reconciling evidence, preserving decision history, updating generated records safely, and reviewing linked Augment modules.
-- **Contents**: Seven focused rules, a synthetic partial review, and a reusable synchronization record template.
-- **Boundaries**: Static guidance only. It does not scan or modify project files, refresh linked modules, or synchronize external services.
+- **Character Count**: 39,638
+- **Description**: Project-agnostic guidance for specifying user interaction states, transitions, feedback, accessibility, asynchronous behavior, and recovery.
+- **Contents**: Seven focused rules, a reusable interaction specification template, and fictional examples for profile saving and reversible archive behavior.
+- **Boundaries**: Static guidance only. It does not prescribe a framework, visual treatment, universal timing, platform control, or accessibility conformance claim.
 
 **Usage**:
 ```bash
-augx search knowledge-sync
-augx show workflows/knowledge-sync README.md
-augx link workflows/knowledge-sync
+augx search "interaction states"
+augx show workflows/interaction-design README.md
+augx link workflows/interaction-design
+```
+
+### UI Design Review Workflow
+- **Module**: `workflows/ui-design-review`
+- **Version**: 1.0.0
+- **Character Count**: ~24,647
+- **Description**: Project-agnostic guidance for reviewing UI changes against user goals, established design systems, applicable accessibility expectations, interaction behavior, and observed evidence.
+- **Contents**: Six focused review rules and a synthetic review record covering scope, authority, accessibility, interface states, evidence, findings, and human validation.
+- **Boundaries**: Static review guidance only. It does not run visual or accessibility audits, set a universal conformance target, approve designs, or claim human validation that did not occur.
+
+**Usage**:
+```bash
+augx search "ui design review"
+augx show workflows/ui-design-review README.md
+augx link workflows/ui-design-review
+```
+
+### Component Design Workflow
+- **Module**: `workflows/component-design`
+- **Version**: 1.0.0
+- **Character Count**: 43,613
+- **Description**: Project-agnostic guidance for reusable component boundaries, public APIs, variants, applicable states, accessibility behavior, and implementation handoff.
+- **Contents**: Six focused rules, a reusable component specification template, and an illustrative Topic Filter contract.
+- **Boundaries**: Static guidance only. It does not generate, render, test, enforce, or ship components, prescribe a framework, or establish product or accessibility policy.
+
+**Usage**:
+```bash
+augx search "component specification"
+augx show workflows/component-design README.md
+augx link workflows/component-design
 ```
 
 ### Design Critique Workflow
@@ -1907,6 +1989,51 @@ augx show workflows/design-critique README.md
 augx link workflows/design-critique
 ```
 
+### Design Debt Workflow
+- **Module**: <code>workflows/design-debt</code>
+- **Version**: 1.0.0
+- **Character Count**: 43,244
+- **Description**: Project-agnostic guidance for finding, assessing, prioritizing, resolving, verifying, and preventing design debt and harmful product inconsistency with evidence and local decision authority.
+- **Contents**: Seven lifecycle rules, a reusable finding template, and two synthetic examples distinguishing a supported mismatch from an intentional responsive variation.
+- **Boundaries**: Static guidance only. It does not inspect products, conduct research, prescribe a score, approve decisions, install a tool, or perform remediation.
+
+**Usage**:
+
+```sh
+augx search "design debt"
+augx show workflows/design-debt README.md
+augx link workflows/design-debt
+```
+### Design System Workflow
+- **Module**: <code>workflows/design-system</code>
+- **Version**: 1.0.0
+- **Character Count**: 34,378
+- **Description**: Project-agnostic guidance for governing shared design tokens, reusable components, interface patterns, accessibility review, and evolution.
+- **Contents**: Six focused rules and two illustrative records for a shared change proposal and token migration.
+- **Boundaries**: Static guidance only. It does not choose a consuming project's tools, technology, tokens, components, owners, approvals, or accessibility policy.
+
+**Usage**:
+```bash
+augx search "design system"
+augx show workflows/design-system README.md
+augx link workflows/design-system
+```
+
+### Knowledge Sync Workflow
+- **Module**: `workflows/knowledge-sync`
+- **Version**: 1.0.0
+- **Character Count**: 34,518
+- **Description**: Project-agnostic workflow for mapping authoritative knowledge sources, reviewing change impact, reconciling evidence, preserving decision history, updating generated records safely, and reviewing linked Augment modules.
+- **Contents**: Seven focused rules, a synthetic partial review, and a reusable synchronization record template.
+- **Boundaries**: Static guidance only. It does not scan or modify project files, refresh linked modules, or synchronize external services.
+
+**Usage**:
+```bash
+augx search knowledge-sync
+augx show workflows/knowledge-sync README.md
+augx link workflows/knowledge-sync
+```
+
 ### Documentation Workflow
 - **Module**: `workflows/documentation`
 - **Version**: 1.0.0
@@ -1920,6 +2047,21 @@ augx link workflows/design-critique
 augx search documentation
 augx show workflows/documentation README.md
 augx link workflows/documentation
+```
+
+### Data Protection Lifecycle Workflow
+- **Module**: `workflows/data-protection`
+- **Version**: 1.0.0
+- **Character Count**: ~36,110
+- **Description**: Project-agnostic workflow for assigning data ownership, applying an approved classification scheme, mapping data flows, selecting and verifying safeguards, and escalating suspected data leaks.
+- **Contents**: Five focused rules for ownership and classification, purpose and flow mapping, control selection, verification, and suspected data leaks.
+- **Boundaries**: Static guidance only. It does not monitor data flows, enforce safeguards, or provide incident response.
+
+**Usage**:
+```bash
+augx search data-protection
+augx show workflows/data-protection README.md
+augx link workflows/data-protection
 ```
 
 ### Migration Workflow
@@ -1998,6 +2140,51 @@ augx show workflows/quality-gates README.md
 augx link workflows/quality-gates
 ```
 
+### Test Review Workflow
+- **Module**: `workflows/test-review`
+- **Version**: 1.0.0
+- **Character Count**: 24,721
+- **Description**: Project-agnostic guidance for reviewing specific human-written and AI-generated tests for behavior coverage, assertion strength, flakiness risk, and maintainability.
+- **Contents**: Seven focused rules, an examples index, and a synthetic test review showing a weak assertion and plausible timing risk without claiming execution or observed flakiness.
+- **Boundaries**: Static guidance only. It does not run tests, inspect repositories automatically, enforce approvals, block commits, change project policy, or decide test portfolio and gate requirements. Test Strategy, Code Review, and Quality Gates keep their separate purposes.
+
+**Usage**:
+`@bash
+augx search workflows/test-review
+augx show workflows/test-review README.md
+augx link workflows/test-review
+```
+
+### Test Strategy Workflow
+- **Module**: `workflows/test-strategy`
+- **Version**: 1.0.0
+- **Character Count**: 28,455
+- **Description**: Project-agnostic guidance for risk-based testing choices, rationale, lifecycle ownership, safe environments, and evidence review.
+- **Contents**: Four rules and a fictional reservation-flow strategy mapping risks to test type, purpose, owner role, activity, data, environment, and evidence.
+- **Boundaries**: Static guidance only. It does not install tools, run checks, configure CI, enforce commit or export gates, or approve a release. Quality Gates remains responsible for guidance on configured pre-action checks.
+
+**Usage**:
+```bash
+augx search workflows/test-strategy
+augx show workflows/test-strategy README.md
+augx link workflows/test-strategy
+```
+
+### Test Generation Workflow
+- **Module**: `workflows/test-generation`
+- **Version**: 1.0.0
+- **Character Count**: 26,546
+- **Description**: Project-agnostic guidance for planning and drafting observable unit, integration, and property-based tests from requirements and risks.
+- **Contents**: Six focused rules and a fictional coverage matrix that maps acceptance criteria and material risks to scenarios, test levels, assertions, and expected results.
+- **Boundaries**: Static guidance only. It does not run tests, generate test code automatically, add tools, configure CI, enforce coverage, or approve releases. Follow the consuming project's requirements, test policies, and thresholds.
+
+**Usage**:
+```bash
+augx search "coverage matrix"
+augx show workflows/test-generation README.md
+augx link workflows/test-generation
+```
+
 ### Mutation Testing Workflow
 - **Module**: `workflows/mutation-testing`
 - **Version**: 1.0.0
@@ -2011,6 +2198,36 @@ augx link workflows/quality-gates
 augx search "mutation score"
 augx show workflows/mutation-testing README.md
 augx link workflows/mutation-testing
+```
+
+### Flaky Test Workflow
+- **Module**: workflows/flaky-test
+- **Version**: 1.0.0
+- **Character Count**: 24,917
+- **Description**: Project-agnostic guidance for triaging intermittent failures, recording evidence and uncertainty, using a bounded quarantine, and verifying evidence-backed fixes.
+- **Contents**: Four rules, an examples index, and a fictional synthetic incident covering evidence capture, quarantine review, root-cause investigation, remediation, verification, and closure.
+- **Boundaries**: Static guidance only. It does not detect flaky tests, run checks, change CI or project policy, enforce quarantine, or approve releases. Test Strategy covers broader portfolio planning, and Quality Gates covers configured pre-action checks.
+
+**Usage**:
+~~~bash
+augx search workflows/flaky-test
+augx show workflows/flaky-test README.md
+augx link workflows/flaky-test
+~~~
+
+### End-to-End Test Orchestration Workflow
+- **Module**: `workflows/e2e-orchestration`
+- **Version**: 1.0.0
+- **Character Count**: 43,739
+- **Description**: Project-agnostic guidance for planning, stabilizing, and maintaining focused end-to-end browser and API test suites.
+- **Contents**: Six focused rules, a test plan template, and fictional browser, API, and flake-triage examples. The examples are tool-neutral and were not executed.
+- **Boundaries**: Static guidance only. It does not install a runner, execute tests, connect to a service, configure CI, or approve a release. Test Strategy, Test Review, Flaky Test, and Quality Gates remain complementary.
+
+**Usage**:
+```bash
+augx search "end-to-end testing"
+augx show workflows/e2e-orchestration README.md
+augx link workflows/e2e-orchestration
 ```
 
 ### Release Pipeline Workflow
@@ -2103,21 +2320,6 @@ augx show workflows/accessibility-design README.md
 augx link workflows/accessibility-design
 ```
 
-### Test Review Workflow
-- **Module**: `workflows/test-review`
-- **Version**: 1.0.0
-- **Character Count**: 24,691
-- **Description**: Project-agnostic guidance for reviewing specific human-written and AI-generated tests for behavior coverage, assertion strength, flakiness risk, and maintainability.
-- **Contents**: Seven focused rules, an examples index, and a synthetic test review showing a weak assertion and plausible timing risk without claiming execution or observed flakiness.
-- **Boundaries**: Static guidance only. It does not run tests, inspect repositories automatically, enforce approvals, block commits, change project policy, or decide test portfolio and gate requirements. Test Strategy, Code Review, and Quality Gates keep their separate purposes.
-
-**Usage**:
-`@bash
-augx search workflows/test-review
-augx show workflows/test-review README.md
-augx link workflows/test-review
-```
-
 ### Token Budget Workflow
 - **Module**: `workflows/token-budget`
 - **Version**: 1.0.0
@@ -2148,20 +2350,20 @@ augx show workflows/tool-calling rules/00-index.md
 augx link workflows/tool-calling
 ```
 
-### UI Design Review Workflow
-- **Module**: `workflows/ui-design-review`
+### Visual Design Workflow
+- **Module**: <code>workflows/visual-design</code>
 - **Version**: 1.0.0
-- **Character Count**: ~24,647
-- **Description**: Project-agnostic guidance for reviewing UI changes against user goals, established design systems, applicable accessibility expectations, interaction behavior, and observed evidence.
-- **Contents**: Six focused review rules and a synthetic review record covering scope, authority, accessibility, interface states, evidence, findings, and human validation.
-- **Boundaries**: Static review guidance only. It does not run visual or accessibility audits, set a universal conformance target, approve designs, or claim human validation that did not occur.
+- **Character Count**: ~26,461
+- **Description**: Project-agnostic workflow for applying and reviewing visual design against goals, constraints, project design systems, and available evidence.
+- **Contents**: Context and evidence, spacing and layout, typography, color, visual hierarchy, evidence-based review, and a synthetic report example.
+- **Boundaries**: Static guidance only. It does not render designs, run browser checks, validate accessibility automatically, or enforce project policy.
 
 **Usage**:
-```bash
-augx search "ui design review"
-augx show workflows/ui-design-review README.md
-augx link workflows/ui-design-review
-```
+~~~bash
+augx search "workflows/visual-design"
+augx show workflows/visual-design README.md
+augx link workflows/visual-design
+~~~
 
 ### WordPress Plugin Development Workflow
 - **Module**: `workflows/wordpress-plugin`
@@ -2202,6 +2404,20 @@ augx show examples/agent-harness README.md
 ~~~bash
 augx link examples/agent-loop-demo
 augx show examples/agent-loop-demo README.md
+~~~
+
+### OWASP Vulnerable and Fixed Examples
+- **Module**: <code>examples/owasp-vulnerable-fixed</code>
+- **Version**: 1.0.0
+- **Character Count**: ~20,127
+- **Description**: Static, source-backed vulnerable and fixed comparisons for SQL injection, OS command injection, broken object-level access control, and cross-site scripting.
+- **Contents**: Four synthetic-context examples with safety boundaries, mitigation limits, verification cases, and OWASP references.
+- **Boundaries**: Educational Markdown only. The examples do not provide a deployable vulnerable service and are not an OWASP completeness or compliance claim.
+
+**Usage**:
+~~~bash
+augx link examples/owasp-vulnerable-fixed
+augx show examples/owasp-vulnerable-fixed README.md
 ~~~
 
 ### Design Patterns Examples
@@ -2386,11 +2602,12 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 127
-- **Coding Standards**: 57
-- **Domain Rules**: 35
+- **Total Modules**: 152
+- **Coding Standards**: 60
+- **Domain Rules**: 37
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 29
-- **Examples**: 7
+- **Workflows**: 44
+- **Legacy Workflow Manifests**: 3
+- **Examples**: 8
 - **Total Skills**: 4
-- **Total Character Count**: ~6,917,806
+- **Total Character Count**: ~7,844,609

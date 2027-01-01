@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "name": "owasp-vulnerable-fixed",
+  "displayName": "OWASP Vulnerable and Fixed Examples",
+  "description": "Static, source-backed vulnerable-to-fixed examples for SQL injection, command injection, object access control, and XSS.",
+  "type": "examples",
+  "category": "examples",
+  "tags": [
+    "owasp",
+    "security",
+    "secure-coding",
+    "vulnerable-to-fixed",
+    "sql-injection",
+    "command-injection",
+    "broken-access-control",
+    "idor",
+    "cross-site-scripting",
+    "xss",
+    "examples"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 20127,
+    "priority": "medium",
+    "category": "examples",
+    "autoLoad": false
+  },
+  "characterCount": 20127,
+  "lastUpdated": "2026-12-31",
+  "files": {
+    "rules": [],
+    "examples": [
+      "README.md",
+      "broken-object-level-access.md",
+      "command-injection.md",
+      "cross-site-scripting.md",
+      "sql-injection.md"
+    ],
+    "documentation": [
+      "CHANGELOG.md",
+      "README.md",
+      "sources.md"
+    ]
+  },
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/broken-object-level-access.md",
+    "examples/command-injection.md",
+    "examples/cross-site-scripting.md",
+    "examples/sql-injection.md",
+    "sources.md"
+  ]
+}

@@ -1416,7 +1416,7 @@ export function validateProjectAgnostic(modulePath: string): ValidationResult {
       if (matches) {
         const documentationHosts = new Set([
           'supabase.com', 'www.supabase.com', 'postgresql.org', 'www.postgresql.org',
-          'cursor.com', 'code.claude.com'
+          'cursor.com', 'code.claude.com', 'top10.owasp.org', 'cheatsheetseries.owasp.org'
         ]);
         const projectSpecificMatches = matches.filter(match => {
           const hostname = new URL(match).hostname.toLowerCase();

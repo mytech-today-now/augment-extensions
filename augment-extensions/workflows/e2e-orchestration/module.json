@@ -1,0 +1,70 @@
+{
+  "name": "e2e-orchestration",
+  "version": "1.0.0",
+  "displayName": "End-to-End Test Orchestration Workflow",
+  "description": "Project-agnostic guidance for planning, stabilizing, and maintaining focused end-to-end browser and API test suites.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 43739,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/e2e-orchestration.",
+      "Read the README and rules that apply to the planned journey.",
+      "Follow the consuming project's test, data, environment, and release policies."
+    ]
+  },
+  "tags": [
+    "end-to-end testing",
+    "e2e testing",
+    "browser testing",
+    "API end-to-end testing",
+    "critical user journeys",
+    "test planning",
+    "test orchestration",
+    "test isolation",
+    "synthetic test data",
+    "test reliability",
+    "idempotency",
+    "flaky end-to-end tests",
+    "CI test suites",
+    "test evidence"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/fictional-api-reservation-flow.md",
+    "examples/fictional-browser-checkout-flow.md",
+    "examples/fictional-flaky-test-triage.md",
+    "examples/test-plan-template.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-plan-by-journey-and-risk.md",
+    "rules/02-browser-flows.md",
+    "rules/03-api-flows.md",
+    "rules/04-data-and-environments.md",
+    "rules/05-reliability-and-flake-control.md",
+    "rules/06-maintenance-and-ci.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/fictional-api-reservation-flow.md",
+    "examples/fictional-browser-checkout-flow.md",
+    "examples/fictional-flaky-test-triage.md",
+    "examples/test-plan-template.md",
+    "rules/00-index.md",
+    "rules/01-plan-by-journey-and-risk.md",
+    "rules/02-browser-flows.md",
+    "rules/03-api-flows.md",
+    "rules/04-data-and-environments.md",
+    "rules/05-reliability-and-flake-control.md",
+    "rules/06-maintenance-and-ci.md"
+  ]
+}

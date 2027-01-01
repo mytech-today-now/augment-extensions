@@ -1,0 +1,59 @@
+{
+  "name": "flaky-test",
+  "version": "1.0.0",
+  "displayName": "Flaky Test Workflow",
+  "description": "Project-agnostic guidance for triaging intermittent test failures, recording evidence, bounding quarantine, investigating causes, and verifying permanent fixes.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 24917,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/flaky-test.",
+      "Read the README and rules that apply to the investigation.",
+      "Follow the consuming project's test, evidence, quarantine, and release policies."
+    ]
+  },
+  "tags": [
+    "flaky tests",
+    "flaky test workflow",
+    "intermittent test failures",
+    "test flakiness",
+    "test triage",
+    "test quarantine",
+    "quarantined tests",
+    "test isolation",
+    "test determinism",
+    "root cause analysis",
+    "CI reliability",
+    "test evidence",
+    "retry analysis"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/fictional-flaky-test-incident.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-confirm-and-classify.md",
+    "rules/02-capture-and-investigate.md",
+    "rules/03-bound-quarantine.md",
+    "rules/04-fix-and-close.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/fictional-flaky-test-incident.md",
+    "rules/00-index.md",
+    "rules/01-confirm-and-classify.md",
+    "rules/02-capture-and-investigate.md",
+    "rules/03-bound-quarantine.md",
+    "rules/04-fix-and-close.md"
+  ]
+}

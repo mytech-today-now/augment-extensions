@@ -1,0 +1,60 @@
+{
+  "name": "test-strategy",
+  "version": "1.0.0",
+  "displayName": "Test Strategy Workflow",
+  "description": "Project-agnostic guidance for selecting, owning, and reviewing a risk-based testing portfolio and its evidence.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 28455,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/test-strategy.",
+      "Read README.md and the rules that apply to the change.",
+      "Use the consuming project's own policies, tools, risk tolerance, and approval process."
+    ]
+  },
+  "tags": [
+    "test strategy",
+    "testing strategy",
+    "risk-based testing",
+    "testing portfolio",
+    "unit testing",
+    "integration testing",
+    "end-to-end testing",
+    "contract testing",
+    "exploratory testing",
+    "test ownership",
+    "test evidence",
+    "synthetic test data",
+    "AI-assisted testing",
+    "verification"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/fictional-reservation-flow.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-plan-and-select-evidence.md",
+    "rules/02-assign-lifecycle-ownership.md",
+    "rules/03-safe-environments-and-data.md",
+    "rules/04-review-evidence-and-maintain.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/fictional-reservation-flow.md",
+    "rules/00-index.md",
+    "rules/01-plan-and-select-evidence.md",
+    "rules/02-assign-lifecycle-ownership.md",
+    "rules/03-safe-environments-and-data.md",
+    "rules/04-review-evidence-and-maintain.md"
+  ]
+}

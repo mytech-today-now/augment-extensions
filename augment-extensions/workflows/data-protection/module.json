@@ -1,0 +1,64 @@
+{
+  "name": "data-protection-workflow",
+  "version": "1.0.0",
+  "displayName": "Data Protection Lifecycle Workflow",
+  "description": "Project-agnostic workflow for assigning data ownership, applying an approved classification scheme, mapping data flows, selecting and verifying safeguards, and escalating suspected data leaks.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 36110,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static workflow with augx link workflows/data-protection.",
+      "Read rules/00-index.md and the lifecycle rules that apply to the project.",
+      "Use the consuming organization's approved policies, owners, controls, and incident authorities."
+    ]
+  },
+  "tags": [
+    "data protection",
+    "data-protection-workflow",
+    "data lifecycle",
+    "data classification",
+    "data inventory",
+    "data flows",
+    "data minimization",
+    "privacy workflow",
+    "protection controls",
+    "control verification",
+    "suspected data leak",
+    "data breach coordination",
+    "AI data surfaces",
+    "workflow"
+  ],
+  "files": [
+    "examples/README.md",
+    "examples/data-protection-review-template.md",
+    "examples/synthetic-support-data-leak.md",
+    "module.json",
+    "README.md",
+    "rules/00-index.md",
+    "rules/01-ownership-and-classification.md",
+    "rules/02-purpose-minimization-and-flows.md",
+    "rules/03-control-selection-and-exceptions.md",
+    "rules/04-control-verification-and-review.md",
+    "rules/05-suspected-data-leaks.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/data-protection-review-template.md",
+    "examples/synthetic-support-data-leak.md",
+    "rules/00-index.md",
+    "rules/01-ownership-and-classification.md",
+    "rules/02-purpose-minimization-and-flows.md",
+    "rules/03-control-selection-and-exceptions.md",
+    "rules/04-control-verification-and-review.md",
+    "rules/05-suspected-data-leaks.md"
+  ]
+}

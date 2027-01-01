@@ -1,0 +1,68 @@
+{
+  "name": "interaction-design",
+  "version": "1.0.0",
+  "displayName": "Interaction Design Workflow",
+  "description": "Project-agnostic guidance for specifying user interaction states, transitions, feedback, accessibility, asynchronous behavior, and recovery.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 39638,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/interaction-design.",
+      "Read the workflow index and the rules that apply to the interaction being designed.",
+      "Supply product-specific decisions from the consuming project and verify behavior against its documented requirements."
+    ]
+  },
+  "tags": [
+    "interaction design",
+    "interaction specification",
+    "user interaction",
+    "interface states",
+    "state transitions",
+    "micro-interactions",
+    "feedback design",
+    "keyboard interaction",
+    "focus management",
+    "accessibility",
+    "async interaction",
+    "error recovery",
+    "ux workflow",
+    "workflows"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/interaction-specification-template.md",
+    "examples/profile-save-flow.md",
+    "examples/reversible-archive-flow.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-model-and-transitions.md",
+    "rules/02-states-and-patterns.md",
+    "rules/03-feedback-and-motion.md",
+    "rules/04-accessible-input-and-focus.md",
+    "rules/05-async-failure-and-recovery.md",
+    "rules/06-review-and-product-decisions.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/interaction-specification-template.md",
+    "examples/profile-save-flow.md",
+    "examples/reversible-archive-flow.md",
+    "rules/00-index.md",
+    "rules/01-model-and-transitions.md",
+    "rules/02-states-and-patterns.md",
+    "rules/03-feedback-and-motion.md",
+    "rules/04-accessible-input-and-focus.md",
+    "rules/05-async-failure-and-recovery.md",
+    "rules/06-review-and-product-decisions.md"
+  ]
+}

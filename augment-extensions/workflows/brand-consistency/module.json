@@ -1,0 +1,63 @@
+{
+  "name": "brand-consistency",
+  "version": "1.0.0",
+  "displayName": "Brand Consistency Workflow",
+  "description": "Project-agnostic workflow for finding and applying documented brand guidance, reviewing human and AI-created interfaces and content, and recording sources, owners, evidence, and unresolved decisions.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 33195,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/brand-consistency.",
+      "Read README.md and rules/00-index.md before applying the lifecycle guidance.",
+      "Follow the consuming project's current brand sources, owners, requirements, and approvals."
+    ]
+  },
+  "tags": [
+    "brand consistency workflow",
+    "brand-consistency",
+    "brand guideline review",
+    "brand voice workflow",
+    "visual identity review",
+    "AI-assisted brand review",
+    "human content review",
+    "brand governance",
+    "project-agnostic"
+  ],
+  "files": [
+    "examples/README.md",
+    "examples/ai-generation-review-checklist.md",
+    "examples/brand-review-record-example.md",
+    "examples/content-brief-template.md",
+    "module.json",
+    "README.md",
+    "rules/00-index.md",
+    "rules/01-authority-and-context.md",
+    "rules/02-voice-tone-and-content.md",
+    "rules/03-visual-identity.md",
+    "rules/04-ai-assisted-work.md",
+    "rules/05-review-and-records.md",
+    "rules/06-maintenance.md"
+  ],
+  "guiAssets": [
+    "examples/README.md",
+    "examples/ai-generation-review-checklist.md",
+    "examples/brand-review-record-example.md",
+    "examples/content-brief-template.md",
+    "README.md",
+    "rules/00-index.md",
+    "rules/01-authority-and-context.md",
+    "rules/02-voice-tone-and-content.md",
+    "rules/03-visual-identity.md",
+    "rules/04-ai-assisted-work.md",
+    "rules/05-review-and-records.md",
+    "rules/06-maintenance.md"
+  ]
+}

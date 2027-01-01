@@ -1132,8 +1132,7 @@
         "bd-xplat2-3",
         "bd-xplat2-4",
         "bd-xplat2-5",
-        "bd-xplat2-6",
-        "bd-xjmp"
+        "bd-xplat2-6"
       ],
       "relatedRules": [
         "module-development.md",
@@ -1197,9 +1196,7 @@
         "bd-xplat3-1",
         "bd-xplat3-2",
         "bd-xplat3-3",
-        "bd-xplat3-4",
-        "bd-teir",
-        "bd-kwq6"
+        "bd-xplat3-4"
       ],
       "relatedRules": [
         "module-development.md",
@@ -5173,7 +5170,7 @@
         "docs/marketing/names.txt",
         ".augment/coordination.json",
         ".beads/issues.jsonl",
-        "openspec/changes/archive/2026-12-31-add-data-protection-domain-rules/",
+        "openspec/changes/add-data-protection-domain-rules/",
         "openspec/specs/domain-rules/data-protection/spec.md",
         "openspec/specs/terminal-manager/spec.md"
       ],
@@ -5225,31 +5222,6 @@
         "openspec/specs/domain-rules/data-protection/spec.md",
         "openspec/specs/terminal-manager/spec.md",
         "scripts/verify-gui-package.cjs"
-      ],
-      "dependencies": []
-    },
-    "workflows/access-control-review": {
-      "path": "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/proposal.md",
-      "status": "archived",
-      "relatedTasks": [
-        "bd-qpks"
-      ],
-      "relatedRules": [
-        "AGENTS.md",
-        "module-development.md",
-        ".beads/README.md"
-      ],
-      "affectedFiles": [
-        "augment-extensions/workflows/access-control-review/**",
-        "cli/src/commands/__tests__/access-control-review-module.integration.test.ts",
-        "README.md",
-        "modules.md",
-        "cli/MODULES.md",
-        ".augment/coordination.json",
-        ".beads/issues.jsonl",
-        "openspec/changes/archive/**/add-access-control-review-workflow/**",
-        "openspec/specs/workflows/access-control-review/spec.md",
-        "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/**"
       ],
       "dependencies": []
     },
@@ -5333,6 +5305,150 @@
       ],
       "dependencies": []
     },
+    "coding-standards/owasp": {
+      "path": "openspec/changes/add-owasp-coding-standards/proposal.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-u29u"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/coding-standards/owasp/CHANGELOG.md",
+        "augment-extensions/coding-standards/owasp/README.md",
+        "augment-extensions/coding-standards/owasp/VERSION",
+        "augment-extensions/coding-standards/owasp/examples/README.md",
+        "augment-extensions/coding-standards/owasp/examples/secure-boundary-patterns.md",
+        "augment-extensions/coding-standards/owasp/metadata.json",
+        "augment-extensions/coding-standards/owasp/module.json",
+        "augment-extensions/coding-standards/owasp/rules/00-index.md",
+        "augment-extensions/coding-standards/owasp/rules/01-access-control.md",
+        "augment-extensions/coding-standards/owasp/rules/02-secure-configuration.md",
+        "augment-extensions/coding-standards/owasp/rules/03-software-supply-chain.md",
+        "augment-extensions/coding-standards/owasp/rules/04-cryptography-and-secrets.md",
+        "augment-extensions/coding-standards/owasp/rules/05-injection-and-output.md",
+        "augment-extensions/coding-standards/owasp/rules/06-secure-design.md",
+        "augment-extensions/coding-standards/owasp/rules/07-authentication-and-sessions.md",
+        "augment-extensions/coding-standards/owasp/rules/08-integrity.md",
+        "augment-extensions/coding-standards/owasp/rules/09-security-logging-and-alerting.md",
+        "augment-extensions/coding-standards/owasp/rules/10-exceptional-conditions.md",
+        "augment-extensions/coding-standards/owasp/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/fixtures/owasp-asvs-5.0.0-identifiers.json",
+        "cli/src/commands/__tests__/owasp-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/add-owasp-coding-standards/.openspec.yaml",
+        "openspec/changes/add-owasp-coding-standards/design.md",
+        "openspec/changes/add-owasp-coding-standards/proposal.md",
+        "openspec/changes/add-owasp-coding-standards/specs/coding-standards/owasp/spec.md",
+        "openspec/changes/add-owasp-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "workflows/access-control-review": {
+      "path": "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-qpks"
+      ],
+      "relatedRules": [
+        "AGENTS.md",
+        "module-development.md",
+        ".beads/README.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/access-control-review/**",
+        "cli/src/commands/__tests__/access-control-review-module.integration.test.ts",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/archive/**/add-access-control-review-workflow/**",
+        "openspec/specs/workflows/access-control-review/spec.md",
+        "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/**"
+      ],
+      "dependencies": []
+    },
+    "examples/owasp-vulnerable-fixed": {
+      "path": "openspec/changes/archive/2026-12-31-add-owasp-vulnerable-fixed-examples/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-o5zd"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/utils/module-system.ts",
+        "cli/src/commands/__tests__/owasp-vulnerable-fixed-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/examples/owasp-vulnerable-fixed/CHANGELOG.md",
+        "augment-extensions/examples/owasp-vulnerable-fixed/README.md",
+        "augment-extensions/examples/owasp-vulnerable-fixed/VERSION",
+        "augment-extensions/examples/owasp-vulnerable-fixed/examples/README.md",
+        "augment-extensions/examples/owasp-vulnerable-fixed/examples/broken-object-level-access.md",
+        "augment-extensions/examples/owasp-vulnerable-fixed/examples/command-injection.md",
+        "augment-extensions/examples/owasp-vulnerable-fixed/examples/cross-site-scripting.md",
+        "augment-extensions/examples/owasp-vulnerable-fixed/examples/sql-injection.md",
+        "augment-extensions/examples/owasp-vulnerable-fixed/metadata.json",
+        "augment-extensions/examples/owasp-vulnerable-fixed/module.json",
+        "augment-extensions/examples/owasp-vulnerable-fixed/sources.md",
+        "openspec/changes/archive/2026-12-31-add-owasp-vulnerable-fixed-examples/.openspec.yaml",
+        "openspec/changes/archive/2026-12-31-add-owasp-vulnerable-fixed-examples/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-owasp-vulnerable-fixed-examples/specs/examples/owasp-vulnerable-fixed/spec.md",
+        "openspec/changes/archive/2026-12-31-add-owasp-vulnerable-fixed-examples/design.md",
+        "openspec/changes/archive/2026-12-31-add-owasp-vulnerable-fixed-examples/tasks.md",
+        "openspec/specs/examples/owasp-vulnerable-fixed/spec.md"
+      ],
+      "dependencies": []
+    },
+    "add-data-protection-workflow": {
+      "path": "openspec\\changes\\add-data-protection-workflow\\proposal.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-v5um"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/data-protection/",
+        "cli/src/commands/__tests__/data-protection-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/workflows/data-protection/spec.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "docs/marketing/names.txt",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
+    },
     "workflows/ui-design-review": {
       "path": "openspec/changes/archive/2026-12-31-add-ui-design-review-workflow/proposal.md",
       "status": "archived",
@@ -5357,6 +5473,136 @@
         ".beads/issues.jsonl",
         "openspec/changes/archive/2026-12-31-add-ui-design-review-workflow/**",
         "openspec/specs/workflows/ui-design-review/spec.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/information-architecture": {
+      "path": "openspec/specs/workflows/information-architecture/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-49q2"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/information-architecture/**",
+        "cli/src/commands/__tests__/information-architecture-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".gitattributes",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/specs/workflows/information-architecture/spec.md",
+        "openspec/changes/archive/2026-12-31-add-information-architecture-workflow/**"
+      ],
+      "dependencies": []
+    },
+    "workflows/design-system": {
+      "path": "openspec/changes/add-design-system-workflow/proposal.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-kwd4"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/design-system-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/workflows/design-system/README.md",
+        "augment-extensions/workflows/design-system/module.json",
+        "augment-extensions/workflows/design-system/rules/00-index.md",
+        "augment-extensions/workflows/design-system/rules/01-authority-and-tokens.md",
+        "augment-extensions/workflows/design-system/rules/02-components-and-patterns.md",
+        "augment-extensions/workflows/design-system/rules/03-accessibility-and-content.md",
+        "augment-extensions/workflows/design-system/rules/04-governance-and-change.md",
+        "augment-extensions/workflows/design-system/rules/05-agent-guidance.md",
+        "augment-extensions/workflows/design-system/examples/README.md",
+        "augment-extensions/workflows/design-system/examples/design-system-change-proposal.md",
+        "augment-extensions/workflows/design-system/examples/token-deprecation-migration.md",
+        "openspec/changes/add-design-system-workflow/**",
+        "openspec/specs/workflows/design-system/spec.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/interaction-design": {
+      "path": "openspec/changes/add-interaction-design-workflow/proposal.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-5wl7"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "cli/src/commands/__tests__/interaction-design-workflow-module.integration.test.ts",
+        "augment-extensions/workflows/interaction-design/README.md",
+        "augment-extensions/workflows/interaction-design/module.json",
+        "augment-extensions/workflows/interaction-design/rules/00-index.md",
+        "augment-extensions/workflows/interaction-design/rules/01-model-and-transitions.md",
+        "augment-extensions/workflows/interaction-design/rules/02-states-and-patterns.md",
+        "augment-extensions/workflows/interaction-design/rules/03-feedback-and-motion.md",
+        "augment-extensions/workflows/interaction-design/rules/04-accessible-input-and-focus.md",
+        "augment-extensions/workflows/interaction-design/rules/05-async-failure-and-recovery.md",
+        "augment-extensions/workflows/interaction-design/rules/06-review-and-product-decisions.md",
+        "augment-extensions/workflows/interaction-design/examples/README.md",
+        "augment-extensions/workflows/interaction-design/examples/interaction-specification-template.md",
+        "augment-extensions/workflows/interaction-design/examples/profile-save-flow.md",
+        "augment-extensions/workflows/interaction-design/examples/reversible-archive-flow.md",
+        "openspec/changes/add-interaction-design-workflow/proposal.md",
+        "openspec/changes/add-interaction-design-workflow/design.md",
+        "openspec/changes/add-interaction-design-workflow/tasks.md",
+        "openspec/changes/add-interaction-design-workflow/specs/workflows/interaction-design/spec.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/component-design": {
+      "path": "openspec/changes/archive/2026-12-31-add-component-design-workflow/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-20ey"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/component-design/**",
+        "cli/src/commands/__tests__/component-design-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/archive/2026-12-31-add-component-design-workflow/**",
+        "openspec/specs/workflows/component-design/spec.md"
       ],
       "dependencies": []
     },
@@ -5386,11 +5632,11 @@
       ],
       "dependencies": []
     },
-    "workflows/information-architecture": {
-      "path": "openspec/specs/workflows/information-architecture/spec.md",
-      "status": "active",
+    "workflows/test-strategy": {
+      "path": "openspec/changes/archive/2026-12-31-add-test-strategy-workflow/proposal.md",
+      "status": "archived",
       "relatedTasks": [
-        "bd-49q2"
+        "bd-lzxn"
       ],
       "relatedRules": [
         "module-development.md",
@@ -5399,17 +5645,232 @@
         "coordination-system.md"
       ],
       "affectedFiles": [
-        "augment-extensions/workflows/information-architecture/**",
-        "cli/src/commands/__tests__/information-architecture-workflow-module.integration.test.ts",
-        "scripts/verify-gui-package.cjs",
+        "augment-extensions/workflows/test-strategy/examples/fictional-reservation-flow.md",
+        "augment-extensions/workflows/test-strategy/examples/README.md",
+        "augment-extensions/workflows/test-strategy/module.json",
+        "augment-extensions/workflows/test-strategy/README.md",
+        "augment-extensions/workflows/test-strategy/rules/00-index.md",
+        "augment-extensions/workflows/test-strategy/rules/01-plan-and-select-evidence.md",
+        "augment-extensions/workflows/test-strategy/rules/02-assign-lifecycle-ownership.md",
+        "augment-extensions/workflows/test-strategy/rules/03-safe-environments-and-data.md",
+        "augment-extensions/workflows/test-strategy/rules/04-review-evidence-and-maintain.md",
+        "cli/src/commands/__tests__/test-strategy-workflow-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-31-add-test-strategy-workflow/.openspec.yaml",
+        "openspec/changes/archive/2026-12-31-add-test-strategy-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-test-strategy-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-test-strategy-workflow/tasks.md",
+        "openspec/changes/archive/2026-12-31-add-test-strategy-workflow/specs/workflows/test-strategy/spec.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
         "README.md",
         "modules.md",
         "cli/MODULES.md",
-        ".gitattributes",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/workflows/test-strategy/spec.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/brand-consistency": {
+      "path": "openspec/changes/add-brand-consistency-workflow/proposal.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-am9n"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
         ".augment/coordination.json",
         ".beads/issues.jsonl",
-        "openspec/specs/workflows/information-architecture/spec.md",
-        "openspec/changes/archive/2026-12-31-add-information-architecture-workflow/**"
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/workflows/brand-consistency/README.md",
+        "augment-extensions/workflows/brand-consistency/examples/README.md",
+        "augment-extensions/workflows/brand-consistency/examples/ai-generation-review-checklist.md",
+        "augment-extensions/workflows/brand-consistency/examples/brand-review-record-example.md",
+        "augment-extensions/workflows/brand-consistency/examples/content-brief-template.md",
+        "augment-extensions/workflows/brand-consistency/module.json",
+        "augment-extensions/workflows/brand-consistency/rules/00-index.md",
+        "augment-extensions/workflows/brand-consistency/rules/01-authority-and-context.md",
+        "augment-extensions/workflows/brand-consistency/rules/02-voice-tone-and-content.md",
+        "augment-extensions/workflows/brand-consistency/rules/03-visual-identity.md",
+        "augment-extensions/workflows/brand-consistency/rules/04-ai-assisted-work.md",
+        "augment-extensions/workflows/brand-consistency/rules/05-review-and-records.md",
+        "augment-extensions/workflows/brand-consistency/rules/06-maintenance.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/brand-consistency-workflow-module.integration.test.ts",
+        "docs/marketing/names.txt",
+        "modules.md",
+        "openspec/changes/add-brand-consistency-workflow/design.md",
+        "openspec/changes/add-brand-consistency-workflow/proposal.md",
+        "openspec/changes/add-brand-consistency-workflow/specs/workflows/brand-consistency/spec.md",
+        "openspec/changes/add-brand-consistency-workflow/tasks.md",
+        "openspec/specs/workflows/brand-consistency/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "workflows/test-generation": {
+      "path": "openspec/changes/archive/2026-12-31-add-test-generation-workflow/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-up93"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/workflows/test-generation/README.md",
+        "augment-extensions/workflows/test-generation/examples/README.md",
+        "augment-extensions/workflows/test-generation/examples/fictional-text-normalization-plan.md",
+        "augment-extensions/workflows/test-generation/module.json",
+        "augment-extensions/workflows/test-generation/rules/00-index.md",
+        "augment-extensions/workflows/test-generation/rules/01-scope-and-coverage-goals.md",
+        "augment-extensions/workflows/test-generation/rules/02-unit-tests.md",
+        "augment-extensions/workflows/test-generation/rules/03-integration-tests.md",
+        "augment-extensions/workflows/test-generation/rules/04-property-based-tests.md",
+        "augment-extensions/workflows/test-generation/rules/05-test-data-and-isolation.md",
+        "augment-extensions/workflows/test-generation/rules/06-review-and-report.md",
+        "cli/src/commands/__tests__/test-generation-workflow-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-31-add-test-generation-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-test-generation-workflow/specs/workflows/test-generation/spec.md",
+        "openspec/changes/archive/2026-12-31-add-test-generation-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-test-generation-workflow/tasks.md",
+        "openspec/specs/workflows/test-generation/spec.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/flaky-test": {
+      "path": "openspec/changes/archive/2026-12-31-add-flaky-test-workflow/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-mhfg"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/workflows/flaky-test/README.md",
+        "augment-extensions/workflows/flaky-test/module.json",
+        "augment-extensions/workflows/flaky-test/examples/README.md",
+        "augment-extensions/workflows/flaky-test/examples/fictional-flaky-test-incident.md",
+        "augment-extensions/workflows/flaky-test/rules/00-index.md",
+        "augment-extensions/workflows/flaky-test/rules/01-confirm-and-classify.md",
+        "augment-extensions/workflows/flaky-test/rules/02-capture-and-investigate.md",
+        "augment-extensions/workflows/flaky-test/rules/03-bound-quarantine.md",
+        "augment-extensions/workflows/flaky-test/rules/04-fix-and-close.md",
+        "cli/src/commands/__tests__/flaky-test-workflow-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-31-add-flaky-test-workflow/.openspec.yaml",
+        "openspec/changes/archive/2026-12-31-add-flaky-test-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-flaky-test-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-flaky-test-workflow/tasks.md",
+        "openspec/changes/archive/2026-12-31-add-flaky-test-workflow/specs/workflows/flaky-test/spec.md",
+        "openspec/specs/workflows/flaky-test/spec.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/design-debt": {
+      "path": "openspec/changes/add-design-debt-workflow/proposal.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-4h2n"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/design-debt-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/changes/add-design-debt-workflow/**",
+        "openspec/changes/archive/2027-01-01-add-design-debt-workflow/**",
+        "openspec/specs/workflows/design-debt/spec.md",
+        "augment-extensions/workflows/design-debt/README.md",
+        "augment-extensions/workflows/design-debt/module.json",
+        "augment-extensions/workflows/design-debt/examples/README.md",
+        "augment-extensions/workflows/design-debt/examples/design-debt-record-template.md",
+        "augment-extensions/workflows/design-debt/examples/fictional-platform-variation.md",
+        "augment-extensions/workflows/design-debt/examples/fictional-save-action-finding.md",
+        "augment-extensions/workflows/design-debt/rules/00-index.md",
+        "augment-extensions/workflows/design-debt/rules/01-define-scope-and-find-debt.md",
+        "augment-extensions/workflows/design-debt/rules/02-record-findings.md",
+        "augment-extensions/workflows/design-debt/rules/03-classify-and-assess.md",
+        "augment-extensions/workflows/design-debt/rules/04-prioritize-and-decide.md",
+        "augment-extensions/workflows/design-debt/rules/05-plan-and-deliver-remediation.md",
+        "augment-extensions/workflows/design-debt/rules/06-verify-close-and-prevent.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/e2e-orchestration": {
+      "path": "openspec/changes/archive/2026-12-31-add-e2e-orchestration-workflow/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-snxi"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/e2e-orchestration-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/workflows/e2e-orchestration/README.md",
+        "augment-extensions/workflows/e2e-orchestration/examples/README.md",
+        "augment-extensions/workflows/e2e-orchestration/examples/fictional-api-reservation-flow.md",
+        "augment-extensions/workflows/e2e-orchestration/examples/fictional-browser-checkout-flow.md",
+        "augment-extensions/workflows/e2e-orchestration/examples/fictional-flaky-test-triage.md",
+        "augment-extensions/workflows/e2e-orchestration/examples/test-plan-template.md",
+        "augment-extensions/workflows/e2e-orchestration/module.json",
+        "augment-extensions/workflows/e2e-orchestration/rules/00-index.md",
+        "augment-extensions/workflows/e2e-orchestration/rules/01-plan-by-journey-and-risk.md",
+        "augment-extensions/workflows/e2e-orchestration/rules/02-browser-flows.md",
+        "augment-extensions/workflows/e2e-orchestration/rules/03-api-flows.md",
+        "augment-extensions/workflows/e2e-orchestration/rules/04-data-and-environments.md",
+        "augment-extensions/workflows/e2e-orchestration/rules/05-reliability-and-flake-control.md",
+        "augment-extensions/workflows/e2e-orchestration/rules/06-maintenance-and-ci.md",
+        "openspec/changes/archive/2026-12-31-add-e2e-orchestration-workflow/.openspec.yaml",
+        "openspec/changes/archive/2026-12-31-add-e2e-orchestration-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-e2e-orchestration-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-e2e-orchestration-workflow/tasks.md",
+        "openspec/changes/archive/2026-12-31-add-e2e-orchestration-workflow/specs/workflows/e2e-orchestration/spec.md",
+        "openspec/specs/workflows/e2e-orchestration/spec.md"
       ],
       "dependencies": []
     },
@@ -5499,6 +5960,45 @@
     }
   },
   "tasks": {
+    "bd-4o05": {
+      "title": "Implement design-critique workflow module and Augx integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/design-critique"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/workflows/design-critique/README.md",
+        "augment-extensions/workflows/design-critique/examples/README.md",
+        "augment-extensions/workflows/design-critique/examples/design-critique-record-template.md",
+        "augment-extensions/workflows/design-critique/examples/fictional-account-setup-critique.md",
+        "augment-extensions/workflows/design-critique/module.json",
+        "augment-extensions/workflows/design-critique/rules/00-index.md",
+        "augment-extensions/workflows/design-critique/rules/01-purpose-and-scope.md",
+        "augment-extensions/workflows/design-critique/rules/02-prepare-participants-and-evidence.md",
+        "augment-extensions/workflows/design-critique/rules/03-facilitate-the-session.md",
+        "augment-extensions/workflows/design-critique/rules/04-record-actionable-findings.md",
+        "augment-extensions/workflows/design-critique/rules/05-synthesize-decide-and-follow-up.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/design-critique-workflow-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-31-add-design-critique-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-design-critique-workflow/specs/workflows/design-critique/spec.md",
+        "openspec/changes/archive/2026-12-31-add-design-critique-workflow/tasks.md",
+        "openspec/specs/workflows/design-critique/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
     "bd-6rmx": {
       "title": "Add canonical Beads workflow module and generic GUI integration proof",
       "status": "closed",
@@ -18657,6 +19157,136 @@
       "outputFiles": [],
       "dependencies": []
     },
+    "bd-fp1h": {
+      "title": "Create OWASP coding standards implementation prompt",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        "ai-prompts/coding-standards-owasp.md",
+        ".augment/coordination.json"
+      ],
+      "dependencies": []
+    },
+    "bd-4en2": {
+      "title": "Implement coding-standards/access-control module",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "coding-standards/access-control"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/coding-standards/access-control/CHANGELOG.md",
+        "augment-extensions/coding-standards/access-control/README.md",
+        "augment-extensions/coding-standards/access-control/VERSION",
+        "augment-extensions/coding-standards/access-control/examples/README.md",
+        "augment-extensions/coding-standards/access-control/examples/authorization-code-review-checklist.md",
+        "augment-extensions/coding-standards/access-control/examples/policy-test-matrix.md",
+        "augment-extensions/coding-standards/access-control/examples/resource-access-review.md",
+        "augment-extensions/coding-standards/access-control/metadata.json",
+        "augment-extensions/coding-standards/access-control/module.json",
+        "augment-extensions/coding-standards/access-control/rules/00-index.md",
+        "augment-extensions/coding-standards/access-control/rules/01-authorization-foundations.md",
+        "augment-extensions/coding-standards/access-control/rules/02-rbac.md",
+        "augment-extensions/coding-standards/access-control/rules/03-abac.md",
+        "augment-extensions/coding-standards/access-control/rules/04-rebac.md",
+        "augment-extensions/coding-standards/access-control/rules/05-policy-as-code.md",
+        "augment-extensions/coding-standards/access-control/rules/06-object-and-tenant-authorization.md",
+        "augment-extensions/coding-standards/access-control/rules/07-privileged-actions.md",
+        "augment-extensions/coding-standards/access-control/rules/08-caching-revocation-and-operations.md",
+        "augment-extensions/coding-standards/access-control/rules/09-review-and-testing.md",
+        "augment-extensions/coding-standards/access-control/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/access-control-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/.openspec.yaml",
+        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/design.md",
+        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/specs/coding-standards/access-control/spec.md",
+        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/coding-standards/access-control/spec.md"
+      ],
+      "dependencies": []
+    },
+    "bd-2ls3": {
+      "title": "Add domain-rules/access-control module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": [],
+      "lastUpdated": "2026-12-31T20:52:48.452Z"
+    },
+    "bd-v5um": {
+      "title": "Add data protection workflow module",
+      "status": "in_progress",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-u29u": {
+      "title": "Implement coding-standards/owasp module",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "coding-standards/owasp"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/coding-standards/owasp/CHANGELOG.md",
+        "augment-extensions/coding-standards/owasp/README.md",
+        "augment-extensions/coding-standards/owasp/VERSION",
+        "augment-extensions/coding-standards/owasp/examples/README.md",
+        "augment-extensions/coding-standards/owasp/examples/secure-boundary-patterns.md",
+        "augment-extensions/coding-standards/owasp/metadata.json",
+        "augment-extensions/coding-standards/owasp/module.json",
+        "augment-extensions/coding-standards/owasp/rules/00-index.md",
+        "augment-extensions/coding-standards/owasp/rules/01-access-control.md",
+        "augment-extensions/coding-standards/owasp/rules/02-secure-configuration.md",
+        "augment-extensions/coding-standards/owasp/rules/03-software-supply-chain.md",
+        "augment-extensions/coding-standards/owasp/rules/04-cryptography-and-secrets.md",
+        "augment-extensions/coding-standards/owasp/rules/05-injection-and-output.md",
+        "augment-extensions/coding-standards/owasp/rules/06-secure-design.md",
+        "augment-extensions/coding-standards/owasp/rules/07-authentication-and-sessions.md",
+        "augment-extensions/coding-standards/owasp/rules/08-integrity.md",
+        "augment-extensions/coding-standards/owasp/rules/09-security-logging-and-alerting.md",
+        "augment-extensions/coding-standards/owasp/rules/10-exceptional-conditions.md",
+        "augment-extensions/coding-standards/owasp/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/fixtures/owasp-asvs-5.0.0-identifiers.json",
+        "cli/src/commands/__tests__/owasp-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/add-owasp-coding-standards/.openspec.yaml",
+        "openspec/changes/add-owasp-coding-standards/design.md",
+        "openspec/changes/add-owasp-coding-standards/proposal.md",
+        "openspec/changes/add-owasp-coding-standards/specs/coding-standards/owasp/spec.md",
+        "openspec/changes/add-owasp-coding-standards/tasks.md",
+        "openspec/specs/coding-standards/README.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
     "bd-qpks": {
       "title": "Add access control review workflow module",
       "status": "closed",
@@ -18690,6 +19320,56 @@
         "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/tasks.md",
         "openspec/changes/archive/2026-12-31-add-access-control-review-workflow/specs/workflows/access-control-review/spec.md",
         "openspec/specs/workflows/access-control-review/spec.md"
+      ],
+      "dependencies": []
+    },
+    "bd-houc": {
+      "title": "Add domain-rules/owasp-asvs module",
+      "status": "in_progress",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-o5zd": {
+      "title": "Implement examples/owasp-vulnerable-fixed module",
+      "status": "closed",
+      "relatedSpecs": [
+        "examples/owasp-vulnerable-fixed"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/utils/module-system.ts",
+        "cli/src/commands/__tests__/owasp-vulnerable-fixed-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/examples/owasp-vulnerable-fixed/CHANGELOG.md",
+        "augment-extensions/examples/owasp-vulnerable-fixed/README.md",
+        "augment-extensions/examples/owasp-vulnerable-fixed/VERSION",
+        "augment-extensions/examples/owasp-vulnerable-fixed/examples/README.md",
+        "augment-extensions/examples/owasp-vulnerable-fixed/examples/broken-object-level-access.md",
+        "augment-extensions/examples/owasp-vulnerable-fixed/examples/command-injection.md",
+        "augment-extensions/examples/owasp-vulnerable-fixed/examples/cross-site-scripting.md",
+        "augment-extensions/examples/owasp-vulnerable-fixed/examples/sql-injection.md",
+        "augment-extensions/examples/owasp-vulnerable-fixed/metadata.json",
+        "augment-extensions/examples/owasp-vulnerable-fixed/module.json",
+        "augment-extensions/examples/owasp-vulnerable-fixed/sources.md",
+        "openspec/changes/archive/2026-12-31-add-owasp-vulnerable-fixed-examples/.openspec.yaml",
+        "openspec/changes/archive/2026-12-31-add-owasp-vulnerable-fixed-examples/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-owasp-vulnerable-fixed-examples/specs/examples/owasp-vulnerable-fixed/spec.md",
+        "openspec/changes/archive/2026-12-31-add-owasp-vulnerable-fixed-examples/design.md",
+        "openspec/changes/archive/2026-12-31-add-owasp-vulnerable-fixed-examples/tasks.md",
+        "openspec/specs/examples/owasp-vulnerable-fixed/spec.md"
       ],
       "dependencies": []
     },
@@ -18750,56 +19430,6 @@
       "dependencies": [],
       "lastUpdated": "2026-12-31T19:18:44.497Z"
     },
-    "bd-4en2": {
-      "title": "Implement coding-standards/access-control module",
-      "status": "in_progress",
-      "relatedSpecs": [
-        "coding-standards/access-control"
-      ],
-      "relatedRules": [
-        "module-development.md",
-        "character-count-management.md",
-        "no-em-dash.md",
-        "coordination-system.md"
-      ],
-      "outputFiles": [
-        ".augment/coordination.json",
-        ".beads/issues.jsonl",
-        "README.md",
-        "augment-extensions/coding-standards/access-control/CHANGELOG.md",
-        "augment-extensions/coding-standards/access-control/README.md",
-        "augment-extensions/coding-standards/access-control/VERSION",
-        "augment-extensions/coding-standards/access-control/examples/README.md",
-        "augment-extensions/coding-standards/access-control/examples/authorization-code-review-checklist.md",
-        "augment-extensions/coding-standards/access-control/examples/policy-test-matrix.md",
-        "augment-extensions/coding-standards/access-control/examples/resource-access-review.md",
-        "augment-extensions/coding-standards/access-control/metadata.json",
-        "augment-extensions/coding-standards/access-control/module.json",
-        "augment-extensions/coding-standards/access-control/rules/00-index.md",
-        "augment-extensions/coding-standards/access-control/rules/01-authorization-foundations.md",
-        "augment-extensions/coding-standards/access-control/rules/02-rbac.md",
-        "augment-extensions/coding-standards/access-control/rules/03-abac.md",
-        "augment-extensions/coding-standards/access-control/rules/04-rebac.md",
-        "augment-extensions/coding-standards/access-control/rules/05-policy-as-code.md",
-        "augment-extensions/coding-standards/access-control/rules/06-object-and-tenant-authorization.md",
-        "augment-extensions/coding-standards/access-control/rules/07-privileged-actions.md",
-        "augment-extensions/coding-standards/access-control/rules/08-caching-revocation-and-operations.md",
-        "augment-extensions/coding-standards/access-control/rules/09-review-and-testing.md",
-        "augment-extensions/coding-standards/access-control/sources.md",
-        "cli/MODULES.md",
-        "cli/src/commands/__tests__/access-control-module.integration.test.ts",
-        "modules.md",
-        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/.openspec.yaml",
-        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/design.md",
-        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/proposal.md",
-        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/specs/coding-standards/access-control/spec.md",
-        "openspec/changes/archive/2026-12-31-add-access-control-coding-standards/tasks.md",
-        "openspec/specs/coding-standards/README.md",
-        "scripts/verify-gui-package.cjs",
-        "openspec/specs/coding-standards/access-control/spec.md"
-      ],
-      "dependencies": []
-    },
     "bd-28re": {
       "title": "Create interaction-design workflow implementation prompt",
       "status": "closed",
@@ -18815,58 +19445,6 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
-    },
-    "bd-2ls3": {
-      "title": "Add domain-rules/access-control module",
-      "status": "closed",
-      "relatedSpecs": [
-        "add-domain-rules-access-control"
-      ],
-      "relatedRules": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ],
-      "outputFiles": [
-        ".gitattributes",
-        ".augment/coordination.json",
-        ".beads/issues.jsonl",
-        "README.md",
-        "augment-extensions/domain-rules/access-control/CHANGELOG.md",
-        "augment-extensions/domain-rules/access-control/README.md",
-        "augment-extensions/domain-rules/access-control/VERSION",
-        "augment-extensions/domain-rules/access-control/examples/README.md",
-        "augment-extensions/domain-rules/access-control/examples/authorization-test-matrix.md",
-        "augment-extensions/domain-rules/access-control/examples/policy-decision-table.md",
-        "augment-extensions/domain-rules/access-control/examples/threat-model-tenant-notes.md",
-        "augment-extensions/domain-rules/access-control/metadata.json",
-        "augment-extensions/domain-rules/access-control/module.json",
-        "augment-extensions/domain-rules/access-control/rules/01-authorization-foundations-and-policy-design.md",
-        "augment-extensions/domain-rules/access-control/rules/02-authorization-threat-modeling.md",
-        "augment-extensions/domain-rules/access-control/rules/03-zero-trust-access-patterns.md",
-        "augment-extensions/domain-rules/access-control/rules/04-session-lifecycle-and-context-binding.md",
-        "augment-extensions/domain-rules/access-control/rules/05-token-security-and-binding.md",
-        "augment-extensions/domain-rules/access-control/rules/06-enforcement-testing-and-operations.md",
-        "augment-extensions/domain-rules/access-control/sources.md",
-        "cli/MODULES.md",
-        "cli/src/commands/__tests__/domain-rules-access-control.integration.test.ts",
-        "cli/src/utils/extensions-config.ts",
-        "cli/src/utils/__tests__/extensions-config.test.ts",
-        "modules.md",
-        "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/.openspec.yaml",
-        "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/README.md",
-        "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/design.md",
-        "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/proposal.md",
-        "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/specs/domain-rules/access-control/spec.md",
-        "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/specs/terminal-manager/spec.md",
-        "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/tasks.md",
-        "openspec/specs/domain-rules/access-control/spec.md",
-        "openspec/specs/terminal-manager/spec.md",
-        "scripts/verify-gui-package.cjs"
-      ],
-      "dependencies": [],
-      "lastUpdated": "2026-12-31T20:52:57.484Z"
     },
     "bd-zrvt": {
       "title": "Add Responsive Design workflow module",
@@ -18936,12 +19514,10 @@
       ],
       "dependencies": []
     },
-    "bd-n3n4": {
-      "title": "Implement accessibility-design workflow module and Augx integration",
-      "status": "closed",
-      "relatedSpecs": [
-        "workflows/accessibility-design"
-      ],
+    "bd-d6ja": {
+      "title": "Implement visual design workflow module",
+      "status": "in_progress",
+      "relatedSpecs": [],
       "relatedRules": [
         "module-development.md",
         "character-count-management.md",
@@ -18949,31 +19525,24 @@
         "coordination-system.md"
       ],
       "outputFiles": [
-        "augment-extensions/workflows/accessibility-design/README.md",
-        "augment-extensions/workflows/accessibility-design/module.json",
-        "augment-extensions/workflows/accessibility-design/rules/00-index.md",
-        "augment-extensions/workflows/accessibility-design/rules/01-project-scope-and-people.md",
-        "augment-extensions/workflows/accessibility-design/rules/02-requirements-and-acceptance.md",
-        "augment-extensions/workflows/accessibility-design/rules/03-design-decisions.md",
-        "augment-extensions/workflows/accessibility-design/rules/04-specification-and-handoff.md",
-        "augment-extensions/workflows/accessibility-design/rules/05-review-evidence-and-follow-up.md",
-        "augment-extensions/workflows/accessibility-design/examples/README.md",
-        "augment-extensions/workflows/accessibility-design/examples/accessibility-design-record-template.md",
-        "augment-extensions/workflows/accessibility-design/examples/fictional-appointment-flow.md",
-        "cli/src/commands/__tests__/accessibility-design-workflow-module.integration.test.ts",
-        "scripts/verify-gui-package.cjs",
+        "augment-extensions/workflows/visual-design/README.md",
+        "augment-extensions/workflows/visual-design/examples/apply-principles.md",
+        "augment-extensions/workflows/visual-design/examples/design-review-report.md",
+        "augment-extensions/workflows/visual-design/module.json",
+        "augment-extensions/workflows/visual-design/rules/00-index.md",
+        "augment-extensions/workflows/visual-design/rules/01-context-and-evidence.md",
+        "augment-extensions/workflows/visual-design/rules/02-apply-visual-principles.md",
+        "augment-extensions/workflows/visual-design/rules/03-review-designs.md",
+        "augment-extensions/workflows/visual-design/rules/04-reporting-and-limitations.md",
+        "cli/src/commands/__tests__/visual-design-workflow-module.integration.test.ts",
         "README.md",
         "modules.md",
         "cli/MODULES.md",
-        ".augment/coordination.json",
+        "scripts/verify-gui-package.cjs",
         ".beads/issues.jsonl",
-        "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/proposal.md",
-        "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/design.md",
-        "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/tasks.md",
-        "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/specs/workflows/accessibility-design/spec.md",
-        "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/.openspec.yaml",
-        "openspec/specs/workflows/accessibility-design/spec.md"
-      ]
+        ".augment/coordination.json"
+      ],
+      "dependencies": []
     },
     "bd-49q2": {
       "title": "Add information architecture workflow module",
@@ -19019,11 +19588,48 @@
       ],
       "dependencies": []
     },
-    "bd-4o05": {
-      "title": "Implement design-critique workflow module and Augx integration",
-      "status": "closed",
+    "bd-kwd4": {
+      "title": "Add design system workflow module",
+      "status": "in_progress",
       "relatedSpecs": [
-        "workflows/design-critique"
+        "workflows/design-system"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/design-system-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/workflows/design-system/README.md",
+        "augment-extensions/workflows/design-system/module.json",
+        "augment-extensions/workflows/design-system/rules/00-index.md",
+        "augment-extensions/workflows/design-system/rules/01-authority-and-tokens.md",
+        "augment-extensions/workflows/design-system/rules/02-components-and-patterns.md",
+        "augment-extensions/workflows/design-system/rules/03-accessibility-and-content.md",
+        "augment-extensions/workflows/design-system/rules/04-governance-and-change.md",
+        "augment-extensions/workflows/design-system/rules/05-agent-guidance.md",
+        "augment-extensions/workflows/design-system/examples/README.md",
+        "augment-extensions/workflows/design-system/examples/design-system-change-proposal.md",
+        "augment-extensions/workflows/design-system/examples/token-deprecation-migration.md",
+        "openspec/changes/add-design-system-workflow/**",
+        "openspec/specs/workflows/design-system/spec.md"
+      ],
+      "dependencies": []
+    },
+    "bd-5wl7": {
+      "title": "Implement interaction-design workflow module and GUI integration",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "workflows/interaction-design"
       ],
       "relatedRules": [
         "module-development.md",
@@ -19035,28 +19641,322 @@
         ".augment/coordination.json",
         ".beads/issues.jsonl",
         "README.md",
-        "augment-extensions/workflows/design-critique/README.md",
-        "augment-extensions/workflows/design-critique/examples/README.md",
-        "augment-extensions/workflows/design-critique/examples/design-critique-record-template.md",
-        "augment-extensions/workflows/design-critique/examples/fictional-account-setup-critique.md",
-        "augment-extensions/workflows/design-critique/module.json",
-        "augment-extensions/workflows/design-critique/rules/00-index.md",
-        "augment-extensions/workflows/design-critique/rules/01-purpose-and-scope.md",
-        "augment-extensions/workflows/design-critique/rules/02-prepare-participants-and-evidence.md",
-        "augment-extensions/workflows/design-critique/rules/03-facilitate-the-session.md",
-        "augment-extensions/workflows/design-critique/rules/04-record-actionable-findings.md",
-        "augment-extensions/workflows/design-critique/rules/05-synthesize-decide-and-follow-up.md",
-        "cli/MODULES.md",
-        "cli/src/commands/__tests__/design-critique-workflow-module.integration.test.ts",
         "modules.md",
-        "openspec/changes/archive/2026-12-31-add-design-critique-workflow/design.md",
-        "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
-        "openspec/changes/archive/2026-12-31-add-design-critique-workflow/specs/workflows/design-critique/spec.md",
-        "openspec/changes/archive/2026-12-31-add-design-critique-workflow/tasks.md",
-        "openspec/specs/workflows/design-critique/spec.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "cli/src/commands/__tests__/interaction-design-workflow-module.integration.test.ts",
+        "augment-extensions/workflows/interaction-design/README.md",
+        "augment-extensions/workflows/interaction-design/module.json",
+        "augment-extensions/workflows/interaction-design/rules/00-index.md",
+        "augment-extensions/workflows/interaction-design/rules/01-model-and-transitions.md",
+        "augment-extensions/workflows/interaction-design/rules/02-states-and-patterns.md",
+        "augment-extensions/workflows/interaction-design/rules/03-feedback-and-motion.md",
+        "augment-extensions/workflows/interaction-design/rules/04-accessible-input-and-focus.md",
+        "augment-extensions/workflows/interaction-design/rules/05-async-failure-and-recovery.md",
+        "augment-extensions/workflows/interaction-design/rules/06-review-and-product-decisions.md",
+        "augment-extensions/workflows/interaction-design/examples/README.md",
+        "augment-extensions/workflows/interaction-design/examples/interaction-specification-template.md",
+        "augment-extensions/workflows/interaction-design/examples/profile-save-flow.md",
+        "augment-extensions/workflows/interaction-design/examples/reversible-archive-flow.md",
+        "openspec/changes/add-interaction-design-workflow/proposal.md",
+        "openspec/changes/add-interaction-design-workflow/design.md",
+        "openspec/changes/add-interaction-design-workflow/tasks.md",
+        "openspec/changes/add-interaction-design-workflow/specs/workflows/interaction-design/spec.md"
+      ],
+      "dependencies": []
+    },
+    "bd-20ey": {
+      "title": "Implement component-design workflow module and Augx integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/component-design"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/component-design/README.md",
+        "augment-extensions/workflows/component-design/examples/README.md",
+        "augment-extensions/workflows/component-design/examples/component-specification-template.md",
+        "augment-extensions/workflows/component-design/examples/topic-filter-specification.md",
+        "augment-extensions/workflows/component-design/module.json",
+        "augment-extensions/workflows/component-design/rules/00-index.md",
+        "augment-extensions/workflows/component-design/rules/01-purpose-and-boundaries.md",
+        "augment-extensions/workflows/component-design/rules/02-api-and-variants.md",
+        "augment-extensions/workflows/component-design/rules/03-states-and-transitions.md",
+        "augment-extensions/workflows/component-design/rules/04-accessibility-and-interaction.md",
+        "augment-extensions/workflows/component-design/rules/05-documentation-and-handoff.md",
+        "cli/src/commands/__tests__/component-design-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "openspec/changes/archive/2026-12-31-add-component-design-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-component-design-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-component-design-workflow/tasks.md",
+        "openspec/changes/archive/2026-12-31-add-component-design-workflow/specs/workflows/component-design/spec.md",
+        "openspec/specs/workflows/component-design/spec.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/archive/2026-12-31-add-component-design-workflow/.openspec.yaml"
+      ],
+      "dependencies": []
+    },
+    "bd-n3n4": {
+      "title": "Implement accessibility-design workflow module and Augx integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/accessibility-design"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/accessibility-design/README.md",
+        "augment-extensions/workflows/accessibility-design/module.json",
+        "augment-extensions/workflows/accessibility-design/rules/00-index.md",
+        "augment-extensions/workflows/accessibility-design/rules/01-project-scope-and-people.md",
+        "augment-extensions/workflows/accessibility-design/rules/02-requirements-and-acceptance.md",
+        "augment-extensions/workflows/accessibility-design/rules/03-design-decisions.md",
+        "augment-extensions/workflows/accessibility-design/rules/04-specification-and-handoff.md",
+        "augment-extensions/workflows/accessibility-design/rules/05-review-evidence-and-follow-up.md",
+        "augment-extensions/workflows/accessibility-design/examples/README.md",
+        "augment-extensions/workflows/accessibility-design/examples/accessibility-design-record-template.md",
+        "augment-extensions/workflows/accessibility-design/examples/fictional-appointment-flow.md",
+        "cli/src/commands/__tests__/accessibility-design-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/tasks.md",
+        "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/specs/workflows/accessibility-design/spec.md",
+        "openspec/changes/archive/2026-12-31-add-accessibility-design-workflow/.openspec.yaml",
+        "openspec/specs/workflows/accessibility-design/spec.md"
+      ]
+    },
+    "bd-lzxn": {
+      "title": "Add test-strategy workflow module",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/test-strategy"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/test-strategy/examples/fictional-reservation-flow.md",
+        "augment-extensions/workflows/test-strategy/examples/README.md",
+        "augment-extensions/workflows/test-strategy/module.json",
+        "augment-extensions/workflows/test-strategy/README.md",
+        "augment-extensions/workflows/test-strategy/rules/00-index.md",
+        "augment-extensions/workflows/test-strategy/rules/01-plan-and-select-evidence.md",
+        "augment-extensions/workflows/test-strategy/rules/02-assign-lifecycle-ownership.md",
+        "augment-extensions/workflows/test-strategy/rules/03-safe-environments-and-data.md",
+        "augment-extensions/workflows/test-strategy/rules/04-review-evidence-and-maintain.md",
+        "cli/src/commands/__tests__/test-strategy-workflow-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-31-add-test-strategy-workflow/.openspec.yaml",
+        "openspec/changes/archive/2026-12-31-add-test-strategy-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-test-strategy-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-test-strategy-workflow/tasks.md",
+        "openspec/changes/archive/2026-12-31-add-test-strategy-workflow/specs/workflows/test-strategy/spec.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "openspec/specs/workflows/test-strategy/spec.md"
+      ],
+      "dependencies": []
+    },
+    "bd-am9n": {
+      "title": "Add brand-consistency workflow module",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "workflows/brand-consistency"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/workflows/brand-consistency/README.md",
+        "augment-extensions/workflows/brand-consistency/examples/README.md",
+        "augment-extensions/workflows/brand-consistency/examples/ai-generation-review-checklist.md",
+        "augment-extensions/workflows/brand-consistency/examples/brand-review-record-example.md",
+        "augment-extensions/workflows/brand-consistency/examples/content-brief-template.md",
+        "augment-extensions/workflows/brand-consistency/module.json",
+        "augment-extensions/workflows/brand-consistency/rules/00-index.md",
+        "augment-extensions/workflows/brand-consistency/rules/01-authority-and-context.md",
+        "augment-extensions/workflows/brand-consistency/rules/02-voice-tone-and-content.md",
+        "augment-extensions/workflows/brand-consistency/rules/03-visual-identity.md",
+        "augment-extensions/workflows/brand-consistency/rules/04-ai-assisted-work.md",
+        "augment-extensions/workflows/brand-consistency/rules/05-review-and-records.md",
+        "augment-extensions/workflows/brand-consistency/rules/06-maintenance.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/brand-consistency-workflow-module.integration.test.ts",
+        "docs/marketing/names.txt",
+        "modules.md",
+        "openspec/changes/add-brand-consistency-workflow/design.md",
+        "openspec/changes/add-brand-consistency-workflow/proposal.md",
+        "openspec/changes/add-brand-consistency-workflow/specs/workflows/brand-consistency/spec.md",
+        "openspec/changes/add-brand-consistency-workflow/tasks.md",
+        "openspec/specs/workflows/brand-consistency/spec.md",
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-up93": {
+      "specs": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "status": "in_progress"
+    },
+    "bd-mhfg": {
+      "title": "Add flaky-test workflow module",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "workflows/flaky-test"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/workflows/flaky-test/README.md",
+        "augment-extensions/workflows/flaky-test/module.json",
+        "augment-extensions/workflows/flaky-test/examples/README.md",
+        "augment-extensions/workflows/flaky-test/examples/fictional-flaky-test-incident.md",
+        "augment-extensions/workflows/flaky-test/rules/00-index.md",
+        "augment-extensions/workflows/flaky-test/rules/01-confirm-and-classify.md",
+        "augment-extensions/workflows/flaky-test/rules/02-capture-and-investigate.md",
+        "augment-extensions/workflows/flaky-test/rules/03-bound-quarantine.md",
+        "augment-extensions/workflows/flaky-test/rules/04-fix-and-close.md",
+        "cli/src/commands/__tests__/flaky-test-workflow-module.integration.test.ts",
+        "openspec/changes/archive/2026-12-31-add-flaky-test-workflow/.openspec.yaml",
+        "openspec/changes/archive/2026-12-31-add-flaky-test-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-flaky-test-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-flaky-test-workflow/tasks.md",
+        "openspec/changes/archive/2026-12-31-add-flaky-test-workflow/specs/workflows/flaky-test/spec.md",
+        "openspec/specs/workflows/flaky-test/spec.md"
+      ],
+      "dependencies": []
+    },
+    "bd-4h2n": {
+      "title": "Implement design-debt workflow module and Augx integration",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "workflows/design-debt"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/design-debt-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "openspec/changes/add-design-debt-workflow/**",
+        "openspec/changes/archive/2027-01-01-add-design-debt-workflow/**",
+        "openspec/specs/workflows/design-debt/spec.md",
+        "augment-extensions/workflows/design-debt/README.md",
+        "augment-extensions/workflows/design-debt/module.json",
+        "augment-extensions/workflows/design-debt/examples/README.md",
+        "augment-extensions/workflows/design-debt/examples/design-debt-record-template.md",
+        "augment-extensions/workflows/design-debt/examples/fictional-platform-variation.md",
+        "augment-extensions/workflows/design-debt/examples/fictional-save-action-finding.md",
+        "augment-extensions/workflows/design-debt/rules/00-index.md",
+        "augment-extensions/workflows/design-debt/rules/01-define-scope-and-find-debt.md",
+        "augment-extensions/workflows/design-debt/rules/02-record-findings.md",
+        "augment-extensions/workflows/design-debt/rules/03-classify-and-assess.md",
+        "augment-extensions/workflows/design-debt/rules/04-prioritize-and-decide.md",
+        "augment-extensions/workflows/design-debt/rules/05-plan-and-deliver-remediation.md",
+        "augment-extensions/workflows/design-debt/rules/06-verify-close-and-prevent.md"
+      ],
+      "dependencies": []
+    },
+    "bd-snxi": {
+      "title": "Add workflows/e2e-orchestration module and GUI integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/e2e-orchestration"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/e2e-orchestration-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/workflows/e2e-orchestration/README.md",
+        "augment-extensions/workflows/e2e-orchestration/examples/README.md",
+        "augment-extensions/workflows/e2e-orchestration/examples/fictional-api-reservation-flow.md",
+        "augment-extensions/workflows/e2e-orchestration/examples/fictional-browser-checkout-flow.md",
+        "augment-extensions/workflows/e2e-orchestration/examples/fictional-flaky-test-triage.md",
+        "augment-extensions/workflows/e2e-orchestration/examples/test-plan-template.md",
+        "augment-extensions/workflows/e2e-orchestration/module.json",
+        "augment-extensions/workflows/e2e-orchestration/rules/00-index.md",
+        "augment-extensions/workflows/e2e-orchestration/rules/01-plan-by-journey-and-risk.md",
+        "augment-extensions/workflows/e2e-orchestration/rules/02-browser-flows.md",
+        "augment-extensions/workflows/e2e-orchestration/rules/03-api-flows.md",
+        "augment-extensions/workflows/e2e-orchestration/rules/04-data-and-environments.md",
+        "augment-extensions/workflows/e2e-orchestration/rules/05-reliability-and-flake-control.md",
+        "augment-extensions/workflows/e2e-orchestration/rules/06-maintenance-and-ci.md",
+        "openspec/changes/archive/2026-12-31-add-e2e-orchestration-workflow/.openspec.yaml",
+        "openspec/changes/archive/2026-12-31-add-e2e-orchestration-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-e2e-orchestration-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-e2e-orchestration-workflow/tasks.md",
+        "openspec/changes/archive/2026-12-31-add-e2e-orchestration-workflow/specs/workflows/e2e-orchestration/spec.md",
+        "openspec/specs/workflows/e2e-orchestration/spec.md"
+      ]
     },
     "bd-zpey": {
       "title": "Add Test Review workflow module",
@@ -19141,7 +20041,10 @@
           "bd-2h8x"
         ]
       },
-      "priority": "high"
+      "priority": "high",
+      "appliedBy": [
+        "bd-up93"
+      ]
     },
     "no-unnecessary-docs.md": {
       "path": ".augment/rules/no-unnecessary-docs.md",
@@ -19192,7 +20095,10 @@
           "bd-2h8x"
         ]
       },
-      "priority": "medium"
+      "priority": "medium",
+      "appliedBy": [
+        "bd-up93"
+      ]
     },
     "no-em-dash.md": {
       "path": ".augment/rules/no-em-dash.md",
@@ -19235,7 +20141,10 @@
           "bd-2h8x"
         ]
       },
-      "priority": "high"
+      "priority": "high",
+      "appliedBy": [
+        "bd-up93"
+      ]
     },
     "augment-extensions-workflow.md": {
       "path": ".augment/rules/augment-extensions-workflow.md",
@@ -19282,7 +20191,10 @@
           "bd-2h8x"
         ]
       },
-      "priority": "high"
+      "priority": "high",
+      "appliedBy": [
+        "bd-up93"
+      ]
     }
   },
   "files": {
@@ -20563,22 +21475,19 @@
         "bd-dhqc",
         "bd-teir",
         "bd-26au",
-        "bd-qftj",
-        "bd-2ls3"
+        "bd-qftj"
       ],
       "governedBy": [
         "terminal-manager",
         "cross-platform/mirror-unlink",
         "extensions-config-persistence",
         "issue-04-lifecycle-backup-restore-transaction",
-        "lifecycle-backup-restoration",
-        "add-domain-rules-access-control"
+        "lifecycle-backup-restoration"
       ],
       "rulesApplied": [
         "module-development.md",
         "no-em-dash.md",
-        "coordination-system.md",
-        "character-count-management.md"
+        "coordination-system.md"
       ]
     },
     ".beads/config.yaml": {
@@ -20965,8 +21874,7 @@
         "bd-ulqt",
         "bd-hi2k",
         "bd-ix4q",
-        "bd-h9lx",
-        "bd-2ls3"
+        "bd-h9lx"
       ],
       "governedBy": [
         "terminal-manager",
@@ -21007,8 +21915,7 @@
         "coding-standards/react-native-testing-library",
         "add-data-protection-coding-standards",
         "add-data-protection-domain-rules",
-        "domain-rules/data-protection",
-        "add-domain-rules-access-control"
+        "domain-rules/data-protection"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -21251,7 +22158,8 @@
         "bd-ulqt",
         "bd-hi2k",
         "bd-w7nb",
-        "bd-2h8x"
+        "bd-2h8x",
+        "bd-o5zd"
       ],
       "governedBy": [
         "terminal-manager",
@@ -21274,7 +22182,8 @@
         "domain-rules/supabase",
         "coding-standards/react-native-testing-library",
         "examples/agent-harness",
-        "workflows/migration"
+        "workflows/migration",
+        "examples/owasp-vulnerable-fixed"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -21429,11 +22338,19 @@
         "bd-2h8x",
         "bd-nrau",
         "bd-h9lx",
-        "bd-2ls3",
+        "bd-4en2",
+        "bd-u29u",
+        "bd-o5zd",
         "bd-zrvt",
-        "bd-n3n4",
+        "bd-d6ja",
         "bd-49q2",
-        "bd-zpey"
+        "bd-20ey",
+        "bd-n3n4",
+        "bd-lzxn",
+        "bd-up93",
+        "bd-mhfg",
+        "bd-zpey",
+        "bd-snxi"
       ],
       "governedBy": [
         "terminal-manager",
@@ -21490,11 +22407,19 @@
         "workflows/migration",
         "add-data-protection-domain-rules",
         "domain-rules/data-protection",
-        "add-domain-rules-access-control",
+        "coding-standards/access-control",
+        "coding-standards/owasp",
+        "examples/owasp-vulnerable-fixed",
         "workflows/responsive-design",
-        "workflows/accessibility-design",
+        "workflows/visual-design",
         "workflows/information-architecture",
-        "workflows/test-review"
+        "workflows/component-design",
+        "workflows/accessibility-design",
+        "workflows/test-strategy",
+        "workflows/test-generation",
+        "workflows/flaky-test",
+        "workflows/test-review",
+        "workflows/e2e-orchestration"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -22624,11 +23549,20 @@
         "bd-nrau",
         "bd-h9lx",
         "bd-go57",
+        "bd-fp1h",
+        "bd-4en2",
+        "bd-u29u",
         "bd-qpks",
-        "bd-2ls3",
-        "bd-n3n4",
+        "bd-o5zd",
+        "bd-d6ja",
         "bd-49q2",
-        "bd-zpey"
+        "bd-20ey",
+        "bd-n3n4",
+        "bd-lzxn",
+        "bd-up93",
+        "bd-mhfg",
+        "bd-zpey",
+        "bd-snxi"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -22639,15 +23573,10 @@
         "wsl-augx-install",
         "terminal-manager",
         "workflows/decision-layer",
-        "bash-coding-standards",
-        "wordpress-plugin-module/core",
         "beads-prefix-standardization",
         "harmonize-workflows",
-        "augment-config/standardized-structure",
         "powershell-coding-standards",
         "cross-platform/export-configuration",
-        "cross-platform/mirror-hook",
-        "cross-platform/coordination-export-block",
         "visual-design/guidance",
         "workflows/agent-engineering",
         "portable-cli-process-execution",
@@ -22733,16 +23662,24 @@
         "workflows/release-notes",
         "workflows/code-review",
         "workflows/observability",
-        "add-data-protection-coding-standards",
         "coding-standards/data-protection",
         "workflows/migration",
         "add-data-protection-domain-rules",
         "domain-rules/data-protection",
-        "workflows/access-control-review",
+        "coding-standards/access-control",
         "add-domain-rules-access-control",
-        "workflows/accessibility-design",
+        "coding-standards/owasp",
+        "workflows/access-control-review",
+        "examples/owasp-vulnerable-fixed",
+        "workflows/visual-design",
         "workflows/information-architecture",
-        "workflows/test-review"
+        "workflows/component-design",
+        "workflows/accessibility-design",
+        "workflows/test-strategy",
+        "workflows/test-generation",
+        "workflows/flaky-test",
+        "workflows/test-review",
+        "workflows/e2e-orchestration"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -23480,12 +24417,20 @@
         "bd-nrau",
         "bd-h9lx",
         "bd-go57",
+        "bd-4en2",
+        "bd-u29u",
         "bd-qpks",
-        "bd-2ls3",
+        "bd-o5zd",
         "bd-zrvt",
-        "bd-n3n4",
+        "bd-d6ja",
         "bd-49q2",
-        "bd-zpey"
+        "bd-20ey",
+        "bd-n3n4",
+        "bd-lzxn",
+        "bd-up93",
+        "bd-mhfg",
+        "bd-zpey",
+        "bd-snxi"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -23498,9 +24443,7 @@
         "workflows/decision-layer",
         "beads-prefix-standardization",
         "harmonize-workflows",
-        "cross-platform/export-command",
         "cross-platform/export-configuration",
-        "cross-platform/mirror-hook",
         "workflows/agent-engineering",
         "portable-cli-process-execution",
         "automatic-module-context",
@@ -23582,17 +24525,25 @@
         "workflows/release-notes",
         "workflows/code-review",
         "workflows/observability",
-        "add-data-protection-coding-standards",
         "coding-standards/data-protection",
         "workflows/migration",
         "add-data-protection-domain-rules",
         "domain-rules/data-protection",
-        "workflows/access-control-review",
+        "coding-standards/access-control",
         "add-domain-rules-access-control",
+        "coding-standards/owasp",
+        "workflows/access-control-review",
+        "examples/owasp-vulnerable-fixed",
         "workflows/responsive-design",
-        "workflows/accessibility-design",
+        "workflows/visual-design",
         "workflows/information-architecture",
-        "workflows/test-review"
+        "workflows/component-design",
+        "workflows/accessibility-design",
+        "workflows/test-strategy",
+        "workflows/test-generation",
+        "workflows/flaky-test",
+        "workflows/test-review",
+        "workflows/e2e-orchestration"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -23698,12 +24649,20 @@
         "bd-vhkw",
         "bd-nrau",
         "bd-h9lx",
+        "bd-4en2",
+        "bd-u29u",
         "bd-qpks",
-        "bd-2ls3",
+        "bd-o5zd",
         "bd-zrvt",
-        "bd-n3n4",
+        "bd-d6ja",
         "bd-49q2",
-        "bd-zpey"
+        "bd-20ey",
+        "bd-n3n4",
+        "bd-lzxn",
+        "bd-up93",
+        "bd-mhfg",
+        "bd-zpey",
+        "bd-snxi"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -23756,26 +24715,34 @@
         "workflows/release-notes",
         "workflows/code-review",
         "workflows/observability",
-        "add-data-protection-coding-standards",
         "coding-standards/data-protection",
+        "extend-host-integrations-ollama",
         "workflows/migration",
         "add-data-protection-domain-rules",
         "domain-rules/data-protection",
-        "workflows/access-control-review",
+        "coding-standards/access-control",
         "add-domain-rules-access-control",
-        "domain-rules/access-control",
+        "coding-standards/owasp",
+        "workflows/access-control-review",
+        "examples/owasp-vulnerable-fixed",
         "workflows/responsive-design",
-        "workflows/accessibility-design",
+        "workflows/visual-design",
         "workflows/information-architecture",
-        "workflows/test-review"
+        "workflows/component-design",
+        "workflows/accessibility-design",
+        "workflows/test-strategy",
+        "workflows/test-generation",
+        "workflows/flaky-test",
+        "workflows/test-review",
+        "workflows/e2e-orchestration"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md",
         "module-development.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/visual-design/metadata.json": {
@@ -24596,12 +25563,20 @@
         "bd-2h8x",
         "bd-nrau",
         "bd-h9lx",
+        "bd-4en2",
+        "bd-u29u",
         "bd-qpks",
-        "bd-2ls3",
+        "bd-o5zd",
         "bd-zrvt",
-        "bd-n3n4",
+        "bd-d6ja",
         "bd-49q2",
-        "bd-zpey"
+        "bd-20ey",
+        "bd-n3n4",
+        "bd-lzxn",
+        "bd-up93",
+        "bd-mhfg",
+        "bd-zpey",
+        "bd-snxi"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -24660,26 +25635,33 @@
         "workflows/release-notes",
         "workflows/code-review",
         "workflows/observability",
-        "add-data-protection-coding-standards",
         "coding-standards/data-protection",
         "workflows/migration",
         "add-data-protection-domain-rules",
         "domain-rules/data-protection",
-        "workflows/access-control-review",
+        "coding-standards/access-control",
         "add-domain-rules-access-control",
-        "domain-rules/access-control",
+        "coding-standards/owasp",
+        "workflows/access-control-review",
+        "examples/owasp-vulnerable-fixed",
         "workflows/responsive-design",
-        "workflows/accessibility-design",
+        "workflows/visual-design",
         "workflows/information-architecture",
-        "workflows/test-review"
+        "workflows/component-design",
+        "workflows/accessibility-design",
+        "workflows/test-strategy",
+        "workflows/test-generation",
+        "workflows/flaky-test",
+        "workflows/test-review",
+        "workflows/e2e-orchestration"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md",
         "module-development.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "cli/MODULES.md": {
@@ -24774,19 +25756,26 @@
         "bd-2h8x",
         "bd-nrau",
         "bd-h9lx",
+        "bd-4en2",
+        "bd-u29u",
         "bd-qpks",
-        "bd-2ls3",
+        "bd-o5zd",
         "bd-zrvt",
-        "bd-n3n4",
+        "bd-d6ja",
         "bd-49q2",
-        "bd-zpey"
+        "bd-20ey",
+        "bd-n3n4",
+        "bd-lzxn",
+        "bd-up93",
+        "bd-mhfg",
+        "bd-zpey",
+        "bd-snxi"
       ],
       "governedBy": [
         "first-chat-jev-check",
         "jev-init-onboarding",
         "terminal-manager",
         "workflows/decision-layer",
-        "augment-extensions/spec",
         "workflows/agent-engineering",
         "automatic-module-context",
         "coding-standards/django-standards",
@@ -24836,26 +25825,34 @@
         "workflows/release-notes",
         "workflows/code-review",
         "workflows/observability",
-        "add-data-protection-coding-standards",
         "coding-standards/data-protection",
+        "augment-extensions/spec",
         "workflows/migration",
         "add-data-protection-domain-rules",
         "domain-rules/data-protection",
-        "workflows/access-control-review",
+        "coding-standards/access-control",
         "add-domain-rules-access-control",
-        "domain-rules/access-control",
+        "coding-standards/owasp",
+        "workflows/access-control-review",
+        "examples/owasp-vulnerable-fixed",
         "workflows/responsive-design",
-        "workflows/accessibility-design",
+        "workflows/visual-design",
         "workflows/information-architecture",
-        "workflows/test-review"
+        "workflows/component-design",
+        "workflows/accessibility-design",
+        "workflows/test-strategy",
+        "workflows/test-generation",
+        "workflows/flaky-test",
+        "workflows/test-review",
+        "workflows/e2e-orchestration"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md",
         "module-development.md",
-        "character-count-management.md"
+        "character-count-management.md",
+        "coordination-system.md"
       ]
     },
     "augment-extensions/workflows/agent-engineering/examples/contracts.cjs": {
@@ -25379,9 +26376,11 @@
         "bd-n3pa",
         "bd-wg9x",
         "bd-8ms2",
-        "bd-2ls3",
+        "bd-u29u",
+        "bd-o5zd",
         "bd-zrvt",
-        "bd-49q2"
+        "bd-49q2",
+        "bd-snxi"
       ],
       "governedBy": [
         "terminal-manager",
@@ -25421,9 +26420,11 @@
         "workflows/ai-content-pipeline",
         "workflows/release-notes",
         "workflows/observability",
-        "add-domain-rules-access-control",
+        "coding-standards/owasp",
+        "examples/owasp-vulnerable-fixed",
         "workflows/responsive-design",
-        "workflows/information-architecture"
+        "workflows/information-architecture",
+        "workflows/e2e-orchestration"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -26348,7 +27349,9 @@
         "bd-8rnl",
         "bd-0upp",
         "bd-hi2k",
-        "bd-ix4q"
+        "bd-ix4q",
+        "bd-4en2",
+        "bd-u29u"
       ],
       "governedBy": [
         "terminal-manager",
@@ -26387,7 +27390,9 @@
         "add-rails-coding-standards",
         "coding-standards/react-native-testing-library",
         "add-data-protection-coding-standards",
-        "coding-standards/data-protection"
+        "coding-standards/data-protection",
+        "coding-standards/access-control",
+        "coding-standards/owasp"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -52071,6 +53076,690 @@
         "no-em-dash.md"
       ]
     },
+    "ai-prompts/coding-standards-owasp.md": {
+      "createdBy": "bd-fp1h",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/CHANGELOG.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/README.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/VERSION": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/examples/README.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/examples/authorization-code-review-checklist.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/examples/policy-test-matrix.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/examples/resource-access-review.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/metadata.json": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/module.json": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/rules/00-index.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/rules/01-authorization-foundations.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/rules/02-rbac.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/rules/03-abac.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/rules/04-rebac.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/rules/05-policy-as-code.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/rules/06-object-and-tenant-authorization.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/rules/07-privileged-actions.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/rules/08-caching-revocation-and-operations.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/rules/09-review-and-testing.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/access-control/sources.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/access-control-module.integration.test.ts": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-access-control-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-access-control-coding-standards/design.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-access-control-coding-standards/proposal.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-access-control-coding-standards/specs/coding-standards/access-control/spec.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-access-control-coding-standards/tasks.md": {
+      "createdBy": "bd-4en2",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/access-control"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/CHANGELOG.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/README.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/VERSION": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/examples/README.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/examples/secure-boundary-patterns.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/metadata.json": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/module.json": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/rules/00-index.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/rules/01-access-control.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/rules/02-secure-configuration.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/rules/03-software-supply-chain.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/rules/04-cryptography-and-secrets.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/rules/05-injection-and-output.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/rules/06-secure-design.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/rules/07-authentication-and-sessions.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/rules/08-integrity.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/rules/09-security-logging-and-alerting.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/rules/10-exceptional-conditions.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/coding-standards/owasp/sources.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/fixtures/owasp-asvs-5.0.0-identifiers.json": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/owasp-module.integration.test.ts": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-owasp-coding-standards/.openspec.yaml": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-owasp-coding-standards/design.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-owasp-coding-standards/proposal.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-owasp-coding-standards/specs/coding-standards/owasp/spec.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-owasp-coding-standards/tasks.md": {
+      "createdBy": "bd-u29u",
+      "modifiedBy": [],
+      "governedBy": [
+        "coding-standards/owasp"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
     "augment-extensions/workflows/access-control-review/README.md": {
       "createdBy": "bd-qpks",
       "modifiedBy": [],
@@ -52294,6 +53983,162 @@
         "coordination-system.md"
       ]
     },
+    "cli/src/commands/__tests__/owasp-vulnerable-fixed-module.integration.test.ts": {
+      "createdBy": "bd-o5zd",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/owasp-vulnerable-fixed"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/owasp-vulnerable-fixed/CHANGELOG.md": {
+      "createdBy": "bd-o5zd",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/owasp-vulnerable-fixed"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/owasp-vulnerable-fixed/README.md": {
+      "createdBy": "bd-o5zd",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/owasp-vulnerable-fixed"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/owasp-vulnerable-fixed/VERSION": {
+      "createdBy": "bd-o5zd",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/owasp-vulnerable-fixed"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/owasp-vulnerable-fixed/examples/README.md": {
+      "createdBy": "bd-o5zd",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/owasp-vulnerable-fixed"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/owasp-vulnerable-fixed/examples/broken-object-level-access.md": {
+      "createdBy": "bd-o5zd",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/owasp-vulnerable-fixed"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/owasp-vulnerable-fixed/examples/command-injection.md": {
+      "createdBy": "bd-o5zd",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/owasp-vulnerable-fixed"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/owasp-vulnerable-fixed/examples/cross-site-scripting.md": {
+      "createdBy": "bd-o5zd",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/owasp-vulnerable-fixed"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/owasp-vulnerable-fixed/examples/sql-injection.md": {
+      "createdBy": "bd-o5zd",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/owasp-vulnerable-fixed"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/owasp-vulnerable-fixed/metadata.json": {
+      "createdBy": "bd-o5zd",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/owasp-vulnerable-fixed"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/owasp-vulnerable-fixed/module.json": {
+      "createdBy": "bd-o5zd",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/owasp-vulnerable-fixed"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/examples/owasp-vulnerable-fixed/sources.md": {
+      "createdBy": "bd-o5zd",
+      "modifiedBy": [],
+      "governedBy": [
+        "examples/owasp-vulnerable-fixed"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
     "docs/marketing/reddit-posts.md": {
       "createdBy": "bd-f2p8",
       "modifiedBy": [
@@ -52306,359 +54151,81 @@
         "coordination-system.md"
       ]
     },
-    "augment-extensions/domain-rules/access-control/CHANGELOG.md": {
+    "openspec/changes/archive/2026-12-31-add-owasp-vulnerable-fixed-examples/.openspec.yaml": {
+      "createdBy": "bd-o5zd",
       "modifiedBy": [],
-      "createdBy": "bd-2ls3",
       "governedBy": [
-        "add-domain-rules-access-control",
-        "domain-rules/access-control"
+        "examples/owasp-vulnerable-fixed"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md",
         "character-count-management.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     },
-    "augment-extensions/domain-rules/access-control/README.md": {
+    "openspec/changes/archive/2026-12-31-add-owasp-vulnerable-fixed-examples/proposal.md": {
+      "createdBy": "bd-o5zd",
       "modifiedBy": [],
-      "createdBy": "bd-2ls3",
       "governedBy": [
-        "add-domain-rules-access-control",
-        "domain-rules/access-control"
+        "examples/owasp-vulnerable-fixed"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md",
         "character-count-management.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     },
-    "augment-extensions/domain-rules/access-control/VERSION": {
+    "openspec/changes/archive/2026-12-31-add-owasp-vulnerable-fixed-examples/specs/examples/owasp-vulnerable-fixed/spec.md": {
+      "createdBy": "bd-o5zd",
       "modifiedBy": [],
-      "createdBy": "bd-2ls3",
       "governedBy": [
-        "add-domain-rules-access-control",
-        "domain-rules/access-control"
+        "examples/owasp-vulnerable-fixed"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md",
         "character-count-management.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     },
-    "augment-extensions/domain-rules/access-control/examples/README.md": {
+    "openspec/changes/archive/2026-12-31-add-owasp-vulnerable-fixed-examples/design.md": {
+      "createdBy": "bd-o5zd",
       "modifiedBy": [],
-      "createdBy": "bd-2ls3",
       "governedBy": [
-        "add-domain-rules-access-control",
-        "domain-rules/access-control"
+        "examples/owasp-vulnerable-fixed"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md",
         "character-count-management.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     },
-    "augment-extensions/domain-rules/access-control/examples/authorization-test-matrix.md": {
+    "openspec/changes/archive/2026-12-31-add-owasp-vulnerable-fixed-examples/tasks.md": {
+      "createdBy": "bd-o5zd",
       "modifiedBy": [],
-      "createdBy": "bd-2ls3",
       "governedBy": [
-        "add-domain-rules-access-control",
-        "domain-rules/access-control"
+        "examples/owasp-vulnerable-fixed"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md",
         "character-count-management.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     },
-    "augment-extensions/domain-rules/access-control/examples/policy-decision-table.md": {
+    "openspec/specs/examples/owasp-vulnerable-fixed/spec.md": {
+      "createdBy": "bd-o5zd",
       "modifiedBy": [],
-      "createdBy": "bd-2ls3",
       "governedBy": [
-        "add-domain-rules-access-control",
-        "domain-rules/access-control"
+        "examples/owasp-vulnerable-fixed"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md",
         "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "augment-extensions/domain-rules/access-control/examples/threat-model-tenant-notes.md": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control",
-        "domain-rules/access-control"
-      ],
-      "rulesApplied": [
-        "module-development.md",
         "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "augment-extensions/domain-rules/access-control/metadata.json": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control",
-        "domain-rules/access-control"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "augment-extensions/domain-rules/access-control/module.json": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control",
-        "domain-rules/access-control"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "augment-extensions/domain-rules/access-control/rules/01-authorization-foundations-and-policy-design.md": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control",
-        "domain-rules/access-control"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "augment-extensions/domain-rules/access-control/rules/02-authorization-threat-modeling.md": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control",
-        "domain-rules/access-control"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "augment-extensions/domain-rules/access-control/rules/03-zero-trust-access-patterns.md": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control",
-        "domain-rules/access-control"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "augment-extensions/domain-rules/access-control/rules/04-session-lifecycle-and-context-binding.md": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control",
-        "domain-rules/access-control"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "augment-extensions/domain-rules/access-control/rules/05-token-security-and-binding.md": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control",
-        "domain-rules/access-control"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "augment-extensions/domain-rules/access-control/rules/06-enforcement-testing-and-operations.md": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control",
-        "domain-rules/access-control"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "augment-extensions/domain-rules/access-control/sources.md": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control",
-        "domain-rules/access-control"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "cli/src/commands/__tests__/domain-rules-access-control.integration.test.ts": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "cli/src/utils/__tests__/extensions-config.test.ts": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control",
-        "terminal-manager"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/.openspec.yaml": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/README.md": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/design.md": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/proposal.md": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/specs/domain-rules/access-control/spec.md": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/specs/terminal-manager/spec.md": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control",
-        "terminal-manager"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/changes/archive/2026-12-31-add-domain-rules-access-control/tasks.md": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
-        "coordination-system.md"
-      ]
-    },
-    "openspec/specs/domain-rules/access-control/spec.md": {
-      "modifiedBy": [],
-      "createdBy": "bd-2ls3",
-      "governedBy": [
-        "add-domain-rules-access-control"
-      ],
-      "rulesApplied": [
-        "module-development.md",
-        "no-em-dash.md",
-        "character-count-management.md",
         "coordination-system.md"
       ]
     },
@@ -52797,6 +54364,653 @@
       "modifiedBy": [],
       "governedBy": [
         "workflows/responsive-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/visual-design/README.md": {
+      "createdBy": "bd-d6ja",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/visual-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/visual-design/examples/apply-principles.md": {
+      "createdBy": "bd-d6ja",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/visual-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/visual-design/examples/design-review-report.md": {
+      "createdBy": "bd-d6ja",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/visual-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/visual-design/module.json": {
+      "createdBy": "bd-d6ja",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/visual-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/visual-design/rules/00-index.md": {
+      "createdBy": "bd-d6ja",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/visual-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/visual-design/rules/01-context-and-evidence.md": {
+      "createdBy": "bd-d6ja",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/visual-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/visual-design/rules/02-apply-visual-principles.md": {
+      "createdBy": "bd-d6ja",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/visual-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/visual-design/rules/03-review-designs.md": {
+      "createdBy": "bd-d6ja",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/visual-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/visual-design/rules/04-reporting-and-limitations.md": {
+      "createdBy": "bd-d6ja",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/visual-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/visual-design-workflow-module.integration.test.ts": {
+      "createdBy": "bd-d6ja",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/visual-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/README.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/examples/README.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/examples/information-architecture-brief-template.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/examples/synthetic-learning-resource-hub.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/module.json": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/rules/00-index.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/rules/01-frame-outcomes-and-evidence.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/rules/02-inventory-content.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/rules/03-model-concepts-and-labels.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/rules/04-propose-a-structure.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/rules/05-compare-options-and-record-decisions.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/rules/06-validate-before-ui-work.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/information-architecture/rules/07-prepare-handoff-and-maintenance.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/information-architecture-workflow-module.integration.test.ts": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-information-architecture-workflow/.openspec.yaml": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-information-architecture-workflow/proposal.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-information-architecture-workflow/design.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-information-architecture-workflow/tasks.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-information-architecture-workflow/specs/workflows/information-architecture/spec.md": {
+      "createdBy": "bd-49q2",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/information-architecture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/component-design/README.md": {
+      "createdBy": "bd-20ey",
+      "modifiedBy": [
+        "bd-20ey"
+      ],
+      "governedBy": [
+        "workflows/component-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/component-design/examples/README.md": {
+      "createdBy": "bd-20ey",
+      "modifiedBy": [
+        "bd-20ey"
+      ],
+      "governedBy": [
+        "workflows/component-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/component-design/examples/component-specification-template.md": {
+      "createdBy": "bd-20ey",
+      "modifiedBy": [
+        "bd-20ey"
+      ],
+      "governedBy": [
+        "workflows/component-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/component-design/examples/topic-filter-specification.md": {
+      "createdBy": "bd-20ey",
+      "modifiedBy": [
+        "bd-20ey"
+      ],
+      "governedBy": [
+        "workflows/component-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/component-design/module.json": {
+      "createdBy": "bd-20ey",
+      "modifiedBy": [
+        "bd-20ey"
+      ],
+      "governedBy": [
+        "workflows/component-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/component-design/rules/00-index.md": {
+      "createdBy": "bd-20ey",
+      "modifiedBy": [
+        "bd-20ey"
+      ],
+      "governedBy": [
+        "workflows/component-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/component-design/rules/01-purpose-and-boundaries.md": {
+      "createdBy": "bd-20ey",
+      "modifiedBy": [
+        "bd-20ey"
+      ],
+      "governedBy": [
+        "workflows/component-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/component-design/rules/02-api-and-variants.md": {
+      "createdBy": "bd-20ey",
+      "modifiedBy": [
+        "bd-20ey"
+      ],
+      "governedBy": [
+        "workflows/component-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/component-design/rules/03-states-and-transitions.md": {
+      "createdBy": "bd-20ey",
+      "modifiedBy": [
+        "bd-20ey"
+      ],
+      "governedBy": [
+        "workflows/component-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/component-design/rules/04-accessibility-and-interaction.md": {
+      "createdBy": "bd-20ey",
+      "modifiedBy": [
+        "bd-20ey"
+      ],
+      "governedBy": [
+        "workflows/component-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/component-design/rules/05-documentation-and-handoff.md": {
+      "createdBy": "bd-20ey",
+      "modifiedBy": [
+        "bd-20ey"
+      ],
+      "governedBy": [
+        "workflows/component-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/component-design-workflow-module.integration.test.ts": {
+      "createdBy": "bd-20ey",
+      "modifiedBy": [
+        "bd-20ey"
+      ],
+      "governedBy": [
+        "workflows/component-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-component-design-workflow/proposal.md": {
+      "createdBy": "bd-20ey",
+      "modifiedBy": [
+        "bd-20ey"
+      ],
+      "governedBy": [
+        "workflows/component-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-component-design-workflow/design.md": {
+      "createdBy": "bd-20ey",
+      "modifiedBy": [
+        "bd-20ey"
+      ],
+      "governedBy": [
+        "workflows/component-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-component-design-workflow/tasks.md": {
+      "createdBy": "bd-20ey",
+      "modifiedBy": [
+        "bd-20ey"
+      ],
+      "governedBy": [
+        "workflows/component-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-component-design-workflow/specs/workflows/component-design/spec.md": {
+      "createdBy": "bd-20ey",
+      "modifiedBy": [
+        "bd-20ey"
+      ],
+      "governedBy": [
+        "workflows/component-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/component-design/spec.md": {
+      "createdBy": "bd-20ey",
+      "modifiedBy": [
+        "bd-20ey"
+      ],
+      "governedBy": [
+        "workflows/component-design"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-component-design-workflow/.openspec.yaml": {
+      "createdBy": "bd-20ey",
+      "modifiedBy": [
+        "bd-20ey"
+      ],
+      "governedBy": [
+        "workflows/component-design"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -53075,11 +55289,11 @@
         "coordination-system.md"
       ]
     },
-    "augment-extensions/workflows/information-architecture/README.md": {
-      "createdBy": "bd-49q2",
+    "augment-extensions/workflows/test-strategy/examples/fictional-reservation-flow.md": {
+      "createdBy": "bd-lzxn",
       "modifiedBy": [],
       "governedBy": [
-        "workflows/information-architecture"
+        "workflows/test-strategy"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -53088,11 +55302,11 @@
         "coordination-system.md"
       ]
     },
-    "augment-extensions/workflows/information-architecture/examples/README.md": {
-      "createdBy": "bd-49q2",
+    "augment-extensions/workflows/test-strategy/examples/README.md": {
+      "createdBy": "bd-lzxn",
       "modifiedBy": [],
       "governedBy": [
-        "workflows/information-architecture"
+        "workflows/test-strategy"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -53101,11 +55315,11 @@
         "coordination-system.md"
       ]
     },
-    "augment-extensions/workflows/information-architecture/examples/information-architecture-brief-template.md": {
-      "createdBy": "bd-49q2",
+    "augment-extensions/workflows/test-strategy/module.json": {
+      "createdBy": "bd-lzxn",
       "modifiedBy": [],
       "governedBy": [
-        "workflows/information-architecture"
+        "workflows/test-strategy"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -53114,11 +55328,11 @@
         "coordination-system.md"
       ]
     },
-    "augment-extensions/workflows/information-architecture/examples/synthetic-learning-resource-hub.md": {
-      "createdBy": "bd-49q2",
+    "augment-extensions/workflows/test-strategy/README.md": {
+      "createdBy": "bd-lzxn",
       "modifiedBy": [],
       "governedBy": [
-        "workflows/information-architecture"
+        "workflows/test-strategy"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -53127,11 +55341,11 @@
         "coordination-system.md"
       ]
     },
-    "augment-extensions/workflows/information-architecture/module.json": {
-      "createdBy": "bd-49q2",
+    "augment-extensions/workflows/test-strategy/rules/00-index.md": {
+      "createdBy": "bd-lzxn",
       "modifiedBy": [],
       "governedBy": [
-        "workflows/information-architecture"
+        "workflows/test-strategy"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -53140,11 +55354,11 @@
         "coordination-system.md"
       ]
     },
-    "augment-extensions/workflows/information-architecture/rules/00-index.md": {
-      "createdBy": "bd-49q2",
+    "augment-extensions/workflows/test-strategy/rules/01-plan-and-select-evidence.md": {
+      "createdBy": "bd-lzxn",
       "modifiedBy": [],
       "governedBy": [
-        "workflows/information-architecture"
+        "workflows/test-strategy"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -53153,11 +55367,11 @@
         "coordination-system.md"
       ]
     },
-    "augment-extensions/workflows/information-architecture/rules/01-frame-outcomes-and-evidence.md": {
-      "createdBy": "bd-49q2",
+    "augment-extensions/workflows/test-strategy/rules/02-assign-lifecycle-ownership.md": {
+      "createdBy": "bd-lzxn",
       "modifiedBy": [],
       "governedBy": [
-        "workflows/information-architecture"
+        "workflows/test-strategy"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -53166,11 +55380,11 @@
         "coordination-system.md"
       ]
     },
-    "augment-extensions/workflows/information-architecture/rules/02-inventory-content.md": {
-      "createdBy": "bd-49q2",
+    "augment-extensions/workflows/test-strategy/rules/03-safe-environments-and-data.md": {
+      "createdBy": "bd-lzxn",
       "modifiedBy": [],
       "governedBy": [
-        "workflows/information-architecture"
+        "workflows/test-strategy"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -53179,11 +55393,11 @@
         "coordination-system.md"
       ]
     },
-    "augment-extensions/workflows/information-architecture/rules/03-model-concepts-and-labels.md": {
-      "createdBy": "bd-49q2",
+    "augment-extensions/workflows/test-strategy/rules/04-review-evidence-and-maintain.md": {
+      "createdBy": "bd-lzxn",
       "modifiedBy": [],
       "governedBy": [
-        "workflows/information-architecture"
+        "workflows/test-strategy"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -53192,11 +55406,11 @@
         "coordination-system.md"
       ]
     },
-    "augment-extensions/workflows/information-architecture/rules/04-propose-a-structure.md": {
-      "createdBy": "bd-49q2",
+    "cli/src/commands/__tests__/test-strategy-workflow-module.integration.test.ts": {
+      "createdBy": "bd-lzxn",
       "modifiedBy": [],
       "governedBy": [
-        "workflows/information-architecture"
+        "workflows/test-strategy"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -53205,11 +55419,11 @@
         "coordination-system.md"
       ]
     },
-    "augment-extensions/workflows/information-architecture/rules/05-compare-options-and-record-decisions.md": {
-      "createdBy": "bd-49q2",
+    "openspec/changes/archive/2026-12-31-add-test-strategy-workflow/.openspec.yaml": {
+      "createdBy": "bd-lzxn",
       "modifiedBy": [],
       "governedBy": [
-        "workflows/information-architecture"
+        "workflows/test-strategy"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -53218,11 +55432,11 @@
         "coordination-system.md"
       ]
     },
-    "augment-extensions/workflows/information-architecture/rules/06-validate-before-ui-work.md": {
-      "createdBy": "bd-49q2",
+    "openspec/changes/archive/2026-12-31-add-test-strategy-workflow/proposal.md": {
+      "createdBy": "bd-lzxn",
       "modifiedBy": [],
       "governedBy": [
-        "workflows/information-architecture"
+        "workflows/test-strategy"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -53231,11 +55445,11 @@
         "coordination-system.md"
       ]
     },
-    "augment-extensions/workflows/information-architecture/rules/07-prepare-handoff-and-maintenance.md": {
-      "createdBy": "bd-49q2",
+    "openspec/changes/archive/2026-12-31-add-test-strategy-workflow/design.md": {
+      "createdBy": "bd-lzxn",
       "modifiedBy": [],
       "governedBy": [
-        "workflows/information-architecture"
+        "workflows/test-strategy"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -53244,11 +55458,401 @@
         "coordination-system.md"
       ]
     },
-    "cli/src/commands/__tests__/information-architecture-workflow-module.integration.test.ts": {
-      "createdBy": "bd-49q2",
+    "openspec/changes/archive/2026-12-31-add-test-strategy-workflow/tasks.md": {
+      "createdBy": "bd-lzxn",
       "modifiedBy": [],
       "governedBy": [
-        "workflows/information-architecture"
+        "workflows/test-strategy"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-test-strategy-workflow/specs/workflows/test-strategy/spec.md": {
+      "createdBy": "bd-lzxn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-strategy"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/test-strategy/spec.md": {
+      "createdBy": "bd-lzxn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-strategy"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/README.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/examples/README.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/examples/fictional-text-normalization-plan.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/module.json": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/rules/00-index.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/rules/01-scope-and-coverage-goals.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/rules/02-unit-tests.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/rules/03-integration-tests.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/rules/04-property-based-tests.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/rules/05-test-data-and-isolation.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/rules/06-review-and-report.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/test-generation-workflow-module.integration.test.ts": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/flaky-test/README.md": {
+      "createdBy": "bd-mhfg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/flaky-test"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/flaky-test/module.json": {
+      "createdBy": "bd-mhfg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/flaky-test"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/flaky-test/examples/README.md": {
+      "createdBy": "bd-mhfg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/flaky-test"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/flaky-test/examples/fictional-flaky-test-incident.md": {
+      "createdBy": "bd-mhfg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/flaky-test"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/flaky-test/rules/00-index.md": {
+      "createdBy": "bd-mhfg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/flaky-test"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/flaky-test/rules/01-confirm-and-classify.md": {
+      "createdBy": "bd-mhfg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/flaky-test"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/flaky-test/rules/02-capture-and-investigate.md": {
+      "createdBy": "bd-mhfg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/flaky-test"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/flaky-test/rules/03-bound-quarantine.md": {
+      "createdBy": "bd-mhfg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/flaky-test"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/flaky-test/rules/04-fix-and-close.md": {
+      "createdBy": "bd-mhfg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/flaky-test"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/flaky-test-workflow-module.integration.test.ts": {
+      "createdBy": "bd-mhfg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/flaky-test"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-flaky-test-workflow/.openspec.yaml": {
+      "createdBy": "bd-mhfg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/flaky-test"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-flaky-test-workflow/proposal.md": {
+      "createdBy": "bd-mhfg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/flaky-test"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-flaky-test-workflow/design.md": {
+      "createdBy": "bd-mhfg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/flaky-test"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-flaky-test-workflow/tasks.md": {
+      "createdBy": "bd-mhfg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/flaky-test"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-flaky-test-workflow/specs/workflows/flaky-test/spec.md": {
+      "createdBy": "bd-mhfg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/flaky-test"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/flaky-test/spec.md": {
+      "createdBy": "bd-mhfg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/flaky-test"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -53426,6 +56030,84 @@
         "coordination-system.md"
       ]
     },
+    "openspec/specs/workflows/test-review/spec.md": {
+      "createdBy": "bd-zpey",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-test-generation-workflow/proposal.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-test-generation-workflow/specs/workflows/test-generation/spec.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-test-generation-workflow/design.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-test-generation-workflow/tasks.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/test-generation/spec.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
     "openspec/changes/archive/2026-12-31-add-test-review-workflow/proposal.md": {
       "createdBy": "bd-zpey",
       "modifiedBy": [],
@@ -53478,7 +56160,7 @@
         "coordination-system.md"
       ]
     },
-    "openspec/specs/workflows/test-review/spec.md": {
+    "openspec/changes/archive/2026-12-31-add-test-review-workflow/.openspec.yaml": {
       "createdBy": "bd-zpey",
       "modifiedBy": [],
       "governedBy": [
@@ -53491,11 +56173,273 @@
         "coordination-system.md"
       ]
     },
-    "openspec/changes/archive/2026-12-31-add-test-review-workflow/.openspec.yaml": {
-      "createdBy": "bd-zpey",
+    "cli/src/commands/__tests__/e2e-orchestration-workflow-module.integration.test.ts": {
+      "createdBy": "bd-snxi",
       "modifiedBy": [],
       "governedBy": [
-        "workflows/test-review"
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/e2e-orchestration/README.md": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/e2e-orchestration/examples/README.md": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/e2e-orchestration/examples/fictional-api-reservation-flow.md": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/e2e-orchestration/examples/fictional-browser-checkout-flow.md": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/e2e-orchestration/examples/fictional-flaky-test-triage.md": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/e2e-orchestration/examples/test-plan-template.md": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/e2e-orchestration/module.json": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/e2e-orchestration/rules/00-index.md": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/e2e-orchestration/rules/01-plan-by-journey-and-risk.md": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/e2e-orchestration/rules/02-browser-flows.md": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/e2e-orchestration/rules/03-api-flows.md": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/e2e-orchestration/rules/04-data-and-environments.md": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/e2e-orchestration/rules/05-reliability-and-flake-control.md": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/e2e-orchestration/rules/06-maintenance-and-ci.md": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-e2e-orchestration-workflow/.openspec.yaml": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-e2e-orchestration-workflow/proposal.md": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-e2e-orchestration-workflow/design.md": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-e2e-orchestration-workflow/tasks.md": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [
+        "bd-snxi"
+      ],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-e2e-orchestration-workflow/specs/workflows/e2e-orchestration/spec.md": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/e2e-orchestration/spec.md": {
+      "createdBy": "bd-snxi",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/e2e-orchestration"
       ],
       "rulesApplied": [
         "module-development.md",

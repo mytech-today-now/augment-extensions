@@ -1,0 +1,60 @@
+{
+  "name": "component-design",
+  "version": "1.0.0",
+  "displayName": "Component Design Workflow",
+  "description": "Project-agnostic guidance for reusable component boundaries, public APIs, variants, applicable states, accessibility, and implementation handoff.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 43613,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/component-design.",
+      "Read rules/00-index.md and the rules that apply to the component contract.",
+      "Supply product, platform, framework, design-system, and accessibility decisions from the consuming project."
+    ]
+  },
+  "tags": [
+    "component design",
+    "component specification",
+    "component API",
+    "reusable components",
+    "component boundaries",
+    "component variants",
+    "component states",
+    "implementation handoff",
+    "accessibility",
+    "workflows"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/component-specification-template.md",
+    "examples/topic-filter-specification.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-purpose-and-boundaries.md",
+    "rules/02-api-and-variants.md",
+    "rules/03-states-and-transitions.md",
+    "rules/04-accessibility-and-interaction.md",
+    "rules/05-documentation-and-handoff.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/component-specification-template.md",
+    "examples/topic-filter-specification.md",
+    "rules/00-index.md",
+    "rules/01-purpose-and-boundaries.md",
+    "rules/02-api-and-variants.md",
+    "rules/03-states-and-transitions.md",
+    "rules/04-accessibility-and-interaction.md",
+    "rules/05-documentation-and-handoff.md"
+  ]
+}

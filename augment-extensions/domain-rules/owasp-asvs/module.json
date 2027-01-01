@@ -1,0 +1,62 @@
+{
+  "name": "owasp-asvs",
+  "version": "1.0.0",
+  "displayName": "OWASP ASVS Review Guidance",
+  "description": "Project-agnostic guidance for scoped, evidence-based application security reviews using version-qualified OWASP ASVS references.",
+  "type": "domain-rules",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "OWASP ASVS",
+    "ASVS",
+    "application security verification",
+    "security review",
+    "security checklist",
+    "verification guidance",
+    "application security review"
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "examples/README.md",
+    "examples/evidence-matrix.md",
+    "examples/finding-record.md",
+    "examples/review-scope-worksheet.md",
+    "metadata.json",
+    "module.json",
+    "rules/01-scope-the-review.md",
+    "rules/02-select-release-level-and-applicability.md",
+    "rules/03-map-evidence-and-record-results.md",
+    "rules/04-navigate-asvs-v5-control-areas.md",
+    "rules/05-write-findings-and-report-limits.md",
+    "sources.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/evidence-matrix.md",
+    "examples/finding-record.md",
+    "examples/review-scope-worksheet.md",
+    "rules/01-scope-the-review.md",
+    "rules/02-select-release-level-and-applicability.md",
+    "rules/03-map-evidence-and-record-results.md",
+    "rules/04-navigate-asvs-v5-control-areas.md",
+    "rules/05-write-findings-and-report-limits.md",
+    "sources.md"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "augmentMinVersion": "1.0.0"
+  },
+  "augment": {
+    "characterCount": 34982,
+    "priority": "high",
+    "category": "domain-rules",
+    "autoLoad": false
+  },
+  "installation": {
+    "required": false,
+    "dependencies": []
+  }
+}

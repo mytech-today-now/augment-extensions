@@ -61,8 +61,13 @@ augment-extensions/coding-standards/rails/** text eol=lf
 augment-extensions/coding-standards/react-native-testing-library/** text eol=lf
 cli/MODULES.md text eol=lf
 augment-extensions/workflows/tool-calling/** text eol=lf
-
+augment-extensions/coding-standards/owasp/** text eol=lf
 augment-extensions/domain-rules/access-control/** text eol=lf
+augment-extensions/examples/owasp-vulnerable-fixed/** text eol=lf
 augment-extensions/workflows/responsive-design/** text eol=lf
+augment-extensions/workflows/design-system/** text eol=lf
+augment-extensions/workflows/design-debt/** text eol=lf
 augment-extensions/workflows/information-architecture/** text eol=lf
+augment-extensions/workflows/brand-consistency/** text eol=lf
 augment-extensions/workflows/mutation-testing/** text eol=lf
+augment-extensions/workflows/e2e-orchestration/** text eol=lf

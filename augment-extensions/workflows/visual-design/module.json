@@ -1,0 +1,58 @@
+{
+  "name": "visual-design",
+  "version": "1.0.0",
+  "displayName": "Visual Design Workflow",
+  "description": "Project-agnostic workflow for applying and reviewing visual design against goals, constraints, project design systems, and available evidence.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 26461,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/visual-design.",
+      "Read README.md and the rules that apply to the design task.",
+      "Use the consuming project's requirements, design system, supported platforms, and configured checks."
+    ]
+  },
+  "tags": [
+    "visual design",
+    "visual-design workflow",
+    "design review",
+    "design critique",
+    "AI-generated design",
+    "human-created design",
+    "spacing",
+    "typography",
+    "color",
+    "visual hierarchy",
+    "design evidence",
+    "project-agnostic"
+  ],
+  "files": [
+    "README.md",
+    "examples/apply-principles.md",
+    "examples/design-review-report.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-context-and-evidence.md",
+    "rules/02-apply-visual-principles.md",
+    "rules/03-review-designs.md",
+    "rules/04-reporting-and-limitations.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/apply-principles.md",
+    "examples/design-review-report.md",
+    "rules/00-index.md",
+    "rules/01-context-and-evidence.md",
+    "rules/02-apply-visual-principles.md",
+    "rules/03-review-designs.md",
+    "rules/04-reporting-and-limitations.md"
+  ]
+}

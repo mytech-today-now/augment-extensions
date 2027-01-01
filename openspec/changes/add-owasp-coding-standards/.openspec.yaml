@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-31
+goal: Add source-verified, project-agnostic OWASP secure coding guidance and
+  generic CLI/package coverage

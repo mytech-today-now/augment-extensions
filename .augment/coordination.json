@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-01T00:56:53Z",
+  "lastUpdated": "2027-01-01T03:06:32.932Z",
   "specs": {
     "workflows/design-critique": {
       "path": "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
@@ -5451,6 +5451,49 @@
         "openspec/changes/archive/2026-12-31-add-test-review-workflow/specs/workflows/test-review/spec.md",
         "openspec/specs/workflows/test-review/spec.md",
         "openspec/changes/archive/2026-12-31-add-test-review-workflow/.openspec.yaml"
+      ],
+      "dependencies": []
+    },
+    "workflows/mutation-testing": {
+      "path": "openspec\\changes\\archive\\2026-12-31-add-mutation-testing-workflow\\proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-51ed"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "augment-extensions/workflows/mutation-testing/README.md",
+        "augment-extensions/workflows/mutation-testing/examples/README.md",
+        "augment-extensions/workflows/mutation-testing/examples/run-record-template.md",
+        "augment-extensions/workflows/mutation-testing/examples/synthetic-run-record.md",
+        "augment-extensions/workflows/mutation-testing/module.json",
+        "augment-extensions/workflows/mutation-testing/rules/00-index.md",
+        "augment-extensions/workflows/mutation-testing/rules/01-question-and-scope.md",
+        "augment-extensions/workflows/mutation-testing/rules/02-baseline.md",
+        "augment-extensions/workflows/mutation-testing/rules/03-tool-selection-and-configuration.md",
+        "augment-extensions/workflows/mutation-testing/rules/04-safe-execution.md",
+        "augment-extensions/workflows/mutation-testing/rules/05-classify-outcomes.md",
+        "augment-extensions/workflows/mutation-testing/rules/06-score-and-evidence.md",
+        "augment-extensions/workflows/mutation-testing/rules/07-investigate-and-improve.md",
+        "augment-extensions/workflows/mutation-testing/rules/08-report-and-repeat.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/mutation-testing-workflow-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-31-add-mutation-testing-workflow/.openspec.yaml",
+        "openspec/changes/archive/2026-12-31-add-mutation-testing-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-mutation-testing-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-mutation-testing-workflow/specs/workflows/mutation-testing/spec.md",
+        "openspec/changes/archive/2026-12-31-add-mutation-testing-workflow/tasks.md",
+        "openspec/specs/workflows/mutation-testing/spec.md",
+        "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
     }
@@ -19054,6 +19097,14 @@
         "openspec/specs/workflows/test-review/spec.md",
         "openspec/changes/archive/2026-12-31-add-test-review-workflow/.openspec.yaml"
       ],
+      "dependencies": []
+    },
+    "bd-51ed": {
+      "title": "Add mutation-testing workflow module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
       "dependencies": []
     }
   },

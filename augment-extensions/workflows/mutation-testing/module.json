@@ -1,0 +1,66 @@
+{
+  "name": "mutation-testing",
+  "version": "1.0.0",
+  "displayName": "Mutation Testing Workflow",
+  "description": "Project-agnostic guidance for assessing test effectiveness with scoped, safe mutation runs and tool-defined evidence.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 25496,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/mutation-testing.",
+      "Read the rules that apply to the assessment question and risk.",
+      "Use the consuming project's policies, tools, environments, and approval process."
+    ]
+  },
+  "tags": [
+    "mutation testing",
+    "mutation testing workflow",
+    "mutants",
+    "mutation score",
+    "test effectiveness",
+    "mutation analysis",
+    "mutation operators",
+    "survived mutants",
+    "test oracle",
+    "testing evidence"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/run-record-template.md",
+    "examples/synthetic-run-record.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-question-and-scope.md",
+    "rules/02-baseline.md",
+    "rules/03-tool-selection-and-configuration.md",
+    "rules/04-safe-execution.md",
+    "rules/05-classify-outcomes.md",
+    "rules/06-score-and-evidence.md",
+    "rules/07-investigate-and-improve.md",
+    "rules/08-report-and-repeat.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/run-record-template.md",
+    "examples/synthetic-run-record.md",
+    "rules/00-index.md",
+    "rules/01-question-and-scope.md",
+    "rules/02-baseline.md",
+    "rules/03-tool-selection-and-configuration.md",
+    "rules/04-safe-execution.md",
+    "rules/05-classify-outcomes.md",
+    "rules/06-score-and-evidence.md",
+    "rules/07-investigate-and-improve.md",
+    "rules/08-report-and-repeat.md"
+  ]
+}

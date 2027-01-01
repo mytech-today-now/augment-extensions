@@ -82,6 +82,8 @@ const agentSelfCritiqueId = 'workflows/agent-self-critique';
 expected.push(agentSelfCritiqueId);
 const qualityGatesId = 'workflows/quality-gates';
 expected.push(qualityGatesId);
+const mutationTestingId = 'workflows/mutation-testing';
+expected.push(mutationTestingId);
 const testReviewId = 'workflows/test-review';
 expected.push(testReviewId);
 const codeReviewId = 'workflows/code-review';
@@ -7707,6 +7709,135 @@ async function verifyMinimumRuntimeConsumer(consumer, packageRoot) {
   }
   checks.push('packaged sync watch');
 
+  const packagedMutationTesting = discoverModules().find(module => module.fullName === mutationTestingId);
+  check('installed mutation-testing metadata, catalogs, assets, search, show, and validation survive packaging', () => {
+    assert(packagedMutationTesting, 'Packaged mutation-testing workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === mutationTestingId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedMutationTesting.path, 'module.json'), 'utf8'));
+    const {
+      calculateModuleCharacterCount, moduleMatchesSearch, validateModuleMetadata, validateModuleStructure
+    } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'mutation-testing');
+    assert.strictEqual(manifest.displayName, 'Mutation Testing Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedMutationTesting.path).sort());
+    assert.strictEqual(new Set(manifest.files).size, manifest.files.length);
+    assert.deepStrictEqual(getGuiModuleAssets(packagedMutationTesting), manifest.guiAssets.slice().sort());
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset) && asset.endsWith('.md')));
+    assert(!manifest.guiAssets.includes('module.json'));
+    assert.strictEqual(validateModuleMetadata(manifest).valid, true);
+    assert.strictEqual(validateModuleStructure(packagedMutationTesting.path).valid, true);
+    assert.strictEqual(calculateModuleCharacterCount(packagedMutationTesting.path), manifest.augment.characterCount);
+    assert(command(['validate', mutationTestingId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === mutationTestingId).length, 1);
+    assert(command(['list']).stdout.includes(mutationTestingId));
+
+    for (const asset of manifest.guiAssets) {
+      const assetPath = path.resolve(packagedMutationTesting.path, asset);
+      const relative = path.relative(packagedMutationTesting.path, assetPath);
+      assert(relative && !relative.startsWith('..') && !path.isAbsolute(relative),
+        'Packaged mutation-testing GUI asset escaped its module directory: ' + asset);
+      const content = fs.readFileSync(assetPath, 'utf8');
+      assert(content.trim().length > 0);
+      assert(command(['show', mutationTestingId, asset, '--format', 'text']).stdout.includes(content));
+    }
+    for (const query of [mutationTestingId, 'Mutation Testing Workflow', 'mutants', 'mutation score', 'test effectiveness']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + mutationTestingId), 'Packaged search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + mutationTestingId).length - 1, 1);
+      assert(moduleMatchesSearch(packagedMutationTesting, query));
+    }
+    assert.strictEqual(validateModuleMetadata({
+      ...manifest, files: [...manifest.files, manifest.files[0]]
+    }).valid, false, 'Duplicate packaged file declarations must fail validation');
+    assert.strictEqual(validateModuleMetadata({
+      ...manifest, guiAssets: [...manifest.guiAssets, '../README.md']
+    }).valid, false, 'Unsafe packaged GUI assets must fail validation');
+    assert.strictEqual(validateModuleMetadata({
+      ...manifest, guiAssets: [...manifest.guiAssets, 'rules/unlisted.md']
+    }).valid, false, 'Undeclared packaged GUI assets must fail validation');
+    const unsafeAssets = {
+      ...packagedMutationTesting,
+      metadata: {
+        ...manifest,
+        guiAssets: [...manifest.guiAssets, '../README.md', 'examples/missing.md', 'rules/unlisted.md']
+      }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(unsafeAssets), manifest.guiAssets.slice().sort());
+    for (const catalog of ['modules.md']) {
+      assert(fs.readFileSync(path.join(packageRoot, catalog), 'utf8').includes(mutationTestingId),
+        'Packaged catalog omitted ' + mutationTestingId + ': ' + catalog);
+    }
+  });
+  const mutationTestingManifest = JSON.parse(fs.readFileSync(
+    path.join(packagedMutationTesting.path, 'module.json'), 'utf8'
+  ));
+  const mutationTestingProject = path.join(consumer, 'mutation-testing GUI fixture');
+  const mutationTestingConfig = path.join(mutationTestingProject, '.augment', 'extensions.json');
+  const mutationTestingHandwritten = path.join(mutationTestingProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(mutationTestingHandwritten), { recursive: true });
+  const mutationTestingProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'mutation-testing fixture' }
+  };
+  fs.writeFileSync(mutationTestingConfig, JSON.stringify(mutationTestingProjectState));
+  fs.writeFileSync(mutationTestingHandwritten, '# Keep this file\n');
+  let mutationTestingSelectionCount = 0;
+  const mutationTestingLogStart = logs.length;
+  const mutationTestingOriginalDirectory = process.cwd();
+  try {
+    process.chdir(mutationTestingProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'mutation score' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: mutationTestingId }, ...mutationTestingManifest.guiAssets.map(asset => ({ asset })),
+      { asset: 'back' },
+      { action: 'link-workflows' }, { selectedModules: [mutationTestingId, tokenBudgetId] }, { confirm: false },
+      { action: 'link-workflows' }, { selectedModules: [mutationTestingId, tokenBudgetId] }, { confirm: true },
+      { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
+      { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === mutationTestingId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of mutationTestingManifest.guiAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset),
+          'Installed GUI omitted mutation-testing asset ' + asset);
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        mutationTestingSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === mutationTestingId));
+        const state = JSON.parse(fs.readFileSync(mutationTestingConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === mutationTestingId),
+          mutationTestingSelectionCount === 3
+        );
+      }
+    });
+  } finally {
+    process.chdir(mutationTestingOriginalDirectory);
+  }
+  check('installed mutation-testing GUI searches, browses assets, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(mutationTestingLogStart).join('\n');
+    assert.strictEqual(mutationTestingSelectionCount, 3);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(mutationTestingConfig, 'utf8')), mutationTestingProjectState);
+    assert.strictEqual(fs.readFileSync(mutationTestingHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + mutationTestingId));
+    assert(output.includes('Purpose: ' + packagedMutationTesting.metadata.description));
+    for (const asset of mutationTestingManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedMutationTesting.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display mutation-testing asset ' + asset);
+    }
+  });
   console.log(JSON.stringify({ status: 'passed', node: process.version, checks }));
 }
 

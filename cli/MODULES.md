@@ -2127,6 +2127,27 @@ augx link workflows/local-ai-stack
 augx link workflows/migration
 ```
 
+### Mutation Testing Workflow
+- **Module**: `workflows/mutation-testing`
+- **Version**: 1.0.0
+- **Character Count**: ~25,496
+- **Description**: Project-agnostic guidance for assessing test effectiveness with scoped, safe mutation runs and tool-defined evidence.
+- **Contents**:
+  - 00 index
+  - 01 question and scope
+  - 02 baseline
+  - 03 tool selection and configuration
+  - 04 safe execution
+  - 05 classify outcomes
+  - 06 score and evidence
+  - 07 investigate and improve
+  - 08 report and repeat
+
+**Usage**:
+```bash
+augx link workflows/mutation-testing
+```
+
 ### Agent Observability Workflow
 - **Module**: `workflows/observability`
 - **Version**: 1.0.0

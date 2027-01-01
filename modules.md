@@ -1998,6 +1998,21 @@ augx show workflows/quality-gates README.md
 augx link workflows/quality-gates
 ```
 
+### Mutation Testing Workflow
+- **Module**: `workflows/mutation-testing`
+- **Version**: 1.0.0
+- **Character Count**: ~25,496
+- **Description**: Project-agnostic guidance for scoping safe mutation assessments and interpreting tool-defined results as limited evidence about test effectiveness.
+- **Contents**: Eight rules covering scope, baseline, tool choice, safe runs, outcome categories, score denominators, survivor review, retesting, and reporting, plus a synthetic run record and reusable template.
+- **Boundaries**: Static guidance only. It does not install a mutation tool, execute tests, inspect a consumer, enforce a quality gate, or approve a release.
+
+**Usage**:
+```bash
+augx search "mutation score"
+augx show workflows/mutation-testing README.md
+augx link workflows/mutation-testing
+```
+
 ### Release Pipeline Workflow
 - **Module**: `workflows/release-pipeline`
 - **Version**: 1.0.0

@@ -2215,6 +2215,22 @@ augx show workflows/mutation-testing README.md
 augx link workflows/mutation-testing
 ```
 
+
+### Coverage Enforcement Workflow
+- **Module**: `workflows/coverage-enforcement`
+- **Version**: 1.0.0
+- **Character Count**: 32,093
+- **Description**: Project-agnostic guidance for measuring line, branch, and mutation coverage and applying project-owned thresholds with reviewable evidence.
+- **Contents**: Six focused rules, a tool-neutral policy record template, and a synthetic policy example with explicitly illustrative values.
+- **Boundaries**: Static guidance only. It does not install coverage tools, run tests, configure CI, enforce a consuming project's threshold, or approve a release.
+
+**Usage**:
+```bash
+augx search "coverage thresholds"
+augx show workflows/coverage-enforcement README.md
+augx link workflows/coverage-enforcement
+```
+
 ### Flaky Test Workflow
 - **Module**: workflows/flaky-test
 - **Version**: 1.0.0
@@ -2617,12 +2633,12 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 153
+- **Total Modules**: 154
 - **Coding Standards**: 60
 - **Domain Rules**: 37
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 45
+- **Workflows**: 46
 - **Legacy Workflow Manifests**: 3
 - **Examples**: 8
 - **Total Skills**: 4
-- **Total Character Count**: ~7,878,248
+- **Total Character Count**: ~7,910,341

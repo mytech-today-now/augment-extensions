@@ -1,0 +1,64 @@
+{
+  "name": "coverage-enforcement",
+  "version": "1.0.0",
+  "displayName": "Coverage Enforcement Workflow",
+  "description": "Project-agnostic guidance for measuring and enforcing line, branch, and mutation coverage thresholds with transparent scope, evidence, exceptions, and limitations.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 32093,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/coverage-enforcement.",
+      "Read README.md and the rules that apply to the measurement or policy decision.",
+      "Use the consuming project's documented tools, scope, verification process, and approval path."
+    ]
+  },
+  "tags": [
+    "code coverage",
+    "line coverage",
+    "branch coverage",
+    "mutation coverage",
+    "mutation score",
+    "coverage thresholds",
+    "coverage policy",
+    "coverage enforcement",
+    "coverage reporting",
+    "coverage exclusions",
+    "test evidence",
+    "CI coverage"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/coverage-policy-record-template.md",
+    "examples/synthetic-coverage-policy-record.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-measurement-and-scope.md",
+    "rules/02-select-thresholds.md",
+    "rules/03-enforce-and-report.md",
+    "rules/04-mutation-measurements.md",
+    "rules/05-exclusions-and-metric-integrity.md",
+    "rules/06-policy-changes-and-exceptions.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/coverage-policy-record-template.md",
+    "examples/synthetic-coverage-policy-record.md",
+    "rules/00-index.md",
+    "rules/01-measurement-and-scope.md",
+    "rules/02-select-thresholds.md",
+    "rules/03-enforce-and-report.md",
+    "rules/04-mutation-measurements.md",
+    "rules/05-exclusions-and-metric-integrity.md",
+    "rules/06-policy-changes-and-exceptions.md"
+  ]
+}

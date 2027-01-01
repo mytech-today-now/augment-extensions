@@ -2335,6 +2335,26 @@ augx link workflows/migration
 augx link workflows/mutation-testing
 ```
 
+
+### Coverage Enforcement Workflow
+- **Module**: `workflows/coverage-enforcement`
+- **Version**: 1.0.0
+- **Character Count**: ~32,093
+- **Description**: Project-agnostic guidance for measuring and enforcing line, branch, and mutation coverage thresholds with transparent scope, evidence, exceptions, and limitations.
+- **Contents**:
+  - 00 index
+  - 01 measurement and scope
+  - 02 select thresholds
+  - 03 enforce and report
+  - 04 mutation measurements
+  - 05 exclusions and metric integrity
+  - 06 policy changes and exceptions
+
+**Usage**:
+```bash
+augx link workflows/coverage-enforcement
+```
+
 ### Agent Observability Workflow
 - **Module**: `workflows/observability`
 - **Version**: 1.0.0
@@ -2767,10 +2787,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 153
+- **Total Modules**: 154
 - **Coding Standards**: 60
 - **Domain Rules**: 37
-- **Workflows**: 45
+- **Workflows**: 46
 - **Examples**: 8
 - **Workflow**: 3
-- **Total Character Count**: ~7,878,218
+- **Total Character Count**: ~7,910,311

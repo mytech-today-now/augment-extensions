@@ -5988,6 +5988,48 @@
         "openspec/specs/workflows/performance-testing/spec.md"
       ],
       "dependencies": []
+    },
+    "workflows/coverage-enforcement": {
+      "path": "openspec/changes/archive/2027-01-01-add-coverage-enforcement-workflow/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-phm3"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/workflows/coverage-enforcement/README.md",
+        "augment-extensions/workflows/coverage-enforcement/examples/README.md",
+        "augment-extensions/workflows/coverage-enforcement/examples/coverage-policy-record-template.md",
+        "augment-extensions/workflows/coverage-enforcement/examples/synthetic-coverage-policy-record.md",
+        "augment-extensions/workflows/coverage-enforcement/module.json",
+        "augment-extensions/workflows/coverage-enforcement/rules/00-index.md",
+        "augment-extensions/workflows/coverage-enforcement/rules/01-measurement-and-scope.md",
+        "augment-extensions/workflows/coverage-enforcement/rules/02-select-thresholds.md",
+        "augment-extensions/workflows/coverage-enforcement/rules/03-enforce-and-report.md",
+        "augment-extensions/workflows/coverage-enforcement/rules/04-mutation-measurements.md",
+        "augment-extensions/workflows/coverage-enforcement/rules/05-exclusions-and-metric-integrity.md",
+        "augment-extensions/workflows/coverage-enforcement/rules/06-policy-changes-and-exceptions.md",
+        "tests/coverage-enforcement-module.test.ts",
+        "openspec/changes/archive/2027-01-01-add-coverage-enforcement-workflow/.openspec.yaml",
+        "openspec/changes/archive/2027-01-01-add-coverage-enforcement-workflow/proposal.md",
+        "openspec/changes/archive/2027-01-01-add-coverage-enforcement-workflow/design.md",
+        "openspec/changes/archive/2027-01-01-add-coverage-enforcement-workflow/specs/workflows/coverage-enforcement/spec.md",
+        "openspec/changes/archive/2027-01-01-add-coverage-enforcement-workflow/tasks.md",
+        "openspec/specs/workflows/coverage-enforcement/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -20090,6 +20132,48 @@
       ],
       "dependencies": [],
       "lastUpdated": "2027-01-01T18:25:46.000Z"
+    },
+    "bd-phm3": {
+      "title": "Add coverage enforcement workflow module",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/coverage-enforcement"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/workflows/coverage-enforcement/README.md",
+        "augment-extensions/workflows/coverage-enforcement/examples/README.md",
+        "augment-extensions/workflows/coverage-enforcement/examples/coverage-policy-record-template.md",
+        "augment-extensions/workflows/coverage-enforcement/examples/synthetic-coverage-policy-record.md",
+        "augment-extensions/workflows/coverage-enforcement/module.json",
+        "augment-extensions/workflows/coverage-enforcement/rules/00-index.md",
+        "augment-extensions/workflows/coverage-enforcement/rules/01-measurement-and-scope.md",
+        "augment-extensions/workflows/coverage-enforcement/rules/02-select-thresholds.md",
+        "augment-extensions/workflows/coverage-enforcement/rules/03-enforce-and-report.md",
+        "augment-extensions/workflows/coverage-enforcement/rules/04-mutation-measurements.md",
+        "augment-extensions/workflows/coverage-enforcement/rules/05-exclusions-and-metric-integrity.md",
+        "augment-extensions/workflows/coverage-enforcement/rules/06-policy-changes-and-exceptions.md",
+        "tests/coverage-enforcement-module.test.ts",
+        "openspec/changes/archive/2027-01-01-add-coverage-enforcement-workflow/.openspec.yaml",
+        "openspec/changes/archive/2027-01-01-add-coverage-enforcement-workflow/proposal.md",
+        "openspec/changes/archive/2027-01-01-add-coverage-enforcement-workflow/design.md",
+        "openspec/changes/archive/2027-01-01-add-coverage-enforcement-workflow/specs/workflows/coverage-enforcement/spec.md",
+        "openspec/changes/archive/2027-01-01-add-coverage-enforcement-workflow/tasks.md",
+        "openspec/specs/workflows/coverage-enforcement/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -22435,7 +22519,8 @@
         "bd-mhfg",
         "bd-zpey",
         "bd-snxi",
-        "bd-emsk"
+        "bd-emsk",
+        "bd-phm3"
       ],
       "governedBy": [
         "terminal-manager",
@@ -23649,7 +23734,8 @@
         "bd-mhfg",
         "bd-zpey",
         "bd-snxi",
-        "bd-emsk"
+        "bd-emsk",
+        "bd-phm3"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -24519,7 +24605,8 @@
         "bd-mhfg",
         "bd-zpey",
         "bd-snxi",
-        "bd-emsk"
+        "bd-emsk",
+        "bd-phm3"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -24753,7 +24840,8 @@
         "bd-mhfg",
         "bd-zpey",
         "bd-snxi",
-        "bd-emsk"
+        "bd-emsk",
+        "bd-phm3"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -25669,7 +25757,8 @@
         "bd-mhfg",
         "bd-zpey",
         "bd-snxi",
-        "bd-emsk"
+        "bd-emsk",
+        "bd-phm3"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -25864,7 +25953,8 @@
         "bd-mhfg",
         "bd-zpey",
         "bd-snxi",
-        "bd-emsk"
+        "bd-emsk",
+        "bd-phm3"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -26477,7 +26567,8 @@
         "bd-zrvt",
         "bd-49q2",
         "bd-snxi",
-        "bd-emsk"
+        "bd-emsk",
+        "bd-phm3"
       ],
       "governedBy": [
         "terminal-manager",
@@ -56785,6 +56876,253 @@
       "modifiedBy": [],
       "governedBy": [
         "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/coverage-enforcement/README.md": {
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-phm3"
+    },
+    "augment-extensions/workflows/coverage-enforcement/examples/README.md": {
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-phm3"
+    },
+    "augment-extensions/workflows/coverage-enforcement/examples/coverage-policy-record-template.md": {
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-phm3"
+    },
+    "augment-extensions/workflows/coverage-enforcement/examples/synthetic-coverage-policy-record.md": {
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-phm3"
+    },
+    "augment-extensions/workflows/coverage-enforcement/module.json": {
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-phm3"
+    },
+    "augment-extensions/workflows/coverage-enforcement/rules/00-index.md": {
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-phm3"
+    },
+    "augment-extensions/workflows/coverage-enforcement/rules/01-measurement-and-scope.md": {
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-phm3"
+    },
+    "augment-extensions/workflows/coverage-enforcement/rules/02-select-thresholds.md": {
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-phm3"
+    },
+    "augment-extensions/workflows/coverage-enforcement/rules/03-enforce-and-report.md": {
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-phm3"
+    },
+    "augment-extensions/workflows/coverage-enforcement/rules/04-mutation-measurements.md": {
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-phm3"
+    },
+    "augment-extensions/workflows/coverage-enforcement/rules/05-exclusions-and-metric-integrity.md": {
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-phm3"
+    },
+    "augment-extensions/workflows/coverage-enforcement/rules/06-policy-changes-and-exceptions.md": {
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-phm3"
+    },
+    "tests/coverage-enforcement-module.test.ts": {
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-phm3"
+    },
+    "openspec/changes/archive/2027-01-01-add-coverage-enforcement-workflow/.openspec.yaml": {
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-phm3"
+    },
+    "openspec/changes/archive/2027-01-01-add-coverage-enforcement-workflow/proposal.md": {
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-phm3"
+    },
+    "openspec/changes/archive/2027-01-01-add-coverage-enforcement-workflow/design.md": {
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-phm3"
+    },
+    "openspec/changes/archive/2027-01-01-add-coverage-enforcement-workflow/specs/workflows/coverage-enforcement/spec.md": {
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-phm3"
+    },
+    "openspec/changes/archive/2027-01-01-add-coverage-enforcement-workflow/tasks.md": {
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "createdBy": "bd-phm3"
+    },
+    "openspec/specs/workflows/coverage-enforcement/spec.md": {
+      "createdBy": "bd-phm3",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/coverage-enforcement"
       ],
       "rulesApplied": [
         "module-development.md",

@@ -91,6 +91,8 @@ const testStrategyId = 'workflows/test-strategy';
 expected.push(testStrategyId);
 const mutationTestingId = 'workflows/mutation-testing';
 expected.push(mutationTestingId);
+const coverageEnforcementId = 'workflows/coverage-enforcement';
+expected.push(coverageEnforcementId);
 const testReviewId = 'workflows/test-review';
 expected.push(testReviewId);
 const testGenerationId = 'workflows/test-generation';
@@ -9051,6 +9053,125 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display performance-testing asset ' + asset);
+    }
+  });
+  const packagedCoverageEnforcement = discoverModules().find(module => module.fullName === coverageEnforcementId);
+  check('installed coverage-enforcement inventory, metadata, CLI discovery, and declared assets survive packaging', () => {
+    assert(packagedCoverageEnforcement, 'Packaged coverage-enforcement workflow was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedCoverageEnforcement.path, 'module.json'), 'utf8'));
+    const moduleSystem = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'coverage-enforcement');
+    assert.strictEqual(manifest.displayName, 'Coverage Enforcement Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert(moduleSystem.validateModuleMetadata(manifest).valid, 'Packaged coverage-enforcement metadata is invalid');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedCoverageEnforcement.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedCoverageEnforcement), manifest.guiAssets.slice().sort());
+    assert.strictEqual(
+      moduleSystem.calculateModuleCharacterCount(packagedCoverageEnforcement.path),
+      manifest.augment.characterCount
+    );
+    assert(command(['validate', coverageEnforcementId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(discoverModules().filter(module => module.fullName === coverageEnforcementId).length, 1);
+    assert.strictEqual(
+      filterModulesForGui(discoverModules()).filter(module => module.fullName === coverageEnforcementId).length,
+      1
+    );
+    assert(command(['list']).stdout.includes(coverageEnforcementId), 'Packaged augx list omitted coverage-enforcement');
+    const details = JSON.parse(command(['show', coverageEnforcementId, '--json']).stdout);
+    assert.strictEqual(details.name, coverageEnforcementId);
+    assert(details.description.includes('line, branch, and mutation'));
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedCoverageEnforcement.path, asset), 'utf8');
+      assert(content.trim(), 'Packaged coverage-enforcement asset was empty: ' + asset);
+      assert(command(['show', coverageEnforcementId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged coverage-enforcement asset was not readable: ' + asset);
+    }
+    for (const query of [coverageEnforcementId, 'line coverage', 'branch coverage', 'mutation coverage', 'coverage thresholds']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + coverageEnforcementId), 'Packaged coverage-enforcement search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + coverageEnforcementId).length - 1, 1,
+        'Packaged coverage-enforcement search returned a duplicate for ' + query);
+      assert(moduleSystem.moduleMatchesSearch(packagedCoverageEnforcement, query),
+        'Generic module search did not match ' + query);
+    }
+    assert(!manifest.guiAssets.includes('module.json'), 'Module metadata must not be exposed as a browsable guide');
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)), 'Every GUI asset must be declared in files');
+    const invalidAssets = {
+      ...packagedCoverageEnforcement,
+      metadata: { ...packagedCoverageEnforcement.metadata, guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md'] }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(invalidAssets), manifest.guiAssets.slice().sort());
+  });
+  const coverageEnforcementManifest = JSON.parse(fs.readFileSync(
+    path.join(packagedCoverageEnforcement.path, 'module.json'), 'utf8'
+  ));
+  const coverageEnforcementProject = path.join(consumer, 'coverage enforcement project unicodé');
+  const coverageEnforcementConfig = path.join(coverageEnforcementProject, '.augment', 'extensions.json');
+  const coverageEnforcementHandwritten = path.join(coverageEnforcementProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(coverageEnforcementHandwritten), { recursive: true });
+  const coverageEnforcementProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'coverage-enforcement fixture' }
+  };
+  fs.writeFileSync(coverageEnforcementConfig, JSON.stringify(coverageEnforcementProjectState));
+  fs.writeFileSync(coverageEnforcementHandwritten, '# Keep this user file\n');
+  let coverageEnforcementSelectionCount = 0;
+  const coverageEnforcementLogStart = logs.length;
+  const coverageEnforcementOriginalDirectory = process.cwd();
+  try {
+    process.chdir(coverageEnforcementProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'coverage enforcement' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: coverageEnforcementId },
+      ...coverageEnforcementManifest.guiAssets.map(asset => ({ asset })),
+      { asset: 'back' },
+      { action: 'link-workflows' }, { selectedModules: [coverageEnforcementId, tokenBudgetId] }, { confirm: false },
+      { action: 'link-workflows' }, { selectedModules: [coverageEnforcementId, tokenBudgetId] }, { confirm: true },
+      { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
+      { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === coverageEnforcementId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) {
+        assert(!assetQuestion.choices.some(choice => choice.value === 'module.json'));
+        for (const asset of coverageEnforcementManifest.guiAssets) {
+          assert(assetQuestion.choices.some(choice => choice.value === asset), 'Installed GUI omitted asset ' + asset);
+        }
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        coverageEnforcementSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === coverageEnforcementId));
+        const state = JSON.parse(fs.readFileSync(coverageEnforcementConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === coverageEnforcementId),
+          coverageEnforcementSelectionCount === 3
+        );
+      }
+    });
+  } finally {
+    process.chdir(coverageEnforcementOriginalDirectory);
+  }
+  check('installed coverage-enforcement GUI searches, browses every asset, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(coverageEnforcementLogStart).join('\n');
+    const normalizedOutput = output.replace(/\s+/g, ' ');
+    assert.strictEqual(coverageEnforcementSelectionCount, 3);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(coverageEnforcementConfig, 'utf8')), coverageEnforcementProjectState);
+    assert.strictEqual(fs.readFileSync(coverageEnforcementHandwritten, 'utf8'), '# Keep this user file\n');
+    assert(output.includes('ID: ' + coverageEnforcementId));
+    assert(output.includes('Purpose: ' + packagedCoverageEnforcement.metadata.description));
+    for (const asset of coverageEnforcementManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedCoverageEnforcement.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && normalizedOutput.includes(snippet),
+        'Installed GUI did not display coverage-enforcement asset ' + asset);
     }
   });
   assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');

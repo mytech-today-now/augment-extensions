@@ -2264,6 +2264,25 @@ augx link workflows/responsive-design
 augx link workflows/security-review
 ```
 
+### Test Generation Workflow
+- **Module**: `workflows/test-generation`
+- **Version**: 1.0.0
+- **Character Count**: ~26,546
+- **Description**: Project-agnostic guidance for planning and drafting observable unit, integration, and property-based tests from requirements and risks.
+- **Contents**:
+  - 00 index
+  - 01 scope and coverage goals
+  - 02 unit tests
+  - 03 integration tests
+  - 04 property based tests
+  - 05 test data and isolation
+  - 06 review and report
+
+**Usage**:
+```bash
+augx link workflows/test-generation
+```
+
 ### Test Review Workflow
 - **Module**: `workflows/test-review`
 - **Version**: 1.0.0
@@ -2476,10 +2495,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 137
+- **Total Modules**: 138
 - **Coding Standards**: 59
 - **Domain Rules**: 36
-- **Workflows**: 32
+- **Workflows**: 33
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~7,338,203
+- **Total Character Count**: ~7,364,749

@@ -1119,7 +1119,7 @@ Collections bundle multiple related modules together for easier installation.
   - `coding-standards/html` (v1.0.0) - HTML standards
   - `coding-standards/css` (v1.0.0) - CSS standards
   - `coding-standards/js` (v1.0.0) - JavaScript standards
-- **Total Character Count**: ~6,801,660
+- **Total Character Count**: ~6,828,206
 - **Backward Compatibility**: Replaces the deprecated `coding-standards/html-css-js` module
 
 **Usage**:
@@ -2103,6 +2103,109 @@ augx show workflows/test-review README.md
 augx link workflows/test-review
 ```
 
+### Test Generation Workflow
+- **Module**: workflows/test-generation
+- **Version**: 1.0.0
+- **Character Count**: 26,546
+- **Description**: Project-agnostic guidance for planning observable unit, integration, and property-based tests from acceptance criteria and material risks.
+- **Contents**: Six focused rules and a fictional coverage matrix that maps requirements and risks to scenarios, test levels, assertions, and expected results.
+- **Boundaries**: Static guidance only. It does not run tests, generate test code automatically, add tools, configure CI, enforce coverage, or approve releases.
+
+**Usage**:
+
+    augx search "coverage matrix"
+    augx show workflows/test-generation README.md
+    augx link workflows/test-generation
+
+### Release Pipeline Workflow
+- **Module**: `workflows/release-pipeline`
+- **Version**: 1.0.0
+- **Character Count**: ~23,842
+- **Description**: Project-agnostic guidance for AI-assisted release readiness, CI gates, SemVer and changelog decisions, artifact verification, Augx exports, approvals, and recovery.
+- **Contents**: Five rules for readiness, versioning, artifact integrity, cross-platform exports, and approval and recovery, plus two static examples.
+- **Boundaries**: Static guidance only. It does not execute CI, create tags, publish packages, or deploy services.
+
+**Usage**:
+```bash
+augx link workflows/release-pipeline
+augx show workflows/release-pipeline README.md
+```
+
+### Release Notes Workflow
+- **Module**: `workflows/release-notes`
+- **Version**: 1.0.0
+- **Character Count**: 25,193
+- **Description**: Project-agnostic guidance for evidence-based release-note drafts, local version policy, human review, changelog consistency, and configured export artifacts.
+- **Contents**: Four focused rules, an examples index, and fictional examples for a successful review and a blocked draft.
+- **Boundaries**: Static guidance only. It does not generate releases, change versions, replace exports, create tags, publish, or deploy.
+
+**Usage**:
+```bash
+augx search "release notes"
+augx show workflows/release-notes README.md
+augx link workflows/release-notes
+```
+
+### Responsive Design Workflow
+- **Module**: <code>workflows/responsive-design</code>
+- **Version**: 1.0.0
+- **Character Count**: 28,424
+- **Description**: Project-agnostic workflow for planning and verifying layouts and components across content-driven breakpoints, interaction modes, and variable content.
+- **Contents**: Four focused rules, a synthetic layout decision, and a verification matrix for content variation, breakpoint boundaries, accessibility, and common failure modes.
+- **Boundaries**: Static guidance only. It does not inspect projects, change CSS, run browser checks, or certify accessibility.
+
+**Usage**:
+
+~~~bash
+augx search "responsive design"
+augx show workflows/responsive-design README.md
+augx link workflows/responsive-design
+~~~
+
+### Security Review Workflow
+- **Module**: `workflows/security-review`
+- **Version**: 1.0.0
+- **Character Count**: 16,783
+- **Description**: Project-agnostic review guidance for lightweight threat modeling, secret-scanning gates, dependency changes, and AI-generated code.
+- **Contents**: Four focused rules and a fictional review-record example, with review outcomes and evidence boundaries.
+- **Boundaries**: Static guidance only. It does not run scanners, require new tools, set risk scores, or define approval roles.
+
+**Usage**:
+```bash
+augx search "security review"
+augx show workflows/security-review README.md
+augx link workflows/security-review
+```
+
+### Access Control Review Workflow
+- **Module**: `workflows/access-control-review`
+- **Version**: 1.0.0
+- **Character Count**: ~23,279
+- **Description**: Project-agnostic workflow for authorization design, implementation review, automated and manual assessment, monitoring, and reassessment.
+- **Contents**: Five lifecycle rules, a synthetic authorization decision and review record, and optional OWASP references.
+- **Boundaries**: Static guidance only. It does not enforce authorization, change permissions, run scanners, monitor live services, or guarantee security or compliance.
+
+**Usage**:
+```bash
+augx search authorization
+augx show workflows/access-control-review README.md
+augx link workflows/access-control-review
+```
+
+### Accessibility Design Workflow
+- **Module**: <code>workflows/accessibility-design</code>
+- **Version**: 1.0.0
+- **Character Count**: 38,726
+- **Description**: Project-agnostic guidance for integrating accessibility and inclusion into discovery, requirements, interface design, handoff, and evidence-based review.
+- **Contents**: Five focused rules, a reusable accessibility design record template, and a fictional appointment flow example.
+- **Boundaries**: Static guidance only. It does not choose a project's policy, standard, conformance target, platform, or review process, and it does not evaluate or certify a product.
+
+**Usage**:
+```bash
+augx search "accessibility design"
+augx show workflows/accessibility-design README.md
+augx link workflows/accessibility-design
+```
 ### Token Budget Workflow
 - **Module**: `workflows/token-budget`
 - **Version**: 1.0.0
@@ -2371,11 +2474,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 127
+- **Total Modules**: 128
 - **Coding Standards**: 57
 - **Domain Rules**: 35
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 29
+- **Workflows**: 30
 - **Examples**: 7
 - **Total Skills**: 4
 - **Total Character Count**: ~6,917,806

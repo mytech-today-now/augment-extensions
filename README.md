@@ -34,7 +34,7 @@ Four categories cover language and framework standards, domain guidance, repeata
 | --- | ---: | --- |
 | [Coding standards](#coding-standards) | 58 | Practical guidance for languages, frameworks, platforms, and development tools. |
 | [Domain rules and visual design](#domain-rules) | 35 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms. |
-| [Workflows](#workflows) | 31 | Step-by-step processes and integrations for recurring development and team tasks. |
+| [Workflows](#workflows) | 32 | Step-by-step processes and integrations for recurring development and team tasks. |
 | [Examples](#examples) | 7 | Reusable project examples that show how patterns and integrations can fit together. |
 
 Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a plain-text list.
@@ -1775,7 +1775,7 @@ For faster iteration, run the relevant Vitest subset with `npm run test:unit` or
 
 ## Module Catalog
 
-This inventory covers all 136 module manifests maintained in this repository: 59 coding standards, 36 domain rules, 34 workflow modules, and 7 example modules. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
+This inventory covers all 137 module manifests maintained in this repository: 59 coding standards, 36 domain rules, 35 workflow modules, and 7 example modules. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
 
 <a id="coding-standards"></a>
 ### Coding Standards (59)
@@ -1881,7 +1881,7 @@ This inventory covers all 136 module manifests maintained in this repository: 59
 - [Visual Design System](augment-extensions/visual-design/README.md) (<code>visual-design</code>): Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation. Rule topics: Accessibility, Color, Typography, and Motion Rules; Design Practice Rules; Visual Design Guidance Index; Platform and Layout Guidance.
 
 <a id="workflows"></a>
-### Workflows (33)
+### Workflows (34)
 
 - [Access Control Review Workflow](augment-extensions/workflows/access-control-review/README.md) (<code>workflows/access-control-review</code>): Project-agnostic guidance for authorization design, implementation review, automated and manual assessment, monitoring, and reassessment. Rule topics: Scope and Authorization Design; Implementation Review; Automated Review and Testing; Manual Review; Monitoring and Reassessment.
 - [Accessibility Design Workflow](augment-extensions/workflows/accessibility-design/README.md) (<code>workflows/accessibility-design</code>): Project-agnostic guidance for integrating access needs into discovery, requirements, interface design, handoff, and evidence-based review without selecting project policy or claiming conformance. Rule topics: Project Scope and People; Requirements and Acceptance Criteria; Accessible Design Decisions; Specification and Handoff; Review Evidence and Follow-up.
@@ -1915,6 +1915,7 @@ This inventory covers all 136 module manifests maintained in this repository: 59
 - [Responsive Design Workflow](augment-extensions/workflows/responsive-design/README.md) (<code>workflows/responsive-design</code>): Project-agnostic workflow for choosing responsive layout behavior from content and interaction needs, then verifying breakpoints, variable content, accessibility, and common failures. Rule topics: Layout and Breakpoints; Components and Content; Accessibility and Interaction; Verification and Failure Modes.
 - [Security Review Workflow](augment-extensions/workflows/security-review/README.md) (<code>workflows/security-review</code>): Project-agnostic review guidance for threat modeling, secret-scanning gates, dependency changes, and AI-generated code. Rule topics: Scope and threat modeling; Secret-scanning review; Dependency review; Reviewing AI-generated code.
 - [Test Review Workflow](augment-extensions/workflows/test-review/README.md) (<code>workflows/test-review</code>): Project-agnostic guidance for reviewing specific human-written and AI-generated tests for behavior coverage, assertion strength, flakiness risk, and maintainability. Rule topics: Prepare the Review; Coverage and Assertions; Determinism and Flakiness; Maintainability; Evidence and Privacy; Findings and Disposition; Follow-up and Workflow Boundaries.
+- [Test Generation Workflow](augment-extensions/workflows/test-generation/README.md) (<code>workflows/test-generation</code>): Project-agnostic guidance for turning acceptance criteria and material risks into observable unit, integration, and property-based test cases. Rule topics: Scope and Coverage Goals; Unit Tests; Integration Tests; Property-Based Tests; Test Data and Isolation; Review and Report.
 - [Token Budget Workflow](augment-extensions/workflows/token-budget/README.md) (<code>workflows/token-budget</code>): Project-agnostic guidance for token-aware planning, usage tracking, context compaction, safe stops, scope reduction, and budget-aware review. Rule topics: Budget-aware planning; Usage tracking; Context compaction; Safe stops and handoffs.
 - [Tool Calling Workflow](augment-extensions/workflows/tool-calling/README.md) (<code>workflows/tool-calling</code>): Project-agnostic guidance for tool contracts, proposal validation, trusted authorization, bounded execution, error recovery, privacy-aware observability, and testing. Rule topics: Contracts and selection; Validation and authorization; Safe execution and control flow; Errors and recovery; Observability and privacy; Testing and evaluation.
 - [WordPress Plugin Development Workflow](augment-extensions/workflows/wordpress-plugin/README.md) (<code>workflows/wordpress-plugin</code>): Complete workflows for WordPress plugin development including scaffolding, development, testing, and WordPress.org submission processes. Optimized for AI-assisted development with OpenSpec and Beads integration. Rule topics: WordPress Plugin Development Best Practices; WordPress Plugin Development Workflow; WordPress.org Plugin Submission Workflow; WordPress Plugin Testing Workflow.

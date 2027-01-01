@@ -134,6 +134,8 @@ expected.push(appiumId);
 requestedCodingStandards.push(appiumId);
 expected.push(rntlId);
 requestedCodingStandards.push(rntlId);
+const testGenerationId = 'workflows/test-generation';
+expected.push(testGenerationId);
 const env = { ...process.env, TYPESAFE_API_KEY: '' };
 const checks = [];
 function check(name, callback) { const value = callback(); checks.push(name); return value; }
@@ -7551,6 +7553,99 @@ async function verify(consumer, packageRoot) {
     }
   });
   assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');
+  const packagedTestGeneration = discoverModules().find(module => module.fullName === testGenerationId);
+  check('installed test-generation inventory, safe assets, search, show, and validation survive packaging', () => {
+    assert(packagedTestGeneration, 'Packaged test-generation workflow was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedTestGeneration.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount, moduleMatchesSearch, validateModuleMetadata, validateModuleStructure } =
+      require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'test-generation');
+    assert.strictEqual(manifest.displayName, 'Test Generation Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedTestGeneration.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedTestGeneration), manifest.guiAssets.slice().sort());
+    assert.strictEqual(new Set(manifest.files).size, manifest.files.length);
+    assert.strictEqual(new Set(manifest.guiAssets).size, manifest.guiAssets.length);
+    assert(manifest.guiAssets.every(asset => asset.endsWith('.md') && manifest.files.includes(asset)));
+    assert.deepStrictEqual(manifest.files.filter(file => file.endsWith('.md')).sort(), manifest.guiAssets.slice().sort());
+    assert.strictEqual(validateModuleMetadata(manifest).valid, true);
+    assert.strictEqual(validateModuleStructure(packagedTestGeneration.path).valid, true);
+    assert.strictEqual(calculateModuleCharacterCount(packagedTestGeneration.path), manifest.augment.characterCount);
+    assert(command(['validate', testGenerationId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === testGenerationId).length, 1);
+    assert(command(['list']).stdout.includes(testGenerationId));
+    for (const asset of manifest.guiAssets) {
+      const assetPath = path.resolve(packagedTestGeneration.path, asset);
+      const relative = path.relative(packagedTestGeneration.path, assetPath);
+      assert(relative && !relative.startsWith('..') && !path.isAbsolute(relative));
+      const content = fs.readFileSync(assetPath, 'utf8');
+      assert(content.trim().length > 0);
+      assert(command(['show', testGenerationId, asset, '--format', 'text']).stdout.includes(content));
+    }
+    for (const query of [testGenerationId, 'Test Generation Workflow', 'coverage matrix', 'acceptance criteria', 'unit tests', 'integration tests', 'property-based testing', 'deterministic tests']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + testGenerationId));
+      assert.strictEqual(result.split('Module: ' + testGenerationId).length - 1, 1);
+      assert(moduleMatchesSearch(packagedTestGeneration, query));
+    }
+    assert(!command(['search', 'unlisted-generation-alias']).stdout.includes('Module: ' + testGenerationId));
+    assert.strictEqual(validateModuleMetadata({ ...manifest, guiAssets: [...manifest.guiAssets, '../README.md'] }).valid, false);
+    assert.strictEqual(validateModuleMetadata({ ...manifest, guiAssets: [...manifest.guiAssets, 'rules/unlisted.md'] }).valid, false);
+    assert(fs.readFileSync(path.join(packageRoot, 'modules.md'), 'utf8').includes(testGenerationId));
+  });
+  const testGenerationManifest = JSON.parse(fs.readFileSync(path.join(packagedTestGeneration.path, 'module.json'), 'utf8'));
+  const testGenerationProject = path.join(consumer, 'test-generation fixture');
+  const testGenerationConfig = path.join(testGenerationProject, '.augment', 'extensions.json');
+  const testGenerationHandwritten = path.join(testGenerationProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(testGenerationHandwritten), { recursive: true });
+  const testGenerationProjectState = { version: 'fixture', modules: [
+    { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+    { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+  ], settings: { custom: true }, custom: { source: 'test-generation fixture' } };
+  fs.writeFileSync(testGenerationConfig, JSON.stringify(testGenerationProjectState));
+  fs.writeFileSync(testGenerationHandwritten, '# Keep this file\\n');
+  let testGenerationSelectionCount = 0;
+  const testGenerationLogStart = logs.length;
+  const testGenerationOriginalDirectory = process.cwd();
+  try {
+    process.chdir(testGenerationProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'coverage matrix' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: testGenerationId }, ...testGenerationManifest.guiAssets.map(asset => ({ asset })),
+      { asset: 'back' }, { action: 'link-workflows' },
+      { selectedModules: [testGenerationId, tokenBudgetId] }, { confirm: false },
+      { action: 'link-workflows' }, { selectedModules: [testGenerationId, tokenBudgetId] }, { confirm: true },
+      { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert.strictEqual(moduleQuestion.choices.filter(choice => choice.value === testGenerationId).length, 1);
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of testGenerationManifest.guiAssets) assert(assetQuestion.choices.some(choice => choice.value === asset));
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        testGenerationSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === testGenerationId));
+        const state = JSON.parse(fs.readFileSync(testGenerationConfig, 'utf8'));
+        assert.strictEqual(state.modules.some(module => module.name === testGenerationId), testGenerationSelectionCount === 3);
+      }
+    });
+  } finally { process.chdir(testGenerationOriginalDirectory); }
+  check('installed test-generation GUI browses assets, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(testGenerationLogStart).join('\\n');
+    assert.strictEqual(testGenerationSelectionCount, 3);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(testGenerationConfig, 'utf8')), testGenerationProjectState);
+    assert.strictEqual(fs.readFileSync(testGenerationHandwritten, 'utf8'), '# Keep this file\\n');
+    assert(output.includes('ID: ' + testGenerationId));
+    assert(output.includes('Purpose: ' + packagedTestGeneration.metadata.description));
+    for (const asset of testGenerationManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedTestGeneration.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\\s+/g, ' ').includes(snippet));
+    }
+  });
+
   await commandWorker.terminate();
   console.log(JSON.stringify({ node: process.version, consumer, checks, commandExecution }));
 }

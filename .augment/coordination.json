@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-01T00:56:53Z",
+  "lastUpdated": "2027-01-01T02:22:44.520Z",
   "specs": {
     "workflows/design-critique": {
       "path": "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
@@ -5451,6 +5451,44 @@
         "openspec/changes/archive/2026-12-31-add-test-review-workflow/specs/workflows/test-review/spec.md",
         "openspec/specs/workflows/test-review/spec.md",
         "openspec/changes/archive/2026-12-31-add-test-review-workflow/.openspec.yaml"
+      ],
+      "dependencies": []
+    },
+    "workflows/test-generation": {
+      "path": "openspec/changes/archive/2026-12-31-add-test-generation-workflow/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-up93"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "cli/src/commands/__tests__/test-generation-workflow-module.integration.test.ts",
+        "augment-extensions/workflows/test-generation/module.json",
+        "augment-extensions/workflows/test-generation/README.md",
+        "augment-extensions/workflows/test-generation/examples/fictional-text-normalization-plan.md",
+        "augment-extensions/workflows/test-generation/examples/README.md",
+        "augment-extensions/workflows/test-generation/rules/00-index.md",
+        "augment-extensions/workflows/test-generation/rules/01-scope-and-coverage-goals.md",
+        "augment-extensions/workflows/test-generation/rules/02-unit-tests.md",
+        "augment-extensions/workflows/test-generation/rules/03-integration-tests.md",
+        "augment-extensions/workflows/test-generation/rules/04-property-based-tests.md",
+        "augment-extensions/workflows/test-generation/rules/05-test-data-and-isolation.md",
+        "augment-extensions/workflows/test-generation/rules/06-review-and-report.md",
+        "openspec/changes/archive/2026-12-31-add-test-generation-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-test-generation-workflow/specs/workflows/test-generation/spec.md",
+        "openspec/changes/archive/2026-12-31-add-test-generation-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-test-generation-workflow/tasks.md",
+        "openspec/specs/workflows/test-generation/spec.md"
       ],
       "dependencies": []
     }
@@ -19055,6 +19093,17 @@
         "openspec/changes/archive/2026-12-31-add-test-review-workflow/.openspec.yaml"
       ],
       "dependencies": []
+    },
+    "bd-up93": {
+      "specs": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
     }
   },
   "rules": {
@@ -19090,7 +19139,10 @@
           "bd-2h8x"
         ]
       },
-      "priority": "high"
+      "priority": "high",
+      "appliedBy": [
+        "bd-up93"
+      ]
     },
     "no-unnecessary-docs.md": {
       "path": ".augment/rules/no-unnecessary-docs.md",
@@ -19141,7 +19193,10 @@
           "bd-2h8x"
         ]
       },
-      "priority": "medium"
+      "priority": "medium",
+      "appliedBy": [
+        "bd-up93"
+      ]
     },
     "no-em-dash.md": {
       "path": ".augment/rules/no-em-dash.md",
@@ -19184,7 +19239,10 @@
           "bd-2h8x"
         ]
       },
-      "priority": "high"
+      "priority": "high",
+      "appliedBy": [
+        "bd-up93"
+      ]
     },
     "augment-extensions-workflow.md": {
       "path": ".augment/rules/augment-extensions-workflow.md",
@@ -19231,7 +19289,10 @@
           "bd-2h8x"
         ]
       },
-      "priority": "high"
+      "priority": "high",
+      "appliedBy": [
+        "bd-up93"
+      ]
     }
   },
   "files": {
@@ -21382,7 +21443,8 @@
         "bd-zrvt",
         "bd-n3n4",
         "bd-49q2",
-        "bd-zpey"
+        "bd-zpey",
+        "bd-up93"
       ],
       "governedBy": [
         "terminal-manager",
@@ -21443,7 +21505,8 @@
         "workflows/responsive-design",
         "workflows/accessibility-design",
         "workflows/information-architecture",
-        "workflows/test-review"
+        "workflows/test-review",
+        "workflows/test-generation"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -22577,7 +22640,8 @@
         "bd-2ls3",
         "bd-n3n4",
         "bd-49q2",
-        "bd-zpey"
+        "bd-zpey",
+        "bd-up93"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -22691,7 +22755,8 @@
         "add-domain-rules-access-control",
         "workflows/accessibility-design",
         "workflows/information-architecture",
-        "workflows/test-review"
+        "workflows/test-review",
+        "workflows/test-generation"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -23652,7 +23717,8 @@
         "bd-zrvt",
         "bd-n3n4",
         "bd-49q2",
-        "bd-zpey"
+        "bd-zpey",
+        "bd-up93"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -23716,7 +23782,8 @@
         "workflows/responsive-design",
         "workflows/accessibility-design",
         "workflows/information-architecture",
-        "workflows/test-review"
+        "workflows/test-review",
+        "workflows/test-generation"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -24550,7 +24617,8 @@
         "bd-zrvt",
         "bd-n3n4",
         "bd-49q2",
-        "bd-zpey"
+        "bd-zpey",
+        "bd-up93"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -24620,7 +24688,8 @@
         "workflows/responsive-design",
         "workflows/accessibility-design",
         "workflows/information-architecture",
-        "workflows/test-review"
+        "workflows/test-review",
+        "workflows/test-generation"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -24728,7 +24797,8 @@
         "bd-zrvt",
         "bd-n3n4",
         "bd-49q2",
-        "bd-zpey"
+        "bd-zpey",
+        "bd-up93"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -24796,7 +24866,8 @@
         "workflows/responsive-design",
         "workflows/accessibility-design",
         "workflows/information-architecture",
-        "workflows/test-review"
+        "workflows/test-review",
+        "workflows/test-generation"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -53445,6 +53516,227 @@
       "modifiedBy": [],
       "governedBy": [
         "workflows/test-review"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/test-generation-workflow-module.integration.test.ts": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/module.json": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/README.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/examples/fictional-text-normalization-plan.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/examples/README.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/rules/00-index.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/rules/01-scope-and-coverage-goals.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/rules/02-unit-tests.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/rules/03-integration-tests.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/rules/04-property-based-tests.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/rules/05-test-data-and-isolation.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/test-generation/rules/06-review-and-report.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-test-generation-workflow/proposal.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-test-generation-workflow/specs/workflows/test-generation/spec.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-test-generation-workflow/design.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2026-12-31-add-test-generation-workflow/tasks.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/test-generation/spec.md": {
+      "createdBy": "bd-up93",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/test-generation"
       ],
       "rulesApplied": [
         "module-development.md",

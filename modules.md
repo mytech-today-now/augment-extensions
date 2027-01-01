@@ -2243,6 +2243,27 @@ augx link workflows/mutation-testing
 ```
 
 
+
+### Network Security Workflow
+- **Module**: `workflows/network-security`
+- **Version**: 1.0.0
+- **Character Count**: ~40,096
+- **Description**: Project-agnostic workflow for reviewing network flows, segmentation, firewall policy, and service-to-service controls with bounded evidence.
+- **Contents**:
+  - 00 index
+  - 01 scope authorization and evidence
+  - 02 network map and flow inventory
+  - 03 segmentation and trust boundaries
+  - 04 firewall policy lifecycle
+  - 05 service to service controls
+  - 06 validation and implementation evidence
+  - 07 operations and continuous review
+
+**Usage**:
+```bash
+augx link workflows/network-security
+```
+
 ### Coverage Enforcement Workflow
 - **Module**: `workflows/coverage-enforcement`
 - **Version**: 1.0.0
@@ -2660,11 +2681,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 154
+- **Total Modules**: 155
 - **Coding Standards**: 60
 - **Domain Rules**: 37
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 46
+- **Workflows**: 47
 - **Legacy Workflow Manifests**: 3
 - **Examples**: 8
 - **Total Skills**: 4

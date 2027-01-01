@@ -397,6 +397,7 @@ export function getGuiModuleAssets(module: Module): string[] {
     : null;
   return listModuleFiles(module.path).filter(file => {
     const relative = file.relativePath.replace(/\\/g, '/');
+    if (relative === 'module.json' || relative === 'metadata.json') return false;
     // README.md remains the documented entry point for older inventories that predate full file declarations.
     if (declaredFiles && relative !== 'README.md' && !declaredFiles.has(relative)) return false;
     return (relative === 'README.md' || declaredAssets.includes(relative) || /^(rules|examples|templates|schemas|scripts)\//.test(relative) || relative === 'runtime/contracts.d.ts') &&

@@ -34,7 +34,7 @@ Four categories cover language and framework standards, domain guidance, repeata
 | --- | ---: | --- |
 | [Coding standards](#coding-standards) | 60 | Practical guidance for languages, frameworks, platforms, and development tools. |
 | [Domain rules and visual design](#domain-rules) | 37 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms. |
-| [Workflows](#workflows) | 50 | Step-by-step processes and integrations for recurring development and team tasks. |
+| [Workflows](#workflows) | 51 | Step-by-step processes and integrations for recurring development and team tasks. |
 | [Examples](#examples) | 8 | Reusable project examples that show how patterns and integrations can fit together. |
 
 Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a plain-text list.
@@ -765,7 +765,7 @@ Four module categories exist:
 
 - **coding-standards** - language-, framework-, or platform-specific guidance. Currently shipped: Access Control, Angular, Appium, Assembly, AWS, Azure, Bash, C, C#, C++, Cordova, CSS, Dart, Data Protection, Django, Fortran, F#, Go, Google Cloud, GraphQL, HTML, HTML+CSS+JS, Java, JavaScript, Jest, Kotlin, Lua, NestJS, Next.js, Perl, PHP, Playwright, PowerShell, Python, Python ML and AI, Q, R, React, React Native Testing Library, Ruby, Rust, MATLAB, Scala, Spring Framework and Spring Boot, SQL, Swift, TensorFlow, Terraform, TypeScript, Vue.
 - **domain-rules** - subject-matter guidance independent of language. Currently shipped: API Design, Database, Data Protection and Privacy Engineering, Design (color), Docker, Kubernetes, MCP, PostgreSQL, Redis, Sales Standards, Security, SEO/Sales/Marketing, Software Architecture, WordPress, WordPress Plugin. The `visual-design/` module ships alongside as a sibling tree with vendor and domain palettes and the typed Provider Hub web-page style catalog.
-- **workflows** - process integration for authorization review, spec-driven development, task tracking, incident response, code review, release notes, multi-tool distribution, local AI tooling, knowledge management, documentation authoring, observability, cost monitoring, experimentation, quality gates, design systems, responsive and visual design, and human decision gates. Currently shipped: access-control-review, accessibility-design, agent-engineering, agent-memory, agent-self-critique, ai-content-pipeline, beads, brand-consistency, code-review, component-design, cost-control, coverage-enforcement, cross-platform, data-protection-workflow, decision-layer, design-critique, design-debt, design-system, documentation, experimentation, flaky-test, human-in-the-loop, incident-response, information-architecture, interaction-design, knowledge-sync, local-ai-stack, migration, mutation-testing, observability, performance-testing, openspec, prompt-engineering, quality-gates, release-notes, release-pipeline, responsive-design, security-review, test-generation, test-review, test-strategy, token-budget, tool-calling, ui-design-review, visual-design.
+- **workflows** - process integration for authorization review, spec-driven development, task tracking, incident response, code review, release notes, multi-tool distribution, local AI tooling, knowledge management, documentation authoring, observability, cost monitoring, experimentation, quality gates, design systems, responsive and visual design, and human decision gates. Currently shipped: access-control-review, accessibility-design, agent-engineering, agent-memory, agent-self-critique, ai-content-pipeline, beads, brand-consistency, code-review, component-design, cost-control, coverage-enforcement, cross-platform, data-protection-workflow, decision-layer, design-critique, design-debt, design-system, documentation, experimentation, flaky-test, human-in-the-loop, incident-response, information-architecture, interaction-design, knowledge-sync, local-ai-stack, migration, mutation-testing, network-security, observability, performance-testing, openspec, prompt-engineering, quality-gates, release-notes, release-pipeline, responsive-design, security-review, test-generation, test-review, test-strategy, token-budget, tool-calling, ui-design-review, visual-design.
 - **examples** - canned working examples that illustrate the rules. Currently shipped: agent-harness, agent-loop-demo, design-patterns, gutenberg-block-plugin, mcp-server, owasp-vulnerable-fixed, rest-api-plugin, woocommerce-extension.
 
 The [Agent Engineering workflow](augment-extensions/workflows/agent-engineering/README.md) covers scoped agents, harnesses, bounded loops, and dependency graphs with validated contracts and runnable deterministic local examples. Link it with `augx link workflows/agent-engineering` from a checkout or package that contains the module.
@@ -1801,7 +1801,7 @@ For faster iteration, run the relevant Vitest subset with `npm run test:unit` or
 
 ## Module Catalog
 
-This inventory covers all 155 module manifests maintained in this repository: 60 coding standards, 37 domain-rule and visual-design modules, 50 workflows, and 8 examples. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
+This inventory covers all 156 module manifests maintained in this repository: 60 coding standards, 37 domain-rule and visual-design modules, 51 workflows, and 8 examples. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
 
 <a id="coding-standards"></a>
 ### Coding Standards (60)
@@ -1909,7 +1909,7 @@ This inventory covers all 155 module manifests maintained in this repository: 60
 - [Visual Design System](augment-extensions/visual-design/README.md) (<code>visual-design</code>): Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation. Rule topics: Accessibility, Color, Typography, and Motion Rules; Design Practice Rules; Visual Design Guidance Index; Platform and Layout Guidance.
 
 <a id="workflows"></a>
-### Workflows (50)
+### Workflows (51)
 
 - [Brand Consistency Workflow](augment-extensions/workflows/brand-consistency/README.md) (<code>workflows/brand-consistency</code>): Project-agnostic guidance for applying documented project voice and visual identity across interfaces and content, reviewing AI-assisted work, and recording evidence, exceptions, and approvals.
 
@@ -1964,6 +1964,8 @@ This inventory covers all 155 module manifests maintained in this repository: 60
 - [WordPress Plugin Development Workflow](augment-extensions/workflows/wordpress-plugin/README.md) (<code>workflows/wordpress-plugin</code>): Complete workflows for WordPress plugin development including scaffolding, development, testing, and WordPress.org submission processes. Optimized for AI-assisted development with OpenSpec and Beads integration. Rule topics: WordPress Plugin Development Best Practices; WordPress Plugin Development Workflow; WordPress.org Plugin Submission Workflow; WordPress Plugin Testing Workflow.
 
 - [Software Supply-Chain Security Workflow](augment-extensions/workflows/supply-chain-security/README.md) (<code>workflows/supply-chain-security</code>): Project-agnostic guidance for trustworthy software composition, build provenance, artifact signatures, dependency risk, and supplier assessment. Rule topics: Scope, Roles, and Risk; SBOM Lifecycle; Build Provenance; Signing and Verification; Dependency Scanning and Exceptions; Vendor Risk Assessment; Release Operations and Evidence.
+
+- [Network Security Workflow](augment-extensions/workflows/network-security/README.md) (<code>workflows/network-security</code>): Project-agnostic guidance for flow inventories, segmentation, firewall policy, service-to-service controls, bounded validation, and ongoing review. Rule topics: Scope and Authority; Network Map and Flow Inventory; Segmentation and Trust Boundaries; Firewall Policy Lifecycle; Service-to-Service Controls; Validation and Evidence; Operations and Continuous Review.
 
 <a id="examples"></a>
 ### Examples (8)

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-01T20:44:26.847Z",
+  "lastUpdated": "2027-01-01T21:23:02.331Z",
   "specs": {
     "workflows/design-critique": {
       "path": "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
@@ -6102,6 +6102,51 @@
         "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/design.md",
         "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/tasks.md",
         "openspec/specs/workflows/supply-chain-security/spec.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/network-security": {
+      "path": "openspec/changes/archive/2027-01-01-add-network-security-workflow/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-mn3c"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/workflows/network-security/README.md",
+        "augment-extensions/workflows/network-security/examples/README.md",
+        "augment-extensions/workflows/network-security/examples/network-flow-rule-review-template.md",
+        "augment-extensions/workflows/network-security/examples/synthetic-segmentation-review.md",
+        "augment-extensions/workflows/network-security/module.json",
+        "augment-extensions/workflows/network-security/rules/00-index.md",
+        "augment-extensions/workflows/network-security/rules/01-scope-authorization-and-evidence.md",
+        "augment-extensions/workflows/network-security/rules/02-network-map-and-flow-inventory.md",
+        "augment-extensions/workflows/network-security/rules/03-segmentation-and-trust-boundaries.md",
+        "augment-extensions/workflows/network-security/rules/04-firewall-policy-lifecycle.md",
+        "augment-extensions/workflows/network-security/rules/05-service-to-service-controls.md",
+        "augment-extensions/workflows/network-security/rules/06-validation-and-implementation-evidence.md",
+        "augment-extensions/workflows/network-security/rules/07-operations-and-continuous-review.md",
+        "augment-extensions/workflows/network-security/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/network-security-workflow-module.integration.test.ts",
+        "cli/src/commands/gui-module-manager.ts",
+        "modules.md",
+        "openspec/changes/archive/2027-01-01-add-network-security-workflow/.openspec.yaml",
+        "openspec/changes/archive/2027-01-01-add-network-security-workflow/design.md",
+        "openspec/changes/archive/2027-01-01-add-network-security-workflow/proposal.md",
+        "openspec/changes/archive/2027-01-01-add-network-security-workflow/specs/workflows/network-security/spec.md",
+        "openspec/changes/archive/2027-01-01-add-network-security-workflow/tasks.md",
+        "openspec/specs/workflows/network-security/spec.md",
+        "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
     }
@@ -20320,6 +20365,51 @@
         "openspec/specs/workflows/supply-chain-security/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-mn3c": {
+      "title": "Add network security workflow module",
+      "status": "closed",
+      "relatedSpecs": [
+        "add-network-security-workflow"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/workflows/network-security/README.md",
+        "augment-extensions/workflows/network-security/examples/README.md",
+        "augment-extensions/workflows/network-security/examples/network-flow-rule-review-template.md",
+        "augment-extensions/workflows/network-security/examples/synthetic-segmentation-review.md",
+        "augment-extensions/workflows/network-security/module.json",
+        "augment-extensions/workflows/network-security/rules/00-index.md",
+        "augment-extensions/workflows/network-security/rules/01-scope-authorization-and-evidence.md",
+        "augment-extensions/workflows/network-security/rules/02-network-map-and-flow-inventory.md",
+        "augment-extensions/workflows/network-security/rules/03-segmentation-and-trust-boundaries.md",
+        "augment-extensions/workflows/network-security/rules/04-firewall-policy-lifecycle.md",
+        "augment-extensions/workflows/network-security/rules/05-service-to-service-controls.md",
+        "augment-extensions/workflows/network-security/rules/06-validation-and-implementation-evidence.md",
+        "augment-extensions/workflows/network-security/rules/07-operations-and-continuous-review.md",
+        "augment-extensions/workflows/network-security/sources.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/network-security-workflow-module.integration.test.ts",
+        "cli/src/commands/gui-module-manager.ts",
+        "modules.md",
+        "openspec/changes/archive/2027-01-01-add-network-security-workflow/.openspec.yaml",
+        "openspec/changes/archive/2027-01-01-add-network-security-workflow/design.md",
+        "openspec/changes/archive/2027-01-01-add-network-security-workflow/proposal.md",
+        "openspec/changes/archive/2027-01-01-add-network-security-workflow/specs/workflows/network-security/spec.md",
+        "openspec/changes/archive/2027-01-01-add-network-security-workflow/tasks.md",
+        "openspec/specs/workflows/network-security/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -22346,14 +22436,16 @@
         "bd-333f",
         "bd-w3s0",
         "bd-vtpr",
-        "bd-8rnl"
+        "bd-8rnl",
+        "bd-mn3c"
       ],
       "governedBy": [
         "terminal-manager",
         "cli-version",
         "expose-all-coding-standards-in-gui",
         "coding-standards/svelte",
-        "add-jenkins-coding-standards"
+        "add-jenkins-coding-standards",
+        "workflows/network-security"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -22666,7 +22758,8 @@
         "bd-zpey",
         "bd-snxi",
         "bd-emsk",
-        "bd-phm3"
+        "bd-phm3",
+        "bd-mn3c"
       ],
       "governedBy": [
         "terminal-manager",
@@ -22736,7 +22829,8 @@
         "workflows/flaky-test",
         "workflows/test-review",
         "workflows/e2e-orchestration",
-        "workflows/performance-testing"
+        "workflows/performance-testing",
+        "workflows/network-security"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -23884,7 +23978,8 @@
         "bd-snxi",
         "bd-emsk",
         "bd-phm3",
-        "bd-96se"
+        "bd-96se",
+        "bd-mn3c"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -24003,7 +24098,8 @@
         "workflows/test-review",
         "workflows/e2e-orchestration",
         "workflows/performance-testing",
-        "linked-module-list-transfer"
+        "linked-module-list-transfer",
+        "workflows/network-security"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -24760,7 +24856,8 @@
         "bd-snxi",
         "bd-emsk",
         "bd-phm3",
-        "bd-96se"
+        "bd-96se",
+        "bd-mn3c"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -24875,7 +24972,8 @@
         "workflows/test-review",
         "workflows/e2e-orchestration",
         "workflows/performance-testing",
-        "linked-module-list-transfer"
+        "linked-module-list-transfer",
+        "workflows/network-security"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -24997,7 +25095,8 @@
         "bd-snxi",
         "bd-emsk",
         "bd-phm3",
-        "bd-96se"
+        "bd-96se",
+        "bd-mn3c"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -25071,7 +25170,8 @@
         "workflows/test-review",
         "workflows/e2e-orchestration",
         "workflows/performance-testing",
-        "linked-module-list-transfer"
+        "linked-module-list-transfer",
+        "workflows/network-security"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -25915,7 +26015,8 @@
         "bd-zpey",
         "bd-snxi",
         "bd-emsk",
-        "bd-phm3"
+        "bd-phm3",
+        "bd-mn3c"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -25993,7 +26094,8 @@
         "workflows/flaky-test",
         "workflows/test-review",
         "workflows/e2e-orchestration",
-        "workflows/performance-testing"
+        "workflows/performance-testing",
+        "workflows/network-security"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -26111,7 +26213,8 @@
         "bd-zpey",
         "bd-snxi",
         "bd-emsk",
-        "bd-phm3"
+        "bd-phm3",
+        "bd-mn3c"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -26187,7 +26290,8 @@
         "workflows/flaky-test",
         "workflows/test-review",
         "workflows/e2e-orchestration",
-        "workflows/performance-testing"
+        "workflows/performance-testing",
+        "workflows/network-security"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -26725,7 +26829,8 @@
         "bd-49q2",
         "bd-snxi",
         "bd-emsk",
-        "bd-phm3"
+        "bd-phm3",
+        "bd-mn3c"
       ],
       "governedBy": [
         "terminal-manager",
@@ -26770,7 +26875,8 @@
         "workflows/responsive-design",
         "workflows/information-architecture",
         "workflows/e2e-orchestration",
-        "workflows/performance-testing"
+        "workflows/performance-testing",
+        "workflows/network-security"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -57390,6 +57496,279 @@
         "module-development.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/network-security/README.md": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/network-security/examples/README.md": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/network-security/examples/network-flow-rule-review-template.md": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/network-security/examples/synthetic-segmentation-review.md": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/network-security/module.json": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/network-security/rules/00-index.md": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/network-security/rules/01-scope-authorization-and-evidence.md": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/network-security/rules/02-network-map-and-flow-inventory.md": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/network-security/rules/03-segmentation-and-trust-boundaries.md": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/network-security/rules/04-firewall-policy-lifecycle.md": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/network-security/rules/05-service-to-service-controls.md": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/network-security/rules/06-validation-and-implementation-evidence.md": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/network-security/rules/07-operations-and-continuous-review.md": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/network-security/sources.md": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/network-security-workflow-module.integration.test.ts": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-network-security-workflow/.openspec.yaml": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-network-security-workflow/design.md": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-network-security-workflow/proposal.md": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-network-security-workflow/specs/workflows/network-security/spec.md": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-network-security-workflow/tasks.md": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/network-security/spec.md": {
+      "createdBy": "bd-mn3c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     }
   }

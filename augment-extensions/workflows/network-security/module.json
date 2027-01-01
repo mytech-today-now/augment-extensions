@@ -1,0 +1,68 @@
+{
+  "name": "network-security",
+  "version": "1.0.0",
+  "displayName": "Network Security Workflow",
+  "description": "Project-agnostic workflow for reviewing network flows, segmentation, firewall policy, and service-to-service controls with bounded evidence.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 40096,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/network-security.",
+      "Read README.md and rules/00-index.md, then select the stages that fit the review.",
+      "Follow the consuming project's authorization, security, privacy, change, and records policies."
+    ]
+  },
+  "tags": [
+    "network security",
+    "network-security",
+    "network flow inventory",
+    "network segmentation",
+    "segmentation",
+    "firewall",
+    "firewall policy",
+    "east-west traffic",
+    "service-to-service security",
+    "trust boundaries",
+    "least reachability",
+    "workflow"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/network-flow-rule-review-template.md",
+    "examples/synthetic-segmentation-review.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-scope-authorization-and-evidence.md",
+    "rules/02-network-map-and-flow-inventory.md",
+    "rules/03-segmentation-and-trust-boundaries.md",
+    "rules/04-firewall-policy-lifecycle.md",
+    "rules/05-service-to-service-controls.md",
+    "rules/06-validation-and-implementation-evidence.md",
+    "rules/07-operations-and-continuous-review.md",
+    "sources.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/network-flow-rule-review-template.md",
+    "examples/synthetic-segmentation-review.md",
+    "rules/00-index.md",
+    "rules/01-scope-authorization-and-evidence.md",
+    "rules/02-network-map-and-flow-inventory.md",
+    "rules/03-segmentation-and-trust-boundaries.md",
+    "rules/04-firewall-policy-lifecycle.md",
+    "rules/05-service-to-service-controls.md",
+    "rules/06-validation-and-implementation-evidence.md",
+    "rules/07-operations-and-continuous-review.md",
+    "sources.md"
+  ]
+}

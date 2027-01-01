@@ -103,6 +103,8 @@ const codeReviewId = 'workflows/code-review';
 expected.push(codeReviewId);
 const supplyChainSecurityId = 'workflows/supply-chain-security';
 expected.push(supplyChainSecurityId);
+const networkSecurityId = 'workflows/network-security';
+expected.push(networkSecurityId);
 const experimentationId = 'workflows/experimentation';
 expected.push(experimentationId);
 const observabilityId = 'workflows/observability';
@@ -232,6 +234,7 @@ async function verify(consumer, packageRoot) {
   const cli = path.join(packageRoot, 'cli/dist/cli.js');
   const { filterModulesForGui, getGuiModuleAssets } = require(path.join(packageRoot, 'cli/dist/commands/gui-module-manager.js'));
   const { discoverModules } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+  const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
   const { Worker } = require('worker_threads');
   const sharedBuffer = new SharedArrayBuffer(16 * 1024 * 1024 + 8);
   const hadDecisionKey = Object.prototype.hasOwnProperty.call(process.env, 'TYPESAFE_API_KEY');
@@ -264,6 +267,21 @@ async function verify(consumer, packageRoot) {
     listModuleFiles(dependenciesDirectory).sort(), dependenciesBefore,
     'Augx unexpectedly changed the installed consumer package files'
   );
+  const logs = [], errors = [];
+  const originalLog = console.log, originalError = console.error;
+  const session = async (answers, inspect) => {
+    const sessionProject = process.cwd();
+    console.log = (...args) => logs.push(args.join(' ')); console.error = (...args) => errors.push(args.join(' '));
+    try {
+      await guiCommand({}, { prompt: async questions => {
+        if (inspect) inspect(questions);
+        assert(answers.length, 'Unexpected extra prompt in installed manager');
+        return answers.shift();
+      } });
+      assert.strictEqual(answers.length, 0, 'Manager returned before consuming the intended flow');
+      assert.deepStrictEqual(errors, [], `Installed manager diagnostics for ${sessionProject}: ${errors.join('\n')}`);
+    } finally { console.log = originalLog; console.error = originalError; }
+  };
   const runCliProcess = (args, success) => {
     const started = process.hrtime.bigint();
     const result = cp.spawnSync(process.execPath, [cli, ...args], {
@@ -715,6 +733,156 @@ async function verify(consumer, packageRoot) {
     assert.deepStrictEqual(JSON.parse(fs.readFileSync(configPath, 'utf8')), before);
     assert.strictEqual(fs.readFileSync(handwrittenPath, 'utf8'), '# Keep this file\n');
     assertDependenciesUnchanged();
+  });
+  const packagedNetworkSecurity = discoverModules().find(module => module.fullName === networkSecurityId);
+  const networkSecurityManifest = packagedNetworkSecurity && JSON.parse(fs.readFileSync(
+    path.join(packagedNetworkSecurity.path, 'module.json'), 'utf8'
+  ));
+  const { calculateModuleCharacterCount: calculateNetworkSecurityCharacterCount,
+    moduleMatchesSearch: networkSecurityMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+  check('installed network-security workflow inventory, search, show, validation, and bounded assets survive packaging', () => {
+    assert(packagedNetworkSecurity, 'Packaged network-security workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === networkSecurityId).length, 1);
+    assert.strictEqual(networkSecurityManifest.name, 'network-security');
+    assert.strictEqual(networkSecurityManifest.displayName, 'Network Security Workflow');
+    assert.strictEqual(networkSecurityManifest.type, 'workflows');
+    assert.strictEqual(networkSecurityManifest.version, '1.0.0');
+    assert.strictEqual(networkSecurityManifest.augment.category, 'workflows');
+    assert.deepStrictEqual(
+      networkSecurityManifest.files.slice().sort(),
+      listModuleFiles(packagedNetworkSecurity.path).sort()
+    );
+    assert.deepStrictEqual(getGuiModuleAssets(packagedNetworkSecurity), networkSecurityManifest.guiAssets.slice().sort());
+    assert.strictEqual(
+      calculateNetworkSecurityCharacterCount(packagedNetworkSecurity.path),
+      networkSecurityManifest.augment.characterCount
+    );
+    assert(JSON.parse(command(['list', '--json']).stdout).some(module => module.name === networkSecurityId));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === networkSecurityId).length, 1);
+    for (const query of [networkSecurityId, 'network security', 'network-security', 'segmentation', 'firewall']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + networkSecurityId), 'Packaged network-security search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + networkSecurityId).length - 1, 1,
+        'Packaged network-security search returned a duplicate for ' + query);
+      assert(networkSecurityMatchesSearch(packagedNetworkSecurity, query),
+        'Generic module search did not match ' + query);
+    }
+    assert(!command(['search', 'unrelated imaginary network query']).stdout.includes('Module: ' + networkSecurityId),
+      'Unsupported search unexpectedly returned the network-security workflow');
+    for (const asset of networkSecurityManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedNetworkSecurity.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged network-security asset was empty: ' + asset);
+      assert(command(['show', networkSecurityId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged network-security asset was not readable: ' + asset);
+    }
+    const validation = command(['validate', networkSecurityId]).stdout;
+    assert(validation.includes('Character count matches declaration'));
+    assert(validation.includes('Validation passed'));
+    assert(!networkSecurityManifest.guiAssets.includes('module.json'));
+    assert(!networkSecurityManifest.guiAssets.includes('metadata.json'));
+    assert(networkSecurityManifest.guiAssets.every(asset => networkSecurityManifest.files.includes(asset)));
+    const malformedMetadataAsset = {
+      ...packagedNetworkSecurity,
+      metadata: { ...packagedNetworkSecurity.metadata, guiAssets: [...networkSecurityManifest.guiAssets, 'module.json'] }
+    };
+    assert(!getGuiModuleAssets(malformedMetadataAsset).includes('module.json'),
+      'GUI asset resolution exposed module metadata as guidance');
+    const metadataAssetFixture = path.join(consumer, 'network-security malformed metadata assets');
+    fs.mkdirSync(path.join(metadataAssetFixture, 'rules'), { recursive: true });
+    for (const asset of ['module.json', 'metadata.json', 'README.md', 'rules/guidance.md']) {
+      fs.writeFileSync(path.join(metadataAssetFixture, asset), '# ' + asset + '\n');
+    }
+    const malformedMetadataFiles = {
+      ...packagedNetworkSecurity,
+      path: metadataAssetFixture,
+      metadata: {
+        ...packagedNetworkSecurity.metadata,
+        files: ['module.json', 'metadata.json', 'README.md', 'rules/guidance.md'],
+        guiAssets: ['module.json', 'metadata.json', 'README.md', 'rules/guidance.md']
+      }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(malformedMetadataFiles), ['README.md', 'rules/guidance.md'],
+      'Installed GUI asset resolution exposed module metadata files as guidance');
+  });
+
+  const networkSecurityProject = path.join(consumer, 'network security GUI fixture');
+  const networkSecurityConfig = path.join(networkSecurityProject, '.augment', 'extensions.json');
+  const networkSecurityHandwritten = path.join(networkSecurityProject, '.augment', 'rules', 'handwritten.md');
+  const networkSecurityProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'network security GUI fixture' }
+  };
+  fs.mkdirSync(path.dirname(networkSecurityHandwritten), { recursive: true });
+  fs.writeFileSync(networkSecurityConfig, JSON.stringify(networkSecurityProjectState));
+  fs.writeFileSync(networkSecurityHandwritten, '# Keep this user file\n');
+  let networkSecurityWorkflowSelectionCount = 0;
+  const networkSecurityAssets = getGuiModuleAssets(packagedNetworkSecurity);
+  let networkSecuritySelectionCount = 0;
+  const networkSecurityLogStart = logs.length;
+  const networkSecurityOriginalDirectory = process.cwd();
+  try {
+    process.chdir(networkSecurityProject);
+    await session([
+      { action: 'link-workflows' }, { selectedModules: [networkSecurityId] }, { confirm: false }, { action: 'exit' }
+    ], questions => {
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        networkSecurityWorkflowSelectionCount += 1;
+        const values = selectionQuestion.choices.map(choice => choice.value);
+        assert(values.includes(networkSecurityId), 'Workflow filter omitted network-security');
+        assert(values.every(value => value.startsWith('workflows/')), 'Workflow filter exposed a non-workflow module');
+        assert.deepStrictEqual(JSON.parse(fs.readFileSync(networkSecurityConfig, 'utf8')), networkSecurityProjectState);
+      }
+    });
+    await session([
+      { action: 'search' }, { searchTerm: 'network security' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: networkSecurityId }, ...networkSecurityAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [networkSecurityId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.filter(choice => choice.value === networkSecurityId).length === 1);
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of networkSecurityAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        networkSecuritySelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === networkSecurityId));
+        assert.strictEqual(
+          JSON.parse(fs.readFileSync(networkSecurityConfig, 'utf8')).modules
+            .some(module => module.name === networkSecurityId),
+          networkSecuritySelectionCount % 2 === 0
+        );
+      }
+    });
+  } finally {
+    process.chdir(networkSecurityOriginalDirectory);
+  }
+  check('installed network-security GUI browses assets, links and unlinks static guidance, and preserves consumer files', () => {
+    const output = logs.slice(networkSecurityLogStart).join('\n');
+    const normalizedOutput = output.replace(/\s+/g, ' ');
+    assert.strictEqual(networkSecurityWorkflowSelectionCount, 1);
+    assert.strictEqual(networkSecuritySelectionCount, 2);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(networkSecurityConfig, 'utf8')), networkSecurityProjectState);
+    assert.strictEqual(fs.readFileSync(networkSecurityHandwritten, 'utf8'), '# Keep this user file\n');
+    assert(!fs.existsSync(path.join(networkSecurityProject, 'node_modules')));
+    assert(output.includes('ID: ' + networkSecurityId));
+    assert(output.includes('Purpose: ' + packagedNetworkSecurity.metadata.description));
+    for (const asset of networkSecurityManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedNetworkSecurity.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && normalizedOutput.includes(snippet),
+        'Installed GUI did not display network-security asset ' + asset);
+    }
   });
   const brandConsistency = discoverModules().find(module => module.fullName === brandConsistencyId);
   check('installed brand-consistency workflow metadata, assets, search, show, and validation survive packaging', () => {

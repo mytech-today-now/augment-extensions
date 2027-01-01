@@ -2388,6 +2388,25 @@ augx link workflows/observability
 augx link workflows/openspec
 ```
 
+### Penetration Testing Workflow
+- **Module**: `workflows/penetration-testing`
+- **Version**: 1.0.0
+- **Character Count**: ~47,842
+- **Description**: Project-agnostic guidance for planning, authorizing, conducting, reporting, remediating, and retesting internal or external penetration assessments.
+- **Contents**:
+  - 00 index
+  - 01 intake and objectives
+  - 02 authorization scope and rules of engagement
+  - 03 readiness and safety
+  - 04 controlled execution and evidence
+  - 05 findings reporting and prioritization
+  - 06 remediation retesting and closure
+
+**Usage**:
+```bash
+augx link workflows/penetration-testing
+```
+
 ### Performance Testing Workflow
 - **Module**: `workflows/performance-testing`
 - **Version**: 1.0.0
@@ -2786,10 +2805,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 154
+- **Total Modules**: 155
 - **Coding Standards**: 60
 - **Domain Rules**: 37
-- **Workflows**: 46
+- **Workflows**: 47
 - **Examples**: 8
 - **Workflow**: 3
-- **Total Character Count**: ~7,910,311
+- **Total Character Count**: ~7,958,153

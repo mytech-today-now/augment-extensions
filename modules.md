@@ -2110,6 +2110,16 @@ augx link workflows/beads
 augx link workflows/openspec
 ```
 
+### Penetration Testing Workflow
+- **Module**: <code>workflows/penetration-testing</code>
+- **Version**: 1.0.0
+- **Character Count**: ~47,842
+- **Description**: Project-agnostic guidance for planning, authorizing, conducting, reporting, remediating, and retesting internal or external penetration assessments.
+- **Contents**: Six lifecycle rules, a planning worksheet, rules-of-engagement checklist, finding record template, and synthetic assessment scenario.
+- **Boundaries**: Static guidance only. It does not grant authorization, choose targets, contact a target or provider, execute tests, validate legal obligations, approve risk, or prove security.
+
+**Usage**: Search with augx search "penetration testing", inspect with augx show workflows/penetration-testing README.md, and link with augx link workflows/penetration-testing.
+
 ### Performance Testing Workflow
 - **Module**: `workflows/performance-testing`
 - **Version**: 1.0.0
@@ -2633,12 +2643,12 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 154
+- **Total Modules**: 155
 - **Coding Standards**: 60
 - **Domain Rules**: 37
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 46
+- **Workflows**: 47
 - **Legacy Workflow Manifests**: 3
 - **Examples**: 8
 - **Total Skills**: 4
-- **Total Character Count**: ~7,910,341
+- **Total Character Count**: ~7,958,153

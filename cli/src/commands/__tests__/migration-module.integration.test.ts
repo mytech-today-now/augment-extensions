@@ -138,9 +138,9 @@ describe('Migration workflow module integration', () => {
       .toBe(generated);
     expect(curated).toContain('### Migration Workflow');
     const readme = fs.readFileSync(path.join(repository, 'README.md'), 'utf8');
-    expect(readme).toContain('### Workflows (47)');
-    expect(readme).toContain('| [Workflows](#workflows) | 47 |');
-    expect(readme).toContain('all 152 module manifests maintained in this repository');
+    expect(readme).toContain('### Workflows (49)');
+    expect(readme).toContain('| [Workflows](#workflows) | 48 |');
+    expect(readme).toContain('all 155 module manifests maintained in this repository');
     expect(readme.split('(<code>' + id + '</code>)').length - 1).toBe(1);
   });
 

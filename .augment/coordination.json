@@ -20174,6 +20174,42 @@
         "openspec/specs/workflows/coverage-enforcement/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-fhbb": {
+      "title": "Add authorized penetration-testing workflow module and GUI coverage",
+      "status": "in_progress",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/workflows/penetration-testing/README.md",
+        "augment-extensions/workflows/penetration-testing/examples/README.md",
+        "augment-extensions/workflows/penetration-testing/examples/engagement-planning-worksheet.md",
+        "augment-extensions/workflows/penetration-testing/examples/finding-record-template.md",
+        "augment-extensions/workflows/penetration-testing/examples/rules-of-engagement-checklist.md",
+        "augment-extensions/workflows/penetration-testing/examples/synthetic-assessment-lifecycle.md",
+        "augment-extensions/workflows/penetration-testing/module.json",
+        "augment-extensions/workflows/penetration-testing/rules/00-index.md",
+        "augment-extensions/workflows/penetration-testing/rules/01-intake-and-objectives.md",
+        "augment-extensions/workflows/penetration-testing/rules/02-authorization-scope-and-rules-of-engagement.md",
+        "augment-extensions/workflows/penetration-testing/rules/03-readiness-and-safety.md",
+        "augment-extensions/workflows/penetration-testing/rules/04-controlled-execution-and-evidence.md",
+        "augment-extensions/workflows/penetration-testing/rules/05-findings-reporting-and-prioritization.md",
+        "augment-extensions/workflows/penetration-testing/rules/06-remediation-retesting-and-closure.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/penetration-testing-workflow-module.integration.test.ts",
+        "modules.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -22520,7 +22556,8 @@
         "bd-zpey",
         "bd-snxi",
         "bd-emsk",
-        "bd-phm3"
+        "bd-phm3",
+        "bd-fhbb"
       ],
       "governedBy": [
         "terminal-manager",
@@ -23735,7 +23772,8 @@
         "bd-zpey",
         "bd-snxi",
         "bd-emsk",
-        "bd-phm3"
+        "bd-phm3",
+        "bd-fhbb"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -24606,7 +24644,8 @@
         "bd-zpey",
         "bd-snxi",
         "bd-emsk",
-        "bd-phm3"
+        "bd-phm3",
+        "bd-fhbb"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -24841,7 +24880,8 @@
         "bd-zpey",
         "bd-snxi",
         "bd-emsk",
-        "bd-phm3"
+        "bd-phm3",
+        "bd-fhbb"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -25758,7 +25798,8 @@
         "bd-zpey",
         "bd-snxi",
         "bd-emsk",
-        "bd-phm3"
+        "bd-phm3",
+        "bd-fhbb"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -25954,7 +25995,8 @@
         "bd-zpey",
         "bd-snxi",
         "bd-emsk",
-        "bd-phm3"
+        "bd-phm3",
+        "bd-fhbb"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -26568,7 +26610,8 @@
         "bd-49q2",
         "bd-snxi",
         "bd-emsk",
-        "bd-phm3"
+        "bd-phm3",
+        "bd-fhbb"
       ],
       "governedBy": [
         "terminal-manager",
@@ -57124,6 +57167,171 @@
       "governedBy": [
         "workflows/coverage-enforcement"
       ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/penetration-testing/README.md": {
+      "createdBy": "bd-fhbb",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/penetration-testing/examples/README.md": {
+      "createdBy": "bd-fhbb",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/penetration-testing/examples/engagement-planning-worksheet.md": {
+      "createdBy": "bd-fhbb",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/penetration-testing/examples/finding-record-template.md": {
+      "createdBy": "bd-fhbb",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/penetration-testing/examples/rules-of-engagement-checklist.md": {
+      "createdBy": "bd-fhbb",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/penetration-testing/examples/synthetic-assessment-lifecycle.md": {
+      "createdBy": "bd-fhbb",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/penetration-testing/module.json": {
+      "createdBy": "bd-fhbb",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/penetration-testing/rules/00-index.md": {
+      "createdBy": "bd-fhbb",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/penetration-testing/rules/01-intake-and-objectives.md": {
+      "createdBy": "bd-fhbb",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/penetration-testing/rules/02-authorization-scope-and-rules-of-engagement.md": {
+      "createdBy": "bd-fhbb",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/penetration-testing/rules/03-readiness-and-safety.md": {
+      "createdBy": "bd-fhbb",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/penetration-testing/rules/04-controlled-execution-and-evidence.md": {
+      "createdBy": "bd-fhbb",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/penetration-testing/rules/05-findings-reporting-and-prioritization.md": {
+      "createdBy": "bd-fhbb",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/penetration-testing/rules/06-remediation-retesting-and-closure.md": {
+      "createdBy": "bd-fhbb",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/penetration-testing-workflow-module.integration.test.ts": {
+      "createdBy": "bd-fhbb",
+      "modifiedBy": [],
+      "governedBy": [],
       "rulesApplied": [
         "module-development.md",
         "character-count-management.md",

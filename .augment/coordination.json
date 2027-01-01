@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-01T16:50:55.412Z",
+  "lastUpdated": "2027-01-01T19:35:13.274Z",
   "specs": {
     "workflows/design-critique": {
       "path": "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
@@ -6028,6 +6028,36 @@
         "openspec/changes/archive/2027-01-01-add-coverage-enforcement-workflow/specs/workflows/coverage-enforcement/spec.md",
         "openspec/changes/archive/2027-01-01-add-coverage-enforcement-workflow/tasks.md",
         "openspec/specs/workflows/coverage-enforcement/spec.md"
+      ],
+      "dependencies": []
+    },
+    "linked-module-list-transfer": {
+      "path": "openspec/changes/archive/2027-01-01-linked-module-list-transfer/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-96se"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "README.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/link.ts",
+        "cli/src/commands/linked-modules.ts",
+        "cli/src/commands/__tests__/linked-modules.test.ts",
+        "cli/src/utils/downloads-directory.ts",
+        "cli/src/utils/__tests__/downloads-directory.test.ts",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/proposal.md",
+        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/design.md",
+        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/tasks.md",
+        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/specs/linked-module-list-transfer/spec.md",
+        "openspec/specs/linked-module-list-transfer/spec.md"
       ],
       "dependencies": []
     }
@@ -20174,6 +20204,35 @@
         "openspec/specs/workflows/coverage-enforcement/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-96se": {
+      "title": "Add linked-module list import and export",
+      "status": "closed",
+      "relatedSpecs": [
+        "linked-module-list-transfer"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "README.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/link.ts",
+        "cli/src/commands/linked-modules.ts",
+        "cli/src/commands/__tests__/linked-modules.test.ts",
+        "cli/src/utils/downloads-directory.ts",
+        "cli/src/utils/__tests__/downloads-directory.test.ts",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/proposal.md",
+        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/design.md",
+        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/tasks.md",
+        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/specs/linked-module-list-transfer/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -23212,7 +23271,8 @@
         "bd-4stf",
         "bd-8aex",
         "bd-2w67",
-        "bd-6ie6"
+        "bd-6ie6",
+        "bd-96se"
       ],
       "governedBy": [
         "workflows/decision-layer",
@@ -23229,7 +23289,8 @@
         "cross-platform/mirror-hook",
         "issue-05-ai-prompts-restore-protection",
         "lifecycle-core-rule-repair",
-        "lifecycle-backup-restoration"
+        "lifecycle-backup-restoration",
+        "linked-module-list-transfer"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -23735,7 +23796,8 @@
         "bd-zpey",
         "bd-snxi",
         "bd-emsk",
-        "bd-phm3"
+        "bd-phm3",
+        "bd-96se"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -23853,7 +23915,8 @@
         "workflows/flaky-test",
         "workflows/test-review",
         "workflows/e2e-orchestration",
-        "workflows/performance-testing"
+        "workflows/performance-testing",
+        "linked-module-list-transfer"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -24077,7 +24140,8 @@
         "bd-kwq6",
         "bd-wemn",
         "bd-26au",
-        "bd-2xyf"
+        "bd-2xyf",
+        "bd-96se"
       ],
       "governedBy": [
         "terminal-manager",
@@ -24086,13 +24150,15 @@
         "cross-platform/mirror-hook",
         "automatic-module-context",
         "extensions-config-persistence",
-        "cross-platform/export-configuration"
+        "cross-platform/export-configuration",
+        "linked-module-list-transfer"
       ],
       "rulesApplied": [
         "no-em-dash.md",
         "augment-extensions-workflow.md",
         "module-development.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "character-count-management.md"
       ]
     },
     "cli/src/commands/unlink.ts": {
@@ -24606,7 +24672,8 @@
         "bd-zpey",
         "bd-snxi",
         "bd-emsk",
-        "bd-phm3"
+        "bd-phm3",
+        "bd-96se"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -24720,7 +24787,8 @@
         "workflows/flaky-test",
         "workflows/test-review",
         "workflows/e2e-orchestration",
-        "workflows/performance-testing"
+        "workflows/performance-testing",
+        "linked-module-list-transfer"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -24841,7 +24909,8 @@
         "bd-zpey",
         "bd-snxi",
         "bd-emsk",
-        "bd-phm3"
+        "bd-phm3",
+        "bd-96se"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -24914,7 +24983,8 @@
         "workflows/flaky-test",
         "workflows/test-review",
         "workflows/e2e-orchestration",
-        "workflows/performance-testing"
+        "workflows/performance-testing",
+        "linked-module-list-transfer"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -57123,6 +57193,110 @@
       "modifiedBy": [],
       "governedBy": [
         "workflows/coverage-enforcement"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/linked-modules.ts": {
+      "createdBy": "bd-96se",
+      "modifiedBy": [],
+      "governedBy": [
+        "linked-module-list-transfer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/utils/downloads-directory.ts": {
+      "createdBy": "bd-96se",
+      "modifiedBy": [],
+      "governedBy": [
+        "linked-module-list-transfer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-linked-module-list-transfer/proposal.md": {
+      "createdBy": "bd-96se",
+      "modifiedBy": [],
+      "governedBy": [
+        "linked-module-list-transfer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-linked-module-list-transfer/design.md": {
+      "createdBy": "bd-96se",
+      "modifiedBy": [],
+      "governedBy": [
+        "linked-module-list-transfer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-linked-module-list-transfer/tasks.md": {
+      "createdBy": "bd-96se",
+      "modifiedBy": [],
+      "governedBy": [
+        "linked-module-list-transfer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-linked-module-list-transfer/specs/linked-module-list-transfer/spec.md": {
+      "createdBy": "bd-96se",
+      "modifiedBy": [],
+      "governedBy": [
+        "linked-module-list-transfer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-linked-module-list-transfer/.openspec.yaml": {
+      "createdBy": "bd-96se",
+      "modifiedBy": [],
+      "governedBy": [
+        "linked-module-list-transfer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/linked-module-list-transfer/spec.md": {
+      "createdBy": "bd-96se",
+      "modifiedBy": [],
+      "governedBy": [
+        "linked-module-list-transfer"
       ],
       "rulesApplied": [
         "module-development.md",

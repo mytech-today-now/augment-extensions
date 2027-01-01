@@ -1072,6 +1072,36 @@ augx export --target all --verbose
 augx export                                       # uses export.targets from coordination.json
 ```
 
+#### `augx linked-modules`
+
+Move the current linked-module selection between projects with a versioned JSON file. These commands only move module identifiers and exact version pins. They do not copy module contents, download modules, or export native rule bundles. The existing `augx export --target <tool>` command continues to write native rule files.
+
+```bash
+augx linked-modules export
+augx linked-modules export --directory "D:/Team Files/Augx lists"
+augx linked-modules import "C:/Users/you/Downloads/augx-linked-modules.json"
+```
+
+Export writes `augx-linked-modules.json` in the current user's Downloads folder by default. Augx reads the Windows Downloads setting, uses `xdg-user-dir DOWNLOAD` or the Linux user-dirs setting, and resolves the macOS Downloads folder. `--directory <folder>` selects another destination. A missing destination folder is created when possible. Augx reports the final path and module count, and refuses to overwrite an existing list file.
+
+The schema uses format `augx-linked-modules`, schema version `1`, and a `modules` array containing canonical `{ "id", "version" }` entries. Export includes only records in `.augment/extensions.json`, in stable identifier order. Duplicate identifiers and unsupported schema versions are errors. Unknown JSON fields are ignored for forward compatibility.
+
+```json
+{
+  "format": "augx-linked-modules",
+  "schemaVersion": 1,
+  "modules": [
+    { "id": "coding-standards/typescript", "version": "2.1.0" }
+  ]
+}
+```
+
+Import validates the complete file before linking. Each identifier and exact version must match a module bundled with the running Augx version; import never fetches remote modules or executes file content. Import is additive: modules already linked at the requested version are counted as already linked, other listed modules are added through the ordinary link operation, and unlisted modules remain linked. An empty list is a no-op. If an existing module has a different version pin, import fails before linking anything. If a later link fails, Augx attempts to unlink only modules added by that import and reports any imported links that remain.
+
+```bash
+augx linked-modules import "./augx-linked-modules.json"
+```
+
 ### Coordination queries
 
 #### `augx coord specs`

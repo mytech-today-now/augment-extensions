@@ -58,6 +58,7 @@ import {
 } from './commands/mcp';
 import { codeAnalysisCommand } from './commands/code-analysis';
 import { exportCommand } from './commands/export';
+import { registerLinkedModulesCommands } from './commands/linked-modules';
 import { integrationsCommand } from './commands/integrations';
 import { registerDecisionCommands } from './commands/decision';
 import {
@@ -542,7 +543,10 @@ mcpCommand
   .description('Generate CLI using mcporter')
   .action(mcpGenerateCLICommand);
 
-// Cross-platform export command
+// Linked module selection transfer is separate from native rule export.
+registerLinkedModulesCommands(program);
+
+// Cross-platform native rule export command.
 program
   .command('export')
   .description(

@@ -87,6 +87,37 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+export interface ResolvedLinkTarget {
+  module: NonNullable<ReturnType<typeof findModule>>;
+  version: string;
+}
+
+/** Resolve a bundled module and enforce the exact-version policy used by `augx link`. */
+export function resolveLinkTarget(moduleName: string, requestedVersion?: string): ResolvedLinkTarget {
+  const module = findModule(moduleName);
+  if (!module) {
+    throw new Error(`Module not found: ${moduleName}`);
+  }
+
+  const localVersion = semver.valid(module.metadata.version);
+  if (localVersion === null) {
+    throw new Error(`Invalid local module version for ${module.fullName}; correct the bundled module metadata before linking.`);
+  }
+
+  const version = requestedVersion === undefined ? localVersion : semver.valid(requestedVersion);
+  if (version === null) {
+    throw new Error('Invalid --version value. Use an exact semantic version matching the locally bundled source or omit --version.');
+  }
+  if (version !== localVersion) {
+    throw new Error(
+      `Requested --version is unavailable for ${module.fullName}; local rules are v${localVersion}. ` +
+        `Use that local version or omit --version. No other versions are fetched.`
+    );
+  }
+
+  return { module, version };
+}
+
 /** Validate known coordination-manifest settings before link writes any state. */
 function validatedExportBlock(manifest: unknown): ExportBlock | undefined {
   if (!isRecord(manifest)) {
@@ -176,29 +207,7 @@ async function linkModuleInTransaction(
       throw new Error(`Unable to safely read ${configPath}. Check the file and retry.`);
     }
 
-    const module = findModule(moduleName);
-
-    if (!module) {
-      throw new Error(`Module not found: ${moduleName}`);
-    }
-
-    const resolvedSourceVersion = semver.valid(module.metadata.version);
-    if (resolvedSourceVersion === null) {
-      throw new Error(`Invalid local module version for ${module.fullName}; correct the bundled module metadata before linking.`);
-    }
-
-    const requestedVersion = options.version === undefined
-      ? resolvedSourceVersion
-      : semver.valid(options.version);
-    if (requestedVersion === null) {
-      throw new Error('Invalid --version value. Use an exact semantic version matching the locally bundled source or omit --version.');
-    }
-    if (requestedVersion !== resolvedSourceVersion) {
-      throw new Error(
-        `Requested --version is unavailable for ${module.fullName}; local rules are v${resolvedSourceVersion}. ` +
-          `Use that local version or omit --version. No other versions are fetched.`
-      );
-    }
+    const { module, version: resolvedSourceVersion } = resolveLinkTarget(moduleName, options.version);
 
     const hasVersionOverride = options.version !== undefined;
     const existingIndex = modules.findIndex((m: any) =>

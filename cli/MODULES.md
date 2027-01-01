@@ -2005,6 +2005,25 @@ augx link workflows/component-design
 augx link workflows/cost-control
 ```
 
+### Coverage Enforcement Workflow
+- **Module**: `workflows/coverage-enforcement`
+- **Version**: 1.0.0
+- **Character Count**: ~32,093
+- **Description**: Project-agnostic guidance for measuring and enforcing line, branch, and mutation coverage thresholds with transparent scope, evidence, exceptions, and limitations.
+- **Contents**:
+  - 00 index
+  - 01 measurement and scope
+  - 02 select thresholds
+  - 03 enforce and report
+  - 04 mutation measurements
+  - 05 exclusions and metric integrity
+  - 06 policy changes and exceptions
+
+**Usage**:
+```bash
+augx link workflows/coverage-enforcement
+```
+
 ### Cross-Platform Distribution Workflow
 - **Module**: `workflows/cross-platform`
 - **Version**: 1.0.0
@@ -2333,26 +2352,6 @@ augx link workflows/migration
 **Usage**:
 ```bash
 augx link workflows/mutation-testing
-```
-
-
-### Coverage Enforcement Workflow
-- **Module**: `workflows/coverage-enforcement`
-- **Version**: 1.0.0
-- **Character Count**: ~32,093
-- **Description**: Project-agnostic guidance for measuring and enforcing line, branch, and mutation coverage thresholds with transparent scope, evidence, exceptions, and limitations.
-- **Contents**:
-  - 00 index
-  - 01 measurement and scope
-  - 02 select thresholds
-  - 03 enforce and report
-  - 04 mutation measurements
-  - 05 exclusions and metric integrity
-  - 06 policy changes and exceptions
-
-**Usage**:
-```bash
-augx link workflows/coverage-enforcement
 ```
 
 ### Agent Observability Workflow

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-01T16:50:55.412Z",
+  "lastUpdated": "2027-01-01T18:55:31.246Z",
   "specs": {
     "workflows/design-critique": {
       "path": "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
@@ -5986,6 +5986,34 @@
         ".augment/coordination.json",
         "openspec/changes/archive/2027-01-01-add-performance-testing-workflow/**",
         "openspec/specs/workflows/performance-testing/spec.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/accessibility-testing": {
+      "path": "openspec/changes/archive/2027-01-01-add-accessibility-testing-workflow/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-tr8c"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/accessibility-testing/**",
+        "tests/accessibility-testing-module.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".gitattributes",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json",
+        "openspec/specs/workflows/accessibility-testing/spec.md",
+        "openspec/changes/add-accessibility-testing-workflow/**",
+        "openspec/changes/archive/2027-01-01-add-accessibility-testing-workflow/**"
       ],
       "dependencies": []
     }
@@ -20090,6 +20118,49 @@
       ],
       "dependencies": [],
       "lastUpdated": "2027-01-01T18:25:46.000Z"
+    },
+    "bd-tr8c": {
+      "title": "Add accessibility testing workflow module",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/accessibility-testing"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/accessibility-testing/README.md",
+        "augment-extensions/workflows/accessibility-testing/examples/README.md",
+        "augment-extensions/workflows/accessibility-testing/examples/evidence-record-template.md",
+        "augment-extensions/workflows/accessibility-testing/examples/fictional-settings-flow.md",
+        "augment-extensions/workflows/accessibility-testing/module.json",
+        "augment-extensions/workflows/accessibility-testing/rules/00-index.md",
+        "augment-extensions/workflows/accessibility-testing/rules/01-project-authority-and-criteria.md",
+        "augment-extensions/workflows/accessibility-testing/rules/02-plan-by-flow-and-risk.md",
+        "augment-extensions/workflows/accessibility-testing/rules/03-automated-checks.md",
+        "augment-extensions/workflows/accessibility-testing/rules/04-manual-evaluation.md",
+        "augment-extensions/workflows/accessibility-testing/rules/05-results-and-issue-handling.md",
+        "augment-extensions/workflows/accessibility-testing/rules/06-safe-and-platform-aware-testing.md",
+        "tests/accessibility-testing-module.test.ts",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        ".gitattributes",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json",
+        "openspec/changes/archive/2027-01-01-add-accessibility-testing-workflow/.openspec.yaml",
+        "openspec/changes/archive/2027-01-01-add-accessibility-testing-workflow/proposal.md",
+        "openspec/changes/archive/2027-01-01-add-accessibility-testing-workflow/design.md",
+        "openspec/changes/archive/2027-01-01-add-accessibility-testing-workflow/tasks.md",
+        "openspec/changes/archive/2027-01-01-add-accessibility-testing-workflow/specs/workflows/accessibility-testing/spec.md",
+        "openspec/specs/workflows/accessibility-testing/spec.md"
+      ],
+      "dependencies": [],
+      "lastUpdated": "2027-01-01T18:50:50.396Z"
     }
   },
   "rules": {
@@ -22435,7 +22506,8 @@
         "bd-mhfg",
         "bd-zpey",
         "bd-snxi",
-        "bd-emsk"
+        "bd-emsk",
+        "bd-tr8c"
       ],
       "governedBy": [
         "terminal-manager",
@@ -22505,7 +22577,8 @@
         "workflows/flaky-test",
         "workflows/test-review",
         "workflows/e2e-orchestration",
-        "workflows/performance-testing"
+        "workflows/performance-testing",
+        "workflows/accessibility-testing"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -23649,7 +23722,8 @@
         "bd-mhfg",
         "bd-zpey",
         "bd-snxi",
-        "bd-emsk"
+        "bd-emsk",
+        "bd-tr8c"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -23767,7 +23841,8 @@
         "workflows/flaky-test",
         "workflows/test-review",
         "workflows/e2e-orchestration",
-        "workflows/performance-testing"
+        "workflows/performance-testing",
+        "workflows/accessibility-testing"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -24519,7 +24594,8 @@
         "bd-mhfg",
         "bd-zpey",
         "bd-snxi",
-        "bd-emsk"
+        "bd-emsk",
+        "bd-tr8c"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -24633,7 +24709,8 @@
         "workflows/flaky-test",
         "workflows/test-review",
         "workflows/e2e-orchestration",
-        "workflows/performance-testing"
+        "workflows/performance-testing",
+        "workflows/accessibility-testing"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -24753,7 +24830,8 @@
         "bd-mhfg",
         "bd-zpey",
         "bd-snxi",
-        "bd-emsk"
+        "bd-emsk",
+        "bd-tr8c"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -24826,7 +24904,8 @@
         "workflows/flaky-test",
         "workflows/test-review",
         "workflows/e2e-orchestration",
-        "workflows/performance-testing"
+        "workflows/performance-testing",
+        "workflows/accessibility-testing"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -25669,7 +25748,8 @@
         "bd-mhfg",
         "bd-zpey",
         "bd-snxi",
-        "bd-emsk"
+        "bd-emsk",
+        "bd-tr8c"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -25747,7 +25827,8 @@
         "workflows/flaky-test",
         "workflows/test-review",
         "workflows/e2e-orchestration",
-        "workflows/performance-testing"
+        "workflows/performance-testing",
+        "workflows/accessibility-testing"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -25864,7 +25945,8 @@
         "bd-mhfg",
         "bd-zpey",
         "bd-snxi",
-        "bd-emsk"
+        "bd-emsk",
+        "bd-tr8c"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -25940,7 +26022,8 @@
         "workflows/flaky-test",
         "workflows/test-review",
         "workflows/e2e-orchestration",
-        "workflows/performance-testing"
+        "workflows/performance-testing",
+        "workflows/accessibility-testing"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -26477,7 +26560,8 @@
         "bd-zrvt",
         "bd-49q2",
         "bd-snxi",
-        "bd-emsk"
+        "bd-emsk",
+        "bd-tr8c"
       ],
       "governedBy": [
         "terminal-manager",
@@ -26522,7 +26606,8 @@
         "workflows/responsive-design",
         "workflows/information-architecture",
         "workflows/e2e-orchestration",
-        "workflows/performance-testing"
+        "workflows/performance-testing",
+        "workflows/accessibility-testing"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -56790,6 +56875,271 @@
         "module-development.md",
         "character-count-management.md",
         "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-testing/README.md": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/accessibility-testing"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-testing/examples/README.md": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/accessibility-testing"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-testing/examples/evidence-record-template.md": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/accessibility-testing"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-testing/examples/fictional-settings-flow.md": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/accessibility-testing"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-testing/module.json": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "testing/functional-tests",
+        "augment-extensions/spec",
+        "workflows/accessibility-testing"
+      ],
+      "rulesApplied": [
+        "character-count-management.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-testing/rules/00-index.md": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/accessibility-testing"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-testing/rules/01-project-authority-and-criteria.md": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/accessibility-testing"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-testing/rules/02-plan-by-flow-and-risk.md": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/accessibility-testing"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-testing/rules/03-automated-checks.md": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/accessibility-testing"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-testing/rules/04-manual-evaluation.md": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/accessibility-testing"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-testing/rules/05-results-and-issue-handling.md": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/accessibility-testing"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/accessibility-testing/rules/06-safe-and-platform-aware-testing.md": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/accessibility-testing"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "tests/accessibility-testing-module.test.ts": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [
+        "extend-host-integrations-ollama",
+        "workflows/accessibility-testing"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-accessibility-testing-workflow/.openspec.yaml": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": []
+    },
+    "openspec/changes/archive/2027-01-01-add-accessibility-testing-workflow/proposal.md": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/accessibility-testing"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-accessibility-testing-workflow/design.md": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/accessibility-testing"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-accessibility-testing-workflow/tasks.md": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/accessibility-testing"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-accessibility-testing-workflow/specs/workflows/accessibility-testing/spec.md": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/accessibility-testing"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/accessibility-testing/spec.md": {
+      "createdBy": "bd-tr8c",
+      "modifiedBy": [],
+      "governedBy": [
+        "harmonize-workflows",
+        "workflows/accessibility-testing"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
         "coordination-system.md"
       ]
     }

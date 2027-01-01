@@ -1844,6 +1844,25 @@ augx link workflows/access-control-review
 augx link workflows/accessibility-design
 ```
 
+### Accessibility Testing Workflow
+- **Module**: `workflows/accessibility-testing`
+- **Version**: 1.0.0
+- **Character Count**: ~30,649
+- **Description**: Project-agnostic guidance for planning and reporting risk-based automated and manual accessibility checks for user interface changes.
+- **Contents**:
+  - 00 index
+  - 01 project authority and criteria
+  - 02 plan by flow and risk
+  - 03 automated checks
+  - 04 manual evaluation
+  - 05 results and issue handling
+  - 06 safe and platform aware testing
+
+**Usage**:
+```bash
+augx link workflows/accessibility-testing
+```
+
 ### Agent Engineering Workflow
 - **Module**: `workflows/agent-engineering`
 - **Version**: 1.0.0
@@ -2767,10 +2786,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 153
+- **Total Modules**: 154
 - **Coding Standards**: 60
 - **Domain Rules**: 37
-- **Workflows**: 45
+- **Workflows**: 46
 - **Examples**: 8
 - **Workflow**: 3
-- **Total Character Count**: ~7,878,218
+- **Total Character Count**: ~7,908,867

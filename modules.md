@@ -2335,6 +2335,21 @@ augx show workflows/accessibility-design README.md
 augx link workflows/accessibility-design
 ```
 
+
+### Accessibility Testing Workflow
+- **Module**: <code>workflows/accessibility-testing</code>
+- **Version**: 1.0.0
+- **Character Count**: 30,649
+- **Description**: Project-agnostic guidance for planning and reporting risk-based automated and manual accessibility checks for user interface changes.
+- **Contents**: Six focused rules, an evidence record template, and a fictional settings flow with synthetic automated, keyboard, and screen-reader outcomes.
+- **Boundaries**: Static guidance only. It does not install tools, run checks, enforce a gate, approve a release, or certify accessibility. Project policy and standards remain authoritative.
+
+**Usage**:
+~~~bash
+augx search "accessibility testing"
+augx show workflows/accessibility-testing README.md
+augx link workflows/accessibility-testing
+~~~
 ### Token Budget Workflow
 - **Module**: `workflows/token-budget`
 - **Version**: 1.0.0
@@ -2617,12 +2632,12 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 153
+- **Total Modules**: 154
 - **Coding Standards**: 60
 - **Domain Rules**: 37
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 45
+- **Workflows**: 46
 - **Legacy Workflow Manifests**: 3
 - **Examples**: 8
 - **Total Skills**: 4
-- **Total Character Count**: ~7,878,248
+- **Total Character Count**: ~7,908,867

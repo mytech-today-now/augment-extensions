@@ -1,0 +1,69 @@
+{
+  "name": "accessibility-testing",
+  "version": "1.0.0",
+  "displayName": "Accessibility Testing Workflow",
+  "description": "Project-agnostic guidance for planning and reporting risk-based automated and manual accessibility checks for user interface changes.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 30649,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/accessibility-testing.",
+      "Read rules/00-index.md and the rules relevant to the interface change.",
+      "Use the consuming project's own standards, targets, platforms, tools, owners, and approval process.",
+      "Treat automation as limited evidence and report manual checks that were not performed."
+    ]
+  },
+  "tags": [
+    "accessibility",
+    "accessibility testing",
+    "accessibility evaluation",
+    "manual accessibility testing",
+    "automated accessibility testing",
+    "keyboard accessibility",
+    "accessible names",
+    "WCAG 2.2",
+    "WCAG",
+    "web accessibility",
+    "assistive technology",
+    "keyboard testing",
+    "screen reader testing",
+    "user interface testing",
+    "test evidence",
+    "workflows"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/evidence-record-template.md",
+    "examples/fictional-settings-flow.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-project-authority-and-criteria.md",
+    "rules/02-plan-by-flow-and-risk.md",
+    "rules/03-automated-checks.md",
+    "rules/04-manual-evaluation.md",
+    "rules/05-results-and-issue-handling.md",
+    "rules/06-safe-and-platform-aware-testing.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/evidence-record-template.md",
+    "examples/fictional-settings-flow.md",
+    "rules/00-index.md",
+    "rules/01-project-authority-and-criteria.md",
+    "rules/02-plan-by-flow-and-risk.md",
+    "rules/03-automated-checks.md",
+    "rules/04-manual-evaluation.md",
+    "rules/05-results-and-issue-handling.md",
+    "rules/06-safe-and-platform-aware-testing.md"
+  ]
+}

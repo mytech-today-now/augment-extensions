@@ -1,69 +1,80 @@
-# AI Agent Incident Response Workflow
+# Security Incident Response Workflow
 
-Project-agnostic guidance for responding to harmful or materially incorrect AI agent output, suspected disclosure, unauthorized actions, runaway activity, or unexpected resource use.
+Static, project-agnostic guidance for responding to cybersecurity incidents, including incidents involving AI models, agents, tools, data, and integrations.
 
 ## Overview
 
-Use this workflow when a team needs to coordinate a response to an AI agent or an agent-enabled workflow that may have affected people, data, systems, or downstream work. It gives operators and incident owners a sequence for opening a response, containing ongoing activity, assessing impact, preserving evidence, choosing a safe response, recovering, communicating, and reviewing what happened.
+### Purpose and audience
 
-The intended audience includes service owners, incident coordinators, platform and operations staff, security and privacy responders, and people responsible for agent-enabled workflows. Apply only the steps relevant to the observed impact, while following the consuming organization’s incident process.
+Use this workflow to organize a response from preparation and recognition through intake, containment, impact assessment, eradication, recovery, communication, and post-incident learning. It is written for people coordinating or supporting a response, such as system owners, security and privacy responders, operations staff, and other roles defined by the consuming organization.
 
-## Scope and boundaries
+The sequence is adaptable. Follow local authority, incident roles, severity definitions, records practices, escalation paths, and qualified advice. Use only the steps that fit the evidence and the affected environment.
 
-This module is static guidance. It does not monitor agents, stop processes, revoke access, perform rollbacks, notify people, or execute commands. It cannot establish severity, authority, policy, legal duties, or whether an action is reversible. The consuming project and its authorized people remain responsible for the controls that actually exist, incident decisions, applicable policies, and any external obligations.
+## Scope and limits
 
-Use local severity definitions, owners, escalation routes, access controls, privacy and retention rules, and recovery procedures. Do not infer a universal score or response threshold from this module. Treat irreversible actions, exposed data, external messages, and downstream copies as separate effects that may need separate review.
+The module is static procedural guidance. It does not monitor systems or detect incidents, disable agents, revoke access, execute commands, notify people, restore services, determine legal duties, or provide an incident-response service. Authorized people make decisions and use controls that actually exist in their environment.
+
+The guidance covers common cases such as phishing, compromised accounts, malware or ransomware, exposed or altered data, unauthorized access, service disruption, and compromised software or suppliers. AI-related examples include prompt injection that leads to unauthorized action or disclosure, unsafe tool use, compromised models or dependencies, exposed credentials or training data, poisoned data, compromised integrations, and runaway automation.
+
+Do not infer a universal severity score, response threshold, notification deadline, or guarantee of recovery. Protect evidence and personal information under local access, privacy, retention, and deletion rules. Do not assume an external action or affected data can be reversed.
+
+## Response stages
+
+1. Prepare and recognize a suspected incident.
+2. Open and triage the response using confirmed facts, hypotheses, and unknowns.
+3. Contain ongoing activity through authorized, available controls.
+4. Assess possible impact and preserve the minimum useful evidence.
+5. Identify and eradicate the confirmed cause and persistence.
+6. Recover and validate integrity before approved restoration or reactivation.
+7. Communicate and escalate through authorized local routes.
+8. Review what happened and assign verifiable improvements.
+
+Immediate containment may be needed before intake is complete. Use local procedures to decide who acts and what must be recorded.
 
 ## Contents
 
 ### Rules
 
-- [00. Workflow index](rules/00-index.md) - The response sequence, role boundaries, and rule map.
-- [01. Recognize and open an incident](rules/01-recognize-and-open.md) - Triggers, initial facts, and the difference between a contained wrong answer and an incident with external effects.
-- [02. Contain ongoing activity](rules/02-contain-activity.md) - Authorized, available controls and the evidence and service effects to consider.
-- [03. Assess impact and preserve evidence](rules/03-impact-and-evidence.md) - Scope downstream effects, protect evidence, and separate facts from uncertainty.
-- [04. Choose a safe response](rules/04-triage-and-escalation.md) - Local policy, decision authority, escalation, and response choices.
-- [05. Roll back and recover](rules/05-recovery.md) - Scoped recovery, approval, validation, staged reactivation, and remaining uncertainty.
-- [06. Communicate and record decisions](rules/06-communication-and-records.md) - Factual updates, decision records, and conditional external contact.
-- [07. Run a post-incident review](rules/07-post-incident-review.md) - Blameless analysis and verifiable follow-up actions.
+- [00. Rules index](rules/00-index.md) - Sequence, roles, and boundaries.
+- [01. Prepare, recognize, open, and triage](rules/01-recognize-and-open.md) - Readiness, common signals, initial reporting, and minimum intake facts.
+- [02. Contain activity](rules/02-contain-activity.md) - Conditional guidance for limiting further impact.
+- [03. Assess impact and preserve evidence](rules/03-impact-and-evidence.md) - Affected scope, evidence, and uncertainty.
+- [04. Eradicate the cause](rules/04-eradicate-the-cause.md) - Approved removal or neutralization of the confirmed cause.
+- [05. Recover and validate](rules/05-recovery.md) - Integrity checks, staged restoration, and residual impact.
+- [06. Communicate and escalate](rules/06-communication-and-records.md) - Factual updates and authorized routes.
+- [07. Review and improve](rules/07-post-incident-review.md) - Blameless learning and verifiable follow-up.
 
 ### Examples
 
-- [Examples guide](examples/README.md) - How to use the worksheets and synthetic scenario.
-- [Incident intake and action record](examples/incident-intake-template.md) - A local worksheet for intake, evidence, decisions, recovery, and follow-up.
-- [Synthetic agent incident](examples/synthetic-agent-incident.md) - A fabricated example that follows the response from detection through review.
+- [Examples guide](examples/README.md) - Using the worksheets safely.
+- [Incident record template](examples/incident-intake-template.md) - Intake, timeline, evidence, actions, recovery, and follow-up.
+- [Synthetic incident](examples/synthetic-agent-incident.md) - A fabricated AI-enabled incident used to illustrate the stages.
 
 ## Installation
 
-From a consuming project, link the static guidance:
+From the consuming project, link the static guidance with the normal Augx command:
 
-```sh
-augx link workflows/incident-response
-```
+    augx link workflows/incident-response
 
-To remove the guidance from that project later, run `augx unlink workflows/incident-response`. Linking and unlinking do not apply incident controls.
+Remove the link with augx unlink workflows/incident-response. Linking and unlinking do not apply incident controls.
 
 ## Usage
 
-Start with the index, record only the minimum useful facts, and identify who is coordinating. If activity may still be causing harm, an authorized operator should use a control that exists in the consuming system. Do not delay needed containment to collect more evidence. Then assess affected users, systems, data, tools, outputs, and downstream actions; preserve relevant records under local rules; and escalate according to the organization’s process.
+Start with local reporting and the index. Record the observation, when it occurred, affected systems or data, whether activity continues, and who is coordinating. Mark what is confirmed, what is a working hypothesis, and what remains unknown. If harm may continue, an authorized operator should use an available control and record the action and its effects.
 
-Before recovery or reactivation, establish what changed, whether a scoped recovery is possible and authorized, what still needs review, and who can approve the next step. Use the worksheets as notes, not as an executable configuration or incident system.
+Preserve only evidence needed for the response. Before eradicating, restoring, or resuming automation, identify the cause, the approval owner, the checks needed to verify integrity, and any unresolved impact. Treat worksheets as notes, not executable configuration or an incident-management system.
 
-Discover and browse the module with Augx:
+Discover and browse the module:
 
-```sh
-augx search "AI agent incident response"
-augx show workflows/incident-response
-augx show workflows/incident-response rules/00-index.md
-augx gui
-```
-
-The terminal GUI reads the module’s canonical README, rules, and examples as static text. Linking does not activate controls or make the guidance an incident-response service.
+    augx search "cybersecurity incident"
+    augx show workflows/incident-response
+    augx show workflows/incident-response rules/00-index.md
+    augx gui
 
 ## Version
 
-Module version: 1.0.0.
+Module version: 1.1.0.
 
-## Character Count
+## Character count
 
-The complete module contains ~40,520 characters. This canonical recursive count is maintained in `augment.characterCount` in [module.json](module.json).
+The complete module contains ~31,605 characters. This canonical recursive count is maintained in augment.characterCount in [module.json](module.json).

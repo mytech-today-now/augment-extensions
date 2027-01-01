@@ -1,52 +1,40 @@
-# Recognize and Open an Incident
+# Prepare, Recognize, Open, and Triage
 
-Open a response record when observed or suspected agent behavior could cause meaningful harm, disclosure, unauthorized effects, or continuing operational impact. Follow the consuming organization’s incident intake and severity process.
+Use the consuming organization's incident process. This rule combines readiness and initial triage so that a concern can be reported promptly without waiting for complete proof.
 
-## Triggers
+## Stage 1: Prepare and recognize
 
-Start the local intake process when any of these apply:
+Before an incident, learn where to report a concern, who owns affected systems and data, who can authorize containment or recovery, and how to reach specialist functions under local policy. Know which response records and evidence stores are approved, who may access them, and what retention or deletion rules apply. Keep a current description of available controls and their service or evidence consequences where the organization maintains one. Do not assume every organization needs the same roles or records.
 
-- An agent produced harmful content or a materially incorrect result that may affect a person, decision, service, or record.
-- Sensitive or protected information may have been disclosed to an unauthorized person, tool, service, or destination.
-- A tool action, file change, transaction, access change, message, deployment, or other effect was unauthorized, unexpected, or outside the approved task.
-- Tool calls or other activity are repeating, unbounded, or continuing after the intended task should have ended.
-- Agent work caused unexpected cost, resource use, service degradation, or contention.
-- The team cannot tell whether an important action occurred, whether activity is still running, or what data may have been reached.
+Signals that may warrant local intake include:
 
-The first observation can be incomplete. Mark a concern as suspected when it is not confirmed; do not wait for proof of impact before using local escalation or containment procedures that apply to a credible ongoing risk.
+- A phishing attempt, suspicious sign-in, account takeover, unexpected privilege change, or unauthorized access.
+- Malware, ransomware, unexpected code execution, altered files, exposed secrets, or unusual data transfer.
+- A service interruption, unexplained resource use, or activity that continues beyond its approved scope.
+- Suspected compromise of a software component, supplier, model, integration, or update path.
+- Data that may have been disclosed, altered, destroyed, or accessed by an unauthorized person.
+- An AI system or agent affected by prompt injection that causes an unauthorized action or disclosure, unsafe tool use, exposure of protected data, a compromised integration, or runaway activity.
 
-## Distinguish output quality from effects
+Treat a signal as a concern to assess, not automatic proof of a confirmed incident. Report credible concerns through local routes. If ongoing harm is plausible, notify the authorized response owner promptly and follow local containment procedures while facts are gathered.
 
-A wrong answer that stayed in a private draft and caused no external or persistent effect may fit the consuming team’s normal quality-correction process. Record and correct it according to that process, and escalate if the error is material, recurrent, safety-relevant, or tied to a control failure.
+## Stage 2: Open and triage
 
-Treat the response as broader when the output was shown to users, used to make a decision, sent or published, written into a system, copied downstream, or used to trigger another action. Suspected disclosure, unauthorized tool activity, persistence, ongoing execution, and effects that may be irreversible also need the relevant local incident route. Do not collapse these cases into a simple answer-quality defect.
+Create or update the approved response record with the minimum facts needed to coordinate:
 
-## Open a useful initial record
+- What was observed, what was expected, and whether the report is confirmed or suspected.
+- When the event occurred and when it was noticed. Include timezone or mark the time approximate.
+- The affected service, system, identity, data, model, tool, integration, supplier, or workflow, using approved references.
+- Whether activity is continuing, stopped, paused, or unknown.
+- Possible people, records, services, and downstream actions affected.
+- Who is coordinating, who owns the affected system, and what authorized actions already occurred.
+- The next decision needed, its authorized owner, and what is still unknown.
 
-Capture enough context to coordinate without copying unnecessary sensitive content:
+Separate:
 
-- What was observed, what was expected, and whether the observation is confirmed or suspected.
-- When it happened and when it was noticed. Include timezone or note if the time is approximate.
-- Which agent, workflow, task, or configuration was involved. Record a run reference or protected link if one exists.
-- Whether activity is continuing, paused, stopped, or unknown.
-- Which people, services, data, tools, outputs, and downstream actions may be affected.
-- Who is coordinating, who owns the affected system, and what authorized actions have already occurred.
-- The current unknowns and the next decision or owner needed.
+- **Confirmed facts:** directly observed or supported by a recorded source.
+- **Working hypotheses:** plausible explanations that still need checking.
+- **Unknowns:** information not yet available or reliable.
 
-Do not put credentials, access tokens, raw secrets, or unnecessary personal data into the intake. Link to an access-controlled evidence record when permitted.
+Use local severity definitions, escalation rules, and decision authority. Do not invent a severity score, numeric threshold, or response deadline. If classification is uncertain, say so and contact the designated local owner. Reassess when material evidence changes.
 
-## Use local severity and escalation
-
-Use the consuming organization’s definitions, decision authority, and response routes. Do not invent a severity score, numeric threshold, or notification deadline. If the category is uncertain, say so and contact the designated incident owner or escalation route for help.
-
-```text
-intake status: suspected | confirmed | unknown
-noticed at: local time and timezone, or approximate
-agent or workflow: approved local reference
-activity status: continuing | paused | stopped | unknown
-possible effects: people, systems, data, tools, outputs, downstream actions
-coordinator: role or approved contact reference
-next decision: question, authorized owner, and requested time
-```
-
-This sketch is a note-taking aid, not a standard severity schema or executable record format.
+Do not put credentials, raw secrets, unnecessary personal data, or unredacted harmful content into ordinary notes. Link to an approved, access-controlled evidence record when permitted.

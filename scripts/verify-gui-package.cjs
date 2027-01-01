@@ -6560,7 +6560,8 @@ async function verify(consumer, packageRoot) {
     const metadata = packagedIncidentResponse.metadata;
     const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
     assert.strictEqual(manifest.name, 'incident-response');
-    assert.strictEqual(manifest.displayName, 'AI Agent Incident Response Workflow');
+    assert.strictEqual(manifest.version, '1.1.0');
+    assert.strictEqual(manifest.displayName, 'Security Incident Response Workflow');
     assert.strictEqual(manifest.type, 'workflows');
     assert.strictEqual(manifest.augment.category, 'workflows');
     assert.strictEqual(metadata.name, manifest.name);
@@ -6583,7 +6584,10 @@ async function verify(consumer, packageRoot) {
       assert(command(['show', incidentResponseId, asset, '--format', 'text']).stdout.includes(content),
         'Packaged incident-response asset was not readable: ' + asset);
     }
-    for (const query of [incidentResponseId, manifest.displayName, 'agent failure', 'containment', 'postmortem']) {
+    for (const query of [
+      incidentResponseId, manifest.displayName, 'cybersecurity incident', 'phishing response',
+      'AI agent compromise', 'prompt injection incident', 'post-incident learning'
+    ]) {
       const result = command(['search', query]).stdout;
       assert(result.includes('Module: ' + incidentResponseId), 'Packaged incident-response search missed ' + query);
       assert.strictEqual(result.split('Module: ' + incidentResponseId).length - 1, 1,
@@ -6636,7 +6640,7 @@ async function verify(consumer, packageRoot) {
   try {
     process.chdir(incidentResponseProject);
     await session([
-      { action: 'search' }, { searchTerm: 'postmortem' }, { linkNow: false }, { viewDetails: true },
+      { action: 'search' }, { searchTerm: 'phishing response' }, { linkNow: false }, { viewDetails: true },
       { moduleId: incidentResponseId }, ...incidentResponseAssets.map(asset => ({ asset })),
       { asset: 'manage' }, { selectedModules: [incidentResponseId] }, { confirm: false },
       { asset: 'manage' }, { selectedModules: [incidentResponseId] }, { confirm: true },
@@ -6672,7 +6676,7 @@ async function verify(consumer, packageRoot) {
     assert(output.includes('ID: ' + incidentResponseId));
     assert(output.includes('Purpose: ' + packagedIncidentResponse.metadata.description));
     assert(output.includes('Linked version: (not linked)'));
-    assert(output.includes('Linked version: 1.0.0'));
+    assert(output.includes('Linked version: 1.1.0'));
     for (const asset of incidentResponseAssets) {
       const content = fs.readFileSync(path.join(packagedIncidentResponse.path, asset), 'utf8');
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);

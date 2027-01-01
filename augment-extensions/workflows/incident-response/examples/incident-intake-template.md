@@ -1,67 +1,69 @@
-# Incident Intake and Action Record Template
+# Security Incident Record Template
 
-This is a note-taking worksheet, not an executable configuration, universal schema, severity scale, or replacement for the consuming organization’s incident system. Use only fields permitted by local policy and link to protected records instead of copying sensitive data.
+This is a note-taking aid, not an executable configuration, universal schema, severity scale, or replacement for the consuming organization's incident system. Use only fields permitted by local policy and link to protected evidence instead of copying sensitive data.
 
-## Intake
+## Intake and triage
 
-```text
-record reference: approved local incident reference
-coordinator: role or approved contact
-noticed at: timestamp and timezone, or approximate
-event time: timestamp and timezone, or unknown
-agent or workflow: approved local reference and relevant version
-run or task reference: protected link or approved identifier, if available
-observation: concise description and expected behavior
-confidence: confirmed | suspected | unknown
-activity status: continuing | paused | stopped | unknown
-possible effects: people, systems, data, tools, outputs, downstream actions
-initial containment: action, actor, time, and result, or none yet
-local severity process: definition or owner consulted, not an invented score
-open questions: unknowns and next owner
-```
+    approved record reference:
+    coordinator and role:
+    observed at: time and timezone, or approximate
+    event time: time and timezone, or unknown
+    affected system, service, identity, data, supplier, or workflow:
+    observation and expected state:
+    activity status: continuing | paused | stopped | unknown
+    initial classification: suspected | confirmed | unknown
+    possible people, services, records, and downstream actions:
+    confirmed facts:
+    working hypotheses:
+    unknowns and next decision owner:
+    local severity or escalation process consulted:
 
 ## Evidence references
 
-```text
-evidence item: protected link or approved reference
-source and relevant version: record, prompt, configuration, or tool source
-event and collection times: with timezone where known
-classification: confirmed fact | plausible explanation | unknown
-transformation: excerpt, hash, or redaction and who made it
-access and retention: approved store and applicable local rule
-```
+    protected evidence reference:
+    source, owner, and relevant version:
+    event and collection times:
+    classification: confirmed fact | working hypothesis | unknown
+    transformation, redaction, or summary made:
+    approved access and retention rule:
 
 ## Action and decision timeline
 
-| Time and timezone | Actor or owner | Type | Scope and reason | Result or current uncertainty | Evidence or approval reference |
+| Time and timezone | Actor or owner | Type | Scope and reason | Result or uncertainty | Evidence or approval reference |
 | --- | --- | --- | --- | --- | --- |
-| Replace with local record | Replace with role | Observation, request, decision, action, verification, or update | State the affected scope and reason | State confirmed, partial, failed, or unknown | Protected reference or local approval |
+| Replace with local record | Replace with role | Observation, decision, containment, eradication, verification, or update | State affected scope and reason | State confirmed, partial, failed, or unknown | Protected reference or local approval |
 
-## Recovery verification
+## Eradication and recovery
 
-```text
-changed state: what the evidence shows
-proposed recovery: narrow target and expected result
-possible side effects: downstream, unrelated work, or evidence impact
-authorized approver: local role and recorded approval
-operator: authorized person applying the change
-verification source and result: authoritative check and observed outcome
-reactivation conditions: safeguards, staged scope, stop condition, approval
-remaining unrecovered or uncertain effects: state explicitly
-```
+    confirmed cause and supporting evidence:
+    known persistence or related exposure:
+    proposed eradication action and scope:
+    authorized approver and operator:
+    evidence preserved before change:
+    action time, outcome, and side effects:
+    recovery plan and validation criteria:
+    integrity check and authoritative result:
+    required approval before restoring access or automation:
+    residual impact, uncertainty, or unrecovered effects:
 
-## Post-incident review
+## Communication and escalation
 
-```text
-summary and timeline:
-impact and affected scope:
-detection and what helped or delayed it:
-contributing conditions across workflow, controls, integration, and operations:
-containment and recovery decisions:
-evidence limitations and unresolved questions:
-remaining risk or work:
-follow-up actions with owner and local priority or due date when supported:
-verification method for each follow-up:
-```
+    local owners or specialist functions contacted:
+    audience and time of update:
+    confirmed facts shared:
+    open questions and next update owner:
+    external contact routed to authorized owner:
 
-Remove unused fields rather than filling them with guesses. Apply the consuming organization’s access, retention, escalation, and review requirements.
+## Post-incident learning
+
+    summary and supported scope:
+    timeline:
+    impact and evidence limitations:
+    what helped or delayed detection and response:
+    contributing conditions supported by evidence:
+    containment, eradication, recovery, and validation results:
+    unresolved questions and remaining risks:
+    follow-up action, accountable owner, and verification method:
+    local due date or priority, if supported:
+
+Remove unused fields rather than filling them with guesses. Apply the consuming organization's access, retention, escalation, and records rules.

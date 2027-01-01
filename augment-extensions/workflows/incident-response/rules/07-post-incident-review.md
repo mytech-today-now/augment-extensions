@@ -1,35 +1,22 @@
-# Run a Post-Incident Review
+# Review and Improve
 
-After immediate response work is stable, hold a blameless review that explains what happened, how the team responded, what remains unknown, and which changes could reduce recurrence or impact.
+## Stage 8: Learn from the incident
 
-## Review the event and response
+Hold a blameless review when local policy or incident owners call for one. Focus on how systems, controls, information, and decisions shaped the outcome. Do not use the review to assign personal blame or to turn an unverified assumption into a finding.
 
-Record a concise summary and timeline. Describe affected people, systems, data, outputs, tools, and downstream actions. Review how the issue was detected, what helped or delayed recognition, the containment choices, recovery and verification, communication, evidence limitations, unresolved questions, and any remaining effects.
+Use a concise record that covers:
 
-Use the available records to review:
+- A short summary and the incident scope that is supported by evidence.
+- A timeline of detection, reporting, decisions, containment, eradication, communication, and recovery.
+- Known impact, residual effects, and evidence limitations.
+- What helped or delayed recognition and response.
+- Contributing technical or process conditions, with confidence and evidence noted.
+- Containment, eradication, recovery, and validation results.
+- Unresolved questions, dependencies, and risks that need an owner.
+- Follow-up actions, each with an accountable owner and a means to verify completion.
 
-- What happened, how the team detected it, and which effects are confirmed.
-- Which containment and recovery choices worked, failed, or created side effects.
-- Which controls, workflow conditions, or evidence gaps shaped the response.
-- Which users, systems, data, and downstream actions remain affected or uncertain.
+Set a due date or priority only when the local process supports it. Track actions in the organization's normal system rather than leaving them only in a report.
 
-Describe contributing conditions across the whole workflow. Consider task and prompt design, data quality, tool boundaries, permissions, integration behavior, testing and evaluation, monitoring and stop conditions, human review, system operations, and decisions made during the event. Avoid naming an individual model response as the entire root cause when system design, controls, integrations, or operational choices contributed.
+Consider changes to system design, access boundaries, supplier or dependency controls, evaluations, human review, monitoring, stop conditions, evidence handling, or recovery controls when supported by the incident record. State the evidence and expected result for each action. Avoid broad changes that are disconnected from findings.
 
-Keep the review blameless while being precise about actions, authority, and evidence. Blameless review does not mean hiding a control failure or avoiding accountability for a system that needs correction.
-
-## Assign verifiable follow-up
-
-Create concrete actions tied to evidence from the incident. Give each action an owner and, where the local process supports it, a priority or due date. State how completion will be verified, such as an approved configuration review, a replayed evaluation, a tested recovery procedure, or an observed control. Track actions in the organization’s normal system and link them to the incident record under local access rules.
-
-Consider changes to permissions, tool boundaries, prompts, source validation, evaluation cases, monitoring, human review, stop conditions, operator training, incident routes, or recovery procedures only where the evidence supports them. Review whether similar workflows share the same condition.
-
-```text
-summary and timeline: what happened and when
-impact and detection: affected scope and how it was noticed
-contributing conditions: workflow, controls, integrations, and operations
-containment and recovery: decisions, verified results, and remaining effects
-evidence limits and unknowns: records unavailable or questions unresolved
-follow-up: action, owner, local priority or date, and verification method
-```
-
-Use this structure as a review aid. The organization’s review and records process remains authoritative.
+Share lessons only with authorized audiences and within local privacy, security, and retention rules. Redact or omit sensitive details when they are not needed for the learning purpose.

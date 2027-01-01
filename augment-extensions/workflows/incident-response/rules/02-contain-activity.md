@@ -1,38 +1,21 @@
 # Contain Ongoing Activity
 
-When further activity could increase impact, prioritize appropriate containment using the consuming system’s available safeguards. Only an authorized operator should apply a control.
+## Stage 3: Limit further impact
 
-## Decide whether activity needs to be limited
+Containment is a decision for authorized responders. Use only controls that exist in the affected environment and that the acting person is permitted to use. The right action depends on evidence, service needs, dependencies, and local policy.
 
-Confirm what may still be running, queued, scheduled, retried, or capable of taking an external action. If the state is unknown and the potential impact is material, contact the system owner or designated operator promptly. Do not assume that a completed response means the workflow has stopped.
+Possible options, when available and approved, may include pausing a workflow, isolating an affected component, limiting a session or identity, restricting a tool or integration, blocking a known malicious input, or temporarily disabling a specific path. These are examples for local evaluation, not commands or instructions to change a live system.
 
-Select the narrowest effective control the system actually supports, such as pausing a run, stopping a queue or scheduled job, disabling a specific tool capability, or isolating an affected execution environment. Use the control only within the operator’s authority and local incident procedure. This guidance does not stop a process or change access.
+Before acting, consider:
 
-If the operator lacks authority, ask the authorized owner to act through the established route. Do not bypass safeguards, grant extra permissions to let the agent recover itself, or continue a potentially harmful run merely to collect more evidence. Do not blindly retry a failing or harmful run.
+- Whether activity is ongoing and what additional harm is plausible.
+- Which smallest scope can interrupt that activity.
+- Whether stopping or isolating a component could disrupt a critical service, destroy volatile evidence, or affect other users.
+- Whether the suspected cause may remain active through another identity, integration, dependency, or downstream copy.
+- Who can authorize the action and who should be told under local procedure.
 
-## Consider containment effects
+Do not delay urgent, authorized containment solely to collect more evidence. Preserve relevant original records where practical and consistent with local rules. Record who acted, when, under what authority, what was changed, why it was selected, the observed result, and any collateral effects or remaining activity.
 
-Before taking an action when time permits, consider whether it could:
+For AI systems and agents, do not blindly retry a potentially harmful run or grant broader permissions to let an affected agent recover itself. Consider tool access, queued work, delegated tasks, generated changes, and external side effects separately. A pause may stop new activity while prior messages, transactions, copies, or actions still require assessment.
 
-- Destroy, rotate, overwrite, or make evidence unavailable.
-- Interrupt unrelated users, workloads, safety controls, or scheduled work.
-- Trigger retries, fallback actions, duplicate work, or additional cost.
-- Leave a queue, downstream copy, or external capability active.
-- Make later recovery harder or create an inconsistent system state.
-
-Do not delay a necessary containment action to preserve evidence if the delay would increase likely harm. Record the state before action when safe and available, then record what the action changed and what remains active.
-
-## Record the action
-
-For each important containment step, record who acted, when and in what timezone, which system and scope were affected, the reason, the outcome, and any collateral effect or follow-up needed. Distinguish an attempted control from a confirmed result.
-
-```text
-time and actor: who took or requested the action
-control and scope: existing control used, and the bounded target
-reason: risk the action was intended to reduce
-result: confirmed stopped or limited, failed, partial, or unknown
-side effects: evidence, service, user, queue, or recovery impact
-next check: responsible owner and what must be verified
-```
-
-The record format is illustrative. Use the consuming organization’s approved incident system where one exists.
+If the available control or its consequence is unclear, pause the proposed change and contact the responsible system owner or incident decision-maker. Do not infer that this static module can stop a process or enforce containment.

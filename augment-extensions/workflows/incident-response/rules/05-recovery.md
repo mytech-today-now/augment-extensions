@@ -1,41 +1,19 @@
-# Roll Back and Recover
+# Recover and Validate
 
-Recovery should reduce the incident’s effects without creating a wider or less understood change. Establish what changed, who owns the affected state, whether a scoped correction is possible, and who is authorized to approve it.
+## Stage 6: Restore deliberately
 
-## Assess reversibility and scope
+Recovery requires an authorized plan from the owners designated by local policy. Confirm the intended recovery scope, dependencies, restoration source, validation criteria, approvals, and communication route before changing service state.
 
-Inventory the agent’s observed changes, including writes, deletions, messages, publications, deployments, permission changes, queued work, and downstream copies. Confirm which records are authoritative and whether the system has a verified restore or correction path.
+Where the environment supports it, restore in stages. Before broader access or automation resumes:
 
-Consider whether a proposed rollback would remove legitimate later changes, lose evidence, restore unsafe settings, repeat an external side effect, or affect unrelated work. Prefer a scoped, verified recovery with a clear target and review over a broad or blind revert. Record the proposed scope, expected result, prerequisites, and stop condition before acting.
+- Verify system and data integrity against trusted references or locally defined checks.
+- Review agent-produced, attacker-controlled, or otherwise untrusted changes before accepting or replaying them.
+- Confirm that the cause and known persistence were addressed and that required access boundaries are in place.
+- Check important service behavior and dependencies using approved procedures.
+- Decide what appropriate observation or monitoring is available after restoration.
 
-Do not assume every action can be undone. Data deletion, external messages, transactions, published content, and copies held by other systems may be irreversible or need separate correction and escalation. Keep unrecovered, unverified, or unknown effects visible in the record.
+Treat rollback and external side effects as case-specific. A rollback may not retract a message, undo a transaction, remove downstream copies, or restore lost data. Do not promise reversibility.
 
-## Approve and verify recovery
+Record what was restored, by whom, when, under what approval, what was validated, what remains uncertain, and any residual impact. Before restoring access or resuming affected automation, obtain required approvals and state any conditions or stop criteria set by the local owner.
 
-Before an authorized operator makes a consequential change:
-
-- Confirm the relevant system owner and approval authority.
-- Preserve required evidence according to local rules.
-- Verify the target, backup or restore point, and scope against current state.
-- Review agent-produced changes before retaining or reverting them.
-- Check dependencies, downstream systems, and whether the correction could trigger more work.
-- Define how the operator will confirm the result and stop if the expected state is not reached.
-
-After recovery, verify the relevant data and service state with an authoritative view. Confirm affected outputs and downstream actions were corrected or separately escalated. Record the actor, approval, time, scope, verification source, result, and remaining uncertainty.
-
-## Reactivate in stages
-
-Before resuming affected automation or restoring a capability, validate system state, inspect relevant agent-produced changes, confirm the safeguards that matter for this incident, and obtain required approval. Where the system supports it, use a staged reactivation with limited scope, an existing monitoring path, and clear stop conditions. Do not imply that a canary or monitoring is available when the consuming system has none.
-
-If a required safeguard is missing or the outcome cannot be verified, keep the affected work paused when authorized and escalate to the owner for a decision. Re-enable only the scope approved for return. Document what remains disabled or unrecovered.
-
-```text
-changed state: observed change and authoritative source
-recovery proposal: target, scope, prerequisites, and possible side effects
-approval: authorized role and recorded decision
-verification: check performed, result, and stop condition
-reactivation: staged scope, safeguards confirmed, and owner
-remaining gaps: unrecovered effects, unknowns, or deferred work
-```
-
-This record is guidance for a human-reviewed decision. It does not perform or guarantee a rollback.
+If validation fails or new evidence indicates continuing impact, stop the planned expansion where authorized, record the result, and return the decision to the responsible incident owner.

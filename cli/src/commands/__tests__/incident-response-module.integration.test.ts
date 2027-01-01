@@ -52,7 +52,7 @@ function filesUnder(root: string): string[] {
     : [entry.name]);
 }
 
-describe('AI Agent Incident Response workflow module integration', () => {
+describe('Security Incident Response workflow module integration', () => {
   let project: string;
   let configPath: string;
   let log: jest.SpyInstance;
@@ -100,11 +100,14 @@ describe('AI Agent Incident Response workflow module integration', () => {
     expect(sameManifestName).toHaveLength(1);
     expect(filterModulesForGui(discoverModules()).filter(candidate => candidate.fullName === id)).toHaveLength(1);
     expect(module.metadata).toMatchObject({
-      name: 'incident-response', displayName: 'AI Agent Incident Response Workflow', version: '1.0.0',
+      name: 'incident-response', displayName: 'Security Incident Response Workflow', version: '1.1.0',
       type: 'workflows', augment: { category: 'workflows', characterCount: manifest.augment.characterCount },
       dependencies: [],
     });
-    for (const term of [id, 'AI agent incident response', 'agent failure', 'containment', 'postmortem']) {
+    for (const term of [
+      id, 'cybersecurity incident', 'phishing response', 'AI agent compromise',
+      'prompt injection incident', 'post-incident learning',
+    ]) {
       expect(moduleMatchesSearch(module, term)).toBe(true);
     }
     expect(moduleMatchesSearch(module, 'unrelated keyword')).toBe(false);
@@ -142,14 +145,17 @@ describe('AI Agent Incident Response workflow module integration', () => {
     const rules = files.filter((file: string) => file.startsWith('rules/'))
       .map((file: string) => fs.readFileSync(path.join(modulePath, file), 'utf8')).join('\n').toLowerCase();
     for (const requirement of [
-      'harmful content', 'materially incorrect', 'suspected disclosure', 'unauthorized', 'unbounded',
-      'unexpected cost', 'authorized operator', 'do not blindly retry', 'downstream', 'confirmed fact',
-      'plausible explanation', 'unknown', 'security', 'privacy', 'legal', 'rollback', 'recovery',
-      'staged reactivation', 'blameless', 'follow-up',
+      'phishing', 'ransomware', 'malware', 'account takeover', 'prompt injection',
+      'confirmed facts', 'working hypotheses', 'unknowns', 'do not blindly retry',
+      'downstream copies', 'preserve original records', 'redacted', 'data integrity',
+      'residual impact', 'notification deadlines', 'legal obligations', 'blameless',
+      'follow-up actions', 'means to verify completion',
     ]) expect(rules).toContain(requirement.toLowerCase());
-    expect(rules).toContain('does not monitor agents');
-    expect(rules).toContain('stop processes');
+    expect(rules).toContain('does not monitor or detect incidents');
+    expect(rules).toContain('disable systems or agents');
+    expect(rules).toContain('revoke access');
     expect(rules).toContain('execute commands');
+    expect(rules).toContain('restore services');
     expect(rules).toContain('do not invent a severity score');
 
     const examples = files.filter((file: string) => file.startsWith('examples/'))
@@ -161,9 +167,19 @@ describe('AI Agent Incident Response workflow module integration', () => {
       expect(fs.readFileSync(path.join(modulePath, file), 'utf8')).not.toMatch(/[\u2013\u2014]/);
     }
 
-    expect(generateModulesCatalog()).toContain(`- **Module**: \`${id}\``);
-    expect(fs.readFileSync(path.join(repository, 'cli', 'MODULES.md'), 'utf8').replace(/\r\n/g, '\n'))
-      .toBe(generateModulesCatalog());
+    const generatedCatalog = generateModulesCatalog();
+    const maintainedCatalog = fs.readFileSync(path.join(repository, 'cli', 'MODULES.md'), 'utf8')
+      .replace(/\r\n/g, '\n');
+    for (const catalog of [generatedCatalog, maintainedCatalog]) {
+      const heading = '### Security Incident Response Workflow';
+      const headingIndex = catalog.indexOf(heading);
+      expect(headingIndex).toBeGreaterThanOrEqual(0);
+      expect(catalog.indexOf(heading, headingIndex + heading.length)).toBe(-1);
+      const nextHeading = catalog.indexOf('\n### ', headingIndex + heading.length);
+      const section = catalog.slice(headingIndex, nextHeading < 0 ? undefined : nextHeading);
+      expect(section).toContain(id);
+      expect(section).toContain('- **Version**: 1.1.0');
+    }
     expect(fs.readFileSync(path.join(repository, 'modules.md'), 'utf8')).toContain(`\`${id}\``);
     expect(fs.readFileSync(path.join(repository, 'README.md'), 'utf8')).toContain(id);
   });
@@ -173,7 +189,7 @@ describe('AI Agent Incident Response workflow module integration', () => {
     expect(output()).toContain(id);
     log.mockClear();
 
-    for (const query of [id, 'agent failure', 'postmortem']) {
+    for (const query of [id, 'phishing response', 'AI agent compromise', 'post-incident learning']) {
       await searchCommand(query, {});
       expect(output()).toContain(`Module: ${id}`);
       expect(output().split(`Module: ${id}`).length - 1).toBe(1);
@@ -182,11 +198,11 @@ describe('AI Agent Incident Response workflow module integration', () => {
 
     await showCommand(id, { json: true });
     const jsonLine = log.mock.calls.find(([value]) => typeof value === 'string' && value.startsWith('{'))?.[0];
-    expect(JSON.parse(String(jsonLine))).toMatchObject({ name: id, version: '1.0.0', type: 'workflows' });
+    expect(JSON.parse(String(jsonLine))).toMatchObject({ name: id, version: '1.1.0', type: 'workflows' });
     log.mockClear();
 
     await showModuleCommand(id, 'README.md', { format: 'text' } as any);
-    expect(output()).toContain('# AI Agent Incident Response Workflow');
+    expect(output()).toContain('# Security Incident Response Workflow');
     log.mockClear();
 
     await validateCommand(id);
@@ -260,7 +276,7 @@ describe('AI Agent Incident Response workflow module integration', () => {
     const execFileSync = jest.spyOn(childProcess, 'execFileSync').mockImplementation(() => { throw new Error('Unexpected content execution'); });
     try {
       await session([
-        { action: 'search' }, { searchTerm: 'postmortem' }, { linkNow: false }, { viewDetails: true },
+        { action: 'search' }, { searchTerm: 'phishing response' }, { linkNow: false }, { viewDetails: true },
         { moduleId: id }, ...assets.map(asset => ({ asset })),
         { asset: 'manage' }, { selectedModules: [id] }, { confirm: true },
         { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
@@ -277,6 +293,7 @@ describe('AI Agent Incident Response workflow module integration', () => {
       });
 
       expect(output()).toContain(`ID: ${id}`);
+      expect(output()).toContain('Linked version: (not linked)');
       expect(output()).toContain(`Purpose: ${manifest.description}`);
       expect(output()).toContain(`Linking module: ${id}`);
       expect(output()).toContain(`Unlinking module: ${id}`);
@@ -301,6 +318,8 @@ describe('AI Agent Incident Response workflow module integration', () => {
     try {
       process.chdir(project);
       await linkCommand(id, {});
+      await linkCommand(id, {});
+      expect(read().modules.filter((entry: any) => entry.name === id)).toHaveLength(1);
       expect(read().modules).toEqual([
         sibling,
         expect.objectContaining({ name: id, version: manifest.version, type: 'workflows' }),

@@ -1,45 +1,23 @@
 # Assess Impact and Preserve Evidence
 
-Build an evidence-based view of what may have happened, what was affected, and what is still unknown. Follow the consuming project’s security, privacy, access, retention, and deletion rules.
+## Stage 4: Understand the possible scope
 
-## Map possible effects
+Use available and authorized records to identify what may have been affected. Scope can include:
 
-Check the relevant systems and owners for effects on:
+- People, accounts, credentials, roles, devices, services, and environments.
+- Data that may have been viewed, copied, changed, exposed, or deleted, including backups and downstream copies.
+- Software, dependencies, suppliers, models, training or retrieval data, tools, integrations, and configuration.
+- Agent inputs and outputs, tool requests, generated files, human approvals, messages, transactions, and other downstream actions.
+- Service availability, integrity, cost, and operational dependencies.
 
-- People, teams, users, customers, or decisions that may have relied on the output.
-- Data accessed, transformed, disclosed, copied, stored, or deleted.
-- Tools, credentials, permissions, files, records, jobs, services, and environments touched.
-- Agent output that was sent, published, deployed, copied, persisted, or used as input elsewhere.
-- Queues, scheduled jobs, retries, follow-on agents, integrations, and manual actions that may continue the effect.
-- Cost, resource use, availability, integrity, safety, and operational work.
+Record the time range examined, evidence sources used, known coverage gaps, and remaining uncertainty. Do not label an item unaffected solely because no alert or record was found.
 
-Use people who own each system to confirm what its records show. A missing log entry does not prove an action did not occur; document visibility and retention limits.
+## Preserve useful evidence
 
-## Preserve the minimum useful evidence
+Keep only evidence that is useful for understanding scope, cause, decisions, and recovery. Follow local access control, privacy, retention, preservation, and deletion rules. Use an approved restricted store and link to it from ordinary notes when permitted.
 
-Preserve only information needed to understand scope, sequence, and decisions. Depending on the case, useful items can include event timestamps and timezone, a run or task reference, the relevant prompt and configuration versions, tool activity, a concise output excerpt, affected object references, and a protected link or hash to the original record.
+Where practical and authorized, preserve original records and record where and when they were collected. If evidence is filtered, redacted, exported, reformatted, or summarized, record the transformation and retain the original only when local policy permits. Protect relevant timestamps, source references, and context needed to interpret the evidence.
 
-Do not copy secrets, credentials, access tokens, or unnecessary personal information into notes. Keep sensitive records in their approved access-controlled store and share references only with authorized responders. Apply local retention and deletion requirements, including any preservation hold that qualified owners direct.
+Avoid placing passwords, access tokens, secrets, unnecessary personal data, full sensitive prompts, or copies of exposed material in an incident summary. Do not collect broad system data merely because it might be useful. Ask the local privacy, security, or records owner when scope or retention is unclear.
 
-Where feasible, retain the original record. If an excerpt, export, hash, redaction, or transformation is needed, document how it was made, when, by whom, and where the original is controlled. Do not alter the source evidence to make it easier to read.
-
-## Separate facts from explanations
-
-Label each important point as:
-
-- **Confirmed fact:** supported by an identified record or owner confirmation.
-- **Plausible explanation:** consistent with available evidence but not established.
-- **Unknown:** not yet checked, unavailable, or not retained.
-
-Update the labels when new evidence arrives. Avoid writing an early explanation as the cause before checking alternative causes and system context.
-
-```text
-evidence reference: protected record link or approved identifier
-observed at: event time and timezone, or unknown
-source and version: record, agent, prompt, configuration, or tool source
-classification: confirmed fact | plausible explanation | unknown
-handling: original retained where allowed; excerpt or redaction documented
-access and retention: local policy or approved storage location
-```
-
-This is a compact worksheet, not an instruction to create a new evidence repository.
+Keep facts, hypotheses, and unknowns labeled as the investigation develops. Update the record when a hypothesis is disproved or evidence changes the affected scope.

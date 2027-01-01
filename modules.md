@@ -1869,21 +1869,28 @@ augx show workflows/brand-consistency README.md
 augx link workflows/brand-consistency
 ```
 
-### AI Agent Incident Response Workflow
+### Security Incident Response Workflow
 - **Module**: `workflows/incident-response`
-- **Version**: 1.0.0
-- **Character Count**: ~40,520
-- **Description**: Project-agnostic response guidance for harmful or incorrect agent output, suspected disclosure, unauthorized activity, impact assessment, evidence handling, escalation, scoped recovery, and post-incident review.
-- **Contents**: Eight sequenced incident response rules, an intake and action record template, and a fabricated synthetic incident example.
-- **Boundaries**: Static guidance only. It does not monitor agents, stop processes, revoke access, perform rollbacks, notify people, or execute commands. Local controls, authority, policies, and external obligations remain with the consuming project and its authorized people.
+- **Version**: 1.1.0
+- **Character Count**: ~31,605
+- **Description**: Project-agnostic guidance for preparing for, recognizing, triaging, containing, eradicating, and recovering from cybersecurity incidents, including incidents involving AI systems and agents.
+- **Boundaries**: Static guidance only. It does not monitor systems or detect incidents, disable agents, revoke access, execute commands, notify people, restore services, determine legal duties, or provide an incident-response service. Authorized people use controls available in their environment.
+- **Contents**:
+  - 00 index
+  - 01 recognize and open
+  - 02 contain activity
+  - 03 impact and evidence
+  - 04 eradicate the cause
+  - 05 recovery
+  - 06 communication and records
+  - 07 post incident review
 
 **Usage**:
 ```bash
-augx search "AI agent incident response"
+augx search "cybersecurity incident response"
 augx show workflows/incident-response README.md
 augx link workflows/incident-response
 ```
-
 ### Experimentation Workflow
 - **Module**: `workflows/experimentation`
 - **Version**: 1.0.0

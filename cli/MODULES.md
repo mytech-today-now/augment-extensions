@@ -2219,17 +2219,17 @@ augx link workflows/flaky-test
 augx link workflows/human-in-the-loop
 ```
 
-### AI Agent Incident Response Workflow
+### Security Incident Response Workflow
 - **Module**: `workflows/incident-response`
-- **Version**: 1.0.0
-- **Character Count**: ~40,520
-- **Description**: Project-agnostic guidance for containing harmful or incorrect AI agent behavior, assessing impact, preserving evidence, escalating, and recovering safely after an incident.
+- **Version**: 1.1.0
+- **Character Count**: ~31,605
+- **Description**: Project-agnostic guidance for preparing for, recognizing, triaging, containing, eradicating, and recovering from cybersecurity incidents, including incidents involving AI systems and agents.
 - **Contents**:
   - 00 index
   - 01 recognize and open
   - 02 contain activity
   - 03 impact and evidence
-  - 04 triage and escalation
+  - 04 eradicate the cause
   - 05 recovery
   - 06 communication and records
   - 07 post incident review
@@ -2238,7 +2238,6 @@ augx link workflows/human-in-the-loop
 ```bash
 augx link workflows/incident-response
 ```
-
 ### Information Architecture Workflow
 - **Module**: `workflows/information-architecture`
 - **Version**: 1.0.0

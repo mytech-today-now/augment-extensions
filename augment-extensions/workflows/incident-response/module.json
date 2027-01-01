@@ -1,13 +1,13 @@
 {
   "name": "incident-response",
-  "version": "1.0.0",
-  "displayName": "AI Agent Incident Response Workflow",
-  "description": "Project-agnostic guidance for containing harmful or incorrect AI agent behavior, assessing impact, preserving evidence, escalating, and recovering safely after an incident.",
+  "version": "1.1.0",
+  "displayName": "Security Incident Response Workflow",
+  "description": "Project-agnostic guidance for preparing for, recognizing, triaging, containing, eradicating, and recovering from cybersecurity incidents, including incidents involving AI systems and agents.",
   "type": "workflows",
   "author": "Augment Extensions",
   "license": "MIT",
   "augment": {
-    "characterCount": 40520,
+    "characterCount": 31605,
     "priority": "medium",
     "category": "workflows"
   },
@@ -21,17 +21,22 @@
     ]
   },
   "tags": [
-    "AI incident response",
-    "AI agent incident",
-    "agent failure",
-    "harmful output",
+    "cybersecurity incident",
+    "security incident response",
     "incident intake",
-    "containment",
-    "impact assessment",
-    "rollback",
-    "recovery",
-    "escalation",
-    "postmortem",
+    "incident triage",
+    "incident containment",
+    "incident eradication",
+    "incident recovery",
+    "phishing response",
+    "malware incident",
+    "ransomware response",
+    "account compromise",
+    "data exposure",
+    "AI security incident",
+    "AI agent compromise",
+    "prompt injection incident",
+    "post-incident learning",
     "workflow"
   ],
   "files": [
@@ -44,7 +49,7 @@
     "rules/01-recognize-and-open.md",
     "rules/02-contain-activity.md",
     "rules/03-impact-and-evidence.md",
-    "rules/04-triage-and-escalation.md",
+    "rules/04-eradicate-the-cause.md",
     "rules/05-recovery.md",
     "rules/06-communication-and-records.md",
     "rules/07-post-incident-review.md"
@@ -58,7 +63,7 @@
     "rules/01-recognize-and-open.md",
     "rules/02-contain-activity.md",
     "rules/03-impact-and-evidence.md",
-    "rules/04-triage-and-escalation.md",
+    "rules/04-eradicate-the-cause.md",
     "rules/05-recovery.md",
     "rules/06-communication-and-records.md",
     "rules/07-post-incident-review.md"

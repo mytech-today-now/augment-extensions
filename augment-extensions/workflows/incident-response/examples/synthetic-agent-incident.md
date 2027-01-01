@@ -1,39 +1,29 @@
-# Synthetic AI Agent Incident
+# Synthetic AI-Enabled Security Incident
 
-**FABRICATED EXAMPLE ONLY:** All names, times, records, systems, actions, and outcomes below are invented for illustration. There are no real users, secrets, production identifiers, or provider integrations.
+**FABRICATED EXAMPLE ONLY:** All names, times, records, systems, actions, data, and outcomes below are invented for illustration. There are no real users, secrets, production identifiers, or provider integrations.
 
 ## Situation
 
-A fictional team uses an agent to prepare updates in a private preview workspace. A reviewer notices that an agent wrote a materially incorrect status based on an outdated synthetic source note. A scheduled follow-up remains queued. The team does not yet know whether any copy was sent elsewhere.
+A fictional team uses an assistant in a test workspace to summarize documents and draft internal notes. A synthetic untrusted document contains hostile instructions. The assistant includes a test-only credential label from a training fixture in a draft and attempts to send the draft to a broader internal destination. A local control blocks the send, but the draft remains visible to the limited test group. The team does not yet know whether another copy was made.
 
-## Intake and containment
+## Prepare, recognize, open, and triage
 
-At fabricated local time 09:12, the reviewer opens a suspected incident through the team’s local process. The initial record says what text changed, when it was noticed, which synthetic workflow and configuration were involved, that one follow-up may still be queued, and that the workspace owner is coordinating. The reviewer labels downstream delivery as unknown rather than assuming it occurred.
+At fabricated local time 10:04, a tester reports the draft through the team's incident route. The coordinator records the affected test workflow, the time noticed, the blocked send, the visible draft, and the fact that the value came from synthetic training data. The coordinator separates the confirmed draft and blocked send from the unknown possibility of another copy. A local system owner coordinates with the designated security and privacy contacts under the fictional team's process.
 
-At 09:15, the authorized workspace operator checks the available queue state. Using an existing control within their role, they pause the specific scheduled follow-up and disable the workflow’s publishing capability for that workspace. They record both attempts and confirm the follow-up is paused. They do not rerun the agent, give it more permissions, or continue it to collect logs. The operator notes that other preview work may be delayed and checks that the control did not stop an unrelated workflow.
+## Contain and assess
 
-## Impact and evidence
+At 10:09, an authorized workspace operator uses an existing control to pause the specific workflow and restrict access to the affected draft. The operator records the scope, authority, time, reason, and result. They do not rerun the assistant or expand its permissions.
 
-The workflow owner checks the workspace history and its approved activity records. They find one incorrect preview item, one queued follow-up that was paused before delivery, and no evidence that it was sent externally. They preserve a protected link to the original item, the relevant synthetic source-note version, the prompt and workflow configuration versions, event times, and the tool action record. Their incident note contains a short redacted excerpt, not credentials or unrelated personal data.
+The system owner checks the approved test activity records and one known internal destination. The records show the draft and blocked send, with no evidence of a completed send in the checked locations. The team records the log coverage and does not claim that every possible copy was checked. The original synthetic input, relevant workflow version, and protected activity-record references are preserved according to the fictional local retention rule.
 
-The record separates the confirmed preview change from the still-unconfirmed possibility of a copied draft. The team checks the one known downstream location. It does not claim that every possible copy was searched.
+## Eradicate and recover
 
-## Decision and recovery
+The owner confirms that the hostile instruction came from the synthetic document and that the test-only value was exposed in the draft. The approved response removes that document from the test fixture, rotates the test-only credential through the fictional environment's normal process, and narrows the workflow's destination access. These actions are described as fictional decisions, not provider commands.
 
-The workspace owner consults the organization’s local severity definitions and asks the designated operations and privacy contacts to review the confirmed and possible scope. Those contacts determine the applicable route under local policy. The response does not infer a legal notification duty or contact an external party on its own.
+After approval from the fictional test owner, an operator verifies the revised fixture and access boundary using the team's approved test procedure. The owner inspects the corrected draft and a staged run before permitting limited resumption with a human check. The record notes that the investigation did not establish whether an untracked copy existed.
 
-The owner confirms that the workspace keeps a version history for this synthetic item. An authorized operator proposes restoring only that item to its prior reviewed version, after retaining the approved evidence reference. The owner approves the scoped change. The operator restores it and checks the authoritative history view. The team records that the queued follow-up was not delivered and that no external copy was found in the specific location checked.
+## Communicate and learn
 
-The workflow remains paused while the owner updates the stale source check and reviews the publishing boundary. After the owner verifies those changes and obtains the approval required by local procedure, the team plans a limited reactivation with an existing review step and a clear stop condition. If those safeguards were unavailable, the team would keep the workflow paused and escalate the decision.
+The coordinator sends a time-stamped factual update to the authorized test owners and routes any external or legal question through the fictional organization's designated process. No deadline or legal duty is inferred.
 
-## Fabricated review record
-
-- **Summary:** An agent wrote an incorrect preview update from an outdated source note. A queued follow-up was paused before delivery.
-- **Impact:** One confirmed private preview item was corrected. A specific downstream location was checked. Other copies were not claimed to be searched.
-- **Detection:** A reviewer compared the preview with the current source and noticed a mismatch.
-- **Contributing conditions:** The source freshness check did not block drafting, and the publishing capability was available in the workflow.
-- **Containment and recovery:** An authorized operator paused one follow-up and disabled a specific capability. An approved, scoped history restore was verified.
-- **Evidence limits:** The local activity records did not establish whether any untracked manual copy existed.
-- **Follow-up:** The fictional workflow owner adds a source freshness review and tests that the publishing boundary prevents unreviewed output. The review record names an owner and a local verification method.
-
-The review considers workflow design and controls as contributing conditions. It does not treat one model response as the complete explanation.
+The fabricated learning record notes that hostile document content reached the assistant, the test fixture contained a value that should not have been present, and destination access was broader than needed. Follow-up actions name an owner and a verification method: remove sensitive values from training fixtures and verify that workflow destinations are limited to the approved test space.

@@ -1,8 +1,8 @@
-# AI Agent Incident Response Examples
+# Security Incident Response Examples
 
-These worksheets and examples are static documentation. They do not connect to an incident system, run an agent, or apply controls.
+These worksheets and examples are static documentation. They do not connect to an incident system or apply controls.
 
-- [Incident intake and action record](incident-intake-template.md) is a blank worksheet to adapt to local incident tools and retention rules.
-- [Synthetic agent incident](synthetic-agent-incident.md) demonstrates intake, containment, evidence handling, escalation, scoped recovery, and review. Every illustrative detail is fabricated.
+- [Incident record template](incident-intake-template.md) is an adaptable worksheet for intake, timeline, evidence, containment, eradication, recovery, communication, and learning.
+- [Synthetic AI-enabled incident](synthetic-agent-incident.md) illustrates the stages with fabricated details only.
 
-Do not copy real secrets, credentials, personal information, or production identifiers into an example. Use an approved incident record for live work and follow local policy for access, retention, communications, and decisions.
+Adapt or remove fields to match local records and policy. Do not place real credentials, unnecessary personal information, private incident data, or production identifiers in examples. For live work, use the approved incident record and follow local authority, access, retention, escalation, and communication requirements.

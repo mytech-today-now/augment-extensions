@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-01T19:58:49.000Z",
+  "lastUpdated": "2027-01-01T20:44:26.847Z",
   "specs": {
     "workflows/design-critique": {
       "path": "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
@@ -14376,7 +14376,7 @@
       "dependencies": []
     },
     "bd-1g5h": {
-      "title": "Add AI agent incident response workflow module",
+      "title": "Complete cybersecurity incident response workflow module",
       "status": "closed",
       "relatedSpecs": [],
       "relatedRules": [
@@ -14395,13 +14395,12 @@
         "augment-extensions/workflows/incident-response/rules/01-recognize-and-open.md",
         "augment-extensions/workflows/incident-response/rules/02-contain-activity.md",
         "augment-extensions/workflows/incident-response/rules/03-impact-and-evidence.md",
-        "augment-extensions/workflows/incident-response/rules/04-triage-and-escalation.md",
+        "augment-extensions/workflows/incident-response/rules/04-eradicate-the-cause.md",
         "augment-extensions/workflows/incident-response/rules/05-recovery.md",
         "augment-extensions/workflows/incident-response/rules/06-communication-and-records.md",
         "augment-extensions/workflows/incident-response/rules/07-post-incident-review.md",
         "cli/src/commands/__tests__/incident-response-module.integration.test.ts",
         ".augment/coordination.json",
-        ".beads/issues.jsonl",
         "README.md",
         "modules.md",
         "cli/MODULES.md",
@@ -51527,20 +51526,6 @@
         "augment-extensions-workflow.md"
       ]
     },
-    "augment-extensions/workflows/incident-response/rules/04-triage-and-escalation.md": {
-      "createdBy": "bd-1g5h",
-      "modifiedBy": [],
-      "governedBy": [
-        "rename-modules-folder",
-        "augment-extensions/spec"
-      ],
-      "rulesApplied": [
-        "no-unnecessary-docs.md",
-        "module-development.md",
-        "no-em-dash.md",
-        "augment-extensions-workflow.md"
-      ]
-    },
     "augment-extensions/workflows/incident-response/rules/05-recovery.md": {
       "createdBy": "bd-1g5h",
       "modifiedBy": [],
@@ -57391,6 +57376,20 @@
         "character-count-management.md",
         "no-em-dash.md",
         "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/incident-response/rules/04-eradicate-the-cause.md": {
+      "createdBy": "bd-1g5h",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
       ]
     }
   }

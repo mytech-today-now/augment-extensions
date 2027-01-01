@@ -1,0 +1,60 @@
+{
+  "name": "design-critique",
+  "version": "1.0.0",
+  "displayName": "Design Critique Workflow",
+  "description": "Project-agnostic guidance for preparing, facilitating, documenting, and following up on design critiques with evidence-based, actionable feedback.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 38336,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/design-critique.",
+      "Read rules/00-index.md and choose the session stages that fit the work.",
+      "Use the consuming project's goals, design sources, roles, evidence, and decision policies."
+    ]
+  },
+  "tags": [
+    "design critique",
+    "facilitated critique",
+    "critique facilitation",
+    "actionable feedback",
+    "feedback synthesis",
+    "design workshop",
+    "design feedback",
+    "design review session",
+    "project-agnostic",
+    "workflow"
+  ],
+  "files": [
+    "examples/README.md",
+    "examples/design-critique-record-template.md",
+    "examples/fictional-account-setup-critique.md",
+    "module.json",
+    "README.md",
+    "rules/00-index.md",
+    "rules/01-purpose-and-scope.md",
+    "rules/02-prepare-participants-and-evidence.md",
+    "rules/03-facilitate-the-session.md",
+    "rules/04-record-actionable-findings.md",
+    "rules/05-synthesize-decide-and-follow-up.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/design-critique-record-template.md",
+    "examples/fictional-account-setup-critique.md",
+    "rules/00-index.md",
+    "rules/01-purpose-and-scope.md",
+    "rules/02-prepare-participants-and-evidence.md",
+    "rules/03-facilitate-the-session.md",
+    "rules/04-record-actionable-findings.md",
+    "rules/05-synthesize-decide-and-follow-up.md"
+  ]
+}

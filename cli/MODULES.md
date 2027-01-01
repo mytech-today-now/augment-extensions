@@ -1960,6 +1960,24 @@ augx link workflows/cross-platform
 augx link workflows/decision-layer
 ```
 
+### Design Critique Workflow
+- **Module**: `workflows/design-critique`
+- **Version**: 1.0.0
+- **Character Count**: ~38,336
+- **Description**: Project-agnostic guidance for preparing, facilitating, documenting, and following up on design critiques with evidence-based, actionable feedback.
+- **Contents**:
+  - 00 index
+  - 01 purpose and scope
+  - 02 prepare participants and evidence
+  - 03 facilitate the session
+  - 04 record actionable findings
+  - 05 synthesize decide and follow up
+
+**Usage**:
+```bash
+augx link workflows/design-critique
+```
+
 ### Documentation Workflow
 - **Module**: `workflows/documentation`
 - **Version**: 1.0.0
@@ -2438,10 +2456,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 135
+- **Total Modules**: 136
 - **Coding Standards**: 59
 - **Domain Rules**: 36
-- **Workflows**: 30
+- **Workflows**: 31
 - **Examples**: 7
 - **Workflow**: 3
-- **Total Character Count**: ~7,275,176
+- **Total Character Count**: ~7,313,512

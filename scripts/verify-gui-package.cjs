@@ -88,6 +88,8 @@ const experimentationId = 'workflows/experimentation';
 expected.push(experimentationId);
 const uiDesignReviewId = 'workflows/ui-design-review';
 expected.push(uiDesignReviewId);
+const designCritiqueId = 'workflows/design-critique';
+expected.push(designCritiqueId);
 const observabilityId = 'workflows/observability';
 expected.push(observabilityId);
 const releaseNotesId = 'workflows/release-notes';
@@ -6672,6 +6674,125 @@ async function verify(consumer, packageRoot) {
         'Installed GUI did not display UI Design Review asset ' + asset);
     }
   });
+  const packagedDesignCritique = discoverModules().find(module => module.fullName === designCritiqueId);
+  check('installed design-critique inventory, character count, search, show, validation, and safe assets survive packaging', () => {
+    assert(packagedDesignCritique, 'Packaged design-critique workflow was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedDesignCritique.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(discoverModules().filter(module => module.fullName === designCritiqueId).length, 1);
+    assert.strictEqual(manifest.name, 'design-critique');
+    assert.strictEqual(manifest.displayName, 'Design Critique Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedDesignCritique.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedDesignCritique), manifest.guiAssets.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(packagedDesignCritique.path), manifest.augment.characterCount);
+    assert(command(['validate', designCritiqueId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === designCritiqueId).length, 1);
+    assert(!manifest.guiAssets.includes('module.json'), 'Manifest must not be exposed as a browsable guide');
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)), 'Every GUI asset must be declared in files');
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedDesignCritique.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged design-critique asset was empty: ' + asset);
+      assert(command(['show', designCritiqueId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged design-critique asset was not readable: ' + asset);
+    }
+    for (const query of [designCritiqueId, manifest.displayName, 'facilitated critique', 'actionable feedback', 'feedback synthesis']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + designCritiqueId), 'Packaged design-critique search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + designCritiqueId).length - 1, 1,
+        'Packaged design-critique search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedDesignCritique, query), 'Generic module search did not match ' + query);
+    }
+    assert(!command(['search', 'unrelated strawberry query']).stdout.includes('Module: ' + designCritiqueId),
+      'Unrelated search unexpectedly returned the design-critique module');
+    const unsafeAssets = {
+      ...packagedDesignCritique,
+      metadata: { ...packagedDesignCritique.metadata, guiAssets: [...manifest.guiAssets, '../README.md', 'examples/missing.md'] }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(unsafeAssets), manifest.guiAssets.slice().sort());
+  });
+
+  const designCritiqueManifest = JSON.parse(fs.readFileSync(path.join(packagedDesignCritique.path, 'module.json'), 'utf8'));
+  const designCritiqueProject = path.join(consumer, 'design-critique fixture');
+  const designCritiqueConfig = path.join(designCritiqueProject, '.augment', 'extensions.json');
+  const designCritiqueHandwritten = path.join(designCritiqueProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(designCritiqueHandwritten), { recursive: true });
+  const designCritiqueProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'design-critique fixture' }
+  };
+  fs.writeFileSync(designCritiqueConfig, JSON.stringify(designCritiqueProjectState));
+  fs.writeFileSync(designCritiqueHandwritten, '# Keep this file\n');
+  const designCritiqueCliLink = cp.spawnSync(process.execPath, [cli, 'link', designCritiqueId], {
+    cwd: designCritiqueProject, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000
+  });
+  assert.strictEqual(designCritiqueCliLink.status, 0, 'Installed design-critique CLI link failed: ' + designCritiqueCliLink.stderr);
+  assert(JSON.parse(fs.readFileSync(designCritiqueConfig, 'utf8')).modules.some(module => module.name === designCritiqueId),
+    'Installed design-critique CLI did not link the module');
+  const designCritiqueCliUnlink = cp.spawnSync(process.execPath, [cli, 'unlink', designCritiqueId], {
+    cwd: designCritiqueProject, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000
+  });
+  assert.strictEqual(designCritiqueCliUnlink.status, 0, 'Installed design-critique CLI unlink failed: ' + designCritiqueCliUnlink.stderr);
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(designCritiqueConfig, 'utf8')), designCritiqueProjectState,
+    'Installed design-critique CLI lifecycle changed unrelated project configuration');
+  assert.strictEqual(fs.readFileSync(designCritiqueHandwritten, 'utf8'), '# Keep this file\n');
+
+  let designCritiqueSelectionCount = 0;
+  const designCritiqueLogStart = logs.length;
+  const designCritiqueOriginalDirectory = process.cwd();
+  try {
+    process.chdir(designCritiqueProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'facilitated critique' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: designCritiqueId }, ...designCritiqueManifest.guiAssets.map(asset => ({ asset })),
+      { asset: 'back' },
+      { action: 'link-workflows' }, { selectedModules: [designCritiqueId, tokenBudgetId] }, { confirm: false },
+      { action: 'link-workflows' }, { selectedModules: [designCritiqueId, tokenBudgetId] }, { confirm: true },
+      { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
+      { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === designCritiqueId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of designCritiqueManifest.guiAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset), 'Installed GUI omitted asset ' + asset);
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        designCritiqueSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === designCritiqueId));
+        const state = JSON.parse(fs.readFileSync(designCritiqueConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === designCritiqueId),
+          designCritiqueSelectionCount === 3
+        );
+      }
+    });
+  } finally {
+    process.chdir(designCritiqueOriginalDirectory);
+  }
+  check('installed design-critique GUI browses every asset, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(designCritiqueLogStart).join('\n');
+    assert.strictEqual(designCritiqueSelectionCount, 3);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(designCritiqueConfig, 'utf8')), designCritiqueProjectState);
+    assert.strictEqual(fs.readFileSync(designCritiqueHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + designCritiqueId));
+    assert(output.includes('Purpose: ' + designCritiqueManifest.description));
+    for (const asset of designCritiqueManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedDesignCritique.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display design-critique asset ' + asset);
+    }
+  });
+
   const packagedExperimentation = discoverModules().find(module => module.fullName === experimentationId);
   check('installed experimentation inventory, assets, search, show, validation, and safe GUI assets survive packaging', () => {
     assert(packagedExperimentation, 'Packaged experimentation workflow was not discovered');

@@ -1892,6 +1892,21 @@ augx show workflows/knowledge-sync README.md
 augx link workflows/knowledge-sync
 ```
 
+### Design Critique Workflow
+- **Module**: <code>workflows/design-critique</code>
+- **Version**: 1.0.0
+- **Character Count**: 38,336
+- **Description**: Project-agnostic guidance for preparing, facilitating, documenting, synthesizing, and following up on design critiques with evidence-based, actionable feedback.
+- **Contents**: Five session-stage rules, a reusable critique record, and a fictional account setup critique.
+- **Boundaries**: Static guidance only. It does not run sessions, inspect designs, conduct user research, set product policy, enforce standards, or prove usability, accessibility, or visual quality.
+
+**Usage**:
+```bash
+augx search "design critique"
+augx show workflows/design-critique README.md
+augx link workflows/design-critique
+```
+
 ### Documentation Workflow
 - **Module**: `workflows/documentation`
 - **Version**: 1.0.0
@@ -2341,11 +2356,11 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 125
+- **Total Modules**: 126
 - **Coding Standards**: 57
 - **Domain Rules**: 35
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 27
+- **Workflows**: 28
 - **Examples**: 7
 - **Total Skills**: 4
-- **Total Character Count**: ~6,854,779
+- **Total Character Count**: ~6,893,115

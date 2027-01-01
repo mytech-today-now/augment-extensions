@@ -1,7 +1,46 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-31T22:38:17.374Z",
+  "lastUpdated": "2027-01-01T00:56:53Z",
   "specs": {
+    "workflows/design-critique": {
+      "path": "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-4o05"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/workflows/design-critique/README.md",
+        "augment-extensions/workflows/design-critique/examples/README.md",
+        "augment-extensions/workflows/design-critique/examples/design-critique-record-template.md",
+        "augment-extensions/workflows/design-critique/examples/fictional-account-setup-critique.md",
+        "augment-extensions/workflows/design-critique/module.json",
+        "augment-extensions/workflows/design-critique/rules/00-index.md",
+        "augment-extensions/workflows/design-critique/rules/01-purpose-and-scope.md",
+        "augment-extensions/workflows/design-critique/rules/02-prepare-participants-and-evidence.md",
+        "augment-extensions/workflows/design-critique/rules/03-facilitate-the-session.md",
+        "augment-extensions/workflows/design-critique/rules/04-record-actionable-findings.md",
+        "augment-extensions/workflows/design-critique/rules/05-synthesize-decide-and-follow-up.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/design-critique-workflow-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-31-add-design-critique-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-design-critique-workflow/specs/workflows/design-critique/spec.md",
+        "openspec/changes/archive/2026-12-31-add-design-critique-workflow/tasks.md",
+        "openspec/specs/workflows/design-critique/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
     "visual-design/style-catalog": {
       "path": "openspec/changes/archive/2026-12-09-web-page-style-catalog/proposal.md",
       "status": "archived",
@@ -18893,6 +18932,45 @@
         "openspec/changes/archive/2026-12-31-add-information-architecture-workflow/README.md",
         "openspec/changes/archive/2026-12-31-add-information-architecture-workflow/specs/workflows/information-architecture/spec.md",
         "openspec/specs/workflows/information-architecture/spec.md"
+      ],
+      "dependencies": []
+    },
+    "bd-4o05": {
+      "title": "Implement design-critique workflow module and Augx integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/design-critique"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/workflows/design-critique/README.md",
+        "augment-extensions/workflows/design-critique/examples/README.md",
+        "augment-extensions/workflows/design-critique/examples/design-critique-record-template.md",
+        "augment-extensions/workflows/design-critique/examples/fictional-account-setup-critique.md",
+        "augment-extensions/workflows/design-critique/module.json",
+        "augment-extensions/workflows/design-critique/rules/00-index.md",
+        "augment-extensions/workflows/design-critique/rules/01-purpose-and-scope.md",
+        "augment-extensions/workflows/design-critique/rules/02-prepare-participants-and-evidence.md",
+        "augment-extensions/workflows/design-critique/rules/03-facilitate-the-session.md",
+        "augment-extensions/workflows/design-critique/rules/04-record-actionable-findings.md",
+        "augment-extensions/workflows/design-critique/rules/05-synthesize-decide-and-follow-up.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/design-critique-workflow-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2026-12-31-add-design-critique-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-design-critique-workflow/specs/workflows/design-critique/spec.md",
+        "openspec/changes/archive/2026-12-31-add-design-critique-workflow/tasks.md",
+        "openspec/specs/workflows/design-critique/spec.md",
+        "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
     }

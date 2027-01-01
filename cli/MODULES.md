@@ -2369,6 +2369,25 @@ augx link workflows/observability
 augx link workflows/openspec
 ```
 
+### Performance Testing Workflow
+- **Module**: `workflows/performance-testing`
+- **Version**: 1.0.0
+- **Character Count**: ~33,639
+- **Description**: Load, stress, and soak testing workflow with clear pass/fail criteria and regression detection.
+- **Contents**:
+  - 00 index
+  - 01 plan and authorize
+  - 02 scenario and instrumentation
+  - 03 criteria and outcomes
+  - 04 run and recover
+  - 05 baseline and regression
+  - 06 record and maintain
+
+**Usage**:
+```bash
+augx link workflows/performance-testing
+```
+
 ### Prompt Engineering Workflow
 - **Module**: `workflows/prompt-engineering`
 - **Version**: 1.0.0
@@ -2748,10 +2767,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 152
+- **Total Modules**: 153
 - **Coding Standards**: 60
 - **Domain Rules**: 37
-- **Workflows**: 44
+- **Workflows**: 45
 - **Examples**: 8
 - **Workflow**: 3
-- **Total Character Count**: ~7,844,579
+- **Total Character Count**: ~7,878,218

@@ -2110,6 +2110,21 @@ augx link workflows/beads
 augx link workflows/openspec
 ```
 
+### Performance Testing Workflow
+- **Module**: `workflows/performance-testing`
+- **Version**: 1.0.0
+- **Character Count**: ~33,639
+- **Description**: Load, stress, and soak testing workflow with clear pass/fail criteria and regression detection.
+- **Contents**: Six focused rules, an examples index, and a synthetic decision record distinguishing normal-load acceptance, stress capacity discovery, and inconclusive soak evidence.
+- **Boundaries**: Static guidance only. It does not run workloads, set project targets, authorize tests, or guarantee a performance result.
+
+**Usage**:
+```bash
+augx search "performance testing"
+augx show workflows/performance-testing README.md
+augx link workflows/performance-testing
+```
+
 ### Prompt Engineering Workflow
 - **Module**: `workflows/prompt-engineering`
 - **Version**: 1.0.0
@@ -2602,12 +2617,12 @@ augx mcp wrap github-mcp search-repos github-search --category retrieval
 
 ## Statistics
 
-- **Total Modules**: 152
+- **Total Modules**: 153
 - **Coding Standards**: 60
 - **Domain Rules**: 37
 - **Visual Design**: 1 (included in Domain Rules)
-- **Workflows**: 44
+- **Workflows**: 45
 - **Legacy Workflow Manifests**: 3
 - **Examples**: 8
 - **Total Skills**: 4
-- **Total Character Count**: ~7,844,609
+- **Total Character Count**: ~7,878,248

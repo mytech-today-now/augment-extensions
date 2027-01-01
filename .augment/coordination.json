@@ -5961,6 +5961,33 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "workflows/performance-testing": {
+      "path": "openspec/changes/archive/2027-01-01-add-performance-testing-workflow/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-emsk"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/performance-testing/**",
+        "tests/performance-testing-module.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".gitattributes",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json",
+        "openspec/changes/archive/2027-01-01-add-performance-testing-workflow/**",
+        "openspec/specs/workflows/performance-testing/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -20020,6 +20047,49 @@
       "relatedRules": [],
       "outputFiles": [],
       "dependencies": []
+    },
+    "bd-emsk": {
+      "title": "Add performance testing workflow module",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/performance-testing"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/workflows/performance-testing/README.md",
+        "augment-extensions/workflows/performance-testing/examples/README.md",
+        "augment-extensions/workflows/performance-testing/examples/synthetic-performance-run-record.md",
+        "augment-extensions/workflows/performance-testing/module.json",
+        "augment-extensions/workflows/performance-testing/rules/00-index.md",
+        "augment-extensions/workflows/performance-testing/rules/01-plan-and-authorize.md",
+        "augment-extensions/workflows/performance-testing/rules/02-scenario-and-instrumentation.md",
+        "augment-extensions/workflows/performance-testing/rules/03-criteria-and-outcomes.md",
+        "augment-extensions/workflows/performance-testing/rules/04-run-and-recover.md",
+        "augment-extensions/workflows/performance-testing/rules/05-baseline-and-regression.md",
+        "augment-extensions/workflows/performance-testing/rules/06-record-and-maintain.md",
+        "tests/performance-testing-module.test.ts",
+        "openspec/changes/archive/2027-01-01-add-performance-testing-workflow/.openspec.yaml",
+        "openspec/changes/archive/2027-01-01-add-performance-testing-workflow/README.md",
+        "openspec/changes/archive/2027-01-01-add-performance-testing-workflow/proposal.md",
+        "openspec/changes/archive/2027-01-01-add-performance-testing-workflow/design.md",
+        "openspec/changes/archive/2027-01-01-add-performance-testing-workflow/tasks.md",
+        "openspec/changes/archive/2027-01-01-add-performance-testing-workflow/specs/workflows/performance-testing/spec.md",
+        "openspec/specs/workflows/performance-testing/spec.md"
+      ],
+      "dependencies": [],
+      "lastUpdated": "2027-01-01T18:25:46.000Z"
     }
   },
   "rules": {
@@ -22364,7 +22434,8 @@
         "bd-up93",
         "bd-mhfg",
         "bd-zpey",
-        "bd-snxi"
+        "bd-snxi",
+        "bd-emsk"
       ],
       "governedBy": [
         "terminal-manager",
@@ -22433,7 +22504,8 @@
         "workflows/test-generation",
         "workflows/flaky-test",
         "workflows/test-review",
-        "workflows/e2e-orchestration"
+        "workflows/e2e-orchestration",
+        "workflows/performance-testing"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -23576,7 +23648,8 @@
         "bd-up93",
         "bd-mhfg",
         "bd-zpey",
-        "bd-snxi"
+        "bd-snxi",
+        "bd-emsk"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -23693,7 +23766,8 @@
         "workflows/test-generation",
         "workflows/flaky-test",
         "workflows/test-review",
-        "workflows/e2e-orchestration"
+        "workflows/e2e-orchestration",
+        "workflows/performance-testing"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -24444,7 +24518,8 @@
         "bd-up93",
         "bd-mhfg",
         "bd-zpey",
-        "bd-snxi"
+        "bd-snxi",
+        "bd-emsk"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -24557,7 +24632,8 @@
         "workflows/test-generation",
         "workflows/flaky-test",
         "workflows/test-review",
-        "workflows/e2e-orchestration"
+        "workflows/e2e-orchestration",
+        "workflows/performance-testing"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -24676,7 +24752,8 @@
         "bd-up93",
         "bd-mhfg",
         "bd-zpey",
-        "bd-snxi"
+        "bd-snxi",
+        "bd-emsk"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -24748,7 +24825,8 @@
         "workflows/test-generation",
         "workflows/flaky-test",
         "workflows/test-review",
-        "workflows/e2e-orchestration"
+        "workflows/e2e-orchestration",
+        "workflows/performance-testing"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -25590,7 +25668,8 @@
         "bd-up93",
         "bd-mhfg",
         "bd-zpey",
-        "bd-snxi"
+        "bd-snxi",
+        "bd-emsk"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -25667,7 +25746,8 @@
         "workflows/test-generation",
         "workflows/flaky-test",
         "workflows/test-review",
-        "workflows/e2e-orchestration"
+        "workflows/e2e-orchestration",
+        "workflows/performance-testing"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -25783,7 +25863,8 @@
         "bd-up93",
         "bd-mhfg",
         "bd-zpey",
-        "bd-snxi"
+        "bd-snxi",
+        "bd-emsk"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -25858,7 +25939,8 @@
         "workflows/test-generation",
         "workflows/flaky-test",
         "workflows/test-review",
-        "workflows/e2e-orchestration"
+        "workflows/e2e-orchestration",
+        "workflows/performance-testing"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -26394,7 +26476,8 @@
         "bd-o5zd",
         "bd-zrvt",
         "bd-49q2",
-        "bd-snxi"
+        "bd-snxi",
+        "bd-emsk"
       ],
       "governedBy": [
         "terminal-manager",
@@ -26438,7 +26521,8 @@
         "examples/owasp-vulnerable-fixed",
         "workflows/responsive-design",
         "workflows/information-architecture",
-        "workflows/e2e-orchestration"
+        "workflows/e2e-orchestration",
+        "workflows/performance-testing"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -56454,6 +56538,253 @@
       "modifiedBy": [],
       "governedBy": [
         "workflows/e2e-orchestration"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/performance-testing/README.md": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/performance-testing/examples/README.md": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/performance-testing/examples/synthetic-performance-run-record.md": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/performance-testing/module.json": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/performance-testing/rules/00-index.md": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/performance-testing/rules/01-plan-and-authorize.md": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/performance-testing/rules/02-scenario-and-instrumentation.md": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/performance-testing/rules/03-criteria-and-outcomes.md": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/performance-testing/rules/04-run-and-recover.md": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/performance-testing/rules/05-baseline-and-regression.md": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/performance-testing/rules/06-record-and-maintain.md": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "tests/performance-testing-module.test.ts": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-performance-testing-workflow/.openspec.yaml": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-performance-testing-workflow/README.md": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-performance-testing-workflow/proposal.md": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-performance-testing-workflow/design.md": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-performance-testing-workflow/tasks.md": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-performance-testing-workflow/specs/workflows/performance-testing/spec.md": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/performance-testing/spec.md": {
+      "createdBy": "bd-emsk",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/performance-testing"
       ],
       "rulesApplied": [
         "module-development.md",

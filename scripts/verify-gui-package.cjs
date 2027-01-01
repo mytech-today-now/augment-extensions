@@ -103,6 +103,8 @@ const experimentationId = 'workflows/experimentation';
 expected.push(experimentationId);
 const observabilityId = 'workflows/observability';
 expected.push(observabilityId);
+const performanceTestingId = 'workflows/performance-testing';
+expected.push(performanceTestingId);
 const releaseNotesId = 'workflows/release-notes';
 expected.push(releaseNotesId);
 const knowledgeSyncId = 'workflows/knowledge-sync';
@@ -8945,6 +8947,111 @@ async function verify(consumer, packageRoot) {
       assert(content && output.includes(content.slice(0, 80)), 'Installed GUI did not display ASVS asset ' + asset);
     }
     assertDependenciesUnchanged();
+  });
+  const packagedPerformanceTesting = discoverModules().find(module => module.fullName === performanceTestingId);
+  check('installed performance-testing inventory, assets, search, display, validation, and safe GUI assets survive packaging', () => {
+    assert(packagedPerformanceTesting, 'Packaged performance-testing workflow was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedPerformanceTesting.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'performance-testing');
+    assert.strictEqual(manifest.displayName, 'Performance Testing Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedPerformanceTesting.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedPerformanceTesting), manifest.guiAssets.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(packagedPerformanceTesting.path), manifest.augment.characterCount);
+    assert(command(['validate', performanceTestingId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(discoverModules().filter(module => module.fullName === performanceTestingId).length, 1);
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === performanceTestingId).length, 1);
+    assert(command(['list']).stdout.includes(performanceTestingId));
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedPerformanceTesting.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged performance-testing asset was empty: ' + asset);
+      assert(command(['show', performanceTestingId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged performance-testing asset was not readable: ' + asset);
+    }
+    for (const query of [performanceTestingId, 'performance testing', 'load testing', 'stress testing', 'soak testing', 'capacity testing']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + performanceTestingId), 'Packaged performance-testing search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + performanceTestingId).length - 1, 1,
+        'Packaged performance-testing search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedPerformanceTesting, query), 'Generic module search did not match ' + query);
+    }
+    assert(!manifest.guiAssets.includes('module.json'), 'Module metadata must not be exposed as a browsable guide');
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)), 'Every GUI asset must be declared in files');
+    const unsafeAssets = {
+      ...packagedPerformanceTesting,
+      metadata: { ...packagedPerformanceTesting.metadata, guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md'] }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(unsafeAssets), manifest.guiAssets.slice().sort());
+  });
+  const performanceTestingManifest = JSON.parse(fs.readFileSync(
+    path.join(packagedPerformanceTesting.path, 'module.json'), 'utf8'
+  ));
+  const performanceTestingProject = path.join(consumer, 'performance-testing fixture');
+  const performanceTestingConfig = path.join(performanceTestingProject, '.augment', 'extensions.json');
+  const performanceTestingHandwritten = path.join(performanceTestingProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(performanceTestingHandwritten), { recursive: true });
+  const performanceTestingProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'performance-testing fixture' }
+  };
+  fs.writeFileSync(performanceTestingConfig, JSON.stringify(performanceTestingProjectState));
+  fs.writeFileSync(performanceTestingHandwritten, '# Keep this file\n');
+  let performanceTestingSelectionCount = 0;
+  const performanceTestingLogStart = logs.length;
+  const performanceTestingOriginalDirectory = process.cwd();
+  try {
+    process.chdir(performanceTestingProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'performance testing' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: performanceTestingId },
+      ...performanceTestingManifest.guiAssets.map(asset => ({ asset })),
+      { asset: 'back' },
+      { action: 'link-workflows' }, { selectedModules: [performanceTestingId, tokenBudgetId] }, { confirm: false },
+      { action: 'link-workflows' }, { selectedModules: [performanceTestingId, tokenBudgetId] }, { confirm: true },
+      { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
+      { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === performanceTestingId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of performanceTestingManifest.guiAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset), 'Installed GUI omitted asset ' + asset);
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        performanceTestingSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === performanceTestingId));
+        const state = JSON.parse(fs.readFileSync(performanceTestingConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === performanceTestingId),
+          performanceTestingSelectionCount === 3
+        );
+      }
+    });
+  } finally {
+    process.chdir(performanceTestingOriginalDirectory);
+  }
+  check('installed performance-testing GUI searches, browses every asset, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(performanceTestingLogStart).join('\n');
+    assert.strictEqual(performanceTestingSelectionCount, 3);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(performanceTestingConfig, 'utf8')), performanceTestingProjectState);
+    assert.strictEqual(fs.readFileSync(performanceTestingHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + performanceTestingId));
+    assert(output.includes('Purpose: ' + packagedPerformanceTesting.metadata.description));
+    for (const asset of performanceTestingManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedPerformanceTesting.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display performance-testing asset ' + asset);
+    }
   });
   assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');
   await commandWorker.terminate();

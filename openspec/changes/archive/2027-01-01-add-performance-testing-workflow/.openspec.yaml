@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2027-01-01
+goal: Provide a complete project-agnostic load, stress, and soak testing
+  workflow with generic Augx GUI discovery and verified packaged assets.

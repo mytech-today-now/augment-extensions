@@ -1,0 +1,64 @@
+{
+  "name": "performance-testing",
+  "version": "1.0.0",
+  "displayName": "Performance Testing Workflow",
+  "description": "Load, stress, and soak testing workflow with clear pass/fail criteria and regression detection.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 33639,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/performance-testing.",
+      "Read README.md and the rules that apply to the scenario.",
+      "Use the consuming project's approved objectives, tools, authorizations, and limits."
+    ]
+  },
+  "tags": [
+    "performance testing",
+    "load testing",
+    "stress testing",
+    "soak testing",
+    "performance test planning",
+    "capacity testing",
+    "performance regression",
+    "baseline comparison",
+    "latency percentiles",
+    "throughput",
+    "error rate",
+    "performance SLO",
+    "synthetic test data",
+    "test evidence"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/synthetic-performance-run-record.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-plan-and-authorize.md",
+    "rules/02-scenario-and-instrumentation.md",
+    "rules/03-criteria-and-outcomes.md",
+    "rules/04-run-and-recover.md",
+    "rules/05-baseline-and-regression.md",
+    "rules/06-record-and-maintain.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/synthetic-performance-run-record.md",
+    "rules/00-index.md",
+    "rules/01-plan-and-authorize.md",
+    "rules/02-scenario-and-instrumentation.md",
+    "rules/03-criteria-and-outcomes.md",
+    "rules/04-run-and-recover.md",
+    "rules/05-baseline-and-regression.md",
+    "rules/06-record-and-maintain.md"
+  ]
+}

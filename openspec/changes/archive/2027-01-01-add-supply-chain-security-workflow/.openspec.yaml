@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2027-01-01
+goal: Ship workflows/supply-chain-security through the existing manifest-driven
+  module and GUI system.

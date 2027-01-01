@@ -73,3 +73,4 @@ augment-extensions/workflows/mutation-testing/** text eol=lf
 augment-extensions/workflows/e2e-orchestration/** text eol=lf
 augment-extensions/workflows/performance-testing/** text eol=lf
 augment-extensions/workflows/coverage-enforcement/** text eol=lf
+augment-extensions/workflows/supply-chain-security/** text eol=lf

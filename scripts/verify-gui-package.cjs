@@ -101,6 +101,8 @@ const flakyTestId = 'workflows/flaky-test';
 expected.push(flakyTestId);
 const codeReviewId = 'workflows/code-review';
 expected.push(codeReviewId);
+const supplyChainSecurityId = 'workflows/supply-chain-security';
+expected.push(supplyChainSecurityId);
 const experimentationId = 'workflows/experimentation';
 expected.push(experimentationId);
 const observabilityId = 'workflows/observability';
@@ -9172,6 +9174,115 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && normalizedOutput.includes(snippet),
         'Installed GUI did not display coverage-enforcement asset ' + asset);
+    }
+  });
+
+  const packagedSupplyChainSecurity = discoverModules().find(module => module.fullName === supplyChainSecurityId);
+  const supplyChainSecurityManifest = packagedSupplyChainSecurity && JSON.parse(fs.readFileSync(
+    path.join(packagedSupplyChainSecurity.path, 'module.json'), 'utf8'
+  ));
+  const { calculateModuleCharacterCount: calculatePackagedModuleCharacterCount,
+    moduleMatchesSearch: packagedModuleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+  check('installed supply-chain-security inventory, search, show, validation, and assets survive packaging', () => {
+    assert(packagedSupplyChainSecurity, 'Packaged supply-chain-security workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === supplyChainSecurityId).length, 1);
+    assert.strictEqual(supplyChainSecurityManifest.name, 'supply-chain-security');
+    assert.strictEqual(supplyChainSecurityManifest.displayName, 'Software Supply-Chain Security Workflow');
+    assert.strictEqual(supplyChainSecurityManifest.type, 'workflows');
+    assert.strictEqual(supplyChainSecurityManifest.version, '1.0.0');
+    assert.strictEqual(supplyChainSecurityManifest.augment.category, 'workflows');
+    assert.deepStrictEqual(
+      supplyChainSecurityManifest.files.slice().sort(),
+      listModuleFiles(packagedSupplyChainSecurity.path).sort()
+    );
+    assert.deepStrictEqual(getGuiModuleAssets(packagedSupplyChainSecurity), supplyChainSecurityManifest.guiAssets.slice().sort());
+    assert.strictEqual(
+      calculatePackagedModuleCharacterCount(packagedSupplyChainSecurity.path),
+      supplyChainSecurityManifest.augment.characterCount
+    );
+    assert(JSON.parse(command(['list', '--json']).stdout).some(module => module.name === supplyChainSecurityId));
+    const search = command(['search', 'software supply chain']).stdout;
+    assert(search.includes('Module: ' + supplyChainSecurityId));
+    assert.strictEqual(search.split('Module: ' + supplyChainSecurityId).length - 1, 1);
+    assert(packagedModuleMatchesSearch(packagedSupplyChainSecurity, 'software supply chain'));
+    for (const asset of supplyChainSecurityManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedSupplyChainSecurity.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged supply-chain-security asset was empty: ' + asset);
+      assert(command(['show', supplyChainSecurityId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged supply-chain-security asset was not readable: ' + asset);
+    }
+    const validation = command(['validate', supplyChainSecurityId]).stdout;
+    assert(validation.includes('Character count matches declaration'));
+    assert(validation.includes('Validation passed'));
+    assert(!supplyChainSecurityManifest.guiAssets.includes('module.json'));
+    assert(supplyChainSecurityManifest.guiAssets.every(asset => supplyChainSecurityManifest.files.includes(asset)));
+  });
+
+  const supplyChainSecurityProject = path.join(consumer, 'supply-chain security GUI fixture');
+  const supplyChainSecurityConfig = path.join(supplyChainSecurityProject, '.augment', 'extensions.json');
+  const supplyChainSecurityHandwritten = path.join(supplyChainSecurityProject, '.augment', 'rules', 'handwritten.md');
+  const supplyChainSecurityProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'supply-chain security GUI fixture' }
+  };
+  fs.mkdirSync(path.dirname(supplyChainSecurityHandwritten), { recursive: true });
+  fs.writeFileSync(supplyChainSecurityConfig, JSON.stringify(supplyChainSecurityProjectState));
+  fs.writeFileSync(supplyChainSecurityHandwritten, '# Keep this user file\n');
+  const supplyChainSecurityGuiAssets = getGuiModuleAssets(packagedSupplyChainSecurity);
+  let supplyChainSecuritySelectionCount = 0;
+  const supplyChainSecurityGuiLogStart = logs.length;
+  const supplyChainSecurityOriginalDirectory = process.cwd();
+  try {
+    process.chdir(supplyChainSecurityProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'software supply chain' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: supplyChainSecurityId },
+      ...supplyChainSecurityGuiAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [supplyChainSecurityId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [supplyChainSecurityId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.filter(choice => choice.value === supplyChainSecurityId).length === 1);
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of supplyChainSecurityGuiAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        supplyChainSecuritySelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === supplyChainSecurityId));
+        assert.strictEqual(
+          JSON.parse(fs.readFileSync(supplyChainSecurityConfig, 'utf8')).modules
+            .some(module => module.name === supplyChainSecurityId),
+          supplyChainSecuritySelectionCount % 2 === 0
+        );
+      }
+    });
+  } finally {
+    process.chdir(supplyChainSecurityOriginalDirectory);
+  }
+  check('installed supply-chain-security GUI browses assets, repeats link and unlink, and preserves consumer files', () => {
+    const output = logs.slice(supplyChainSecurityGuiLogStart).join('\n');
+    const normalizedOutput = output.replace(/\s+/g, ' ');
+    assert.strictEqual(supplyChainSecuritySelectionCount, 4);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 4);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(supplyChainSecurityConfig, 'utf8')), supplyChainSecurityProjectState);
+    assert.strictEqual(fs.readFileSync(supplyChainSecurityHandwritten, 'utf8'), '# Keep this user file\n');
+    assert(output.includes('ID: ' + supplyChainSecurityId));
+    assert(output.includes('Purpose: ' + packagedSupplyChainSecurity.metadata.description));
+    for (const asset of supplyChainSecurityManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedSupplyChainSecurity.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && normalizedOutput.includes(snippet),
+        'Installed GUI did not display supply-chain-security asset ' + asset);
     }
   });
   assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');

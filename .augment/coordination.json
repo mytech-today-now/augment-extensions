@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-01T19:35:13.274Z",
+  "lastUpdated": "2027-01-01T19:58:49.000Z",
   "specs": {
     "workflows/design-critique": {
       "path": "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
@@ -6058,6 +6058,50 @@
         "openspec/changes/archive/2027-01-01-linked-module-list-transfer/tasks.md",
         "openspec/changes/archive/2027-01-01-linked-module-list-transfer/specs/linked-module-list-transfer/spec.md",
         "openspec/specs/linked-module-list-transfer/spec.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/supply-chain-security": {
+      "path": "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-k225"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "cli/src/commands/__tests__/supply-chain-security-workflow-module.integration.test.ts",
+        "augment-extensions/workflows/supply-chain-security/README.md",
+        "augment-extensions/workflows/supply-chain-security/examples/README.md",
+        "augment-extensions/workflows/supply-chain-security/examples/supply-chain-review-record-template.md",
+        "augment-extensions/workflows/supply-chain-security/examples/fictional-release-review.md",
+        "augment-extensions/workflows/supply-chain-security/module.json",
+        "augment-extensions/workflows/supply-chain-security/rules/00-index.md",
+        "augment-extensions/workflows/supply-chain-security/rules/01-scope-roles-and-risk.md",
+        "augment-extensions/workflows/supply-chain-security/rules/02-sbom-lifecycle.md",
+        "augment-extensions/workflows/supply-chain-security/rules/03-build-provenance.md",
+        "augment-extensions/workflows/supply-chain-security/rules/04-signing-and-verification.md",
+        "augment-extensions/workflows/supply-chain-security/rules/05-dependency-scanning-and-exceptions.md",
+        "augment-extensions/workflows/supply-chain-security/rules/06-vendor-risk-assessment.md",
+        "augment-extensions/workflows/supply-chain-security/rules/07-release-operations-and-evidence.md",
+        "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/.openspec.yaml",
+        "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/README.md",
+        "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/proposal.md",
+        "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/specs/workflows/supply-chain-security/spec.md",
+        "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/design.md",
+        "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/tasks.md",
+        "openspec/specs/workflows/supply-chain-security/spec.md"
       ],
       "dependencies": []
     }
@@ -20231,6 +20275,50 @@
         "openspec/changes/archive/2027-01-01-linked-module-list-transfer/design.md",
         "openspec/changes/archive/2027-01-01-linked-module-list-transfer/tasks.md",
         "openspec/changes/archive/2027-01-01-linked-module-list-transfer/specs/linked-module-list-transfer/spec.md"
+      ],
+      "dependencies": []
+    },
+    "bd-k225": {
+      "title": "Add supply chain security workflow module",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/supply-chain-security"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "cli/src/commands/__tests__/supply-chain-security-workflow-module.integration.test.ts",
+        "augment-extensions/workflows/supply-chain-security/README.md",
+        "augment-extensions/workflows/supply-chain-security/examples/README.md",
+        "augment-extensions/workflows/supply-chain-security/examples/supply-chain-review-record-template.md",
+        "augment-extensions/workflows/supply-chain-security/examples/fictional-release-review.md",
+        "augment-extensions/workflows/supply-chain-security/module.json",
+        "augment-extensions/workflows/supply-chain-security/rules/00-index.md",
+        "augment-extensions/workflows/supply-chain-security/rules/01-scope-roles-and-risk.md",
+        "augment-extensions/workflows/supply-chain-security/rules/02-sbom-lifecycle.md",
+        "augment-extensions/workflows/supply-chain-security/rules/03-build-provenance.md",
+        "augment-extensions/workflows/supply-chain-security/rules/04-signing-and-verification.md",
+        "augment-extensions/workflows/supply-chain-security/rules/05-dependency-scanning-and-exceptions.md",
+        "augment-extensions/workflows/supply-chain-security/rules/06-vendor-risk-assessment.md",
+        "augment-extensions/workflows/supply-chain-security/rules/07-release-operations-and-evidence.md",
+        "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/.openspec.yaml",
+        "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/README.md",
+        "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/proposal.md",
+        "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/specs/workflows/supply-chain-security/spec.md",
+        "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/design.md",
+        "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/tasks.md",
+        "openspec/specs/workflows/supply-chain-security/spec.md"
       ],
       "dependencies": []
     }

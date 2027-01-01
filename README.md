@@ -34,7 +34,7 @@ Four categories cover language and framework standards, domain guidance, repeata
 | --- | ---: | --- |
 | [Coding standards](#coding-standards) | 60 | Practical guidance for languages, frameworks, platforms, and development tools. |
 | [Domain rules and visual design](#domain-rules) | 37 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms. |
-| [Workflows](#workflows) | 47 | Step-by-step processes and integrations for recurring development and team tasks. |
+| [Workflows](#workflows) | 50 | Step-by-step processes and integrations for recurring development and team tasks. |
 | [Examples](#examples) | 8 | Reusable project examples that show how patterns and integrations can fit together. |
 
 Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a plain-text list.
@@ -1801,7 +1801,7 @@ For faster iteration, run the relevant Vitest subset with `npm run test:unit` or
 
 ## Module Catalog
 
-This inventory covers all 154 module manifests maintained in this repository: 60 coding standards, 37 domain-rule and visual-design modules, 49 workflows, and 8 examples. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
+This inventory covers all 155 module manifests maintained in this repository: 60 coding standards, 37 domain-rule and visual-design modules, 50 workflows, and 8 examples. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for additional curated usage notes.
 
 <a id="coding-standards"></a>
 ### Coding Standards (60)
@@ -1909,7 +1909,7 @@ This inventory covers all 154 module manifests maintained in this repository: 60
 - [Visual Design System](augment-extensions/visual-design/README.md) (<code>visual-design</code>): Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation. Rule topics: Accessibility, Color, Typography, and Motion Rules; Design Practice Rules; Visual Design Guidance Index; Platform and Layout Guidance.
 
 <a id="workflows"></a>
-### Workflows (48)
+### Workflows (50)
 
 - [Brand Consistency Workflow](augment-extensions/workflows/brand-consistency/README.md) (<code>workflows/brand-consistency</code>): Project-agnostic guidance for applying documented project voice and visual identity across interfaces and content, reviewing AI-assisted work, and recording evidence, exceptions, and approvals.
 
@@ -1962,6 +1962,8 @@ This inventory covers all 154 module manifests maintained in this repository: 60
 - [Tool Calling Workflow](augment-extensions/workflows/tool-calling/README.md) (<code>workflows/tool-calling</code>): Project-agnostic guidance for tool contracts, proposal validation, trusted authorization, bounded execution, error recovery, privacy-aware observability, and testing. Rule topics: Contracts and selection; Validation and authorization; Safe execution and control flow; Errors and recovery; Observability and privacy; Testing and evaluation.
 - [Visual Design Workflow](augment-extensions/workflows/visual-design/README.md) (<code>workflows/visual-design</code>): Project-agnostic workflow for applying and reviewing visual design against goals, constraints, project design systems, and available evidence. Rule topics: Context and Evidence; Apply Visual Principles; Review Designs; Reporting and Limitations.
 - [WordPress Plugin Development Workflow](augment-extensions/workflows/wordpress-plugin/README.md) (<code>workflows/wordpress-plugin</code>): Complete workflows for WordPress plugin development including scaffolding, development, testing, and WordPress.org submission processes. Optimized for AI-assisted development with OpenSpec and Beads integration. Rule topics: WordPress Plugin Development Best Practices; WordPress Plugin Development Workflow; WordPress.org Plugin Submission Workflow; WordPress Plugin Testing Workflow.
+
+- [Software Supply-Chain Security Workflow](augment-extensions/workflows/supply-chain-security/README.md) (<code>workflows/supply-chain-security</code>): Project-agnostic guidance for trustworthy software composition, build provenance, artifact signatures, dependency risk, and supplier assessment. Rule topics: Scope, Roles, and Risk; SBOM Lifecycle; Build Provenance; Signing and Verification; Dependency Scanning and Exceptions; Vendor Risk Assessment; Release Operations and Evidence.
 
 <a id="examples"></a>
 ### Examples (8)

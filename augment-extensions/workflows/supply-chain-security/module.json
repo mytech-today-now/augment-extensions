@@ -1,0 +1,74 @@
+{
+  "name": "supply-chain-security",
+  "version": "1.0.0",
+  "displayName": "Software Supply-Chain Security Workflow",
+  "description": "Project-agnostic guidance for generating and validating SBOMs, verifying build provenance and signatures, managing dependency findings, assessing suppliers, and operating evidence-based release gates.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 55143,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/supply-chain-security.",
+      "Read the README, index, and rules that apply to the product and release decision.",
+      "Use the consuming project's approved tools, trust policy, risk thresholds, evidence handling, and decision authority."
+    ]
+  },
+  "tags": [
+    "software supply chain",
+    "supply-chain security",
+    "software bill of materials",
+    "SBOM",
+    "SPDX",
+    "CycloneDX",
+    "build provenance",
+    "artifact signing",
+    "signature verification",
+    "attestations",
+    "in-toto",
+    "SLSA",
+    "dependency scanning",
+    "vulnerability findings",
+    "license review",
+    "vendor risk",
+    "supplier assessment",
+    "software release",
+    "software integrity",
+    "workflow"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/fictional-release-review.md",
+    "examples/supply-chain-review-record-template.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-scope-roles-and-risk.md",
+    "rules/02-sbom-lifecycle.md",
+    "rules/03-build-provenance.md",
+    "rules/04-signing-and-verification.md",
+    "rules/05-dependency-scanning-and-exceptions.md",
+    "rules/06-vendor-risk-assessment.md",
+    "rules/07-release-operations-and-evidence.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/fictional-release-review.md",
+    "examples/supply-chain-review-record-template.md",
+    "rules/00-index.md",
+    "rules/01-scope-roles-and-risk.md",
+    "rules/02-sbom-lifecycle.md",
+    "rules/03-build-provenance.md",
+    "rules/04-signing-and-verification.md",
+    "rules/05-dependency-scanning-and-exceptions.md",
+    "rules/06-vendor-risk-assessment.md",
+    "rules/07-release-operations-and-evidence.md"
+  ]
+}

@@ -2185,6 +2185,26 @@ augx show workflows/test-strategy README.md
 augx link workflows/test-strategy
 ```
 
+### Software Supply-Chain Security Workflow
+- **Module**: `workflows/supply-chain-security`
+- **Version**: 1.0.0
+- **Character Count**: ~55,143
+- **Description**: Project-agnostic guidance for generating and validating SBOMs, verifying build provenance and signatures, managing dependency findings, assessing suppliers, and operating evidence-based release gates.
+- **Contents**:
+  - 00 index
+  - 01 scope roles and risk
+  - 02 sbom lifecycle
+  - 03 build provenance
+  - 04 signing and verification
+  - 05 dependency scanning and exceptions
+  - 06 vendor risk assessment
+  - 07 release operations and evidence
+
+**Usage**:
+```bash
+augx link workflows/supply-chain-security
+```
+
 ### Test Generation Workflow
 - **Module**: `workflows/test-generation`
 - **Version**: 1.0.0

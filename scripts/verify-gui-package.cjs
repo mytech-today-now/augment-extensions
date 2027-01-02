@@ -117,6 +117,8 @@ const performanceTestingId = 'workflows/performance-testing';
 expected.push(performanceTestingId);
 const accessibilityTestingId = 'workflows/accessibility-testing';
 expected.push(accessibilityTestingId);
+const penetrationTestingId = 'workflows/penetration-testing';
+expected.push(penetrationTestingId);
 const releaseNotesId = 'workflows/release-notes';
 expected.push(releaseNotesId);
 const knowledgeSyncId = 'workflows/knowledge-sync';
@@ -10451,6 +10453,146 @@ async function verifyMinimumRuntimeConsumer(consumer, packageRoot) {
         'Installed OWASP examples GUI did not display asset ' + asset);
     }
   });
+  const packagedPenetrationTesting = discoverModules().find(module => module.fullName === penetrationTestingId);
+  check('installed penetration-testing workflow metadata, inventory, assets, search, display, and validation survive packaging', () => {
+    assert(packagedPenetrationTesting, 'Packaged penetration-testing workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === penetrationTestingId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedPenetrationTesting.path, 'module.json'), 'utf8'));
+    const metadata = packagedPenetrationTesting.metadata;
+    const moduleSystem = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'penetration-testing');
+    assert.strictEqual(manifest.displayName, 'Penetration Testing Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.deepStrictEqual(metadata.tags, manifest.tags);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedPenetrationTesting.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedPenetrationTesting), manifest.guiAssets.slice().sort());
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)));
+    assert(manifest.guiAssets.every(asset => asset.endsWith('.md')));
+    assert(!manifest.guiAssets.includes('module.json'));
+    assert(moduleSystem.validateModuleMetadata(manifest).valid, 'Packaged penetration-testing metadata is invalid');
+    assert.strictEqual(moduleSystem.calculateModuleCharacterCount(packagedPenetrationTesting.path), manifest.augment.characterCount);
+    assert.strictEqual(metadata.augment.characterCount, manifest.augment.characterCount);
+    assert(command(['validate', penetrationTestingId]).stdout.includes('Character count matches declaration'));
+    assert(command(['list']).stdout.includes(penetrationTestingId));
+    const details = JSON.parse(command(['show', penetrationTestingId, '--json']).stdout);
+    assert.strictEqual(details.name, penetrationTestingId);
+    assert.strictEqual(details.type, 'workflows');
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedPenetrationTesting.path, asset), 'utf8');
+      assert(content.trim().length > 0, 'Packaged penetration-testing asset was empty: ' + asset);
+      assert(command(['show', penetrationTestingId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged penetration-testing asset was not readable: ' + asset);
+    }
+    for (const query of [
+      penetrationTestingId, 'penetration testing', 'authorized security assessment',
+      'rules of engagement', 'assessment retest'
+    ]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + penetrationTestingId), 'Packaged penetration-testing search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + penetrationTestingId).length - 1, 1,
+        'Packaged penetration-testing search returned a duplicate for ' + query);
+      assert(moduleSystem.moduleMatchesSearch(packagedPenetrationTesting, query),
+        'Generic module search did not match ' + query);
+    }
+    assert(!command(['search', 'unrelated imaginary module query']).stdout.includes('Module: ' + penetrationTestingId),
+      'Unrelated search unexpectedly returned the penetration-testing workflow');
+    const malformed = { ...packagedPenetrationTesting, metadata: { ...metadata, guiAssets: 'README.md' } };
+    assert.strictEqual(filterModulesForGui([malformed]).length, 0,
+      'Malformed penetration-testing GUI metadata remained browseable');
+    const unsafeAssets = {
+      ...packagedPenetrationTesting,
+      metadata: {
+        ...metadata,
+        files: [...manifest.files, '../README.md', 'rules/missing.md'],
+        guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md', 'unlisted.md']
+      }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(unsafeAssets), manifest.guiAssets.slice().sort());
+  });
+
+  const penetrationTestingProject = path.join(consumer, 'penetration-testing fixture');
+  const penetrationTestingConfig = path.join(penetrationTestingProject, '.augment', 'extensions.json');
+  const penetrationTestingHandwritten = path.join(penetrationTestingProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(penetrationTestingHandwritten), { recursive: true });
+  const penetrationTestingProjectState = {
+    version: 'fixture',
+    modules: [{ name: pythonId, version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true },
+    custom: { source: 'penetration-testing fixture' }
+  };
+  fs.writeFileSync(penetrationTestingConfig, JSON.stringify(penetrationTestingProjectState));
+  fs.writeFileSync(penetrationTestingHandwritten, '# Keep this file\n');
+  const penetrationTestingLink = cp.spawnSync(process.execPath, [cli, 'link', penetrationTestingId], {
+    cwd: penetrationTestingProject, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000
+  });
+  assert.strictEqual(penetrationTestingLink.status, 0,
+    'Installed penetration-testing CLI link failed: ' + penetrationTestingLink.stderr);
+  const linkedPenetrationState = JSON.parse(fs.readFileSync(penetrationTestingConfig, 'utf8'));
+  assert.strictEqual(linkedPenetrationState.modules.filter(module => module.name === penetrationTestingId).length, 1);
+  assert.deepStrictEqual(linkedPenetrationState.modules[0], penetrationTestingProjectState.modules[0]);
+  assert.deepStrictEqual(linkedPenetrationState.settings, penetrationTestingProjectState.settings);
+  assert.deepStrictEqual(linkedPenetrationState.custom, penetrationTestingProjectState.custom);
+  const penetrationTestingUnlink = cp.spawnSync(process.execPath, [cli, 'unlink', penetrationTestingId], {
+    cwd: penetrationTestingProject, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000
+  });
+  assert.strictEqual(penetrationTestingUnlink.status, 0,
+    'Installed penetration-testing CLI unlink failed: ' + penetrationTestingUnlink.stderr);
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(penetrationTestingConfig, 'utf8')), penetrationTestingProjectState,
+    'Installed penetration-testing CLI lifecycle changed unrelated project configuration');
+  assert.strictEqual(fs.readFileSync(penetrationTestingHandwritten, 'utf8'), '# Keep this file\n');
+
+  const penetrationTestingAssets = getGuiModuleAssets(packagedPenetrationTesting);
+  let penetrationTestingSelectionCount = 0;
+  const penetrationTestingLogStart = logs.length;
+  const penetrationTestingOriginalDirectory = process.cwd();
+  try {
+    process.chdir(penetrationTestingProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'penetration testing' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: penetrationTestingId }, ...penetrationTestingAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [penetrationTestingId] }, { confirm: false },
+      { asset: 'manage' }, { selectedModules: [penetrationTestingId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.filter(choice => choice.value === penetrationTestingId).length === 1);
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of penetrationTestingAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset),
+          'Installed GUI omitted penetration-testing asset ' + asset);
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        penetrationTestingSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === penetrationTestingId));
+        const state = JSON.parse(fs.readFileSync(penetrationTestingConfig, 'utf8'));
+        const expectedLinkedState = [false, false, true][penetrationTestingSelectionCount - 1];
+        assert.strictEqual(state.modules.some(module => module.name === penetrationTestingId), expectedLinkedState);
+      }
+    });
+  } finally {
+    process.chdir(penetrationTestingOriginalDirectory);
+  }
+  check('installed penetration-testing GUI searches, browses every asset, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(penetrationTestingLogStart).join('\n');
+    assert.strictEqual(penetrationTestingSelectionCount, 3);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(penetrationTestingConfig, 'utf8')), penetrationTestingProjectState);
+    assert.strictEqual(fs.readFileSync(penetrationTestingHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + penetrationTestingId));
+    assert(output.includes('Purpose: ' + packagedPenetrationTesting.metadata.description));
+    assert(output.includes('Linked version: (not linked)'));
+    assert(output.includes('Linked version: 1.0.0'));
+    for (const asset of penetrationTestingAssets) {
+      const content = fs.readFileSync(path.join(packagedPenetrationTesting.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display penetration-testing asset ' + asset);
+    }
+  });
+
   console.log(JSON.stringify({ status: 'passed', node: process.version, checks }));
 }
 

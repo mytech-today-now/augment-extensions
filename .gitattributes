@@ -78,3 +78,4 @@ augment-extensions/workflows/secrets-hygiene/** text eol=lf
 augment-extensions/workflows/network-security/** text eol=lf
 augment-extensions/workflows/cloud-security-posture/** text eol=lf
 augment-extensions/workflows/accessibility-testing/** text eol=lf
+augment-extensions/workflows/penetration-testing/** text eol=lf

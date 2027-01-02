@@ -20896,8 +20896,36 @@
       "title": "Add authorized penetration-testing workflow module and GUI coverage",
       "status": "in_progress",
       "relatedSpecs": [],
-      "relatedRules": [],
-      "outputFiles": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/workflows/penetration-testing/README.md",
+        "augment-extensions/workflows/penetration-testing/examples/README.md",
+        "augment-extensions/workflows/penetration-testing/examples/engagement-planning-worksheet.md",
+        "augment-extensions/workflows/penetration-testing/examples/finding-record-template.md",
+        "augment-extensions/workflows/penetration-testing/examples/rules-of-engagement-checklist.md",
+        "augment-extensions/workflows/penetration-testing/examples/synthetic-assessment-lifecycle.md",
+        "augment-extensions/workflows/penetration-testing/module.json",
+        "augment-extensions/workflows/penetration-testing/rules/00-index.md",
+        "augment-extensions/workflows/penetration-testing/rules/01-intake-and-objectives.md",
+        "augment-extensions/workflows/penetration-testing/rules/02-authorization-scope-and-rules-of-engagement.md",
+        "augment-extensions/workflows/penetration-testing/rules/03-readiness-and-safety.md",
+        "augment-extensions/workflows/penetration-testing/rules/04-controlled-execution-and-evidence.md",
+        "augment-extensions/workflows/penetration-testing/rules/05-findings-reporting-and-prioritization.md",
+        "augment-extensions/workflows/penetration-testing/rules/06-remediation-retesting-and-closure.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/penetration-testing-workflow-module.integration.test.ts",
+        "modules.md",
+        "scripts/verify-gui-package.cjs"
+      ],
       "dependencies": []
     },
     "bd-cgm3": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-02T00:52:34.796Z",
+  "lastUpdated": "2027-01-02T02:28:51.917Z",
   "specs": {
     "workflows/design-critique": {
       "path": "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
@@ -2118,7 +2118,8 @@
         "bd-m0po",
         "bd-87re",
         "bd-vpvi",
-        "bd-vhkw"
+        "bd-vhkw",
+        "bd-y4mp"
       ],
       "relatedRules": [
         "no-em-dash.md",
@@ -20966,6 +20967,32 @@
       "relatedSpecs": [],
       "relatedRules": [],
       "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-y4mp": {
+      "title": "Prepare Augment Extensions 3.10.20 release",
+      "status": "closed",
+      "relatedSpecs": [
+        "ci-release-validation"
+      ],
+      "relatedRules": [
+        "npm-publish-checklist.md",
+        "VERSIONING.md",
+        "augment-extensions/workflows/release-notes/rules/01-evidence-and-scope.md",
+        "augment-extensions/workflows/release-notes/rules/02-version-policy.md",
+        "augment-extensions/workflows/release-notes/rules/03-drafting-and-human-review.md",
+        "augment-extensions/workflows/release-notes/rules/04-changelog-and-export-artifacts.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "CHANGELOG.md",
+        "README.md",
+        "VERSION",
+        "package.json",
+        "package-lock.json",
+        "scripts/verify-gui-package.cjs"
+      ],
       "dependencies": []
     }
   },

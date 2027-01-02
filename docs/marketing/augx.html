@@ -457,7 +457,7 @@
         <div class="section-heading catalog-heading">
           <div>
             <h2 id="catalog-title">Browse the module library.</h2>
-            <p>Browse repository-maintained modules by category. Every entry links to its module README and reflects the catalog current when this page loads.</p>
+            <p>Browse modules using the repository README’s category groups and module ID order. Every entry links to its module README and reflects the catalog current when this page loads.</p>
           </div>
           <a class="text-link" href="https://github.com/mytech-today-now/augment-extensions/tree/main/augment-extensions" target="_blank" rel="noopener">Browse the source on GitHub</a>
         </div>
@@ -648,16 +648,20 @@ augx list --linked</code></pre>
           title: "Domain rules",
           description: "Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms."
         },
-        workflows: {
-          title: "Workflows",
-          description: "Step-by-step processes and integrations for recurring development and team tasks."
-        },
         examples: {
           title: "Examples",
           description: "Reusable project examples that show how patterns and integrations can fit together."
+        },
+        "visual-design": {
+          title: "Visual design",
+          description: "Interface design guidance, vendor palettes, design references, and responsive validation."
+        },
+        workflows: {
+          title: "Workflows",
+          description: "Step-by-step processes and integrations for recurring development and team tasks."
         }
       };
-      const categoryOrder = ["coding-standards", "domain-rules", "workflows", "examples"];
+      const categoryOrder = ["coding-standards", "domain-rules", "examples", "visual-design", "workflows"];
       let categories = [];
       let modules = [];
       let totalModules = 0;
@@ -689,7 +693,16 @@ augx list --linked</code></pre>
             throw new Error("The generated module catalog contains a duplicate module identifier.");
           }
           moduleIds.add(currentModule.id);
-          currentCategory.modules.push(currentModule);
+          const modulePathCategory = currentModule.id.split("/")[0];
+          const targetCategoryId = categoryDetails[modulePathCategory] ? modulePathCategory : currentCategory.id;
+          if (!categoryMap.has(targetCategoryId)) {
+            const knownDetails = categoryDetails[targetCategoryId];
+            const targetDetails = knownDetails
+              ? { id: targetCategoryId, ...knownDetails }
+              : currentCategory;
+            categoryMap.set(targetCategoryId, { ...targetDetails, modules: [] });
+          }
+          categoryMap.get(targetCategoryId).modules.push(currentModule);
           currentModule = null;
         }
 

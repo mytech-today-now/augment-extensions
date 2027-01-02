@@ -115,7 +115,7 @@
         "highlight.js": "^11.11.1",
         "ink": "3.2.0",
         "inquirer": "^9.2.0",
-        "js-yaml": "^4.3.2",
+        "js-yaml": "^4.3.3",
         "minimatch": "^6.2.1",
         "php-parser": "^3.3.0",
         "react": "17.0.2",

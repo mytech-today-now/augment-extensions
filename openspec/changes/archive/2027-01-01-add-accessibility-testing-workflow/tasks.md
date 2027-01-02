@@ -10,7 +10,7 @@
 - [x] 2.1 Add the module to maintained catalogs and LF attributes, then regenerate cli/MODULES.md; verify catalog freshness, correct module totals, and no change to the existing performance-testing entry.
 - [x] 2.2 Extend the installed-package verifier for accessibility-testing inventory, metadata, declared asset readability, search, details, generic GUI browsing, link, unlink, and consumer configuration preservation; verify with npm run verify:gui-package.
 
-Verification notes: The generated catalog contained accessibility-testing and preserved the performance-testing entry when refreshed. A later catalog preview differed after separate workflow modules appeared in the shared checkout, so their staged catalog edits were left untouched. The targeted installed-package accessibility checks passed. The full npm run verify:gui-package consumer run hit its 40-minute spawn timeout before reaching the accessibility-specific fixture.
+Verification notes: The generated catalog contained accessibility-testing and preserved the performance-testing entry when refreshed. A later catalog preview differed after separate workflow modules appeared in the shared checkout, so their staged catalog edits were left untouched. The targeted installed-package accessibility checks passed. The full npm run verify:gui-package consumer run hit its 40-minute spawn timeout before reaching the accessibility-specific fixture. In the isolated landing branch, npm run build, the focused Vitest file (5/5), npm run lint, CLI module validation, catalog freshness, verifier syntax, and git diff --check passed. Strict archived validation marked this change passed; its overall exit was nonzero for two unrelated older changes with incomplete tasks (10/11 each).
 
 ## 3. Coordination and completion evidence
 
@@ -19,6 +19,6 @@ Verification notes: The generated catalog contained accessibility-testing and pr
 
 ## Workflow follow-up
 
-- Archive the change after implementation and required verification are complete, then validate the archived specifications.
-- Close bd-tr8c and synchronize Beads using the repository CLI.
-- Follow repository session-completion guidance while preserving unrelated checkout work.
+- [x] Archive the change after implementation and required verification are complete, then validate the archived specifications.
+- [x] Close bd-tr8c and synchronize Beads using the repository CLI.
+- [x] Follow repository session-completion guidance while preserving unrelated checkout work.

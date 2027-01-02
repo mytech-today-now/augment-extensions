@@ -115,6 +115,8 @@ const observabilityId = 'workflows/observability';
 expected.push(observabilityId);
 const performanceTestingId = 'workflows/performance-testing';
 expected.push(performanceTestingId);
+const accessibilityTestingId = 'workflows/accessibility-testing';
+expected.push(accessibilityTestingId);
 const releaseNotesId = 'workflows/release-notes';
 expected.push(releaseNotesId);
 const knowledgeSyncId = 'workflows/knowledge-sync';
@@ -8917,6 +8919,126 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display observability asset ' + asset);
+    }
+  });
+  const packagedAccessibilityTesting = discoverModules().find(module => module.fullName === accessibilityTestingId);
+  check('installed accessibility-testing inventory, metadata, assets, search, details, and validation survive packaging', () => {
+    assert(packagedAccessibilityTesting, 'Packaged accessibility-testing workflow was not discovered');
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedAccessibilityTesting.path, 'module.json'), 'utf8'));
+    const moduleSystem = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'accessibility-testing');
+    assert.strictEqual(manifest.displayName, 'Accessibility Testing Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert(moduleSystem.validateModuleMetadata(manifest).valid, 'Packaged accessibility-testing metadata is invalid');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedAccessibilityTesting.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedAccessibilityTesting), manifest.guiAssets.slice().sort());
+    assert.strictEqual(moduleSystem.calculateModuleCharacterCount(packagedAccessibilityTesting.path), manifest.augment.characterCount);
+    assert(command(['validate', accessibilityTestingId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(discoverModules().filter(module => module.fullName === accessibilityTestingId).length, 1);
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === accessibilityTestingId).length, 1);
+    assert(command(['list']).stdout.includes(accessibilityTestingId));
+    const details = JSON.parse(command(['show', accessibilityTestingId, '--json']).stdout);
+    assert.strictEqual(details.name, accessibilityTestingId);
+    assert(details.description.includes('risk-based automated and manual accessibility checks'));
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedAccessibilityTesting.path, asset), 'utf8');
+      assert(content.trim().length > 0, 'Packaged accessibility-testing asset was empty: ' + asset);
+      assert(command(['show', accessibilityTestingId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged accessibility-testing asset was not readable: ' + asset);
+    }
+    for (const query of [
+      accessibilityTestingId,
+      'accessibility testing',
+      'keyboard accessibility',
+      'screen reader testing',
+      'WCAG 2.2',
+      'manual accessibility testing'
+    ]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + accessibilityTestingId), 'Packaged accessibility-testing search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + accessibilityTestingId).length - 1, 1,
+        'Packaged accessibility-testing search returned a duplicate for ' + query);
+      assert(moduleSystem.moduleMatchesSearch(packagedAccessibilityTesting, query),
+        'Generic module search did not match ' + query);
+    }
+    assert(!manifest.guiAssets.includes('module.json'), 'Module metadata must not be exposed as a browsable guide');
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)), 'Every GUI asset must be declared in files');
+    const invalidAssets = {
+      ...packagedAccessibilityTesting,
+      metadata: { ...packagedAccessibilityTesting.metadata, guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md'] }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(invalidAssets), manifest.guiAssets.slice().sort());
+  });
+  const accessibilityTestingManifest = JSON.parse(fs.readFileSync(
+    path.join(packagedAccessibilityTesting.path, 'module.json'), 'utf8'
+  ));
+  const accessibilityTestingProject = path.join(consumer, 'accessibility-testing fixture');
+  const accessibilityTestingConfig = path.join(accessibilityTestingProject, '.augment', 'extensions.json');
+  const accessibilityTestingHandwritten = path.join(accessibilityTestingProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(accessibilityTestingHandwritten), { recursive: true });
+  const accessibilityTestingProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'accessibility-testing fixture' }
+  };
+  fs.writeFileSync(accessibilityTestingConfig, JSON.stringify(accessibilityTestingProjectState));
+  fs.writeFileSync(accessibilityTestingHandwritten, '# Keep this user file\n');
+  let accessibilityTestingSelectionCount = 0;
+  const accessibilityTestingLogStart = logs.length;
+  const accessibilityTestingOriginalDirectory = process.cwd();
+  try {
+    process.chdir(accessibilityTestingProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'accessibility testing' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: accessibilityTestingId },
+      ...accessibilityTestingManifest.guiAssets.map(asset => ({ asset })),
+      { asset: 'back' },
+      { action: 'link-workflows' }, { selectedModules: [accessibilityTestingId, tokenBudgetId] }, { confirm: false },
+      { action: 'link-workflows' }, { selectedModules: [accessibilityTestingId, tokenBudgetId] }, { confirm: true },
+      { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
+      { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === accessibilityTestingId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) {
+        assert(!assetQuestion.choices.some(choice => choice.value === 'module.json'));
+        for (const asset of accessibilityTestingManifest.guiAssets) {
+          assert(assetQuestion.choices.some(choice => choice.value === asset), 'Installed GUI omitted asset ' + asset);
+        }
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        accessibilityTestingSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === accessibilityTestingId));
+        const state = JSON.parse(fs.readFileSync(accessibilityTestingConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === accessibilityTestingId),
+          accessibilityTestingSelectionCount === 3
+        );
+      }
+    });
+  } finally {
+    process.chdir(accessibilityTestingOriginalDirectory);
+  }
+  check('installed accessibility-testing GUI searches, browses every asset, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(accessibilityTestingLogStart).join('\n');
+    assert.strictEqual(accessibilityTestingSelectionCount, 3);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(accessibilityTestingConfig, 'utf8')), accessibilityTestingProjectState);
+    assert.strictEqual(fs.readFileSync(accessibilityTestingHandwritten, 'utf8'), '# Keep this user file\n');
+    assert(output.includes('ID: ' + accessibilityTestingId));
+    assert(output.includes('Purpose: ' + packagedAccessibilityTesting.metadata.description));
+    const normalizedOutput = output.replace(/\s+/g, ' ');
+    for (const asset of accessibilityTestingManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedAccessibilityTesting.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && normalizedOutput.includes(snippet),
+        'Installed GUI did not display accessibility-testing asset ' + asset);
     }
   });
   const packagedReleaseNotes = discoverModules().find(module => module.fullName === releaseNotesId);

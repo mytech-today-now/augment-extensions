@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-02T19:28:04.161Z",
+  "lastUpdated": "2027-01-02T19:36:00.974Z",
   "specs": {
     "workflows/design-critique": {
       "path": "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
@@ -21204,6 +21204,41 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-xsl7": {
+      "title": "Add persona and journey workflow module with GUI and package coverage",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/persona-journey/module.json",
+        "augment-extensions/workflows/persona-journey/README.md",
+        "augment-extensions/workflows/persona-journey/rules/00-index.md",
+        "augment-extensions/workflows/persona-journey/rules/01-frame-the-decision.md",
+        "augment-extensions/workflows/persona-journey/rules/02-review-evidence.md",
+        "augment-extensions/workflows/persona-journey/rules/03-synthesize-personas.md",
+        "augment-extensions/workflows/persona-journey/rules/04-map-a-journey.md",
+        "augment-extensions/workflows/persona-journey/rules/05-connect-opportunities-and-prioritize.md",
+        "augment-extensions/workflows/persona-journey/rules/06-maintain-and-share.md",
+        "augment-extensions/workflows/persona-journey/examples/README.md",
+        "augment-extensions/workflows/persona-journey/examples/persona-worksheet-template.md",
+        "augment-extensions/workflows/persona-journey/examples/journey-map-template.md",
+        "augment-extensions/workflows/persona-journey/examples/synthetic-learning-journey-example.md",
+        "cli/src/commands/__tests__/persona-journey-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "docs/marketing/names.txt",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -23571,7 +23606,8 @@
         "bd-dbxh",
         "bd-mn3c",
         "bd-j9yp",
-        "bd-s4al"
+        "bd-s4al",
+        "bd-xsl7"
       ],
       "governedBy": [
         "terminal-manager",
@@ -23648,7 +23684,8 @@
         "workflows/security-awareness",
         "workflows/compliance-evidence",
         "workflows/network-security",
-        "workflows/product-discovery"
+        "workflows/product-discovery",
+        "workflows/persona-journey"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -24805,7 +24842,8 @@
         "bd-mn3c",
         "bd-fvk0",
         "bd-j9yp",
-        "bd-s4al"
+        "bd-s4al",
+        "bd-xsl7"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -24931,7 +24969,8 @@
         "workflows/security-awareness",
         "workflows/compliance-evidence",
         "workflows/network-security",
-        "workflows/product-discovery"
+        "workflows/product-discovery",
+        "workflows/persona-journey"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -25704,7 +25743,8 @@
         "bd-dbxh",
         "bd-mn3c",
         "bd-fvk0",
-        "bd-j9yp"
+        "bd-j9yp",
+        "bd-xsl7"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -25957,7 +25997,8 @@
         "bd-mn3c",
         "bd-fvk0",
         "bd-j9yp",
-        "bd-s4al"
+        "bd-s4al",
+        "bd-xsl7"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -26038,7 +26079,8 @@
         "workflows/security-awareness",
         "workflows/compliance-evidence",
         "workflows/network-security",
-        "workflows/product-discovery"
+        "workflows/product-discovery",
+        "workflows/persona-journey"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -26890,7 +26932,8 @@
         "bd-dbxh",
         "bd-mn3c",
         "bd-j9yp",
-        "bd-s4al"
+        "bd-s4al",
+        "bd-xsl7"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -26975,7 +27018,8 @@
         "workflows/security-awareness",
         "workflows/compliance-evidence",
         "workflows/network-security",
-        "workflows/product-discovery"
+        "workflows/product-discovery",
+        "workflows/persona-journey"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -27101,7 +27145,8 @@
         "bd-dbxh",
         "bd-mn3c",
         "bd-j9yp",
-        "bd-s4al"
+        "bd-s4al",
+        "bd-xsl7"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -27184,7 +27229,8 @@
         "workflows/security-awareness",
         "workflows/compliance-evidence",
         "workflows/network-security",
-        "workflows/product-discovery"
+        "workflows/product-discovery",
+        "workflows/persona-journey"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -49140,7 +49186,8 @@
         "bd-ix4q",
         "bd-nrau",
         "bd-h9lx",
-        "bd-j9yp"
+        "bd-j9yp",
+        "bd-xsl7"
       ],
       "governedBy": [
         "workflows/openspec",
@@ -49149,7 +49196,8 @@
         "add-data-protection-domain-rules",
         "domain-rules/data-protection",
         "terminal-manager",
-        "workflows/product-discovery"
+        "workflows/product-discovery",
+        "workflows/persona-journey"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -60314,6 +60362,188 @@
         "bd-s4al"
       ],
       "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/persona-journey/module.json": {
+      "createdBy": "bd-xsl7",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/persona-journey"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/persona-journey/README.md": {
+      "createdBy": "bd-xsl7",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/persona-journey"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/persona-journey/rules/00-index.md": {
+      "createdBy": "bd-xsl7",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/persona-journey"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/persona-journey/rules/01-frame-the-decision.md": {
+      "createdBy": "bd-xsl7",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/persona-journey"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/persona-journey/rules/02-review-evidence.md": {
+      "createdBy": "bd-xsl7",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/persona-journey"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/persona-journey/rules/03-synthesize-personas.md": {
+      "createdBy": "bd-xsl7",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/persona-journey"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/persona-journey/rules/04-map-a-journey.md": {
+      "createdBy": "bd-xsl7",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/persona-journey"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/persona-journey/rules/05-connect-opportunities-and-prioritize.md": {
+      "createdBy": "bd-xsl7",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/persona-journey"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/persona-journey/rules/06-maintain-and-share.md": {
+      "createdBy": "bd-xsl7",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/persona-journey"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/persona-journey/examples/README.md": {
+      "createdBy": "bd-xsl7",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/persona-journey"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/persona-journey/examples/persona-worksheet-template.md": {
+      "createdBy": "bd-xsl7",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/persona-journey"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/persona-journey/examples/journey-map-template.md": {
+      "createdBy": "bd-xsl7",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/persona-journey"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/persona-journey/examples/synthetic-learning-journey-example.md": {
+      "createdBy": "bd-xsl7",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/persona-journey"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/persona-journey-workflow-module.integration.test.ts": {
+      "createdBy": "bd-xsl7",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/persona-journey"
+      ],
       "rulesApplied": [
         "module-development.md",
         "character-count-management.md",

@@ -1,0 +1,68 @@
+{
+  "name": "persona-journey",
+  "version": "1.0.0",
+  "displayName": "Persona and Journey Workflow",
+  "description": "Project-agnostic guidance for evidence-informed personas and scoped journey maps that connect user context to experience design and product decisions.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 37906,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/persona-journey.",
+      "Read rules/00-index.md and select the lifecycle guidance that fits the decision.",
+      "Use project-approved evidence, policy, accessibility, privacy, and decision authority."
+    ]
+  },
+  "tags": [
+    "personas",
+    "persona journey",
+    "user personas",
+    "journey maps",
+    "journey mapping",
+    "user experience",
+    "experience design",
+    "user needs",
+    "evidence traceability",
+    "feature prioritization",
+    "product decisions",
+    "accessibility context",
+    "project-agnostic",
+    "workflow"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/journey-map-template.md",
+    "examples/persona-worksheet-template.md",
+    "examples/synthetic-learning-journey-example.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-frame-the-decision.md",
+    "rules/02-review-evidence.md",
+    "rules/03-synthesize-personas.md",
+    "rules/04-map-a-journey.md",
+    "rules/05-connect-opportunities-and-prioritize.md",
+    "rules/06-maintain-and-share.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/journey-map-template.md",
+    "examples/persona-worksheet-template.md",
+    "examples/synthetic-learning-journey-example.md",
+    "rules/00-index.md",
+    "rules/01-frame-the-decision.md",
+    "rules/02-review-evidence.md",
+    "rules/03-synthesize-personas.md",
+    "rules/04-map-a-journey.md",
+    "rules/05-connect-opportunities-and-prioritize.md",
+    "rules/06-maintain-and-share.md"
+  ]
+}

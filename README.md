@@ -36,7 +36,7 @@ Five catalog sections follow the alphabetical module ID groups used by the CLI a
 | [Domain rules](#domain-rules) | 36 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, and platforms. |
 | [Examples](#examples) | 8 | Reusable project examples that show how patterns and integrations can fit together. |
 | [Visual design](#visual-design) | 1 | Interface design guidance, vendor palettes, design references, and responsive validation. |
-| [Workflows](#workflows) | 66 | Step-by-step processes and integrations for recurring development and team tasks. |
+| [Workflows](#workflows) | 67 | Step-by-step processes and integrations for recurring development and team tasks. |
 
 Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a plain-text list.
 
@@ -1824,7 +1824,7 @@ For faster iteration, run the relevant Vitest subset with `npm run test:unit` or
 
 ## Module Catalog
 
-This maintained overview lists 171 module entries in the same alphabetical category and module-ID order as the CLI link list and GUI: 60 coding standards, 36 domain rules, 8 examples, 1 visual-design module, and 66 workflows. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for the complete generated catalog of currently discovered modules.
+This maintained overview lists 172 module entries in the same alphabetical category and module-ID order as the CLI link list and GUI: 60 coding standards, 36 domain rules, 8 examples, 1 visual-design module, and 67 workflows. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for the complete generated catalog of currently discovered modules.
 
 <a id="coding-standards"></a>
 ### Coding Standards (60)
@@ -1948,7 +1948,7 @@ This maintained overview lists 171 module entries in the same alphabetical categ
 - [Visual Design System](augment-extensions/visual-design/README.md) (<code>visual-design</code>): Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation. Rule topics: Accessibility, Color, Typography, and Motion Rules; Design Practice Rules; Visual Design Guidance Index; Platform and Layout Guidance.
 
 <a id="workflows"></a>
-### Workflows (66)
+### Workflows (67)
 
 - [Access Control Review Workflow](augment-extensions/workflows/access-control-review/README.md) (<code>workflows/access-control-review</code>): Project-agnostic guidance for authorization design, implementation review, automated and manual assessment, monitoring, and reassessment. Rule topics: Scope and Authorization Design; Implementation Review; Automated Review and Testing; Manual Review; Monitoring and Reassessment.
 - [Accessibility Design Workflow](augment-extensions/workflows/accessibility-design/README.md) (<code>workflows/accessibility-design</code>): Project-agnostic guidance for integrating access needs into discovery, requirements, interface design, handoff, and evidence-based review without selecting project policy or claiming conformance. Rule topics: Project Scope and People; Requirements and Acceptance Criteria; Accessible Design Decisions; Specification and Handoff; Review Evidence and Follow-up.
@@ -1990,6 +1990,7 @@ This maintained overview lists 171 module entries in the same alphabetical categ
 - [OpenSpec Workflow](augment-extensions/workflows/openspec/README.md) (<code>workflows/openspec</code>): Spec-driven change planning from a scoped proposal through delta specifications, implementation gates, verification, and closeout. Rule topics: Change lifecycle and decision gates; Proposal and delta specification authoring; Task breakdown, Beads, and coordination; Implementation gates and verification; Closeout and workflow boundaries.
 - [Penetration Testing Workflow](augment-extensions/workflows/penetration-testing/README.md) (<code>workflows/penetration-testing</code>): Project-agnostic guidance for planning, authorizing, conducting, reporting, remediating, and retesting internal or external penetration assessments. Rule topics: Penetration Testing Workflow Index; Intake and Objectives; Authorization, Scope, and Rules of Engagement; Readiness and Safety; Controlled Execution and Evidence; Findings, Reporting, and Prioritization; Remediation, Retesting, and Closure.
 - [Performance Testing Workflow](augment-extensions/workflows/performance-testing/README.md) (<code>workflows/performance-testing</code>): Load, stress, and soak testing workflow with clear pass/fail criteria and regression detection. Rule topics: Plan the Question and Authorization; Define the Scenario and Instrumentation; Set Criteria and Dispositions; Run, Observe, and Recover; Compare a Baseline and Detect Regressions; Record, Review, and Maintain Evidence.
+- [Persona and Journey Workflow](augment-extensions/workflows/persona-journey/README.md) (<code>workflows/persona-journey</code>): Project-agnostic guidance for evidence-informed personas and scoped journey maps that connect user context to experience design and product decisions. Rule topics: Persona and Journey Workflow Rule Index; Frame the Decision; Review Evidence; Synthesize Personas; Map a Journey; Connect Opportunities and Prioritize; Maintain and Share.
 - [Product Discovery Workflow](augment-extensions/workflows/product-discovery/README.md) (<code>workflows/product-discovery</code>): Project-agnostic guidance for identifying user problems, opportunities, evidence, and constraints before solution design. Rule topics: Product Discovery Rule Index; Frame the Discovery Question; Plan Evidence Collection; Record Constraints and Assumptions; Synthesize Evidence into Findings; Compare Opportunities and Decide; Prepare the Handoff.
 - [Prompt Engineering Workflow](augment-extensions/workflows/prompt-engineering/README.md) (<code>workflows/prompt-engineering</code>): Project-agnostic guidance for prompt contracts, evaluation and regression, version control, multi-tool rule maintenance, and evidence boundaries. Rule topics: Prompt Contracts; Evaluation and Regression; Prompt Versioning and Change Control; Multi-Tool Rule Sets; Security, Privacy, and Evidence.
 - [Quality Gates Workflow](augment-extensions/workflows/quality-gates/README.md) (<code>workflows/quality-gates</code>): Project-agnostic evidence-based checks for linting, tests, type checking, security scanning, and compliance with project rules before commit or export. Rule topics: Plan and Scope; Lint; Tests; Type Checking; Security Scanning; Rule Compliance; Recording, Stops, and Exceptions.

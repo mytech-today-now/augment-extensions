@@ -153,6 +153,8 @@ const uiDesignReviewId = 'workflows/ui-design-review';
 expected.push(uiDesignReviewId);
 const designCritiqueId = 'workflows/design-critique';
 expected.push(designCritiqueId);
+const personaJourneyId = 'workflows/persona-journey';
+expected.push(personaJourneyId);
 const userResearchId = 'workflows/user-research';
 expected.push(userResearchId);
 const designSystemId = 'workflows/design-system';
@@ -433,6 +435,122 @@ async function verify(consumer, packageRoot) {
       'Malformed user-research GUI metadata remained browseable');
   });
 
+  const packagedPersonaJourney = discoverModules().find(module => module.fullName === personaJourneyId);
+  check('installed persona-journey metadata, assets, search, and CLI reads survive packaging', () => {
+    assert(packagedPersonaJourney, 'Packaged persona-journey workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === personaJourneyId).length, 1);
+    const personaManifest = JSON.parse(fs.readFileSync(path.join(packagedPersonaJourney.path, 'module.json'), 'utf8'));
+    const moduleSystem = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(personaManifest.name, 'persona-journey');
+    assert.strictEqual(personaManifest.displayName, 'Persona and Journey Workflow');
+    assert.strictEqual(personaManifest.type, 'workflows');
+    assert.strictEqual(personaManifest.augment.category, 'workflows');
+    assert.strictEqual(packagedPersonaJourney.metadata.description, personaManifest.description);
+    assert.deepStrictEqual(personaManifest.files.slice().sort(), listModuleFiles(packagedPersonaJourney.path).sort());
+    assert.deepStrictEqual(personaManifest.guiAssets.slice().sort(), getGuiModuleAssets(packagedPersonaJourney));
+    assert(personaManifest.guiAssets.every(asset => personaManifest.files.includes(asset)));
+    assert(personaManifest.guiAssets.every(asset => asset.endsWith('.md')));
+    assert(!personaManifest.guiAssets.includes('module.json'));
+    assert(moduleSystem.validateModuleMetadata(personaManifest).valid, 'Packaged persona-journey metadata is invalid');
+    assert.strictEqual(
+      moduleSystem.calculateModuleCharacterCount(packagedPersonaJourney.path),
+      personaManifest.augment.characterCount
+    );
+    assert(command(['validate', personaJourneyId]).stdout.includes('Character count matches declaration'));
+    assert(command(['list']).stdout.includes(personaJourneyId));
+    assert.strictEqual(filterModulesForGui(discoverModules())
+      .filter(module => module.fullName === personaJourneyId).length, 1);
+    const details = JSON.parse(command(['show', personaJourneyId, '--json']).stdout);
+    assert.strictEqual(details.name, personaJourneyId);
+    assert.strictEqual(details.type, 'workflows');
+    for (const asset of personaManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedPersonaJourney.path, asset), 'utf8');
+      assert(content.trim().length > 0, 'Packaged persona-journey asset was empty: ' + asset);
+      assert(command(['show', personaJourneyId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged persona-journey asset was not readable: ' + asset);
+    }
+    for (const query of [
+      personaJourneyId, 'user personas', 'journey mapping', 'evidence traceability', 'feature prioritization'
+    ]) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + personaJourneyId), 'Packaged persona-journey search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + personaJourneyId).length - 1, 1,
+        'Packaged persona-journey search returned a duplicate for ' + query);
+      assert(moduleSystem.moduleMatchesSearch(packagedPersonaJourney, query),
+        'Generic module search did not match ' + query);
+    }
+    assert(!command(['search', 'unrelated imaginary module query']).stdout.includes('Module: ' + personaJourneyId),
+      'Unrelated search unexpectedly returned the persona-journey workflow');
+    assertDependenciesUnchanged();
+  });
+  await (async () => {
+    const project = path.join(consumer, 'persona journey gui fixture');
+    const configPath = path.join(project, '.augment', 'extensions.json');
+    const handwrittenPath = path.join(project, '.augment', 'rules', 'handwritten.md');
+    const before = {
+      version: 'fixture',
+      modules: [{ name: pythonId, version: '1.0.0', pinnedAt: 'preserved', custom: 7 }],
+      settings: { custom: true },
+      custom: { source: 'persona journey GUI fixture' }
+    };
+    const personaManifest = JSON.parse(fs.readFileSync(path.join(packagedPersonaJourney.path, 'module.json'), 'utf8'));
+    const guiAssets = getGuiModuleAssets(packagedPersonaJourney);
+    fs.mkdirSync(path.dirname(handwrittenPath), { recursive: true });
+    fs.writeFileSync(configPath, JSON.stringify(before));
+    fs.writeFileSync(handwrittenPath, '# Keep this file\n');
+    const originalDirectory = process.cwd();
+    const logOffset = logs.length;
+    let selectionCount = 0;
+    try {
+      process.chdir(project);
+      await session([
+        { action: 'search' }, { searchTerm: 'persona journey' }, { linkNow: false }, { viewDetails: true },
+        { moduleId: personaJourneyId }, ...guiAssets.map(asset => ({ asset })),
+        { asset: 'manage' }, { selectedModules: [personaJourneyId] }, { confirm: false },
+        { asset: 'manage' }, { selectedModules: [personaJourneyId] }, { confirm: true },
+        { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+        { asset: 'back' }, { action: 'exit' }
+      ], questions => {
+        const actionQuestion = questions.find(question => question.name === 'action');
+        if (actionQuestion) assert(actionQuestion.choices.some(choice => choice.value === 'link-workflows'));
+        const moduleQuestion = questions.find(question => question.name === 'moduleId');
+        if (moduleQuestion) {
+          assert.strictEqual(moduleQuestion.choices.filter(choice => choice.value === personaJourneyId).length, 1);
+        }
+        const assetQuestion = questions.find(question => question.name === 'asset');
+        if (assetQuestion) for (const asset of guiAssets) {
+          assert(assetQuestion.choices.some(choice => choice.value === asset),
+            'Installed GUI omitted persona-journey asset ' + asset);
+        }
+        const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+        if (selectionQuestion) {
+          selectionCount += 1;
+          assert(selectionQuestion.choices.some(choice => choice.value === personaJourneyId));
+          const state = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+          assert.strictEqual(state.modules.some(module => module.name === personaJourneyId),
+            [false, false, true][selectionCount - 1]);
+        }
+      });
+    } finally {
+      process.chdir(originalDirectory);
+    }
+    assert.strictEqual(selectionCount, 3);
+    const output = logs.slice(logOffset).join('\n');
+    assert(output.includes('ID: ' + personaJourneyId));
+    assert(output.includes('Linking module: ' + personaJourneyId));
+    assert(output.includes('Unlinking module: ' + personaJourneyId));
+    const normalizedOutput = output.replace(/\s+/g, ' ');
+    for (const asset of personaManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedPersonaJourney.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && normalizedOutput.includes(snippet),
+        'Installed GUI did not display persona-journey asset ' + asset);
+    }
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(configPath, 'utf8')), before);
+    assert.strictEqual(fs.readFileSync(handwrittenPath, 'utf8'), '# Keep this file\n');
+    assertDependenciesUnchanged();
+  })();
+  checks.push('installed persona-journey GUI browses static assets and manages links in a consumer fixture');
   const responsiveDesign = discoverModules().find(module => module.fullName === responsiveDesignId);
   const accessibilityDesign = discoverModules().find(module => module.fullName === accessibilityDesignId);
   check('installed accessibility-design workflow metadata, assets, search, details, and validation survive packaging', () => {

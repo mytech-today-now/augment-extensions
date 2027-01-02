@@ -2504,6 +2504,25 @@ augx link workflows/penetration-testing
 augx link workflows/performance-testing
 ```
 
+### Persona and Journey Workflow
+- **Module**: `workflows/persona-journey`
+- **Version**: 1.0.0
+- **Character Count**: ~37,906
+- **Description**: Project-agnostic guidance for evidence-informed personas and scoped journey maps that connect user context to experience design and product decisions.
+- **Contents**:
+  - 00 index
+  - 01 frame the decision
+  - 02 review evidence
+  - 03 synthesize personas
+  - 04 map a journey
+  - 05 connect opportunities and prioritize
+  - 06 maintain and share
+
+**Usage**:
+```bash
+augx link workflows/persona-journey
+```
+
 ### Product Discovery Workflow
 - **Module**: `workflows/product-discovery`
 - **Version**: 1.0.0

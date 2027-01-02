@@ -10053,163 +10053,6 @@ async function verify(consumer, packageRoot) {
         'Installed GUI did not display secrets-hygiene asset ' + asset);
     }
   });
-  assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');
-  await commandWorker.terminate();
-  console.log(JSON.stringify({ node: process.version, consumer, checks, commandExecution }));
-}
-
-function runMinimumRuntimeCommand(cli, args, cwd, commandEnv = env) {
-  const result = cp.spawnSync(process.execPath, [cli, ...args], {
-    cwd,
-    env: commandEnv,
-    encoding: 'utf8',
-    shell: false,
-    windowsHide: true,
-    timeout: 30000,
-    maxBuffer: 2 * 1024 * 1024
-  });
-  if (result.error) {
-    const operation = args.slice(0, 2).join(' ');
-    throw new Error(`Packaged CLI ${operation || 'command'} could not finish (${result.error.code || 'unknown'}).`);
-  }
-  return result;
-}
-
-function requireMinimumRuntimeStatus(result, command, expectedStatus = 0) {
-  if (result.status !== expectedStatus) {
-    throw new Error(`${command} exited with ${result.status}; expected ${expectedStatus}.`);
-  }
-}
-
-async function verifyMinimumRuntimeConsumer(consumer, packageRoot) {
-  if (process.versions.node.split('.')[0] !== '16') {
-    throw new Error('The minimum-runtime smoke must run under Node.js 16.');
-  }
-
-  const cli = path.join(packageRoot, 'cli', 'dist', 'cli.js');
-  if (!fs.existsSync(cli)) throw new Error('The packed consumer CLI is missing.');
-  const checks = [];
-
-  const promptImport = cp.spawnSync(process.execPath, ['-e', [
-    'import("inquirer").then(module => {',
-    '  if (typeof module.default?.prompt !== "function") process.exitCode = 2;',
-    '  else console.log("prompt dependency loaded");',
-    '}).catch(() => { console.error("prompt dependency could not be loaded"); process.exitCode = 1; });'
-  ].join('\n')], {
-    cwd: consumer,
-    env,
-    encoding: 'utf8',
-    shell: false,
-    windowsHide: true,
-    timeout: 30000
-  });
-  if (promptImport.error) {
-    throw new Error(`Could not load the packaged prompt dependency (${promptImport.error.code || 'unknown'}).`);
-  }
-  requireMinimumRuntimeStatus(promptImport, 'packaged prompt dependency import');
-  if (!promptImport.stdout.includes('prompt dependency loaded')) {
-    throw new Error('The packaged prompt dependency did not report successful loading.');
-  }
-  checks.push('prompt dependency import');
-
-  const listed = runMinimumRuntimeCommand(cli, ['list', '--json'], consumer);
-  requireMinimumRuntimeStatus(listed, 'augx list --json');
-  const modules = JSON.parse(listed.stdout);
-  if (!modules.some(module => module.name === nodejsId)) {
-    throw new Error('augx list --json did not include the packaged Node.js module.');
-  }
-  checks.push('list');
-
-  const shown = runMinimumRuntimeCommand(
-    cli,
-    ['show', nodejsId, 'README.md', '--format', 'text'],
-    consumer
-  );
-  requireMinimumRuntimeStatus(shown, 'augx show coding-standards/nodejs README.md');
-  if (!shown.stdout.includes('# Node.js Coding Standards')) {
-    throw new Error('augx show did not return the expected packaged module content.');
-  }
-  checks.push('show');
-
-  const initRoot = path.join(consumer, 'init fixture');
-  const initConfig = path.join(initRoot, '.augment', 'extensions.json');
-  fs.mkdirSync(path.dirname(initConfig), { recursive: true });
-  const initConfigBytes = `${JSON.stringify({
-    version: 'fixture',
-    modules: [{ name: 'coding-standards/python', version: '1.0.0', pinnedAt: 'preserve' }],
-    settings: { custom: true }
-  }, null, 2)}\n`;
-  fs.writeFileSync(initConfig, initConfigBytes);
-  const initFixtureEnv = { ...env, PATH: path.dirname(process.execPath) };
-
-  const initialized = runMinimumRuntimeCommand(
-    cli,
-    ['init', '--yes', '--no-optional-rules'],
-    initRoot,
-    initFixtureEnv
-  );
-  requireMinimumRuntimeStatus(initialized, 'augx init --yes --no-optional-rules');
-  if (!initialized.stdout.includes('Augment Extensions initialized successfully')) {
-    throw new Error('augx init did not report successful initialization.');
-  }
-  if (fs.readFileSync(initConfig, 'utf8') !== initConfigBytes) {
-    throw new Error('augx init changed the existing fixture configuration.');
-  }
-  if (!fs.existsSync(path.join(initRoot, 'AGENTS.md'))) {
-    throw new Error('augx init did not create its fixture integration file.');
-  }
-  checks.push('init fixture');
-
-  const mcpRoot = path.join(consumer, 'mcp fixture');
-  const mcpConfig = path.join(mcpRoot, '.augment', 'mcp', 'servers.json');
-  fs.mkdirSync(path.dirname(mcpConfig), { recursive: true });
-  const mcpConfigBytes = `${JSON.stringify({
-    customSettings: { preserve: true },
-    servers: [{ name: 'existing-fixture', command: 'node', transport: 'stdio' }]
-  }, null, 2)}\n`;
-  fs.writeFileSync(mcpConfig, mcpConfigBytes);
-
-  const listedMcp = runMinimumRuntimeCommand(cli, ['mcp', 'list', '--json'], mcpRoot);
-  requireMinimumRuntimeStatus(listedMcp, 'augx mcp list --json');
-  const mcpServers = JSON.parse(listedMcp.stdout);
-  if (!mcpServers.some(server => server.name === 'existing-fixture' && server.transport === 'stdio')) {
-    throw new Error('augx mcp list did not return the valid fixture server.');
-  }
-
-  const rejectedMcp = runMinimumRuntimeCommand(cli, [
-    'mcp', 'add', 'rejected-fixture', '--transport', 'http', '--url', 'http://mcp.example.invalid/mcp'
-  ], mcpRoot);
-  requireMinimumRuntimeStatus(rejectedMcp, 'invalid MCP endpoint validation', 1);
-  const rejectedOutput = `${rejectedMcp.stdout}\n${rejectedMcp.stderr}`;
-  if (!rejectedOutput.includes('MCP HTTP endpoint must be an absolute HTTPS URL')) {
-    throw new Error('Invalid MCP endpoint validation did not return the expected safe diagnostic.');
-  }
-  if (/\n\s+at\s/.test(rejectedOutput)) {
-    throw new Error('Invalid MCP endpoint validation exposed an exception stack.');
-  }
-  if (fs.readFileSync(mcpConfig, 'utf8') !== mcpConfigBytes) {
-    throw new Error('Invalid MCP endpoint validation changed the existing fixture configuration.');
-  }
-  checks.push('MCP validation');
-
-  const syncSmoke = cp.spawnSync(process.execPath, [path.join(sourceRoot, 'scripts/test-sync-watch-runtime.cjs')], {
-    cwd: sourceRoot,
-    env: { ...env, AUGX_CLI_PATH: cli },
-    encoding: 'utf8',
-    shell: false,
-    windowsHide: true,
-    timeout: 60000,
-    maxBuffer: 2 * 1024 * 1024
-  });
-  if (syncSmoke.error) {
-    throw new Error(`Could not start the packaged sync-watch smoke (${syncSmoke.error.code || 'unknown'}).`);
-  }
-  requireMinimumRuntimeStatus(syncSmoke, 'packaged sync-watch smoke');
-  if (!/sync watch runtime passed on (?:win32|linux) with v16\./.test(syncSmoke.stdout)) {
-    throw new Error('The packaged sync-watch smoke did not report its Node.js 16 result.');
-  }
-  checks.push('packaged sync watch');
-
   const packagedOwasp = discoverModules().find(module => module.fullName === owaspId);
   check('installed OWASP metadata, inventory, source assets, search, show, and validation survive packaging', () => {
     assert(packagedOwasp, 'Packaged OWASP coding standards module was not discovered');
@@ -10592,6 +10435,163 @@ async function verifyMinimumRuntimeConsumer(consumer, packageRoot) {
         'Installed GUI did not display penetration-testing asset ' + asset);
     }
   });
+
+  assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');
+  await commandWorker.terminate();
+  console.log(JSON.stringify({ node: process.version, consumer, checks, commandExecution }));
+}
+
+function runMinimumRuntimeCommand(cli, args, cwd, commandEnv = env) {
+  const result = cp.spawnSync(process.execPath, [cli, ...args], {
+    cwd,
+    env: commandEnv,
+    encoding: 'utf8',
+    shell: false,
+    windowsHide: true,
+    timeout: 30000,
+    maxBuffer: 2 * 1024 * 1024
+  });
+  if (result.error) {
+    const operation = args.slice(0, 2).join(' ');
+    throw new Error(`Packaged CLI ${operation || 'command'} could not finish (${result.error.code || 'unknown'}).`);
+  }
+  return result;
+}
+
+function requireMinimumRuntimeStatus(result, command, expectedStatus = 0) {
+  if (result.status !== expectedStatus) {
+    throw new Error(`${command} exited with ${result.status}; expected ${expectedStatus}.`);
+  }
+}
+
+async function verifyMinimumRuntimeConsumer(consumer, packageRoot) {
+  if (process.versions.node.split('.')[0] !== '16') {
+    throw new Error('The minimum-runtime smoke must run under Node.js 16.');
+  }
+
+  const cli = path.join(packageRoot, 'cli', 'dist', 'cli.js');
+  if (!fs.existsSync(cli)) throw new Error('The packed consumer CLI is missing.');
+  const checks = [];
+
+  const promptImport = cp.spawnSync(process.execPath, ['-e', [
+    'import("inquirer").then(module => {',
+    '  if (typeof module.default?.prompt !== "function") process.exitCode = 2;',
+    '  else console.log("prompt dependency loaded");',
+    '}).catch(() => { console.error("prompt dependency could not be loaded"); process.exitCode = 1; });'
+  ].join('\n')], {
+    cwd: consumer,
+    env,
+    encoding: 'utf8',
+    shell: false,
+    windowsHide: true,
+    timeout: 30000
+  });
+  if (promptImport.error) {
+    throw new Error(`Could not load the packaged prompt dependency (${promptImport.error.code || 'unknown'}).`);
+  }
+  requireMinimumRuntimeStatus(promptImport, 'packaged prompt dependency import');
+  if (!promptImport.stdout.includes('prompt dependency loaded')) {
+    throw new Error('The packaged prompt dependency did not report successful loading.');
+  }
+  checks.push('prompt dependency import');
+
+  const listed = runMinimumRuntimeCommand(cli, ['list', '--json'], consumer);
+  requireMinimumRuntimeStatus(listed, 'augx list --json');
+  const modules = JSON.parse(listed.stdout);
+  if (!modules.some(module => module.name === nodejsId)) {
+    throw new Error('augx list --json did not include the packaged Node.js module.');
+  }
+  checks.push('list');
+
+  const shown = runMinimumRuntimeCommand(
+    cli,
+    ['show', nodejsId, 'README.md', '--format', 'text'],
+    consumer
+  );
+  requireMinimumRuntimeStatus(shown, 'augx show coding-standards/nodejs README.md');
+  if (!shown.stdout.includes('# Node.js Coding Standards')) {
+    throw new Error('augx show did not return the expected packaged module content.');
+  }
+  checks.push('show');
+
+  const initRoot = path.join(consumer, 'init fixture');
+  const initConfig = path.join(initRoot, '.augment', 'extensions.json');
+  fs.mkdirSync(path.dirname(initConfig), { recursive: true });
+  const initConfigBytes = `${JSON.stringify({
+    version: 'fixture',
+    modules: [{ name: 'coding-standards/python', version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true }
+  }, null, 2)}\n`;
+  fs.writeFileSync(initConfig, initConfigBytes);
+  const initFixtureEnv = { ...env, PATH: path.dirname(process.execPath) };
+
+  const initialized = runMinimumRuntimeCommand(
+    cli,
+    ['init', '--yes', '--no-optional-rules'],
+    initRoot,
+    initFixtureEnv
+  );
+  requireMinimumRuntimeStatus(initialized, 'augx init --yes --no-optional-rules');
+  if (!initialized.stdout.includes('Augment Extensions initialized successfully')) {
+    throw new Error('augx init did not report successful initialization.');
+  }
+  if (fs.readFileSync(initConfig, 'utf8') !== initConfigBytes) {
+    throw new Error('augx init changed the existing fixture configuration.');
+  }
+  if (!fs.existsSync(path.join(initRoot, 'AGENTS.md'))) {
+    throw new Error('augx init did not create its fixture integration file.');
+  }
+  checks.push('init fixture');
+
+  const mcpRoot = path.join(consumer, 'mcp fixture');
+  const mcpConfig = path.join(mcpRoot, '.augment', 'mcp', 'servers.json');
+  fs.mkdirSync(path.dirname(mcpConfig), { recursive: true });
+  const mcpConfigBytes = `${JSON.stringify({
+    customSettings: { preserve: true },
+    servers: [{ name: 'existing-fixture', command: 'node', transport: 'stdio' }]
+  }, null, 2)}\n`;
+  fs.writeFileSync(mcpConfig, mcpConfigBytes);
+
+  const listedMcp = runMinimumRuntimeCommand(cli, ['mcp', 'list', '--json'], mcpRoot);
+  requireMinimumRuntimeStatus(listedMcp, 'augx mcp list --json');
+  const mcpServers = JSON.parse(listedMcp.stdout);
+  if (!mcpServers.some(server => server.name === 'existing-fixture' && server.transport === 'stdio')) {
+    throw new Error('augx mcp list did not return the valid fixture server.');
+  }
+
+  const rejectedMcp = runMinimumRuntimeCommand(cli, [
+    'mcp', 'add', 'rejected-fixture', '--transport', 'http', '--url', 'http://mcp.example.invalid/mcp'
+  ], mcpRoot);
+  requireMinimumRuntimeStatus(rejectedMcp, 'invalid MCP endpoint validation', 1);
+  const rejectedOutput = `${rejectedMcp.stdout}\n${rejectedMcp.stderr}`;
+  if (!rejectedOutput.includes('MCP HTTP endpoint must be an absolute HTTPS URL')) {
+    throw new Error('Invalid MCP endpoint validation did not return the expected safe diagnostic.');
+  }
+  if (/\n\s+at\s/.test(rejectedOutput)) {
+    throw new Error('Invalid MCP endpoint validation exposed an exception stack.');
+  }
+  if (fs.readFileSync(mcpConfig, 'utf8') !== mcpConfigBytes) {
+    throw new Error('Invalid MCP endpoint validation changed the existing fixture configuration.');
+  }
+  checks.push('MCP validation');
+
+  const syncSmoke = cp.spawnSync(process.execPath, [path.join(sourceRoot, 'scripts/test-sync-watch-runtime.cjs')], {
+    cwd: sourceRoot,
+    env: { ...env, AUGX_CLI_PATH: cli },
+    encoding: 'utf8',
+    shell: false,
+    windowsHide: true,
+    timeout: 60000,
+    maxBuffer: 2 * 1024 * 1024
+  });
+  if (syncSmoke.error) {
+    throw new Error(`Could not start the packaged sync-watch smoke (${syncSmoke.error.code || 'unknown'}).`);
+  }
+  requireMinimumRuntimeStatus(syncSmoke, 'packaged sync-watch smoke');
+  if (!/sync watch runtime passed on (?:win32|linux) with v16\./.test(syncSmoke.stdout)) {
+    throw new Error('The packaged sync-watch smoke did not report its Node.js 16 result.');
+  }
+  checks.push('packaged sync watch');
 
   console.log(JSON.stringify({ status: 'passed', node: process.version, checks }));
 }

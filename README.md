@@ -6,11 +6,11 @@ Augment Extensions brings reusable, versioned coding standards, domain rules, wo
 
 [Get the npm package](https://www.npmjs.com/package/@mytechtoday/augment-extensions) · [Start the quickstart](#quickstart) · [Browse the module catalog](#module-catalog) · [Augx website](https://mytech.today/tools/augx/augx.html) · [Media kit](https://mytech.today/tools/augx/media-kit.html) · [See npm downloads](https://mytech.today/tools/augx.html#npm-downloads)
 
-[![Version](https://img.shields.io/badge/version-3.10.19-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.10.20-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
 MIT licensed · Install with npm · Add modules as your project grows.
 
-Source package version: **3.10.19**. This patch adds 17 workflow modules, linked-module list transfer commands, and expanded security incident response guidance. See the [3.10.19 changes](CHANGELOG.md#31019---2027-01-01).
+Source package version: **3.10.20**. This patch adds 17 workflow modules, linked-module list transfer commands, and expanded security incident response guidance. See the [3.10.20 changes](CHANGELOG.md#31019---2027-01-01).
 
 **Distribution surfaces:** Augment Code · Claude Code · Cursor · Windsurf · GitHub Copilot · `AGENTS.md` · Agent Skills
 

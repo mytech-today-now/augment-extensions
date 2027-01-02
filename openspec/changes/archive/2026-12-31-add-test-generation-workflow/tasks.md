@@ -21,4 +21,4 @@
 
 - [x] 4.1 Run focused integration tests, build, catalog checks, strict OpenSpec validation, and the documented GUI package verifier; focused Jest passes 4/4, build/catalog/strict OpenSpec/module validation pass, and the installed package's test-generation discovery/search/validate/browse/link/unlink check passes. Full `npm run verify:gui-package` runs fail before test-generation in pre-existing fixtures: the original checkout's design-debt GUI fixture fails, while the task-only branch's offline fixture reports expected 48524 but got undefined.
 - [x] 4.2 Confirm acceptance criteria against the implementation, archive the completed OpenSpec change, and verify its canonical spec.
-- [ ] 4.3 Close and synchronize the Beads task, then complete repository closeout without staging or pushing unrelated work.
+- [x] 4.3 Close and synchronize the Beads task, then complete repository closeout without staging or pushing unrelated work.

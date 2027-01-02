@@ -2507,6 +2507,25 @@ augx link workflows/penetration-testing
 augx link workflows/performance-testing
 ```
 
+### Product Discovery Workflow
+- **Module**: `workflows/product-discovery`
+- **Version**: 1.0.0
+- **Character Count**: ~34,505
+- **Description**: Structured discovery process to identify real user problems, opportunities, and constraints before solution design begins.
+- **Contents**:
+  - 00 index
+  - 01 frame the discovery question
+  - 02 plan evidence collection
+  - 03 record constraints and assumptions
+  - 04 synthesize evidence into findings
+  - 05 compare opportunities and decide
+  - 06 handoff and follow up
+
+**Usage**:
+```bash
+augx link workflows/product-discovery
+```
+
 ### Prompt Engineering Workflow
 - **Module**: `workflows/prompt-engineering`
 - **Version**: 1.0.0
@@ -3081,10 +3100,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 169
+- **Total Modules**: 170
 - **Coding Standards**: 60
 - **Domain Rules**: 37
-- **Workflows**: 61
+- **Workflows**: 62
 - **Examples**: 8
 - **Workflow**: 3
-- **Total Character Count**: ~8,482,851
+- **Total Character Count**: ~8,517,356

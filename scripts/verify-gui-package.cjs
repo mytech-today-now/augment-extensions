@@ -145,6 +145,8 @@ const responsiveDesignId = 'workflows/responsive-design';
 expected.push(responsiveDesignId);
 const informationArchitectureId = 'workflows/information-architecture';
 expected.push(informationArchitectureId);
+const productDiscoveryId = 'workflows/product-discovery';
+expected.push(productDiscoveryId);
 const interactionDesignId = 'workflows/interaction-design';
 expected.push(interactionDesignId);
 const uiDesignReviewId = 'workflows/ui-design-review';
@@ -247,7 +249,7 @@ async function verify(consumer, packageRoot) {
   process.chdir(consumer);
   const cli = path.join(packageRoot, 'cli/dist/cli.js');
   const { filterModulesForGui, getGuiModuleAssets } = require(path.join(packageRoot, 'cli/dist/commands/gui-module-manager.js'));
-  const { discoverModules } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+  const { discoverModules, loadModule } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
   const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
   const { Worker } = require('worker_threads');
   const sharedBuffer = new SharedArrayBuffer(16 * 1024 * 1024 + 8);
@@ -1902,8 +1904,12 @@ async function verify(consumer, packageRoot) {
     assert(command(['show', leanId, 'README.md', '--format', 'text']).stdout.includes('# Lean Coding Standards'));
     assert(command(['show', leanId, 'examples/LeanStandards.lean', '--format', 'text']).stdout.includes('def sumTo'));
   });
-  check('installed manager exposes every packaged module and every declared browse asset', () => {
-    const packageIds = discoverModuleIds(path.join(packageRoot, 'augment-extensions'));
+  check('installed manager exposes every valid packaged module and every declared browse asset', () => {
+    const modulesRoot = path.join(packageRoot, 'augment-extensions');
+    const packagedModules = discoverModuleIds(modulesRoot)
+      .map(id => loadModule(path.join(modulesRoot, ...id.split('/'))))
+      .filter(Boolean);
+    const packageIds = filterModulesForGui(packagedModules).map(module => module.fullName).sort();
     const modules = filterModulesForGui(discoverModules());
     const installedIds = modules.map(module => module.fullName).sort();
     assert.deepStrictEqual(installedIds, packageIds, 'Installed GUI module inventory differs from packaged manifests');
@@ -3051,6 +3057,119 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display information-architecture asset ' + asset);
+    }
+    assertDependenciesUnchanged();
+  });
+  const packagedProductDiscovery = discoverModules().find(module => module.fullName === productDiscoveryId);
+  check('installed product-discovery metadata, inventory, assets, search, and validation survive packaging', () => {
+    assert(packagedProductDiscovery, 'Packaged product-discovery workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === productDiscoveryId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedProductDiscovery.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'product-discovery');
+    assert.strictEqual(manifest.displayName, 'Product Discovery Workflow');
+    assert.strictEqual(manifest.description, 'Structured discovery process to identify real user problems, opportunities, and constraints before solution design begins.');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedProductDiscovery.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedProductDiscovery), manifest.guiAssets.slice().sort());
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)));
+    assert(manifest.guiAssets.every(asset => asset.endsWith('.md')));
+    assert(!manifest.guiAssets.includes('module.json'), 'Product-discovery GUI assets exposed module metadata');
+    assert.strictEqual(calculateModuleCharacterCount(packagedProductDiscovery.path), manifest.augment.characterCount);
+    assert(command(['validate', productDiscoveryId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === productDiscoveryId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedProductDiscovery.path, asset), 'utf8');
+      assert(content.trim().length > 0, 'Packaged product-discovery asset was empty: ' + asset);
+      assert(command(['show', productDiscoveryId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged product-discovery asset was not readable: ' + asset);
+    }
+    for (const query of [productDiscoveryId, manifest.displayName, 'user problems', 'evidence planning', 'opportunity assessment']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + productDiscoveryId), 'Packaged product-discovery search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + productDiscoveryId).length - 1, 1,
+        'Packaged product-discovery search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedProductDiscovery, query), 'Generic module search did not match ' + query);
+    }
+    assert(!command(['search', 'unrelated strawberry query']).stdout.includes('Module: ' + productDiscoveryId),
+      'Unrelated search unexpectedly returned product-discovery');
+    const malformed = {
+      ...packagedProductDiscovery,
+      metadata: { ...packagedProductDiscovery.metadata, guiAssets: 'README.md' }
+    };
+    assert.strictEqual(filterModulesForGui([malformed]).length, 0,
+      'Malformed product-discovery GUI metadata remained browseable');
+    const outsideAssets = {
+      ...packagedProductDiscovery,
+      metadata: {
+        ...packagedProductDiscovery.metadata,
+        guiAssets: [...manifest.guiAssets, '../README.md', 'rules/missing.md', 'not-listed.md']
+      }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(outsideAssets), manifest.guiAssets.slice().sort());
+  });
+  const productDiscoveryManifest = JSON.parse(fs.readFileSync(
+    path.join(packagedProductDiscovery.path, 'module.json'), 'utf8'
+  ));
+  const productDiscoveryProject = path.join(consumer, 'product-discovery fixture');
+  const productDiscoveryConfig = path.join(productDiscoveryProject, '.augment', 'extensions.json');
+  const productDiscoveryHandwritten = path.join(productDiscoveryProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(productDiscoveryHandwritten), { recursive: true });
+  const productDiscoveryProjectState = {
+    version: 'fixture',
+    modules: [{ name: pythonId, version: '1.0.0', pinnedAt: 'preserve', custom: 7 }],
+    settings: { custom: true },
+    custom: { source: 'product-discovery fixture' }
+  };
+  fs.writeFileSync(productDiscoveryConfig, JSON.stringify(productDiscoveryProjectState));
+  fs.writeFileSync(productDiscoveryHandwritten, '# Keep this file\n');
+  const productDiscoveryAssets = getGuiModuleAssets(packagedProductDiscovery);
+  let productDiscoverySelectionCount = 0;
+  const productDiscoveryLogStart = logs.length;
+  const productDiscoveryOriginalDirectory = process.cwd();
+  try {
+    process.chdir(productDiscoveryProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'product discovery' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: productDiscoveryId }, ...productDiscoveryAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [productDiscoveryId] }, { confirm: false },
+      { asset: 'manage' }, { selectedModules: [productDiscoveryId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert.strictEqual(moduleQuestion.choices.filter(choice => choice.value === productDiscoveryId).length, 1);
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of productDiscoveryAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        productDiscoverySelectionCount += 1;
+        const state = JSON.parse(fs.readFileSync(productDiscoveryConfig, 'utf8'));
+        assert.strictEqual(
+          state.modules.some(module => module.name === productDiscoveryId),
+          productDiscoverySelectionCount === 3
+        );
+        assert(selectionQuestion.choices.some(choice => choice.value === productDiscoveryId));
+      }
+    });
+  } finally {
+    process.chdir(productDiscoveryOriginalDirectory);
+  }
+  check('installed product-discovery GUI searches, browses, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(productDiscoveryLogStart).join('\n');
+    assert.strictEqual(productDiscoverySelectionCount, 3);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(productDiscoveryConfig, 'utf8')), productDiscoveryProjectState);
+    assert.strictEqual(fs.readFileSync(productDiscoveryHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + productDiscoveryId));
+    assert(output.includes('Purpose: ' + productDiscoveryManifest.description));
+    for (const asset of productDiscoveryAssets) {
+      const content = fs.readFileSync(path.join(packagedProductDiscovery.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display product-discovery asset ' + asset);
     }
     assertDependenciesUnchanged();
   });

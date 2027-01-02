@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-02T18:32:05.047Z",
+  "lastUpdated": "2027-01-02T19:17:04.579Z",
   "specs": {
     "workflows/design-critique": {
       "path": "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
@@ -6484,6 +6484,31 @@
         "openspec/changes/archive/2027-01-02-coordinate-claude-aggregate-and-mirror-ownership/design.md",
         "openspec/changes/archive/2027-01-02-coordinate-claude-aggregate-and-mirror-ownership/tasks.md",
         "openspec/changes/archive/2027-01-02-coordinate-claude-aggregate-and-mirror-ownership/specs/cross-platform/claude-file-ownership/spec.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/product-discovery": {
+      "path": "openspec\\changes\\archive\\2027-01-02-add-product-discovery-workflow\\specs\\workflows\\product-discovery\\spec.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-j9yp"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/product-discovery/**",
+        "cli/src/commands/__tests__/product-discovery-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "docs/marketing/names.txt"
       ],
       "dependencies": []
     }
@@ -21109,6 +21134,43 @@
         "openspec/specs/linked-module-list-transfer/spec.md"
       ],
       "dependencies": []
+    },
+    "bd-j9yp": {
+      "title": "Add Product Discovery workflow module and verify GUI integration",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/product-discovery"
+      ],
+      "relatedRules": [],
+      "outputFiles": [
+        "augment-extensions/workflows/product-discovery/README.md",
+        "augment-extensions/workflows/product-discovery/examples/README.md",
+        "augment-extensions/workflows/product-discovery/examples/product-discovery-brief-and-evidence-log-template.md",
+        "augment-extensions/workflows/product-discovery/examples/synthetic-equipment-share-discovery.md",
+        "augment-extensions/workflows/product-discovery/module.json",
+        "augment-extensions/workflows/product-discovery/rules/00-index.md",
+        "augment-extensions/workflows/product-discovery/rules/01-frame-the-discovery-question.md",
+        "augment-extensions/workflows/product-discovery/rules/02-plan-evidence-collection.md",
+        "augment-extensions/workflows/product-discovery/rules/03-record-constraints-and-assumptions.md",
+        "augment-extensions/workflows/product-discovery/rules/04-synthesize-evidence-into-findings.md",
+        "augment-extensions/workflows/product-discovery/rules/05-compare-opportunities-and-decide.md",
+        "augment-extensions/workflows/product-discovery/rules/06-handoff-and-follow-up.md",
+        "cli/src/commands/__tests__/product-discovery-workflow-module.integration.test.ts",
+        "openspec/specs/workflows/product-discovery/spec.md",
+        "openspec/changes/archive/2027-01-02-add-product-discovery-workflow/.openspec.yaml",
+        "openspec/changes/archive/2027-01-02-add-product-discovery-workflow/design.md",
+        "openspec/changes/archive/2027-01-02-add-product-discovery-workflow/proposal.md",
+        "openspec/changes/archive/2027-01-02-add-product-discovery-workflow/tasks.md",
+        "openspec/changes/archive/2027-01-02-add-product-discovery-workflow/specs/workflows/product-discovery/spec.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "docs/marketing/names.txt",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -23474,7 +23536,8 @@
         "bd-y3lg",
         "bd-33yn",
         "bd-dbxh",
-        "bd-mn3c"
+        "bd-mn3c",
+        "bd-j9yp"
       ],
       "governedBy": [
         "terminal-manager",
@@ -23550,7 +23613,8 @@
         "workflows/cloud-security-posture",
         "workflows/security-awareness",
         "workflows/compliance-evidence",
-        "workflows/network-security"
+        "workflows/network-security",
+        "workflows/product-discovery"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -24705,7 +24769,8 @@
         "bd-33yn",
         "bd-dbxh",
         "bd-mn3c",
-        "bd-fvk0"
+        "bd-fvk0",
+        "bd-j9yp"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -24830,7 +24895,8 @@
         "workflows/cloud-security-posture",
         "workflows/security-awareness",
         "workflows/compliance-evidence",
-        "workflows/network-security"
+        "workflows/network-security",
+        "workflows/product-discovery"
       ],
       "rulesApplied": [
         "character-count-management.md",
@@ -25602,7 +25668,8 @@
         "bd-33yn",
         "bd-dbxh",
         "bd-mn3c",
-        "bd-fvk0"
+        "bd-fvk0",
+        "bd-j9yp"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -25723,7 +25790,8 @@
         "workflows/cloud-security-posture",
         "workflows/security-awareness",
         "workflows/compliance-evidence",
-        "workflows/network-security"
+        "workflows/network-security",
+        "workflows/product-discovery"
       ],
       "rulesApplied": [
         "coordination-system.md",
@@ -25852,7 +25920,8 @@
         "bd-33yn",
         "bd-dbxh",
         "bd-mn3c",
-        "bd-fvk0"
+        "bd-fvk0",
+        "bd-j9yp"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -25932,7 +26001,8 @@
         "workflows/cloud-security-posture",
         "workflows/security-awareness",
         "workflows/compliance-evidence",
-        "workflows/network-security"
+        "workflows/network-security",
+        "workflows/product-discovery"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -26782,7 +26852,8 @@
         "bd-y3lg",
         "bd-33yn",
         "bd-dbxh",
-        "bd-mn3c"
+        "bd-mn3c",
+        "bd-j9yp"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -26866,7 +26937,8 @@
         "workflows/cloud-security-posture",
         "workflows/security-awareness",
         "workflows/compliance-evidence",
-        "workflows/network-security"
+        "workflows/network-security",
+        "workflows/product-discovery"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -26990,7 +27062,8 @@
         "bd-y3lg",
         "bd-33yn",
         "bd-dbxh",
-        "bd-mn3c"
+        "bd-mn3c",
+        "bd-j9yp"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -27072,7 +27145,8 @@
         "workflows/cloud-security-posture",
         "workflows/security-awareness",
         "workflows/compliance-evidence",
-        "workflows/network-security"
+        "workflows/network-security",
+        "workflows/product-discovery"
       ],
       "rulesApplied": [
         "no-unnecessary-docs.md",
@@ -49027,7 +49101,8 @@
         "bd-s48b",
         "bd-ix4q",
         "bd-nrau",
-        "bd-h9lx"
+        "bd-h9lx",
+        "bd-j9yp"
       ],
       "governedBy": [
         "workflows/openspec",
@@ -49035,13 +49110,15 @@
         "coding-standards/data-protection",
         "add-data-protection-domain-rules",
         "domain-rules/data-protection",
-        "terminal-manager"
+        "terminal-manager",
+        "workflows/product-discovery"
       ],
       "rulesApplied": [
         "module-development.md",
         "character-count-management.md",
         "no-em-dash.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "augment-extensions-workflow.md"
       ]
     },
     "augment-extensions/coding-standards/react-native-testing-library/CHANGELOG.md": {
@@ -59776,6 +59853,265 @@
       "rulesApplied": [
         "coordination-system.md",
         "no-em-dash.md"
+      ]
+    },
+    "augment-extensions/workflows/product-discovery/README.md": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/product-discovery"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/product-discovery/examples/README.md": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/product-discovery"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/product-discovery/examples/product-discovery-brief-and-evidence-log-template.md": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/product-discovery"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/product-discovery/examples/synthetic-equipment-share-discovery.md": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/product-discovery"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/product-discovery/module.json": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "testing/functional-tests",
+        "augment-extensions/spec",
+        "workflows/product-discovery"
+      ],
+      "rulesApplied": [
+        "character-count-management.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/product-discovery/rules/00-index.md": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/product-discovery"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/product-discovery/rules/01-frame-the-discovery-question.md": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/product-discovery"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/product-discovery/rules/02-plan-evidence-collection.md": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/product-discovery"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/product-discovery/rules/03-record-constraints-and-assumptions.md": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/product-discovery"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/product-discovery/rules/04-synthesize-evidence-into-findings.md": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/product-discovery"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/product-discovery/rules/05-compare-opportunities-and-decide.md": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/product-discovery"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "augment-extensions/workflows/product-discovery/rules/06-handoff-and-follow-up.md": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec",
+        "workflows/product-discovery"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "cli/src/commands/__tests__/product-discovery-workflow-module.integration.test.ts": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "add-jenkins-coding-standards",
+        "extend-host-integrations-ollama",
+        "augment-extensions/spec",
+        "workflows/product-discovery"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
+    "openspec/specs/workflows/product-discovery/spec.md": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [
+        "harmonize-workflows"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-add-product-discovery-workflow/.openspec.yaml": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": []
+    },
+    "openspec/changes/archive/2027-01-02-add-product-discovery-workflow/design.md": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-add-product-discovery-workflow/proposal.md": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-add-product-discovery-workflow/tasks.md": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-add-product-discovery-workflow/specs/workflows/product-discovery/spec.md": {
+      "createdBy": "bd-j9yp",
+      "modifiedBy": [],
+      "governedBy": [],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md",
+        "coordination-system.md"
       ]
     }
   }

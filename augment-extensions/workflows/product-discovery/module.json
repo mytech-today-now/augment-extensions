@@ -1,0 +1,61 @@
+{
+  "name": "product-discovery",
+  "version": "1.0.0",
+  "displayName": "Product Discovery Workflow",
+  "description": "Structured discovery process to identify real user problems, opportunities, and constraints before solution design begins.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "tags": [
+    "product discovery",
+    "user problems",
+    "user needs",
+    "opportunity assessment",
+    "evidence planning",
+    "research synthesis",
+    "product constraints",
+    "discovery brief",
+    "problem framing",
+    "decision handoff"
+  ],
+  "dependencies": [],
+  "augment": {
+    "characterCount": 34505,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link static guidance with: augx link workflows/product-discovery",
+      "Start with the rule index and adapt the brief and evidence log to the decision and project policies."
+    ]
+  },
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/product-discovery-brief-and-evidence-log-template.md",
+    "examples/synthetic-equipment-share-discovery.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-frame-the-discovery-question.md",
+    "rules/02-plan-evidence-collection.md",
+    "rules/03-record-constraints-and-assumptions.md",
+    "rules/04-synthesize-evidence-into-findings.md",
+    "rules/05-compare-opportunities-and-decide.md",
+    "rules/06-handoff-and-follow-up.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/product-discovery-brief-and-evidence-log-template.md",
+    "examples/synthetic-equipment-share-discovery.md",
+    "rules/00-index.md",
+    "rules/01-frame-the-discovery-question.md",
+    "rules/02-plan-evidence-collection.md",
+    "rules/03-record-constraints-and-assumptions.md",
+    "rules/04-synthesize-evidence-into-findings.md",
+    "rules/05-compare-opportunities-and-decide.md",
+    "rules/06-handoff-and-follow-up.md"
+  ]
+}

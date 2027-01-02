@@ -36,7 +36,7 @@ Five catalog sections follow the alphabetical module ID groups used by the CLI a
 | [Domain rules](#domain-rules) | 36 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, and platforms. |
 | [Examples](#examples) | 8 | Reusable project examples that show how patterns and integrations can fit together. |
 | [Visual design](#visual-design) | 1 | Interface design guidance, vendor palettes, design references, and responsive validation. |
-| [Workflows](#workflows) | 64 | Step-by-step processes and integrations for recurring development and team tasks. |
+| [Workflows](#workflows) | 65 | Step-by-step processes and integrations for recurring development and team tasks. |
 
 Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a plain-text list.
 
@@ -1824,7 +1824,7 @@ For faster iteration, run the relevant Vitest subset with `npm run test:unit` or
 
 ## Module Catalog
 
-This maintained overview lists 169 module entries in the same alphabetical category and module-ID order as the CLI link list and GUI: 60 coding standards, 36 domain rules, 8 examples, 1 visual-design module, and 64 workflows. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for the complete generated catalog of currently discovered modules.
+This maintained overview lists 170 module entries in the same alphabetical category and module-ID order as the CLI link list and GUI: 60 coding standards, 36 domain rules, 8 examples, 1 visual-design module, and 65 workflows. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for the complete generated catalog of currently discovered modules.
 
 <a id="coding-standards"></a>
 ### Coding Standards (60)
@@ -1990,6 +1990,7 @@ This maintained overview lists 169 module entries in the same alphabetical categ
 - [OpenSpec Workflow](augment-extensions/workflows/openspec/README.md) (<code>workflows/openspec</code>): Spec-driven change planning from a scoped proposal through delta specifications, implementation gates, verification, and closeout. Rule topics: Change lifecycle and decision gates; Proposal and delta specification authoring; Task breakdown, Beads, and coordination; Implementation gates and verification; Closeout and workflow boundaries.
 - [Penetration Testing Workflow](augment-extensions/workflows/penetration-testing/README.md) (<code>workflows/penetration-testing</code>): Project-agnostic guidance for planning, authorizing, conducting, reporting, remediating, and retesting internal or external penetration assessments. Rule topics: Penetration Testing Workflow Index; Intake and Objectives; Authorization, Scope, and Rules of Engagement; Readiness and Safety; Controlled Execution and Evidence; Findings, Reporting, and Prioritization; Remediation, Retesting, and Closure.
 - [Performance Testing Workflow](augment-extensions/workflows/performance-testing/README.md) (<code>workflows/performance-testing</code>): Load, stress, and soak testing workflow with clear pass/fail criteria and regression detection. Rule topics: Plan the Question and Authorization; Define the Scenario and Instrumentation; Set Criteria and Dispositions; Run, Observe, and Recover; Compare a Baseline and Detect Regressions; Record, Review, and Maintain Evidence.
+- [Product Discovery Workflow](augment-extensions/workflows/product-discovery/README.md) (<code>workflows/product-discovery</code>): Project-agnostic guidance for identifying user problems, opportunities, evidence, and constraints before solution design. Rule topics: Product Discovery Rule Index; Frame the Discovery Question; Plan Evidence Collection; Record Constraints and Assumptions; Synthesize Evidence into Findings; Compare Opportunities and Decide; Prepare the Handoff.
 - [Prompt Engineering Workflow](augment-extensions/workflows/prompt-engineering/README.md) (<code>workflows/prompt-engineering</code>): Project-agnostic guidance for prompt contracts, evaluation and regression, version control, multi-tool rule maintenance, and evidence boundaries. Rule topics: Prompt Contracts; Evaluation and Regression; Prompt Versioning and Change Control; Multi-Tool Rule Sets; Security, Privacy, and Evidence.
 - [Quality Gates Workflow](augment-extensions/workflows/quality-gates/README.md) (<code>workflows/quality-gates</code>): Project-agnostic evidence-based checks for linting, tests, type checking, security scanning, and compliance with project rules before commit or export. Rule topics: Plan and Scope; Lint; Tests; Type Checking; Security Scanning; Rule Compliance; Recording, Stops, and Exceptions.
 - [Release Notes Workflow](augment-extensions/workflows/release-notes/README.md) (<code>workflows/release-notes</code>): Project-agnostic guidance for evidence-based release-note drafts, local version policy, human review, changelog consistency, and configured export artifacts. Rule topics: Release Notes Rule Index; Establish Release Evidence and Scope; Follow Version Policy; Draft and Review With the Owner; Check Changelogs and Export Artifacts.
@@ -2019,7 +2020,7 @@ This maintained overview lists 169 module entries in the same alphabetical categ
 
 The `augment-extensions/skills/` and top-level `skills/` trees contain reusable agent skills, managed through `augx skill`. Skill categories include analysis, generation, integration, retrieval, transformation, and utility. See the [skills guide](./skills/README.md) for details.
 
-Use `augx list` or `augx list --json` to see the modules bundled with the installed CLI release. This README inventory reflects all 169 module manifests maintained in this repository.
+Use `augx list` or `augx list --json` to see the modules bundled with the installed CLI release. This README inventory reflects all 170 module manifests maintained in this repository.
 
 ## Per-Tool Consumer Notes
 

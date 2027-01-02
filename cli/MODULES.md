@@ -1844,6 +1844,25 @@ augx link workflows/access-control-review
 augx link workflows/accessibility-design
 ```
 
+### Accessibility Testing Workflow
+- **Module**: `workflows/accessibility-testing`
+- **Version**: 1.0.0
+- **Character Count**: ~30,649
+- **Description**: Project-agnostic guidance for planning and reporting risk-based automated and manual accessibility checks for user interface changes.
+- **Contents**:
+  - 00 index
+  - 01 project authority and criteria
+  - 02 plan by flow and risk
+  - 03 automated checks
+  - 04 manual evaluation
+  - 05 results and issue handling
+  - 06 safe and platform aware testing
+
+**Usage**:
+```bash
+augx link workflows/accessibility-testing
+```
+
 ### Agent Engineering Workflow
 - **Module**: `workflows/agent-engineering`
 - **Version**: 1.0.0
@@ -1947,6 +1966,25 @@ augx link workflows/beads
 augx link workflows/brand-consistency
 ```
 
+### Cloud Security Posture Management Workflow
+- **Module**: `workflows/cloud-security-posture`
+- **Version**: 1.0.0
+- **Character Count**: ~41,985
+- **Description**: Project-agnostic guidance for continuously assessing cloud configuration risks and routing evidence-backed remediation through approval, verification, and drift review.
+- **Contents**:
+  - 00 index
+  - 01 scope and authorization
+  - 02 policy and evidence
+  - 03 detect and prioritize
+  - 04 owners and exceptions
+  - 05 remediate and verify
+  - 06 continuous review and audit
+
+**Usage**:
+```bash
+augx link workflows/cloud-security-posture
+```
+
 ### Code Review Workflow
 - **Module**: `workflows/code-review`
 - **Version**: 1.0.0
@@ -1965,6 +2003,26 @@ augx link workflows/brand-consistency
 **Usage**:
 ```bash
 augx link workflows/code-review
+```
+
+### Compliance Evidence Workflow
+- **Module**: `workflows/compliance-evidence`
+- **Version**: 1.0.0
+- **Character Count**: ~39,527
+- **Description**: Project-agnostic static guidance for planning, collecting, reviewing, protecting, and reporting security-control evidence with explicit scope, provenance, uncertainty, and follow-up.
+- **Contents**:
+  - 00 index
+  - 01 scope and authority
+  - 02 plan and select evidence
+  - 03 collect and record provenance
+  - 04 review quality and freshness
+  - 05 classify protect and retain
+  - 06 gaps exceptions and reassessment
+  - 07 audit requests and handoff
+
+**Usage**:
+```bash
+augx link workflows/compliance-evidence
 ```
 
 ### Component Design Workflow
@@ -2238,6 +2296,7 @@ augx link workflows/human-in-the-loop
 ```bash
 augx link workflows/incident-response
 ```
+
 ### Information Architecture Workflow
 - **Module**: `workflows/information-architecture`
 - **Version**: 1.0.0
@@ -2353,7 +2412,6 @@ augx link workflows/migration
 augx link workflows/mutation-testing
 ```
 
-
 ### Network Security Workflow
 - **Module**: `workflows/network-security`
 - **Version**: 1.0.0
@@ -2406,6 +2464,25 @@ augx link workflows/observability
 **Usage**:
 ```bash
 augx link workflows/openspec
+```
+
+### Penetration Testing Workflow
+- **Module**: `workflows/penetration-testing`
+- **Version**: 1.0.0
+- **Character Count**: ~47,842
+- **Description**: Project-agnostic guidance for planning, authorizing, conducting, reporting, remediating, and retesting internal or external penetration assessments.
+- **Contents**:
+  - 00 index
+  - 01 intake and objectives
+  - 02 authorization scope and rules of engagement
+  - 03 readiness and safety
+  - 04 controlled execution and evidence
+  - 05 findings reporting and prioritization
+  - 06 remediation retesting and closure
+
+**Usage**:
+```bash
+augx link workflows/penetration-testing
 ```
 
 ### Performance Testing Workflow
@@ -2514,6 +2591,105 @@ augx link workflows/release-pipeline
 augx link workflows/responsive-design
 ```
 
+### Secrets Hygiene Workflow
+- **Module**: `workflows/secrets-hygiene`
+- **Version**: 1.0.0
+- **Character Count**: ~38,942
+- **Description**: Project-agnostic guidance for inventorying and detecting exposed credentials, responding safely, revoking or rotating them, removing inappropriate copies, and verifying coverage.
+- **Contents**:
+  - 00 index
+  - 01 scope owners inventory
+  - 02 continuous detection prevention
+  - 03 triage exposure response
+  - 04 containment revocation rotation
+  - 05 elimination storage history
+  - 06 verification recurrence
+  - 07 records and reporting
+
+**Usage**:
+```bash
+augx link workflows/secrets-hygiene
+```
+
+### Secure SDLC Workflow
+- **Module**: `workflows/secure-sdlc`
+- **Version**: 1.0.0
+- **Character Count**: ~40,913
+- **Description**: Project-agnostic guidance for connecting risk-based security requirements, design, implementation, verification, release, and operational feedback.
+- **Contents**:
+  - 00 index
+  - 01 requirements and planning
+  - 02 design and risk analysis
+  - 03 implementation
+  - 04 testing and verification
+  - 05 release and deployment
+  - 06 operations and feedback
+  - 07 handoffs and risk based depth
+
+**Usage**:
+```bash
+augx link workflows/secure-sdlc
+```
+
+### Security Architecture Review Workflow
+- **Module**: `workflows/security-architecture-review`
+- **Version**: 1.0.0
+- **Character Count**: ~40,068
+- **Description**: Evidence-based workflow to review architecture against least privilege, defense in depth, and zero trust, documenting scope, uncertainty, findings, residual risk, and decisions.
+- **Contents**:
+  - 00 index
+  - 01 scope and evidence
+  - 02 map architecture
+  - 03 least privilege
+  - 04 defense in depth
+  - 05 zero trust
+  - 06 findings decisions follow up
+
+**Usage**:
+```bash
+augx link workflows/security-architecture-review
+```
+
+### Security Awareness Workflow
+- **Module**: `workflows/security-awareness`
+- **Version**: 1.0.0
+- **Character Count**: ~35,816
+- **Description**: Project-agnostic guidance for ongoing security learning, safe phishing simulation planning, suspicious-activity reporting, and habit reinforcement for developers and operators.
+- **Contents**:
+  - 00 index
+  - 01 purpose ownership scope
+  - 02 audience and learning design
+  - 03 simulation planning
+  - 04 safe exercise operation
+  - 05 privacy fairness and trust
+  - 06 reporting and reinforcement
+  - 07 measurement and improvement
+
+**Usage**:
+```bash
+augx link workflows/security-awareness
+```
+
+### Security Monitoring Workflow
+- **Module**: `workflows/security-monitoring`
+- **Version**: 1.0.0
+- **Character Count**: ~41,425
+- **Description**: Project-agnostic guidance for defining, validating, tuning, and maintaining security detections, alert handling, and bounded response playbooks.
+- **Contents**:
+  - 00 index
+  - 01 scope objectives authority
+  - 02 telemetry and data handling
+  - 03 detection use cases
+  - 04 validation and tuning
+  - 05 alert triage and escalation
+  - 06 response playbooks
+  - 07 measurement and maintenance
+
+**Usage**:
+```bash
+augx link workflows/security-monitoring
+```
+
 ### Security Review Workflow
 - **Module**: `workflows/security-review`
 - **Version**: 1.0.0
@@ -2548,6 +2724,45 @@ augx link workflows/security-review
 **Usage**:
 ```bash
 augx link workflows/supply-chain-security
+```
+
+### Test Data Management Workflow
+- **Module**: `workflows/test-data-management`
+- **Version**: 1.0.0
+- **Character Count**: ~31,127
+- **Description**: Project-agnostic guidance for selecting, generating, isolating, transforming, validating, and cleaning up test data under the consuming project's policies.
+- **Contents**:
+  - 00 index
+  - 01 authority and environment
+  - 02 synthetic fixtures
+  - 03 approved sources and transformation
+  - 04 isolation and controlled use
+  - 05 validation and disclosure
+  - 06 cleanup and recovery
+  - 07 review and report
+
+**Usage**:
+```bash
+augx link workflows/test-data-management
+```
+
+### Test Debt Workflow
+- **Module**: `workflows/test-debt`
+- **Version**: 1.0.0
+- **Character Count**: ~26,415
+- **Description**: Project-agnostic guidance for finding, prioritizing, and reducing evidence-backed test debt while preserving useful test signal.
+- **Contents**:
+  - 00 index
+  - 01 find and record debt
+  - 02 classify and prioritize
+  - 03 reduce coverage and fragility
+  - 04 investigate flaky tests
+  - 05 improve feedback time
+  - 06 verify and revisit
+
+**Usage**:
+```bash
+augx link workflows/test-debt
 ```
 
 ### Test Generation Workflow
@@ -2604,6 +2819,24 @@ augx link workflows/test-review
 **Usage**:
 ```bash
 augx link workflows/test-strategy
+```
+
+### Threat Modeling Workflow
+- **Module**: `workflows/threat-modeling`
+- **Version**: 1.0.0
+- **Character Count**: ~29,647
+- **Description**: Project-agnostic pre-change workflow to scope system boundaries, map assets and flows, identify threats, assess uncertainty, and verify mitigations.
+- **Contents**:
+  - 00 index
+  - 01 trigger and scope
+  - 02 assets flows and boundaries
+  - 03 threats and risk
+  - 04 mitigations and evidence
+  - 05 record review and maintenance
+
+**Usage**:
+```bash
+augx link workflows/threat-modeling
 ```
 
 ### Token Budget Workflow
@@ -2675,6 +2908,25 @@ augx link workflows/ui-design-review
 **Usage**:
 ```bash
 augx link workflows/visual-design
+```
+
+### Vulnerability Management Workflow
+- **Module**: `workflows/vulnerability-management`
+- **Version**: 1.0.0
+- **Character Count**: ~41,860
+- **Description**: Project-agnostic guidance for authorized vulnerability discovery, evidence-based triage, contextual prioritization, remediation, exceptions, verification, and reporting.
+- **Contents**:
+  - 00 index
+  - 01 scope authorization ownership
+  - 02 discovery intake
+  - 03 triage prioritize
+  - 04 remediate mitigate exceptions
+  - 05 verify close reassess
+  - 06 report improve
+
+**Usage**:
+```bash
+augx link workflows/vulnerability-management
 ```
 
 ## Examples
@@ -2826,10 +3078,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 155
+- **Total Modules**: 169
 - **Coding Standards**: 60
 - **Domain Rules**: 37
-- **Workflows**: 47
+- **Workflows**: 61
 - **Examples**: 8
 - **Workflow**: 3
-- **Total Character Count**: ~7,910,311
+- **Total Character Count**: ~8,482,851

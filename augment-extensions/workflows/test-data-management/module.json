@@ -1,0 +1,65 @@
+{
+  "name": "test-data-management",
+  "version": "1.0.0",
+  "displayName": "Test Data Management Workflow",
+  "description": "Project-agnostic guidance for selecting, generating, isolating, transforming, validating, and cleaning up test data under the consuming project's policies.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 31127,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/test-data-management.",
+      "Read README.md and the rules that apply to the data lifecycle.",
+      "Use the consuming project's data owners, policies, approved environments, and retention requirements.",
+      "Do not treat this module as approval to access or use data, or as evidence that cleanup occurred."
+    ]
+  },
+  "tags": [
+    "test data",
+    "test data management",
+    "synthetic data",
+    "synthetic fixtures",
+    "test fixtures",
+    "test data isolation",
+    "data anonymization",
+    "anonymization",
+    "pseudonymization",
+    "privacy",
+    "data cleanup",
+    "test data lifecycle"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/synthetic-fixture-lifecycle-record.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-authority-and-environment.md",
+    "rules/02-synthetic-fixtures.md",
+    "rules/03-approved-sources-and-transformation.md",
+    "rules/04-isolation-and-controlled-use.md",
+    "rules/05-validation-and-disclosure.md",
+    "rules/06-cleanup-and-recovery.md",
+    "rules/07-review-and-report.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/synthetic-fixture-lifecycle-record.md",
+    "rules/00-index.md",
+    "rules/01-authority-and-environment.md",
+    "rules/02-synthetic-fixtures.md",
+    "rules/03-approved-sources-and-transformation.md",
+    "rules/04-isolation-and-controlled-use.md",
+    "rules/05-validation-and-disclosure.md",
+    "rules/06-cleanup-and-recovery.md",
+    "rules/07-review-and-report.md"
+  ]
+}

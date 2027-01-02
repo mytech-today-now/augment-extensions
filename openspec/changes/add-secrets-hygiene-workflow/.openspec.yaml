@@ -1,0 +1,5 @@
+schema: spec-driven
+created: 2027-01-01
+goal: Guide teams through credential inventory, continuous detection, response,
+  rotation, removal, verification, and recurrence prevention without implying
+  executable controls.

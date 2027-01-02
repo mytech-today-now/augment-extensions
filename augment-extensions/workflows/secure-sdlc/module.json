@@ -1,0 +1,64 @@
+{
+  "name": "secure-sdlc",
+  "version": "1.0.0",
+  "displayName": "Secure SDLC Workflow",
+  "description": "Project-agnostic guidance for connecting risk-based security requirements, design, implementation, verification, release, and operational feedback.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "priority": "medium",
+    "category": "workflows",
+    "characterCount": 40913
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/secure-sdlc.",
+      "Read README.md and rules/00-index.md, then use the stages that fit the change.",
+      "Follow the consuming project's security, privacy, risk, release, and incident policies."
+    ]
+  },
+  "tags": [
+    "secure SDLC",
+    "software development lifecycle security",
+    "security requirements",
+    "security design",
+    "secure implementation",
+    "security testing",
+    "security release",
+    "operational feedback",
+    "risk-based security workflow",
+    "workflow"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/security-lifecycle-record-template.md",
+    "examples/synthetic-callback-lifecycle.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-requirements-and-planning.md",
+    "rules/02-design-and-risk-analysis.md",
+    "rules/03-implementation.md",
+    "rules/04-testing-and-verification.md",
+    "rules/05-release-and-deployment.md",
+    "rules/06-operations-and-feedback.md",
+    "rules/07-handoffs-and-risk-based-depth.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/security-lifecycle-record-template.md",
+    "examples/synthetic-callback-lifecycle.md",
+    "rules/00-index.md",
+    "rules/01-requirements-and-planning.md",
+    "rules/02-design-and-risk-analysis.md",
+    "rules/03-implementation.md",
+    "rules/04-testing-and-verification.md",
+    "rules/05-release-and-deployment.md",
+    "rules/06-operations-and-feedback.md",
+    "rules/07-handoffs-and-risk-based-depth.md"
+  ]
+}

@@ -705,7 +705,269 @@ The new prompt will be post-processed through the prompt template:
 The post-processed prompt will be written to the file:
 ""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-contract-testing.md""
 
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/e2e-orchestration`
+   Planning, stabilizing, and maintaining end-to-end test suites (including browser and API flows).
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
 
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-e2e-orchestration.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/performance-testing`  
+   Load, stress, and soak testing workflow with clear pass/fail criteria and regression detection.
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-performance-testing.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/security-testing`  
+   Integrating SAST, DAST, dependency scanning, and lightweight penetration testing into the regular delivery cycle.
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-performance-testing.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/accessibility-testing`  
+   Automated + manual accessibility testing process (WCAG) that agents must respect when touching UI.
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-accessibility-testing.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/visual-regression`  
+   Visual regression testing for UI components and pages, including baseline management and review.
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-visual-regression.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/test-data-management`  
+   Creating, isolating, anonymizing, and cleaning up test data safely across environments.
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-test-data-management.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/test-environment`  
+   Provisioning, resetting, and tearing down reliable test environments (including local AI/model dependencies).
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-test-environment.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/coverage-enforcement`  
+   Setting, measuring, and enforcing meaningful coverage thresholds (line, branch, mutation) without gaming the metrics.
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-coverage-enforcement.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/test-debt`  
+   Identifying, prioritizing, and systematically reducing test debt (missing tests, brittle tests, slow suites).
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-test-debt.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/threat-modeling`  
+   Structured threat modeling (assets, entry points, threats, mitigations) performed before major features or architecture changes.
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\threat-modeling.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/vulnerability-management`  
+   End-to-end process for discovering, triaging, prioritizing, remediating, and verifying vulnerabilities.
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\vulnerability-management.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/penetration-testing`  
+   Planning, scoping, executing, and remediating findings from internal or external penetration tests.
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-penetration-testing.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/security-architecture-review`  
+   Formal review of system and application architecture against security principles (least privilege, defense-in-depth, zero trust).
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-security-architecture-review.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/incident-response`  
+   Detection, containment, eradication, recovery, and post-incident review for security incidents (including AI-related ones).
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-incident-response.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/security-monitoring`  
+   Defining, implementing, and tuning security monitoring, alerting, and response playbooks.
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-security-monitoring.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/access-control-review`  
+   Periodic review of identities, roles, permissions, and privileged access across applications and infrastructure.
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-access-control-review.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/secrets-hygiene`**  
+   Continuous detection, rotation, and elimination of hardcoded or improperly stored secrets and credentials.
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-secrets-hygiene.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/supply-chain-security`  
+   Securing the software supply chain through SBOMs, provenance, signing, dependency scanning, and vendor risk assessment.
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-supply-chain-security.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/secure-sdlc`**  
+   Integrating security activities (requirements, design, implementation, testing, deployment) into every stage of the development lifecycle.
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-secure-sdlc.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/data-protection`  
+   Classifying data, applying appropriate encryption and access controls, and verifying protection of sensitive information.
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-data-protection.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/network-security`  
+   Designing, implementing, and reviewing network segmentation, firewall rules, and service-to-service communication controls.
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-network-security.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/cloud-security-posture`  
+   Continuous assessment and remediation of cloud configuration risks (misconfigurations, excessive permissions, public exposure).
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-cloud-security-posture.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/security-awareness`  
+   Ongoing security training, phishing simulations, and cultural reinforcement for developers and operators.
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-security-awareness.md""
+
+generate a 'new prompt' that refactors augx repo so that the module for ""`workflows/compliance-evidence`  
+   Collecting, organizing, and maintaining evidence of security controls for audits and regulatory requirements.
+"" 
+exists with all of the necessary files and accompanyment similar to the other modules.  
+Be sure it's correctly integrated into 'augx gui' as well.
+
+The new prompt will be post-processed through the prompt template:
+""https://raw.githubusercontent.com/mytech-today-now/prompt-refined/refs/heads/main/highest-quality-most-effective-prompt-possible.md"" when the 'new prompt' replaces:""prompt goes here."".  
+The post-processed prompt will be written to the file:
+""C:\GitHub\augx\augment-extensions\ai-prompts\workflows-compliance-evidence.md""
 
 
 
@@ -717,42 +979,117 @@ Unprocessed Prompts:
 
 
 
-
-
-
 Prototype to be processed Prompts:
 
 
-6. **
-7. **`workflows/e2e-orchestration`**  
-   Planning, stabilizing, and maintaining end-to-end test suites (including browser and API flows).
-
-8. **`workflows/performance-testing`**  
-   Load, stress, and soak testing workflow with clear pass/fail criteria and regression detection.
-
-9. **`workflows/security-testing`**  
-   Integrating SAST, DAST, dependency scanning, and lightweight penetration testing into the regular delivery cycle.
-
-10. **`workflows/accessibility-testing`**  
-   Automated + manual accessibility testing process (WCAG) that agents must respect when touching UI.
-
-11. **`workflows/visual-regression`**  
-   Visual regression testing for UI components and pages, including baseline management and review.
-
-12. **`workflows/test-data-management`**  
-   Creating, isolating, anonymizing, and cleaning up test data safely across environments.
-
-13. **`workflows/test-environment`**  
-   Provisioning, resetting, and tearing down reliable test environments (including local AI/model dependencies).
-
-14. **`workflows/coverage-enforcement`**  
-   Setting, measuring, and enforcing meaningful coverage thresholds (line, branch, mutation) without gaming the metrics.
-
-15. **`workflows/test-debt`**  
-   Identifying, prioritizing, and systematically reducing test debt (missing tests, brittle tests, slow suites).
+10. **
+11. **
+12. **
+13. **
+14. **
+15. **
 
 
 
+
+
+
+
+**15 product design–focused workflows**
+
+1. **`workflows/product-discovery`**  
+   Structured discovery process to identify real user problems, opportunities, and constraints before solution design begins.
+
+2. **`workflows/problem-framing`**  
+   Defining and refining the core problem statement, success metrics, and non-goals so design and engineering stay aligned.
+
+3. **`workflows/user-research`**  
+   Planning, conducting, synthesizing, and sharing user research (interviews, surveys, usability tests) that informs product decisions.
+
+4. **`workflows/persona-journey`**  
+   Creating and maintaining user personas and journey maps that guide feature prioritization and experience design.
+
+5. **`workflows/opportunity-solution-tree`**  
+   Mapping opportunities to possible solutions and experiments so the team explores options before locking into a design.
+
+6. **`workflows/prototype-testing`**  
+   Rapid prototyping and usability testing loop (paper → digital → high-fidelity) with clear learning goals and decision criteria.
+
+7. **`workflows/design-sprint`**  
+   Facilitated design sprint process adapted for AI-assisted teams (problem framing → sketch → decide → prototype → test).
+
+8. **`workflows/mvp-definition`**  
+   Defining the minimum viable product or experiment scope, success metrics, and explicit cut lines.
+
+9. **`workflows/feature-prioritization`**  
+   Transparent prioritization process (impact vs effort, risk, strategic fit) that both humans and agents can reference.
+
+10. **`workflows/product-requirements`**  
+   Writing clear, testable product requirements and acceptance criteria that design and engineering can implement against.
+
+11. **`workflows/experience-principles`**  
+   Establishing and applying product experience principles so design decisions stay consistent across features and teams.
+
+12. **`workflows/design-validation`**  
+   Validating design solutions against user needs, business goals, technical constraints, and accessibility requirements before build.
+
+13. **`workflows/launch-readiness`**  
+   Cross-functional checklist and go/no-go process covering product, design, engineering, support, and success metrics.
+
+14. **`workflows/post-launch-learning`**  
+   Structured post-launch review that captures what worked, what didn’t, and feeds insights back into the product roadmap.
+
+15. **`workflows/product-roadmap`**  
+   Maintaining a living roadmap that balances discovery, delivery, and technical health while remaining visible and adaptable.
+
+
+
+**WordPress-related workflows**
+
+1. **`workflows/wordpress-theme-creation`**  
+   End-to-end process for designing, scaffolding, developing, testing, and releasing a modern block-based or classic WordPress theme (style variations, templates, patterns, accessibility, performance).
+
+2. **`workflows/wordpress-plugin-creation`**  
+   Structured workflow for planning, scaffolding, developing, securing, testing, and releasing a WordPress plugin (including Gutenberg blocks, REST endpoints, settings pages, and internationalization).
+
+3. **`workflows/wordpress-block-development`**  
+   Focused process for creating custom Gutenberg blocks (edit/save, attributes, inspector controls, server-side rendering, and block patterns).
+
+4. **`workflows/wordpress-theme-json`**  
+   Authoring, validating, and evolving `theme.json` (settings, styles, custom templates, and style variations) in a maintainable way.
+
+5. **`workflows/wordpress-plugin-security`**  
+   Security-focused review and hardening process specific to WordPress plugins (nonces, capabilities, data sanitization/escaping, direct file access prevention).
+
+6. **`workflows/wordpress-performance`**  
+   Performance optimization workflow for themes and plugins (asset loading, critical CSS, image handling, database queries, and Core Web Vitals).
+
+7. **`workflows/wordpress-i18n`**  
+   Internationalization and localization workflow for themes and plugins (text domains, translation readiness, RTL support, and language pack preparation).
+
+8. **`workflows/wordpress-testing`**  
+   Testing strategy and process for WordPress themes and plugins (PHPUnit, Playwright/e2e, accessibility checks, and compatibility across WordPress versions).
+
+9. **`workflows/wordpress-release`**  
+   Release and distribution workflow (versioning, changelog, SVN/GitHub, WordPress.org submission, and update mechanisms).
+
+10. **`workflows/wordpress-child-theme`**  
+   Safe creation and maintenance of child themes that extend existing parent themes without breaking updates.
+
+11. **`workflows/wordpress-multisite`**  
+   Development and testing considerations specific to WordPress Multisite (network activation, site-specific options, and capability handling).
+
+12. **`workflows/wordpress-rest-api`**  
+   Designing, securing, and documenting custom REST API endpoints for themes or plugins.
+
+13. **`workflows/wordpress-hook-architecture`**  
+   Planning and reviewing action/filter usage so plugins and themes remain extensible and conflict-resistant.
+
+14. **`workflows/wordpress-compatibility`**  
+   Ensuring theme/plugin compatibility across WordPress core versions, PHP versions, and popular page builders or plugins.
+
+15. **`workflows/wordpress-maintenance`**  
+   Ongoing maintenance workflow (security updates, deprecation handling, support for new WordPress features, and technical debt reduction).
 
 
 

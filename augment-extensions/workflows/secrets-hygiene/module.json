@@ -1,0 +1,70 @@
+{
+  "name": "secrets-hygiene",
+  "version": "1.0.0",
+  "displayName": "Secrets Hygiene Workflow",
+  "description": "Project-agnostic guidance for inventorying and detecting exposed credentials, responding safely, revoking or rotating them, removing inappropriate copies, and verifying coverage.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 38942,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/secrets-hygiene.",
+      "Read the README and lifecycle rules that fit the current decision.",
+      "Use the consuming organization's authorized sources, incident process, credential owners, and approved storage and verification methods."
+    ]
+  },
+  "tags": [
+    "secrets hygiene",
+    "hardcoded credentials",
+    "hardcoded secrets",
+    "secret detection",
+    "secret scanning",
+    "credential exposure",
+    "credential rotation",
+    "secret rotation",
+    "secret revocation",
+    "secrets management",
+    "secret inventory",
+    "least privilege",
+    "short-lived credentials",
+    "workload identity",
+    "security workflow",
+    "workflow"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/credential-exposure-record-template.md",
+    "examples/synthetic-secret-lifecycle.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-scope-owners-inventory.md",
+    "rules/02-continuous-detection-prevention.md",
+    "rules/03-triage-exposure-response.md",
+    "rules/04-containment-revocation-rotation.md",
+    "rules/05-elimination-storage-history.md",
+    "rules/06-verification-recurrence.md",
+    "rules/07-records-and-reporting.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/credential-exposure-record-template.md",
+    "examples/synthetic-secret-lifecycle.md",
+    "rules/00-index.md",
+    "rules/01-scope-owners-inventory.md",
+    "rules/02-continuous-detection-prevention.md",
+    "rules/03-triage-exposure-response.md",
+    "rules/04-containment-revocation-rotation.md",
+    "rules/05-elimination-storage-history.md",
+    "rules/06-verification-recurrence.md",
+    "rules/07-records-and-reporting.md"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "name": "threat-modeling",
+  "version": "1.0.0",
+  "displayName": "Threat Modeling Workflow",
+  "description": "Project-agnostic pre-change workflow to scope system boundaries, map assets and flows, identify threats, assess uncertainty, and verify mitigations.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "priority": "medium",
+    "category": "workflows",
+    "characterCount": 29647
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/threat-modeling.",
+      "Read README.md and rules/00-index.md, then follow the stages that fit the proposed change.",
+      "Follow the consuming project's security, privacy, risk, and review policies."
+    ]
+  },
+  "tags": [
+    "threat modeling",
+    "threat model",
+    "threat-modeling workflow",
+    "pre-change security review",
+    "security architecture",
+    "assets and data flows",
+    "trust boundaries",
+    "risk assessment",
+    "security mitigations",
+    "workflow"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/synthetic-webhook-delivery.md",
+    "examples/threat-model-record-template.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-trigger-and-scope.md",
+    "rules/02-assets-flows-and-boundaries.md",
+    "rules/03-threats-and-risk.md",
+    "rules/04-mitigations-and-evidence.md",
+    "rules/05-record-review-and-maintenance.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/synthetic-webhook-delivery.md",
+    "examples/threat-model-record-template.md",
+    "rules/00-index.md",
+    "rules/01-trigger-and-scope.md",
+    "rules/02-assets-flows-and-boundaries.md",
+    "rules/03-threats-and-risk.md",
+    "rules/04-mitigations-and-evidence.md",
+    "rules/05-record-review-and-maintenance.md"
+  ]
+}

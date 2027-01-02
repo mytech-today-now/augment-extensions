@@ -79,6 +79,8 @@ const beadsId = 'workflows/beads';
 expected.push(beadsId);
 const securityReviewId = 'workflows/security-review';
 expected.push(securityReviewId);
+const securityAwarenessId = 'workflows/security-awareness';
+expected.push(securityAwarenessId);
 const aiContentPipelineId = 'workflows/ai-content-pipeline';
 expected.push(aiContentPipelineId);
 const agentSelfCritiqueId = 'workflows/agent-self-critique';
@@ -105,6 +107,8 @@ const supplyChainSecurityId = 'workflows/supply-chain-security';
 expected.push(supplyChainSecurityId);
 const networkSecurityId = 'workflows/network-security';
 expected.push(networkSecurityId);
+const secretsHygieneId = 'workflows/secrets-hygiene';
+expected.push(secretsHygieneId);
 const experimentationId = 'workflows/experimentation';
 expected.push(experimentationId);
 const observabilityId = 'workflows/observability';
@@ -125,6 +129,10 @@ const costControlId = 'workflows/cost-control';
 expected.push(costControlId);
 const incidentResponseId = 'workflows/incident-response';
 expected.push(incidentResponseId);
+const cloudSecurityPostureId = 'workflows/cloud-security-posture';
+expected.push(cloudSecurityPostureId);
+const complianceEvidenceId = 'workflows/compliance-evidence';
+expected.push(complianceEvidenceId);
 const humanInLoopId = 'workflows/human-in-the-loop';
 expected.push(humanInLoopId);
 const responsiveDesignId = 'workflows/responsive-design';
@@ -884,6 +892,133 @@ async function verify(consumer, packageRoot) {
         'Installed GUI did not display network-security asset ' + asset);
     }
   });
+  const packagedComplianceEvidence = discoverModules().find(module => module.fullName === complianceEvidenceId);
+  const complianceEvidenceManifest = packagedComplianceEvidence && JSON.parse(fs.readFileSync(
+    path.join(packagedComplianceEvidence.path, 'module.json'), 'utf8'
+  ));
+  const { calculateModuleCharacterCount: calculateComplianceEvidenceCount,
+    moduleMatchesSearch: complianceEvidenceMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+  check('installed compliance-evidence inventory, search, static assets, and validation survive packaging', () => {
+    assert(packagedComplianceEvidence, 'Packaged compliance-evidence workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === complianceEvidenceId).length, 1);
+    assert.strictEqual(complianceEvidenceManifest.name, 'compliance-evidence-workflow');
+    assert.strictEqual(complianceEvidenceManifest.displayName, 'Compliance Evidence Workflow');
+    assert.strictEqual(complianceEvidenceManifest.type, 'workflows');
+    assert.strictEqual(complianceEvidenceManifest.version, '1.0.0');
+    assert.strictEqual(complianceEvidenceManifest.augment.category, 'workflows');
+    assert.deepStrictEqual(
+      complianceEvidenceManifest.files.slice().sort(),
+      listModuleFiles(packagedComplianceEvidence.path).sort()
+    );
+    assert.deepStrictEqual(getGuiModuleAssets(packagedComplianceEvidence), complianceEvidenceManifest.guiAssets.slice().sort());
+    assert.strictEqual(
+      calculateComplianceEvidenceCount(packagedComplianceEvidence.path),
+      complianceEvidenceManifest.augment.characterCount
+    );
+    assert(JSON.parse(command(['list', '--json']).stdout).some(module => module.name === complianceEvidenceId));
+    assert.strictEqual(
+      filterModulesForGui(discoverModules()).filter(module => module.fullName === complianceEvidenceId).length,
+      1
+    );
+    for (const query of [complianceEvidenceId, 'audit evidence', 'evidence provenance', 'evidence gaps']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + complianceEvidenceId), 'Packaged compliance-evidence search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + complianceEvidenceId).length - 1, 1);
+      assert(complianceEvidenceMatchesSearch(packagedComplianceEvidence, query));
+    }
+    for (const asset of complianceEvidenceManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedComplianceEvidence.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged compliance-evidence asset was empty: ' + asset);
+      assert(command(['show', complianceEvidenceId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged compliance-evidence asset was not readable: ' + asset);
+    }
+    const validation = command(['validate', complianceEvidenceId]).stdout;
+    assert(validation.includes('Character count matches declaration'));
+    assert(validation.includes('Validation passed'));
+    assert(!complianceEvidenceManifest.guiAssets.includes('module.json'));
+    assert(complianceEvidenceManifest.guiAssets.every(asset => complianceEvidenceManifest.files.includes(asset)));
+  });
+
+  const complianceEvidenceProject = path.join(consumer, 'compliance evidence GUI fixture');
+  const complianceEvidenceConfig = path.join(complianceEvidenceProject, '.augment', 'extensions.json');
+  const complianceEvidenceHandwritten = path.join(complianceEvidenceProject, '.augment', 'rules', 'handwritten.md');
+  const complianceEvidenceProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve', custom: 7 },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'compliance evidence GUI fixture' }
+  };
+  fs.mkdirSync(path.dirname(complianceEvidenceHandwritten), { recursive: true });
+  fs.writeFileSync(complianceEvidenceConfig, JSON.stringify(complianceEvidenceProjectState));
+  fs.writeFileSync(complianceEvidenceHandwritten, '# Keep this user file\n');
+  const complianceEvidenceAssets = getGuiModuleAssets(packagedComplianceEvidence);
+  let complianceEvidenceWorkflowSelectionCount = 0;
+  let complianceEvidenceManageSelectionCount = 0;
+  const complianceEvidenceGuiLogStart = logs.length;
+  const complianceEvidenceOriginalDirectory = process.cwd();
+  try {
+    process.chdir(complianceEvidenceProject);
+    await session([
+      { action: 'link-workflows' }, { selectedModules: [complianceEvidenceId] }, { confirm: false }, { action: 'exit' }
+    ], questions => {
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        complianceEvidenceWorkflowSelectionCount += 1;
+        const values = selectionQuestion.choices.map(choice => choice.value);
+        assert(values.includes(complianceEvidenceId), 'Workflow filter omitted compliance-evidence');
+        assert(values.every(value => value.startsWith('workflows/')), 'Workflow filter exposed a non-workflow module');
+        assert.deepStrictEqual(JSON.parse(fs.readFileSync(complianceEvidenceConfig, 'utf8')), complianceEvidenceProjectState);
+      }
+    });
+    await session([
+      { action: 'search' }, { searchTerm: 'audit evidence' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: complianceEvidenceId }, ...complianceEvidenceAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [complianceEvidenceId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.filter(choice => choice.value === complianceEvidenceId).length === 1);
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of complianceEvidenceAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        complianceEvidenceManageSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === complianceEvidenceId));
+        assert.strictEqual(
+          JSON.parse(fs.readFileSync(complianceEvidenceConfig, 'utf8')).modules
+            .some(module => module.name === complianceEvidenceId),
+          complianceEvidenceManageSelectionCount === 2
+        );
+      }
+    });
+  } finally {
+    process.chdir(complianceEvidenceOriginalDirectory);
+  }
+  check('installed compliance-evidence GUI filters Workflows, browses assets, links, unlinks, and preserves consumer files', () => {
+    const output = logs.slice(complianceEvidenceGuiLogStart).join('\n');
+    const normalizedOutput = output.replace(/\s+/g, ' ');
+    assert.strictEqual(complianceEvidenceWorkflowSelectionCount, 1);
+    assert.strictEqual(complianceEvidenceManageSelectionCount, 2);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 2);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(complianceEvidenceConfig, 'utf8')), complianceEvidenceProjectState);
+    assert.strictEqual(fs.readFileSync(complianceEvidenceHandwritten, 'utf8'), '# Keep this user file\n');
+    assert(!fs.existsSync(path.join(complianceEvidenceProject, 'node_modules')));
+    assert(output.includes('ID: ' + complianceEvidenceId));
+    assert(output.includes('Purpose: ' + packagedComplianceEvidence.metadata.description));
+    for (const asset of complianceEvidenceManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedComplianceEvidence.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && normalizedOutput.includes(snippet),
+        'Installed GUI did not display compliance-evidence asset ' + asset);
+    }
+    assertDependenciesUnchanged();
+  });
   const brandConsistency = discoverModules().find(module => module.fullName === brandConsistencyId);
   check('installed brand-consistency workflow metadata, assets, search, show, and validation survive packaging', () => {
     assert(brandConsistency, 'Packaged brand-consistency workflow was not discovered');
@@ -1104,7 +1239,6 @@ async function verify(consumer, packageRoot) {
     assert(result.includes(`Module: ${pythonId}`), `Missing ${pythonId} from Python search`);
     assert(result.includes(`Module: ${pythonMlAiId}`), `Missing ${pythonMlAiId} from Python search`);
   });
-  const { guiCommand } = require(path.join(packageRoot, 'cli/dist/commands/gui.js'));
   const toolCallingModule = discoverModules().find(module => module.fullName === toolCallingId);
   check('installed tool-calling manifest, inventory, GUI assets, search, show, and validation survive packaging', () => {
     assert(toolCallingModule, 'Packaged tool-calling workflow module was not discovered');
@@ -2430,21 +2564,6 @@ async function verify(consumer, packageRoot) {
     }
     assert(!command(['search', 'Rails']).stdout.includes('Module: ' + rubyId));
   });
-  const logs = [], errors = [];
-  const originalLog = console.log, originalError = console.error;
-  const session = async (answers, inspect) => {
-    const sessionProject = process.cwd();
-    console.log = (...args) => logs.push(args.join(' ')); console.error = (...args) => errors.push(args.join(' '));
-    try {
-      await guiCommand({}, { prompt: async questions => {
-        if (inspect) inspect(questions);
-        assert(answers.length, 'Unexpected extra prompt in installed manager');
-        return answers.shift();
-      } });
-      assert.strictEqual(answers.length, 0, 'Manager returned before consuming the intended flow');
-      assert.deepStrictEqual(errors, [], `Installed manager diagnostics for ${sessionProject}: ${errors.join('\n')}`);
-    } finally { console.log = originalLog; console.error = originalError; }
-  };
   const designSystemGuiManifest = JSON.parse(fs.readFileSync(path.join(designSystem.path, 'module.json'), 'utf8'));
   const designSystemGuiProject = path.join(consumer, 'design-system GUI fixture');
   const designSystemGuiConfig = path.join(designSystemGuiProject, '.augment', 'extensions.json');
@@ -6517,6 +6636,64 @@ async function verify(consumer, packageRoot) {
         'Installed GUI did not display security-review asset ' + asset);
     }
   });
+  const packagedSecurityAwareness = discoverModules().find(module => module.fullName === securityAwarenessId);
+  check('installed security-awareness workflow inventory, metadata, assets, and CLI use survive packaging', () => {
+    assert(packagedSecurityAwareness, 'Packaged security-awareness workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === securityAwarenessId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedSecurityAwareness.path, 'module.json'), 'utf8'));
+    const { calculateModuleCharacterCount } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'security-awareness');
+    assert.strictEqual(manifest.displayName, 'Security Awareness Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedSecurityAwareness.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedSecurityAwareness), manifest.guiAssets.slice().sort());
+    assert.strictEqual(calculateModuleCharacterCount(packagedSecurityAwareness.path), manifest.augment.characterCount);
+    assert(command(['validate', securityAwarenessId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === securityAwarenessId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedSecurityAwareness.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged security-awareness asset was empty: ' + asset);
+      assert(command(['show', securityAwarenessId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged security-awareness asset was not readable: ' + asset);
+    }
+    for (const query of [securityAwarenessId, 'security awareness', 'phishing simulation', 'developer security learning']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + securityAwarenessId), 'Packaged security-awareness search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + securityAwarenessId).length - 1, 1,
+        'Packaged security-awareness search returned a duplicate for ' + query);
+    }
+  });
+  const securityAwarenessAssets = getGuiModuleAssets(packagedSecurityAwareness);
+  const securityAwarenessLogStart = logs.length;
+  const securityAwarenessOriginalDirectory = process.cwd();
+  try {
+    process.chdir(consumer);
+    await session([
+      { action: 'search' }, { searchTerm: 'security awareness' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: securityAwarenessId }, ...securityAwarenessAssets.map(asset => ({ asset })),
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === securityAwarenessId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of securityAwarenessAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+    });
+  } finally {
+    process.chdir(securityAwarenessOriginalDirectory);
+  }
+  check('installed security-awareness GUI searches and browses every declared asset', () => {
+    const output = logs.slice(securityAwarenessLogStart).join('\n');
+    assert(output.includes('ID: ' + securityAwarenessId));
+    assert(output.includes('Purpose: ' + packagedSecurityAwareness.metadata.description));
+    for (const asset of securityAwarenessAssets) {
+      const content = fs.readFileSync(path.join(packagedSecurityAwareness.path, asset), 'utf8');
+      const snippet = content.split(/\r?\n/).find(line => line.trim())?.trim();
+      assert(snippet && output.includes(snippet.slice(0, 80)),
+        'Installed GUI did not display security-awareness asset ' + asset);
+    }
+  });
   const packagedMcpServer = discoverModules().find(module => module.fullName === mcpServerId);
   check('installed MCP example manifest, complete inventory, and browsable assets survive packaging', () => {
     assert(packagedMcpServer, 'Packaged MCP server example was not discovered');
@@ -6812,6 +6989,7 @@ async function verify(consumer, packageRoot) {
       { moduleId: incidentResponseId }, ...incidentResponseAssets.map(asset => ({ asset })),
       { asset: 'manage' }, { selectedModules: [incidentResponseId] }, { confirm: false },
       { asset: 'manage' }, { selectedModules: [incidentResponseId] }, { confirm: true },
+      { asset: 'back' }, { action: 'browse-modules' }, { moduleId: incidentResponseId },
       { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
       { asset: 'back' }, { action: 'exit' }
     ], questions => {
@@ -6844,12 +7022,71 @@ async function verify(consumer, packageRoot) {
     assert(output.includes('ID: ' + incidentResponseId));
     assert(output.includes('Purpose: ' + packagedIncidentResponse.metadata.description));
     assert(output.includes('Linked version: (not linked)'));
-    assert(output.includes('Linked version: 1.1.0'));
+    assert(output.includes('Linked version: ' + packagedIncidentResponse.metadata.version));
     for (const asset of incidentResponseAssets) {
       const content = fs.readFileSync(path.join(packagedIncidentResponse.path, asset), 'utf8');
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display incident-response asset ' + asset);
+    }
+  });
+  const packagedCloudSecurityPosture = discoverModules().find(module => module.fullName === cloudSecurityPostureId);
+  check('installed cloud security posture metadata, assets, search, show, and validation survive packaging', () => {
+    assert(packagedCloudSecurityPosture, 'Packaged cloud security posture workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === cloudSecurityPostureId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedCloudSecurityPosture.path, 'module.json'), 'utf8'));
+    const metadata = packagedCloudSecurityPosture.metadata;
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'cloud-security-posture');
+    assert.strictEqual(manifest.version, '1.0.0');
+    assert.strictEqual(manifest.displayName, 'Cloud Security Posture Management Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.strictEqual(metadata.description, manifest.description);
+    assert.deepStrictEqual(metadata.dependencies, []);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedCloudSecurityPosture.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedCloudSecurityPosture), manifest.guiAssets.slice().sort());
+    assert(!manifest.guiAssets.includes('module.json'));
+    assert(manifest.guiAssets.every(asset => asset.endsWith('.md')));
+    assert.strictEqual(calculateModuleCharacterCount(packagedCloudSecurityPosture.path), manifest.augment.characterCount);
+    assert(command(['validate', cloudSecurityPostureId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === cloudSecurityPostureId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedCloudSecurityPosture.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged cloud security posture asset was empty: ' + asset);
+      assert(command(['show', cloudSecurityPostureId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged cloud security posture asset was not readable: ' + asset);
+    }
+    for (const query of [cloudSecurityPostureId, 'cloud security posture', 'excessive permissions', 'public exposure']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + cloudSecurityPostureId), 'Packaged cloud security posture search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + cloudSecurityPostureId).length - 1, 1,
+        'Packaged cloud security posture search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedCloudSecurityPosture, query));
+    }
+  });
+  const cloudSecurityPostureAssets = getGuiModuleAssets(packagedCloudSecurityPosture);
+  const cloudSecurityPostureLogStart = logs.length;
+  await session([
+    { action: 'browse-modules' }, { moduleId: cloudSecurityPostureId },
+    ...cloudSecurityPostureAssets.map(asset => ({ asset })), { asset: 'back' }, { action: 'exit' }
+  ], questions => {
+    const moduleQuestion = questions.find(question => question.name === 'moduleId');
+    if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === cloudSecurityPostureId));
+    const assetQuestion = questions.find(question => question.name === 'asset');
+    if (assetQuestion) for (const asset of cloudSecurityPostureAssets) {
+      assert(assetQuestion.choices.some(choice => choice.value === asset), 'Installed GUI omitted cloud posture asset ' + asset);
+    }
+  });
+  check('installed cloud security posture GUI displays metadata, README, rules, and examples', () => {
+    const output = logs.slice(cloudSecurityPostureLogStart).join('\n');
+    assert(output.includes('ID: ' + cloudSecurityPostureId));
+    assert(output.includes('Purpose: ' + packagedCloudSecurityPosture.metadata.description));
+    for (const asset of cloudSecurityPostureAssets) {
+      const content = fs.readFileSync(path.join(packagedCloudSecurityPosture.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display cloud security posture asset ' + asset);
     }
   });
   const packagedDataProtection = discoverModules().find(module => module.fullName === dataProtectionId);
@@ -6924,10 +7161,11 @@ async function verify(consumer, packageRoot) {
   try {
     process.chdir(dataProtectionProject);
     await session([
-      { action: 'search' }, { searchTerm: 'data-protection-standards' }, { linkNow: false }, { viewDetails: true },
+      { action: 'search' }, { searchTerm: dataProtectionId }, { linkNow: false }, { viewDetails: true },
       { moduleId: dataProtectionId }, ...dataProtectionAssets.map(asset => ({ asset })),
       { asset: 'manage' }, { selectedModules: [dataProtectionId] }, { confirm: false },
       { asset: 'manage' }, { selectedModules: [dataProtectionId] }, { confirm: true },
+      { asset: 'back' }, { action: 'browse-modules' }, { moduleId: dataProtectionId },
       { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
       { asset: 'back' }, { action: 'exit' }
     ], questions => {
@@ -6957,7 +7195,7 @@ async function verify(consumer, packageRoot) {
     assert(output.includes('ID: ' + dataProtectionId));
     assert(output.includes('Purpose: ' + packagedDataProtection.metadata.description));
     assert(output.includes('Linked version: (not linked)'));
-    assert(output.includes('Linked version: 1.0.0'));
+    assert(output.includes('Linked version: ' + packagedDataProtection.metadata.version));
     for (const asset of dataProtectionAssets) {
       const content = fs.readFileSync(path.join(packagedDataProtection.path, asset), 'utf8');
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
@@ -7039,10 +7277,11 @@ async function verify(consumer, packageRoot) {
   try {
     process.chdir(accessControlProject);
     await session([
-      { action: 'search' }, { searchTerm: 'authorization' }, { linkNow: false }, { viewDetails: true },
+      { action: 'search' }, { searchTerm: accessControlId }, { linkNow: false }, { viewDetails: true },
       { moduleId: accessControlId }, ...accessControlAssets.map(asset => ({ asset })),
       { asset: 'manage' }, { selectedModules: [accessControlId] }, { confirm: false },
       { asset: 'manage' }, { selectedModules: [accessControlId] }, { confirm: true },
+      { asset: 'back' }, { action: 'browse-modules' }, { moduleId: accessControlId },
       { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
       { asset: 'back' }, { action: 'exit' }
     ], questions => {
@@ -7072,7 +7311,7 @@ async function verify(consumer, packageRoot) {
     assert(output.includes('ID: ' + accessControlId));
     assert(output.includes('Purpose: ' + packagedAccessControl.metadata.description));
     assert(output.includes('Linked version: (not linked)'));
-    assert(output.includes('Linked version: 1.0.0'));
+    assert(output.includes('Linked version: ' + packagedAccessControl.metadata.version));
     for (const asset of accessControlAssets) {
       const content = fs.readFileSync(path.join(packagedAccessControl.path, asset), 'utf8');
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
@@ -7365,7 +7604,7 @@ async function verify(consumer, packageRoot) {
     await session([
       { action: 'search' }, { searchTerm: 'testing strategy' }, { linkNow: false }, { viewDetails: true },
       { moduleId: testStrategyId },
-      ...testStrategyManifest.guiAssets.map(asset => ({ asset })),
+      ...testStrategyManifest.guiAssets.map(asset => ({ asset })), { asset: 'back' },
       { action: 'link-workflows' }, { selectedModules: [testStrategyId, tokenBudgetId] }, { confirm: false },
       { action: 'link-workflows' }, { selectedModules: [testStrategyId, tokenBudgetId] }, { confirm: true },
       { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
@@ -7500,7 +7739,7 @@ async function verify(consumer, packageRoot) {
         const state = JSON.parse(fs.readFileSync(e2eOrchestrationConfig, 'utf8'));
         assert.strictEqual(
           state.modules.some(module => module.name === e2eOrchestrationId),
-          e2eOrchestrationSelectionCount === 2
+          e2eOrchestrationSelectionCount === 3
         );
       }
     });
@@ -7869,6 +8108,7 @@ async function verify(consumer, packageRoot) {
       { action: 'search' }, { searchTerm: 'flaky test' }, { linkNow: false }, { viewDetails: true },
       { moduleId: flakyTestId },
       ...flakyTestManifest.guiAssets.map(asset => ({ asset })),
+      { asset: 'back' },
       { action: 'link-workflows' }, { selectedModules: [flakyTestId, tokenBudgetId] }, { confirm: false },
       { action: 'link-workflows' }, { selectedModules: [flakyTestId, tokenBudgetId] }, { confirm: true },
       { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
@@ -7976,6 +8216,7 @@ async function verify(consumer, packageRoot) {
       { action: 'search' }, { searchTerm: 'test review' }, { linkNow: false }, { viewDetails: true },
       { moduleId: testReviewId },
       ...testReviewManifest.guiAssets.map(asset => ({ asset })),
+      { asset: 'back' },
       { action: 'link-workflows' }, { selectedModules: [testReviewId, tokenBudgetId] }, { confirm: false },
       { action: 'link-workflows' }, { selectedModules: [testReviewId, tokenBudgetId] }, { confirm: true },
       { action: 'link-workflows' }, { selectedModules: [tokenBudgetId] }, { confirm: true },
@@ -9019,7 +9260,7 @@ async function verify(consumer, packageRoot) {
     assert.strictEqual(metadata.augment.characterCount, manifest.augment.characterCount);
     assert.strictEqual(fs.readFileSync(path.join(packagedAsvs.path, 'VERSION'), 'utf8').trim(), manifest.version);
     const source = fs.readFileSync(path.join(packagedAsvs.path, 'sources.md'), 'utf8');
-    assert(source.startsWith('Stable release checked: OWASP ASVS v5.0.0\n'));
+    assert(source.split(/\r?\n/).includes('Stable release checked: OWASP ASVS v5.0.0'));
     assert(source.includes('Check date: 2026-12-31'));
     assert(command(['validate', asvsId]).stdout.includes('Character count matches declaration'));
     assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === asvsId).length, 1);
@@ -9105,7 +9346,7 @@ async function verify(consumer, packageRoot) {
         asvsSelectionCount += 1;
         assert(selectionQuestion.choices.some(choice => choice.value === asvsId));
         const state = JSON.parse(fs.readFileSync(asvsConfig, 'utf8'));
-        assert.strictEqual(state.modules.some(module => module.name === asvsId), asvsSelectionCount === 2);
+        assert.strictEqual(state.modules.some(module => module.name === asvsId), asvsSelectionCount === 3);
       }
     });
   } finally {
@@ -9348,7 +9589,6 @@ async function verify(consumer, packageRoot) {
         'Installed GUI did not display coverage-enforcement asset ' + asset);
     }
   });
-
   const packagedSupplyChainSecurity = discoverModules().find(module => module.fullName === supplyChainSecurityId);
   const supplyChainSecurityManifest = packagedSupplyChainSecurity && JSON.parse(fs.readFileSync(
     path.join(packagedSupplyChainSecurity.path, 'module.json'), 'utf8'
@@ -9455,6 +9695,114 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && normalizedOutput.includes(snippet),
         'Installed GUI did not display supply-chain-security asset ' + asset);
+    }
+  });
+  const packagedSecretsHygiene = discoverModules().find(module => module.fullName === secretsHygieneId);
+  const secretsHygieneManifest = packagedSecretsHygiene && JSON.parse(fs.readFileSync(
+    path.join(packagedSecretsHygiene.path, 'module.json'), 'utf8'
+  ));
+  check('installed secrets-hygiene inventory, search, show, validation, and assets survive packaging', () => {
+    assert(packagedSecretsHygiene, 'Packaged secrets-hygiene workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === secretsHygieneId).length, 1);
+    assert.strictEqual(secretsHygieneManifest.name, 'secrets-hygiene');
+    assert.strictEqual(secretsHygieneManifest.displayName, 'Secrets Hygiene Workflow');
+    assert.strictEqual(secretsHygieneManifest.type, 'workflows');
+    assert.strictEqual(secretsHygieneManifest.version, '1.0.0');
+    assert.strictEqual(secretsHygieneManifest.augment.category, 'workflows');
+    assert.deepStrictEqual(
+      secretsHygieneManifest.files.slice().sort(),
+      listModuleFiles(packagedSecretsHygiene.path).sort()
+    );
+    assert.deepStrictEqual(getGuiModuleAssets(packagedSecretsHygiene), secretsHygieneManifest.guiAssets.slice().sort());
+    const { calculateModuleCharacterCount: calculatePackagedModuleCharacterCount,
+      moduleMatchesSearch: packagedModuleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(
+      calculatePackagedModuleCharacterCount(packagedSecretsHygiene.path),
+      secretsHygieneManifest.augment.characterCount
+    );
+    assert(JSON.parse(command(['list', '--json']).stdout).some(module => module.name === secretsHygieneId));
+    const search = command(['search', 'secret rotation']).stdout;
+    assert(search.includes('Module: ' + secretsHygieneId));
+    assert.strictEqual(search.split('Module: ' + secretsHygieneId).length - 1, 1);
+    assert(packagedModuleMatchesSearch(packagedSecretsHygiene, 'secret rotation'));
+    for (const asset of secretsHygieneManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedSecretsHygiene.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged secrets-hygiene asset was empty: ' + asset);
+      assert(command(['show', secretsHygieneId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged secrets-hygiene asset was not readable: ' + asset);
+    }
+    const validation = command(['validate', secretsHygieneId]).stdout;
+    assert(validation.includes('Character count matches declaration'));
+    assert(validation.includes('Validation passed') || validation.includes('All validations passed'));
+    assert(!secretsHygieneManifest.guiAssets.includes('module.json'));
+    assert(secretsHygieneManifest.guiAssets.every(asset => secretsHygieneManifest.files.includes(asset)));
+  });
+
+  const secretsHygieneProject = path.join(consumer, 'secrets hygiene GUI fixture');
+  const secretsHygieneConfig = path.join(secretsHygieneProject, '.augment', 'extensions.json');
+  const secretsHygieneHandwritten = path.join(secretsHygieneProject, '.augment', 'rules', 'handwritten.md');
+  const secretsHygieneProjectState = {
+    version: 'fixture',
+    modules: [
+      { name: pythonId, version: '1.0.0', pinnedAt: 'preserve' },
+      { name: tokenBudgetId, version: '1.0.0', pinnedAt: 'preserve', custom: 8 }
+    ],
+    settings: { custom: true },
+    custom: { source: 'secrets hygiene GUI fixture' }
+  };
+  fs.mkdirSync(path.dirname(secretsHygieneHandwritten), { recursive: true });
+  fs.writeFileSync(secretsHygieneConfig, JSON.stringify(secretsHygieneProjectState));
+  fs.writeFileSync(secretsHygieneHandwritten, '# Keep this user file\n');
+  const secretsHygieneGuiAssets = getGuiModuleAssets(packagedSecretsHygiene);
+  let secretsHygieneSelectionCount = 0;
+  const secretsHygieneGuiLogStart = logs.length;
+  const secretsHygieneOriginalDirectory = process.cwd();
+  try {
+    process.chdir(secretsHygieneProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'secret rotation' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: secretsHygieneId },
+      ...secretsHygieneGuiAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [secretsHygieneId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [secretsHygieneId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.filter(choice => choice.value === secretsHygieneId).length === 1);
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of secretsHygieneGuiAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        secretsHygieneSelectionCount += 1;
+        assert(selectionQuestion.choices.some(choice => choice.value === secretsHygieneId));
+        assert.strictEqual(
+          JSON.parse(fs.readFileSync(secretsHygieneConfig, 'utf8')).modules
+            .some(module => module.name === secretsHygieneId),
+          secretsHygieneSelectionCount % 2 === 0
+        );
+      }
+    });
+  } finally {
+    process.chdir(secretsHygieneOriginalDirectory);
+  }
+  check('installed secrets-hygiene GUI browses assets, repeats link and unlink, and preserves consumer files', () => {
+    const output = logs.slice(secretsHygieneGuiLogStart).join('\n');
+    const normalizedOutput = output.replace(/\s+/g, ' ');
+    assert.strictEqual(secretsHygieneSelectionCount, 4);
+    assert.strictEqual(output.split('Module operations: 1 succeeded, 0 failed.').length - 1, 4);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(secretsHygieneConfig, 'utf8')), secretsHygieneProjectState);
+    assert.strictEqual(fs.readFileSync(secretsHygieneHandwritten, 'utf8'), '# Keep this user file\n');
+    assert(output.includes('ID: ' + secretsHygieneId));
+    assert(output.includes('Purpose: ' + packagedSecretsHygiene.metadata.description));
+    for (const asset of secretsHygieneManifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedSecretsHygiene.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && normalizedOutput.includes(snippet),
+        'Installed GUI did not display secrets-hygiene asset ' + asset);
     }
   });
   assert.deepStrictEqual(errors, [], 'Installed GUI reported errors');

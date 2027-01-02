@@ -1,0 +1,64 @@
+{
+  "name": "security-awareness",
+  "version": "1.0.0",
+  "displayName": "Security Awareness Workflow",
+  "description": "Project-agnostic guidance for ongoing security learning, safe phishing simulation planning, suspicious-activity reporting, and habit reinforcement for developers and operators.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "priority": "medium",
+    "category": "workflows",
+    "characterCount": 35816
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/security-awareness.",
+      "Read README.md and rules/00-index.md, then follow the stages that fit the learning objective.",
+      "Follow the consuming organization's security, privacy, accessibility, employment, and records policies."
+    ]
+  },
+  "tags": [
+    "security awareness",
+    "security awareness workflow",
+    "security training",
+    "phishing simulation planning",
+    "developer security learning",
+    "operator security learning",
+    "report suspicious activity",
+    "security culture",
+    "human factors",
+    "workflow"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/awareness-activity-plan-template.md",
+    "examples/synthetic-no-send-discussion.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-purpose-ownership-scope.md",
+    "rules/02-audience-and-learning-design.md",
+    "rules/03-simulation-planning.md",
+    "rules/04-safe-exercise-operation.md",
+    "rules/05-privacy-fairness-and-trust.md",
+    "rules/06-reporting-and-reinforcement.md",
+    "rules/07-measurement-and-improvement.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/awareness-activity-plan-template.md",
+    "examples/synthetic-no-send-discussion.md",
+    "rules/00-index.md",
+    "rules/01-purpose-ownership-scope.md",
+    "rules/02-audience-and-learning-design.md",
+    "rules/03-simulation-planning.md",
+    "rules/04-safe-exercise-operation.md",
+    "rules/05-privacy-fairness-and-trust.md",
+    "rules/06-reporting-and-reinforcement.md",
+    "rules/07-measurement-and-improvement.md"
+  ]
+}

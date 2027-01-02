@@ -1,0 +1,68 @@
+{
+  "name": "compliance-evidence-workflow",
+  "version": "1.0.0",
+  "displayName": "Compliance Evidence Workflow",
+  "description": "Project-agnostic static guidance for planning, collecting, reviewing, protecting, and reporting security-control evidence with explicit scope, provenance, uncertainty, and follow-up.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 39527,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static workflow with augx link workflows/compliance-evidence.",
+      "Read rules/00-index.md and the lifecycle rules that apply to the assessment.",
+      "Use the consuming organization's approved criteria, authority, evidence systems, and records process."
+    ]
+  },
+  "tags": [
+    "compliance evidence",
+    "compliance-evidence-workflow",
+    "audit evidence",
+    "evidence lifecycle",
+    "security controls",
+    "control assessment",
+    "evidence planning",
+    "evidence provenance",
+    "evidence quality",
+    "evidence handling",
+    "audit readiness",
+    "regulatory assessment",
+    "evidence gaps",
+    "workflow"
+  ],
+  "files": [
+    "examples/README.md",
+    "examples/evidence-plan-template.md",
+    "examples/synthetic-evidence-review.md",
+    "module.json",
+    "README.md",
+    "rules/00-index.md",
+    "rules/01-scope-and-authority.md",
+    "rules/02-plan-and-select-evidence.md",
+    "rules/03-collect-and-record-provenance.md",
+    "rules/04-review-quality-and-freshness.md",
+    "rules/05-classify-protect-and-retain.md",
+    "rules/06-gaps-exceptions-and-reassessment.md",
+    "rules/07-audit-requests-and-handoff.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/evidence-plan-template.md",
+    "examples/synthetic-evidence-review.md",
+    "rules/00-index.md",
+    "rules/01-scope-and-authority.md",
+    "rules/02-plan-and-select-evidence.md",
+    "rules/03-collect-and-record-provenance.md",
+    "rules/04-review-quality-and-freshness.md",
+    "rules/05-classify-protect-and-retain.md",
+    "rules/06-gaps-exceptions-and-reassessment.md",
+    "rules/07-audit-requests-and-handoff.md"
+  ]
+}

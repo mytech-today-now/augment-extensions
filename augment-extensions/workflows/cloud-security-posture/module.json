@@ -1,0 +1,63 @@
+{
+  "name": "cloud-security-posture",
+  "version": "1.0.0",
+  "displayName": "Cloud Security Posture Management Workflow",
+  "description": "Project-agnostic guidance for continuously assessing cloud configuration risks and routing evidence-backed remediation through approval, verification, and drift review.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 41985,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/cloud-security-posture.",
+      "Read README.md and the rules that match the assessment or finding lifecycle.",
+      "Use the consuming project's authorization, security, privacy, change, and records policies."
+    ]
+  },
+  "tags": [
+    "cloud security posture",
+    "cloud-security-posture",
+    "CSPM",
+    "cloud configuration",
+    "misconfiguration",
+    "least privilege",
+    "excessive permissions",
+    "public exposure",
+    "policy as code",
+    "risk remediation",
+    "workflow"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/cloud-posture-finding-template.md",
+    "examples/synthetic-cloud-posture-lifecycle.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-scope-and-authorization.md",
+    "rules/02-policy-and-evidence.md",
+    "rules/03-detect-and-prioritize.md",
+    "rules/04-owners-and-exceptions.md",
+    "rules/05-remediate-and-verify.md",
+    "rules/06-continuous-review-and-audit.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/cloud-posture-finding-template.md",
+    "examples/synthetic-cloud-posture-lifecycle.md",
+    "rules/00-index.md",
+    "rules/01-scope-and-authorization.md",
+    "rules/02-policy-and-evidence.md",
+    "rules/03-detect-and-prioritize.md",
+    "rules/04-owners-and-exceptions.md",
+    "rules/05-remediate-and-verify.md",
+    "rules/06-continuous-review-and-audit.md"
+  ]
+}

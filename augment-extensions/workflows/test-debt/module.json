@@ -1,0 +1,68 @@
+{
+  "name": "test-debt",
+  "version": "1.0.0",
+  "displayName": "Test Debt Workflow",
+  "description": "Project-agnostic guidance for finding, prioritizing, and reducing evidence-backed test debt while preserving useful test signal.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 26415,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link static guidance with augx link workflows/test-debt.",
+      "Read the README and the rules that apply to the selected debt item.",
+      "Use the consuming project's evidence, requirements, tracker, ownership, and test policy.",
+      "Treat examples as fictional and do not treat this module as a test runner or approval."
+    ]
+  },
+  "tags": [
+    "test debt",
+    "testing debt",
+    "test maintenance",
+    "test coverage gaps",
+    "missing tests",
+    "brittle tests",
+    "weak assertions",
+    "flaky tests",
+    "slow tests",
+    "test suite performance",
+    "test reliability",
+    "test prioritization",
+    "test backlog",
+    "coverage evidence",
+    "feedback time"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/debt-record-template.md",
+    "examples/synthetic-test-debt-backlog.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-find-and-record-debt.md",
+    "rules/02-classify-and-prioritize.md",
+    "rules/03-reduce-coverage-and-fragility.md",
+    "rules/04-investigate-flaky-tests.md",
+    "rules/05-improve-feedback-time.md",
+    "rules/06-verify-and-revisit.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/debt-record-template.md",
+    "examples/synthetic-test-debt-backlog.md",
+    "rules/00-index.md",
+    "rules/01-find-and-record-debt.md",
+    "rules/02-classify-and-prioritize.md",
+    "rules/03-reduce-coverage-and-fragility.md",
+    "rules/04-investigate-flaky-tests.md",
+    "rules/05-improve-feedback-time.md",
+    "rules/06-verify-and-revisit.md"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "security-monitoring",
+  "version": "1.0.0",
+  "displayName": "Security Monitoring Workflow",
+  "description": "Project-agnostic guidance for defining, validating, tuning, and maintaining security detections, alert handling, and bounded response playbooks.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 41425,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/security-monitoring.",
+      "Read README.md and the rules that match the monitoring use case.",
+      "Follow the consuming project's security, privacy, incident, and records policies."
+    ]
+  },
+  "tags": [
+    "security monitoring",
+    "security-monitoring",
+    "security detection",
+    "detection engineering",
+    "alerting",
+    "alert triage",
+    "security operations",
+    "telemetry",
+    "incident response playbooks",
+    "workflow"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/security-detection-playbook-template.md",
+    "examples/synthetic-security-monitoring-lifecycle.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-scope-objectives-authority.md",
+    "rules/02-telemetry-and-data-handling.md",
+    "rules/03-detection-use-cases.md",
+    "rules/04-validation-and-tuning.md",
+    "rules/05-alert-triage-and-escalation.md",
+    "rules/06-response-playbooks.md",
+    "rules/07-measurement-and-maintenance.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/security-detection-playbook-template.md",
+    "examples/synthetic-security-monitoring-lifecycle.md",
+    "rules/00-index.md",
+    "rules/01-scope-objectives-authority.md",
+    "rules/02-telemetry-and-data-handling.md",
+    "rules/03-detection-use-cases.md",
+    "rules/04-validation-and-tuning.md",
+    "rules/05-alert-triage-and-escalation.md",
+    "rules/06-response-playbooks.md",
+    "rules/07-measurement-and-maintenance.md"
+  ]
+}

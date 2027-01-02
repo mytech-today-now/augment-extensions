@@ -1,0 +1,64 @@
+{
+  "name": "penetration-testing",
+  "version": "1.0.0",
+  "displayName": "Penetration Testing Workflow",
+  "description": "Project-agnostic guidance for planning, authorizing, conducting, reporting, remediating, and retesting internal or external penetration assessments.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 47842,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link this static guidance with augx link workflows/penetration-testing.",
+      "Read the index and the rules for the engagement stage.",
+      "Use the responsible organization's authorization, asset ownership, security, privacy, legal, change, risk, and incident processes."
+    ]
+  },
+  "tags": [
+    "penetration testing",
+    "authorized security assessment",
+    "rules of engagement",
+    "internal assessment",
+    "external assessment",
+    "security findings",
+    "assessment retest",
+    "engagement closure"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/engagement-planning-worksheet.md",
+    "examples/finding-record-template.md",
+    "examples/rules-of-engagement-checklist.md",
+    "examples/synthetic-assessment-lifecycle.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-intake-and-objectives.md",
+    "rules/02-authorization-scope-and-rules-of-engagement.md",
+    "rules/03-readiness-and-safety.md",
+    "rules/04-controlled-execution-and-evidence.md",
+    "rules/05-findings-reporting-and-prioritization.md",
+    "rules/06-remediation-retesting-and-closure.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/engagement-planning-worksheet.md",
+    "examples/finding-record-template.md",
+    "examples/rules-of-engagement-checklist.md",
+    "examples/synthetic-assessment-lifecycle.md",
+    "rules/00-index.md",
+    "rules/01-intake-and-objectives.md",
+    "rules/02-authorization-scope-and-rules-of-engagement.md",
+    "rules/03-readiness-and-safety.md",
+    "rules/04-controlled-execution-and-evidence.md",
+    "rules/05-findings-reporting-and-prioritization.md",
+    "rules/06-remediation-retesting-and-closure.md"
+  ]
+}

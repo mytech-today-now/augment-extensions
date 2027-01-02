@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-01T21:23:02.331Z",
+  "lastUpdated": "2027-01-02T00:52:34.796Z",
   "specs": {
     "workflows/design-critique": {
       "path": "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
@@ -6031,36 +6031,6 @@
       ],
       "dependencies": []
     },
-    "linked-module-list-transfer": {
-      "path": "openspec/changes/archive/2027-01-01-linked-module-list-transfer/proposal.md",
-      "status": "archived",
-      "relatedTasks": [
-        "bd-96se"
-      ],
-      "relatedRules": [
-        "module-development.md",
-        "character-count-management.md",
-        "no-em-dash.md",
-        "coordination-system.md"
-      ],
-      "affectedFiles": [
-        "README.md",
-        "cli/src/cli.ts",
-        "cli/src/commands/link.ts",
-        "cli/src/commands/linked-modules.ts",
-        "cli/src/commands/__tests__/linked-modules.test.ts",
-        "cli/src/utils/downloads-directory.ts",
-        "cli/src/utils/__tests__/downloads-directory.test.ts",
-        ".augment/coordination.json",
-        ".beads/issues.jsonl",
-        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/proposal.md",
-        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/design.md",
-        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/tasks.md",
-        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/specs/linked-module-list-transfer/spec.md",
-        "openspec/specs/linked-module-list-transfer/spec.md"
-      ],
-      "dependencies": []
-    },
     "workflows/supply-chain-security": {
       "path": "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/proposal.md",
       "status": "archived",
@@ -6102,6 +6072,248 @@
         "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/design.md",
         "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/tasks.md",
         "openspec/specs/workflows/supply-chain-security/spec.md"
+      ],
+      "dependencies": []
+    },
+    "linked-module-list-transfer": {
+      "path": "openspec/changes/archive/2027-01-01-linked-module-list-transfer/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-96se"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "README.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/link.ts",
+        "cli/src/commands/linked-modules.ts",
+        "cli/src/commands/__tests__/linked-modules.test.ts",
+        "cli/src/utils/downloads-directory.ts",
+        "cli/src/utils/__tests__/downloads-directory.test.ts",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/proposal.md",
+        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/design.md",
+        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/tasks.md",
+        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/specs/linked-module-list-transfer/spec.md",
+        "openspec/specs/linked-module-list-transfer/spec.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/secrets-hygiene": {
+      "path": "openspec/changes/add-secrets-hygiene-workflow/proposal.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-a3tz"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/workflows/secrets-hygiene/README.md",
+        "augment-extensions/workflows/secrets-hygiene/examples/README.md",
+        "augment-extensions/workflows/secrets-hygiene/examples/credential-exposure-record-template.md",
+        "augment-extensions/workflows/secrets-hygiene/examples/synthetic-secret-lifecycle.md",
+        "augment-extensions/workflows/secrets-hygiene/module.json",
+        "augment-extensions/workflows/secrets-hygiene/rules/00-index.md",
+        "augment-extensions/workflows/secrets-hygiene/rules/01-scope-owners-inventory.md",
+        "augment-extensions/workflows/secrets-hygiene/rules/02-continuous-detection-prevention.md",
+        "augment-extensions/workflows/secrets-hygiene/rules/03-triage-exposure-response.md",
+        "augment-extensions/workflows/secrets-hygiene/rules/04-containment-revocation-rotation.md",
+        "augment-extensions/workflows/secrets-hygiene/rules/05-elimination-storage-history.md",
+        "augment-extensions/workflows/secrets-hygiene/rules/06-verification-recurrence.md",
+        "augment-extensions/workflows/secrets-hygiene/rules/07-records-and-reporting.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/secrets-hygiene-workflow-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/add-secrets-hygiene-workflow/.openspec.yaml",
+        "openspec/changes/add-secrets-hygiene-workflow/README.md",
+        "openspec/changes/add-secrets-hygiene-workflow/design.md",
+        "openspec/changes/add-secrets-hygiene-workflow/proposal.md",
+        "openspec/changes/add-secrets-hygiene-workflow/specs/workflows/secrets-hygiene/spec.md",
+        "openspec/changes/add-secrets-hygiene-workflow/tasks.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "workflows/cloud-security-posture": {
+      "path": "openspec/changes/archive/2027-01-01-add-cloud-security-posture-workflow/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-y3lg"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/workflows/cloud-security-posture/README.md",
+        "augment-extensions/workflows/cloud-security-posture/examples/README.md",
+        "augment-extensions/workflows/cloud-security-posture/examples/cloud-posture-finding-template.md",
+        "augment-extensions/workflows/cloud-security-posture/examples/synthetic-cloud-posture-lifecycle.md",
+        "augment-extensions/workflows/cloud-security-posture/module.json",
+        "augment-extensions/workflows/cloud-security-posture/rules/00-index.md",
+        "augment-extensions/workflows/cloud-security-posture/rules/01-scope-and-authorization.md",
+        "augment-extensions/workflows/cloud-security-posture/rules/02-policy-and-evidence.md",
+        "augment-extensions/workflows/cloud-security-posture/rules/03-detect-and-prioritize.md",
+        "augment-extensions/workflows/cloud-security-posture/rules/04-owners-and-exceptions.md",
+        "augment-extensions/workflows/cloud-security-posture/rules/05-remediate-and-verify.md",
+        "augment-extensions/workflows/cloud-security-posture/rules/06-continuous-review-and-audit.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/cloud-security-posture-workflow-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2027-01-01-add-cloud-security-posture-workflow/.openspec.yaml",
+        "openspec/changes/archive/2027-01-01-add-cloud-security-posture-workflow/design.md",
+        "openspec/changes/archive/2027-01-01-add-cloud-security-posture-workflow/proposal.md",
+        "openspec/changes/archive/2027-01-01-add-cloud-security-posture-workflow/specs/workflows/cloud-security-posture/spec.md",
+        "openspec/changes/archive/2027-01-01-add-cloud-security-posture-workflow/tasks.md",
+        "openspec/specs/workflows/cloud-security-posture/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "workflows/security-awareness": {
+      "path": "openspec/changes/add-security-awareness-workflow/proposal.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-33yn"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/workflows/security-awareness/README.md",
+        "augment-extensions/workflows/security-awareness/module.json",
+        "augment-extensions/workflows/security-awareness/rules/00-index.md",
+        "augment-extensions/workflows/security-awareness/rules/01-purpose-ownership-scope.md",
+        "augment-extensions/workflows/security-awareness/rules/02-audience-and-learning-design.md",
+        "augment-extensions/workflows/security-awareness/rules/03-simulation-planning.md",
+        "augment-extensions/workflows/security-awareness/rules/04-safe-exercise-operation.md",
+        "augment-extensions/workflows/security-awareness/rules/05-privacy-fairness-and-trust.md",
+        "augment-extensions/workflows/security-awareness/rules/06-reporting-and-reinforcement.md",
+        "augment-extensions/workflows/security-awareness/rules/07-measurement-and-improvement.md",
+        "augment-extensions/workflows/security-awareness/examples/README.md",
+        "augment-extensions/workflows/security-awareness/examples/awareness-activity-plan-template.md",
+        "augment-extensions/workflows/security-awareness/examples/synthetic-no-send-discussion.md",
+        "cli/src/commands/__tests__/security-awareness-workflow-module.integration.test.ts",
+        "openspec/changes/add-security-awareness-workflow/.openspec.yaml",
+        "openspec/changes/add-security-awareness-workflow/design.md",
+        "openspec/changes/add-security-awareness-workflow/proposal.md",
+        "openspec/changes/add-security-awareness-workflow/specs/workflows/security-awareness/spec.md",
+        "openspec/changes/add-security-awareness-workflow/tasks.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/security-architecture-review": {
+      "path": "openspec\\changes\\add-security-architecture-review-workflow\\proposal.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-cgm3"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/security-architecture-review/**",
+        "cli/src/commands/__tests__/security-architecture-review-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".gitattributes",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json",
+        "openspec/changes/add-security-architecture-review-workflow/**",
+        "openspec/changes/archive/**/add-security-architecture-review-workflow/**",
+        "openspec/specs/workflows/security-architecture-review/spec.md"
+      ],
+      "dependencies": []
+    },
+    "workflows/accessibility-testing": {
+      "path": "openspec\\changes\\archive\\2027-01-01-add-accessibility-testing-workflow\\proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-tr8c"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        "augment-extensions/workflows/accessibility-testing/**",
+        "tests/accessibility-testing-module.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        ".gitattributes",
+        ".beads/issues.jsonl",
+        ".augment/coordination.json",
+        "openspec/specs/workflows/accessibility-testing/spec.md",
+        "openspec/changes/add-accessibility-testing-workflow/**",
+        "openspec/changes/archive/2027-01-01-add-accessibility-testing-workflow/**"
+      ],
+      "dependencies": []
+    },
+    "add-compliance-evidence-workflow": {
+      "path": "openspec\\changes\\archive\\2027-01-01-add-compliance-evidence-workflow\\proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-dbxh"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/workflows/compliance-evidence/",
+        "cli/src/commands/__tests__/compliance-evidence-workflow-module.integration.test.ts",
+        "cli/MODULES.md",
+        "modules.md",
+        "scripts/verify-gui-package.cjs",
+        "openspec/changes/archive/2027-01-01-add-compliance-evidence-workflow/.openspec.yaml",
+        "openspec/changes/archive/2027-01-01-add-compliance-evidence-workflow/design.md",
+        "openspec/changes/archive/2027-01-01-add-compliance-evidence-workflow/proposal.md",
+        "openspec/changes/archive/2027-01-01-add-compliance-evidence-workflow/specs/workflows/compliance-evidence/spec.md",
+        "openspec/changes/archive/2027-01-01-add-compliance-evidence-workflow/tasks.md",
+        "openspec/specs/workflows/compliance-evidence/spec.md"
       ],
       "dependencies": []
     },
@@ -14421,7 +14633,7 @@
       "dependencies": []
     },
     "bd-1g5h": {
-      "title": "Complete cybersecurity incident response workflow module",
+      "title": "Add AI agent incident response workflow module",
       "status": "closed",
       "relatedSpecs": [],
       "relatedRules": [
@@ -14446,6 +14658,7 @@
         "augment-extensions/workflows/incident-response/rules/07-post-incident-review.md",
         "cli/src/commands/__tests__/incident-response-module.integration.test.ts",
         ".augment/coordination.json",
+        ".beads/issues.jsonl",
         "README.md",
         "modules.md",
         "cli/MODULES.md",
@@ -20293,35 +20506,6 @@
       ],
       "dependencies": []
     },
-    "bd-96se": {
-      "title": "Add linked-module list import and export",
-      "status": "closed",
-      "relatedSpecs": [
-        "linked-module-list-transfer"
-      ],
-      "relatedRules": [
-        "module-development.md",
-        "character-count-management.md",
-        "no-em-dash.md",
-        "coordination-system.md"
-      ],
-      "outputFiles": [
-        "README.md",
-        "cli/src/cli.ts",
-        "cli/src/commands/link.ts",
-        "cli/src/commands/linked-modules.ts",
-        "cli/src/commands/__tests__/linked-modules.test.ts",
-        "cli/src/utils/downloads-directory.ts",
-        "cli/src/utils/__tests__/downloads-directory.test.ts",
-        ".augment/coordination.json",
-        ".beads/issues.jsonl",
-        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/proposal.md",
-        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/design.md",
-        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/tasks.md",
-        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/specs/linked-module-list-transfer/spec.md"
-      ],
-      "dependencies": []
-    },
     "bd-k225": {
       "title": "Add supply chain security workflow module",
       "status": "closed",
@@ -20363,6 +20547,161 @@
         "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/design.md",
         "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/tasks.md",
         "openspec/specs/workflows/supply-chain-security/spec.md"
+      ],
+      "dependencies": []
+    },
+    "bd-96se": {
+      "title": "Add linked-module list import and export",
+      "status": "closed",
+      "relatedSpecs": [
+        "linked-module-list-transfer"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "README.md",
+        "cli/src/cli.ts",
+        "cli/src/commands/link.ts",
+        "cli/src/commands/linked-modules.ts",
+        "cli/src/commands/__tests__/linked-modules.test.ts",
+        "cli/src/utils/downloads-directory.ts",
+        "cli/src/utils/__tests__/downloads-directory.test.ts",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/proposal.md",
+        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/design.md",
+        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/tasks.md",
+        "openspec/changes/archive/2027-01-01-linked-module-list-transfer/specs/linked-module-list-transfer/spec.md"
+      ],
+      "dependencies": []
+    },
+    "bd-a3tz": {
+      "title": "Add Secrets Hygiene workflow module",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "workflows/secrets-hygiene"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/workflows/secrets-hygiene/README.md",
+        "augment-extensions/workflows/secrets-hygiene/examples/README.md",
+        "augment-extensions/workflows/secrets-hygiene/examples/credential-exposure-record-template.md",
+        "augment-extensions/workflows/secrets-hygiene/examples/synthetic-secret-lifecycle.md",
+        "augment-extensions/workflows/secrets-hygiene/module.json",
+        "augment-extensions/workflows/secrets-hygiene/rules/00-index.md",
+        "augment-extensions/workflows/secrets-hygiene/rules/01-scope-owners-inventory.md",
+        "augment-extensions/workflows/secrets-hygiene/rules/02-continuous-detection-prevention.md",
+        "augment-extensions/workflows/secrets-hygiene/rules/03-triage-exposure-response.md",
+        "augment-extensions/workflows/secrets-hygiene/rules/04-containment-revocation-rotation.md",
+        "augment-extensions/workflows/secrets-hygiene/rules/05-elimination-storage-history.md",
+        "augment-extensions/workflows/secrets-hygiene/rules/06-verification-recurrence.md",
+        "augment-extensions/workflows/secrets-hygiene/rules/07-records-and-reporting.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/secrets-hygiene-workflow-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/add-secrets-hygiene-workflow/.openspec.yaml",
+        "openspec/changes/add-secrets-hygiene-workflow/README.md",
+        "openspec/changes/add-secrets-hygiene-workflow/design.md",
+        "openspec/changes/add-secrets-hygiene-workflow/proposal.md",
+        "openspec/changes/add-secrets-hygiene-workflow/specs/workflows/secrets-hygiene/spec.md",
+        "openspec/changes/add-secrets-hygiene-workflow/tasks.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "bd-y3lg": {
+      "title": "Add cloud security posture workflow module",
+      "status": "closed",
+      "relatedSpecs": [
+        "workflows/cloud-security-posture"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        ".gitattributes",
+        "README.md",
+        "augment-extensions/workflows/cloud-security-posture/README.md",
+        "augment-extensions/workflows/cloud-security-posture/examples/README.md",
+        "augment-extensions/workflows/cloud-security-posture/examples/cloud-posture-finding-template.md",
+        "augment-extensions/workflows/cloud-security-posture/examples/synthetic-cloud-posture-lifecycle.md",
+        "augment-extensions/workflows/cloud-security-posture/module.json",
+        "augment-extensions/workflows/cloud-security-posture/rules/00-index.md",
+        "augment-extensions/workflows/cloud-security-posture/rules/01-scope-and-authorization.md",
+        "augment-extensions/workflows/cloud-security-posture/rules/02-policy-and-evidence.md",
+        "augment-extensions/workflows/cloud-security-posture/rules/03-detect-and-prioritize.md",
+        "augment-extensions/workflows/cloud-security-posture/rules/04-owners-and-exceptions.md",
+        "augment-extensions/workflows/cloud-security-posture/rules/05-remediate-and-verify.md",
+        "augment-extensions/workflows/cloud-security-posture/rules/06-continuous-review-and-audit.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/cloud-security-posture-workflow-module.integration.test.ts",
+        "modules.md",
+        "openspec/changes/archive/2027-01-01-add-cloud-security-posture-workflow/.openspec.yaml",
+        "openspec/changes/archive/2027-01-01-add-cloud-security-posture-workflow/design.md",
+        "openspec/changes/archive/2027-01-01-add-cloud-security-posture-workflow/proposal.md",
+        "openspec/changes/archive/2027-01-01-add-cloud-security-posture-workflow/specs/workflows/cloud-security-posture/spec.md",
+        "openspec/changes/archive/2027-01-01-add-cloud-security-posture-workflow/tasks.md",
+        "openspec/specs/workflows/cloud-security-posture/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "bd-33yn": {
+      "title": "Implement workflows/security-awareness",
+      "status": "in_progress",
+      "relatedSpecs": [
+        "workflows/security-awareness"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "augment-extensions/workflows/security-awareness/README.md",
+        "augment-extensions/workflows/security-awareness/module.json",
+        "augment-extensions/workflows/security-awareness/rules/00-index.md",
+        "augment-extensions/workflows/security-awareness/rules/01-purpose-ownership-scope.md",
+        "augment-extensions/workflows/security-awareness/rules/02-audience-and-learning-design.md",
+        "augment-extensions/workflows/security-awareness/rules/03-simulation-planning.md",
+        "augment-extensions/workflows/security-awareness/rules/04-safe-exercise-operation.md",
+        "augment-extensions/workflows/security-awareness/rules/05-privacy-fairness-and-trust.md",
+        "augment-extensions/workflows/security-awareness/rules/06-reporting-and-reinforcement.md",
+        "augment-extensions/workflows/security-awareness/rules/07-measurement-and-improvement.md",
+        "augment-extensions/workflows/security-awareness/examples/README.md",
+        "augment-extensions/workflows/security-awareness/examples/awareness-activity-plan-template.md",
+        "augment-extensions/workflows/security-awareness/examples/synthetic-no-send-discussion.md",
+        "cli/src/commands/__tests__/security-awareness-workflow-module.integration.test.ts",
+        "openspec/changes/add-security-awareness-workflow/.openspec.yaml",
+        "openspec/changes/add-security-awareness-workflow/design.md",
+        "openspec/changes/add-security-awareness-workflow/proposal.md",
+        "openspec/changes/add-security-awareness-workflow/specs/workflows/security-awareness/spec.md",
+        "openspec/changes/add-security-awareness-workflow/tasks.md"
       ],
       "dependencies": []
     },
@@ -20409,6 +20748,103 @@
         "openspec/specs/workflows/network-security/spec.md",
         "scripts/verify-gui-package.cjs"
       ],
+      "dependencies": []
+    },
+    "bd-dbxh": {
+      "title": "Implement compliance evidence workflow module",
+      "status": "closed",
+      "relatedSpecs": [
+        "add-compliance-evidence-workflow"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "modules.md",
+        "cli/MODULES.md",
+        "scripts/verify-gui-package.cjs",
+        "cli/src/commands/__tests__/compliance-evidence-workflow-module.integration.test.ts",
+        "augment-extensions/workflows/compliance-evidence/README.md",
+        "augment-extensions/workflows/compliance-evidence/module.json",
+        "augment-extensions/workflows/compliance-evidence/examples/README.md",
+        "augment-extensions/workflows/compliance-evidence/examples/evidence-plan-template.md",
+        "augment-extensions/workflows/compliance-evidence/examples/synthetic-evidence-review.md",
+        "augment-extensions/workflows/compliance-evidence/rules/00-index.md",
+        "augment-extensions/workflows/compliance-evidence/rules/01-scope-and-authority.md",
+        "augment-extensions/workflows/compliance-evidence/rules/02-plan-and-select-evidence.md",
+        "augment-extensions/workflows/compliance-evidence/rules/03-collect-and-record-provenance.md",
+        "augment-extensions/workflows/compliance-evidence/rules/04-review-quality-and-freshness.md",
+        "augment-extensions/workflows/compliance-evidence/rules/05-classify-protect-and-retain.md",
+        "augment-extensions/workflows/compliance-evidence/rules/06-gaps-exceptions-and-reassessment.md",
+        "augment-extensions/workflows/compliance-evidence/rules/07-audit-requests-and-handoff.md",
+        "openspec/changes/archive/2027-01-01-add-compliance-evidence-workflow/.openspec.yaml",
+        "openspec/changes/archive/2027-01-01-add-compliance-evidence-workflow/design.md",
+        "openspec/changes/archive/2027-01-01-add-compliance-evidence-workflow/proposal.md",
+        "openspec/changes/archive/2027-01-01-add-compliance-evidence-workflow/specs/workflows/compliance-evidence/spec.md",
+        "openspec/changes/archive/2027-01-01-add-compliance-evidence-workflow/tasks.md"
+      ],
+      "dependencies": []
+    },
+    "bd-g9e1": {
+      "title": "Add security monitoring workflow module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-fhbb": {
+      "title": "Add authorized penetration-testing workflow module and GUI coverage",
+      "status": "in_progress",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-cgm3": {
+      "title": "Add security architecture review workflow module",
+      "status": "in_progress",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-gmic": {
+      "title": "Add vulnerability management workflow module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-ldvu": {
+      "title": "Add test-debt workflow module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-b8dn": {
+      "title": "Add test data management workflow module",
+      "status": "in_progress",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
+      "dependencies": []
+    },
+    "bd-tr8c": {
+      "title": "Add accessibility testing workflow module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [],
+      "outputFiles": [],
       "dependencies": []
     }
   },
@@ -22759,6 +23195,11 @@
         "bd-snxi",
         "bd-emsk",
         "bd-phm3",
+        "bd-k225",
+        "bd-a3tz",
+        "bd-y3lg",
+        "bd-33yn",
+        "bd-dbxh",
         "bd-mn3c"
       ],
       "governedBy": [
@@ -22830,6 +23271,11 @@
         "workflows/test-review",
         "workflows/e2e-orchestration",
         "workflows/performance-testing",
+        "workflows/supply-chain-security",
+        "workflows/secrets-hygiene",
+        "workflows/cloud-security-posture",
+        "workflows/security-awareness",
+        "workflows/compliance-evidence",
         "workflows/network-security"
       ],
       "rulesApplied": [
@@ -23978,7 +24424,12 @@
         "bd-snxi",
         "bd-emsk",
         "bd-phm3",
+        "bd-k225",
         "bd-96se",
+        "bd-a3tz",
+        "bd-y3lg",
+        "bd-33yn",
+        "bd-dbxh",
         "bd-mn3c"
       ],
       "governedBy": [
@@ -24098,7 +24549,12 @@
         "workflows/test-review",
         "workflows/e2e-orchestration",
         "workflows/performance-testing",
+        "workflows/supply-chain-security",
         "linked-module-list-transfer",
+        "workflows/secrets-hygiene",
+        "workflows/cloud-security-posture",
+        "workflows/security-awareness",
+        "workflows/compliance-evidence",
         "workflows/network-security"
       ],
       "rulesApplied": [
@@ -24856,7 +25312,12 @@
         "bd-snxi",
         "bd-emsk",
         "bd-phm3",
+        "bd-k225",
         "bd-96se",
+        "bd-a3tz",
+        "bd-y3lg",
+        "bd-33yn",
+        "bd-dbxh",
         "bd-mn3c"
       ],
       "governedBy": [
@@ -24972,7 +25433,12 @@
         "workflows/test-review",
         "workflows/e2e-orchestration",
         "workflows/performance-testing",
+        "workflows/supply-chain-security",
         "linked-module-list-transfer",
+        "workflows/secrets-hygiene",
+        "workflows/cloud-security-posture",
+        "workflows/security-awareness",
+        "workflows/compliance-evidence",
         "workflows/network-security"
       ],
       "rulesApplied": [
@@ -25095,7 +25561,12 @@
         "bd-snxi",
         "bd-emsk",
         "bd-phm3",
+        "bd-k225",
         "bd-96se",
+        "bd-a3tz",
+        "bd-y3lg",
+        "bd-33yn",
+        "bd-dbxh",
         "bd-mn3c"
       ],
       "governedBy": [
@@ -25170,7 +25641,12 @@
         "workflows/test-review",
         "workflows/e2e-orchestration",
         "workflows/performance-testing",
+        "workflows/supply-chain-security",
         "linked-module-list-transfer",
+        "workflows/secrets-hygiene",
+        "workflows/cloud-security-posture",
+        "workflows/security-awareness",
+        "workflows/compliance-evidence",
         "workflows/network-security"
       ],
       "rulesApplied": [
@@ -26016,6 +26492,11 @@
         "bd-snxi",
         "bd-emsk",
         "bd-phm3",
+        "bd-k225",
+        "bd-a3tz",
+        "bd-y3lg",
+        "bd-33yn",
+        "bd-dbxh",
         "bd-mn3c"
       ],
       "governedBy": [
@@ -26095,6 +26576,11 @@
         "workflows/test-review",
         "workflows/e2e-orchestration",
         "workflows/performance-testing",
+        "workflows/supply-chain-security",
+        "workflows/secrets-hygiene",
+        "workflows/cloud-security-posture",
+        "workflows/security-awareness",
+        "workflows/compliance-evidence",
         "workflows/network-security"
       ],
       "rulesApplied": [
@@ -26214,6 +26700,11 @@
         "bd-snxi",
         "bd-emsk",
         "bd-phm3",
+        "bd-k225",
+        "bd-a3tz",
+        "bd-y3lg",
+        "bd-33yn",
+        "bd-dbxh",
         "bd-mn3c"
       ],
       "governedBy": [
@@ -26291,6 +26782,11 @@
         "workflows/test-review",
         "workflows/e2e-orchestration",
         "workflows/performance-testing",
+        "workflows/supply-chain-security",
+        "workflows/secrets-hygiene",
+        "workflows/cloud-security-posture",
+        "workflows/security-awareness",
+        "workflows/compliance-evidence",
         "workflows/network-security"
       ],
       "rulesApplied": [
@@ -26830,6 +27326,9 @@
         "bd-snxi",
         "bd-emsk",
         "bd-phm3",
+        "bd-k225",
+        "bd-a3tz",
+        "bd-y3lg",
         "bd-mn3c"
       ],
       "governedBy": [
@@ -26876,6 +27375,9 @@
         "workflows/information-architecture",
         "workflows/e2e-orchestration",
         "workflows/performance-testing",
+        "workflows/supply-chain-security",
+        "workflows/secrets-hygiene",
+        "workflows/cloud-security-posture",
         "workflows/network-security"
       ],
       "rulesApplied": [
@@ -51632,6 +52134,20 @@
         "augment-extensions-workflow.md"
       ]
     },
+    "augment-extensions/workflows/incident-response/rules/04-eradicate-the-cause.md": {
+      "createdBy": "bd-1g5h",
+      "modifiedBy": [],
+      "governedBy": [
+        "rename-modules-folder",
+        "augment-extensions/spec"
+      ],
+      "rulesApplied": [
+        "no-unnecessary-docs.md",
+        "module-development.md",
+        "no-em-dash.md",
+        "augment-extensions-workflow.md"
+      ]
+    },
     "augment-extensions/workflows/incident-response/rules/05-recovery.md": {
       "createdBy": "bd-1g5h",
       "modifiedBy": [],
@@ -57380,6 +57896,174 @@
         "coordination-system.md"
       ]
     },
+    "cli/src/commands/__tests__/supply-chain-security-workflow-module.integration.test.ts": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/supply-chain-security/README.md": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/supply-chain-security/examples/README.md": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/supply-chain-security/examples/supply-chain-review-record-template.md": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/supply-chain-security/examples/fictional-release-review.md": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/supply-chain-security/module.json": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/supply-chain-security/rules/00-index.md": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/supply-chain-security/rules/01-scope-roles-and-risk.md": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/supply-chain-security/rules/02-sbom-lifecycle.md": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/supply-chain-security/rules/03-build-provenance.md": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/supply-chain-security/rules/04-signing-and-verification.md": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/supply-chain-security/rules/05-dependency-scanning-and-exceptions.md": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/supply-chain-security/rules/06-vendor-risk-assessment.md": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/supply-chain-security/rules/07-release-operations-and-evidence.md": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
     "cli/src/commands/linked-modules.ts": {
       "createdBy": "bd-96se",
       "modifiedBy": [],
@@ -57393,7 +58077,33 @@
         "coordination-system.md"
       ]
     },
+    "cli/src/commands/__tests__/linked-modules.test.ts": {
+      "createdBy": "bd-96se",
+      "modifiedBy": [],
+      "governedBy": [
+        "linked-module-list-transfer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
     "cli/src/utils/downloads-directory.ts": {
+      "createdBy": "bd-96se",
+      "modifiedBy": [],
+      "governedBy": [
+        "linked-module-list-transfer"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/utils/__tests__/downloads-directory.test.ts": {
       "createdBy": "bd-96se",
       "modifiedBy": [],
       "governedBy": [
@@ -57484,18 +58194,797 @@
         "coordination-system.md"
       ]
     },
-    "augment-extensions/workflows/incident-response/rules/04-eradicate-the-cause.md": {
-      "createdBy": "bd-1g5h",
+    "augment-extensions/workflows/secrets-hygiene/README.md": {
+      "createdBy": "bd-a3tz",
       "modifiedBy": [],
       "governedBy": [
-        "rename-modules-folder",
-        "augment-extensions/spec"
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "augment-extensions/workflows/secrets-hygiene/examples/README.md": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "augment-extensions/workflows/secrets-hygiene/examples/credential-exposure-record-template.md": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "augment-extensions/workflows/secrets-hygiene/examples/synthetic-secret-lifecycle.md": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "augment-extensions/workflows/secrets-hygiene/module.json": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "augment-extensions/workflows/secrets-hygiene/rules/00-index.md": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "augment-extensions/workflows/secrets-hygiene/rules/01-scope-owners-inventory.md": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "augment-extensions/workflows/secrets-hygiene/rules/02-continuous-detection-prevention.md": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "augment-extensions/workflows/secrets-hygiene/rules/03-triage-exposure-response.md": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "augment-extensions/workflows/secrets-hygiene/rules/04-containment-revocation-rotation.md": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "augment-extensions/workflows/secrets-hygiene/rules/05-elimination-storage-history.md": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "augment-extensions/workflows/secrets-hygiene/rules/06-verification-recurrence.md": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "augment-extensions/workflows/secrets-hygiene/rules/07-records-and-reporting.md": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "cli/src/commands/__tests__/secrets-hygiene-workflow-module.integration.test.ts": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/add-secrets-hygiene-workflow/.openspec.yaml": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/add-secrets-hygiene-workflow/README.md": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/add-secrets-hygiene-workflow/design.md": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/add-secrets-hygiene-workflow/proposal.md": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/add-secrets-hygiene-workflow/specs/workflows/secrets-hygiene/spec.md": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/add-secrets-hygiene-workflow/tasks.md": {
+      "createdBy": "bd-a3tz",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/secrets-hygiene"
+      ],
+      "rulesApplied": []
+    },
+    "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/.openspec.yaml": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
       ],
       "rulesApplied": [
-        "no-unnecessary-docs.md",
         "module-development.md",
+        "character-count-management.md",
         "no-em-dash.md",
-        "augment-extensions-workflow.md"
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/README.md": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/proposal.md": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/specs/workflows/supply-chain-security/spec.md": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/design.md": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-supply-chain-security-workflow/tasks.md": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/supply-chain-security/spec.md": {
+      "createdBy": "bd-k225",
+      "governedBy": [
+        "workflows/supply-chain-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cloud-security-posture/README.md": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cloud-security-posture/examples/README.md": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cloud-security-posture/examples/cloud-posture-finding-template.md": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cloud-security-posture/examples/synthetic-cloud-posture-lifecycle.md": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cloud-security-posture/module.json": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cloud-security-posture/rules/00-index.md": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cloud-security-posture/rules/01-scope-and-authorization.md": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cloud-security-posture/rules/02-policy-and-evidence.md": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cloud-security-posture/rules/03-detect-and-prioritize.md": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cloud-security-posture/rules/04-owners-and-exceptions.md": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cloud-security-posture/rules/05-remediate-and-verify.md": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/cloud-security-posture/rules/06-continuous-review-and-audit.md": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/cloud-security-posture-workflow-module.integration.test.ts": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/security-awareness/README.md": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/security-awareness/module.json": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/security-awareness/rules/00-index.md": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/security-awareness/rules/01-purpose-ownership-scope.md": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/security-awareness/rules/02-audience-and-learning-design.md": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/security-awareness/rules/03-simulation-planning.md": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/security-awareness/rules/04-safe-exercise-operation.md": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/security-awareness/rules/05-privacy-fairness-and-trust.md": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/security-awareness/rules/06-reporting-and-reinforcement.md": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/security-awareness/rules/07-measurement-and-improvement.md": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/security-awareness/examples/README.md": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/security-awareness/examples/awareness-activity-plan-template.md": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/security-awareness/examples/synthetic-no-send-discussion.md": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/security-awareness-workflow-module.integration.test.ts": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-security-awareness-workflow/.openspec.yaml": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-security-awareness-workflow/design.md": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-security-awareness-workflow/proposal.md": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-security-awareness-workflow/specs/workflows/security-awareness/spec.md": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/add-security-awareness-workflow/tasks.md": {
+      "createdBy": "bd-33yn",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/security-awareness"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/compliance-evidence-workflow-module.integration.test.ts": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
+      ]
+    },
+    "augment-extensions/workflows/compliance-evidence/README.md": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
+      ]
+    },
+    "augment-extensions/workflows/compliance-evidence/module.json": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
+      ]
+    },
+    "augment-extensions/workflows/compliance-evidence/examples/README.md": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
+      ]
+    },
+    "augment-extensions/workflows/compliance-evidence/examples/evidence-plan-template.md": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
+      ]
+    },
+    "augment-extensions/workflows/compliance-evidence/examples/synthetic-evidence-review.md": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
+      ]
+    },
+    "augment-extensions/workflows/compliance-evidence/rules/00-index.md": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
+      ]
+    },
+    "augment-extensions/workflows/compliance-evidence/rules/01-scope-and-authority.md": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
+      ]
+    },
+    "augment-extensions/workflows/compliance-evidence/rules/02-plan-and-select-evidence.md": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
+      ]
+    },
+    "augment-extensions/workflows/compliance-evidence/rules/03-collect-and-record-provenance.md": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
+      ]
+    },
+    "augment-extensions/workflows/compliance-evidence/rules/04-review-quality-and-freshness.md": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
+      ]
+    },
+    "augment-extensions/workflows/compliance-evidence/rules/05-classify-protect-and-retain.md": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
+      ]
+    },
+    "augment-extensions/workflows/compliance-evidence/rules/06-gaps-exceptions-and-reassessment.md": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
+      ]
+    },
+    "augment-extensions/workflows/compliance-evidence/rules/07-audit-requests-and-handoff.md": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-compliance-evidence-workflow/.openspec.yaml": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-compliance-evidence-workflow/design.md": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-compliance-evidence-workflow/proposal.md": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-compliance-evidence-workflow/specs/workflows/compliance-evidence/spec.md": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-compliance-evidence-workflow/tasks.md": {
+      "createdBy": "bd-dbxh",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/compliance-evidence"
       ]
     },
     "augment-extensions/workflows/network-security/README.md": {
@@ -57685,6 +59174,84 @@
       "modifiedBy": [],
       "governedBy": [
         "workflows/network-security"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-cloud-security-posture-workflow/.openspec.yaml": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-cloud-security-posture-workflow/design.md": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-cloud-security-posture-workflow/proposal.md": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-cloud-security-posture-workflow/specs/workflows/cloud-security-posture/spec.md": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-01-add-cloud-security-posture-workflow/tasks.md": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/specs/workflows/cloud-security-posture/spec.md": {
+      "createdBy": "bd-y3lg",
+      "modifiedBy": [],
+      "governedBy": [
+        "workflows/cloud-security-posture"
       ],
       "rulesApplied": [
         "module-development.md",

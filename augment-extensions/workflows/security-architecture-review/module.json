@@ -1,0 +1,62 @@
+{
+  "name": "security-architecture-review",
+  "version": "1.0.0",
+  "displayName": "Security Architecture Review Workflow",
+  "description": "Evidence-based workflow to review architecture against least privilege, defense in depth, and zero trust, documenting scope, uncertainty, findings, residual risk, and decisions.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 40068,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/security-architecture-review.",
+      "Read README.md and rules/00-index.md, then follow the stages that fit the review.",
+      "Use the consuming project's security, architecture, risk, privacy, and approval policies."
+    ]
+  },
+  "tags": [
+    "security architecture review",
+    "architecture review",
+    "least privilege",
+    "defense in depth",
+    "zero trust",
+    "trust boundaries",
+    "security architecture",
+    "workflow"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/architecture-review-record-template.md",
+    "examples/synthetic-architecture-review.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-scope-and-evidence.md",
+    "rules/02-map-architecture.md",
+    "rules/03-least-privilege.md",
+    "rules/04-defense-in-depth.md",
+    "rules/05-zero-trust.md",
+    "rules/06-findings-decisions-follow-up.md",
+    "sources.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/architecture-review-record-template.md",
+    "examples/synthetic-architecture-review.md",
+    "rules/00-index.md",
+    "rules/01-scope-and-evidence.md",
+    "rules/02-map-architecture.md",
+    "rules/03-least-privilege.md",
+    "rules/04-defense-in-depth.md",
+    "rules/05-zero-trust.md",
+    "rules/06-findings-decisions-follow-up.md",
+    "sources.md"
+  ]
+}

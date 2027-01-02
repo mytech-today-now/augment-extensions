@@ -8,6 +8,7 @@ const resolverState = vi.hoisted(() => ({ modules: [] as ResolvedModule[], calls
 const fsState = vi.hoisted(() => ({
   failReadPath: null as string | null,
   failWritePath: null as string | null,
+  failUnlinkCount: 0,
   writePaths: [] as string[],
 }));
 
@@ -43,12 +44,20 @@ vi.mock('fs', async () => {
     }
     return (actual.renameSync as unknown as (...a: unknown[]) => unknown)(...args);
   }) as unknown as typeof actual.renameSync;
+  const unlinkSync = vi.fn((...args: unknown[]) => {
+    if (fsState.failUnlinkCount > 0) {
+      fsState.failUnlinkCount -= 1;
+      throw new Error('PRIVATE_TEST_UNLINK_DETAIL');
+    }
+    return (actual.unlinkSync as unknown as (...a: unknown[]) => unknown)(...args);
+  }) as unknown as typeof actual.unlinkSync;
   return {
     ...actual,
     default: actual,
     readFileSync,
     writeFileSync,
     renameSync,
+    unlinkSync,
   };
 });
 
@@ -97,6 +106,7 @@ describe('augx export target preflight and partial-write reporting', () => {
   beforeEach(() => {
     fsState.failReadPath = null;
     fsState.failWritePath = null;
+    fsState.failUnlinkCount = 0;
     fsState.writePaths.length = 0;
     resolverState.calls = 0;
     tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-export-preflight-'));
@@ -115,6 +125,7 @@ describe('augx export target preflight and partial-write reporting', () => {
   afterEach(() => {
     fsState.failReadPath = null;
     fsState.failWritePath = null;
+    fsState.failUnlinkCount = 0;
     cwdSpy.mockRestore();
     if (originalTimestamp === undefined) {
       delete process.env.AUGX_FAKE_NOW;
@@ -154,7 +165,7 @@ describe('augx export target preflight and partial-write reporting', () => {
     }
   });
 
-  it('reports exact progress and stops after a second-target replacement failure', async () => {
+  it('reports exact progress and restores earlier outputs after a second-target replacement failure', async () => {
     expect(await exportCommand({ target: 'all' })).toBe(EXIT.OK);
     const paths = targetPaths();
     const beforeHashes = paths.map(fileHash);
@@ -166,24 +177,54 @@ describe('augx export target preflight and partial-write reporting', () => {
     try {
       const result = await exportCommand({ target: 'all' });
       const afterDiagnostic = diagnostic(errorSpy);
-      const partialReport = afterDiagnostic.slice(
-        afterDiagnostic.indexOf('Partial export report:')
+      const transactionReport = afterDiagnostic.slice(
+        afterDiagnostic.indexOf('Export transaction report:')
       );
 
       expect(result).toBe(EXIT.IO);
-      expect(fsState.writePaths).toEqual(paths.slice(0, 2));
-      expect(partialReport).toContain(`Completed: ${paths[0]}`);
-      expect(partialReport).toContain(`Failed (unchanged): ${paths[1]}`);
-      expect(partialReport).toContain(`Not attempted: ${paths[2]}, ${paths[3]}`);
-      expect(partialReport).toContain('Recovery:');
+      expect(fsState.writePaths).toEqual([paths[0], paths[1], paths[0]]);
+      expect(transactionReport).toContain('Committed (verified new): none');
+      expect(transactionReport).toContain(`Restored (verified old): ${paths[0]}`);
+      expect(transactionReport).toContain(`Failed: ${paths[1]}`);
+      expect(transactionReport).toContain(`Pending: ${paths[2]}, ${paths[3]}`);
+      expect(transactionReport).toContain('Recovery:');
       expect(afterDiagnostic).not.toContain('PRIVATE_TEST_WRITE_DETAIL');
-      expect(fileHash(paths[0])).not.toBe(beforeHashes[0]);
+      expect(paths.map(fileHash)).toEqual(beforeHashes);
       expect(fileHash(paths[1])).toBe(beforeHashes[1]);
-      expect(fileHash(paths[2])).toBe(beforeHashes[2]);
-      expect(fileHash(paths[3])).toBe(beforeHashes[3]);
+      expect(afterDiagnostic).not.toContain('Export summary: 4 written');
     } finally {
       fsState.failWritePath = null;
       errorSpy.mockRestore();
+    }
+  });
+
+  it('returns I/O failure after cleanup trouble without reporting group success', async () => {
+    expect(await exportCommand({ target: 'all' })).toBe(EXIT.OK);
+    const paths = targetPaths();
+    const beforeHashes = paths.map(fileHash);
+    resolverState.modules = [makeModule('# Updated export rule\n')];
+    fsState.failUnlinkCount = 1;
+
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      const result = await exportCommand({ target: 'all' });
+      const afterDiagnostic = diagnostic(errorSpy);
+      const summary = diagnostic(logSpy);
+
+      expect(result).toBe(EXIT.IO);
+      expect(paths.map(fileHash).every((hash, index) => hash !== beforeHashes[index])).toBe(true);
+      expect(afterDiagnostic).toContain('failed during cleanup');
+      expect(afterDiagnostic).toContain('Committed (verified new):');
+      expect(afterDiagnostic).toContain('Failed cleanup:');
+      expect(afterDiagnostic).toContain('Recovery backup:');
+      expect(afterDiagnostic).not.toContain('PRIVATE_TEST_UNLINK_DETAIL');
+      expect(summary).toContain('Transaction failed; see the recovery report.');
+      expect(summary).not.toContain('0 written');
+    } finally {
+      fsState.failUnlinkCount = 0;
+      errorSpy.mockRestore();
+      logSpy.mockRestore();
     }
   });
 
@@ -281,7 +322,15 @@ describe('augx export target preflight and partial-write reporting', () => {
   it('refuses a hand-edited target without --force and replaces it with --force', async () => {
     const destination = path.join(tmp, 'CLAUDE.md');
     expect(await exportCommand({ target: 'claude-code' })).toBe(EXIT.OK);
-    fs.appendFileSync(destination, 'retained user edit\n', 'utf-8');
+    const generated = fs.readFileSync(destination, 'utf-8');
+    fs.writeFileSync(
+      destination,
+      generated.replace(
+        '<!-- AUGX MANAGED BLOCK END -->',
+        'retained user edit\n<!-- AUGX MANAGED BLOCK END -->'
+      ),
+      'utf-8'
+    );
     const handEditedBytes = fs.readFileSync(destination);
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
 

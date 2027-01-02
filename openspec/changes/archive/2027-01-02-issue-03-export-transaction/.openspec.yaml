@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2027-01-02
+goal: A failed group leaves every output verified at its old or new state, or
+  retains exact recovery material and reports actionable recovery steps.

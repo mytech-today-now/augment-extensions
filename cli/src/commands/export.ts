@@ -19,7 +19,13 @@ import {
 import type { ToolAdapter } from '../adapters/types';
 import { resolveLinkedModules } from '../lib/module-resolver';
 import { resolveExtensionsProjectRoot } from '../utils/extensions-config';
-import { writeFileAtomicallySync } from '../utils/atomic-file';
+import {
+  AtomicFileTransactionError,
+  readAtomicFileSnapshotSync,
+  writeFileAtomicallySync,
+  writeFilesAtomicallySync,
+} from '../utils/atomic-file';
+import type { AtomicFileSnapshot } from '../utils/atomic-file';
 import { assertPathWithinProject } from '../utils/path-safety';
 import {
   hasBeadsMcpServer,
@@ -166,11 +172,8 @@ function timestampFactory(): () => string {
  * stable across host operating systems.
  */
 function readExistingTarget(targetPath: string, preserveLineEndings = false): string | null {
-  if (!fs.existsSync(targetPath)) {
-    return null;
-  }
-  const content = fs.readFileSync(targetPath, 'utf-8');
-  return preserveLineEndings ? content : content.replace(/\r\n?/g, '\n');
+  const snapshot = readAtomicFileSnapshotSync(targetPath);
+  return readContentsFromSnapshot(snapshot, preserveLineEndings);
 }
 
 /**
@@ -180,9 +183,24 @@ function readExistingTarget(targetPath: string, preserveLineEndings = false): st
 function writeFileLF(targetPath: string, content: string, preserveLineEndings = false): number {
   const dir = path.dirname(targetPath);
   fs.mkdirSync(dir, { recursive: true });
-  const output = preserveLineEndings ? content : content.replace(/\r\n?/g, '\n');
+  const output = normalizeLineEndings(content, preserveLineEndings);
   writeFileAtomicallySync(targetPath, output);
   return Buffer.byteLength(output, 'utf-8');
+}
+
+function readContentsFromSnapshot(
+  snapshot: AtomicFileSnapshot,
+  preserveLineEndings: boolean
+): string | null {
+  if (!snapshot.exists) {
+    return null;
+  }
+  const content = (snapshot.bytes ?? Buffer.alloc(0)).toString('utf-8');
+  return preserveLineEndings ? content : content.replace(/\r\n?/g, '\n');
+}
+
+function normalizeLineEndings(content: string, preserveLineEndings: boolean): string {
+  return preserveLineEndings ? content : content.replace(/\r\n?/g, '\n');
 }
 
 /**
@@ -237,6 +255,7 @@ interface ExportTargetPlan {
   targetPath: string;
   content: string;
   writeNeeded: boolean;
+  preflightSnapshot?: AtomicFileSnapshot;
 }
 
 /**
@@ -355,16 +374,19 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
     }
     let existing: string | null;
     try {
+      const snapshot = readAtomicFileSnapshotSync(dest);
+      plan.preflightSnapshot = snapshot;
       if (coordinatedClaudeTarget) {
-        existing = fs.existsSync(dest) ? decodeClaudeFile(fs.readFileSync(dest)) : null;
+        existing = snapshot.exists
+          ? decodeClaudeFile(snapshot.bytes ?? Buffer.alloc(0))
+          : null;
       } else {
-        existing = readExistingTarget(dest, adapter.managedBlock === true);
+        existing = readContentsFromSnapshot(snapshot, adapter.managedBlock === true);
       }
-    } catch (error) {
-      const detail = error instanceof Error ? ` ${error.message}` : '';
+    } catch {
       console.error(
         chalk.red(
-          `[I/O error] Could not read ${dest}.${detail} No output files were written. Check the path and read permissions, then rerun.`
+          `[I/O error] Could not read ${dest}. No output files were written. Check the destination type, encoding, path, and read permissions, then rerun.`
         )
       );
       preflightIoError = true;
@@ -488,50 +510,81 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
     return finish(EXIT.DRIFT);
   }
 
-  // Commit only after every target passed preflight. A write failure stops
-  // later targets and reports exactly what completed, failed, or was skipped.
-  for (let index = 0; index < plans.length; index += 1) {
-    const plan = plans[index];
-    if (!plan.writeNeeded) {
-      continue;
-    }
-
+  // No destination is promoted until every changed target and its prior state
+  // have been staged by the batch writer.
+  const writePlans = plans.filter((plan) => plan.writeNeeded);
+  if (writePlans.length > 0) {
     try {
-      const bytes = writeFileLF(
-        plan.targetPath,
-        plan.content,
-        plan.adapter.managedBlock === true
-      );
-      if (options.verbose) {
-        console.log(
-          chalk.green(
-            `[write] ${plan.adapter.id} -> ${plan.targetPath} (${bytes} bytes)`
+      const byteCounts = writeFilesLF(writePlans);
+      for (const [index, plan] of writePlans.entries()) {
+        if (options.verbose) {
+          console.log(
+            chalk.green(
+              `[write] ${plan.adapter.id} -> ${plan.targetPath} (${byteCounts[index]} bytes)`
+            )
+          );
+        }
+        outcomes.push({
+          tool: plan.adapter.id,
+          targetPath: plan.targetPath,
+          bytes: byteCounts[index],
+          moduleCount: meta.modules.length,
+          status: 'written',
+        });
+      }
+    } catch (error) {
+      if (error instanceof AtomicFileTransactionError) {
+        const committedPaths = new Set(
+          error.report.entries
+            .filter((entry) => entry.state === 'new')
+            .map((entry) => entry.targetPath)
+        );
+        for (const plan of writePlans) {
+          if (committedPaths.has(plan.targetPath)) {
+            outcomes.push({
+              tool: plan.adapter.id,
+              targetPath: plan.targetPath,
+              bytes: Buffer.byteLength(
+                normalizeLineEndings(plan.content, plan.adapter.managedBlock === true),
+                'utf-8'
+              ),
+              moduleCount: meta.modules.length,
+              status: 'written',
+              detail: 'verified as committed during failed transaction',
+            });
+          }
+        }
+        const failedPlan = writePlans.find(
+          (plan) => plan.targetPath === error.report.failedTargetPath
+        ) ?? writePlans[0];
+        if (!committedPaths.has(failedPlan.targetPath)) {
+          outcomes.push({
+            tool: failedPlan.adapter.id,
+            targetPath: failedPlan.targetPath,
+            bytes: 0,
+            moduleCount: meta.modules.length,
+            status: 'io-failed',
+            detail: `transaction failed during ${error.report.phase}`,
+          });
+        }
+        printTransactionFailureReport(writePlans, error.report);
+      } else {
+        const failedPlan = writePlans[0];
+        outcomes.push({
+          tool: failedPlan.adapter.id,
+          targetPath: failedPlan.targetPath,
+          bytes: 0,
+          moduleCount: meta.modules.length,
+          status: 'io-failed',
+          detail: 'unexpected transaction failure',
+        });
+        console.error(
+          chalk.red(
+            `[I/O error] Export transaction failed unexpectedly. Verify these targets before retrying: ${writePlans.map((plan) => plan.targetPath).join(', ')}`
           )
         );
       }
-      outcomes.push({
-        tool: plan.adapter.id,
-        targetPath: plan.targetPath,
-        bytes,
-        moduleCount: meta.modules.length,
-        status: 'written',
-      });
-    } catch {
-      console.error(
-        chalk.red(
-          `[I/O error] Could not write ${plan.targetPath}. The destination was left unchanged. Check the path and write permissions, then rerun.`
-        )
-      );
-      outcomes.push({
-        tool: plan.adapter.id,
-        targetPath: plan.targetPath,
-        bytes: 0,
-        moduleCount: meta.modules.length,
-        status: 'io-failed',
-        detail: 'write failed',
-      });
-      printPartialWriteReport(plans, index, outcomes);
-      printSummary(outcomes);
+      printSummary(outcomes, true);
       return finish(EXIT.IO);
     }
   }
@@ -540,39 +593,105 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
   return finish(EXIT.OK);
 }
 
-function printPartialWriteReport(
-  plans: ExportTargetPlan[],
-  failedIndex: number,
-  outcomes: WriteOutcome[]
-): void {
-  const completedPaths = outcomes
-    .filter((outcome) => outcome.status === 'written')
-    .map((outcome) => outcome.targetPath);
-  const unprocessedPaths = plans
-    .slice(failedIndex + 1)
-    .filter((plan) => plan.writeNeeded)
-    .map((plan) => plan.targetPath);
+function writeFilesLF(plans: ExportTargetPlan[]): number[] {
+  const prepared = plans.map((plan) => {
+    if (!plan.preflightSnapshot) {
+      throw new Error(`No preflight snapshot is available for ${plan.targetPath}.`);
+    }
+    const contents = normalizeLineEndings(
+      plan.content,
+      plan.adapter.managedBlock === true
+    );
+    return {
+      targetPath: plan.targetPath,
+      contents,
+      expectedSnapshot: plan.preflightSnapshot,
+    };
+  });
 
-  console.error(chalk.yellow('\nPartial export report:'));
-  console.error(
-    chalk.yellow(
-      `  Completed: ${completedPaths.length > 0 ? completedPaths.join(', ') : 'none'}`
-    )
-  );
-  console.error(chalk.yellow(`  Failed (unchanged): ${plans[failedIndex].targetPath}`));
-  console.error(
-    chalk.yellow(
-      `  Not attempted: ${unprocessedPaths.length > 0 ? unprocessedPaths.join(', ') : 'none'}`
-    )
-  );
-  console.error(
-    chalk.yellow(
-      '  Recovery: The failed destination retains its prior bytes. Fix its path or write permissions, review the completed outputs above, then rerun the same export command. Use --force only after reviewing and saving content from a destination refused as drift.'
-    )
-  );
+  writeFilesAtomicallySync(prepared);
+  return prepared.map((entry) => Buffer.byteLength(entry.contents, 'utf-8'));
 }
 
-function printSummary(outcomes: WriteOutcome[]): void {
+function printTransactionFailureReport(
+  plans: ExportTargetPlan[],
+  report: AtomicFileTransactionError['report']
+): void {
+  const entriesByPath = new Map(report.entries.map((entry) => [entry.targetPath, entry]));
+  const committed = report.entries
+    .filter((entry) => entry.state === 'new')
+    .map((entry) => entry.targetPath);
+  const restored = report.entries
+    .filter((entry) => entry.state === 'old' && entry.operation === 'restored')
+    .map((entry) => entry.targetPath);
+  const pending = plans
+    .filter((plan) => {
+      if (plan.targetPath === report.failedTargetPath) {
+        return false;
+      }
+      const entry = entriesByPath.get(plan.targetPath);
+      return !entry || entry.operation === 'pending' || entry.operation === 'staged';
+    })
+    .map((plan) => plan.targetPath);
+  const uncertain = report.entries
+    .filter((entry) => entry.state === 'changed' || entry.state === 'unknown')
+    .map((entry) => entry.targetPath);
+  const title = report.errorCode
+    ? `[I/O error] Export transaction failed during ${report.phase} (${report.errorCode}).`
+    : `[I/O error] Export transaction failed during ${report.phase}.`;
+  console.error(chalk.red(title));
+  console.error(chalk.yellow('\nExport transaction report:'));
+  console.error(chalk.yellow(`  Committed (verified new): ${formatPaths(committed)}`));
+  console.error(chalk.yellow(`  Restored (verified old): ${formatPaths(restored)}`));
+  console.error(
+    chalk.yellow(
+      report.phase === 'cleanup'
+        ? `  Failed cleanup: ${formatPaths(report.recoveryPaths)}`
+        : `  Failed: ${report.failedTargetPath ?? 'target state verification'}`
+    )
+  );
+  console.error(chalk.yellow(`  Pending: ${formatPaths(pending)}`));
+  if (uncertain.length > 0) {
+    console.error(chalk.yellow(`  Changed or unreadable: ${formatPaths(uncertain)}`));
+  }
+
+  const recoveryFiles = new Set(report.recoveryPaths);
+  for (const entry of report.entries) {
+    if (entry.backupPath && recoveryFiles.has(entry.backupPath)) {
+      console.error(chalk.yellow(`  Recovery backup: ${entry.backupPath} -> ${entry.targetPath}`));
+    }
+    if (entry.stagedPath && recoveryFiles.has(entry.stagedPath)) {
+      console.error(chalk.yellow(`  Staged output: ${entry.stagedPath} -> ${entry.targetPath}`));
+    }
+  }
+  const reportedFiles = new Set(
+    report.entries.flatMap((entry) => [entry.backupPath, entry.stagedPath].filter(Boolean))
+  );
+  const unassociatedRecoveryFiles = report.recoveryPaths.filter((file) => !reportedFiles.has(file));
+  if (unassociatedRecoveryFiles.length > 0) {
+    console.error(chalk.yellow(`  Recovery files: ${formatPaths(unassociatedRecoveryFiles)}`));
+  }
+
+  if (committed.length > 0 || uncertain.length > 0 || report.recoveryPaths.length > 0) {
+    console.error(
+      chalk.yellow(
+        '  Recovery: Keep every listed recovery file. Fix the reported filesystem issue, restore a listed backup only when its target still contains this export\'s generated bytes, verify the target, then rerun the same export command. Do not remove a backup before verification.'
+      )
+    );
+  } else {
+    console.error(
+      chalk.yellow(
+        '  Recovery: All readable targets are unchanged or restored. Fix the failed path or permissions, then rerun the same export command.'
+      )
+    );
+  }
+}
+
+function formatPaths(paths: string[]): string {
+  return paths.length > 0 ? paths.join(', ') : 'none';
+}
+
+function printSummary(outcomes: WriteOutcome[], transactionFailed = false): void {
   const written = outcomes.filter((o) => o.status === 'written').length;
   const noop = outcomes.filter((o) => o.status === 'noop').length;
   const drift = outcomes.filter((o) => o.status === 'drift-refused').length;
@@ -586,7 +705,7 @@ function printSummary(outcomes: WriteOutcome[]): void {
       : '';
   console.log(
     chalk.gray(
-      `\nExport summary: ${written} written, ${noop} unchanged, ${drift} refused${ioSummary}.`
+      `\nExport summary: ${written} written, ${noop} unchanged, ${drift} refused${ioSummary}.${transactionFailed ? ' Transaction failed; see the recovery report.' : ''}`
     )
   );
 }
@@ -604,6 +723,7 @@ export const _exportInternals = {
   timestampFactory,
   readExistingTarget,
   writeFileLF,
+  writeFilesLF,
   dryRunLine,
   resolveOutputPath,
 };

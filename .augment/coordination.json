@@ -3378,7 +3378,8 @@
       "status": "active",
       "relatedTasks": [
         "bd-xjmp",
-        "bd-m9fh"
+        "bd-m9fh",
+        "bd-65je"
       ],
       "relatedRules": [
         "module-development.md",
@@ -3401,7 +3402,13 @@
         ".beads/issues.jsonl",
         "cli/src/utils/coordination-manifest.ts",
         "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/**",
-        "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/README.md"
+        "openspec/changes/archive/2026-12-13-issue-12-atomic-export-write/README.md",
+        "openspec/changes/archive/2027-01-02-issue-03-export-transaction/.openspec.yaml",
+        "openspec/changes/archive/2027-01-02-issue-03-export-transaction/proposal.md",
+        "openspec/changes/archive/2027-01-02-issue-03-export-transaction/design.md",
+        "openspec/changes/archive/2027-01-02-issue-03-export-transaction/tasks.md",
+        "openspec/changes/archive/2027-01-02-issue-03-export-transaction/specs/cross-platform/export-write-safety/spec.md",
+        "openspec/changes/archive/2027-01-02-issue-03-export-transaction/README.md"
       ],
       "dependencies": [
         "cross-platform/export-command"
@@ -21239,6 +21246,33 @@
         ".beads/issues.jsonl"
       ],
       "dependencies": []
+    },
+    "bd-65je": {
+      "title": "Export to all targets can leave a partial set after a write failure",
+      "status": "closed",
+      "relatedSpecs": [
+        "cross-platform/export-write-safety"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "no-em-dash.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/commands/export.ts",
+        "cli/src/utils/atomic-file.ts",
+        "tests/export-atomic-write.test.ts",
+        "tests/export-preflight.test.ts",
+        "openspec/specs/cross-platform/export-write-safety/spec.md",
+        "openspec/changes/archive/2027-01-02-issue-03-export-transaction/.openspec.yaml",
+        "openspec/changes/archive/2027-01-02-issue-03-export-transaction/proposal.md",
+        "openspec/changes/archive/2027-01-02-issue-03-export-transaction/design.md",
+        "openspec/changes/archive/2027-01-02-issue-03-export-transaction/tasks.md",
+        "openspec/changes/archive/2027-01-02-issue-03-export-transaction/specs/cross-platform/export-write-safety/spec.md",
+        "openspec/changes/archive/2027-01-02-issue-03-export-transaction/README.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -24843,7 +24877,8 @@
         "bd-fvk0",
         "bd-j9yp",
         "bd-s4al",
-        "bd-xsl7"
+        "bd-xsl7",
+        "bd-65je"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -25175,7 +25210,8 @@
         "bd-2xyf",
         "bd-ucb8",
         "bd-u8wn",
-        "bd-fx4f"
+        "bd-fx4f",
+        "bd-65je"
       ],
       "governedBy": [
         "cross-platform/export-command",
@@ -25744,7 +25780,8 @@
         "bd-mn3c",
         "bd-fvk0",
         "bd-j9yp",
-        "bd-xsl7"
+        "bd-xsl7",
+        "bd-65je"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -39552,7 +39589,8 @@
       "createdBy": "bd-xjmp",
       "modifiedBy": [
         "bd-m9fh",
-        "bd-u8wn"
+        "bd-u8wn",
+        "bd-65je"
       ],
       "governedBy": [
         "cross-platform/export-command",
@@ -39566,7 +39604,8 @@
     "openspec/specs/cross-platform/export-write-safety/spec.md": {
       "createdBy": "bd-xjmp",
       "modifiedBy": [
-        "bd-m9fh"
+        "bd-m9fh",
+        "bd-65je"
       ],
       "governedBy": [
         "cross-platform/export-write-safety"
@@ -39627,7 +39666,9 @@
     },
     "cli/src/utils/atomic-file.ts": {
       "createdBy": "bd-m9fh",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-65je"
+      ],
       "governedBy": [
         "cross-platform/export-write-safety"
       ],
@@ -39637,7 +39678,9 @@
     },
     "tests/export-atomic-write.test.ts": {
       "createdBy": "bd-m9fh",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-65je"
+      ],
       "governedBy": [
         "cross-platform/export-write-safety"
       ],
@@ -60549,6 +60592,66 @@
         "character-count-management.md",
         "no-em-dash.md",
         "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-issue-03-export-transaction/.openspec.yaml": {
+      "createdBy": "bd-65je",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-issue-03-export-transaction/proposal.md": {
+      "createdBy": "bd-65je",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-issue-03-export-transaction/design.md": {
+      "createdBy": "bd-65je",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-issue-03-export-transaction/tasks.md": {
+      "createdBy": "bd-65je",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-issue-03-export-transaction/specs/cross-platform/export-write-safety/spec.md": {
+      "createdBy": "bd-65je",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-issue-03-export-transaction/README.md": {
+      "createdBy": "bd-65je",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-write-safety"
+      ],
+      "rulesApplied": [
+        "no-em-dash.md"
       ]
     }
   }

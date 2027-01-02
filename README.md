@@ -6,11 +6,11 @@ Augment Extensions brings reusable, versioned coding standards, domain rules, wo
 
 [Get the npm package](https://www.npmjs.com/package/@mytechtoday/augment-extensions) · [Start the quickstart](#quickstart) · [Browse the module catalog](#module-catalog) · [Augx website](https://mytech.today/tools/augx/augx.html) · [Media kit](https://mytech.today/tools/augx/media-kit.html) · [See npm downloads](https://mytech.today/tools/augx.html#npm-downloads)
 
-[![Version](https://img.shields.io/badge/version-3.10.18-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.10.19-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
 MIT licensed · Install with npm · Add modules as your project grows.
 
-Source package version: **3.10.18**. This version adds 27 modules across access control, OWASP, privacy, design, documentation, migration, and testing, and strengthens module validation and package checks. See the [3.10.18 changes](CHANGELOG.md#31018---2026-12-31).
+Source package version: **3.10.19**. This patch adds 17 workflow modules, linked-module list transfer commands, and expanded security incident response guidance. See the [3.10.19 changes](CHANGELOG.md#31019---2027-01-01).
 
 **Distribution surfaces:** Augment Code · Claude Code · Cursor · Windsurf · GitHub Copilot · `AGENTS.md` · Agent Skills
 
@@ -34,7 +34,7 @@ Four categories cover language and framework standards, domain guidance, repeata
 | --- | ---: | --- |
 | [Coding standards](#coding-standards) | 60 | Practical guidance for languages, frameworks, platforms, and development tools. |
 | [Domain rules and visual design](#domain-rules) | 37 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, design, and platforms. |
-| [Workflows](#workflows) | 48 | Step-by-step processes and integrations for recurring development and team tasks. |
+| [Workflows](#workflows) | 64 | Step-by-step processes and integrations for recurring development and team tasks. |
 | [Examples](#examples) | 8 | Reusable project examples that show how patterns and integrations can fit together. |
 
 Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a plain-text list.
@@ -68,7 +68,7 @@ Then inspect "augx export --target agents-md" and
 
 Then start vibe coding.
 
-Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [Latest release](./CHANGELOG.md#31018---2026-12-31). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
+Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [Latest release](./CHANGELOG.md#31019---2027-01-01). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
 ## Table of Contents
 
 - [How it works](#how-it-works)
@@ -80,6 +80,7 @@ Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#c
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
+- [Changes Since npm v3.10.18](#changes-since-npm-v31018)
 - [Changes Since npm v3.10.17](#changes-since-npm-v31017)
 - [Changes Since npm v3.10.13](#changes-since-npm-v31013)
 - [Changes Since npm v3.10.11](#changes-since-npm-v31011)
@@ -317,6 +318,25 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 ```
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
+
+## Changes Since npm v3.10.18
+
+The published npm v3.10.18 package came from source commit [8e91986](https://github.com/mytech-today-now/augment-extensions/commit/8e919868052155956acb8ce42238f99cbf6e0f0c). Since that publication, this patch adds 17 workflow modules and linked-module list transfer commands.
+
+### Added
+
+- Add Accessibility Testing, Cloud Security Posture Management, Compliance Evidence, Coverage Enforcement, Network Security, Penetration Testing, Performance Testing, Secrets Hygiene, Secure SDLC, Security Architecture Review, Security Awareness, Security Monitoring, Software Supply-Chain Security, Test Data Management, Test Debt, Threat Modeling, and Vulnerability Management workflows.
+- Add `augx linked-modules export` and `augx linked-modules import` to transfer exact-version linked-module lists in validated JSON files, with rollback of newly linked modules when an import fails.
+
+### Changed
+
+- Expand Security Incident Response guidance for updated triage, containment, eradication, recovery, and follow-up practices.
+- Update the npm dependency `js-yaml` to `^4.3.3`.
+- Extend CLI and installed-package checks for workflow discovery, metadata, asset safety, search, linking, and catalog consistency. Refresh the maintained README inventory to 169 modules.
+
+### Repository-only
+
+- Add implementation prompts and OpenSpec records, refresh Beads and coordination data, and update marketing pages and release materials. These repository resources are not all included in the npm package.
 
 ## Changes Since npm v3.10.17
 
@@ -1803,7 +1823,7 @@ For faster iteration, run the relevant Vitest subset with `npm run test:unit` or
 
 ## Module Catalog
 
-This maintained overview lists 160 module entries: 60 coding standards, 37 domain-rule and visual-design modules, 55 workflows, and 8 examples. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for the complete generated catalog of currently discovered modules.
+This maintained overview lists 169 module entries: 60 coding standards, 37 domain-rule and visual-design modules, 64 workflows, and 8 examples. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for the complete generated catalog of currently discovered modules.
 
 <a id="coding-standards"></a>
 ### Coding Standards (60)
@@ -1911,7 +1931,7 @@ This maintained overview lists 160 module entries: 60 coding standards, 37 domai
 - [Visual Design System](augment-extensions/visual-design/README.md) (<code>visual-design</code>): Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation. Rule topics: Accessibility, Color, Typography, and Motion Rules; Design Practice Rules; Visual Design Guidance Index; Platform and Layout Guidance.
 
 <a id="workflows"></a>
-### Workflows (55)
+### Workflows (64)
 
 - [Brand Consistency Workflow](augment-extensions/workflows/brand-consistency/README.md) (<code>workflows/brand-consistency</code>): Project-agnostic guidance for applying documented project voice and visual identity across interfaces and content, reviewing AI-assisted work, and recording evidence, exceptions, and approvals.
 
@@ -1972,6 +1992,15 @@ This maintained overview lists 160 module entries: 60 coding standards, 37 domai
 
 - [Secrets Hygiene Workflow](augment-extensions/workflows/secrets-hygiene/README.md) (<code>workflows/secrets-hygiene</code>): Project-agnostic guidance for inventorying and detecting exposed credentials, responding safely, revoking or rotating them, removing inappropriate copies, and verifying coverage. Rule topics: Scope, Owners, and Inventory; Continuous Detection and Prevention; Triage and Exposure Response; Containment, Revocation, and Rotation; Elimination, Storage, and History; Verification and Recurrence; Records and Reporting.
 - [Network Security Workflow](augment-extensions/workflows/network-security/README.md) (<code>workflows/network-security</code>): Project-agnostic guidance for flow inventories, segmentation, firewall policy, service-to-service controls, bounded validation, and ongoing review. Rule topics: Scope and Authority; Network Map and Flow Inventory; Segmentation and Trust Boundaries; Firewall Policy Lifecycle; Service-to-Service Controls; Validation and Evidence; Operations and Continuous Review.
+- [Accessibility Testing Workflow](augment-extensions/workflows/accessibility-testing/README.md) (<code>workflows/accessibility-testing</code>): Project-agnostic guidance for planning and reporting risk-based automated and manual accessibility checks for user interface changes. Rule topics: Accessibility Testing Rule Index; Project Authority and Criteria; Plan by Flow and Risk; Automated Checks; Manual Evaluation; Results and Issue Handling; Safe and Platform-Aware Testing.
+- [Penetration Testing Workflow](augment-extensions/workflows/penetration-testing/README.md) (<code>workflows/penetration-testing</code>): Project-agnostic guidance for planning, authorizing, conducting, reporting, remediating, and retesting internal or external penetration assessments. Rule topics: Penetration Testing Workflow Index; Intake and Objectives; Authorization, Scope, and Rules of Engagement; Readiness and Safety; Controlled Execution and Evidence; Findings, Reporting, and Prioritization; Remediation, Retesting, and Closure.
+- [Secure SDLC Workflow](augment-extensions/workflows/secure-sdlc/README.md) (<code>workflows/secure-sdlc</code>): Project-agnostic guidance for connecting risk-based security requirements, design, implementation, verification, release, and operational feedback. Rule topics: Secure SDLC Rules Index; Requirements and Planning; Design and Risk Analysis; Implementation; Testing and Verification; Release and Deployment; Operations and Feedback; Handoffs and Risk-Based Depth.
+- [Security Architecture Review Workflow](augment-extensions/workflows/security-architecture-review/README.md) (<code>workflows/security-architecture-review</code>): Evidence-based workflow to review architecture against least privilege, defense in depth, and zero trust, documenting scope, uncertainty, findings, residual risk, and decisions. Rule topics: Security Architecture Review Rules Index; Scope and Evidence; Map Architecture Context; Assess Least Privilege; Assess Defense in Depth; Assess Zero Trust Principles; Findings, Decisions, and Follow-up.
+- [Security Monitoring Workflow](augment-extensions/workflows/security-monitoring/README.md) (<code>workflows/security-monitoring</code>): Project-agnostic guidance for defining, validating, tuning, and maintaining security detections, alert handling, and bounded response playbooks. Rule topics: Security Monitoring Rules Index; Scope, Objectives, and Authority; Telemetry and Data Handling; Detection Use Cases; Validation and Tuning; Alert Triage and Escalation; Response Playbooks; Measurement and Maintenance.
+- [Test Data Management Workflow](augment-extensions/workflows/test-data-management/README.md) (<code>workflows/test-data-management</code>): Project-agnostic guidance for selecting, generating, isolating, transforming, validating, and cleaning up test data under the consuming project's policies. Rule topics: Test Data Management Rule Index; Authority and Environment; Synthetic Fixtures; Approved Sources and Transformation; Isolation and Controlled Use; Validation and Disclosure; Cleanup and Recovery; Review and Reporting.
+- [Test Debt Workflow](augment-extensions/workflows/test-debt/README.md) (<code>workflows/test-debt</code>): Project-agnostic guidance for finding, prioritizing, and reducing evidence-backed test debt while preserving useful test signal. Rule topics: Test Debt Workflow Rules Index; Find and Record Test Debt; Classify and Prioritize Test Debt; Reduce Missing Coverage and Fragility; Investigate Flaky Tests; Improve Test Feedback Time; Verify and Revisit Test Debt.
+- [Threat Modeling Workflow](augment-extensions/workflows/threat-modeling/README.md) (<code>workflows/threat-modeling</code>): Project-agnostic pre-change workflow to scope system boundaries, map assets and flows, identify threats, assess uncertainty, and verify mitigations. Rule topics: Threat Modeling Rules Index; Trigger and Scope; Assets, Flows, and Boundaries; Threats and Risk; Mitigations and Evidence; Record, Review, and Maintenance.
+- [Vulnerability Management Workflow](augment-extensions/workflows/vulnerability-management/README.md) (<code>workflows/vulnerability-management</code>): Project-agnostic guidance for authorized vulnerability discovery, evidence-based triage, contextual prioritization, remediation, exceptions, verification, and reporting. Rule topics: Vulnerability Management Rules Index; Scope, Authorization, and Ownership; Discovery and Intake; Triage and Prioritization; Remediation, Mitigation, and Exceptions; Verification, Closure, and Reassessment; Reporting and Continuous Improvement.
 
 <a id="examples"></a>
 ### Examples (8)
@@ -1989,7 +2018,7 @@ This maintained overview lists 160 module entries: 60 coding standards, 37 domai
 
 The `augment-extensions/skills/` and top-level `skills/` trees contain reusable agent skills, managed through `augx skill`. Skill categories include analysis, generation, integration, retrieval, transformation, and utility. See the [skills guide](./skills/README.md) for details.
 
-Use `augx list` or `augx list --json` to see the modules bundled with the installed CLI release. This README inventory reflects all module manifests checked into this repository.
+Use `augx list` or `augx list --json` to see the modules bundled with the installed CLI release. This README inventory reflects all 169 module manifests maintained in this repository.
 
 ## Per-Tool Consumer Notes
 

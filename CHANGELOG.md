@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.19] - 2027-01-01
+
+### Added
+
+- Add 17 workflow modules for accessibility testing, cloud security posture, compliance evidence, coverage enforcement, network security, penetration testing, performance testing, secrets hygiene, secure SDLC, security architecture review, security awareness, security monitoring, supply-chain security, test data management, test debt, threat modeling, and vulnerability management.
+- Add `augx linked-modules export` and `augx linked-modules import` for validated transfer of exact-version linked-module lists, including rollback of newly linked modules after an import failure.
+
+### Changed
+
+- Expand Security Incident Response guidance with updated triage, containment, eradication, recovery, and follow-up practices.
+- Update the npm dependency `js-yaml` to `^4.3.3`.
+- Expand CLI and installed-package verification for module discovery, metadata, asset safety, search, linking, and catalog consistency. Update the maintained module inventory to 169.
+
+### Repository-only
+
+- Add implementation prompts and OpenSpec records, refresh Beads and coordination data, and update marketing pages and release materials. These repository resources are not all included in the npm package.
+
 ## [3.10.18] - 2026-12-31
 
 ### Added

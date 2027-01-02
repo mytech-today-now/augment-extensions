@@ -172,7 +172,7 @@ describe('Penetration Testing workflow module integration', () => {
     const generatedCatalog = generateModulesCatalog();
     expect(generatedCatalog).toContain('- **Module**: ' + tick + id + tick);
     expect(fs.readFileSync(path.join(repository, 'cli', 'MODULES.md'), 'utf8')).toContain(id);
-    expect(fs.readFileSync(path.join(repository, 'modules.md'), 'utf8')).toContain('<code>' + id + '</code>');
+    expect(fs.readFileSync(path.join(repository, 'modules.md'), 'utf8')).toContain('`' + id + '`');
     expect(fs.readFileSync(path.join(repository, 'README.md'), 'utf8')).toContain('penetration-testing');
   });
 

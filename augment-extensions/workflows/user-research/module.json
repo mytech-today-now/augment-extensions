@@ -1,0 +1,67 @@
+{
+  "name": "user-research",
+  "version": "1.0.0",
+  "displayName": "User Research Workflow",
+  "description": "Project-agnostic guidance for planning, conducting, synthesizing, and sharing interviews, surveys, and usability tests that inform product decisions.",
+  "type": "workflows",
+  "author": "Augment Extensions",
+  "license": "MIT",
+  "augment": {
+    "characterCount": 47030,
+    "priority": "medium",
+    "category": "workflows"
+  },
+  "dependencies": [],
+  "installation": {
+    "required": false,
+    "steps": [
+      "Link the static guidance with augx link workflows/user-research.",
+      "Read rules/00-index.md and select the stages that fit the decision.",
+      "Apply the consuming project's research, privacy, accessibility, and review policies."
+    ]
+  },
+  "tags": [
+    "user research",
+    "UX research",
+    "research planning",
+    "research methods",
+    "interviews",
+    "surveys",
+    "usability testing",
+    "participant recruitment",
+    "informed consent",
+    "research synthesis",
+    "evidence-based decisions",
+    "research ethics",
+    "research privacy",
+    "project-agnostic",
+    "workflow"
+  ],
+  "files": [
+    "README.md",
+    "examples/README.md",
+    "examples/research-brief-template.md",
+    "examples/synthetic-account-recovery-study.md",
+    "module.json",
+    "rules/00-index.md",
+    "rules/01-frame-decision-and-plan.md",
+    "rules/02-select-method-and-scope.md",
+    "rules/03-recruitment-consent-and-privacy.md",
+    "rules/04-conduct-interviews-surveys-and-tests.md",
+    "rules/05-analyze-evidence-and-synthesize.md",
+    "rules/06-share-decide-and-follow-up.md"
+  ],
+  "guiAssets": [
+    "README.md",
+    "examples/README.md",
+    "examples/research-brief-template.md",
+    "examples/synthetic-account-recovery-study.md",
+    "rules/00-index.md",
+    "rules/01-frame-decision-and-plan.md",
+    "rules/02-select-method-and-scope.md",
+    "rules/03-recruitment-consent-and-privacy.md",
+    "rules/04-conduct-interviews-surveys-and-tests.md",
+    "rules/05-analyze-evidence-and-synthesize.md",
+    "rules/06-share-decide-and-follow-up.md"
+  ]
+}

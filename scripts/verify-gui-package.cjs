@@ -153,6 +153,8 @@ const uiDesignReviewId = 'workflows/ui-design-review';
 expected.push(uiDesignReviewId);
 const designCritiqueId = 'workflows/design-critique';
 expected.push(designCritiqueId);
+const userResearchId = 'workflows/user-research';
+expected.push(userResearchId);
 const designSystemId = 'workflows/design-system';
 expected.push(designSystemId);
 const designDebtId = 'workflows/design-debt';
@@ -387,6 +389,50 @@ async function verify(consumer, packageRoot) {
   });
   const listed = check('recent canonical additions packaged and discoverable', () => JSON.parse(command(['list', '--json']).stdout));
   for (const id of expected) assert(listed.some(m => m.name === id), `Packaged discovery is missing ${id}`);
+  const packagedUserResearch = discoverModules().find(module => module.fullName === userResearchId);
+  check('installed user-research metadata, assets, search, and CLI reads survive packaging', () => {
+    assert(packagedUserResearch, 'Packaged user-research workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === userResearchId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedUserResearch.path, 'module.json'), 'utf8'));
+    const moduleSystem = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'user-research');
+    assert.strictEqual(manifest.displayName, 'User Research Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.strictEqual(packagedUserResearch.metadata.description, manifest.description);
+    assert.deepStrictEqual(manifest.guiAssets.slice().sort(), getGuiModuleAssets(packagedUserResearch));
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)));
+    assert(manifest.guiAssets.every(asset => asset.endsWith('.md')));
+    assert(!manifest.guiAssets.includes('module.json'));
+    assert(moduleSystem.validateModuleMetadata(manifest).valid, 'Packaged user-research metadata is invalid');
+    assert.strictEqual(moduleSystem.calculateModuleCharacterCount(packagedUserResearch.path), manifest.augment.characterCount);
+    assert.strictEqual(filterModulesForGui(discoverModules()).filter(module => module.fullName === userResearchId).length, 1);
+    assert(command(['validate', userResearchId]).stdout.includes('Character count matches declaration'));
+    assert(command(['list']).stdout.includes(userResearchId));
+    const details = JSON.parse(command(['show', userResearchId, '--json']).stdout);
+    assert.strictEqual(details.name, userResearchId);
+    assert.strictEqual(details.type, 'workflows');
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedUserResearch.path, asset), 'utf8');
+      assert(content.trim().length > 0, 'Packaged user-research asset was empty: ' + asset);
+      assert(command(['show', userResearchId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged user-research asset was not readable: ' + asset);
+    }
+    for (const query of [userResearchId, 'user research', 'interviews', 'participant recruitment', 'usability testing']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + userResearchId), 'Packaged user-research search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + userResearchId).length - 1, 1,
+        'Packaged user-research search returned a duplicate for ' + query);
+      assert(moduleSystem.moduleMatchesSearch(packagedUserResearch, query),
+        'Generic module search did not match ' + query);
+    }
+    assert(!command(['search', 'unrelated imaginary module query']).stdout.includes('Module: ' + userResearchId),
+      'Unrelated search unexpectedly returned the user-research workflow');
+    const malformed = { ...packagedUserResearch, metadata: { ...packagedUserResearch.metadata, guiAssets: 'README.md' } };
+    assert.strictEqual(filterModulesForGui([malformed]).length, 0,
+      'Malformed user-research GUI metadata remained browseable');
+  });
+
   const responsiveDesign = discoverModules().find(module => module.fullName === responsiveDesignId);
   const accessibilityDesign = discoverModules().find(module => module.fullName === accessibilityDesignId);
   check('installed accessibility-design workflow metadata, assets, search, details, and validation survive packaging', () => {

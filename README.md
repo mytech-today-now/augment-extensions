@@ -36,7 +36,7 @@ Five catalog sections follow the alphabetical module ID groups used by the CLI a
 | [Domain rules](#domain-rules) | 36 | Subject-focused rules for software architecture, security, data, SEO, sales, marketing, and platforms. |
 | [Examples](#examples) | 8 | Reusable project examples that show how patterns and integrations can fit together. |
 | [Visual design](#visual-design) | 1 | Interface design guidance, vendor palettes, design references, and responsive validation. |
-| [Workflows](#workflows) | 65 | Step-by-step processes and integrations for recurring development and team tasks. |
+| [Workflows](#workflows) | 66 | Step-by-step processes and integrations for recurring development and team tasks. |
 
 Get the [alphabetized, two-column module names](docs/marketing/names.txt) as a plain-text list.
 
@@ -1824,7 +1824,7 @@ For faster iteration, run the relevant Vitest subset with `npm run test:unit` or
 
 ## Module Catalog
 
-This maintained overview lists 170 module entries in the same alphabetical category and module-ID order as the CLI link list and GUI: 60 coding standards, 36 domain rules, 8 examples, 1 visual-design module, and 65 workflows. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for the complete generated catalog of currently discovered modules.
+This maintained overview lists 171 module entries in the same alphabetical category and module-ID order as the CLI link list and GUI: 60 coding standards, 36 domain rules, 8 examples, 1 visual-design module, and 66 workflows. Each entry includes its manifest summary, rule headings where present, and a link to its module guide. The guide contains the full guidance, examples, prerequisites, and limitations. See [modules.md](./modules.md) for the complete generated catalog of currently discovered modules.
 
 <a id="coding-standards"></a>
 ### Coding Standards (60)
@@ -1948,7 +1948,7 @@ This maintained overview lists 170 module entries in the same alphabetical categ
 - [Visual Design System](augment-extensions/visual-design/README.md) (<code>visual-design</code>): Design guidance, vendor palettes, source-based web-page style references, and responsive validation for interfaces across web, mobile, desktop, print, film, and image generation. Rule topics: Accessibility, Color, Typography, and Motion Rules; Design Practice Rules; Visual Design Guidance Index; Platform and Layout Guidance.
 
 <a id="workflows"></a>
-### Workflows (64)
+### Workflows (66)
 
 - [Access Control Review Workflow](augment-extensions/workflows/access-control-review/README.md) (<code>workflows/access-control-review</code>): Project-agnostic guidance for authorization design, implementation review, automated and manual assessment, monitoring, and reassessment. Rule topics: Scope and Authorization Design; Implementation Review; Automated Review and Testing; Manual Review; Monitoring and Reassessment.
 - [Accessibility Design Workflow](augment-extensions/workflows/accessibility-design/README.md) (<code>workflows/accessibility-design</code>): Project-agnostic guidance for integrating access needs into discovery, requirements, interface design, handoff, and evidence-based review without selecting project policy or claiming conformance. Rule topics: Project Scope and People; Requirements and Acceptance Criteria; Accessible Design Decisions; Specification and Handoff; Review Evidence and Follow-up.
@@ -2012,6 +2012,7 @@ This maintained overview lists 170 module entries in the same alphabetical categ
 - [Token Budget Workflow](augment-extensions/workflows/token-budget/README.md) (<code>workflows/token-budget</code>): Project-agnostic guidance for token-aware planning, usage tracking, context compaction, safe stops, scope reduction, and budget-aware review. Rule topics: Budget-aware planning; Usage tracking; Context compaction; Safe stops and handoffs.
 - [Tool Calling Workflow](augment-extensions/workflows/tool-calling/README.md) (<code>workflows/tool-calling</code>): Project-agnostic guidance for tool contracts, proposal validation, trusted authorization, bounded execution, error recovery, privacy-aware observability, and testing. Rule topics: Contracts and selection; Validation and authorization; Safe execution and control flow; Errors and recovery; Observability and privacy; Testing and evaluation.
 - [UI Design Review Workflow](augment-extensions/workflows/ui-design-review/README.md) (<code>workflows/ui-design-review</code>): Project-agnostic workflow for reviewing UI changes against user goals, established design systems, applicable accessibility expectations, interaction behavior, and observed evidence. Rule topics: Review Index; Scope and Evidence; Authority and Hierarchy; Accessibility and Interaction; States and Presentation Variations; Findings and Evidence; Human Validation and Follow-up.
+- [User Research Workflow](augment-extensions/workflows/user-research/README.md) (<code>workflows/user-research</code>): Project-agnostic guidance for planning, conducting, synthesizing, and sharing interviews, surveys, and usability tests that inform product decisions. Rule topics: User Research Workflow Index; Frame the Decision and Plan the Study; Select a Method and Set Scope; Recruitment, Consent, Accessibility, and Privacy; Conduct Interviews, Surveys, and Usability Tests; Analyze Evidence and Synthesize; Share, Decide, and Follow Up.
 - [Visual Design Workflow](augment-extensions/workflows/visual-design/README.md) (<code>workflows/visual-design</code>): Project-agnostic workflow for applying and reviewing visual design against goals, constraints, project design systems, and available evidence. Rule topics: Context and Evidence; Apply Visual Principles; Review Designs; Reporting and Limitations.
 - [Vulnerability Management Workflow](augment-extensions/workflows/vulnerability-management/README.md) (<code>workflows/vulnerability-management</code>): Project-agnostic guidance for authorized vulnerability discovery, evidence-based triage, contextual prioritization, remediation, exceptions, verification, and reporting. Rule topics: Vulnerability Management Rules Index; Scope, Authorization, and Ownership; Discovery and Intake; Triage and Prioritization; Remediation, Mitigation, and Exceptions; Verification, Closure, and Reassessment; Reporting and Continuous Improvement.
 - [WordPress Plugin Development Workflow](augment-extensions/workflows/wordpress-plugin/README.md) (<code>workflows/wordpress-plugin</code>): Complete workflows for WordPress plugin development including scaffolding, development, testing, and WordPress.org submission processes. Optimized for AI-assisted development with OpenSpec and Beads integration. Rule topics: WordPress Plugin Development Best Practices; WordPress Plugin Development Workflow; WordPress.org Plugin Submission Workflow; WordPress Plugin Testing Workflow.
@@ -2020,7 +2021,7 @@ This maintained overview lists 170 module entries in the same alphabetical categ
 
 The `augment-extensions/skills/` and top-level `skills/` trees contain reusable agent skills, managed through `augx skill`. Skill categories include analysis, generation, integration, retrieval, transformation, and utility. See the [skills guide](./skills/README.md) for details.
 
-Use `augx list` or `augx list --json` to see the modules bundled with the installed CLI release. This README inventory reflects all 170 module manifests maintained in this repository.
+Use `augx list` or `augx list --json` to see the modules bundled with the installed CLI release. This README inventory reflects all 171 module manifests maintained in this repository.
 
 ## Per-Tool Consumer Notes
 

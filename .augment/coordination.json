@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-02T19:17:04.579Z",
+  "lastUpdated": "2027-01-02T19:28:04.161Z",
   "specs": {
     "workflows/design-critique": {
       "path": "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
@@ -21171,6 +21171,39 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-s4al": {
+      "title": "Add the project-agnostic user research workflow module",
+      "status": "closed",
+      "relatedSpecs": [],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        "augment-extensions/workflows/user-research/README.md",
+        "augment-extensions/workflows/user-research/examples/README.md",
+        "augment-extensions/workflows/user-research/examples/research-brief-template.md",
+        "augment-extensions/workflows/user-research/examples/synthetic-account-recovery-study.md",
+        "augment-extensions/workflows/user-research/module.json",
+        "augment-extensions/workflows/user-research/rules/00-index.md",
+        "augment-extensions/workflows/user-research/rules/01-frame-decision-and-plan.md",
+        "augment-extensions/workflows/user-research/rules/02-select-method-and-scope.md",
+        "augment-extensions/workflows/user-research/rules/03-recruitment-consent-and-privacy.md",
+        "augment-extensions/workflows/user-research/rules/04-conduct-interviews-surveys-and-tests.md",
+        "augment-extensions/workflows/user-research/rules/05-analyze-evidence-and-synthesize.md",
+        "augment-extensions/workflows/user-research/rules/06-share-decide-and-follow-up.md",
+        "cli/src/commands/__tests__/user-research-workflow-module.integration.test.ts",
+        "scripts/verify-gui-package.cjs",
+        "README.md",
+        "cli/MODULES.md",
+        "modules.md",
+        ".augment/coordination.json",
+        ".beads/issues.jsonl"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -23537,7 +23570,8 @@
         "bd-33yn",
         "bd-dbxh",
         "bd-mn3c",
-        "bd-j9yp"
+        "bd-j9yp",
+        "bd-s4al"
       ],
       "governedBy": [
         "terminal-manager",
@@ -24770,7 +24804,8 @@
         "bd-dbxh",
         "bd-mn3c",
         "bd-fvk0",
-        "bd-j9yp"
+        "bd-j9yp",
+        "bd-s4al"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -25921,7 +25956,8 @@
         "bd-dbxh",
         "bd-mn3c",
         "bd-fvk0",
-        "bd-j9yp"
+        "bd-j9yp",
+        "bd-s4al"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -26853,7 +26889,8 @@
         "bd-33yn",
         "bd-dbxh",
         "bd-mn3c",
-        "bd-j9yp"
+        "bd-j9yp",
+        "bd-s4al"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -27063,7 +27100,8 @@
         "bd-33yn",
         "bd-dbxh",
         "bd-mn3c",
-        "bd-j9yp"
+        "bd-j9yp",
+        "bd-s4al"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -60111,6 +60149,175 @@
         "no-unnecessary-docs.md",
         "no-em-dash.md",
         "augment-extensions-workflow.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/user-research/README.md": {
+      "createdBy": "bd-s4al",
+      "modifiedBy": [
+        "bd-s4al"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/user-research/examples/README.md": {
+      "createdBy": "bd-s4al",
+      "modifiedBy": [
+        "bd-s4al"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/user-research/examples/research-brief-template.md": {
+      "createdBy": "bd-s4al",
+      "modifiedBy": [
+        "bd-s4al"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/user-research/examples/synthetic-account-recovery-study.md": {
+      "createdBy": "bd-s4al",
+      "modifiedBy": [
+        "bd-s4al"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/user-research/module.json": {
+      "createdBy": "bd-s4al",
+      "modifiedBy": [
+        "bd-s4al"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/user-research/rules/00-index.md": {
+      "createdBy": "bd-s4al",
+      "modifiedBy": [
+        "bd-s4al"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/user-research/rules/01-frame-decision-and-plan.md": {
+      "createdBy": "bd-s4al",
+      "modifiedBy": [
+        "bd-s4al"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/user-research/rules/02-select-method-and-scope.md": {
+      "createdBy": "bd-s4al",
+      "modifiedBy": [
+        "bd-s4al"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/user-research/rules/03-recruitment-consent-and-privacy.md": {
+      "createdBy": "bd-s4al",
+      "modifiedBy": [
+        "bd-s4al"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/user-research/rules/04-conduct-interviews-surveys-and-tests.md": {
+      "createdBy": "bd-s4al",
+      "modifiedBy": [
+        "bd-s4al"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/user-research/rules/05-analyze-evidence-and-synthesize.md": {
+      "createdBy": "bd-s4al",
+      "modifiedBy": [
+        "bd-s4al"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "augment-extensions/workflows/user-research/rules/06-share-decide-and-follow-up.md": {
+      "createdBy": "bd-s4al",
+      "modifiedBy": [
+        "bd-s4al"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "cli/src/commands/__tests__/user-research-workflow-module.integration.test.ts": {
+      "createdBy": "bd-s4al",
+      "modifiedBy": [
+        "bd-s4al"
+      ],
+      "governedBy": [],
+      "rulesApplied": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
         "coordination-system.md"
       ]
     }

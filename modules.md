@@ -2915,6 +2915,25 @@ augx link workflows/tool-calling
 augx link workflows/ui-design-review
 ```
 
+### User Research Workflow
+- **Module**: `workflows/user-research`
+- **Version**: 1.0.0
+- **Character Count**: ~47,030
+- **Description**: Project-agnostic guidance for planning, conducting, synthesizing, and sharing interviews, surveys, and usability tests that inform product decisions.
+- **Contents**:
+  - 00 index
+  - 01 frame decision and plan
+  - 02 select method and scope
+  - 03 recruitment consent and privacy
+  - 04 conduct interviews surveys and tests
+  - 05 analyze evidence and synthesize
+  - 06 share decide and follow up
+
+**Usage**:
+```bash
+augx link workflows/user-research
+```
+
 ### Visual Design Workflow
 - **Module**: `workflows/visual-design`
 - **Version**: 1.0.0
@@ -3100,10 +3119,10 @@ augx link workflows/wordpress-plugin
 
 ## Statistics
 
-- **Total Modules**: 170
+- **Total Modules**: 171
 - **Coding Standards**: 60
 - **Domain Rules**: 37
-- **Workflows**: 62
+- **Workflows**: 63
 - **Examples**: 8
 - **Workflow**: 3
-- **Total Character Count**: ~8,517,356
+- **Total Character Count**: ~8,564,386

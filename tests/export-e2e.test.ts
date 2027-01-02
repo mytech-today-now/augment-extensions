@@ -114,6 +114,66 @@ function versionOnlyDriftMessage(
   return `Only the augx-version banner differs in ${path.basename(goldenPath)} (golden: ${goldenVersion}, package.json: ${packageVersion}). Regenerate the export goldens with npx vitest run tests/export-e2e.test.ts -u.`;
 }
 
+function assertSameContentExceptVersion(
+  actual: string,
+  golden: string,
+  goldenPath: string
+): void {
+  if (
+    normalizeBannerVersion(normalizeLineEndings(actual)) !==
+    normalizeBannerVersion(normalizeLineEndings(golden))
+  ) {
+    throw new Error(
+      `Refusing to update ${path.basename(goldenPath)} because non-version content differs`
+    );
+  }
+}
+
+function updateVersionOnlyGolden(
+  actual: string,
+  golden: string,
+  goldenPath: string,
+  packageVersion: string
+): void {
+  assertSameContentExceptVersion(actual, golden, goldenPath);
+  const tempPath = `${goldenPath}.${process.pid}.${Date.now()}.tmp`;
+  let fileDescriptor: number | undefined;
+  let tempCreated = false;
+
+  try {
+    fileDescriptor = fs.openSync(tempPath, 'wx');
+    tempCreated = true;
+    fs.writeFileSync(
+      fileDescriptor,
+      replaceBannerVersion(golden, packageVersion),
+      'utf-8'
+    );
+    fs.closeSync(fileDescriptor);
+    fileDescriptor = undefined;
+    fs.renameSync(tempPath, goldenPath);
+    tempCreated = false;
+  } catch (error) {
+    if (fileDescriptor !== undefined) {
+      try {
+        fs.closeSync(fileDescriptor);
+      } catch {
+        // Preserve the original update error.
+      }
+    }
+    if (tempCreated) {
+      try {
+        fs.unlinkSync(tempPath);
+      } catch {
+        // Preserve the original golden and update error.
+      }
+    }
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new Error(
+      `Unable to safely refresh ${path.basename(goldenPath)}; original golden is unchanged: ${reason}`
+    );
+  }
+}
+
 function normalizeLineEndings(content: string): string {
   return content.replace(/\r\n/g, '\n');
 }
@@ -235,6 +295,30 @@ describe('augx export --target all (I1, end-to-end)', () => {
     const packageVersion = (
       JSON.parse(fs.readFileSync(PACKAGE_JSON_PATH, 'utf-8')) as { version: string }
     ).version;
+    const updateSnapshots =
+      expect.getState().snapshotState.snapshotUpdateState === 'all';
+
+    if (updateSnapshots) {
+      // Validate every target before writing any golden so a content mismatch
+      // cannot leave a partially refreshed set.
+      for (const t of TARGETS) {
+        const goldenPath = path.join(GOLDENS_DIR, t.goldenName);
+        const golden = fs.readFileSync(goldenPath, 'utf-8');
+        const actual = firstSnapshot[t.tool];
+        assertSameContentExceptVersion(actual, golden, goldenPath);
+        expect(readBannerVersion(actual, t.tool)).toBe(packageVersion);
+      }
+
+      for (const t of TARGETS) {
+        const goldenPath = path.join(GOLDENS_DIR, t.goldenName);
+        const golden = fs.readFileSync(goldenPath, 'utf-8');
+        const actual = firstSnapshot[t.tool];
+        if (actual !== golden) {
+          updateVersionOnlyGolden(actual, golden, goldenPath, packageVersion);
+        }
+      }
+    }
+
     for (const t of TARGETS) {
       const goldenPath = path.join(GOLDENS_DIR, t.goldenName);
       const actual = firstSnapshot[t.tool];
@@ -268,6 +352,19 @@ describe('augx export --target all (I1, end-to-end)', () => {
         after,
         `${t.relPath} must be byte-identical on idempotent re-export`
       ).toBe(firstSnapshot[t.tool]);
+    }
+  });
+
+  it('keeps every target golden banner synchronized with root package.json', () => {
+    const packageVersion = readAugxVersion();
+
+    for (const t of TARGETS) {
+      const goldenPath = path.join(GOLDENS_DIR, t.goldenName);
+      const golden = fs.readFileSync(goldenPath, 'utf-8');
+      expect(
+        readBannerVersion(golden, t.goldenName),
+        `${t.tool} golden augx-version must match root package.json`
+      ).toBe(packageVersion);
     }
   });
 
@@ -323,13 +420,42 @@ describe('augx export --target all (I1, end-to-end)', () => {
     expect(message).toContain('Only the augx-version banner differs');
     expect(message).toContain('Regenerate the export goldens');
 
+    const versionOnlyFixturePath = path.join(tmp, 'version-only-drift.md');
+    fs.writeFileSync(versionOnlyFixturePath, staleGolden, 'utf-8');
+    updateVersionOnlyGolden(
+      actual,
+      fs.readFileSync(versionOnlyFixturePath, 'utf-8'),
+      versionOnlyFixturePath,
+      packageVersion
+    );
+    const refreshedFixture = fs.readFileSync(versionOnlyFixturePath, 'utf-8');
+    expect(readBannerVersion(refreshedFixture, versionOnlyFixturePath)).toBe(
+      packageVersion
+    );
+    expect(normalizeBannerVersion(refreshedFixture)).toBe(
+      normalizeBannerVersion(staleGolden)
+    );
+
     const contentDrift = staleGolden.replace(
       '# TypeScript Standards',
       '# Changed module content'
     );
+    const isolatedGoldenPath = path.join(tmp, 'content-drift.md');
+    fs.writeFileSync(isolatedGoldenPath, contentDrift, 'utf-8');
+    const isolatedGolden = fs.readFileSync(isolatedGoldenPath, 'utf-8');
+
     expect(
-      versionOnlyDriftMessage(actual, contentDrift, goldenPath, packageVersion)
+      versionOnlyDriftMessage(actual, isolatedGolden, goldenPath, packageVersion)
     ).toBeUndefined();
+    expect(() =>
+      updateVersionOnlyGolden(actual, isolatedGolden, isolatedGoldenPath, packageVersion)
+    ).toThrow('because non-version content differs');
+    expect(fs.readFileSync(isolatedGoldenPath, 'utf-8')).toBe(contentDrift);
+    expect(() =>
+      expect(normalizeLineEndings(actual)).toBe(
+        normalizeLineEndings(isolatedGolden)
+      )
+    ).toThrow();
   });
 
   it.each([

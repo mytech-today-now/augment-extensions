@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-02T03:32:29.338Z",
+  "lastUpdated": "2027-01-02T17:44:25.021Z",
   "specs": {
     "workflows/design-critique": {
       "path": "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
@@ -1133,14 +1133,25 @@
         "bd-xplat2-4",
         "bd-xplat2-5",
         "bd-xplat2-6",
-        "bd-xjmp"
+        "bd-xjmp",
+        "bd-ucb8"
       ],
       "relatedRules": [
         "module-development.md",
         "character-count-management.md",
         "no-em-dash.md"
       ],
-      "affectedFiles": [],
+      "affectedFiles": [
+        "tests/export-e2e.test.ts",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
+        "openspec/changes/archive/2027-01-02-issue-01-cross-platform-export-golden-sync/.openspec.yaml",
+        "openspec/changes/archive/2027-01-02-issue-01-cross-platform-export-golden-sync/proposal.md",
+        "openspec/changes/archive/2027-01-02-issue-01-cross-platform-export-golden-sync/design.md",
+        "openspec/changes/archive/2027-01-02-issue-01-cross-platform-export-golden-sync/tasks.md"
+      ],
       "dependencies": []
     },
     "cross-platform/export-configuration": {
@@ -1149,7 +1160,6 @@
       "relatedTasks": [
         "bd-5gim",
         "bd-2xyf",
-        "bd-ucb8",
         "bd-u8wn"
       ],
       "relatedRules": [
@@ -6417,6 +6427,30 @@
         "openspec/specs/terminal-manager/spec.md",
         "openspec/specs/workflows/data-protection/spec.md",
         "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "issue-01-cross-platform-export-golden-sync": {
+      "path": "openspec/changes/archive/2027-01-02-issue-01-cross-platform-export-golden-sync/proposal.md",
+      "status": "archived",
+      "relatedTasks": [
+        "bd-ucb8"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        "tests/export-e2e.test.ts",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
+        "openspec/changes/archive/2027-01-02-issue-01-cross-platform-export-golden-sync/.openspec.yaml",
+        "openspec/changes/archive/2027-01-02-issue-01-cross-platform-export-golden-sync/proposal.md",
+        "openspec/changes/archive/2027-01-02-issue-01-cross-platform-export-golden-sync/design.md",
+        "openspec/changes/archive/2027-01-02-issue-01-cross-platform-export-golden-sync/tasks.md"
       ],
       "dependencies": []
     }
@@ -12760,10 +12794,10 @@
       "dependencies": []
     },
     "bd-ucb8": {
-      "title": "The cross-platform export golden suite fails on the current package version",
+      "title": "Cross-platform export test fails on a stale Claude golden",
       "status": "closed",
       "relatedSpecs": [
-        "cross-platform/export-configuration"
+        "cross-platform/export-command"
       ],
       "relatedRules": [
         "module-development.md",
@@ -12772,7 +12806,15 @@
       ],
       "outputFiles": [
         "cli/src/commands/export.ts",
-        "tests/export-e2e.test.ts"
+        "tests/export-e2e.test.ts",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "tests/fixtures/cross-platform-e2e/goldens/copilot-instructions.md",
+        "tests/fixtures/cross-platform-e2e/goldens/cursor.augx.mdc",
+        "tests/fixtures/cross-platform-e2e/goldens/windsurfrules",
+        "openspec/changes/archive/2027-01-02-issue-01-cross-platform-export-golden-sync/.openspec.yaml",
+        "openspec/changes/archive/2027-01-02-issue-01-cross-platform-export-golden-sync/proposal.md",
+        "openspec/changes/archive/2027-01-02-issue-01-cross-platform-export-golden-sync/design.md",
+        "openspec/changes/archive/2027-01-02-issue-01-cross-platform-export-golden-sync/tasks.md"
       ],
       "dependencies": []
     },
@@ -22661,13 +22703,15 @@
         "bd-5zpr",
         "bd-km1j",
         "bd-min2",
-        "bd-ulqt"
+        "bd-ulqt",
+        "bd-ucb8"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "ci-release-validation-gate",
         "vitest-coverage-thresholds",
-        "module-update-aggregate-outcome"
+        "module-update-aggregate-outcome",
+        "cross-platform/export-command"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -22687,13 +22731,15 @@
         "bd-5zpr",
         "bd-km1j",
         "bd-min2",
-        "bd-ulqt"
+        "bd-ulqt",
+        "bd-ucb8"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "ci-release-validation-gate",
         "vitest-coverage-thresholds",
-        "module-update-aggregate-outcome"
+        "module-update-aggregate-outcome",
+        "cross-platform/export-command"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -22712,13 +22758,15 @@
         "bd-5zpr",
         "bd-km1j",
         "bd-min2",
-        "bd-ulqt"
+        "bd-ulqt",
+        "bd-ucb8"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "ci-release-validation-gate",
         "vitest-coverage-thresholds",
-        "module-update-aggregate-outcome"
+        "module-update-aggregate-outcome",
+        "cross-platform/export-command"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -22737,13 +22785,15 @@
         "bd-5zpr",
         "bd-km1j",
         "bd-min2",
-        "bd-ulqt"
+        "bd-ulqt",
+        "bd-ucb8"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "ci-release-validation-gate",
         "vitest-coverage-thresholds",
-        "module-update-aggregate-outcome"
+        "module-update-aggregate-outcome",
+        "cross-platform/export-command"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -40399,7 +40449,8 @@
         "bd-u8wn"
       ],
       "governedBy": [
-        "cross-platform/export-configuration"
+        "cross-platform/export-configuration",
+        "cross-platform/export-command"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -59483,6 +59534,46 @@
         "module-development.md",
         "character-count-management.md",
         "no-em-dash.md",
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-issue-01-cross-platform-export-golden-sync/.openspec.yaml": {
+      "createdBy": "bd-ucb8",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-command"
+      ],
+      "rulesApplied": [
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-issue-01-cross-platform-export-golden-sync/proposal.md": {
+      "createdBy": "bd-ucb8",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-command"
+      ],
+      "rulesApplied": [
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-issue-01-cross-platform-export-golden-sync/design.md": {
+      "createdBy": "bd-ucb8",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-command"
+      ],
+      "rulesApplied": [
+        "coordination-system.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-issue-01-cross-platform-export-golden-sync/tasks.md": {
+      "createdBy": "bd-ucb8",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/export-command"
+      ],
+      "rulesApplied": [
         "coordination-system.md"
       ]
     }

@@ -15,7 +15,7 @@ The CLI MUST export every module recorded in the current project's canonical lin
 - **THEN** the file contains every linked module and no unlinked catalog module, with canonical identifiers, exact versions, and stable ordering
 
 ### Requirement: Resolve and protect linked-list export destinations
-The linked-list export MUST write `augx-linked-modules.json` to the current user's operating-system Downloads folder by default and accept a destination-folder option. It MUST create a missing destination folder when possible, report the actual file path and module count, and refuse to overwrite an existing file.
+The linked-list export MUST write `augx-linked-modules-YYYY-MM-DD-HH-MM-SS.json`, using the UTC time when export runs, to the current user's operating-system Downloads folder by default and accept a destination-folder option. It MUST create a missing destination folder when possible, report the actual file path and module count, and refuse to overwrite an existing file.
 
 #### Scenario: Export uses the operating-system Downloads folder
 - **GIVEN** the user does not supply a destination folder
@@ -28,7 +28,7 @@ The linked-list export MUST write `augx-linked-modules.json` to the current user
 - **THEN** the output is written to that folder and the command reports its full path and module count
 
 #### Scenario: Existing export file is preserved
-- **GIVEN** the selected destination already contains `augx-linked-modules.json`
+- **GIVEN** the selected destination already contains the timestamped name for the current export time
 - **WHEN** linked-list export runs
 - **THEN** the command fails with a clear collision error and leaves the existing file unchanged
 

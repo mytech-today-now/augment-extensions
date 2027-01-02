@@ -6,7 +6,6 @@ import {
   exportLinkedModules,
   importLinkedModules,
   importLinkedModulesCommand,
-  LINKED_MODULE_LIST_FILENAME,
   LINKED_MODULE_LIST_FORMAT,
   LINKED_MODULE_LIST_SCHEMA_VERSION,
   parseLinkedModuleList,
@@ -24,6 +23,8 @@ interface ProjectFixture {
 
 const TYPESCRIPT_MODULE = 'coding-standards/typescript';
 const SECURITY_MODULE = 'domain-rules/security';
+const EXPORT_TIME = new Date('2027-01-02T03:04:05.000Z');
+const EXPORT_FILENAME = 'augx-linked-modules-2027-01-02-03-04-05.json';
 
 function makeProject(modules: LinkedModuleRecord[] = []): ProjectFixture {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'augx-linked-modules-'));
@@ -85,10 +86,14 @@ describe('linked-module list export', () => {
     projects.push(project);
     const destination = path.join(project.root, 'Downloads folder ü');
 
-    const result = exportLinkedModules({ projectRoot: project.root, directory: destination });
+    const result = exportLinkedModules({
+      projectRoot: project.root,
+      directory: destination,
+      now: () => EXPORT_TIME,
+    });
     const document = JSON.parse(fs.readFileSync(result.outputPath, 'utf8'));
 
-    expect(result).toEqual({ outputPath: path.join(destination, LINKED_MODULE_LIST_FILENAME), moduleCount: 2 });
+    expect(result).toEqual({ outputPath: path.join(destination, EXPORT_FILENAME), moduleCount: 2 });
     expect(document.modules).toEqual([
       { id: TYPESCRIPT_MODULE, version: '2.1.0' },
       { id: SECURITY_MODULE, version: '1.0.0' },
@@ -101,10 +106,14 @@ describe('linked-module list export', () => {
     const destination = path.join(project.root, 'OS Downloads');
     const resolver = jest.fn(() => destination);
 
-    const result = exportLinkedModules({ projectRoot: project.root, downloadsDirectoryResolver: resolver });
+    const result = exportLinkedModules({
+      projectRoot: project.root,
+      downloadsDirectoryResolver: resolver,
+      now: () => EXPORT_TIME,
+    });
 
     expect(resolver).toHaveBeenCalledTimes(1);
-    expect(result.outputPath).toBe(path.join(destination, LINKED_MODULE_LIST_FILENAME));
+    expect(result.outputPath).toBe(path.join(destination, EXPORT_FILENAME));
     expect(result.moduleCount).toBe(0);
   });
 
@@ -113,10 +122,14 @@ describe('linked-module list export', () => {
     projects.push(project);
     const destination = path.join(project.root, 'Downloads');
     fs.mkdirSync(destination);
-    const outputPath = path.join(destination, LINKED_MODULE_LIST_FILENAME);
+    const outputPath = path.join(destination, EXPORT_FILENAME);
     fs.writeFileSync(outputPath, 'keep my file');
 
-    expect(() => exportLinkedModules({ projectRoot: project.root, directory: destination }))
+    expect(() => exportLinkedModules({
+      projectRoot: project.root,
+      directory: destination,
+      now: () => EXPORT_TIME,
+    }))
       .toThrow('Output file already exists');
     expect(fs.readFileSync(outputPath, 'utf8')).toBe('keep my file');
   });
@@ -125,11 +138,12 @@ describe('linked-module list export', () => {
     const project = makeProject([]);
     projects.push(project);
     const destination = path.join(project.root, 'Downloads');
-    const outputPath = path.join(destination, LINKED_MODULE_LIST_FILENAME);
+    const outputPath = path.join(destination, EXPORT_FILENAME);
 
     expect(() => exportLinkedModules({
       projectRoot: project.root,
       directory: destination,
+      now: () => EXPORT_TIME,
       writeContents: () => { throw new Error('simulated disk failure'); },
     })).toThrow('simulated disk failure');
     expect(fs.existsSync(outputPath)).toBe(false);
@@ -376,6 +390,7 @@ describe('linked-module list CLI help', () => {
     expect(help).toContain('import <file>');
     expect(exportHelp).toContain('--directory <folder>');
     expect(exportHelp).toContain('Downloads');
+    expect(exportHelp).toContain('YYYY-MM-DD-HH-MM-SS');
     expect(exportHelp).toContain('never overwrites');
   });
 });

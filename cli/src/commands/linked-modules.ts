@@ -14,7 +14,6 @@ import { resolveDownloadsDirectory } from '../utils/downloads-directory';
 
 export const LINKED_MODULE_LIST_FORMAT = 'augx-linked-modules';
 export const LINKED_MODULE_LIST_SCHEMA_VERSION = 1;
-export const LINKED_MODULE_LIST_FILENAME = 'augx-linked-modules.json';
 
 const MODULE_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*(?:\/[A-Za-z0-9][A-Za-z0-9._-]*)+$/;
 
@@ -34,6 +33,7 @@ export interface ExportLinkedModulesOptions {
   projectRoot?: string;
   downloadsDirectoryResolver?: () => string;
   writeContents?: (descriptor: number, contents: string) => void;
+  now?: () => Date;
 }
 
 export interface ExportLinkedModulesResult {
@@ -109,6 +109,11 @@ function linkedRecordsToEntries(records: readonly LinkedModuleRecord[]): LinkedM
   return entries.sort((left, right) => left.id < right.id ? -1 : left.id > right.id ? 1 : 0);
 }
 
+function linkedModuleListFilename(date: Date): string {
+  const timestamp = date.toISOString().slice(0, 19).replace('T', '-').replace(/:/g, '-');
+  return `augx-linked-modules-${timestamp}.json`;
+}
+
 export function serializeLinkedModuleList(records: readonly LinkedModuleRecord[]): string {
   const document: LinkedModuleListDocument = {
     format: LINKED_MODULE_LIST_FORMAT,
@@ -180,7 +185,7 @@ export function exportLinkedModules(options: ExportLinkedModulesOptions = {}): E
   }
 
   const outputDirectory = path.resolve(destination);
-  const outputPath = path.join(outputDirectory, LINKED_MODULE_LIST_FILENAME);
+  const outputPath = path.join(outputDirectory, linkedModuleListFilename(options.now?.() ?? new Date()));
 
   try {
     fs.mkdirSync(outputDirectory, { recursive: true });
@@ -479,10 +484,10 @@ export function registerLinkedModulesCommands(program: Command): void {
 
   linkedModules
     .command('export')
-    .description('Export linked module IDs and exact versions to versioned JSON')
+    .description('Export linked module IDs and exact versions to augx-linked-modules-YYYY-MM-DD-HH-MM-SS.json')
     .option(
       '--directory <folder>',
-      'Output folder; defaults to the current user Downloads folder and never overwrites an existing list'
+      'Output folder; defaults to the current user Downloads folder and never overwrites an existing file'
     )
     .action((options) => {
       const exitCode = exportLinkedModulesCommand({ directory: options.directory });

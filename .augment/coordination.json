@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-02T18:12:03.571Z",
+  "lastUpdated": "2027-01-02T18:32:05.047Z",
   "specs": {
     "workflows/design-critique": {
       "path": "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
@@ -6105,7 +6105,8 @@
       "path": "openspec/changes/archive/2027-01-01-linked-module-list-transfer/proposal.md",
       "status": "archived",
       "relatedTasks": [
-        "bd-96se"
+        "bd-96se",
+        "bd-fvk0"
       ],
       "relatedRules": [
         "module-development.md",
@@ -21086,6 +21087,28 @@
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
+    },
+    "bd-fvk0": {
+      "title": "Use timestamped filenames for linked-module exports",
+      "status": "closed",
+      "relatedSpecs": [
+        "linked-module-list-transfer"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "cli/src/commands/linked-modules.ts",
+        "cli/src/commands/__tests__/linked-modules.test.ts",
+        "openspec/specs/linked-module-list-transfer/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "rules": {
@@ -24681,7 +24704,8 @@
         "bd-y3lg",
         "bd-33yn",
         "bd-dbxh",
-        "bd-mn3c"
+        "bd-mn3c",
+        "bd-fvk0"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -25577,7 +25601,8 @@
         "bd-y3lg",
         "bd-33yn",
         "bd-dbxh",
-        "bd-mn3c"
+        "bd-mn3c",
+        "bd-fvk0"
       ],
       "governedBy": [
         "visual-design/style-catalog",
@@ -25826,7 +25851,8 @@
         "bd-y3lg",
         "bd-33yn",
         "bd-dbxh",
-        "bd-mn3c"
+        "bd-mn3c",
+        "bd-fvk0"
       ],
       "governedBy": [
         "first-chat-jev-check",
@@ -58330,7 +58356,9 @@
     },
     "cli/src/commands/linked-modules.ts": {
       "createdBy": "bd-96se",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-fvk0"
+      ],
       "governedBy": [
         "linked-module-list-transfer"
       ],
@@ -58343,7 +58371,9 @@
     },
     "cli/src/commands/__tests__/linked-modules.test.ts": {
       "createdBy": "bd-96se",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-fvk0"
+      ],
       "governedBy": [
         "linked-module-list-transfer"
       ],
@@ -58447,7 +58477,9 @@
     },
     "openspec/specs/linked-module-list-transfer/spec.md": {
       "createdBy": "bd-96se",
-      "modifiedBy": [],
+      "modifiedBy": [
+        "bd-fvk0"
+      ],
       "governedBy": [
         "linked-module-list-transfer"
       ],

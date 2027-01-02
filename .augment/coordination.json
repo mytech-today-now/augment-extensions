@@ -5427,8 +5427,8 @@
       "dependencies": []
     },
     "add-data-protection-workflow": {
-      "path": "openspec\\changes\\add-data-protection-workflow\\proposal.md",
-      "status": "active",
+      "path": "openspec/changes/archive/2026-12-31-add-data-protection-workflow/proposal.md",
+      "status": "archived",
       "relatedTasks": [
         "bd-v5um"
       ],
@@ -5439,17 +5439,32 @@
         "coordination-system.md"
       ],
       "affectedFiles": [
-        "augment-extensions/workflows/data-protection/",
-        "cli/src/commands/__tests__/data-protection-workflow-module.integration.test.ts",
-        "scripts/verify-gui-package.cjs",
-        "openspec/specs/workflows/data-protection/spec.md",
-        "openspec/specs/terminal-manager/spec.md",
-        "README.md",
-        "modules.md",
-        "cli/MODULES.md",
-        "docs/marketing/names.txt",
         ".augment/coordination.json",
-        ".beads/issues.jsonl"
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/workflows/data-protection/README.md",
+        "augment-extensions/workflows/data-protection/examples/README.md",
+        "augment-extensions/workflows/data-protection/examples/data-protection-review-template.md",
+        "augment-extensions/workflows/data-protection/examples/synthetic-support-data-leak.md",
+        "augment-extensions/workflows/data-protection/module.json",
+        "augment-extensions/workflows/data-protection/rules/00-index.md",
+        "augment-extensions/workflows/data-protection/rules/01-ownership-and-classification.md",
+        "augment-extensions/workflows/data-protection/rules/02-purpose-minimization-and-flows.md",
+        "augment-extensions/workflows/data-protection/rules/03-control-selection-and-exceptions.md",
+        "augment-extensions/workflows/data-protection/rules/04-control-verification-and-review.md",
+        "augment-extensions/workflows/data-protection/rules/05-suspected-data-leaks.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/data-protection-workflow-module.integration.test.ts",
+        "docs/marketing/names.txt",
+        "modules.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/specs/workflows/data-protection/spec.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/tasks.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/specs/workflows/data-protection/spec.md",
+        "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
     },
@@ -6358,6 +6373,48 @@
         "openspec/changes/archive/2027-01-01-add-network-security-workflow/specs/workflows/network-security/spec.md",
         "openspec/changes/archive/2027-01-01-add-network-security-workflow/tasks.md",
         "openspec/specs/workflows/network-security/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
+      "dependencies": []
+    },
+    "workflows/data-protection": {
+      "path": "openspec/specs/workflows/data-protection/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-v5um"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/workflows/data-protection/README.md",
+        "augment-extensions/workflows/data-protection/examples/README.md",
+        "augment-extensions/workflows/data-protection/examples/data-protection-review-template.md",
+        "augment-extensions/workflows/data-protection/examples/synthetic-support-data-leak.md",
+        "augment-extensions/workflows/data-protection/module.json",
+        "augment-extensions/workflows/data-protection/rules/00-index.md",
+        "augment-extensions/workflows/data-protection/rules/01-ownership-and-classification.md",
+        "augment-extensions/workflows/data-protection/rules/02-purpose-minimization-and-flows.md",
+        "augment-extensions/workflows/data-protection/rules/03-control-selection-and-exceptions.md",
+        "augment-extensions/workflows/data-protection/rules/04-control-verification-and-review.md",
+        "augment-extensions/workflows/data-protection/rules/05-suspected-data-leaks.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/data-protection-workflow-module.integration.test.ts",
+        "docs/marketing/names.txt",
+        "modules.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/specs/workflows/data-protection/spec.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/tasks.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/specs/workflows/data-protection/spec.md",
         "scripts/verify-gui-package.cjs"
       ],
       "dependencies": []
@@ -19634,11 +19691,47 @@
       "lastUpdated": "2026-12-31T20:52:48.452Z"
     },
     "bd-v5um": {
-      "title": "Add data protection workflow module",
+      "title": "Add Data Protection Lifecycle Workflow module",
       "status": "in_progress",
-      "relatedSpecs": [],
-      "relatedRules": [],
-      "outputFiles": [],
+      "relatedSpecs": [
+        "add-data-protection-workflow",
+        "workflows/data-protection",
+        "terminal-manager"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "character-count-management.md",
+        "no-em-dash.md",
+        "coordination-system.md"
+      ],
+      "outputFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "README.md",
+        "augment-extensions/workflows/data-protection/README.md",
+        "augment-extensions/workflows/data-protection/examples/README.md",
+        "augment-extensions/workflows/data-protection/examples/data-protection-review-template.md",
+        "augment-extensions/workflows/data-protection/examples/synthetic-support-data-leak.md",
+        "augment-extensions/workflows/data-protection/module.json",
+        "augment-extensions/workflows/data-protection/rules/00-index.md",
+        "augment-extensions/workflows/data-protection/rules/01-ownership-and-classification.md",
+        "augment-extensions/workflows/data-protection/rules/02-purpose-minimization-and-flows.md",
+        "augment-extensions/workflows/data-protection/rules/03-control-selection-and-exceptions.md",
+        "augment-extensions/workflows/data-protection/rules/04-control-verification-and-review.md",
+        "augment-extensions/workflows/data-protection/rules/05-suspected-data-leaks.md",
+        "cli/MODULES.md",
+        "cli/src/commands/__tests__/data-protection-workflow-module.integration.test.ts",
+        "docs/marketing/names.txt",
+        "modules.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/design.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/proposal.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/specs/terminal-manager/spec.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/specs/workflows/data-protection/spec.md",
+        "openspec/changes/archive/2026-12-31-add-data-protection-workflow/tasks.md",
+        "openspec/specs/terminal-manager/spec.md",
+        "openspec/specs/workflows/data-protection/spec.md",
+        "scripts/verify-gui-package.cjs"
+      ],
       "dependencies": []
     },
     "bd-u29u": {

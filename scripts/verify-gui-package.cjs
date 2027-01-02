@@ -129,6 +129,8 @@ const costControlId = 'workflows/cost-control';
 expected.push(costControlId);
 const incidentResponseId = 'workflows/incident-response';
 expected.push(incidentResponseId);
+const dataProtectionWorkflowId = 'workflows/data-protection';
+expected.push(dataProtectionWorkflowId);
 const cloudSecurityPostureId = 'workflows/cloud-security-posture';
 expected.push(cloudSecurityPostureId);
 const complianceEvidenceId = 'workflows/compliance-evidence';
@@ -7087,6 +7089,128 @@ async function verify(consumer, packageRoot) {
       const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
       assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
         'Installed GUI did not display cloud security posture asset ' + asset);
+    }
+  });
+  const packagedDataProtectionWorkflow = discoverModules().find(module => module.fullName === dataProtectionWorkflowId);
+  check('installed data-protection workflow metadata, inventory, search, show, and validation survive packaging', () => {
+    assert(packagedDataProtectionWorkflow, 'Packaged data-protection workflow was not discovered');
+    assert.strictEqual(discoverModules().filter(module => module.fullName === dataProtectionWorkflowId).length, 1);
+    const manifest = JSON.parse(fs.readFileSync(path.join(packagedDataProtectionWorkflow.path, 'module.json'), 'utf8'));
+    const metadata = packagedDataProtectionWorkflow.metadata;
+    const { calculateModuleCharacterCount, moduleMatchesSearch } = require(path.join(packageRoot, 'cli/dist/utils/module-system.js'));
+    assert.strictEqual(manifest.name, 'data-protection-workflow');
+    assert.strictEqual(manifest.displayName, 'Data Protection Lifecycle Workflow');
+    assert.strictEqual(manifest.type, 'workflows');
+    assert.strictEqual(manifest.augment.category, 'workflows');
+    assert.deepStrictEqual(manifest.dependencies, []);
+    assert.deepStrictEqual(manifest.files.slice().sort(), listModuleFiles(packagedDataProtectionWorkflow.path).sort());
+    assert.deepStrictEqual(getGuiModuleAssets(packagedDataProtectionWorkflow), manifest.guiAssets.slice().sort());
+    assert(manifest.guiAssets.every(asset => manifest.files.includes(asset)));
+    assert(manifest.guiAssets.every(asset => asset.endsWith('.md')));
+    assert(!manifest.guiAssets.includes('module.json'));
+    assert.strictEqual(calculateModuleCharacterCount(packagedDataProtectionWorkflow.path), manifest.augment.characterCount);
+    assert.strictEqual(metadata.augment.characterCount, manifest.augment.characterCount);
+    assert(command(['validate', dataProtectionWorkflowId]).stdout.includes('Character count matches declaration'));
+    assert.strictEqual(filterModulesForGui(discoverModules())
+      .filter(module => module.fullName === dataProtectionWorkflowId).length, 1);
+    for (const asset of manifest.guiAssets) {
+      const content = fs.readFileSync(path.join(packagedDataProtectionWorkflow.path, asset), 'utf8');
+      assert(content.length > 0, 'Packaged data-protection workflow asset was empty: ' + asset);
+      assert(command(['show', dataProtectionWorkflowId, asset, '--format', 'text']).stdout.includes(content),
+        'Packaged data-protection workflow asset was not readable: ' + asset);
+    }
+    for (const query of [dataProtectionWorkflowId, manifest.displayName, 'data classification', 'control verification', 'suspected data leak']) {
+      const result = command(['search', query]).stdout;
+      assert(result.includes('Module: ' + dataProtectionWorkflowId), 'Packaged workflow search missed ' + query);
+      assert.strictEqual(result.split('Module: ' + dataProtectionWorkflowId).length - 1, 1,
+        'Packaged workflow search returned a duplicate for ' + query);
+      assert(moduleMatchesSearch(packagedDataProtectionWorkflow, query), 'Generic workflow search missed ' + query);
+    }
+    const malformed = {
+      ...packagedDataProtectionWorkflow,
+      metadata: { ...metadata, guiAssets: 'README.md' }
+    };
+    assert.strictEqual(filterModulesForGui([malformed]).length, 0, 'Malformed workflow assets remained browseable');
+    const unsafeAssets = {
+      ...packagedDataProtectionWorkflow,
+      metadata: {
+        ...metadata,
+        files: [...manifest.files, '../README.md', 'examples/missing.md'],
+        guiAssets: [...manifest.guiAssets, '../README.md', 'examples/missing.md', 'not-listed.md']
+      }
+    };
+    assert.deepStrictEqual(getGuiModuleAssets(unsafeAssets), manifest.guiAssets.slice().sort());
+  });
+  const dataProtectionWorkflowProject = path.join(consumer, 'data-protection workflow fixture');
+  const dataProtectionWorkflowConfig = path.join(dataProtectionWorkflowProject, '.augment', 'extensions.json');
+  const dataProtectionWorkflowHandwritten = path.join(dataProtectionWorkflowProject, '.augment', 'rules', 'handwritten.md');
+  fs.mkdirSync(path.dirname(dataProtectionWorkflowHandwritten), { recursive: true });
+  const dataProtectionWorkflowState = {
+    version: 'fixture',
+    modules: [{ name: 'coding-standards/python', version: '1.0.0', pinnedAt: 'preserve' }],
+    settings: { custom: true },
+    custom: { source: 'data-protection workflow fixture' }
+  };
+  fs.writeFileSync(dataProtectionWorkflowConfig, JSON.stringify(dataProtectionWorkflowState));
+  fs.writeFileSync(dataProtectionWorkflowHandwritten, '# Keep this file\n');
+  const workflowLink = cp.spawnSync(process.execPath, [cli, 'link', dataProtectionWorkflowId], {
+    cwd: dataProtectionWorkflowProject, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000
+  });
+  assert.strictEqual(workflowLink.status, 0, 'Installed workflow CLI link failed: ' + workflowLink.stderr);
+  assert(JSON.parse(fs.readFileSync(dataProtectionWorkflowConfig, 'utf8')).modules
+    .some(module => module.name === dataProtectionWorkflowId), 'Installed CLI did not link the workflow');
+  const workflowUnlink = cp.spawnSync(process.execPath, [cli, 'unlink', dataProtectionWorkflowId], {
+    cwd: dataProtectionWorkflowProject, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: 30000
+  });
+  assert.strictEqual(workflowUnlink.status, 0, 'Installed workflow CLI unlink failed: ' + workflowUnlink.stderr);
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(dataProtectionWorkflowConfig, 'utf8')), dataProtectionWorkflowState,
+    'Installed workflow lifecycle changed unrelated project configuration');
+  assert.strictEqual(fs.readFileSync(dataProtectionWorkflowHandwritten, 'utf8'), '# Keep this file\n');
+  const workflowAssets = getGuiModuleAssets(packagedDataProtectionWorkflow);
+  let workflowSelectionCount = 0;
+  const workflowLogStart = logs.length;
+  const workflowOriginalDirectory = process.cwd();
+  try {
+    process.chdir(dataProtectionWorkflowProject);
+    await session([
+      { action: 'search' }, { searchTerm: 'data classification' }, { linkNow: false }, { viewDetails: true },
+      { moduleId: dataProtectionWorkflowId }, ...workflowAssets.map(asset => ({ asset })),
+      { asset: 'manage' }, { selectedModules: [dataProtectionWorkflowId] }, { confirm: false },
+      { asset: 'manage' }, { selectedModules: [dataProtectionWorkflowId] }, { confirm: true },
+      { asset: 'manage' }, { selectedModules: [] }, { confirm: true },
+      { asset: 'back' }, { action: 'exit' }
+    ], questions => {
+      const moduleQuestion = questions.find(question => question.name === 'moduleId');
+      if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === dataProtectionWorkflowId));
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) for (const asset of workflowAssets) {
+        assert(assetQuestion.choices.some(choice => choice.value === asset));
+      }
+      const selectionQuestion = questions.find(question => question.name === 'selectedModules');
+      if (selectionQuestion) {
+        workflowSelectionCount += 1;
+        const state = JSON.parse(fs.readFileSync(dataProtectionWorkflowConfig, 'utf8'));
+        const expectedLinked = [false, false, true][workflowSelectionCount - 1];
+        assert.strictEqual(state.modules.some(module => module.name === dataProtectionWorkflowId), expectedLinked);
+      }
+    });
+  } finally {
+    process.chdir(workflowOriginalDirectory);
+  }
+  check('installed data-protection workflow GUI searches, browses, cancels, links, unlinks, and preserves user files', () => {
+    const output = logs.slice(workflowLogStart).join('\n');
+    assert.strictEqual(workflowSelectionCount, 3);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(dataProtectionWorkflowConfig, 'utf8')), dataProtectionWorkflowState);
+    assert.strictEqual(fs.readFileSync(dataProtectionWorkflowHandwritten, 'utf8'), '# Keep this file\n');
+    assert(output.includes('ID: ' + dataProtectionWorkflowId));
+    assert(output.includes('Purpose: ' + packagedDataProtectionWorkflow.metadata.description));
+    assert(output.includes('Linked version: (not linked)'));
+    assert(output.includes('Linked version: 1.0.0'));
+    for (const asset of workflowAssets) {
+      const content = fs.readFileSync(path.join(packagedDataProtectionWorkflow.path, asset), 'utf8');
+      const snippet = content.trim().replace(/\s+/g, ' ').slice(0, 80);
+      assert(snippet && output.replace(/\s+/g, ' ').includes(snippet),
+        'Installed GUI did not display data-protection workflow asset ' + asset);
     }
   });
   const packagedDataProtection = discoverModules().find(module => module.fullName === dataProtectionId);

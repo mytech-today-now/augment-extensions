@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.20] - 2027-01-01
+
+### Repository-only
+
+- Run module-level checks in the standard packaged-consumer verifier and inspect OWASP GUI link state after confirmation. This extends release validation without changing npm package runtime behavior.
+
 ## [3.10.19] - 2027-01-01
 
 ### Added

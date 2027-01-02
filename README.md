@@ -6,11 +6,11 @@ Augment Extensions brings reusable, versioned coding standards, domain rules, wo
 
 [Get the npm package](https://www.npmjs.com/package/@mytechtoday/augment-extensions) · [Start the quickstart](#quickstart) · [Browse the module catalog](#module-catalog) · [Augx website](https://mytech.today/tools/augx/augx.html) · [Media kit](https://mytech.today/tools/augx/media-kit.html) · [See npm downloads](https://mytech.today/tools/augx.html#npm-downloads)
 
-[![Version](https://img.shields.io/badge/version-3.10.19-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
+[![Version](https://img.shields.io/badge/version-3.10.20-blue.svg)](https://github.com/mytech-today-now/augment-extensions) [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![npm](https://img.shields.io/badge/npm-%40mytechtoday%2Faugment--extensions-red.svg)](https://www.npmjs.com/package/@mytechtoday/augment-extensions)
 
 MIT licensed · Install with npm · Add modules as your project grows.
 
-Source package version: **3.10.19**. This patch adds 17 workflow modules, linked-module list transfer commands, and expanded security incident response guidance. See the [3.10.19 changes](CHANGELOG.md#31019---2027-01-01).
+Current version: **3.10.20**. This patch expands packaged-consumer validation so module checks run in the standard verifier and the OWASP GUI test checks saved link state after confirmation. It does not change npm package runtime behavior. See the [3.10.20 release notes](CHANGELOG.md#31020---2027-01-01).
 
 **Distribution surfaces:** Augment Code · Claude Code · Cursor · Windsurf · GitHub Copilot · `AGENTS.md` · Agent Skills
 
@@ -68,7 +68,7 @@ Then inspect "augx export --target agents-md" and
 
 Then start vibe coding.
 
-Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [Latest release](./CHANGELOG.md#31019---2027-01-01). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
+Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#cli-reference), or see the [Latest release](./CHANGELOG.md#31020---2027-01-01). For questions, contact [myTech.Today](mailto:sales@mytech.today) or [open a GitHub issue](https://github.com/mytech-today-now/augment-extensions/issues). Augment Extensions is maintained by Kyle C. Rode at myTech.Today; [read Kyle's profile](https://mytech.today/tools/augx.html#about-kyle).
 ## Table of Contents
 
 - [How it works](#how-it-works)
@@ -80,6 +80,7 @@ Use the [platform-specific quickstart](#quickstart), read the [CLI reference](#c
   - [Linux install and first run](#linux-install-and-first-run)
   - [Windows install and first run](#windows-install-and-first-run)
   - [WSL install and first run](#wsl-install-and-first-run)
+- [Changes Since npm v3.10.19](#changes-since-npm-v31019)
 - [Changes Since npm v3.10.18](#changes-since-npm-v31018)
 - [Changes Since npm v3.10.17](#changes-since-npm-v31017)
 - [Changes Since npm v3.10.13](#changes-since-npm-v31013)
@@ -318,6 +319,10 @@ bash "$(dirname "$AUGX_BIN")/node_modules/@mytechtoday/augment-extensions/script
 ```
 
 Link only the modules you need. Run `augx gui` to browse modules, inspect their content, and manage links interactively. See [CLI Reference](#cli-reference) for initialization, linking, exporting, and other commands.
+
+## Changes Since npm v3.10.19
+
+The published npm v3.10.19 package came from source commit [291c95b](https://github.com/mytech-today-now/augment-extensions/commit/291c95bb3f4809dedf20fe8ee2576029bc877f91). Since that publication, main gained commit [5ea0a63](https://github.com/mytech-today-now/augment-extensions/commit/5ea0a6374032038c7193f0b015cbd1ad34b01dcd), which runs module-level checks in the standard packaged-consumer verifier instead of limiting them to the Node.js 16 minimum-runtime smoke. This expands release validation coverage without changing npm package runtime behavior. The 3.10.20 verifier also checks OWASP GUI link state after confirmation.
 
 ## Changes Since npm v3.10.18
 

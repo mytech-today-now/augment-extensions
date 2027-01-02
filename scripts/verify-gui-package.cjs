@@ -10137,6 +10137,8 @@ async function verify(consumer, packageRoot) {
   const owaspManifest = JSON.parse(fs.readFileSync(path.join(packagedOwasp.path, 'module.json'), 'utf8'));
   const owaspAssets = getGuiModuleAssets(packagedOwasp);
   let owaspSelectionCount = 0;
+  let owaspConfirmationCount = 0;
+  let expectedOwaspLinkState = null;
   const owaspLogStart = logs.length;
   const owaspOriginalDirectory = process.cwd();
   try {
@@ -10150,16 +10152,27 @@ async function verify(consumer, packageRoot) {
     ], questions => {
       const moduleQuestion = questions.find(question => question.name === 'moduleId');
       if (moduleQuestion) assert(moduleQuestion.choices.some(choice => choice.value === owaspId));
-      const assetQuestion = questions.find(question => question.name === 'asset');
-      if (assetQuestion) for (const asset of owaspAssets) {
-        assert(assetQuestion.choices.some(choice => choice.value === asset));
-      }
       const selectionQuestion = questions.find(question => question.name === 'selectedModules');
       if (selectionQuestion) {
         owaspSelectionCount += 1;
         assert(selectionQuestion.choices.some(choice => choice.value === owaspId));
-        const state = JSON.parse(fs.readFileSync(owaspConfig, 'utf8'));
-        assert.strictEqual(state.modules.some(module => module.name === owaspId), owaspSelectionCount === 1);
+      }
+      const confirmQuestion = questions.find(question => question.name === 'confirm');
+      if (confirmQuestion && owaspSelectionCount > owaspConfirmationCount) {
+        owaspConfirmationCount += 1;
+        expectedOwaspLinkState = owaspConfirmationCount === 1;
+      }
+      const assetQuestion = questions.find(question => question.name === 'asset');
+      if (assetQuestion) {
+        for (const asset of owaspAssets) {
+          assert(assetQuestion.choices.some(choice => choice.value === asset));
+        }
+        // The manager persists link changes only after the confirmation response.
+        if (expectedOwaspLinkState !== null) {
+          const state = JSON.parse(fs.readFileSync(owaspConfig, 'utf8'));
+          assert.strictEqual(state.modules.some(module => module.name === owaspId), expectedOwaspLinkState);
+          expectedOwaspLinkState = null;
+        }
       }
     });
   } finally {
@@ -10168,6 +10181,8 @@ async function verify(consumer, packageRoot) {
   check('installed OWASP GUI searches, browses every asset, links, unlinks, and preserves user files', () => {
     const output = logs.slice(owaspLogStart).join('\n');
     assert.strictEqual(owaspSelectionCount, 2);
+    assert.strictEqual(owaspConfirmationCount, 2);
+    assert.strictEqual(expectedOwaspLinkState, null);
     assert.deepStrictEqual(JSON.parse(fs.readFileSync(owaspConfig, 'utf8')), owaspProjectState);
     assert.strictEqual(fs.readFileSync(owaspHandwritten, 'utf8'), '# Keep this file\n');
     assert(output.includes('ID: ' + owaspId));
@@ -10255,6 +10270,8 @@ async function verify(consumer, packageRoot) {
   const owaspExamplesManifest = JSON.parse(fs.readFileSync(path.join(packagedOwaspExamples.path, 'module.json'), 'utf8'));
   const owaspExamplesAssets = getGuiModuleAssets(packagedOwaspExamples);
   let owaspExamplesSelectionCount = 0;
+  let owaspExamplesConfirmationCount = 0;
+  let expectedOwaspExamplesLinkState = null;
   const owaspExamplesLogStart = logs.length;
   const owaspExamplesOriginalDirectory = process.cwd();
   try {
@@ -10276,8 +10293,16 @@ async function verify(consumer, packageRoot) {
       if (selectionQuestion) {
         owaspExamplesSelectionCount += 1;
         assert(selectionQuestion.choices.some(choice => choice.value === owaspExamplesId));
+      }
+      const confirmQuestion = questions.find(question => question.name === 'confirm');
+      if (confirmQuestion && owaspExamplesSelectionCount > owaspExamplesConfirmationCount) {
+        owaspExamplesConfirmationCount += 1;
+        expectedOwaspExamplesLinkState = owaspExamplesConfirmationCount === 1;
+      }
+      if (assetQuestion && expectedOwaspExamplesLinkState !== null) {
         const state = JSON.parse(fs.readFileSync(owaspExamplesConfig, 'utf8'));
-        assert.strictEqual(state.modules.some(module => module.name === owaspExamplesId), owaspExamplesSelectionCount === 1);
+        assert.strictEqual(state.modules.some(module => module.name === owaspExamplesId), expectedOwaspExamplesLinkState);
+        expectedOwaspExamplesLinkState = null;
       }
     });
   } finally {
@@ -10286,6 +10311,8 @@ async function verify(consumer, packageRoot) {
   check('installed OWASP examples GUI browses every asset, links, unlinks, and preserves user files', () => {
     const output = logs.slice(owaspExamplesLogStart).join('\n');
     assert.strictEqual(owaspExamplesSelectionCount, 2);
+    assert.strictEqual(owaspExamplesConfirmationCount, 2);
+    assert.strictEqual(expectedOwaspExamplesLinkState, null);
     assert.deepStrictEqual(JSON.parse(fs.readFileSync(owaspExamplesConfig, 'utf8')), owaspExamplesProjectState);
     assert.strictEqual(fs.readFileSync(owaspExamplesHandwritten, 'utf8'), '# Keep this file\n');
     assert(output.includes('ID: ' + owaspExamplesId));

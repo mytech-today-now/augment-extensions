@@ -6,7 +6,12 @@ import * as os from 'os';
 import * as path from 'path';
 import type { ResolvedModule } from '@cli/adapters/types';
 import type { MirrorEntry, MirrorTool } from '@cli/types/coordination-export';
-import { mirrorModule, refreshCopyMirrors, unlinkModuleMirrors } from '@cli/lib/mirror-runner';
+import {
+  ensureClaudeIncludeStub,
+  mirrorModule,
+  refreshCopyMirrors,
+  unlinkModuleMirrors,
+} from '@cli/lib/mirror-runner';
 import { linkModule } from '@cli/commands/link';
 import { findModule } from '@cli/utils/module-system';
 import { unlinkModule } from '@cli/commands/unlink';
@@ -729,6 +734,62 @@ describe('mirrorModule multi-target rollback', () => {
       expect(JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8'))).toEqual({ sentinel: 'preserve' });
       fixture.targets.forEach((target) => expect(fs.existsSync(target)).toBe(false));
       expect(fs.readFileSync(claudePath, 'utf-8')).toBe('# Project rules\n\n');
+    });
+
+    it('unlinks one Claude stub while preserving another stub and surrounding project text', async () => {
+      const moduleIds = ['coding-standards/html', 'coding-standards/css'];
+      const fixture = createUnlinkFixture(moduleIds, 'claude-code');
+      const claudePath = path.join(tmp, 'CLAUDE.md');
+      const removedStub = '<!-- augx-include: .claude/rules/coding-standards-html/ -->';
+      const retainedStub = '<!-- augx-include: .claude/rules/coding-standards-css/ -->';
+
+      await unlinkModule(moduleIds[0], {}, tmp);
+
+      const after = fs.readFileSync(claudePath, 'utf-8');
+      expect(after).toContain('# Project rules\n\n');
+      expect(after).not.toContain(removedStub);
+      expect(after).toContain(retainedStub);
+      expect(after).toContain('AUGX CLAUDE MIRROR INCLUDES START');
+      expect(fs.existsSync(fixture.targets[0])).toBe(false);
+      expect(fs.existsSync(fixture.targets[1])).toBe(true);
+      const manifest = JSON.parse(fs.readFileSync(fixture.manifestPath, 'utf-8'));
+      expect(manifest.mirrors[moduleIds[0]]).toBeUndefined();
+      expect(manifest.mirrors[moduleIds[1]]).toEqual(fixture.entries[moduleIds[1]]);
+    });
+
+    it('refuses an edited Claude ownership region before mirror targets or metadata change', async () => {
+      const augmentDir = path.join(tmp, '.augment');
+      fs.mkdirSync(augmentDir, { recursive: true });
+      const configPath = path.join(augmentDir, 'extensions.json');
+      const originalConfig = `${JSON.stringify({ version: '1.0.0', modules: [] }, null, 2)}\n`;
+      fs.writeFileSync(configPath, originalConfig, 'utf-8');
+      const manifestPath = path.join(augmentDir, 'coordination.json');
+      const originalManifest = '{\n  "sentinel": "preserve"\n}\n';
+      fs.writeFileSync(manifestPath, originalManifest, 'utf-8');
+
+      const claudePath = path.join(tmp, 'CLAUDE.md');
+      fs.writeFileSync(claudePath, '# User instructions\n', 'utf-8');
+      ensureClaudeIncludeStub(tmp, LINK_MODULE_ID, 'add');
+      const unedited = fs.readFileSync(claudePath, 'utf-8');
+      const originalClaude = unedited.replace(
+        '.claude/rules/coding-standards-typescript/',
+        '.claude/rules/user-edited-typescript/'
+      );
+      fs.writeFileSync(claudePath, originalClaude, 'utf-8');
+
+      const linkResult = await linkModule(LINK_MODULE_ID, { mirror: 'claude-code' }, tmp)
+        .then(() => undefined, (error: unknown) => error);
+      expect(linkResult).toBeInstanceOf(Error);
+      const refusalMessage = linkResult instanceof Error ? linkResult.message : String(linkResult);
+      expect(refusalMessage).toContain('Claude include ownership');
+      expect(refusalMessage).toContain('Restore the include region from a backup');
+      expect(refusalMessage).toContain('CLAUDE.md was not changed');
+
+      expect(fs.readFileSync(configPath, 'utf-8')).toBe(originalConfig);
+      expect(fs.readFileSync(manifestPath, 'utf-8')).toBe(originalManifest);
+      expect(fs.readFileSync(claudePath, 'utf-8')).toBe(originalClaude);
+      const moduleSegment = LINK_MODULE_ID.replace(/\//g, '-');
+      expect(fs.existsSync(path.join(tmp, '.claude', 'rules', moduleSegment))).toBe(false);
     });
 
     it('keeps a single module linked and restores a target when removal fails after deleting it', async () => {

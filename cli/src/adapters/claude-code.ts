@@ -33,6 +33,7 @@ function moduleIdToSegment(moduleId: string): string {
 
 export const claudeCodeAdapter: ToolAdapter = {
   id: 'claude-code',
+  managedBlock: true,
 
   exportPaths(projectRoot: string): ExportPaths {
     return {

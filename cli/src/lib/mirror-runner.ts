@@ -30,6 +30,8 @@ import { aggregate, assessDrift, buildExportMeta } from './export-runner';
 import { hasBeadsMcpServer, loadBeadsMcpSnippet } from './mcp-detection';
 import { DEFAULT_EXPORT_IGNORE } from '../types/coordination-export';
 import { extractEmbeddedHash } from './source-hash';
+import { decodeClaudeFile, updateClaudeIncludes } from './claude-file';
+import { writeFileAtomicallySync } from '../utils/atomic-file';
 import {
   persistMirrorEntriesIfCurrent,
   readMirrorManifest,
@@ -1897,18 +1899,9 @@ function planClaudeIncludeStub(projectRoot: string, moduleId: string): ClaudeInc
   if (before.kind === 'symlink') {
     throw new Error('Refusing to update CLAUDE.md because it is a symbolic link.');
   }
-  const existing = before.kind === 'file'
-    ? before.data!.toString('utf-8').replace(/\r\n?/g, '\n')
-    : '';
-  const segment = moduleId.replace(/\//g, '-');
-  const stub = `<!-- augx-include: .claude/rules/${segment}/ -->`;
-  if (existing.includes(stub)) {
-    return { targetAbs, after: Buffer.from(existing, 'utf-8'), changed: false, before };
-  }
-  const next = existing.length === 0
-    ? `${stub}\n`
-    : `${existing.endsWith('\n') ? existing : `${existing}\n`}${stub}\n`;
-  return { targetAbs, after: Buffer.from(next, 'utf-8'), changed: true, before };
+  const existing = before.kind === 'file' ? decodeClaudeFile(before.data!) : '';
+  const next = updateClaudeIncludes(existing, [moduleId], []);
+  return { targetAbs, after: Buffer.from(next, 'utf-8'), changed: next !== existing, before };
 }
 
 interface ClaudeIncludeStubsRemovalPlan extends ClaudeIncludeStubPlan {
@@ -1927,39 +1920,25 @@ function planClaudeIncludeStubsRemoval(
     throw new Error('Refusing to update CLAUDE.md because it is a symbolic link.');
   }
 
-  const raw = before.kind === 'file' ? before.data!.toString('utf-8') : '';
-  let after = raw.replace(/\r\n?/g, '\n');
-  const removedModuleIds: string[] = [];
-  for (const moduleId of moduleIds) {
+  const raw = before.kind === 'file' ? decodeClaudeFile(before.data!) : '';
+  const after = updateClaudeIncludes(raw, [], moduleIds);
+  const removedModuleIds = moduleIds.filter((moduleId) => {
     const segment = moduleId.replace(/\//g, '-');
-    const stub = `<!-- augx-include: .claude/rules/${segment}/ -->`;
-    if (!after.includes(stub)) continue;
-    removedModuleIds.push(moduleId);
-    const escapedStub = stub.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    after = after.replace(new RegExp(`${escapedStub}\\n?`, 'g'), '');
-  }
-  if (removedModuleIds.length > 0) after = after.replace(/\n{3,}/g, '\n\n');
+    return raw.includes(`<!-- augx-include: .claude/rules/${segment}/ -->`);
+  });
 
   return {
     targetAbs,
     before,
     after: Buffer.from(after, 'utf-8'),
-    changed: removedModuleIds.length > 0,
+    changed: after !== raw,
     removedModuleIds,
   };
 }
 
 function applyClaudeIncludeStub(plan: ClaudeIncludeStubPlan): void {
   fs.mkdirSync(path.dirname(plan.targetAbs), { recursive: true });
-  const stageAbs = stagingPath(plan.targetAbs);
-  try {
-    fs.writeFileSync(stageAbs, plan.after, { encoding: 'utf-8' });
-    if (lstatIfPresent(plan.targetAbs)) fs.unlinkSync(plan.targetAbs);
-    fs.renameSync(stageAbs, plan.targetAbs);
-  } catch (error) {
-    removeIfPresent(stageAbs);
-    throw error;
-  }
+  writeFileAtomicallySync(plan.targetAbs, decodeClaudeFile(plan.after));
 }
 
 /**
@@ -1977,19 +1956,8 @@ export function ensureClaudeIncludeStub(
     if (plan.changed) applyClaudeIncludeStub(plan);
     return;
   }
-  const claudePath = path.join(projectRoot, 'CLAUDE.md');
-  const segment = moduleId.replace(/\//g, '-');
-  const stub = `<!-- augx-include: .claude/rules/${segment}/ -->`;
-  let existing = '';
-  if (fs.existsSync(claudePath)) {
-    existing = fs.readFileSync(claudePath, 'utf-8').replace(/\r\n?/g, '\n');
-  }
-  const hasStub = existing.includes(stub);
-  if (!hasStub) return;
-  const stripped = existing
-    .replace(new RegExp(stub.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\n?', 'g'), '')
-    .replace(/\n{3,}/g, '\n\n');
-  fs.writeFileSync(claudePath, stripped, { encoding: 'utf-8' });
+  const plan = planClaudeIncludeStubsRemoval(projectRoot, [moduleId]);
+  if (plan.changed) applyClaudeIncludeStub(plan);
 }
 
 /** Outcome of cleaning up one previously-tracked mirror target. */

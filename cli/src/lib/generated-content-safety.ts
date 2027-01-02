@@ -11,6 +11,13 @@ export interface ManagedBlockAssessment {
   unforceable?: boolean;
 }
 
+export interface ManagedBlockInspection {
+  status: 'absent' | 'valid' | 'drift' | 'malformed';
+  start: number;
+  end: number;
+  body: string;
+}
+
 function sha256(value: string): string {
   return crypto.createHash('sha256').update(value, 'utf8').digest('hex');
 }
@@ -70,6 +77,23 @@ function findManagedBlock(existing: string):
     end: firstEnd + END_MARKER.length,
     body,
     digestValid: Boolean(digest && sha256(`${body}\n`) === digest),
+  };
+}
+
+/** Inspect one managed block without changing it. */
+export function inspectManagedBlock(existing: string): ManagedBlockInspection {
+  const block = findManagedBlock(existing);
+  if ('malformed' in block) {
+    return { status: 'malformed', start: -1, end: -1, body: '' };
+  }
+  if (block.start < 0) {
+    return { status: 'absent', start: -1, end: -1, body: '' };
+  }
+  return {
+    status: block.digestValid ? 'valid' : 'drift',
+    start: block.start,
+    end: block.end,
+    body: block.body,
   };
 }
 

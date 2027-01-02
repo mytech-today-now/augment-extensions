@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-02T17:44:25.021Z",
+  "lastUpdated": "2027-01-02T18:12:03.571Z",
   "specs": {
     "workflows/design-critique": {
       "path": "openspec/changes/archive/2026-12-31-add-design-critique-workflow/proposal.md",
@@ -6453,6 +6453,38 @@
         "openspec/changes/archive/2027-01-02-issue-01-cross-platform-export-golden-sync/tasks.md"
       ],
       "dependencies": []
+    },
+    "cross-platform/claude-file-ownership": {
+      "path": "openspec/specs/cross-platform/claude-file-ownership/spec.md",
+      "status": "active",
+      "relatedTasks": [
+        "bd-fx4f"
+      ],
+      "relatedRules": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
+      ],
+      "affectedFiles": [
+        ".augment/coordination.json",
+        ".beads/issues.jsonl",
+        "cli/src/adapters/claude-code.ts",
+        "cli/src/commands/export.ts",
+        "cli/src/lib/claude-file.ts",
+        "cli/src/lib/generated-content-safety.ts",
+        "cli/src/lib/mirror-runner.ts",
+        "tests/claude-file.test.ts",
+        "tests/export-e2e.test.ts",
+        "tests/mirror-transaction.test.ts",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "openspec/specs/cross-platform/claude-file-ownership/spec.md",
+        "openspec/changes/archive/2027-01-02-coordinate-claude-aggregate-and-mirror-ownership/.openspec.yaml",
+        "openspec/changes/archive/2027-01-02-coordinate-claude-aggregate-and-mirror-ownership/proposal.md",
+        "openspec/changes/archive/2027-01-02-coordinate-claude-aggregate-and-mirror-ownership/design.md",
+        "openspec/changes/archive/2027-01-02-coordinate-claude-aggregate-and-mirror-ownership/tasks.md",
+        "openspec/changes/archive/2027-01-02-coordinate-claude-aggregate-and-mirror-ownership/specs/cross-platform/claude-file-ownership/spec.md"
+      ],
+      "dependencies": []
     }
   },
   "tasks": {
@@ -12194,16 +12226,34 @@
       "dependencies": []
     },
     "bd-fx4f": {
-      "title": "Support Claude Code mirror and aggregate export together",
-      "status": "open",
-      "relatedSpecs": [],
+      "title": "Claude aggregate export and per-module mirrors share CLAUDE.md",
+      "status": "closed",
+      "relatedSpecs": [
+        "cross-platform/claude-file-ownership"
+      ],
       "relatedRules": [
         "coordination-system.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "module-development.md"
       ],
       "outputFiles": [
         ".augment/coordination.json",
-        ".beads/issues.jsonl"
+        ".beads/issues.jsonl",
+        "cli/src/adapters/claude-code.ts",
+        "cli/src/commands/export.ts",
+        "cli/src/lib/claude-file.ts",
+        "cli/src/lib/generated-content-safety.ts",
+        "cli/src/lib/mirror-runner.ts",
+        "tests/claude-file.test.ts",
+        "tests/export-e2e.test.ts",
+        "tests/mirror-transaction.test.ts",
+        "tests/fixtures/cross-platform-e2e/goldens/CLAUDE.md",
+        "openspec/specs/cross-platform/claude-file-ownership/spec.md",
+        "openspec/changes/archive/2027-01-02-coordinate-claude-aggregate-and-mirror-ownership/.openspec.yaml",
+        "openspec/changes/archive/2027-01-02-coordinate-claude-aggregate-and-mirror-ownership/proposal.md",
+        "openspec/changes/archive/2027-01-02-coordinate-claude-aggregate-and-mirror-ownership/design.md",
+        "openspec/changes/archive/2027-01-02-coordinate-claude-aggregate-and-mirror-ownership/tasks.md",
+        "openspec/changes/archive/2027-01-02-coordinate-claude-aggregate-and-mirror-ownership/specs/cross-platform/claude-file-ownership/spec.md"
       ],
       "dependencies": []
     },
@@ -22786,18 +22836,21 @@
         "bd-km1j",
         "bd-min2",
         "bd-ulqt",
-        "bd-ucb8"
+        "bd-ucb8",
+        "bd-fx4f"
       ],
       "governedBy": [
         "augment-extensions/spec",
         "ci-release-validation-gate",
         "vitest-coverage-thresholds",
         "module-update-aggregate-outcome",
-        "cross-platform/export-command"
+        "cross-platform/export-command",
+        "cross-platform/claude-file-ownership"
       ],
       "rulesApplied": [
         "no-em-dash.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md"
       ]
     },
     "VERSION": {
@@ -24883,15 +24936,18 @@
     "cli/src/adapters/claude-code.ts": {
       "createdBy": "bd-xplat2-1",
       "modifiedBy": [
-        "bd-xplat4-2"
+        "bd-xplat4-2",
+        "bd-fx4f"
       ],
       "governedBy": [
         "cross-platform/export-command",
-        "cross-platform/mcp-template"
+        "cross-platform/mcp-template",
+        "cross-platform/claude-file-ownership"
       ],
       "rulesApplied": [
         "module-development.md",
-        "no-em-dash.md"
+        "no-em-dash.md",
+        "coordination-system.md"
       ]
     },
     "cli/src/adapters/cursor.ts": {
@@ -24954,12 +25010,14 @@
         "bd-m9fh",
         "bd-2xyf",
         "bd-ucb8",
-        "bd-u8wn"
+        "bd-u8wn",
+        "bd-fx4f"
       ],
       "governedBy": [
         "cross-platform/export-command",
         "cross-platform/export-write-safety",
-        "cross-platform/export-configuration"
+        "cross-platform/export-configuration",
+        "cross-platform/claude-file-ownership"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -25055,7 +25113,8 @@
         "bd-kwq6",
         "bd-teir",
         "bd-cdas",
-        "bd-4tw1"
+        "bd-4tw1",
+        "bd-fx4f"
       ],
       "governedBy": [
         "rename-modules-folder",
@@ -25063,12 +25122,14 @@
         "cross-platform/mirror-hook",
         "automatic-module-context",
         "cross-platform/mirror-unlink",
-        "cross-platform/mirror-operation-recovery"
+        "cross-platform/mirror-operation-recovery",
+        "cross-platform/claude-file-ownership"
       ],
       "rulesApplied": [
         "no-em-dash.md",
         "augment-extensions-workflow.md",
-        "coordination-system.md"
+        "coordination-system.md",
+        "module-development.md"
       ]
     },
     "cli/src/lib/mirror-coordination.ts": {
@@ -37939,13 +38000,15 @@
       "modifiedBy": [
         "bd-teir",
         "bd-wemn",
-        "bd-4tw1"
+        "bd-4tw1",
+        "bd-fx4f"
       ],
       "governedBy": [
         "cross-platform/mirror-hook",
         "cross-platform/mirror-unlink",
         "automatic-module-context",
-        "cross-platform/mirror-operation-recovery"
+        "cross-platform/mirror-operation-recovery",
+        "cross-platform/claude-file-ownership"
       ],
       "rulesApplied": [
         "no-em-dash.md",
@@ -40446,11 +40509,13 @@
       "modifiedBy": [
         "bd-2xyf",
         "bd-ucb8",
-        "bd-u8wn"
+        "bd-u8wn",
+        "bd-fx4f"
       ],
       "governedBy": [
         "cross-platform/export-configuration",
-        "cross-platform/export-command"
+        "cross-platform/export-command",
+        "cross-platform/claude-file-ownership"
       ],
       "rulesApplied": [
         "module-development.md",
@@ -59575,6 +59640,110 @@
       ],
       "rulesApplied": [
         "coordination-system.md"
+      ]
+    },
+    "cli/src/lib/claude-file.ts": {
+      "createdBy": "bd-fx4f",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/claude-file-ownership"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "cli/src/lib/generated-content-safety.ts": {
+      "createdBy": null,
+      "modifiedBy": [
+        "bd-fx4f"
+      ],
+      "governedBy": [
+        "cross-platform/claude-file-ownership"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "tests/claude-file.test.ts": {
+      "createdBy": "bd-fx4f",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/claude-file-ownership"
+      ],
+      "rulesApplied": [
+        "module-development.md",
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-coordinate-claude-aggregate-and-mirror-ownership/.openspec.yaml": {
+      "createdBy": "bd-fx4f",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/claude-file-ownership"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-coordinate-claude-aggregate-and-mirror-ownership/proposal.md": {
+      "createdBy": "bd-fx4f",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/claude-file-ownership"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-coordinate-claude-aggregate-and-mirror-ownership/design.md": {
+      "createdBy": "bd-fx4f",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/claude-file-ownership"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-coordinate-claude-aggregate-and-mirror-ownership/tasks.md": {
+      "createdBy": "bd-fx4f",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/claude-file-ownership"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/changes/archive/2027-01-02-coordinate-claude-aggregate-and-mirror-ownership/specs/cross-platform/claude-file-ownership/spec.md": {
+      "createdBy": "bd-fx4f",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/claude-file-ownership"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
+      ]
+    },
+    "openspec/specs/cross-platform/claude-file-ownership/spec.md": {
+      "createdBy": "bd-fx4f",
+      "modifiedBy": [],
+      "governedBy": [
+        "cross-platform/claude-file-ownership"
+      ],
+      "rulesApplied": [
+        "coordination-system.md",
+        "no-em-dash.md"
       ]
     }
   }

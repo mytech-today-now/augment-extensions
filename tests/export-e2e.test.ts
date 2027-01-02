@@ -26,14 +26,25 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import type { ResolvedModule } from '@cli/adapters/types';
+import type { MirrorEntry } from '@cli/types/coordination-export';
 import { allAdapters } from '@cli/adapters';
+import { inspectManagedBlock } from '@cli/lib/generated-content-safety';
 import { DEFAULT_EXPORT_IGNORE } from '@cli/types/coordination-export';
+import { mirrorModule } from '@cli/lib/mirror-runner';
 
 const resolverMocks = vi.hoisted(() => ({
   modules: [] as ResolvedModule[],
   calls: 0,
   ignorePatterns: [] as string[],
 }));
+
+function claudeAggregateFromGolden(golden: string): string {
+  const block = inspectManagedBlock(golden);
+  if (block.status !== 'valid') {
+    throw new Error('Claude export golden must have one valid managed aggregate block');
+  }
+  return `${block.body}\n`;
+}
 
 vi.mock('@cli/lib/module-resolver', async () => {
   const actual = await vi.importActual<typeof import('@cli/lib/module-resolver')>(
@@ -355,6 +366,73 @@ describe('augx export --target all (I1, end-to-end)', () => {
     }
   });
 
+  it.each(['export-then-mirror', 'mirror-then-export'] as const)(
+    'preserves Claude aggregate and include content for %s',
+    async (order) => {
+      const project = path.join(tmp, order);
+      const moduleIds = [
+        'workflows/claude-ownership-fixture',
+        'coding-standards/claude-second-fixture',
+      ];
+      const modules = moduleIds.map((moduleId, index) => {
+        const sourceRoot = path.join(project, 'augment-extensions', ...moduleId.split('/'));
+        const sourceFile = path.join(sourceRoot, 'rules', 'main.md');
+        const ruleContent = [
+          `# Claude ownership fixture ${index}`,
+          `RULE_SENTINEL_${index}`,
+        ].join('\n');
+        fs.mkdirSync(path.dirname(sourceFile), { recursive: true });
+        fs.writeFileSync(sourceFile, ruleContent, 'utf-8');
+        return {
+          ...makeModule(moduleId, 'rules/main.md', ruleContent),
+          rootPath: sourceRoot,
+        } satisfies ResolvedModule;
+      });
+      fs.mkdirSync(path.join(project, '.augment'), { recursive: true });
+      fs.writeFileSync(
+        path.join(project, '.augment', 'extensions.json'),
+        JSON.stringify({ version: '1.0.0', modules: [] }),
+        'utf-8'
+      );
+
+      resolverMocks.modules = modules;
+
+      const mirror = (entries: readonly MirrorEntry[] = []) => modules.flatMap((module) => {
+        const targetPrefix = `.claude/rules/${module.id.replace(/\//g, '-')}/`;
+        const ownEntries = entries.filter((entry) => entry.targetPath.startsWith(targetPrefix));
+        return mirrorModule(module, ['claude-code'], {
+          projectRoot: project,
+          augxVersion: '0.0.0-test',
+          ignorePatterns: [],
+          now: () => FIXED_TIMESTAMP,
+          recordedByTarget: new Map(ownEntries.map((entry) => [entry.targetPath, entry] as const)),
+        }).entries;
+      });
+      let entries: MirrorEntry[] = [];
+
+      if (order === 'export-then-mirror') {
+        expect(await exportCommand({ target: 'claude-code', projectRoot: project })).toBe(EXIT.OK);
+        entries = mirror();
+      } else {
+        entries = mirror();
+        expect(await exportCommand({ target: 'claude-code', projectRoot: project })).toBe(EXIT.OK);
+      }
+
+      const claudePath = path.join(project, 'CLAUDE.md');
+      const combined = fs.readFileSync(claudePath, 'utf-8');
+      expect(combined).toContain('AUGX MANAGED BLOCK START');
+      expect(combined).toContain('AUGX CLAUDE MIRROR INCLUDES START');
+      for (const [index, module] of modules.entries()) {
+        expect(combined).toContain(`RULE_SENTINEL_${index}`);
+        expect(combined).toContain(`claude/rules/${module.id.replace(/\//g, '-')}/`);
+      }
+
+      expect(await exportCommand({ target: 'claude-code', projectRoot: project })).toBe(EXIT.OK);
+      mirror(entries);
+      expect(fs.readFileSync(claudePath, 'utf-8')).toBe(combined);
+    }
+  );
+
   it('keeps every target golden banner synchronized with root package.json', () => {
     const packageVersion = readAugxVersion();
 
@@ -390,10 +468,11 @@ describe('augx export --target all (I1, end-to-end)', () => {
       expect(adapter, `missing adapter for ${t.tool}`).toBeDefined();
       const actual = aggregate(adapter!, meta, resolverMocks.modules);
       const goldenPath = path.join(GOLDENS_DIR, t.goldenName);
-      const expected = replaceBannerVersion(
-        fs.readFileSync(goldenPath, 'utf-8'),
-        isolatedPackageVersion
-      );
+      const golden = fs.readFileSync(goldenPath, 'utf-8');
+      const adapterGolden = t.tool === 'claude-code'
+        ? claudeAggregateFromGolden(golden)
+        : golden;
+      const expected = replaceBannerVersion(adapterGolden, isolatedPackageVersion);
 
       expect(readBannerVersion(actual, t.tool)).toBe(isolatedVersion);
       expect(
@@ -405,7 +484,7 @@ describe('augx export --target all (I1, end-to-end)', () => {
 
   it('explains version-only golden drift and keeps content drift strict', () => {
     const goldenPath = path.join(GOLDENS_DIR, 'CLAUDE.md');
-    const golden = fs.readFileSync(goldenPath, 'utf-8');
+    const golden = claudeAggregateFromGolden(fs.readFileSync(goldenPath, 'utf-8'));
     const packageVersion = readAugxVersion();
     const staleVersion = packageVersion === '3.10.5' ? '3.10.6' : '3.10.5';
     const actual = replaceBannerVersion(golden, packageVersion);

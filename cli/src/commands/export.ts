@@ -43,6 +43,7 @@ import {
   attachGeneratedContentDigest,
   hasValidGeneratedContentDigest,
 } from '../lib/generated-content-safety';
+import { assessClaudeExport, decodeClaudeFile } from '../lib/claude-file';
 
 const COORDINATION_PATH = path.join('.augment', 'coordination.json');
 const COORDINATION_DISPLAY_PATH = '.augment/coordination.json';
@@ -333,6 +334,8 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
 
   for (const plan of plans) {
     const { adapter, targetPath: dest, content: fresh } = plan;
+    const coordinatedClaudeTarget = adapter.id === 'claude-code' &&
+      path.resolve(dest) === path.resolve(projectRoot, 'CLAUDE.md');
     if (adapter.managedBlock || adapter.integrityProtected) {
       try {
         assertPathWithinProject(projectRoot, dest);
@@ -352,11 +355,16 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
     }
     let existing: string | null;
     try {
-      existing = readExistingTarget(dest, adapter.managedBlock === true);
-    } catch {
+      if (coordinatedClaudeTarget) {
+        existing = fs.existsSync(dest) ? decodeClaudeFile(fs.readFileSync(dest)) : null;
+      } else {
+        existing = readExistingTarget(dest, adapter.managedBlock === true);
+      }
+    } catch (error) {
+      const detail = error instanceof Error ? ` ${error.message}` : '';
       console.error(
         chalk.red(
-          `[I/O error] Could not read ${dest}. No output files were written. Check the path and read permissions, then rerun.`
+          `[I/O error] Could not read ${dest}.${detail} No output files were written. Check the path and read permissions, then rerun.`
         )
       );
       preflightIoError = true;
@@ -371,8 +379,10 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
       continue;
     }
 
-    const drift = adapter.managedBlock
-      ? assessManagedBlock(existing, fresh, options.force)
+    const drift = coordinatedClaudeTarget
+      ? assessClaudeExport(existing, fresh, meta.sourceHash, options.force)
+      : adapter.managedBlock
+        ? assessManagedBlock(existing, fresh, options.force)
       : adapter.integrityProtected && existing !== null &&
           !hasValidGeneratedContentDigest(existing) && !options.force
         ? {
@@ -436,9 +446,16 @@ export async function exportCommand(options: ExportOptions): Promise<number> {
     }
 
     if (drift.status === 'drift' && (!options.force || ('unforceable' in drift && drift.unforceable))) {
+      const reason = drift.reason ?? 'hand-edited file detected';
+      const hasRecoverySteps = /--force|restore|back up|before retrying|was not changed/i.test(reason);
+      const recovery = hasRecoverySteps
+        ? ''
+        : 'unforceable' in drift && drift.unforceable
+          ? ' Restore or manually repair the managed ownership markers before retrying.'
+          : ' Re-run with --force to overwrite.';
       console.error(
         chalk.yellow(
-          `[drift] ${adapter.id} -> ${dest}: ${drift.reason ?? 'hand-edited file detected'}. Re-run with --force to overwrite.`
+          `[drift] ${adapter.id} -> ${dest}: ${reason}${recovery}`
         )
       );
       driftRefused = true;
